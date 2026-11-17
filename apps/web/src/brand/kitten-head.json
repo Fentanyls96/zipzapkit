@@ -1,0 +1,72 @@
+{
+  "sizes": [
+    {
+      "width": 280,
+      "height": 236,
+      "webp": "/assets/kitten-head-280.webp",
+      "png": "/assets/kitten-head-280.png",
+      "avif": "/assets/kitten-head-280.avif",
+      "webpSrc": "/assets/kitten-head-280.png",
+      "avifSrc": "/assets/kitten-head-280.avif",
+      "candidates": {
+        "losslessWebp": 45690,
+        "webp82": 14936,
+        "palettePng": 14521,
+        "avif65": 10012
+      }
+    },
+    {
+      "width": 560,
+      "height": 472,
+      "webp": "/assets/kitten-head-560.webp",
+      "png": "/assets/kitten-head-560.png",
+      "avif": "/assets/kitten-head-560.avif",
+      "webpSrc": "/assets/kitten-head-560.webp",
+      "avifSrc": "/assets/kitten-head-560.avif",
+      "candidates": {
+        "losslessWebp": 136554,
+        "webp82": 30160,
+        "palettePng": 42289,
+        "avif65": 19133
+      }
+    }
+  ],
+  "phoneSizes": [
+    {
+      "width": 140,
+      "height": 118,
+      "webp": "/assets/kitten-head-140.webp",
+      "png": "/assets/kitten-head-140.png",
+      "avif": "/assets/kitten-head-140.avif",
+      "webpSrc": "/assets/kitten-head-140.png",
+      "avifSrc": "/assets/kitten-head-140.png",
+      "candidates": {
+        "losslessWebp": 15706,
+        "webp82": 6802,
+        "palettePng": 5313,
+        "avif65": 5331
+      }
+    },
+    {
+      "width": 280,
+      "height": 236,
+      "webp": "/assets/kitten-head-280.webp",
+      "png": "/assets/kitten-head-280.png",
+      "avif": "/assets/kitten-head-280.avif",
+      "webpSrc": "/assets/kitten-head-280.png",
+      "avifSrc": "/assets/kitten-head-280.avif",
+      "candidates": {
+        "losslessWebp": 45690,
+        "webp82": 14936,
+        "palettePng": 14521,
+        "avif65": 10012
+      }
+    }
+  ],
+  "bounds": {
+    "x": 0.030263157894736843,
+    "y": 0.0375,
+    "width": 0.9407894736842105,
+    "height": 0.925
+  }
+}

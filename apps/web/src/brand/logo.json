@@ -1,0 +1,22 @@
+{
+  "sizes": [
+    {
+      "height": 44,
+      "width": 132,
+      "png": "/assets/logo-44.png",
+      "webp": "/assets/logo-44.webp"
+    },
+    {
+      "height": 88,
+      "width": 263,
+      "png": "/assets/logo-88.png",
+      "webp": "/assets/logo-88.webp"
+    },
+    {
+      "height": 132,
+      "width": 395,
+      "png": "/assets/logo-132.png",
+      "webp": "/assets/logo-132.webp"
+    }
+  ]
+}

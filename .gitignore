@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+*.log
+.dev.vars*
+.env*
+.wrangler/
+
+# Scratch output from implementation runs
+.wave-*-tmp/
+.claude/settings.local.json
+.DS_Store
+# Real bank statements never enter the repository
+packages/tools/bank-pdf-to-excel/fixtures/real/

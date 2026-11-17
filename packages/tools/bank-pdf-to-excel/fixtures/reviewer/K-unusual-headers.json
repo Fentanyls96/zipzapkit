@@ -1,0 +1,82 @@
+{
+  "id": "K-unusual-headers",
+  "decimalConvention": "dot",
+  "rowOrder": "chronological",
+  "error": null,
+  "accountKind": "deposit",
+  "openingBalance": 93412,
+  "closingBalance": 188223,
+  "checkStatus": "passed",
+  "rows": [
+    {
+      "date": "2026-01-05",
+      "dateRaw": "5 January 2026",
+      "description": "Card payment - Fernhill Bakery",
+      "debit": 640,
+      "credit": null,
+      "balance": 92772,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-07",
+      "dateRaw": "7 January 2026",
+      "description": "Faster payment received\nWren & Alder Design Ltd",
+      "debit": null,
+      "credit": 185000,
+      "balance": 277772,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-12",
+      "dateRaw": "12 January 2026",
+      "description": "Standing order - Landlord M Example",
+      "debit": 72500,
+      "credit": null,
+      "balance": 205272,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-15",
+      "dateRaw": "15 January 2026",
+      "description": "Direct debit - Moorside Energy\nMandate 0048821",
+      "debit": 8830,
+      "credit": null,
+      "balance": 196442,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-21",
+      "dateRaw": "21 January 2026",
+      "description": "Cash machine - Station Road",
+      "debit": 6000,
+      "credit": null,
+      "balance": 190442,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-26",
+      "dateRaw": "26 January 2026",
+      "description": "Interest paid",
+      "debit": null,
+      "credit": 96,
+      "balance": 190538,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-29",
+      "dateRaw": "29 January 2026",
+      "description": "Card payment - The Paper Kite",
+      "debit": 2315,
+      "credit": null,
+      "balance": 188223,
+      "page": 1,
+      "check": "ok"
+    }
+  ]
+}

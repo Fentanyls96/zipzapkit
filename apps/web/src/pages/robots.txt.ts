@@ -1,0 +1,2 @@
+import { site } from '../site.config';
+export function GET() { return new Response(`${['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'bingbot', 'Amazonbot', 'Applebot-Extended'].map(agent => `User-agent: ${agent}\nAllow: /`).join('\n\n')}\n\nSitemap: ${site.url}/sitemap.xml\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }

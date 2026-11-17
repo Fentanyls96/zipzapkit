@@ -1,0 +1,56 @@
+{
+  "sizes": [
+    {
+      "width": 256,
+      "height": 272,
+      "webp": "/assets/mascot-256.webp",
+      "png": "/assets/mascot-256.png",
+      "avif": "/assets/mascot-256.avif",
+      "webpSrc": "/assets/mascot-256.png",
+      "avifSrc": "/assets/mascot-256.avif",
+      "candidates": {
+        "losslessWebp": 26772,
+        "webp82": 10826,
+        "palettePng": 9550,
+        "avif65": 8898
+      }
+    },
+    {
+      "width": 512,
+      "height": 544,
+      "webp": "/assets/mascot-512.webp",
+      "png": "/assets/mascot-512.png",
+      "avif": "/assets/mascot-512.avif",
+      "webpSrc": "/assets/mascot-512.webp",
+      "avifSrc": "/assets/mascot-512.avif",
+      "candidates": {
+        "losslessWebp": 77744,
+        "webp82": 23706,
+        "palettePng": 25447,
+        "avif65": 16542
+      }
+    },
+    {
+      "width": 768,
+      "height": 816,
+      "webp": "/assets/mascot-768.webp",
+      "png": "/assets/mascot-768.png",
+      "avif": "/assets/mascot-768.avif",
+      "webpSrc": "/assets/mascot-768.webp",
+      "avifSrc": "/assets/mascot-768.avif",
+      "candidates": {
+        "losslessWebp": 132640,
+        "webp82": 31504,
+        "palettePng": 35247,
+        "avif65": 22563
+      }
+    }
+  ],
+  "phoneSizes": [],
+  "bounds": {
+    "x": 0.0125,
+    "y": 0.14852941176470588,
+    "width": 0.975,
+    "height": 0.7764705882352941
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "A-us-signed",
+  "decimalConvention": "dot",
+  "rowOrder": "chronological",
+  "error": null,
+  "openingBalance": 425018,
+  "closingBalance": 658648,
+  "checkStatus": "passed",
+  "rows": [
+    {
+      "date": "2026-01-02",
+      "dateRaw": "01/02",
+      "description": "Card Purchase 12/31 Corner Market 4471\nSpringfield IL Card 8842",
+      "debit": 4518,
+      "credit": null,
+      "balance": 420500,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-03",
+      "dateRaw": "01/03",
+      "description": "ACH Deposit Northwind Payroll PPD ID: 9111000022",
+      "debit": null,
+      "credit": 215000,
+      "balance": 635500,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-05",
+      "dateRaw": "01/05",
+      "description": "Online Transfer To Sav ...3310 Transaction#: 20260105881",
+      "debit": 50000,
+      "credit": null,
+      "balance": 585500,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-05",
+      "dateRaw": "01/05",
+      "description": "ATM Withdrawal 01/05 200 Main St Springfield IL",
+      "debit": 10000,
+      "credit": null,
+      "balance": 575500,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-09",
+      "dateRaw": "01/09",
+      "description": "Card Purchase 01/08 Fuel Stop 0092 Springfield IL\nCard 8842",
+      "debit": 3861,
+      "credit": null,
+      "balance": 571639,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-12",
+      "dateRaw": "01/12",
+      "description": "Check # 1042",
+      "debit": 120000,
+      "credit": null,
+      "balance": 451639,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-15",
+      "dateRaw": "01/15",
+      "description": "Zelle Payment From Jordan Example 19384455021",
+      "debit": null,
+      "credit": 17640,
+      "balance": 469279,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-17",
+      "dateRaw": "01/17",
+      "description": "ACH Deposit Northwind Payroll PPD ID: 9111000022",
+      "debit": null,
+      "credit": 215000,
+      "balance": 684279,
+      "page": 2,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-20",
+      "dateRaw": "01/20",
+      "description": "City Utilities Web Pmts 5520001 Web ID: 1234567890",
+      "debit": 14233,
+      "credit": null,
+      "balance": 670046,
+      "page": 2,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-22",
+      "dateRaw": "01/22",
+      "description": "Card Purchase W/Cash 01/21 Grocer 113 Springfield IL\nPurchase $62.10 Cash Back $40.00 Card 8842",
+      "debit": 10210,
+      "credit": null,
+      "balance": 659836,
+      "page": 2,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-26",
+      "dateRaw": "01/26",
+      "description": "Monthly Service Fee",
+      "debit": 1200,
+      "credit": null,
+      "balance": 658636,
+      "page": 2,
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-29",
+      "dateRaw": "01/29",
+      "description": "Interest Payment",
+      "debit": null,
+      "credit": 12,
+      "balance": 658648,
+      "page": 2,
+      "check": "ok"
+    }
+  ]
+}

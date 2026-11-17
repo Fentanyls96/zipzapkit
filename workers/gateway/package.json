@@ -1,0 +1,9 @@
+{
+  "name": "@repo/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": { "./skus": "./src/skus.ts" },
+  "dependencies": { "@repo/license": "0.1.0" }
+}

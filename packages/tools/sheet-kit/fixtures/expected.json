@@ -1,0 +1,28 @@
+{
+  "textRows": [
+    [
+      "zip",
+      "phone",
+      "id",
+      "exponent",
+      "date"
+    ],
+    [
+      "00123",
+      "01234567890",
+      "1234567890123456",
+      "1E5",
+      "03/04/05"
+    ]
+  ],
+  "hostileRows": 3,
+  "workbookSheets": [
+    "Text",
+    "Other"
+  ],
+  "encodings": {
+    "bom.csv": "utf-8",
+    "utf16.tsv": "utf-16le",
+    "legacy.csv": "windows-1252"
+  }
+}

@@ -1,0 +1,2 @@
+# Development-only, for npm run build:font. License: MIT.
+fonttools==4.62.1

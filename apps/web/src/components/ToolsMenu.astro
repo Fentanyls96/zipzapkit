@@ -1,0 +1,13 @@
+---
+import { toolCatalog } from '../catalog';
+import { messages as m } from '../messages/en';
+import ToolDirectory from './ToolDirectory.astro';
+---
+<div class="tools-menu" data-tools-menu>
+  <button class="tools-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-panel">{m.tools}</button>
+  <div class="tools-panel" id="tools-panel" aria-label={m.inTheBox}>
+    <div class="menu-heading"><span>{m.inTheBox}</span></div>
+    <ToolDirectory manifests={toolCatalog.map(entry => entry.manifest)} />
+    <a class="menu-home" href="/">{m.menuHome}</a>
+  </div>
+</div>

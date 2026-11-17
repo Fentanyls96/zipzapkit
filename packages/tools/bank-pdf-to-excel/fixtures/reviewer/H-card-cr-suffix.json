@@ -1,0 +1,96 @@
+{
+  "id": "H-card-cr-suffix",
+  "decimalConvention": "dot",
+  "rowOrder": "chronological",
+  "error": null,
+  "accountKind": "card",
+  "openingBalance": 51240,
+  "closingBalance": 51710,
+  "checkStatus": "totals-verified",
+  "rows": [
+    {
+      "date": "2026-02-04",
+      "dateRaw": "04 Feb",
+      "secondaryDate": "2026-02-05",
+      "secondaryDateRaw": "05 Feb",
+      "description": "MOORLAND GARDEN CENTRE YORK\nRef: 99120045",
+      "debit": 4250,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-07",
+      "dateRaw": "07 Feb",
+      "secondaryDate": "2026-02-09",
+      "secondaryDateRaw": "09 Feb",
+      "description": "PAYMENT RECEIVED - THANK YOU",
+      "debit": null,
+      "credit": 30000,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-11",
+      "dateRaw": "11 Feb",
+      "secondaryDate": "2026-02-12",
+      "secondaryDateRaw": "12 Feb",
+      "description": "TRANSPENNINE RAIL TICKETS\nRef: 99120871",
+      "debit": 6340,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-15",
+      "dateRaw": "15 Feb",
+      "secondaryDate": "2026-02-16",
+      "secondaryDateRaw": "16 Feb",
+      "description": "THE COPPER KETTLE CAFE LEEDS\nRef: 99121390",
+      "debit": 1895,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-19",
+      "dateRaw": "19 Feb",
+      "secondaryDate": "2026-02-20",
+      "secondaryDateRaw": "20 Feb",
+      "description": "REFUND MOORLAND GARDEN CENTRE\nRef: 99121877",
+      "debit": null,
+      "credit": 1200,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-24",
+      "dateRaw": "24 Feb",
+      "secondaryDate": "2026-02-25",
+      "secondaryDateRaw": "25 Feb",
+      "description": "HARBOUR LIGHTS HOTEL WHITBY\nRef: 99122412",
+      "debit": 18900,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-28",
+      "dateRaw": "28 Feb",
+      "secondaryDate": "2026-03-02",
+      "secondaryDateRaw": "02 Mar",
+      "description": "FOREIGN TRANSACTION FEE",
+      "debit": 285,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    }
+  ]
+}

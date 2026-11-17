@@ -1,0 +1,131 @@
+{
+  "id": "split-jitter",
+  "rows": [
+    {
+      "date": "2026-01-02",
+      "description": "Cedar market 1",
+      "debit": 9802,
+      "credit": null,
+      "balance": 172933,
+      "page": 1,
+      "dateRaw": "01/02",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-03",
+      "description": "Salary deposit 2",
+      "debit": null,
+      "credit": 31153,
+      "balance": 204086,
+      "page": 1,
+      "dateRaw": "01/03",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-04",
+      "description": "Metro pass 3",
+      "debit": 8873,
+      "credit": null,
+      "balance": 195213,
+      "page": 1,
+      "dateRaw": "01/04",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-05",
+      "description": "Maple books 4",
+      "debit": 2397,
+      "credit": null,
+      "balance": 192816,
+      "page": 1,
+      "dateRaw": "01/05",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-06",
+      "description": "Cedar market 5",
+      "debit": 21950,
+      "credit": null,
+      "balance": 170866,
+      "page": 1,
+      "dateRaw": "01/06",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-07",
+      "description": "Salary deposit 6",
+      "debit": null,
+      "credit": 31328,
+      "balance": 202194,
+      "page": 1,
+      "dateRaw": "01/07",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-08",
+      "description": "Metro pass 7",
+      "debit": 29323,
+      "credit": null,
+      "balance": 172871,
+      "page": 1,
+      "dateRaw": "01/08",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-09",
+      "description": "Maple books 8",
+      "debit": 4406,
+      "credit": null,
+      "balance": 168465,
+      "page": 1,
+      "dateRaw": "01/09",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-10",
+      "description": "Cedar market 9",
+      "debit": 16598,
+      "credit": null,
+      "balance": 151867,
+      "page": 1,
+      "dateRaw": "01/10",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-11",
+      "description": "Salary deposit 10",
+      "debit": null,
+      "credit": 16755,
+      "balance": 168622,
+      "page": 1,
+      "dateRaw": "01/11",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-12",
+      "description": "Metro pass 11",
+      "debit": 9423,
+      "credit": null,
+      "balance": 159199,
+      "page": 1,
+      "dateRaw": "01/12",
+      "check": "ok"
+    },
+    {
+      "date": "2026-01-13",
+      "description": "Maple books 12",
+      "debit": 6825,
+      "credit": null,
+      "balance": 152374,
+      "page": 1,
+      "dateRaw": "01/13",
+      "check": "ok"
+    }
+  ],
+  "openingBalance": 182735,
+  "closingBalance": 152374,
+  "rowOrder": "chronological",
+  "decimalConvention": "dot",
+  "checkStatus": "passed",
+  "error": null
+}

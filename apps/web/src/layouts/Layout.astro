@@ -1,0 +1,66 @@
+---
+import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import logo from '../brand/logo.json';
+import { partSrcSet } from '../brand/part-media';
+import homeFont from '../brand/home-font.json';
+import { sizes as mascotSizes } from '../brand/mascot.json';
+import '../styles/global.css';
+import { site } from '../site.config';
+import { messages as m } from '../messages/en';
+import { legalPages } from '../messages/legal/en';
+import ManageLicense from '../components/ManageLicense';
+import { paymentConfig } from '../license-browser';
+import { identityGraph } from '../discovery';
+import { discovery as d } from '../messages/discovery/en';
+import ToolsMenu from '../components/ToolsMenu.astro';
+import { headingFallback } from '../../../../scripts/heading-fallback';
+interface Props { title: string; description: string; locale?: string; staticPage?: boolean; preloadMascot?: boolean | 'full'; alternates?: { locale: string; href: string }[]; structuredData?: object }
+const { title, description, locale = 'en' } = Astro.props;
+const home = Astro.url.pathname === '/';
+const fontUrl = home ? '/fonts/bricolage-grotesque-home.woff2' : headingFont;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const socialImage = new URL('/assets/mascot-social.jpg', site.url).href;
+const alternates = Astro.props.alternates ?? [{ locale: 'en', href: canonical }, { locale: 'x-default', href: canonical }];
+const structuredData = Astro.props.structuredData ?? { '@context': 'https://schema.org', '@graph': [
+  ...identityGraph(site),
+  { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: title, description, isPartOf: { '@id': `${site.url}/#website` }, publisher: { '@id': `${site.url}/#organization` }, breadcrumb: { '@id': `${canonical}#breadcrumbs` } },
+  { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumbs`, itemListElement: [
+    { '@type': 'ListItem', position: 1, name: m.home, item: `${site.url}/` },
+    ...(Astro.url.pathname === '/' ? [] : [{ '@type': 'ListItem', position: 2, name: title, item: canonical }]),
+  ] },
+] };
+---
+<!doctype html>
+<html lang={locale}>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="color-scheme" content="light" /><title>{title} · {site.name}</title><link rel="canonical" href={canonical} />{alternates.map(alternate => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    {Astro.props.preloadMascot === 'full' && <link rel="preload" as="image" type="image/avif" href={mascotSizes[0]!.avifSrc} imagesrcset={partSrcSet(mascotSizes, 'avif')} fetchpriority="high" />}
+    <meta property="og:type" content="website" /><meta property="og:title" content={`${title} · ${site.name}`} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={socialImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={`${title} · ${site.name}`} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={socialImage} />
+    <style set:html={`@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-weight:200 800;font-display:swap;src:url('${headingFont}') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`} />
+    {home && <style set:html={`@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-weight:200 800;font-display:swap;src:url('${fontUrl}') format('woff2');unicode-range:${homeFont.unicodeRange}}`} />}
+    <style set:html={headingFallback} />
+    <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png" /><link rel="icon" href="/icon-16.png" sizes="16x16" type="image/png" /><link rel="apple-touch-icon" href="/icon-180.png" /><link rel="manifest" href="/site.webmanifest" /><script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} /><slot name="head" /></head>
+  <body>
+    <a href="#main" class="skip" data-testid="skip-content">{m.skip}</a>
+    <header class="site-header"><div class="header-inner"><a class="brand" href="/" data-testid="brand-home" aria-label={`${site.name} ${m.home}`}><img class="brand-logo" src={logo.sizes[0]!.png} srcset={logo.sizes.map((size, index) => `${size.webp} ${index + 1}x`).join(', ')} width={logo.sizes[0]!.width} height={logo.sizes[0]!.height} alt="" decoding="async" /></a><nav class="header-nav" aria-label={m.nav}><ToolsMenu /></nav></div></header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <p>{m.footer}</p>
+      <nav class="footer-links" aria-label={m.legalNav}>
+        <a href="/about/" aria-current={Astro.url.pathname === '/about/' ? 'page' : undefined}>{d.about}</a>
+        {Object.values(legalPages).map(page => <a href={`/${page.slug}/`} aria-current={Astro.url.pathname === `/${page.slug}/` ? 'page' : undefined}>{page.title}</a>)}
+        <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+      </nav>
+      {paymentConfig && !Astro.props.staticPage && <ManageLicense client:idle />}
+    </footer>
+    <script>
+      import { sweepBrowserFiles } from '@repo/core/browser-cleanup';
+      import { attachToolsMenu } from '../tools-menu';
+      document.querySelectorAll<HTMLElement>('[data-tools-menu]').forEach(attachToolsMenu);
+      // Every entry route removes abandoned sessions without creating a workspace.
+      const cleanup = () => { void sweepBrowserFiles().catch(() => {}); };
+      cleanup();
+      window.addEventListener('pageshow', event => { if (event.persisted) cleanup(); });
+    </script>
+  </body>
+</html>

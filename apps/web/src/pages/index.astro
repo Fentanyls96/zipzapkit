@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { toolCatalog } from '../catalog';
+import { messages as m } from '../messages/en';
+import { homeTool } from '../home-tools';
+import HomeDropzone from '../components/HomeDropzone';
+import ToolDirectory from '../components/ToolDirectory.astro';
+---
+<Layout preloadMascot title={m.toolIndex} description={m.homeDescription}>
+  <section class="first-screen" aria-labelledby="home-title">
+    <div class="hero index-hero"><h1 id="home-title">{m.homeTitle}</h1><p class="tagline">{m.homeDescription}</p></div>
+    <div class="workspace-wrap"><HomeDropzone client:load manifests={toolCatalog.map(entry => homeTool(entry.manifest))} /></div>
+  </section>
+  <section class="tool-directory" id="tools"><h2>{m.inTheBox}</h2><ToolDirectory manifests={toolCatalog.map(entry => entry.manifest)} /></section>
+</Layout>

@@ -1,0 +1,7 @@
+---
+import type { Locale, ToolManifest } from '@repo/core/contract';
+import { renderToolDirectory } from '../tool-directory';
+interface Props { manifests: readonly ToolManifest[]; locale?: Locale }
+const { manifests, locale = 'en' } = Astro.props;
+---
+<div class="directory-columns" set:html={renderToolDirectory(manifests, locale, Astro.url.pathname)} />

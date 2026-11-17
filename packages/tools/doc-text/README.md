@@ -1,0 +1,11 @@
+# Document text
+
+Free local DOCX content extraction through Mammoth 1.13.0 (BSD-2-Clause), and Markdown rendering through marked 18.2.1 (MIT). HTML is rebuilt with an allowlist through htmlparser2 10.0.0 (MIT). Headings, lists, tables, links and emphasis survive structured exports. Plain text retains words and table cells, without formatting. Page layout, headers, footers and fonts do not carry over. Legacy `.doc` is rejected with “Save it as .docx first.” No Office to PDF conversion is offered.
+
+Mammoth receives in-memory binary input through both its browser and Node adapters. External file access and embedded style maps are disabled. DOCX ZIP paths, declared and actual expansion and CRC32 are checked before Mammoth reads the document. Limits: one 50 MB DOCX, 100 MB expanded content, 500 extracted images and 20 million output characters. Markdown inputs are UTF-8 and capped at 5 MB. Output previews contain at most 20,000 characters. Worker processing never fetches linked images or other resources.
+
+Embedded images are packaged beside the text/Markdown/HTML in a ZIP. Common raster images use their format extensions; other image encodings are extracted as `.bin` and are not embedded in HTML. Linked images are not downloaded. Exported HTML removes executable markup, styling, event handlers, external image references and unsafe links, and includes a restrictive CSP. The print stylesheet belongs to the generated document, not the site interface.
+
+Markdown to PDF first generates sanitised HTML in the worker. A separate explicit Print PDF click opens a blank local window and invokes the browser print dialog. The browser creates the PDF. Print preview layout, popup policy and Save as PDF options require reviewer verification in actual browsers.
+
+Generate synthetic inputs with `node --import tsx packages/tools/doc-text/fixtures/generate.mjs`. Regenerate runtime notices with `node scripts/build-document-notices.mjs`. The audit recognises Duck 0.1.12's imprecise `BSD` metadata only when its installed LICENSE matches the SHA-256 evidence in `scripts/license-evidence.json`; the text is BSD-2-Clause. Every other unknown licence still fails closed. Runtime licence notices ship at `/notices/doc-text.txt`.

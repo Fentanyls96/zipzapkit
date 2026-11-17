@@ -1,0 +1,9 @@
+# ZIP files
+
+Free local ZIP creation and extraction, using fflate 0.8.3 (MIT). No other archive format is claimed. `zip` accepts 1–500 files and compression levels 0, 1, 6 or 9. Dropped folders retain relative file paths by default; empty folders are omitted. Disabling Keep folders flattens the paths. Repeated names receive a numbered suffix.
+
+`inspect` validates the ZIP central directory and each local header, and returns a page of up to 100 entries with packed and expanded sizes. Select all applies to the complete archive, across pages. `extract` reruns validation, inflates only selected entries in chunks, checks actual sizes and CRC32, and removes partial results on failure or cancellation. Packing and extraction use the optional FileStore chunk port with backpressure. The existing browser memory fallback stops chunked output above 8 MB; stores without chunk methods have a 32 MB engine fallback cap. Neither path silently truncates an output.
+
+ZIP extraction rejects paths with parent/current components, leading separators, drive prefixes, backslashes or control characters; duplicate names, symlinks and overlapping payload ranges are also rejected. Locked entries are reported without attempting decryption. Expanded data is capped at 2,000,000,000 bytes in total, and every entry at 200:1. Both declared and actual expansion are checked. Limits are also 10,000 entries and a 16 MB central directory. ZIP64, split ZIPs, unsupported compression methods and names using legacy non-UTF-8 encodings require another app. Creation also caps total source data at 2 GB.
+
+Generate synthetic review inputs with `node packages/tools/zip-kit/fixtures/generate.mjs`. `locked.zip` advertises an encryption flag to exercise refusal; the tool never decrypts an entry. The hostile fixtures never contain real personal files. No browser verification was performed.

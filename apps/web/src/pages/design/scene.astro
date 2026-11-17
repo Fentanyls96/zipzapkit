@@ -1,0 +1,11 @@
+---
+import '../../styles/scene-review.css';
+import Layout from '../../layouts/Layout.astro';
+import SceneReview from '../../components/SceneReview';
+import { messages as m } from '../../messages/en';
+---
+<Layout title={m.sceneReview.title} description={m.sceneReview.description} preloadMascot staticPage>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="scene-review-heading"><h1>{m.sceneReview.title}</h1></section>
+  <SceneReview client:load />
+</Layout>

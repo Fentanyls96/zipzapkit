@@ -1,0 +1,102 @@
+{
+  "id": "G-card-no-totals",
+  "decimalConvention": "dot",
+  "rowOrder": "chronological",
+  "error": null,
+  "accountKind": "card",
+  "openingBalance": 43210,
+  "closingBalance": 72764,
+  "checkStatus": "totals-verified",
+  "rows": [
+    {
+      "date": "2026-01-21",
+      "dateRaw": "01/21",
+      "description": "Payment Thank You - Web",
+      "debit": null,
+      "credit": 15000,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-01-30",
+      "dateRaw": "01/30",
+      "description": "OAKRIDGE SPORTING GOODS RETURN",
+      "debit": null,
+      "credit": 2599,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-01-09",
+      "dateRaw": "01/09",
+      "description": "TRAILHEAD COFFEE ROASTERS BOISE ID",
+      "debit": 675,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-01-12",
+      "dateRaw": "01/12",
+      "description": "PINE & PAPER STATIONERY 208-5550100 ID",
+      "debit": 2340,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-01-17",
+      "dateRaw": "01/17",
+      "description": "BLUEBIRD AIRLINES 0012345678901 DALLAS TX",
+      "debit": 28760,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-01-25",
+      "dateRaw": "01/25",
+      "description": "OAKRIDGE SPORTING GOODS BOISE ID",
+      "debit": 8999,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-01",
+      "dateRaw": "02/01",
+      "description": "STREAMLINE VIDEO 866-5550144 CA",
+      "debit": 1549,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-04",
+      "dateRaw": "02/04",
+      "description": "RIVERBEND FUEL 0447 MERIDIAN ID",
+      "debit": 4412,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-07",
+      "dateRaw": "02/07",
+      "description": "PURCHASE INTEREST CHARGE",
+      "debit": 418,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "rollover",
+  "rows": [
+    {
+      "date": "2026-12-26",
+      "description": "Cedar market 1",
+      "debit": 9802,
+      "credit": null,
+      "balance": 172933,
+      "page": 1,
+      "dateRaw": "12/26",
+      "check": "ok"
+    },
+    {
+      "date": "2026-12-27",
+      "description": "Salary deposit 2",
+      "debit": null,
+      "credit": 31153,
+      "balance": 204086,
+      "page": 1,
+      "dateRaw": "12/27",
+      "check": "ok"
+    },
+    {
+      "date": "2026-12-28",
+      "description": "Metro pass 3",
+      "debit": 8873,
+      "credit": null,
+      "balance": 195213,
+      "page": 1,
+      "dateRaw": "12/28",
+      "check": "ok"
+    },
+    {
+      "date": "2026-12-29",
+      "description": "Maple books 4",
+      "debit": 2397,
+      "credit": null,
+      "balance": 192816,
+      "page": 1,
+      "dateRaw": "12/29",
+      "check": "ok"
+    },
+    {
+      "date": "2026-12-30",
+      "description": "Cedar market 5",
+      "debit": 21950,
+      "credit": null,
+      "balance": 170866,
+      "page": 1,
+      "dateRaw": "12/30",
+      "check": "ok"
+    },
+    {
+      "date": "2026-12-31",
+      "description": "Salary deposit 6",
+      "debit": null,
+      "credit": 31328,
+      "balance": 202194,
+      "page": 1,
+      "dateRaw": "12/31",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-01",
+      "description": "Metro pass 7",
+      "debit": 29323,
+      "credit": null,
+      "balance": 172871,
+      "page": 2,
+      "dateRaw": "01/01",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-02",
+      "description": "Maple books 8",
+      "debit": 4406,
+      "credit": null,
+      "balance": 168465,
+      "page": 2,
+      "dateRaw": "01/02",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-03",
+      "description": "Cedar market 9",
+      "debit": 16598,
+      "credit": null,
+      "balance": 151867,
+      "page": 2,
+      "dateRaw": "01/03",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-04",
+      "description": "Salary deposit 10",
+      "debit": null,
+      "credit": 16755,
+      "balance": 168622,
+      "page": 2,
+      "dateRaw": "01/04",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-05",
+      "description": "Metro pass 11",
+      "debit": 9423,
+      "credit": null,
+      "balance": 159199,
+      "page": 2,
+      "dateRaw": "01/05",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-06",
+      "description": "Maple books 12",
+      "debit": 6825,
+      "credit": null,
+      "balance": 152374,
+      "page": 2,
+      "dateRaw": "01/06",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-07",
+      "description": "Cedar market 13",
+      "debit": 19649,
+      "credit": null,
+      "balance": 132725,
+      "page": 3,
+      "dateRaw": "01/07",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-08",
+      "description": "Salary deposit 14",
+      "debit": null,
+      "credit": 17689,
+      "balance": 150414,
+      "page": 3,
+      "dateRaw": "01/08",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-09",
+      "description": "Metro pass 15",
+      "debit": 16335,
+      "credit": null,
+      "balance": 134079,
+      "page": 3,
+      "dateRaw": "01/09",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-10",
+      "description": "Maple books 16",
+      "debit": 4878,
+      "credit": null,
+      "balance": 129201,
+      "page": 3,
+      "dateRaw": "01/10",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-11",
+      "description": "Cedar market 17",
+      "debit": 6612,
+      "credit": null,
+      "balance": 122589,
+      "page": 3,
+      "dateRaw": "01/11",
+      "check": "ok"
+    },
+    {
+      "date": "2027-01-12",
+      "description": "Salary deposit 18",
+      "debit": null,
+      "credit": 30225,
+      "balance": 152814,
+      "page": 3,
+      "dateRaw": "01/12",
+      "check": "ok"
+    }
+  ],
+  "openingBalance": 182735,
+  "closingBalance": 152814,
+  "rowOrder": "chronological",
+  "decimalConvention": "dot",
+  "checkStatus": "passed",
+  "error": null
+}

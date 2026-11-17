@@ -1,0 +1,31 @@
+:root {
+  --paper: #FFFFFF;
+  --mist: #F8FAFC;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --ink: #0F172A;
+  --ink-hover: #1E293B;
+  --ink-soft: #475569;
+  --zap: #FACC15;
+  --zap-deep: #F59E0B;
+  --zap-wash: #FEFCE8;
+  --vault: #10B981;
+  --alert: #DC2626;
+  --type-image: #7C3AED;
+  --type-table: #047857;
+  --type-doc: #2563EB;
+  --type-zip: #B45309;
+  --blush: #F9A8B4;
+  /* Sampled artwork from mascot-parts-source.jpg; 9×9 means, coordinates in scripts/build-mascot.mjs. */
+  --kraft: #E69A26;
+  --kraft-light: #F7C773;
+  --kraft-shade: #BC6B1A;
+  --kraft-flap: #EFAE3D;
+  --kraft-deep: #CB7A1E;
+  --ink-art: #20173C;
+  --vault-art: #39C885;
+  --vault-light-art: #75E09B;
+  --vault-shade-art: #2CA87B;
+  --shadow-art: #DDE4EC;
+  --blush-art: #FF8776;
+}

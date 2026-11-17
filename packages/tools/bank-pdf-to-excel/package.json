@@ -1,0 +1,30 @@
+{
+  "name": "@repo/bank-pdf-to-excel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./manifest": "./src/manifest.ts",
+    "./engine": "./src/engine/index.ts",
+    "./export-setup": "./src/engine/export.ts",
+    "./ui": "./src/ui/Workspace.tsx",
+    ".": "./src/engine/statement/public.ts"
+  },
+  "dependencies": {
+    "@repo/core": "0.1.0",
+    "pdfjs-dist": "6.5.438",
+    "exceljs": "4.4.0"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  },
+  "scripts": {
+    "eval": "node --import tsx scripts/eval.ts",
+    "parse": "node --import tsx scripts/parse.ts",
+    "fixtures": "node fixtures/generate.mjs"
+  }
+}

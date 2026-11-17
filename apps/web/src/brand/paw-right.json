@@ -1,0 +1,72 @@
+{
+  "sizes": [
+    {
+      "width": 76,
+      "height": 72,
+      "webp": "/assets/paw-right-76.webp",
+      "png": "/assets/paw-right-76.png",
+      "avif": "/assets/paw-right-76.avif",
+      "webpSrc": "/assets/paw-right-76.png",
+      "avifSrc": "/assets/paw-right-76.png",
+      "candidates": {
+        "losslessWebp": 4756,
+        "webp82": 2342,
+        "palettePng": 1360,
+        "avif65": 1993
+      }
+    },
+    {
+      "width": 152,
+      "height": 145,
+      "webp": "/assets/paw-right-152.webp",
+      "png": "/assets/paw-right-152.png",
+      "avif": "/assets/paw-right-152.avif",
+      "webpSrc": "/assets/paw-right-152.png",
+      "avifSrc": "/assets/paw-right-152.avif",
+      "candidates": {
+        "losslessWebp": 11990,
+        "webp82": 4380,
+        "palettePng": 3499,
+        "avif65": 3230
+      }
+    }
+  ],
+  "phoneSizes": [
+    {
+      "width": 40,
+      "height": 38,
+      "webp": "/assets/paw-right-40.webp",
+      "png": "/assets/paw-right-40.png",
+      "avif": "/assets/paw-right-40.avif",
+      "webpSrc": "/assets/paw-right-40.png",
+      "avifSrc": "/assets/paw-right-40.png",
+      "candidates": {
+        "losslessWebp": 1774,
+        "webp82": 1306,
+        "palettePng": 684,
+        "avif65": 1332
+      }
+    },
+    {
+      "width": 80,
+      "height": 76,
+      "webp": "/assets/paw-right-80.webp",
+      "png": "/assets/paw-right-80.png",
+      "avif": "/assets/paw-right-80.avif",
+      "webpSrc": "/assets/paw-right-80.png",
+      "avifSrc": "/assets/paw-right-80.png",
+      "candidates": {
+        "losslessWebp": 4984,
+        "webp82": 2448,
+        "palettePng": 1502,
+        "avif65": 2098
+      }
+    }
+  ],
+  "bounds": {
+    "x": 0.10952380952380952,
+    "y": 0.115,
+    "width": 0.7761904761904762,
+    "height": 0.775
+  }
+}

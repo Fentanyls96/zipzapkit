@@ -1,0 +1,82 @@
+{
+  "id": "F-decimal-comma-lastline",
+  "decimalConvention": "comma",
+  "rowOrder": "chronological",
+  "error": null,
+  "accountKind": "deposit",
+  "openingBalance": 154310,
+  "closingBalance": 305887,
+  "checkStatus": "passed",
+  "rows": [
+    {
+      "date": "2026-02-02",
+      "dateRaw": "02.02.26",
+      "description": "Kartenzahlung\nBAECKEREI AM MARKT 1402",
+      "debit": 685,
+      "credit": null,
+      "balance": 153625,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-02-03",
+      "dateRaw": "03.02.26",
+      "description": "Gehalt Februar\nNORDWIND LOGISTIK GMBH",
+      "debit": null,
+      "credit": 285000,
+      "balance": 438625,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-02-05",
+      "dateRaw": "05.02.26",
+      "description": "Dauerauftrag Miete\nHAUSVERWALTUNG LINDE\nREF 2026-02-0115",
+      "debit": 98000,
+      "credit": null,
+      "balance": 340625,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-02-10",
+      "dateRaw": "10.02.26",
+      "description": "Lastschrift\nSTADTWERKE 300.118.22",
+      "debit": 12490,
+      "credit": null,
+      "balance": 328135,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-02-16",
+      "dateRaw": "16.02.26",
+      "description": "Geldautomat 16.02. 14:05",
+      "debit": 20000,
+      "credit": null,
+      "balance": 308135,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-02-20",
+      "dateRaw": "20.02.26",
+      "description": "Gutschrift\nERSTATTUNG 12,50 EUR VERSAND",
+      "debit": null,
+      "credit": 1250,
+      "balance": 309385,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-02-27",
+      "dateRaw": "27.02.26",
+      "description": "Kartenzahlung\nBUCHHANDLUNG SEITENWEISE",
+      "debit": 3498,
+      "credit": null,
+      "balance": 305887,
+      "page": 1,
+      "check": "ok"
+    }
+  ]
+}

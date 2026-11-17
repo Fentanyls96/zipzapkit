@@ -1,0 +1,15 @@
+import { writeFile } from 'node:fs/promises';
+import Papa from 'papaparse';
+import ExcelJS from 'exceljs/dist/exceljs.min.js';
+const save=(name,bytes)=>writeFile(new URL(name,import.meta.url),bytes);
+const textRows=[['zip','phone','id','exponent','date'],['00123','01234567890','1234567890123456','1E5','03/04/05']];
+await save('text-safe.csv',Papa.unparse(textRows,{newline:'\r\n'})+'\r\n');
+await save('hostile.csv',Papa.unparse([['id','note'],['001','line\nwith,;|\ttabs'],['002','say "hello"'],['003','=SUM(A1)']],{newline:'\r\n'})+'\r\n');
+await save('ragged.csv','id,name\r\n001,Ada,extra\r\n');
+await save('bom.csv',new Uint8Array([239,187,191,...new TextEncoder().encode('id,name\r\n001,Café\r\n')]));
+await save('utf16.tsv',new Uint8Array([255,254,...Buffer.from('id\tname\r\n001\tCafé\r\n','utf16le')]));
+await save('legacy.csv',new Uint8Array([...new TextEncoder().encode('id,name\r\n001,Caf'),233,13,10]));
+await save('nested.ndjson','{"id":"001","profile":{"name":"Ada"}}\n{"id":"002","profile":{"name":"Bo"},"late":"yes"}\n');
+const workbook=new ExcelJS.Workbook();workbook.addWorksheet('Text').addRows(textRows);workbook.addWorksheet('Other').addRows([['id','name'],['001','Ada'],['002','Bo']]);
+await save('sheets.xlsx',new Uint8Array(await workbook.xlsx.writeBuffer()));
+await save('expected.json',JSON.stringify({textRows,hostileRows:3,workbookSheets:['Text','Other'],encodings:{'bom.csv':'utf-8','utf16.tsv':'utf-16le','legacy.csv':'windows-1252'}},null,2)+'\n');

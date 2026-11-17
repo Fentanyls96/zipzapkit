@@ -1,0 +1,19 @@
+{
+  "name": "@repo/zip-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./manifest": "./src/manifest.ts",
+    "./engine": "./src/engine/index.ts",
+    "./ui": "./src/ui/Workspace.tsx"
+  },
+  "dependencies": {
+    "@repo/core": "0.1.0",
+    "fflate": "0.8.3"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  }
+}

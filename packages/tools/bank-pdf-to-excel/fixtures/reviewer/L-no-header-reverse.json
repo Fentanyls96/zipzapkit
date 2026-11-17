@@ -1,0 +1,82 @@
+{
+  "id": "L-no-header-reverse",
+  "decimalConvention": "dot",
+  "rowOrder": "reverse",
+  "error": null,
+  "accountKind": "deposit",
+  "openingBalance": null,
+  "closingBalance": null,
+  "checkStatus": "passed",
+  "rows": [
+    {
+      "date": "2026-04-28",
+      "dateRaw": "2026-04-28",
+      "description": "Card payment Cafe De Brug",
+      "debit": 450,
+      "credit": null,
+      "balance": 273438,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-04-22",
+      "dateRaw": "2026-04-22",
+      "description": "Health insurance premium",
+      "debit": 13875,
+      "credit": null,
+      "balance": 273888,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-04-16",
+      "dateRaw": "2026-04-16",
+      "description": "Transfer from J. Voorbeeld",
+      "debit": null,
+      "credit": 4500,
+      "balance": 287763,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-04-11",
+      "dateRaw": "2026-04-11",
+      "description": "Card payment NS Reizigers",
+      "debit": 2380,
+      "credit": null,
+      "balance": 283263,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-04-07",
+      "dateRaw": "2026-04-07",
+      "description": "Card payment Albert Markt 2231",
+      "debit": 6412,
+      "credit": null,
+      "balance": 285643,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-04-03",
+      "dateRaw": "2026-04-03",
+      "description": "Rent April Hofstraat 12",
+      "debit": 115000,
+      "credit": null,
+      "balance": 292055,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-04-02",
+      "dateRaw": "2026-04-02",
+      "description": "Salary Tidewater Analytics BV",
+      "debit": null,
+      "credit": 320000,
+      "balance": 407055,
+      "page": 1,
+      "check": "unchecked"
+    }
+  ]
+}

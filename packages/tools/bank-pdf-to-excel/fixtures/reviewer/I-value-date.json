@@ -1,0 +1,96 @@
+{
+  "id": "I-value-date",
+  "decimalConvention": "dot",
+  "rowOrder": "chronological",
+  "error": null,
+  "accountKind": "deposit",
+  "openingBalance": 208834,
+  "closingBalance": 466824,
+  "checkStatus": "passed",
+  "rows": [
+    {
+      "date": "2026-03-02",
+      "dateRaw": "02/03/2026",
+      "secondaryDate": "2026-03-02",
+      "secondaryDateRaw": "02/03/2026",
+      "description": "INWARD TRANSFER\nKESTREL CONSULTING PTY",
+      "debit": null,
+      "credit": 412000,
+      "balance": 620834,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-03-03",
+      "dateRaw": "03/03/2026",
+      "secondaryDate": "2026-03-02",
+      "secondaryDateRaw": "02/03/2026",
+      "description": "EFTPOS HARBOURSIDE MARKET",
+      "debit": 6480,
+      "credit": null,
+      "balance": 614354,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-03-06",
+      "dateRaw": "06/03/2026",
+      "secondaryDate": "2026-03-06",
+      "secondaryDateRaw": "06/03/2026",
+      "description": "DIRECT DEBIT\nCOASTAL POWER 0033118",
+      "debit": 18722,
+      "credit": null,
+      "balance": 595632,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-03-10",
+      "dateRaw": "10/03/2026",
+      "secondaryDate": "2026-03-09",
+      "secondaryDateRaw": "09/03/2026",
+      "description": "ATM WITHDRAWAL 44 QUAY ST",
+      "debit": 30000,
+      "credit": null,
+      "balance": 565632,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-03-13",
+      "dateRaw": "13/03/2026",
+      "secondaryDate": "2026-03-13",
+      "secondaryDateRaw": "13/03/2026",
+      "description": "OSKO PAYMENT TO R EXAMPLE\nSHARED RENT",
+      "debit": 95000,
+      "credit": null,
+      "balance": 470632,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-03-20",
+      "dateRaw": "20/03/2026",
+      "secondaryDate": "2026-03-20",
+      "secondaryDateRaw": "20/03/2026",
+      "description": "INTEREST CREDIT",
+      "debit": null,
+      "credit": 187,
+      "balance": 470819,
+      "page": 1,
+      "check": "ok"
+    },
+    {
+      "date": "2026-03-27",
+      "dateRaw": "27/03/2026",
+      "secondaryDate": "2026-03-26",
+      "secondaryDateRaw": "26/03/2026",
+      "description": "EFTPOS LANTERN BOOKS",
+      "debit": 3995,
+      "credit": null,
+      "balance": 466824,
+      "page": 1,
+      "check": "ok"
+    }
+  ]
+}

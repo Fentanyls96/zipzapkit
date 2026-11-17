@@ -1,0 +1,16 @@
+/* Forced layouts use the production artwork and geometry in the review sheet. */
+.box-scene[data-frozen] , .box-scene[data-frozen] * { animation: none !important; transition: none !important; }
+.scene-review-heading { padding-block: 32px; }
+.scene-review { display: grid; gap: 24px; padding-bottom: 32px; }
+.scene-review>.button { justify-self: start; }
+.scene-review-row { display: flex; gap: 24px; overflow-x: auto; padding-block: 16px 24px; }
+.scene-review-cell { flex: none; }
+.scene-review-cell h3 { margin-bottom: 16px; }
+.review-desktop { width: 752px; }
+.review-phone { width: 375px; }
+.scene-review-viewport { padding-inline: 16px; }
+.review-phone .workspace-heading { gap: 12px; flex-wrap: nowrap; }
+.review-phone .workspace-status { font-size: 1.25rem; }
+
+.review-desktop .workspace-heading { gap: 16px; flex-wrap: wrap; }
+.review-desktop .workspace-status { font-size: 2rem; }

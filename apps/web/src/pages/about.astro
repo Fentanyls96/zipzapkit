@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Mascot from '../components/Mascot';
+import { site } from '../site.config';
+import { discovery as d } from '../messages/discovery/en';
+import { legalPages } from '../messages/legal/en';
+---
+<Layout staticPage preloadMascot="full" title={d.about} description={d.aboutDescription.replace('{name}', site.name)}>
+  <article class="about-page">
+    <header><Mascot className="about-mascot" /><h1>{d.aboutTitle}</h1><p>{d.aboutIntro}</p></header>
+    <section><h2>{d.howLocal}</h2><p>{d.localExplanation}</p></section>
+    <section><h2>{d.yourFiles}</h2><p>{d.yourFilesBody}</p></section>
+    <section><h2>{d.operator}</h2><p>{site.operator}</p></section>
+    <section><h2>{d.contact}</h2><p>{d.contactBody}</p><p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p></section>
+    <section><h2>{d.legal}</h2><ul>{Object.values(legalPages).map(page => <li><a href={`/${page.slug}/`}>{page.title}</a></li>)}</ul></section>
+  </article>
+</Layout>
+<style>
+  .about-page { max-width: 680px; padding-block: 64px; margin-inline: auto; overflow-wrap: anywhere; }
+  header, section { display: grid; gap: 16px; }
+  section { margin-top: 40px; }
+  a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:active { opacity: .75; }
+  @media (max-width: 640px) { .about-page { padding-block: 40px; } }
+</style>

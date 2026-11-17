@@ -1,0 +1,10 @@
+{
+  "id": "no-table",
+  "rows": [],
+  "openingBalance": 182735,
+  "closingBalance": 182735,
+  "rowOrder": "chronological",
+  "decimalConvention": "dot",
+  "checkStatus": "passed",
+  "error": "no-table-found"
+}

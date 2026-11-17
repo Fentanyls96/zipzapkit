@@ -1,0 +1,36 @@
+import { droppedFiles } from '../dropped-files';
+import { useEffect, useId, type ReactNode, type RefObject } from 'react';
+import type { SceneGeometry } from '../scene-geometry';
+import BoxScene, { type KitState } from './BoxScene';
+import { messages as m } from '../messages/en';
+
+export function usePageDrop(enabled: boolean, onFiles: (files: File[]) => void, onOver: (over: boolean) => void) {
+  useEffect(() => {
+    if (!enabled) return;
+    const over = (event: DragEvent) => { if (!event.defaultPrevented && event.dataTransfer?.types.includes('Files')) { event.preventDefault(); onOver(true); } };
+    const leave = (event: DragEvent) => { if (!event.relatedTarget) onOver(false); };
+    const drop = (event: DragEvent) => { if (!event.defaultPrevented && event.dataTransfer && (event.dataTransfer.files.length || [...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory))) { event.preventDefault(); onOver(false); if ([...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory)) void droppedFiles(event.dataTransfer).then(onFiles,()=>onFiles([])); else onFiles([...event.dataTransfer.files]); } };
+    document.addEventListener('dragover', over); document.addEventListener('dragleave', leave); document.addEventListener('drop', drop);
+    return () => { document.removeEventListener('dragover', over); document.removeEventListener('dragleave', leave); document.removeEventListener('drop', drop); };
+  }, [enabled, onFiles, onOver]);
+}
+export default function FileBox({ state, idle, hint, disabled, inputRef, multiple, accept, geometry, frozen, label, bubble, chips, onFiles, onOver, children }: {
+  state: KitState; idle: string; hint?: string | undefined; disabled: boolean; inputRef: RefObject<HTMLInputElement | null>; multiple?: boolean; accept?: string | undefined; geometry?: SceneGeometry | undefined; frozen?: boolean | undefined; label?: ReactNode; bubble?: string | undefined; chips?: readonly string[] | undefined;
+  onFiles: (files: File[], source: 'picker' | 'drop') => void; onOver: (over: boolean) => void; children?: ReactNode;
+}) {
+  const id = useId();
+  const choose = () => { if (!disabled) inputRef.current?.click(); };
+  return <section className="box-target" data-action-picker-slot data-testid="box-drop-target" role="region" aria-label={idle} aria-describedby={`${id}-privacy${hint ? ` ${id}-hint` : ''}`} aria-busy={disabled} aria-disabled={disabled} tabIndex={0}
+    onClick={event => { if (!(event.target as Element).closest('button,input,a')) choose(); }}
+    onKeyDown={event => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); choose(); } }}
+    onDragOver={event => { event.preventDefault(); onOver(true); }}
+    onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onOver(false); }}
+    onDrop={event => { event.preventDefault(); onOver(false); if ([...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory)) void droppedFiles(event.dataTransfer).then(files=>onFiles(files,'drop'),()=>onFiles([],'drop')); else onFiles([...event.dataTransfer.files],'drop'); }}>
+    <BoxScene state={state} idle={idle} geometry={geometry} frozen={frozen} bubble={bubble} plain={!!label}>
+      {label ?? <><div className="label-actions"><button type="button" disabled={disabled} onClick={choose}>{m.choose}</button>{children}</div>
+      {hint && <p className="label-hint" id={`${id}-hint`}>{hint}</p>}{chips && <ul className="format-chips" aria-label={m.formats}>{chips.map(chip => <li key={chip}>{chip}</li>)}</ul>}</>}
+      <input className="sr-only" tabIndex={-1} ref={inputRef} id={`${id}-file`} type="file" data-testid="file-input" aria-label={m.inputLabel} multiple={multiple} accept={accept} disabled={disabled} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.currentTarget.click(); } }} onChange={event => onFiles([...event.target.files ?? []], 'picker')} />
+    </BoxScene>
+    <span id={`${id}-privacy`} className="sr-only">{m.privacyTag}</span>
+  </section>;
+}

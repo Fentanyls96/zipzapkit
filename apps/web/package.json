@@ -1,0 +1,35 @@
+{
+  "name": "@repo/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "node --import tsx ../../scripts/generate-icons.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "dependencies": {
+    "@repo/core": "0.1.0",
+    "@repo/license": "0.1.0",
+    "@repo/gateway": "0.1.0",
+    "@repo/bank-pdf-to-excel": "0.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@repo/image-convert": "0.1.0",
+    "@repo/pdf-kit": "0.1.0",
+    "@repo/sheet-kit": "0.1.0",
+    "@repo/zip-kit": "0.1.0",
+    "@repo/doc-text": "0.1.0",
+    "@repo/file-hash": "0.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "astro": "7.4.12",
+    "@astrojs/react": "7.1.9",
+    "oxc-transform-react": "0.156.0"
+  }
+}

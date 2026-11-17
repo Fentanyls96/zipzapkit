@@ -1,0 +1,26 @@
+{
+  "name": "@repo/pdf-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./manifest": "./src/manifest.ts",
+    "./engine": "./src/engine/index.ts",
+    "./ui": "./src/ui/Workspace.tsx"
+  },
+  "dependencies": {
+    "@fontsource/arimo": "5.3.0",
+    "@repo/core": "0.1.0",
+    "fflate": "0.8.3",
+    "pdfjs-dist": "6.5.438",
+    "@cantoo/pdf-lib": "2.11.1",
+    "@cantoo/fontkit": "2.0.12"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}

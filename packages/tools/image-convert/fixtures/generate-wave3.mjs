@@ -1,0 +1,2 @@
+import {writeFile} from 'node:fs/promises';
+await writeFile(new URL('hostile.svg',import.meta.url),'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" onload="alert(1)"><script>alert(1)</script><image href="https://example.invalid/pixel.png"/><use href="https://example.invalid/shape.svg#s"/><style>@import "https://example.invalid/style.css";</style><rect width="40" height="20" fill="red"/><foreignObject><iframe src="https://example.invalid"/></foreignObject></svg>');

@@ -1,0 +1,30 @@
+---
+import Layout from './Layout.astro';
+import { messages as m } from '../messages/en';
+import type { LegalPage } from '../messages/legal/en';
+interface Props { page: LegalPage }
+const { page } = Astro.props;
+---
+<Layout staticPage title={page.title} description={page.description}>
+  <article class="legal-page" aria-labelledby="legal-title">
+    <header>
+      <h1 id="legal-title">{page.title}</h1>
+      <p class="muted">{m.lastUpdated}: <time datetime={page.lastUpdated}>{page.lastUpdated}</time></p>
+      <p>{page.introduction}</p>
+    </header>
+    {page.sections.map(section => <section aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
+      {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      {section.links?.map(link => <p><a href={link.href}>{link.label}</a></p>)}
+    </section>)}
+  </article>
+</Layout>
+<style>
+  .legal-page { max-width: 680px; margin-inline: auto; padding-block: 64px; overflow-wrap: anywhere; }
+  .legal-page header, .legal-page section { display: grid; gap: 16px; }
+  .legal-page section { margin-top: 40px; }
+  .legal-page a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .legal-page a:hover { text-decoration-thickness: 2px; }
+  .legal-page a:active { opacity: .75; }
+  @media (max-width: 640px) { .legal-page { padding-block: 40px; } }
+</style>

@@ -1,0 +1,111 @@
+{
+  "id": "B-sections",
+  "decimalConvention": "dot",
+  "rowOrder": "chronological",
+  "error": null,
+  "openingBalance": 210433,
+  "closingBalance": null,
+  "checkStatus": "totals-verified",
+  "rows": [
+    {
+      "date": "2026-02-03",
+      "dateRaw": "02/03/26",
+      "description": "Payroll Northwind Trading DES:DIRECT DEP ID:771",
+      "debit": null,
+      "credit": 184500,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-14",
+      "dateRaw": "02/14/26",
+      "description": "Mobile Deposit Ref 00412",
+      "debit": null,
+      "credit": 32000,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-17",
+      "dateRaw": "02/17/26",
+      "description": "Payroll Northwind Trading DES:DIRECT DEP ID:771",
+      "debit": null,
+      "credit": 184500,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-25",
+      "dateRaw": "02/25/26",
+      "description": "Refund Cedar Outfitters 02/24",
+      "debit": null,
+      "credit": 4599,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-02",
+      "dateRaw": "02/02/26",
+      "description": "CHECKCARD 0201 Lakeside Cafe Madison WI 2443",
+      "debit": 1875,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-04",
+      "dateRaw": "02/04/26",
+      "description": "Rent Maple Court Apts DES:WEB PMT ID:55120",
+      "debit": 135000,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-09",
+      "dateRaw": "02/09/26",
+      "description": "CHECKCARD 0208 Transit Authority 5521",
+      "debit": 6000,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-11",
+      "dateRaw": "02/11/26",
+      "description": "Electric Coop DES:BILLPAY ID:8834410",
+      "debit": 9342,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-19",
+      "dateRaw": "02/19/26",
+      "description": "ATM 02/19 #000881 WITHDRWL 14 State St Madison WI",
+      "debit": 8000,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    },
+    {
+      "date": "2026-02-23",
+      "dateRaw": "02/23/26",
+      "description": "CHECKCARD 0222 Bookshop On Third 9917",
+      "debit": 3210,
+      "credit": null,
+      "balance": null,
+      "page": 1,
+      "check": "unchecked"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "license-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-15",
+  "workers_dev": false,
+  "vars": {
+    "SITE_ORIGIN": "https://replace-with-site.example.invalid",
+    "PAYMENT_PROVIDER": "fake",
+    "LICENSE_PUBLIC_KEY": "REPLACE_WITH_BASE64URL_SPKI_PUBLIC_KEY"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "replace-with-license-database",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations"
+  }],
+  "unsafe": {
+    "bindings": [
+      { "name": "CHECKOUT_RATE_LIMIT", "type": "ratelimit", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+      { "name": "REDEEM_RATE_LIMIT", "type": "ratelimit", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
+    ]
+  }
+  // Owner-set Worker secrets (never put values here):
+  // LICENSE_PRIVATE_KEY, FAKE_WEBHOOK_SECRET, TURNSTILE_SECRET_KEY, RATE_LIMIT_SECRET.
+}

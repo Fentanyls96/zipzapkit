@@ -1,0 +1,5 @@
+id,note
+001,"line
+with,;|	tabs"
+002,"say ""hello"""
+003,=SUM(A1)

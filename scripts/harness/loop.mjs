@@ -5,10 +5,12 @@
 //   node scripts/harness/loop.mjs auto [--max 1]         run the next ready tasks by priority
 //   node scripts/harness/loop.mjs accept <id>            merge a verified branch into main and mark the task done
 //   node scripts/harness/loop.mjs preview                deploy the verified main build to the preview address
+//   node scripts/harness/loop.mjs release --owner-confirmed   deploy the verified main build to production (the owner says so each time)
 // The Planner writes harness/backlog.json. The Executor works on branch harness/<id>. The Verifier is scripts/harness/verify.mjs.
-// Nothing here ever deploys to production.
+// Production is deployed only by `release`, and only when the owner has confirmed that release in words.
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -109,4 +111,33 @@ else if (command === 'auto') {
   const folder = join(tmpdir(), `zipzap-preview-${stamp()}`); mkdirSync(folder, { recursive: true }); cpSync('dist', join(folder, 'site'), { recursive: true });
   const deploy = sh('npx', ['--yes', 'wrangler@4.162.0', 'pages', 'deploy', 'site', '--project-name', 'zipzap', '--branch', 'redesign', '--commit-dirty=true'], { cwd: folder, stdio: ['ignore', 'inherit', 'inherit'] });
   rmSync(folder, { recursive: true, force: true }); process.exit(deploy.status ?? 1);
-} else { console.log('Commands: status | brief <id> | run <id> | auto | accept <id> | preview'); process.exit(command ? 1 : 0); }
+} else if (command === 'release') {
+  // Production. The owner confirms each release; the flag records that the person running this has that confirmation.
+  if (!rest.includes('--owner-confirmed')) throw new Error('Production needs the owner\'s confirmation for this release. Pass --owner-confirmed only when you have it.');
+  if (git('status', '--porcelain')) throw new Error('Working tree is not clean.');
+  if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'main') throw new Error('Release from main.');
+  const out = join(runsDir, 'verify-release.json'), head = git('rev-parse', 'HEAD'), check = sh('node', ['scripts/harness/verify.mjs', '--out', out], { stdio: ['ignore', 'inherit', 'inherit'] });
+  const result = JSON.parse(readFileSync(out, 'utf8')); if (check.status !== 0 || !result.ok || result.commit !== head || result.dirty) throw new Error('Not releasing: verification did not pass for this commit.');
+  const folder = join(tmpdir(), `zipzap-release-${stamp()}`), site = join(folder, 'site'); mkdirSync(folder, { recursive: true }); cpSync('dist', site, { recursive: true });
+  // While the new version spreads, some visitors still get the previous pages. Those pages ask for the previous
+  // hashed scripts, so the files of the last two releases ride along. Hashed names never collide with new ones.
+  const archive = join(runsDir, 'released-assets'), kept = existsSync(archive) ? readdirSync(archive).sort().slice(-2) : []; let carried = 0;
+  for (const release of kept) for (const name of readdirSync(join(archive, release))) { const target = join(site, '_astro', name); if (!existsSync(target)) { cpSync(join(archive, release, name), target); carried++; } }
+  console.log(`Carrying ${carried} script and style files from the last ${kept.length} release(s).`);
+  const deploy = sh('npx', ['--yes', 'wrangler@4.162.0', 'pages', 'deploy', 'site', '--project-name', 'zipzap', '--branch', 'main', '--commit-dirty=true'], { cwd: folder, stdio: ['ignore', 'inherit', 'inherit'] });
+  rmSync(folder, { recursive: true, force: true }); if (deploy.status !== 0) process.exit(deploy.status ?? 1);
+  // Archive this release's own files for the next two releases, and drop older archives.
+  const mine = join(archive, `${stamp()}-${head.slice(0, 7)}`); mkdirSync(mine, { recursive: true }); cpSync('dist/_astro', mine, { recursive: true });
+  for (const old of readdirSync(archive).sort().slice(0, -2)) rmSync(join(archive, old), { recursive: true, force: true });
+  // Wait until the live home page is this build on eight requests in a row, so checks are not run against a mix.
+  const want = createHash('sha256').update(readFileSync('dist/index.html')).digest('hex'), url = (process.env.RELEASE_URL ?? 'https://zipzapkit.com') + '/';
+  let streak = 0; const started = Date.now();
+  while (streak < 8 && Date.now() - started < 300_000) {
+    const body = await fetch(`${url}?release=${Date.now()}`, { cache: 'no-store' }).then(response => response.arrayBuffer(), () => new ArrayBuffer(0));
+    streak = createHash('sha256').update(new Uint8Array(body)).digest('hex') === want ? streak + 1 : 0;
+    if (streak < 8) await new Promise(done => setTimeout(done, 3000));
+  }
+  git('tag', '-f', `production-${new Date().toISOString().slice(0, 10)}-${head.slice(0, 7)}`);
+  console.log(streak >= 8 ? `Released ${head.slice(0, 7)}: the live home page is this build on 8 requests in a row (${Math.round((Date.now() - started) / 1000)} s).` : 'Deployed, but the live site had not fully switched after 5 minutes. Check before testing.');
+  process.exit(streak >= 8 ? 0 : 2);
+} else { console.log('Commands: status | brief <id> | run <id> | auto | accept <id> | preview | release --owner-confirmed'); process.exit(command ? 1 : 0); }

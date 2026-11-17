@@ -52,5 +52,11 @@
     "what": "The planner wrote guide text that broke the project's own rules (a heading over six words, an FAQ answer over two sentences) and forbade the executor from changing it; two rounds were lost. Planner-written content must pass the voice checks before it enters a task.",
     "foundBy": "loop task guides-pages",
     "nowCaughtBy": "scripts/check-guides.mjs and tests/guides.test.ts"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "For a minute or two after a production deploy, some visitors got the previous page while its hashed script was no longer served, so the tool failed to load. Checks run right after a deploy also saw a mix of versions.",
+    "foundBy": "reviewer, live check during a release",
+    "nowCaughtBy": "loop release: carries the last two releases' hashed files and waits for eight consecutive responses of the new build"
   }
 ]

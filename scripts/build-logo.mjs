@@ -1,7 +1,9 @@
-// Development-only: turns the owner's logo artwork (docs/design/logo-source.jpg) into the header logo and the icon badge.
+// Development-only: turns the owner's logo artwork (docs/design/logo-source-v2.webp, chosen 2026-11-17) into the header
+// logo (mark and name) and the icon badge (mark alone). The artwork is used as drawn; nothing is redrawn.
+// The earlier kitten logo is kept at docs/design/logo-source.jpg.
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
-const source = 'docs/design/logo-source.jpg';
+const source = 'docs/design/logo-source-v2.webp';
 const { data, info } = await sharp(source).rotate().toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width, height } = info, at = p => p * 3;
 // Paper colour: the median of the border pixels.
@@ -9,9 +11,13 @@ const border = [[], [], []];
 for (let x = 0; x < width; x++) for (const y of [0, height - 1]) for (let c = 0; c < 3; c++) border[c].push(data[at(y * width + x) + c]);
 const paper = border.map(values => values.sort((a, b) => a - b)[values.length >> 1]);
 const distance = p => Math.max(Math.abs(data[at(p)] - paper[0]), Math.abs(data[at(p) + 1] - paper[1]), Math.abs(data[at(p) + 2] - paper[2]));
-const near = 13, removed = new Uint8Array(width * height), queue = new Int32Array(width * height);
+const near = 16, removed = new Uint8Array(width * height), queue = new Int32Array(width * height);
 let head = 0, tail = 0;
 const push = p => { if (!removed[p] && distance(p) <= near) { removed[p] = 1; queue[tail++] = p; } };
+// Two parts of the picture are not part of the logo: the line of small text under the name (the site sets that line
+// as real text beside the logo) and the generator's stamp in the bottom-right corner. Both are treated as paper.
+const blank = (x0, y0, x1, y1) => { for (let y = Math.round(y0 * height); y < Math.round(y1 * height); y++) for (let x = Math.round(x0 * width); x < Math.round(x1 * width); x++) removed[y * width + x] = 1; };
+blank(.39, .565, 1, .63); blank(.78, .9, 1, 1);
 for (let x = 0; x < width; x++) { push(x); push((height - 1) * width + x); }
 for (let y = 0; y < height; y++) { push(y * width); push(y * width + width - 1); }
 while (head < tail) { const p = queue[head++], x = p % width; if (x > 0) push(p - 1); if (x < width - 1) push(p + 1); if (p >= width) push(p - width); if (p < width * (height - 1)) push(p + width); }

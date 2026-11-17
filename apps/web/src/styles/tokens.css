@@ -1,14 +1,14 @@
 :root {
   --paper: #FFFFFF;
-  --mist: #F8FAFC;
-  --line: #E2E8F0;
-  --line-strong: #CBD5E1;
-  --ink: #0F172A;
-  --ink-hover: #1E293B;
-  --ink-soft: #475569;
-  --zap: #FACC15;
-  --zap-deep: #F59E0B;
-  --zap-wash: #FEFCE8;
+  --mist: #F8F7FC;
+  --line: #E6E3F1;
+  --line-strong: #CFCAE3;
+  --ink: #1F1B4D;
+  --ink-hover: #2B2777;
+  --ink-soft: #55507A;
+  --zap: #6D4BC3;
+  --zap-deep: #5A3BB0;
+  --zap-wash: #F8F6FF;
   --vault: #10B981;
   --alert: #DC2626;
   --type-image: #7C3AED;

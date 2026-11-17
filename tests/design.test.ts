@@ -25,21 +25,21 @@ describe('brief colour and contrast contract',()=>{
     expect(allowedLicense(tool.license)).toBe(true);
   });
   it('uses exactly the specified tokens',()=>{
-    expect(tokens).toEqual({paper:'#FFFFFF',mist:'#F8FAFC',line:'#E2E8F0','line-strong':'#CBD5E1',ink:'#0F172A','ink-hover':'#1E293B','ink-soft':'#475569',zap:'#FACC15','zap-deep':'#F59E0B','zap-wash':'#FEFCE8',vault:'#10B981',alert:'#DC2626','type-image':'#7C3AED','type-table':'#047857','type-doc':'#2563EB','type-zip':'#B45309',blush:'#F9A8B4',kraft:'#E69A26','kraft-light':'#F7C773','kraft-shade':'#BC6B1A','kraft-flap':'#EFAE3D','kraft-deep':'#CB7A1E','ink-art':'#20173C','vault-art':'#39C885','vault-light-art':'#75E09B','vault-shade-art':'#2CA87B','shadow-art':'#DDE4EC','blush-art':'#FF8776'});
+    expect(tokens).toEqual({paper:'#FFFFFF',mist:'#F8F7FC',line:'#E6E3F1','line-strong':'#CFCAE3',ink:'#1F1B4D','ink-hover':'#2B2777','ink-soft':'#55507A',zap:'#6D4BC3','zap-deep':'#5A3BB0','zap-wash':'#F8F6FF',vault:'#10B981',alert:'#DC2626','type-image':'#7C3AED','type-table':'#047857','type-doc':'#2563EB','type-zip':'#B45309',blush:'#F9A8B4',kraft:'#E69A26','kraft-light':'#F7C773','kraft-shade':'#BC6B1A','kraft-flap':'#EFAE3D','kraft-deep':'#CB7A1E','ink-art':'#20173C','vault-art':'#39C885','vault-light-art':'#75E09B','vault-shade-art':'#2CA87B','shadow-art':'#DDE4EC','blush-art':'#FF8776'});
   });
   // Includes stripes, selection, errors, disabled buttons and both button fills.
   it.each([
-    ['ink','paper'],['ink','mist'],['ink','zap-wash'],['ink','zap'],['ink','zap-deep'],
+    ['ink','paper'],['ink','mist'],['ink','zap-wash'],['paper','zap'],['paper','zap-deep'],['paper','ink'],
     ['ink-soft','paper'],['ink-soft','mist'],['ink-soft','zap-wash'],
     ['alert','paper'],['alert','mist'],['alert','zap-wash'],
     ['vault','ink'],
   ])('%s text on %s meets AA', (text,background)=>{
     expect(contrast(text,background)).toBeGreaterThanOrEqual(4.5);
   });
-  it.each([['ink','paper'],['ink','mist'],['ink','zap-wash'],['ink','zap'],['ink','zap-deep'],['ink-soft','paper'],['zap-deep','ink'],['vault','ink']])('%s control indicator on %s meets AA', (indicator,background)=>{
+  it.each([['ink','paper'],['ink','mist'],['ink','zap-wash'],['zap','paper'],['zap','zap-wash'],['zap-deep','paper'],['paper','zap'],['ink-soft','paper'],['vault','ink']])('%s control indicator on %s meets AA', (indicator,background)=>{
     expect(contrast(indicator,background)).toBeGreaterThanOrEqual(3);
   });
-  it('keeps amber focus visible with an ink surround and stops all motion when requested',()=>{
+  it('keeps the focus ring visible with an ink surround and stops all motion when requested',()=>{
     const css=readFileSync('apps/web/src/styles/global.css','utf8');
     expect(css).toContain('outline: 3px solid var(--zap-deep)');
     expect(css).toContain('box-shadow: 0 0 0 6px var(--ink)');

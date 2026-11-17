@@ -42,7 +42,7 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
     <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png" /><link rel="icon" href="/icon-16.png" sizes="16x16" type="image/png" /><link rel="apple-touch-icon" href="/icon-180.png" /><link rel="manifest" href="/site.webmanifest" /><script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} /><slot name="head" /></head>
   <body>
     <a href="#main" class="skip" data-testid="skip-content">{m.skip}</a>
-    <header class="site-header"><div class="header-inner"><a class="brand" href="/" data-testid="brand-home" aria-label={`${site.name} ${m.home}`}><img class="brand-logo" src={logo.sizes[0]!.png} srcset={logo.sizes.map((size, index) => `${size.webp} ${index + 1}x`).join(', ')} width={logo.sizes[0]!.width} height={logo.sizes[0]!.height} alt="" decoding="async" /></a><nav class="header-nav" aria-label={m.nav}><ToolsMenu /></nav></div></header>
+    <header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href="/" data-testid="brand-home" aria-label={`${site.name} ${m.home}`}><img class="brand-logo" src={logo.sizes[0]!.png} srcset={logo.sizes.map((size, index) => `${size.webp} ${index + 1}x`).join(', ')} width={logo.sizes[0]!.width} height={logo.sizes[0]!.height} alt="" decoding="async" /></a><span class="brand-tagline">{site.tagline}</span></div><nav class="header-nav" aria-label={m.nav}><ToolsMenu /></nav></div></header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <p>{m.footer}</p>

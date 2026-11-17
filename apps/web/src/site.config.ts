@@ -1,5 +1,7 @@
 export const site = {
   name: 'ZipZapKit',
+  // The line beside the name (owner's choice, 2026-11-17).
+  tagline: 'Files stay with you.',
   operator: 'ZipZapKit, operated by an independent developer',
   supportEmail: 'support@zipzapkit.com',
   legal: { refundDays: 14 },

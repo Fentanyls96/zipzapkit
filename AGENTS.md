@@ -59,8 +59,9 @@ scripts/                       repo checks (license audit, benchmarks)
     browser-automation tools against the user's applications). Browser
     verification is done by the reviewer.
 14. Design and wording follow `docs/design/brief.md`. Do not change colours,
-    type, layout or voice beyond it. Preserve the owner's illustration in
-    `docs/design/mascot-source.jpeg`; regenerate its cut-outs with `npm run build:mascot`.
+    type, layout or voice beyond it. The logo is the owner's artwork in
+    `docs/design/logo-source-v2.webp`, used as drawn: never redraw or recolour it;
+    regenerate its cut-outs with `node --import tsx scripts/build-logo.mjs`.
 15. Fonts may also be under OFL-1.1.
 16. This is a private product. Do not add a license file or mark packages as
     open source.

@@ -72,13 +72,13 @@ answers: two sentences at most.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--paper` | `#FFFFFF` | page, cards |
-| `--mist` | `#F8FAFC` | dropzone, table stripes, secondary blocks |
-| `--line` | `#E2E8F0` | hairlines, borders |
-| `--ink` | `#0F172A` | text, outlines, primary button text |
-| `--ink-soft` | `#475569` | secondary text (never lighter than this for text) |
-| `--zap` | `#FACC15` | primary button fill, kitten bolt, active state |
-| `--zap-deep` | `#F59E0B` | primary button hover, focus ring |
-| `--zap-wash` | `#FEFCE8` | dropzone while a file is dragged over |
+| `--mist` | `#F8F7FC` | dropzone, table stripes, secondary blocks |
+| `--line` | `#E6E3F1` | hairlines, borders |
+| `--ink` | `#1F1B4D` | text, outlines, primary button text |
+| `--ink-soft` | `#55507A` | secondary text (never lighter than this for text) |
+| `--zap` | `#6D4BC3` | primary button fill, kitten bolt, active state |
+| `--zap-deep` | `#5A3BB0` | primary button hover, focus ring |
+| `--zap-wash` | `#F8F6FF` | dropzone while a file is dragged over |
 | `--vault` | `#10B981` | privacy chip dot, lock, success tick |
 | `--alert` | `#DC2626` | rows that need a look, errors |
 | `--blush` | `#F9A8B4` | inner ears in the small kitten mark only |
@@ -319,10 +319,10 @@ large kitten and kraft box less trustworthy for a file tool and approved this
 direction from mock-ups.
 
 - **Drop box.** A plain, regular rectangle: white, 2px dashed `--line-strong`
-  (`#CBD5E1`), 20px radius, as wide as the content column (up to 1040px), at
+  (`#CFCAE3`), 20px radius, as wide as the content column (up to 1040px), at
   least 392px tall on desktop and 320px on phones. No kraft, flaps, tape,
   rotation or perspective. Centre stack: yellow bolt, "Drop a file here", "or",
-  primary button (ink fill `--ink`, hover `--ink-hover` `#1E293B`, white text,
+  primary button (ink fill `--ink`, hover `--ink-hover` `#2B2777`, white text,
   52px tall), a row of file-type chips. Bottom-left: green lock and
   "Processed on this device. Nothing is uploaded."
 - **States on the box edge.** Drag over: solid `--zap-deep` edge and
@@ -399,3 +399,23 @@ give files back, once files are in. The statement tool keeps its table view.
   that run measured it.
 - No new colours, no shadows, no gradients in the interface. The yellow bolt appears only as the status mark.
 - At 375px wide nothing scrolls sideways and every control is at least 40px tall.
+
+---
+
+## Logo and palette (owner decision, 2026-11-17)
+
+This section replaces what earlier sections say about the kitten logo, the yellow bolt and the green lock.
+
+- **Logo.** The owner's artwork in `docs/design/logo-source-v2.webp`: a dark file with a band, a pink Z and a shield
+  with a lock, beside the name "ZipZapKit". It is used as drawn. `scripts/build-logo.mjs` cuts the mark and the name
+  out of it for the header and cuts the mark alone for the icons; nothing is redrawn. The line under the name in the
+  artwork is not used as a picture: the site sets "Files stay with you." as real text beside the logo on screens wider
+  than 640px.
+- **Palette.** White first. The page is paper; text and the primary button are `--ink` (a deep indigo). One accent,
+  `--zap` (purple, the token keeps its old name), marks what is chosen, the focus ring, the status bolt and the lock
+  line. `--zap-wash` is the tint behind a chosen option and a file being dragged over. Pink appears only inside the
+  logo. Green (`--vault`) means done or correct and nothing else. Red (`--alert`) means a row or file needs a look.
+- Text on the accent is paper, never ink. No gradients or shadows in the interface; the logo's own shading is part of
+  the artwork.
+- The earlier kitten artwork stays in the repository (`docs/design/logo-source.jpg`, `docs/design/mascot-source.jpeg`)
+  and is not shown on the site.

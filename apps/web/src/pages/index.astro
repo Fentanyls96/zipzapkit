@@ -11,5 +11,26 @@ import ToolDirectory from '../components/ToolDirectory.astro';
     <div class="hero index-hero"><h1 id="home-title">{m.homeTitle}</h1><p class="tagline">{m.homeDescription}</p></div>
     <div class="workspace-wrap"><HomeDropzone client:load manifests={toolCatalog.map(entry => homeTool(entry.manifest))} /></div>
   </section>
-  <section class="tool-directory" id="tools"><h2>{m.inTheBox}</h2><ToolDirectory manifests={toolCatalog.map(entry => entry.manifest)} /></section>
+  <section class="tool-directory" id="tools"><h2>{m.inTheBox}</h2>
+    <label class="tool-search"><span class="sr-only">{m.searchTools}</span><input type="search" id="tool-search" placeholder={m.searchTools} autocomplete="off" /></label>
+    <p class="search-empty" id="tool-search-empty" role="status" hidden>{m.searchEmpty}</p>
+    <ToolDirectory manifests={toolCatalog.map(entry => entry.manifest)} /></section>
 </Layout>
+
+<script>
+  // Filters the tool list as you type. Matching actions are shown on their own; a tool that matches only by its
+  // own name or line keeps all its actions.
+  const input = document.querySelector<HTMLInputElement>('#tool-search'), empty = document.querySelector<HTMLElement>('#tool-search-empty');
+  const tools = [...document.querySelectorAll<HTMLElement>('.tool-directory .directory-tool')];
+  input?.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean), has = (text: string) => words.every(word => text.includes(word));
+    let shown = 0;
+    for (const tool of tools) {
+      const own = `${tool.querySelector('.tool-name')?.textContent ?? ''} ${tool.querySelector(':scope > p')?.textContent ?? ''}`.toLowerCase(), items = [...tool.querySelectorAll<HTMLElement>('.directory-presets li')];
+      const hits = items.map(item => has((item.textContent ?? '').toLowerCase())), some = hits.some(Boolean), whole = has(own);
+      items.forEach((item, index) => { item.hidden = some ? !hits[index] : !whole; });
+      const any = some || whole; tool.hidden = !any; if (any) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>

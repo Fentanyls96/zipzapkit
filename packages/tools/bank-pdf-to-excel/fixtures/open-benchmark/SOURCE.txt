@@ -1,0 +1,2 @@
+Synthetic bank statements from https://github.com/bankstatemently/bank-statement-parsing-benchmark (MIT, see LICENSE), datasets/basic, fetched 2026-11-17.
+Fictional banks and people. Test data only; not shipped with the site. Do not edit these files.

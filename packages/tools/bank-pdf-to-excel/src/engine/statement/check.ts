@@ -62,6 +62,30 @@ export function recompute(table: StatementTable): StatementTable {
     const matches=actual===null ? null : actual===section.total;
     summary.aggregateChecks!.push({kind:'section',sectionId:section.id,expected:section.total,actual,matches});
   }
+  if(table.balanceGroups?.length) {
+    const {balanceGroups,...base}=table;
+    const grouped=new Map<string,StatementRow[]>();
+    let id=balanceGroups[0]!.id;
+    for(const row of result.rows) {
+      id=row.balanceGroup ?? id;
+      const rows=grouped.get(id) ?? [];rows.push(row);grouped.set(id,rows);
+    }
+    const checked=new Map<string,StatementRow>();
+    let failed=false,totalsVerified=false;
+    for(const [key,rows] of grouped) {
+      const ids=new Set(rows.map(row=>row.id)),bounds=balanceGroups.find(group=>group.id===key);
+      const group=recompute({...base,rows,rowOrder:detectRowOrder(rows),openingBalance:bounds?.openingBalance ?? null,closingBalance:bounds?.closingBalance ?? null,
+        sections:(table.sections ?? []).filter(section=>section.rowIds.length && section.rowIds.every(id=>ids.has(id)))});
+      for(const row of group.rows)checked.set(row.id,row);
+      summary.aggregateChecks!.push(...(group.checkSummary.aggregateChecks ?? []).filter(check=>check.kind==='statement'));
+      for(const count of ['ok','mismatch','inferred','unchecked','groupsChecked'] as const)summary[count]+=group.checkSummary[count];
+      failed ||= group.checkSummary.status==='failed';totalsVerified ||= group.checkSummary.status==='totals-verified';
+      if(group.checkSummary.closingBalanceMatches!==null)summary.closingBalanceMatches=(summary.closingBalanceMatches ?? true) && group.checkSummary.closingBalanceMatches;
+    }
+    result.rows=result.rows.map(row=>checked.get(row.id)!);
+    summary.status=summary.aggregateChecks!.some(check=>check.matches===false) || failed ? 'failed' : summary.ok+summary.inferred>0 ? 'passed' : totalsVerified ? 'totals-verified' : 'unavailable';
+    return result;
+  }
   const hasRowBalances=result.rows.some(row=>row.balance!==null);
   if(!hasRowBalances && result.openingBalance!==null && result.closingBalance!==null) {
     const delta=sum(result.rows),actual=delta===null ? null : result.openingBalance+balanceDirection*delta;

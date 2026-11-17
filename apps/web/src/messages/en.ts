@@ -15,6 +15,9 @@ export const messages = {
 
   categories: { documents: 'Documents', images: 'Images', media: 'Audio & video', 'cad-data': 'Data' },
   homeTitle: 'Zip-zap your files, on your device.', homeDescription: 'Convert, merge, compress and more. Your files are never uploaded.',
+  dragKinds: {pdf:'PDF',images:'image',tables:'table',text:'document',archives:'ZIP'}, dragSeparator: ' · ',
+  searchTools: 'Find a tool', searchEmpty: "No tool by that name. Drop a file and we'll suggest one.",
+  exampleBefore: 'Your PDF', exampleAfter: 'Your spreadsheet', exampleTitle: 'What you get',
   homeHint: "One or many. We'll suggest the next step.", dropLimitMany: 'Up to {n} at once.', dropLimitOne: 'One at a time.',
   homeFormats: ['PDF', 'Word', 'Excel · CSV', 'Images', 'ZIP'], formats: 'File types',
   dropTitle: 'Drop files here', or: 'or', fileBadgeOther: 'file', fileMore: '+{n} more',

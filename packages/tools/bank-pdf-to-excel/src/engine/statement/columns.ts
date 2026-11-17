@@ -8,7 +8,7 @@ import type { Cell, Column, ColumnRole, DateOrder, Line, StatementTable } from '
 type AccountKind = StatementTable['accountKind'];
 function dateHeaderRole(text:string,accountKind:AccountKind):'date'|'secondaryDate'|undefined {
   const words=text.toLowerCase().replace(/[^a-z]+/g,' ');
-  if(/\b(?:value|val)\b/.test(words))return 'secondaryDate';
+  if(/\b(?:value|val|interest)\b/.test(words))return 'secondaryDate';
   if(/\b(?:post|posted|posting|pst|process|processing|processed|proc|booking|book|settlement|settle|stlmt)\b/.test(words))return accountKind==='deposit' ? 'date' : 'secondaryDate';
   if(/\b(?:tran|trans|transaction|trn|txn|trx|purchase|purch)\b/.test(words))return accountKind==='deposit' ? 'secondaryDate' : 'date';
   return undefined;
@@ -16,12 +16,12 @@ function dateHeaderRole(text:string,accountKind:AccountKind):'date'|'secondaryDa
 
 /** Header tokens refine existing data columns; they never establish a table. */
 function namedRole(text:string,accountKind:AccountKind):ColumnRole|undefined {
-  const words=text.toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z]+/g,' ').trim();
+  const words=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z]+/g,' ').trim();
   if(/\b(?:date|dt)\b/.test(words))return dateHeaderRole(words,accountKind) ?? 'date';
   if(/\b(reference|ref)\b/.test(words))return 'reference';
-  if(/\bbalance\b/.test(words))return 'balance';
-  if(/\b(withdrawals?|debits?|payments?)\b|\b(paid|money) out\b/.test(words))return 'debit';
-  if(/\b(deposits?|credits?)\b|\b(paid|money) in\b/.test(words))return 'credit';
+  if(/\b(?:balance|solde)\b/.test(words))return 'balance';
+  if(/\b(withdrawals?|debits?|payments?|cheques?)\b|\b(paid|money) out\b/.test(words))return 'debit';
+  if(/\b(deposits?|depots?|credits?)\b|\b(paid|money) in\b/.test(words))return 'credit';
   if(/\bamount\b/.test(words))return 'amount';
   if(/\b(description|text|details|particulars|narrative|transaction)\b/.test(words))return 'description';
   return undefined;
@@ -111,15 +111,15 @@ export interface RegionColumns {columns:Column[];headers:Header[];directionConfi
 export function columnsFromRegion(lines:readonly Line[],region:Region,width:number,requestedDateOrder:DateOrder='auto',periodText=lines.map(l=>l.text).join('\n'),accountKind:AccountKind=detectAccountKind(lines).accountKind):RegionColumns {
   const body=lines.slice(region.start,region.end).filter(l=>!outsideAmountLine(l,region.rightEdges) && !boundaryBalance(l,detectDecimal(l.cells.map(c=>c.str))) && !/^totals?\b/i.test(l.text) && !(l.cells.length>1 && l.cells[0]!.x<=region.candidates[0]!.date.x+l.h && l.cells.every(c=>!isDate(c.str)&&!isMoney(c.str))));
   const dated=region.candidates.map(c=>lines[c.start]!);
-  const dateCells=dated.flatMap(l=>{
-    return l.cells.filter((c,i)=>isDate(c.str) && (i===0 || /[/A-Za-z]|\d{4}-|\d+\.\d+\.\d+/.test(c.str))).slice(0,2);
+  const dateCells=dated.flatMap((l,index)=>{
+    return l.cells.filter((c,i)=>isDate(c.str) && (i===0 || /[/A-Za-z]|\d{4}-|\d+\.\d+\.\d+/.test(c.str) || c.x<region.candidates[index]!.textX)).slice(0,2);
   });
   const dateGroups=leftClusters(dateCells);
   const dateRight=Math.max(...dateCells.map(c=>c.x+c.w));
   const money=rightEdgeClusters(body.flatMap(l=>l.cells.filter(c=>c.x>dateRight && isMoney(c.str))));
   if(!money.length)return {columns:[],headers:[],directionConfirmed:false};
   const moneyLeft=Math.min(...money.flatMap(m=>m.cells.map(c=>c.x)));
-  const texts=leftClusters(body.flatMap(l=>l.cells.filter(c=>c.x>dateGroups[0]![0]!.x+dateGroups[0]![0]!.w && c.x<moneyLeft && !isMoney(c.str) && !dateCells.includes(c))));
+  const texts=leftClusters(body.flatMap(l=>l.cells.filter(c=>c.x>dateGroups[0]![0]!.x+dateGroups[0]![0]!.w && c.x+c.w<=moneyLeft && !isMoney(c.str) && !dateCells.includes(c))));
   const anchors:Anchor[]=dateGroups.map((cells,i)=>({role:i ? 'secondaryDate' : 'date',cells,x:Math.min(...cells.map(c=>c.x)),edge:Math.max(...cells.map(c=>c.x+c.w))}));
   for(const cells of texts)anchors.push({role:cells.every(c=>/^\d{4,}$/.test(c.str.trim())) ? 'reference' : 'description',cells,x:Math.min(...cells.map(c=>c.x)),edge:Math.max(...cells.map(c=>c.x+c.w))});
   const decimal=detectDecimal(money.flatMap(m=>m.cells.map(c=>c.str)));

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react';
 import { resolveContent, type RouteGroup } from '@repo/core';
 import type { ArtifactRef, IntakeSource, ToolManifest } from '@repo/core/contract';
 import { getBrowserFileStore } from '@repo/core/browser';
@@ -17,7 +17,7 @@ export default function HomeDropzone({ manifests }: { manifests: (ToolManifest |
   const [selection,setSelection]=useState<LocalSelection>();
   const tools=manifests.map(tool=>'content' in tool?homeTool(tool):tool);
   const match=selection?selectionMatch(selection,tools):undefined;
-  const [active,setActive]=useState<Active>(),[error,setError]=useState(''),[dragging,setDragging]=useState(false);
+  const [active,setActive]=useState<Active>(),[error,setError]=useState(''),[dragging,setDragging]=useState(false),[dragNote,setDragNote]=useState('');
   const generation=useRef(0),busy=useRef(false),owned=useRef<ArtifactRef[]>([]),input=useRef<HTMLInputElement>(null);
   const source=useRef<IntakeSource>('drop');
   function clear() {
@@ -36,13 +36,15 @@ export default function HomeDropzone({ manifests }: { manifests: (ToolManifest |
     return ()=>{window.removeEventListener('popstate',pop);window.removeEventListener('pageshow',restored);generation.current++;const files=getBrowserFileStore();for(const ref of owned.current)void files.remove(ref.id);};
   },[]);
   useEffect(()=>{if(phase==='choice'){const target=input.current?.closest('section')?.querySelector<HTMLButtonElement>('.action-picker button');if(target)target.focus();else input.current?.closest('section')?.querySelector<HTMLElement>('.step-question')?.focus();}},[phase]);
+  // Document listeners must read the committed selection even before passive effects rerun.
+  const onPaste=useEffectEvent((event:ClipboardEvent)=>{
+    if(!active && event.clipboardData?.files.length) {event.preventDefault();void intake([...event.clipboardData.files],'paste');}
+  });
   useEffect(()=>{
-    const paste=(event:ClipboardEvent)=>{
-      if(!active && event.clipboardData?.files.length) {event.preventDefault();void intake([...event.clipboardData.files],'paste');}
-    };
+    const paste=(event:ClipboardEvent)=>onPaste(event);
     document.addEventListener('paste',paste);
     return ()=>document.removeEventListener('paste',paste);
-  },[active,selection]);
+  },[]);
   useEffect(()=>{
     if(!active)return;
     const title=document.title,description=document.querySelector('meta[name="description"]'),oldDescription=description?.getAttribute('content');
@@ -89,12 +91,13 @@ export default function HomeDropzone({ manifests }: { manifests: (ToolManifest |
     } catch {if(token===generation.current){setError(m.homeReadError);setPhase(selection?'choice':'idle');}}
     finally{if(token===generation.current)busy.current=false;}
   }
-  usePageDrop(!active, files => { void intake(files,'drop'); }, setDragging);
+  const over=(value:boolean,summary?:string)=>{setDragging(value);setDragNote(value?summary??'':'');};
+  usePageDrop(!active, files => { void intake(files,'drop'); }, over);
   if(active) return <active.Island manifest={active.manifest} initialInputs={active.refs} initialSource={active.source} initialSelection={active.files} presetParams={active.params ?? {}} onBack={()=>{history.replaceState(null,'','/');clear();}} />;
   const kitState = error || (phase==='choice' && !match?.all.files.length) ? 'error' : phase==='checking'||phase==='opening' ? 'working' : dragging ? 'over' : 'idle';
   return <div className="tool-island home-intake" data-testid="home-dropzone" data-state={kitState}>
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{phase==='choice' ? match?.all.files.length ? m.actionChoice : m.homeUnsupported : bubbleText(kitState)}</p>
-    <FileBox state={kitState} idle={m.dropTitle} many hint={phase==='choice' ? undefined : m.homeHint} bubble={phase==='choice' ? '' : undefined} label={phase==='choice' && selection ? <SelectionChoice selection={selection} tools={tools} onClear={clear} onAdd={()=>input.current?.click()} onGroup={id=>setSelection({...selection,active:id})} onPick={(choice,files)=>{if(!busy.current)void open({toolId:choice.toolId,files},generation.current,choice);}}/> : undefined} chips={m.homeFormats} disabled={phase==='checking'||phase==='opening'} inputRef={input} multiple onFiles={(files,from)=>void intake(files,from)} onOver={setDragging} />
+    <FileBox state={kitState} idle={m.dropTitle} many hint={phase==='choice' ? undefined : dragging && dragNote ? dragNote : m.homeHint} bubble={phase==='choice' ? '' : undefined} label={phase==='choice' && selection ? <SelectionChoice selection={selection} tools={tools} onClear={clear} onAdd={()=>input.current?.click()} onGroup={id=>setSelection({...selection,active:id})} onPick={(choice,files)=>{if(!busy.current)void open({toolId:choice.toolId,files},generation.current,choice);}}/> : undefined} chips={m.homeFormats} disabled={phase==='checking'||phase==='opening'} inputRef={input} multiple onFiles={(files,from)=>void intake(files,from)} onOver={over} />
     <p className="sr-only" role="status">{phase==='checking'?m.homeChecking:phase==='opening'?m.homeOpening:dragging?m.bubbles.over:m.ready}</p>
     
     {error&&<p role="alert">{error}</p>}

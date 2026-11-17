@@ -40,5 +40,11 @@
     "what": "CSV compare and merge-by-column started with empty key columns because an empty string default was treated as chosen (?? instead of ||); the run button stayed disabled. Unit tests set the keys by hand.",
     "foundBy": "loop task e2e-every-page",
     "nowCaughtBy": "e2e: compare-csv-change-report, join-csv-by-key; tests/wave-c-workspaces.test.tsx"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "The statement engine passed all 27 fixtures this project generated and read none of five independent benchmark statements completely. An evaluation built from your own generator measures agreement with yourself.",
+    "foundBy": "planner, open benchmark by another author",
+    "nowCaughtBy": "tests/task-statement-open-benchmark.test.ts (after the task is accepted); new formats need samples from an independent source first"
   }
 ]

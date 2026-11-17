@@ -6,7 +6,7 @@ export const discovery = {
   remote: 'On a remote service', noUpload: 'No file upload', optInUpload: 'An opt-in upload is available', upload: 'The file is uploaded to the service',
   offlineYes: 'Yes, once the workspace is ready; keep the page open', offlineAssets: 'Additional assets may need downloading', offlineCloud: 'Cloud operations need a connection',
   offlineRemote: 'A connection is needed to upload the file',
-  next: 'Next', resultNext: 'Next', resultNextBody: 'Download your result, then open it in another tool.',
+  next: 'Next', resultNext: 'Do more with this file', resultNextBody: 'Download your result, then open it in another tool.',
   inputs: 'Input formats', extensions: 'Accepted extensions', outputs: 'Output formats',
   unsupportedInputs: 'Input types outside this list are not accepted.', unsupportedOutputs: 'Output types outside this list are not declared.',
   maxFiles: 'Maximum files at once', maxBytes: 'Maximum file size', freeLimits: 'Free limits', noFreeLimits: 'No additional free limits apply.',

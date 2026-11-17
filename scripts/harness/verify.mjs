@@ -9,7 +9,7 @@ const arg = name => process.argv.includes(name) ? process.argv[process.argv.inde
 const base = arg('--base'), out = arg('--out') ?? 'harness/runs/verify-last.json', skip = new Set((arg('--skip') ?? '').split(',').filter(Boolean));
 const holdoutDir = process.env.HARNESS_HOLDOUT ?? join(homedir(), '.zipzapkit-harness', 'holdout');
 // Files the executor may not change: the contract, the project rules, and the verifier itself.
-const protectedPaths = [/^packages\/core\/src\/contract\.ts$/, /^AGENTS\.md$/, /^harness\//, /^scripts\/harness\//, /^e2e\/(?:run|server)\.mjs$/, /^scripts\/(?:check-build\.mjs|truth-gate\.ts|design-checks\.ts|check-licenses\.mjs|check-no-dom\.mjs|write-headers\.mjs)$/, /^docs\/design\//, /^packages\/tools\/[^/]+\/fixtures\/real-exports\/expected\//];
+const protectedPaths = [/^packages\/core\/src\/contract\.ts$/, /^AGENTS\.md$/, /^harness\//, /^scripts\/harness\//, /^e2e\/(?:run|server)\.mjs$/, /^scripts\/(?:check-build\.mjs|truth-gate\.ts|design-checks\.ts|check-licenses\.mjs|check-no-dom\.mjs|write-headers\.mjs)$/, /^docs\/design\//, /^tests\/task-[^/]+\.test\.tsx?$/, /^packages\/tools\/[^/]+\/fixtures\/open-benchmark\//, /^packages\/tools\/[^/]+\/fixtures\/real-exports\/expected\//];
 const sh = (command, args, options = {}) => spawnSync(command, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options });
 const git = (...args) => sh('git', args).stdout.trim();
 const tail = (text, lines = 60) => text.split('\n').filter(line => line.trim()).slice(-lines).join('\n').slice(-6000);

@@ -1,8 +1,44 @@
 [
-  { "date": "2026-11-17", "what": "A strict response-header policy blocked the Excel library, which loads as a Blob module; CSV to Excel and statement export failed only in a real browser.", "foundBy": "reviewer, manual browser test", "nowCaughtBy": "e2e: csv-to-excel, statement-excel (served with production headers)" },
-  { "date": "2026-11-17", "what": "Table cells from ODT and PowerPoint were escaped twice, so a pipe became \\\\\\|.", "foundBy": "reviewer, files exported by LibreOffice", "nowCaughtBy": "tests/real-exports.test.ts" },
-  { "date": "2026-11-17", "what": "The page passed every operation's parameters to a strict engine, which rejected the run with 'invalid options'. Unit tests called the engine directly and never saw it.", "foundBy": "reviewer, manual browser test", "nowCaughtBy": "e2e: every action runs through the real page" },
-  { "date": "2026-11-17", "what": "A failed build left an older dist in place and that stale dist was deployed to the preview.", "foundBy": "reviewer", "nowCaughtBy": "loop preview: deploys only a tree whose verify result is green for the same commit" },
-  { "date": "2026-11-17", "what": "The statement tool removed the exported file from browser storage right after starting the download, so the browser cancelled it. Tests checked that a Blob was created, not that a file arrived.", "foundBy": "e2e first run", "nowCaughtBy": "e2e: statement-excel reads the downloaded file" },
-  { "date": "2026-11-15", "what": "The executor passed its own tests but failed independent inputs; it also added a licence file and left a dev server running.", "foundBy": "reviewer", "nowCaughtBy": "holdout gate, guard gate, AGENTS.md rules 13 and 16" }
+  {
+    "date": "2026-11-17",
+    "what": "A strict response-header policy blocked the Excel library, which loads as a Blob module; CSV to Excel and statement export failed only in a real browser.",
+    "foundBy": "reviewer, manual browser test",
+    "nowCaughtBy": "e2e: csv-to-excel, statement-excel (served with production headers)"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "Table cells from ODT and PowerPoint were escaped twice, so a pipe became \\\\\\|.",
+    "foundBy": "reviewer, files exported by LibreOffice",
+    "nowCaughtBy": "tests/real-exports.test.ts"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "The page passed every operation's parameters to a strict engine, which rejected the run with 'invalid options'. Unit tests called the engine directly and never saw it.",
+    "foundBy": "reviewer, manual browser test",
+    "nowCaughtBy": "e2e: every action runs through the real page"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "A failed build left an older dist in place and that stale dist was deployed to the preview.",
+    "foundBy": "reviewer",
+    "nowCaughtBy": "loop preview: deploys only a tree whose verify result is green for the same commit"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "The statement tool removed the exported file from browser storage right after starting the download, so the browser cancelled it. Tests checked that a Blob was created, not that a file arrived.",
+    "foundBy": "e2e first run",
+    "nowCaughtBy": "e2e: statement-excel reads the downloaded file"
+  },
+  {
+    "date": "2026-11-15",
+    "what": "The executor passed its own tests but failed independent inputs; it also added a licence file and left a dev server running.",
+    "foundBy": "reviewer",
+    "nowCaughtBy": "holdout gate, guard gate, AGENTS.md rules 13 and 16"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "CSV compare and merge-by-column started with empty key columns because an empty string default was treated as chosen (?? instead of ||); the run button stayed disabled. Unit tests set the keys by hand.",
+    "foundBy": "loop task e2e-every-page",
+    "nowCaughtBy": "e2e: compare-csv-change-report, join-csv-by-key; tests/wave-c-workspaces.test.tsx"
+  }
 ]

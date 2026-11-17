@@ -105,6 +105,15 @@ it('adds to a merge workspace without rereading or rewriting existing inputs',as
   const a=acceptedFile('application/pdf'),b=acceptedFile('application/pdf'),read=vi.spyOn(a,'arrayBuffer');fireEvent.change(screen.getByTestId('file-input'),{target:{files:[a,b]}});await screen.findByTestId('pdf-host');const refs=h.host!.inputs,write=vi.spyOn(h.files,'write');read.mockClear();
   fireEvent.drop(document,{dataTransfer:{files:[acceptedFile('image/png'),a]}});await waitFor(()=>expect(h.host!.inputs).toHaveLength(3));expect(h.host!.inputs.slice(0,2)).toEqual(refs);expect(read).not.toHaveBeenCalled();expect(write).toHaveBeenCalledOnce();expect(h.host!.initialParams).toMatchObject({mode:'merge',pageSize:'letter',margin:24});
 });
+it('keeps the picker available to add PDFs to an upgrade batch without a replacement prompt',async()=>{
+  render(<ToolIsland manifest={manifest} presetParams={{mode:'compress',compression:'strong'}}/>);await screen.findByText(m.ready);
+  fireEvent.change(screen.getByTestId('file-input'),{target:{files:[acceptedFile('application/pdf')]}});await screen.findByTestId('pdf-host');
+  const first=h.host!.inputs[0]!,read=vi.spyOn(h.files,'read'),write=vi.spyOn(h.files,'write');
+  fireEvent.change(screen.getByTestId('file-input'),{target:{files:[acceptedFile('application/pdf')]}});
+  await waitFor(()=>expect(h.host!.inputs).toHaveLength(2));
+  expect(h.host!.inputs[0]).toEqual(first);expect(h.host!.initialParams).toMatchObject({mode:'compress',compression:'strong'});
+  expect(screen.queryByRole('alertdialog')).toBeNull();expect(read).not.toHaveBeenCalled();expect(write).toHaveBeenCalledOnce();
+});
 it('runs independent files through one shared worker request and exposes explicit ZIP and per-file downloads',async()=>{
   const doc=toolCatalog.find(entry=>entry.manifest.id==='doc-text')!.manifest;
   render(<ToolIsland manifest={doc} presetParams={{mode:'word',format:'text'}}/>);await screen.findByText(m.ready);

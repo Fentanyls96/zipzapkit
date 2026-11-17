@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { JsonValue, ToolManifest, WorkspaceHost } from '@repo/core/contract';
 import { formatCount, resolveParams } from '@repo/core';
 import { manifest as pdf } from '../packages/tools/pdf-kit/src/manifest';
@@ -51,7 +51,7 @@ for(const [manifest,Component] of [[pdf,PDF],[sheet,Sheet],[zip,ZIP],[doc,Doc],[
 it('changes the PDF question and result preview when the action changes',async()=>{
   const {host}=setup(pdf,'organise',2);render(<PDF host={host}/>);await waitFor(()=>expect(primary().textContent).toBe('Save 2 pages'));
   fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.mode!),{target:{value:'images'}});
-  guidance(pdf,'images');expect(primary().textContent).toBe('Make 2 images');expect(document.querySelector('.step-outcome')?.textContent).toBe("You'll get 2 images in one ZIP.");
+  guidance(pdf,'images');await waitFor(()=>expect(primary().textContent).toBe('Make 2 images'));expect(document.querySelector('.step-outcome')?.textContent).toBe("You'll get 2 images in one ZIP.");
 });
 it.each([1,2])('uses live PDF range and page counts for %s outputs',async n=>{
   const {host}=setup(pdf,'split',1,{ranges:n===1?'1':'1,2'});
@@ -113,7 +113,7 @@ it('automatically gets PDF text again when returning to that action',async()=>{
   fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.mode!),{target:{value:'split'}});guidance(pdf,'split');fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.mode!),{target:{value:'text'}});await waitFor(()=>expect(vi.mocked(host.run).mock.calls.filter(([id])=>id==='text')).toHaveLength(2));
 });
 it('changes split guidance for pages per file and for grouping rows',async()=>{
-  const p=setup(pdf,'split',3,{ranges:'1,2-3'}),view=render(<PDF host={p.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.splitMode!),{target:{value:'every'}});guidance(pdf,'split-every');expect(primary().textContent).toBe('Split into 3 files');view.unmount();
+  const p=setup(pdf,'split',3,{ranges:'1,2-3'}),view=render(<PDF host={p.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.click(within(screen.getByRole('group',{name:pdf.content.en.paramLabels.splitMode!})).getByRole('radio',{name:pdf.content.en.ui['optionLabel.splitMode.every']!}));guidance(pdf,'split-every');expect(primary().textContent).toBe('Split into 3 files');view.unmount();
   const s=setup(sheet,'split');render(<Sheet host={s.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.change(screen.getByLabelText(sheet.content.en.paramLabels.splitMode!),{target:{value:'value'}});guidance(sheet,'split-value');expect(primary().disabled).toBe(true);expect(primary().textContent).toBe('Split CSV');
 });
 it.each([pdf,sheet,zip])('$id can retry a failed initial inspection',async manifest=>{

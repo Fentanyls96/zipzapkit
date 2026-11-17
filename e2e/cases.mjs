@@ -50,7 +50,101 @@ async function picturePdf({ downloads }) {
   });
 }
 
+async function toolLayout(page, phone = false) {
+  const workspace = page.locator('.workspace-result.tool-layout');
+  assert.equal(await workspace.locator('button.primary').count(), 1, 'one primary action');
+  assert.equal(await workspace.locator('.tool-side-foot > button.pdf-primary.primary').count(), 1, 'the action stays in the panel foot');
+  assert.equal((await workspace.locator('.tool-lock').innerText()).trim(), 'No upload. No account.');
+  if (phone) {
+    // Look at the beginning of the files, without scrolling to the panel end.
+    await workspace.evaluate(node => window.scrollTo(0, window.scrollY + node.getBoundingClientRect().top - 16));
+    const foot = await workspace.locator('.tool-side-foot').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, position: getComputedStyle(node).position, viewport: innerHeight };
+    });
+    assert.equal(foot.position, 'sticky');
+    assert.ok(foot.top >= 0 && foot.bottom <= foot.viewport + 1, 'the whole foot is in the viewport at the start of the files');
+    const heights = await workspace.locator('button, .tool-option').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+    assert.ok(heights.every(height => height >= 40), `touch controls are at least 40px tall: ${heights}`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
+  }
+}
+
+async function loadedFilePictures(page) {
+  const pictures = page.locator('.tool-file-card');
+  for (let index = 0; index < await pictures.count(); index++) {
+    await pictures.nth(index).scrollIntoViewIfNeeded();
+    await page.waitForFunction(index => {
+      const img = document.querySelectorAll('.tool-file-card')[index]?.querySelector('img');
+      return img?.complete && img.naturalWidth > 0;
+    }, index);
+  }
+}
+
+const layoutMergeFiles = [
+  { name: 'zebra.pdf', mimeType: 'application/pdf', buffer: await readFile(pdf('mixed.pdf')) },
+  { name: 'alpha.pdf', mimeType: 'application/pdf', buffer: await readFile(pdf('blank.pdf')) },
+  { name: 'middle.png', mimeType: 'image/png', buffer: await readFile(pdf('pixel.png')) },
+];
+// Legal trailing PDF whitespace, independent of the engine, makes a measurable
+// saving possible without assuming any percentage or image recompression ratio.
+const layoutCompressFile = { name: 'padded.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([await readFile(pdf('blank.pdf')), Buffer.alloc(4096, 32)]) };
+
 export const cases = [
+  ...[false, true].map(phone => ({
+    id: `pdf-layout-merge${phone ? '-phone' : ''}`, slug: 'merge-pdf-and-images',
+    ...(phone ? { viewport: { width: 375, height: 812 } } : {}), files: layoutMergeFiles,
+    before: async page => {
+      await page.waitForSelector('.tool-file-card');
+      await page.waitForFunction(() => document.querySelector('.step-outcome')?.textContent.includes('6 pages'));
+      assert.equal(await page.locator('.tool-file-card').count(), 3);
+      await loadedFilePictures(page);
+      assert.deepEqual(await page.locator('.tool-num').allTextContents(), ['1', '2', '3']);
+      await toolLayout(page, phone);
+      await page.getByRole('button', { name: 'Sort by name', exact: true }).click();
+      assert.deepEqual(await page.locator('.tool-file-name').allTextContents(), ['alpha.pdf', 'middle.png', 'zebra.pdf']);
+      await page.getByRole('button', { name: 'Remove zebra.pdf', exact: true }).click();
+      assert.equal(await page.locator('.tool-file-card').count(), 2);
+      await page.waitForFunction(() => document.querySelector('.step-outcome')?.textContent.includes('2 pages'));
+      const [picker] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.tool-file-add').click()]);
+      await picker.setFiles({ name: 'beta.pdf', mimeType: 'application/pdf', buffer: await readFile(pdf('mixed.pdf')) });
+      await page.waitForFunction(() => document.querySelectorAll('.tool-file-card').length === 3 && document.querySelector('.step-outcome')?.textContent.includes('6 pages'));
+      assert.deepEqual(await page.locator('.tool-file-name').allTextContents(), ['alpha.pdf', 'middle.png', 'beta.pdf']);
+      assert.deepEqual(await page.locator('.tool-num').allTextContents(), ['1', '2', '3']);
+      await toolLayout(page, phone);
+    },
+    check: async ({ page, downloads }) => {
+      await toolLayout(page, phone);
+      await pdfPages(named(downloads, /\.pdf$/).bytes, ['', '', ...fixturePages], [0, 0, 0, 90, 0, 0]);
+    },
+  })),
+  ...[false, true].map(phone => ({
+    id: `pdf-layout-compress${phone ? '-phone' : ''}`, slug: 'compress-pdf',
+    ...(phone ? { viewport: { width: 375, height: 812 } } : {}), files: [layoutCompressFile],
+    before: async page => {
+      await page.waitForSelector('.tool-option');
+      const group = page.getByRole('group', { name: 'Compression', exact: true });
+      assert.equal(await group.getByRole('radio').count(), 3);
+      for (const text of ['Keeps the most picture detail. Smallest saving.', 'Good for sharing and email.', 'Smallest file. Pictures lose visible detail.']) assert.ok((await group.innerText()).includes(text));
+      await group.getByRole('radio', { name: 'Balanced', exact: true }).focus();
+      await page.keyboard.press('ArrowRight');
+      assert.ok(await group.getByRole('radio', { name: 'Strong', exact: true }).isChecked(), 'native keyboard navigation selects the next card');
+      await toolLayout(page, phone);
+    },
+    check: async ({ page, downloads }) => {
+      const copy = named(downloads, /\.pdf$/);
+      const smaller = copy.bytes.length < layoutCompressFile.buffer.length;
+      assert.ok(smaller, 'the independently padded input yields a smaller copy');
+      assert.equal(await page.locator('.tool-headline').count(), smaller ? 1 : 0);
+      if (smaller) assert.match(await page.locator('.tool-headline').innerText(), /\d+% smaller/);
+      await toolLayout(page, phone);
+      assert.equal((await page.locator('.tool-side-foot .primary').innerText()).trim(), 'Download');
+      await page.getByRole('radio', { name: 'Light', exact: true }).check();
+      assert.equal(await page.locator('.tool-headline').count(), 0, 'a changed option clears the measured result');
+      assert.equal((await page.locator('.tool-side-foot .primary').innerText()).trim(), 'Compress PDF');
+      await toolLayout(page, phone);
+    },
+  })),
   // Guides run the same embedded workspaces and assert the downloaded content.
   // The free export covers the first page, so this case uses the bundled sample, whose first page has rows.
   { id: 'guide-bank-statement', slug: 'guides/bank-statement-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads, text }) => {

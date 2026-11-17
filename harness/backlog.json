@@ -4,7 +4,7 @@
     {
       "id": "statement-download",
       "priority": 1,
-      "status": "ready",
+      "status": "done",
       "title": "Statement export: the downloaded file must arrive",
       "why": "On the bank statement page, pressing Download Excel (or CSV) starts a browser download and then immediately removes the exported file from browser storage. The download reads that file lazily, so the browser cancels it. The browser case `statement-excel` fails with `download.path: canceled`. This is the flagship tool.",
       "scope": "Look at `download(ref)` in `apps/web/src/components/ToolIsland.tsx` (it builds a Blob from `runtime.files.blob(ref)`, which for stored files is backed by the browser's private file system) and at `packages/tools/bank-pdf-to-excel/src/ui/Workspace.tsx` (it calls `host.files.remove` right after `host.download`). Make a download independent of what happens to the stored file afterwards, for every tool, without loading very large results fully into memory when that can be avoided. Keep the main thread responsive.",

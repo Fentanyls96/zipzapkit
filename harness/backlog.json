@@ -91,7 +91,7 @@
     {
       "id": "guides-pages",
       "priority": 1,
-      "status": "ready",
+      "status": "done",
       "title": "Guide pages: one page per question, with the tool embedded",
       "why": "Competitors get their long-tail search traffic from how-to pages; this site has none. Search engines and AI assistants cite pages that answer one question directly. The Planner has written the first three guides in `apps/web/src/guides/en.ts`; nothing renders them yet.",
       "scope": "Build the plumbing only; do not rewrite the guide text (fix a line only if a build check proves it false, and say so in the report). (1) Route `/guides/<slug>/` generated from `apps/web/src/guides/en.ts`, plus an index at `/guides/`. Layout: H1 = title; the answer as the first paragraph (mark it `data-answer`); then the embedded tool (the same `ToolIsland` the tool or preset page named in `tool` uses, with that preset's params); then steps as an ordered list, the sections, the FAQ as `<details>`, and links to the `related` tool pages. Follow `docs/design/brief.md`; reuse existing classes, add no new colours or type sizes. (2) Structured data: `Article` with headline, description, dateModified from the same git-based helper the sitemap uses, plus `FAQPage` and `BreadcrumbList`; the organisation and website nodes are reused from the layout. (3) Discovery: every guide in `sitemap.xml` with lastmod, in `llms.txt` (title, URL, answer) and `llms-full.txt` (full text); a `Guides` link in the footer; each tool or preset page that a guide names links to its guide under the FAQ. (4) Build checks, added to a new script `scripts/check-guides.mjs` run from `npm run build` after `check-build.mjs` (do not edit `check-build.mjs`): slug unique and URL-safe; `tool` and every `related` entry resolve to a real page; answer 40 to 60 words; FAQ answers at most two sentences; the existing voice and truth gates (`scripts/design-checks.ts`, `scripts/truth-gate.ts`) pass on all guide text; canonical URL correct; exactly one H1; no tool engine code in the guides index page. (5) Tests for the checks, and a browser case per guide in `e2e/cases.mjs`: open the guide, run the embedded tool with a fixture, download, and assert on the output.",
@@ -101,6 +101,17 @@
         "sitemap.xml, llms.txt and llms-full.txt list the guides; tool pages link to their guide; the footer links to `/guides/`.",
         "Structured data on a guide page contains Article, FAQPage and BreadcrumbList with correct URLs.",
         "No new dependency; no change to guide wording beyond a proven falsehood."
+      ]
+    },
+    {
+      "id": "statement-free-export-first-rows",
+      "priority": 1,
+      "status": "parked",
+      "title": "Statement free export: a summary first page yields an empty file",
+      "why": "The free export covers the first page. On statements whose first page is an account summary (seen on the open benchmark), the free file contains only the header. The owner must decide the free limit: first page with transactions, or a fixed number of rows.",
+      "scope": "Owner decision first.",
+      "acceptance": [
+        "Decided by the owner."
       ]
     }
   ]

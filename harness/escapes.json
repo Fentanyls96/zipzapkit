@@ -46,5 +46,11 @@
     "what": "The statement engine passed all 27 fixtures this project generated and read none of five independent benchmark statements completely. An evaluation built from your own generator measures agreement with yourself.",
     "foundBy": "planner, open benchmark by another author",
     "nowCaughtBy": "tests/task-statement-open-benchmark.test.ts (after the task is accepted); new formats need samples from an independent source first"
+  },
+  {
+    "date": "2026-11-17",
+    "what": "The planner wrote guide text that broke the project's own rules (a heading over six words, an FAQ answer over two sentences) and forbade the executor from changing it; two rounds were lost. Planner-written content must pass the voice checks before it enters a task.",
+    "foundBy": "loop task guides-pages",
+    "nowCaughtBy": "scripts/check-guides.mjs and tests/guides.test.ts"
   }
 ]

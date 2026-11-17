@@ -107,3 +107,10 @@ it('rejects broken notebooks, unterminated quotes and other types', async () => 
   await expect(convert(new Uint8Array([0xc3, 0x28]), 'a.csv', CSV)).rejects.toMatchObject({ code: 'invalid-encoding' });
   await expect(convert('x', 'a.txt', 'text/plain')).rejects.toMatchObject({ code: 'intake-invalid' });
 });
+it('sends a Word file through the mixed action to the existing Word reader', async () => {
+  const { readFile } = await import('node:fs/promises'), { unzipSync } = await import('fflate');
+  const ctx = context(), ref = await ctx.files.write(new Uint8Array(await readFile('packages/tools/doc-text/fixtures/content.docx')), { name: 'content.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  const result = await engine.operations.tomd!({ inputs: [ref], params: { mode: 'tomd', source: 'mixed' } }, ctx), bytes = await ctx.files.read(result.outputs[0]!);
+  const text = new TextDecoder().decode(result.outputs[0]!.type === 'application/zip' ? unzipSync(bytes)['document.md']! : bytes);
+  expect(text).toContain('# Box notes'); expect(text).toContain('**Bold**');
+});

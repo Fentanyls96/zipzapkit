@@ -36,7 +36,8 @@ export const engine:ToolEngine={operations:{
   },
   /** Web pages, e-books, slides, OpenDocument text, notebooks and tables become one Markdown file each. */
   async tomd(request,ctx) {
-    const ref=input(request);if(!markdownSources.includes(ref.type))throw {code:'intake-invalid'};
+    const ref=input(request);if(ref.type===DOCX)return engine.operations.word!({...request,params:{format:'md'}},ctx);
+    if(!markdownSources.includes(ref.type))throw {code:'intake-invalid'};
     let text;try{text=await toMarkdown(ctx,ref);}catch(error){const code=(error as {code?:unknown})?.code;if(code==='archive-size'||code==='archive-ratio'||code==='archive-limit')throw {code:'document-limit'};if(typeof code==='string')throw error;throw {code:'document-invalid'};}
     check(ctx);const base=(ref.name.split(/[\\/]/).at(-1)??'').replace(/\.[^.]*$/,'').replace(/[\x00-\x1f\x7f]/g,'_').replace(/^\.+/,'').slice(0,120)||'document';
     const output=await ctx.files.write(new TextEncoder().encode(text),{name:`${base}.md`,type:'text/markdown'});

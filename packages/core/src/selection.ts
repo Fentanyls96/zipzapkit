@@ -25,7 +25,7 @@ export function groupSelection<T extends SelectionFile>(files: readonly T[]) {
   return [...groups.values()];
 }
 const independent: Record<string, Record<string,string>> = {
-  'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html','html-md':'text/markdown','epub-md':'text/markdown','pptx-md':'text/markdown','odt-md':'text/markdown','ipynb-md':'text/markdown','sheet-md':'text/markdown'}, 'pdf-kit': {text:'text/plain',markdown:'text/markdown'},
+  'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html','html-md':'text/markdown','epub-md':'text/markdown','pptx-md':'text/markdown','odt-md':'text/markdown','ipynb-md':'text/markdown','sheet-md':'text/markdown','mixed-md':'text/markdown'}, 'pdf-kit': {text:'text/plain',markdown:'text/markdown'},
   'sheet-kit': {'xlsx-csv':'text/csv','table-csv':'text/csv','json-csv':'text/csv','csv-json':'application/json'}, 'image-convert': {svg:'image/png'},
 };
 /** These existing actions consume one input at a time, even when offered to many. */

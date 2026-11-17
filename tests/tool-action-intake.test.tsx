@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { isIndependentAction } from '@repo/core';
 import React from 'react';
 import { File as NodeFile } from 'node:buffer';
 import { webcrypto } from 'node:crypto';
@@ -47,7 +48,10 @@ it.each(presets)('opens $preset.slug directly after an accepted drop, with no op
   render(<ToolIsland manifest={manifest} preset={preset} presetParams={preset.params}/>);await screen.findByText(m.ready);
   expect(h.host).toBeUndefined();expect(h.worker.postMessage).toHaveBeenCalledTimes(1);
   const files=Array.from({length:action!.minFiles},()=>acceptedFile(action!.accepts[0]!));
-  fireEvent.drop(screen.getByTestId('box-drop-target'),{dataTransfer:{files}});await screen.findByTestId('pdf-host');
+  fireEvent.drop(screen.getByTestId('box-drop-target'),{dataTransfer:{files}});
+  // Several files for a one-file-at-a-time action open the shared batch workspace instead of the tool's own.
+  if(files.length>1&&isIndependentAction(manifest.id,action!.id)){await screen.findByLabelText(manifest.content.en.ui[`action.${action!.id}`]!);expect(screen.queryByText(m.actionChoice)).toBeNull();return;}
+  await screen.findByTestId('pdf-host');
   expect(h.host!.initialParams).toMatchObject(preset.params);expect(h.host!.inputs).toHaveLength(files.length);
   expect(h.worker.postMessage).toHaveBeenCalledTimes(1);expect(screen.queryByText(m.actionChoice)).toBeNull();
 });

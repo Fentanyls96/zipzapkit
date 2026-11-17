@@ -230,8 +230,16 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
         async download(ref) {
           try {
             if (/^application\/x-.+\+json$/i.test(ref.type)) throw { code: 'export-failed' };
-            const stored = runtime.files.blob ? await runtime.files.blob(ref) : new Blob([new Uint8Array(await runtime.files.read(ref))],{type:ref.type});
-            const blob = stored.type === ref.type ? stored : stored.slice(0,stored.size,ref.type);
+            // OPFS File snapshots (including slices) stop being readable when
+            // their entry is removed or rewritten. Consume the stream before
+            // resolving so callers can clean up immediately. Response builds an
+            // independent Blob asynchronously, with browser-managed backing
+            // storage instead of a whole-file JavaScript ArrayBuffer. Passing
+            // the stream, rather than the File itself, forces a byte copy.
+            const blob = runtime.files.blob
+              ? await new Response((await runtime.files.blob(ref)).stream(), { headers: { 'Content-Type': ref.type } }).blob()
+              // Stores without Blob access already return independent bytes.
+              : new Blob([new Uint8Array(await runtime.files.read(ref))], { type: ref.type });
             const url = URL.createObjectURL(blob);
             try { const anchor = document.createElement('a'); anchor.href = url; anchor.download = ref.name; anchor.click(); }
             finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }

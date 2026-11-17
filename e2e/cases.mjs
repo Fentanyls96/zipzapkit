@@ -13,7 +13,8 @@ const named = (downloads, pattern) => { const found = downloads.find(item => pat
 const entries = download => Object.keys(unzipSync(new Uint8Array(download.bytes)));
 
 export const cases = [
-  { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); starts(named(downloads, /\.xlsx$/).bytes, 'PK'); } },
+  { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },
+  { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); } },
   { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => starts(named(downloads, /\.xlsx$/).bytes, 'PK') },
   { id: 'excel-to-csv', slug: 'xlsx-to-csv', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },
   { id: 'excel-to-markdown', slug: 'excel-to-markdown', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /\| --- /) },

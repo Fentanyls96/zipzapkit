@@ -43,7 +43,7 @@ it('offers a compatible next tool after a successful result and removes suggesti
   await screen.findByTestId('result-workspace');
   expect(screen.queryByRole('heading', { name: 'Next' })).toBeNull();
   await act(async () => { await state.host!.run('convert', { inputs: [input], params: {} }); });
-  expect(screen.getByRole('link', { name: 'Next image tool' }).getAttribute('href')).toBe('/next-image/');
+  expect(screen.getByRole('link', { name: /^Next image tool/ }).getAttribute('href')).toBe('/next-image/');
   act(() => state.host!.reset());
   expect(screen.queryByRole('heading', { name: 'Next' })).toBeNull();
 });

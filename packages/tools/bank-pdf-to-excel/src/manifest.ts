@@ -265,6 +265,10 @@ export const manifest: ToolManifest = {
       "menuLine": "Check rows, then download Excel.",
       "bubbleIdle": "Drop your statement.",
       "dropHint": "PDF · Selectable text",
+      // The example on the page is the first three rows of the bundled sample, exactly as the engine reads them (tests/statement-example.test.ts).
+      "example.before": "01/02  Cedar market 1      98.02   1,729.33\n01/03  Salary deposit 2   311.53   2,040.86\n01/04  Metro pass 3        88.73   1,952.13",
+      "example.after": "Date|Description|Debit|Credit|Balance\n2026-01-02|Cedar market 1|98.02||1,729.33\n2026-01-03|Salary deposit 2||311.53|2,040.86\n2026-01-04|Metro pass 3|88.73||1,952.13",
+      "example.note": "Balances add up",
       "help": "Open statement help",
       "openGroup": "Open statement",
       "unsupportedNext": "Choose a PDF with selectable text.",

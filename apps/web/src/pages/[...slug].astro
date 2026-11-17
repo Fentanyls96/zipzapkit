@@ -15,12 +15,19 @@ const { manifest, locale, preset } = Astro.props;
 const content = resolveContent(manifest, locale, preset);
 const jsonld = toolGraph(Astro.props, content, site, { configured: paymentConfig !== null, skus });
 const next = relatedTools(manifest, toolCatalog.map(entry => entry.manifest));
+// A tool may show what goes in and what comes out before any file is dropped. The text lives in its manifest.
+const example = content.ui['example.before'] && content.ui['example.after'] ? { before: content.ui['example.before'], rows: content.ui['example.after'].split('\n').map(line => line.split('|')), note: content.ui['example.note'] } : undefined;
 ---
 <Layout preloadMascot title={content.title} description={content.description} locale={locale} alternates={alternateLinks(Astro.props, toolRoutes, site)} structuredData={jsonld}>
   <section class="first-screen" aria-labelledby="tool-title">
     <div class="hero tool-hero"><h1 id="tool-title">{content.h1}</h1><p class="tagline">{content.tagline}</p></div>
     <div class="workspace-wrap"><ToolIsland client:load manifest={manifest} locale={locale} presetParams={preset?.params ?? {}} preset={preset} /></div>
   </section>
+    {example && <section class="below-section tool-example" aria-labelledby="tool-example-title"><h2 id="tool-example-title">{m.exampleTitle}</h2><div class="example-pair">
+      <figure><figcaption>{m.exampleBefore}</figcaption><pre class="example-before">{example.before}</pre></figure>
+      <span class="example-arrow" aria-hidden="true">→</span>
+      <figure><figcaption>{m.exampleAfter}</figcaption><div class="example-after"><table><thead><tr>{example.rows[0]!.map(cell => <th scope="col">{cell}</th>)}</tr></thead><tbody>{example.rows.slice(1).map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div>{example.note && <p class="example-note">{example.note}</p>}</figure>
+    </div></section>}
   <section class="below-section"><h2>{m.steps}</h2><ol class="steps">{content.steps.map(step => <li>{step}</li>)}</ol></section>
   <section class="below-section faq"><h2>{m.faq}</h2>{content.faq.map((item,index) => <details><summary data-testid={`faq-${index}`}>{item.q}</summary><p>{item.a}</p></details>)}</section>
   <section class="below-section details"><h2>{m.details}</h2><p class="answer" data-answer>{content.answer}</p><div class="table-wrap"><table class="processing-table"><thead><tr><th scope="col">{d.fact}</th><th scope="col">{d.thisTool}</th><th scope="col">{d.uploadConverters}</th></tr></thead><tbody>{processingRows(manifest).map(row => <tr><th scope="row">{row.label}</th><td>{row.local}</td><td>{row.remote}</td></tr>)}</tbody></table></div></section>

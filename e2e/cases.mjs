@@ -61,6 +61,32 @@ export const cases = [
     assert.equal((await page.locator('.box-privacy').innerText()).trim(), 'No upload. No account.');
     assert.ok(await page.locator('.box-privacy').isVisible(), 'the lock line is visible');
   } })),
+  // Design round of 2026-11-17: tool search, drag summary, statement example, next-step cards.
+  { id: 'home-search-filters-tools', slug: '', path: '/', downloads: false, until: async page => (await page.locator('#tool-search').count()) > 0, check: async ({ page }) => {
+    const shown = () => page.locator('.tool-directory .directory-tool:visible').count(), all = await shown();
+    await page.fill('#tool-search', 'merge'); const some = await shown();
+    assert.ok(some > 0 && some < all, `"merge" narrows the list (${some} of ${all})`);
+    assert.match(await page.locator('.tool-directory .directory-presets li:visible').allInnerTexts().then(items => items.join(' ')), /Merge/);
+    await page.fill('#tool-search', 'zzzz'); assert.equal(await shown(), 0); assert.ok(await page.locator('#tool-search-empty').isVisible(), 'the empty note shows');
+    await page.fill('#tool-search', ''); assert.equal(await shown(), all); assert.ok(await page.locator('#tool-search-empty').isHidden());
+  } },
+  { id: 'home-drag-shows-count-and-kinds', slug: '', path: '/', downloads: false, until: async page => !(await page.locator('[data-testid=file-input]').isDisabled()), check: async ({ page }) => {
+    await page.evaluate(() => { const data = new DataTransfer(); data.items.add(new File(['%PDF-1.7'], 'a.pdf', { type: 'application/pdf' })); data.items.add(new File(['x'], 'b.png', { type: 'image/png' })); data.items.add(new File(['a,b'], 'c.csv', { type: 'text/csv' })); document.querySelector('[data-testid=box-drop-target]').dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: data })); });
+    await page.waitForFunction(() => /3 files/.test(document.querySelector('.label-hint')?.textContent ?? ''), null, { timeout: 5000 });
+    assert.equal((await page.locator('.label-hint').innerText()).trim(), '3 files · PDF, image, table');
+  } },
+  { id: 'statement-example-before-drop', slug: 'bank-pdf-to-excel', downloads: false, until: async page => !(await page.locator('[data-testid=file-input]').isDisabled()), check: async ({ page }) => {
+    assert.ok(await page.locator('.tool-example').isVisible(), 'the example shows before a file is dropped');
+    assert.match(await page.locator('.example-after').innerText(), /2026-01-02\s+Cedar market 1\s+98\.02/);
+    await page.locator('[data-testid=file-input]').setInputFiles([statement]);
+    await page.waitForSelector('.workspace-result', { timeout: 20000 });
+    assert.ok(await page.locator('.tool-example').isHidden(), 'the example leaves once the workspace is open');
+  } },
+  { id: 'result-offers-next-tools', slug: 'merge-pdf', files: [pdf('mixed.pdf'), statement], check: async ({ page }) => {
+    const cards = page.locator('.result-next .next-card'); assert.ok(await cards.count() >= 1, 'next-step cards appear after a result');
+    assert.match(await page.locator('.result-next h2').innerText(), /Do more with this file/);
+    assert.match(await cards.first().getAttribute('href'), /^\/[a-z-]+\/$/);
+  } },
   { id: 'home-mixed-drop-offers-actions', slug: '', path: '/', files: [statement, image('rgba-metadata.png'), sheet('bom.csv')], downloads: false, until: async page => /What would you like to do\?/.test(await page.locator('main').innerText()), check: ({ text }) => { assert.match(text, /PDF/); assert.match(text, /image/i); } },
 
   { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },

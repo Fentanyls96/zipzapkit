@@ -2,6 +2,9 @@
 // Add a case for every new action, and for every defect that reached a reviewer or a user (see harness/escapes.json).
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'fflate';
+import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
+import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction } from './output-checks.mjs';
 
 const fx = tool => name => `packages/tools/${tool}/fixtures/${name}`;
 const pdf = fx('pdf-kit'), doc = fx('doc-text'), sheet = fx('sheet-kit'), zip = fx('zip-kit'), image = fx('image-convert'), real = name => doc('real-exports/' + name);
@@ -11,6 +14,41 @@ const starts = (bytes, text) => assert.equal(bytes.subarray(0, text.length).toSt
 const textOf = download => download.bytes.toString('utf8');
 const named = (downloads, pattern) => { const found = downloads.find(item => pattern.test(item.name)); assert.ok(found, `no download matching ${pattern}; got ${downloads.map(item => item.name).join(', ')}`); return found; };
 const entries = download => Object.keys(unzipSync(new Uint8Array(download.bytes)));
+
+const fixturePages = [1, 2, 3, 4].map(n => `Fixture page ${n}`);
+const csv = (name, text) => inline(name, text, 'text/csv');
+const table = () => csv('items.csv', 'id,name,amount\n002,Tea,12\n001,Coffee,3\n003,Tea,20\n');
+const csvDownload = downloads => csvRows(named(downloads, /\.csv$/).bytes);
+const jsonDownload = downloads => {
+  const value = textOf(named(downloads, /\.json$/));
+  assert.match(value, /^\s*\[/, 'JSON array signature');
+  return JSON.parse(value);
+};
+const imageCheck = (format, width, height, color) => async ({ downloads }) => {
+  const bytes = named(downloads, new RegExp(`\\.${format === 'jpeg' ? 'jpe?g' : format}$`)).bytes;
+  const data = await pixels(bytes, format, width, height);
+  near([...data.subarray(0, 4)], color);
+};
+const checkPdf = (texts, rotations) => ({ downloads }) => pdfPages(named(downloads, /\.pdf$/).bytes, texts, rotations);
+const pageCard = (page, index) => page.locator('.pdf-pages > li').nth(index);
+const red = [254, 0, 0, 255];
+// No existing WebP/GPS fixture fits these journeys. libwebp writes this inline
+// WebP independently; the JPEG APP1 segment is hand-written synthetic XMP.
+const redWebp = { name: 'red.webp', mimeType: 'image/webp', buffer: await sharp(await readFile(pdf('pixel.png'))).webp({ lossless: true }).toBuffer() };
+const xmp = Buffer.from('http://ns.adobe.com/xap/1.0/\0<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:exif="http://ns.adobe.com/exif/1.0/" exif:GPSLatitude="1,0N" exif:GPSLongitude="2,0E"/></rdf:RDF></x:xmpmeta>');
+const app1 = Buffer.alloc(4); app1[0] = 255; app1[1] = 225; app1.writeUInt16BE(xmp.length + 2, 2);
+const jpeg = await readFile(pdf('pixel.jpg'));
+const locatedPhoto = { name: 'location.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([jpeg.subarray(0, 2), app1, xmp, jpeg.subarray(2)]) };
+
+async function picturePdf({ downloads }) {
+  await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
+    assert.equal(document.numPages, 1);
+    const page = await document.getPage(1);
+    assert.deepEqual(page.view, [0, 0, 1, 1]);
+    await hasPicture(page);
+    near([...(await renderedPage(page, 8)).data.subarray(0, 4)], red);
+  });
+}
 
 export const cases = [
   { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },
@@ -35,4 +73,228 @@ export const cases = [
   { id: 'unzip-files', slug: 'unzip-files', files: [zip('files.zip')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },
   { id: 'markdown-to-pdf', slug: 'markdown-to-pdf', files: [doc('notes.md')], downloads: false, check: ({ text }) => assert.match(text, /Print PDF/) },
   { id: 'phone-rtf-to-markdown', slug: 'rtf-to-markdown', viewport: { width: 375, height: 812 }, files: [real('libreoffice.rtf')], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /# Trip report/) },
+
+  // PDF pages: edits must survive in the downloaded document, including order.
+  { id: 'number-pdf-pages', slug: 'add-page-numbers-to-pdf', files: [pdf('mixed.pdf')], before: async page => {
+    await page.getByLabel('Start number', { exact: true }).fill('7');
+    await page.getByLabel('First page to number').fill('2');
+    await page.getByLabel('Number format').selectOption('page-label');
+  }, check: checkPdf([fixturePages[0], ...fixturePages.slice(1).map((text, i) => `${text} Page ${i + 7}`)], [0, 90, 0, 0]) },
+  { id: 'delete-pdf-page', slug: 'delete-pdf-pages', files: [pdf('mixed.pdf')], before: page => pageCard(page, 1).getByRole('button', { name: 'Remove page', exact: true }).click(), check: checkPdf([fixturePages[0], fixturePages[2], fixturePages[3]]) },
+  { id: 'extract-pdf-range', slug: 'extract-pdf-pages', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Page ranges').fill('2-3'), check: checkPdf(fixturePages.slice(1, 3), [90, 0]) },
+  { id: 'organize-pdf-pages', slug: 'organize-pdf', files: [pdf('mixed.pdf')], before: page => pageCard(page, 1).getByRole('button', { name: 'Move before', exact: true }).click(), check: checkPdf([fixturePages[1], fixturePages[0], fixturePages[2], fixturePages[3]], [90, 0, 0, 0]) },
+  { id: 'rotate-pdf-page', slug: 'rotate-pdf', files: [pdf('mixed.pdf')], before: page => pageCard(page, 0).getByRole('button', { name: 'Rotate page', exact: true }).click(), check: checkPdf(fixturePages, [90, 90, 0, 0]) },
+  { id: 'pdf-kit-duplicate-page', slug: 'pdf-kit', files: [pdf('mixed.pdf')], before: async page => {
+    await pickAction(page, 'Organise pages');
+    await pageCard(page, 0).getByRole('button', { name: 'Duplicate page', exact: true }).click();
+  }, check: checkPdf([fixturePages[0], ...fixturePages], [0, 0, 90, 0, 0]) },
+  { id: 'split-pdf-ranges', slug: 'split-pdf', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Page ranges').fill('1-2,3-4'), check: async ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.deepEqual(Object.keys(files).sort(), ['pages-1-2.pdf', 'pages-3-4.pdf']);
+    await pdfPages(files['pages-1-2.pdf'], fixturePages.slice(0, 2), [0, 90]);
+    await pdfPages(files['pages-3-4.pdf'], fixturePages.slice(2), [0, 0]);
+  } },
+  { id: 'merge-pdf-and-pictures', slug: 'merge-pdf-and-images', files: [pdf('mixed.pdf'), pdf('pixel.png'), pdf('pixel.jpg')], check: async ({ downloads }) => {
+    await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
+      assert.equal(document.numPages, 6);
+      for (let i = 1; i <= 4; i++) {
+        const page = await document.getPage(i);
+        assert.equal((await page.getTextContent()).items.filter(item => 'str' in item).map(item => item.str).join(' '), fixturePages[i - 1]);
+      }
+      for (const number of [5, 6]) {
+        const page = await document.getPage(number);
+        await hasPicture(page);
+        near([...(await renderedPage(page, 8)).data.subarray(0, 4)], red);
+      }
+    });
+  } },
+  { id: 'jpg-to-pdf-content', slug: 'jpg-to-pdf', files: [pdf('pixel.jpg')], check: picturePdf },
+  { id: 'png-to-pdf-content', slug: 'png-to-pdf', files: [pdf('pixel.png')], check: picturePdf },
+  { id: 'pdf-to-png-content', slug: 'pdf-to-png', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Image scale').fill('1'), check: async ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.deepEqual(Object.keys(files).sort(), [1, 2, 3, 4].map(n => `pdf-1-page-${n}.png`));
+    for (const [i, [width, height]] of [[300, 400], [842, 596], [612, 792], [400, 300]].entries()) {
+      const data = await pixels(files[`pdf-1-page-${i + 1}.png`], 'png', width, height);
+      assert.ok(data.some((value, at) => at % 4 !== 3 && value < 100), 'rendered page contains its ink');
+    }
+    const data = await pixels(files['pdf-1-page-3.png'], 'png', 612, 792);
+    near([...data.subarray((742 * 612 + 50) * 4, (742 * 612 + 50) * 4 + 4)], [255, 0, 0, 255]);
+  } },
+  { id: 'pdf-to-text-content', slug: 'pdf-to-text', files: [pdf('mixed.pdf')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.txt$/));
+    assert.match(text, /^--- Page 1 ---\nFixture page 1/);
+    assert.deepEqual(text.split('\n\f\n').map(part => part.trim()), fixturePages.map((text, index) => `--- Page ${index + 1} ---\n${text}`));
+  } },
+  { id: 'protect-pdf-password', slug: 'protect-pdf', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Open password').fill('fixture'), check: async ({ downloads }) => {
+    const bytes = named(downloads, /\.pdf$/).bytes;
+    await assert.rejects(readPdf(bytes, () => {}), { name: 'PasswordException' });
+    await readPdf(bytes, async document => {
+      assert.equal(document.numPages, 4);
+      for (let i = 1; i <= 4; i++) {
+        const page = await document.getPage(i);
+        assert.equal((await page.getTextContent()).items.filter(item => 'str' in item).map(item => item.str).join(' '), fixturePages[i - 1]);
+      }
+    }, 'fixture');
+  } },
+  { id: 'unlock-pdf-password', slug: 'unlock-pdf', files: [pdf('locked.pdf')], before: page => page.getByLabel('Open password').fill('fixture'), check: async ({ downloads }) => {
+    const bytes = named(downloads, /\.pdf$/).bytes;
+    await pdfPages(bytes, ['']);
+    await readPdf(bytes, async document => assert.deepEqual((await document.getPage(1)).view, [0, 0, 200, 300]));
+  } },
+  { id: 'clean-pdf-metadata', slug: 'remove-pdf-metadata', files: [pdf('mixed.pdf')], check: async ({ downloads }) => {
+    const bytes = named(downloads, /\.pdf$/).bytes;
+    await readPdf(await readFile(pdf('mixed.pdf')), async document => assert.ok((await document.getMetadata()).info.Producer, 'source fixture contains metadata to remove'));
+    await pdfPages(bytes, fixturePages);
+    await readPdf(bytes, async document => {
+      const metadata = await document.getMetadata();
+      for (const key of ['Title', 'Author', 'Subject', 'Keywords', 'Creator', 'Producer', 'CreationDate', 'ModDate']) assert.equal(metadata.info[key], undefined, key);
+      assert.equal(metadata.metadata, null);
+    });
+  } },
+  { id: 'sign-pdf-drawn-stroke', slug: 'sign-pdf', files: [pdf('blank.pdf')], before: async page => {
+    const canvas = page.locator('canvas[aria-label]');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox(); assert.ok(box);
+    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.55);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3, { steps: 8 });
+    await page.mouse.move(box.x + box.width * 0.55, box.y + box.height * 0.6, { steps: 8 });
+    await page.mouse.up();
+  }, check: async ({ downloads }) => {
+    await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
+      assert.equal(document.numPages, 1);
+      const page = await document.getPage(1); await hasPicture(page);
+      // At native size the 60pt-wide signature has subpixel strokes. Render at
+      // 2× so antialiasing does not hide its dark centre from the ink check.
+      const { data, width, height } = await renderedPage(page, 2);
+      // The source is blank. Dark ink must appear where the signature was placed.
+      let ink = 0;
+      for (let y = Math.floor(height * 0.75); y < height; y++) for (let x = Math.floor(width * 0.1); x < width * 0.4; x++) {
+        if (data[(y * width + x) * 4] < 100) ink++;
+      }
+      assert.ok(ink > 100, 'drawn signature is visible in the downloaded PDF');
+    });
+  } },
+
+  // Delimited tables: assert whole rows, preserving identifiers and ordering.
+  { id: 'csv-to-json-content', slug: 'csv-to-json', files: [sheet('bom.csv')], check: ({ downloads }) => assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }]) },
+  { id: 'json-to-csv-content', slug: 'json-to-csv', files: [inline('items.json', '[{"id":"001","name":"Café"},{"id":"002","name":"Tea"}]', 'application/json')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
+  { id: 'tsv-to-csv-content', slug: 'tsv-to-csv', files: [inline('items.tsv', 'id\tname\n001\tCafé\n002\tTea\n', 'text/tab-separated-values')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
+  { id: 'deduplicate-csv-rows', slug: 'remove-duplicate-rows', files: [csv('duplicates.csv', 'id,name\n001,Tea\n001,Tea\n002,Coffee\n')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Tea'], ['002', 'Coffee']]) },
+  { id: 'sort-csv-numbers', slug: 'sort-csv', files: [table()], before: async page => {
+    await page.getByLabel('Sort columns').selectOption('#2');
+    await page.getByLabel(/^Read as/).selectOption('number');
+  }, check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name', 'amount'], ['001', 'Coffee', '3'], ['002', 'Tea', '12'], ['003', 'Tea', '20']]) },
+  { id: 'filter-csv-rows-and-columns', slug: 'filter-csv', files: [table()], before: async page => {
+    await page.getByRole('button', { name: 'Add filter', exact: true }).click();
+    await page.getByLabel(/^Row filters/).selectOption('#2');
+    await page.getByLabel('Keep rows where').selectOption('gt');
+    await page.getByLabel('Value', { exact: true }).fill('10');
+    await page.getByRole('checkbox', { name: 'id', exact: true }).uncheck();
+  }, check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['name', 'amount'], ['Tea', '12'], ['Tea', '20']]) },
+  { id: 'compare-csv-change-report', slug: 'compare-csv', files: [csv('before.csv', 'id,name\n001,Tea\n002,Coffee\n'), csv('after.csv', 'id,name\n001,Green tea\n003,Cocoa\n')], check: ({ downloads }) => {
+    const rows = csvDownload(downloads);
+    assert.deepEqual(rows[0], ['Change', 'Key', 'Column', 'Before', 'After']);
+    assert.deepEqual(rows.slice(1), [['Changed', '001', 'name', 'Tea', 'Green tea'], ['Removed', '002', 'id', '002', ''], ['Removed', '002', 'name', 'Coffee', ''], ['Added', '003', 'id', '', '003'], ['Added', '003', 'name', '', 'Cocoa']]);
+  } },
+  { id: 'join-csv-by-key', slug: 'merge-csv-by-column', files: [csv('orders.csv', 'id,item\n002,Tea\n001,Coffee\n003,Cocoa\n'), csv('prices.csv', 'id,price\n001,3\n002,12\n')], check: ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.deepEqual(Object.keys(files).sort(), ['joined.csv', 'keys.csv']);
+    assert.deepEqual(csvRows(files['joined.csv']), [['id', 'item', 'id', 'price'], ['001', 'Coffee', '001', '3'], ['002', 'Tea', '002', '12'], ['003', 'Cocoa', '', '']]);
+    assert.ok(csvRows(files['keys.csv']).some(row => row.includes('003') && row.includes('Unmatched key')), 'audit names unmatched key');
+  } },
+  { id: 'split-csv-row-count', slug: 'split-csv', files: [table()], before: page => page.getByLabel('Rows per file').fill('2'), check: ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.equal(Object.keys(files).length, 2);
+    const parts = Object.keys(files).sort().map(name => { assert.match(name, /\.csv$/); return csvRows(files[name]); });
+    assert.deepEqual(parts, [[['id', 'name', 'amount'], ['002', 'Tea', '12'], ['001', 'Coffee', '3']], [['id', 'name', 'amount'], ['003', 'Tea', '20']]]);
+  } },
+  { id: 'sheet-kit-convert-from-picker', slug: 'sheet-kit', files: [sheet('bom.csv')], before: page => pickAction(page, 'CSV to JSON'), check: ({ downloads }) => assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }]) },
+
+  // Images: decode the actual file, check format, geometry and a known pixel.
+  { id: 'compress-jpg-content', slug: 'compress-jpg', files: [pdf('pixel.jpg')], check: imageCheck('jpeg', 1, 1, red) },
+  { id: 'jpg-to-png-content', slug: 'jpg-to-png', files: [pdf('pixel.jpg')], check: imageCheck('png', 1, 1, red) },
+  { id: 'jpg-to-webp-content', slug: 'jpg-to-webp', files: [pdf('pixel.jpg')], check: imageCheck('webp', 1, 1, red) },
+  { id: 'png-to-jpg-content', slug: 'png-to-jpg', files: [pdf('pixel.png')], check: imageCheck('jpeg', 1, 1, red) },
+  { id: 'webp-to-jpg-content', slug: 'webp-to-jpg', files: [redWebp], check: imageCheck('jpeg', 1, 1, red) },
+  { id: 'image-convert-from-picker', slug: 'image-convert', files: [pdf('pixel.png')], before: async page => {
+    await pickAction(page, 'Convert images');
+    await page.getByLabel('Output format').selectOption('image/webp');
+  }, check: imageCheck('webp', 1, 1, red) },
+  { id: 'crop-image-area', slug: 'crop-image', files: [image('rgba-metadata.png')], before: async page => {
+    await page.getByLabel('Left (%)', { exact: true }).fill('25');
+    await page.getByLabel('Width (%)', { exact: true }).fill('50');
+  }, check: imageCheck('png', 2, 2, [40, 80, 120, 128]) },
+  { id: 'rotate-image-quarter-turn', slug: 'rotate-image', files: [image('rgba-metadata.png')], before: page => page.getByLabel(/^Rotation/).selectOption('90'), check: imageCheck('png', 2, 4, [40, 80, 120, 128]) },
+  { id: 'resize-image-dimensions', slug: 'resize-image', files: [image('rgba-metadata.png')], before: async page => {
+    await page.getByLabel('Maximum width in pixels').fill('2');
+    await page.getByLabel('Maximum height in pixels').fill('2');
+  }, check: imageCheck('png', 2, 1, [40, 80, 120, 128]) },
+  { id: 'favicon-generated-icons', slug: 'favicon-generator', files: [pdf('pixel.png')], check: async ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.deepEqual(Object.keys(files).sort(), ['favicon.html', 'favicon.ico', ...[16, 32, 48, 180, 192, 512].map(size => `icon-${size}.png`)].sort());
+    for (const size of [16, 32, 48, 180, 192, 512]) near([...(await pixels(files[`icon-${size}.png`], 'png', size, size)).subarray(0, 4)], [255, 0, 0, 255]);
+    starts(files['favicon.ico'], '\0\0\x01\0');
+    assert.equal(files['favicon.ico'].readUInt16LE(4), 3);
+    for (let i = 0; i < 3; i++) {
+      const offset = files['favicon.ico'].readUInt32LE(6 + i * 16 + 12), size = files['favicon.ico'].readUInt32LE(6 + i * 16 + 8);
+      await pixels(files['favicon.ico'].subarray(offset, offset + size), 'png', [16, 32, 48][i], [16, 32, 48][i]);
+    }
+    assert.match(files['favicon.html'].toString(), /rel="icon"/);
+    assert.match(files['favicon.html'].toString(), /favicon\.ico/);
+  } },
+  { id: 'remove-photo-location-content', slug: 'remove-photo-location', files: [locatedPhoto], check: async ({ downloads }) => {
+    const bytes = named(downloads, /\.jpe?g$/).bytes;
+    near([...(await pixels(bytes, 'jpeg', 1, 1)).subarray(0, 4)], red);
+    assert.doesNotMatch(bytes.toString('latin1'), /GPSLatitude|GPSLongitude|xmpmeta/);
+    assert.equal((await sharp(bytes).metadata()).xmp, undefined);
+    assert.deepEqual(await sharp(bytes).raw().toBuffer(), await sharp(locatedPhoto.buffer).raw().toBuffer(), 'location removal preserves decoded pixels');
+  } },
+
+  // Documents: assert structure as well as source words in each output format.
+  { id: 'docx-to-text-content', slug: 'docx-to-text', files: [doc('text.docx')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.txt$/)); assert.match(text, /^Box notes/); assert.match(text, /First item/); assert.match(text, /Box\s+Open/);
+  } },
+  { id: 'docx-to-html-content', slug: 'docx-to-html', files: [doc('text.docx')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.html$/)); assert.match(text, /^<!doctype html>/i); assert.match(text, /<h1>Box notes<\/h1>/); assert.match(text, /<strong>Bold<\/strong>/); assert.match(text, /<td><p>Open<\/p><\/td>/);
+  } },
+  { id: 'doc-text-with-picture', slug: 'doc-text', files: [doc('content.docx')], before: page => pickAction(page, 'Word to Markdown'), check: async ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.match(files['document.md'].toString(), /^# Box notes/);
+    assert.match(files['document.md'].toString(), /images\/image-1\.png/);
+    near([...(await pixels(files['images/image-1.png'], 'png', 1, 1)).subarray(0, 4)], [40, 80, 120, 255]);
+  } },
+  { id: 'epub-to-markdown-content', slug: 'epub-to-markdown', files: [real('libreoffice.epub')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.md$/)); assert.match(text, /^# /); assert.match(text, /Trip report/); assert.match(text, /\| Ferry \| 12\.50 \|/); assert.match(text, /中文段落/);
+  } },
+  { id: 'odt-to-markdown-content', slug: 'odt-to-markdown', files: [real('libreoffice.odt')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.md$/)); assert.match(text, /^# Trip report/); assert.match(text, /\| Lunch \\\| tea \| 8\.00 \|/); assert.doesNotMatch(text, /\\\\\|/);
+  } },
+  { id: 'pptx-to-markdown-content', slug: 'pptx-to-markdown', files: [real('libreoffice.pptx')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.md$/)); assert.match(text, /^## Slide 1/); assert.match(text, /Quarterly review/); assert.match(text, /## Slide 2/); assert.match(text, /\| North \| 12 \|/);
+  } },
+  { id: 'notebook-to-markdown-content', slug: 'ipynb-to-markdown', files: [inline('notes.ipynb', JSON.stringify({ nbformat: 4, nbformat_minor: 5, metadata: {}, cells: [
+    { cell_type: 'markdown', metadata: {}, source: ['# Experiment\n', 'Known result.'] },
+    { cell_type: 'code', metadata: {}, execution_count: 1, source: ['print(2 + 3)'], outputs: [{ output_type: 'stream', name: 'stdout', text: ['5\n'] }] },
+  ] }), 'application/x-ipynb+json')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.md$/)); assert.match(text, /^# Experiment/); assert.match(text, /```[\w]*\nprint\(2 \+ 3\)\n```/); assert.match(text, /```text\n5\n```/);
+  } },
+  { id: 'csv-to-markdown-content', slug: 'csv-to-markdown', files: [csv('items.csv', 'name,amount\nTea,12\nCoffee,3\n')], check: ({ downloads }) => {
+    const text = textOf(named(downloads, /\.md$/)); assert.match(text, /^\| name \| amount \|/); assert.match(text, /\| --- \| --- \|/); assert.match(text, /\| Tea \| 12 \|/); assert.match(text, /\| Coffee \| 3 \|/);
+  } },
+
+  // Checksums use the published SHA-256 vectors, including the empty file.
+  ...['file-hash', 'file-checksum', 'sha256-checksum'].map(slug => ({ id: `${slug}-known-digests`, slug, files: [inline('abc.txt', 'abc'), inline('empty.txt', '')], before: page => page.getByLabel('Expected checksum').fill('BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD'), check: ({ downloads, text }) => {
+    const list = textOf(named(downloads, /\.txt$/));
+    assert.match(list, /^[a-f0-9]{64}  /);
+    assert.equal(list, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  abc.txt\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  empty.txt\n');
+    assert.match(text, /Matches/); assert.match(text, /Does not match/);
+  } })),
+  { id: 'zip-kit-mixed-files', slug: 'zip-kit', files: [inline('hello.txt', 'Hello from the browser.\n'), { name: 'pixel.png', mimeType: 'image/png', buffer: await readFile(pdf('pixel.png')) }], before: page => pickAction(page, 'Zip it'), check: async ({ downloads }) => {
+    const files = archive(named(downloads, /\.zip$/));
+    assert.deepEqual(Object.keys(files).sort(), ['hello.txt', 'pixel.png']);
+    assert.equal(files['hello.txt'].toString(), 'Hello from the browser.\n');
+    assert.deepEqual(files['pixel.png'], await readFile(pdf('pixel.png')), 'archive preserves original image bytes');
+    await pixels(files['pixel.png'], 'png', 1, 1);
+  } },
 ];

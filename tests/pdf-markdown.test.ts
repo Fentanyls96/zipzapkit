@@ -45,3 +45,8 @@ it('builds a table when numbers are right aligned under their headings and some 
   ] }]);
   expect(text).toBe('| Date | Description | Withdrawals | Deposits | Balance |\n| --- | --- | --- | --- | --- |\n|  | Opening balance |  |  | 1,827.35 |\n| 01/02 | Cedar market | 98.02 |  | 1,729.33 |\n| 01/03 | Salary deposit |  | 311.53 | 2,040.86 |\n\nA sentence after the table ends here.\n');
 });
+it('drops a running head repeated on both pages of a two-page file, and keeps a line that differs', () => {
+  const page = (n: number, body: string, top: string): TextPage => ({ width: 600, height: 800, runs: [run(top, 50, 780, 8), run(body, 50, 600), run(`Page ${n} of 2`, 280, 20, 8)] });
+  expect(pagesToMarkdown([page(1, 'First page body.', 'Harbour Survey 2026'), page(2, 'Second page body.', 'Harbour Survey 2026')])).toBe('First page body.\n\nSecond page body.\n');
+  expect(pagesToMarkdown([page(1, 'First page body.', 'Chapter one'), page(2, 'Second page body.', 'Chapter two')])).toContain('Chapter one');
+});

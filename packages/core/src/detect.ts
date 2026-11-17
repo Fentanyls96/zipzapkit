@@ -9,13 +9,14 @@ const extensions: Record<string, string> = {
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   html: 'text/html', htm: 'text/html', epub: 'application/epub+zip', ipynb: 'application/x-ipynb+json',
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', odt: 'application/vnd.oasis.opendocument.text',
-  csv: 'text/csv', tsv: 'text/tab-separated-values', json: 'application/json', ndjson: 'application/x-ndjson', jsonl: 'application/x-ndjson',
+  rtf: 'application/rtf', csv: 'text/csv', tsv: 'text/tab-separated-values', json: 'application/json', ndjson: 'application/x-ndjson', jsonl: 'application/x-ndjson',
 };
 /** A short local header is enough. A recognised signature always wins over the name. */
 export function detectFileType(bytes: Uint8Array, name = ''): string {
   const at = (offset: number, value: number[]) => value.every((byte, index) => bytes[offset + index] === byte);
   const text = (offset: number, value: string) => at(offset, [...value].map(char => char.charCodeAt(0)));
   if (text(0, '%PDF-')) return 'application/pdf';
+  if (text(0, '{\\rtf')) return 'application/rtf';
   if (at(0, [137,80,78,71,13,10,26,10])) return 'image/png';
   if (at(0, [255,216,255])) return 'image/jpeg';
   if (text(0, 'RIFF') && text(8, 'WEBP')) return 'image/webp';

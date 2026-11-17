@@ -5,14 +5,16 @@ const allowed = new Set(['p','h1','h2','h3','h4','h5','h6','ul','ol','li','table
 const blocked = new Set(['script','style','iframe','object','embed','svg','math','template','link','meta','base','form','input','button','textarea','select']);
 function link(value: string) { return /^(?:https?:\/\/|mailto:|#[\w.-])/i.test(value) && !/[\x00-\x20]/.test(value); }
 /** Rebuild from an allowlist. Raw HTML in Markdown never reaches the browser unchanged. */
-export function cleanHtml(html: string, images: ReadonlySet<string> = new Set(), alsoBlocked: readonly string[] = []) {
+/** `emphasis` maps a class attribute to bold and italic, for books that style text with classes instead of tags. */
+export function cleanHtml(html: string, images: ReadonlySet<string> = new Set(), alsoBlocked: readonly string[] = [], emphasis?: (classes: string) => { bold: boolean; italic: boolean }) {
   const doc = parseDocument(html);
   function render(node: AnyNode, depth=0): string {
     if (depth > 100) throw {code:'document-limit'};
     if (node.type==='text') return escapeHtml(node.data);
     if (!('attribs' in node)) return '';
     const tag=node.name.toLowerCase(); if(blocked.has(tag)||alsoBlocked.includes(tag))return '';
-    const children=node.children.map(child=>render(child,depth+1)).join('');
+    let children=node.children.map(child=>render(child,depth+1)).join('');
+    if(emphasis&&node.attribs.class&&children.trim()&&!/^(?:h[1-6]|table|thead|tbody|tfoot|tr|ul|ol|pre)$/.test(tag)){const style=emphasis(node.attribs.class);if(style.italic)children=`<em>${children}</em>`;if(style.bold)children=`<strong>${children}</strong>`;}
     if(!allowed.has(tag))return children;
     if(tag==='img') { const src=node.attribs.src; return src && images.has(src) ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(node.attribs.alt ?? '')}">` : ''; }
     const attrs=tag==='a' && node.attribs.href && link(node.attribs.href) ? ` href="${escapeHtml(node.attribs.href)}" rel="noreferrer noopener"` : '';

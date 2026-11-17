@@ -4,12 +4,14 @@ import type { ArtifactRef, EngineContext } from '@repo/core/contract';
 import { check, entryChunks, inspectArchive, pause, type ZipEntry } from '@repo/core/archive';
 import { cleanHtml, mdEscape, toText } from './text.js';
 import { manifest } from '../manifest.js';
+import { rtfToMarkdown } from './rtf.js';
 
 /** Sources this operation reads. Each one becomes Markdown text; nothing is rendered or executed. */
 export const HTML = 'text/html', EPUB = 'application/epub+zip', PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 export const ODT = 'application/vnd.oasis.opendocument.text', IPYNB = 'application/x-ipynb+json';
 export const CSV = 'text/csv', TSV = 'text/tab-separated-values', XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-export const markdownSources = [HTML, EPUB, PPTX, ODT, IPYNB, CSV, TSV, XLSX];
+export const RTF = 'application/rtf';
+export const markdownSources = [HTML, EPUB, PPTX, ODT, IPYNB, CSV, TSV, XLSX, RTF];
 
 const LIMIT = 20_000_000, ENTRY_LIMIT = 60_000_000, ROW_LIMIT = 20_000, CELL_LIMIT = 2_000_000;
 const invalid = (): never => { throw { code: 'document-invalid' }; };
@@ -85,19 +87,38 @@ async function relations(pack: Awaited<ReturnType<typeof container>>, part: stri
   return map;
 }
 
-function html(source: string) { return toText(cleanHtml(source, new Set(), ['nav', 'aside', 'footer', 'noscript', 'head']), true); }
+type Emphasis = (classes: string) => { bold: boolean; italic: boolean };
+function html(source: string, emphasis?: Emphasis) { return toText(cleanHtml(source, new Set(), ['nav', 'aside', 'footer', 'noscript', 'head'], emphasis), true); }
+/** Text already written as Markdown, placed in a table cell. */
+const filled = (markdown: string) => markdown.trim().replace(/\r?\n+/g, '<br>');
+/** Simple class rules in a book's style sheets: which classes mean bold, which italic. */
+function classEmphasis(sheets: string[]): Emphasis | undefined {
+  const bold = new Set<string>(), italic = new Set<string>();
+  for (const sheet of sheets) for (const rule of sheet.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const isBold = /font-weight\s*:\s*(?:bold|[6-9]00)/i.test(rule[2]!), isItalic = /font-style\s*:\s*(?:italic|oblique)/i.test(rule[2]!); if (!isBold && !isItalic) continue;
+    for (const selector of rule[1]!.split(',')) { const name = /^\s*[a-z0-9]*\.([\w-]+)\s*$/i.exec(selector)?.[1]; if (!name) continue; if (isBold) bold.add(name); if (isItalic) italic.add(name); }
+  }
+  if (!bold.size && !italic.size) return;
+  return classes => { const names = classes.split(/\s+/); return { bold: names.some(name => bold.has(name)), italic: names.some(name => italic.has(name)) }; };
+}
 
 async function epub(ctx: EngineContext, ref: ArtifactRef) {
   const pack = await container(ctx, ref); if (!pack.has('META-INF/container.xml')) invalid();
   const root = find(xml(await pack.read('META-INF/container.xml')), 'rootfile')?.attribs['full-path']; if (!root || !pack.has(root)) invalid();
   const opf = xml(await pack.read(root!)), items = new Map(all(opf, 'item').map(item => [item.attribs.id ?? '', item]));
   const title = plain(find(opf, 'dc:title')).trim(), parts: string[] = title ? ['# ' + mdEscape(title)] : [];
-  let size = 0;
+  let size = 0, sheetBytes = 0; const sheets: string[] = [];
+  for (const item of items.values()) {
+    if (item.attribs['media-type'] !== 'text/css') continue;
+    const path = resolve(root!, item.attribs.href ?? ''); if (!path || !pack.has(path)) continue;
+    const bytes = await pack.read(path); sheetBytes += bytes.length; if (sheetBytes > 2_000_000) break; sheets.push(new TextDecoder().decode(bytes));
+  }
+  const emphasis = classEmphasis(sheets);
   for (const itemref of all(find(opf, 'spine'), 'itemref')) {
     const item = items.get(itemref.attribs.idref ?? ''); if (!item || /\bnav\b/.test(item.attribs.properties ?? '')) continue;
     if (!/x?html/i.test(item.attribs['media-type'] ?? '')) continue;
     const path = resolve(root!, item.attribs.href ?? ''); if (!path || !pack.has(path)) continue;
-    await pause(ctx); const text = html(decodeHtml(await pack.read(path))).trim(); if (!text) continue;
+    await pause(ctx); const text = html(decodeHtml(await pack.read(path)), emphasis).trim(); if (!text) continue;
     size += text.length; if (size > LIMIT) tooLarge(); parts.push(text);
   }
   if (!parts.length) invalid();
@@ -106,7 +127,7 @@ async function epub(ctx: EngineContext, ref: ArtifactRef) {
 
 /** DrawingML paragraphs: runs keep bold and italic, body placeholders become bullets by level. */
 function drawingParagraphs(body: Element | undefined, bullets: boolean) {
-  const lines: string[] = [];
+  const lines: { item: boolean; text: string }[] = [];
   for (const paragraph of kids(body, 'a:p')) {
     let text = '';
     for (const run of kids(paragraph)) {
@@ -118,10 +139,12 @@ function drawingParagraphs(body: Element | undefined, bullets: boolean) {
       text += mark ? value.replace(/^(\s*)(.*?)(\s*)$/s, `$1${mark}$2${mark}$3`) : value;
     }
     text = text.trim(); if (!text) continue;
-    const level = Math.min(8, Math.max(0, Number(kids(paragraph, 'a:pPr')[0]?.attribs.lvl ?? 0) || 0));
-    lines.push(bullets ? '  '.repeat(level) + '- ' + text.replace(/\n+/g, ' ') : text.replace(/\n/g, '  \n'));
+    const properties = kids(paragraph, 'a:pPr')[0], level = Math.min(8, Math.max(0, Number(properties?.attribs.lvl ?? 0) || 0));
+    // A paragraph is a list item when its text box is a body placeholder or it carries its own bullet or number.
+    const numbered = kids(properties, 'a:buAutoNum').length > 0, marked = numbered || kids(properties, 'a:buChar').length > 0, item = kids(properties, 'a:buNone').length ? false : bullets || marked;
+    lines.push({ item, text: item ? '  '.repeat(level) + (numbered ? '1. ' : '- ') + text.replace(/\n+/g, ' ') : text.replace(/\n/g, '\\\n') });
   }
-  return lines.join(bullets ? '\n' : '\n\n');
+  return lines.map((line, index) => (index ? (line.item && lines[index - 1]!.item ? '\n' : '\n\n') : '') + line.text).join('');
 }
 function slideContent(doc: AnyNode) {
   let title = ''; const blocks: string[] = [];
@@ -131,7 +154,7 @@ function slideContent(doc: AnyNode) {
       if (shape.name === 'p:grpSp') visit(shape, depth + 1);
       else if (shape.name === 'p:graphicFrame') {
         for (const grid of all(shape, 'a:tbl')) {
-          const rows = kids(grid, 'a:tr').map(row => kids(row, 'a:tc').map(tc => cell(drawingParagraphs(kids(tc, 'a:txBody')[0], false).replace(/\n{2,}/g, '\n'))));
+          const rows = kids(grid, 'a:tr').map(row => kids(row, 'a:tc').map(tc => filled(drawingParagraphs(kids(tc, 'a:txBody')[0], false))));
           const text = table(rows); if (text) blocks.push(text);
         }
       } else if (shape.name === 'p:sp') {
@@ -155,7 +178,9 @@ async function pptx(ctx: EngineContext, ref: ArtifactRef) {
     const section = ['## ' + (title || ui().slideHeading!.replace('{n}', String(index + 1))), ...blocks];
     const notes = [...(await relations(pack, path)).values()].find(rel => rel.type.endsWith('/notesSlide'))?.target;
     if (notes && pack.has(notes)) {
-      const text = all(find(xml(await pack.read(notes)), 'p:spTree'), 'p:sp').filter(shape => find(kids(shape, 'p:nvSpPr')[0], 'p:ph')?.attribs.type === 'body').map(shape => drawingParagraphs(kids(shape, 'p:txBody')[0], false)).filter(Boolean).join('\n\n');
+      // The notes text is the body placeholder; a file without placeholders keeps every text box except slide furniture.
+      const shapes = all(find(xml(await pack.read(notes)), 'p:spTree'), 'p:sp'), kindOf = (shape: Element) => find(kids(shape, 'p:nvSpPr')[0], 'p:ph')?.attribs.type;
+      const text = (shapes.some(shape => kindOf(shape) === 'body') ? shapes.filter(shape => kindOf(shape) === 'body') : shapes.filter(shape => !['sldImg', 'sldNum', 'dt', 'hdr', 'ftr'].includes(kindOf(shape) ?? ''))).map(shape => drawingParagraphs(kids(shape, 'p:txBody')[0], false)).filter(Boolean).join('\n\n');
       if (text) section.push('**' + ui().notesHeading + '**', text.split('\n').map(line => '> ' + line).join('\n'));
     }
     const text = section.join('\n\n'); size += text.length; if (size > LIMIT) tooLarge(); parts.push(text);
@@ -190,7 +215,7 @@ async function odt(ctx: EngineContext, ref: ArtifactRef) {
       const inner = kids(item).map(child => child.name === 'text:list' ? '\n' + block(child, depth + 1, listDepth + 1) : block(child, depth + 1, listDepth)).filter(Boolean);
       return '  '.repeat(listDepth) + '- ' + inner.join(' ').replace(/ ?\n/g, '\n').trim();
     }).filter(line => line.trim() !== '-').join('\n');
-    if (node.name === 'table:table') return table(all(node, 'table:table-row').map(row => kids(row, 'table:table-cell').map(tc => cell(kids(tc).map(child => block(child, depth + 1, 0)).filter(Boolean).join('\n')))));
+    if (node.name === 'table:table') return table(all(node, 'table:table-row').map(row => kids(row, 'table:table-cell').map(tc => filled(kids(tc).map(child => block(child, depth + 1, 0)).filter(Boolean).join('\n')))));
     if (['text:section', 'text:index-body', 'text:table-of-content'].includes(node.name)) return kids(node).map(child => block(child, depth + 1, listDepth)).filter(Boolean).join('\n\n');
     return '';
   };
@@ -296,7 +321,7 @@ export async function toMarkdown(ctx: EngineContext, ref: ArtifactRef): Promise<
   else {
     if (ref.bytes > LIMIT) tooLarge();
     const bytes = await ctx.files.read(ref); check(ctx);
-    text = ref.type === HTML ? html(decodeHtml(bytes)) : ref.type === IPYNB ? notebook(bytes) : table(delimited(decode(bytes), ref.type === TSV ? '\t' : undefined).map(row => row.map(cell)));
+    text = ref.type === RTF ? rtfToMarkdown(bytes, table) : ref.type === HTML ? html(decodeHtml(bytes)) : ref.type === IPYNB ? notebook(bytes) : table(delimited(decode(bytes), ref.type === TSV ? '\t' : undefined).map(row => row.map(cell)));
   }
   if (text.length > LIMIT) tooLarge();
   return tidy(text);

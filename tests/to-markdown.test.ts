@@ -114,3 +114,34 @@ it('sends a Word file through the mixed action to the existing Word reader', asy
   const text = new TextDecoder().decode(result.outputs[0]!.type === 'application/zip' ? unzipSync(bytes)['document.md']! : bytes);
   expect(text).toContain('# Box notes'); expect(text).toContain('**Bold**');
 });
+
+// Found with files exported by LibreOffice (2026-11-17).
+it('keeps a pipe in an OpenDocument or PowerPoint table cell escaped once', async () => {
+  const odt = await convert(zip({ mimetype: 'application/vnd.oasis.opendocument.text', 'content.xml': `<?xml version="1.0"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"><office:body><office:text><table:table><table:table-row><table:table-cell><text:p>A | B</text:p></table:table-cell><table:table-cell><text:p>C</text:p></table:table-cell></table:table-row></table:table></office:text></office:body></office:document-content>` }), 'a.odt', ODT);
+  expect(odt.text).toContain('| A \\| B | C |'); expect(odt.text).not.toContain('\\\\');
+});
+it('reads bullets set on a plain text box and notes stored without placeholders', async () => {
+  const ns = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const box = (body: string) => `<p:sp><p:nvSpPr><p:cNvPr id="1" name=""/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:txBody><a:bodyPr/>${body}</p:txBody></p:sp>`;
+  const para = (text: string, props = '') => `<a:p><a:pPr${props}</a:pPr><a:r><a:rPr/><a:t>${text}</a:t></a:r></a:p>`;
+  const rels = (items: string) => `<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items}</Relationships>`;
+  const table = `<p:graphicFrame><a:graphic><a:graphicData><a:tbl><a:tr><a:tc><a:txBody>${para('X | Y', '>')}</a:txBody></a:tc></a:tr></a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
+  const { text } = await convert(zip({
+    '[Content_Types].xml': '<Types/>', 'ppt/presentation.xml': `<?xml version="1.0"?><p:presentation ${ns}><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst></p:presentation>`,
+    'ppt/_rels/presentation.xml.rels': rels('<Relationship Id="rId1" Type="http://x/slide" Target="slides/slide1.xml"/>'),
+    'ppt/slides/slide1.xml': `<?xml version="1.0"?><p:sld ${ns}><p:cSld><p:spTree>${box(para('Plain line', '>'))}${box(para('Point', '><a:buChar char="•"/>') + para('Deeper', ' lvl="1"><a:buChar char="•"/>') + para('Step', '><a:buAutoNum type="arabicPeriod"/>'))}${table}</p:spTree></p:cSld></p:sld>`,
+    'ppt/slides/_rels/slide1.xml.rels': rels('<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide1.xml"/>'),
+    'ppt/notesSlides/notesSlide1.xml': `<?xml version="1.0"?><p:notes ${ns}><p:cSld><p:spTree>${box('')}${box(para('Say this aloud.', '>'))}</p:spTree></p:cSld></p:notes>`,
+  }), 'deck.pptx', PPTX);
+  expect(text).toBe('## Slide 1\n\nPlain line\n\n- Point\n  - Deeper\n1. Step\n\n| X \\| Y |\n| --- |\n\n**Notes**\n\n> Say this aloud.\n');
+});
+it('reads bold and italic set by style-sheet classes in an e-book', async () => {
+  const page = (body: string) => `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><link href="s.css" rel="stylesheet"/></head><body>${body}</body></html>`;
+  const { text } = await convert(zip({
+    mimetype: 'application/epub+zip', 'META-INF/container.xml': '<?xml version="1.0"?><container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf"/></rootfiles></container>',
+    'OEBPS/content.opf': '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf"><manifest><item id="c" href="c.xhtml" media-type="application/xhtml+xml"/><item id="s" href="s.css" media-type="text/css"/></manifest><spine><itemref idref="c"/></spine></package>',
+    'OEBPS/s.css': '/* .ghost { font-weight: bold } */ .span2 { font-weight: bold; } span.it, .also { font-style: italic } .plain { color: red } p > .nested { font-weight: bold }',
+    'OEBPS/c.xhtml': page('<p><span class="plain">We left at </span><span class="span2">dawn</span> for the <span class="it">harbour</span>, <span class="ghost">unmarked</span> and <span class="nested">unmatched</span>.</p>'),
+  }), 'b.epub', EPUB);
+  expect(text).toBe('We left at **dawn** for the *harbour*, unmarked and unmatched.\n');
+});

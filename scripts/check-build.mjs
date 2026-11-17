@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { loadEnv } from 'vite';
 import { repeatedLargeModules } from './build-dependencies.mjs';
+import { inlineScriptHashes } from './write-headers.mjs';
 import { tsImport } from 'tsx/esm/api';
 const { toolCatalog, toolRoutes } = await tsImport('../apps/web/src/catalog.ts', import.meta.url);
 const { htmlTruthProblems, llmsTruthProblems, componentTruthProblems } = await tsImport('./truth-gate.ts', import.meta.url);
@@ -385,26 +386,29 @@ for (const file of await readdir('dist/_astro')) {
 }
 console.log('Build verified: v4 drop box on every entry page');
 
-// The review sheet is reachable only by its direct URL.
-const reviewPath = '/design/scene/';
-const review = new JSDOM(await readFile('dist/design/scene/index.html', 'utf8'));
-assert.equal(review.window.document.querySelector('meta[name=robots]')?.content, 'noindex, nofollow');
-assert.equal(review.window.document.querySelectorAll('[data-review-state]').length, 10);
-assert.equal(review.window.document.querySelectorAll('.box-scene-compact').length, 2);
-assert.equal(review.window.document.querySelectorAll('[data-review-state=working] [data-frozen=true]').length, 2);
-review.window.close();
-for (const file of ['sitemap.xml', 'llms.txt', 'llms-full.txt']) assert.ok(!(await readFile(`dist/${file}`, 'utf8')).includes(reviewPath), `Review page leaked to ${file}`);
-async function checkReviewLinks(directory) {
+// The design review sheet stays in the source (component and tests) but is not published.
+await assert.rejects(access('dist/design'), 'The design review page must not be published');
+for (const file of ['sitemap.xml', 'llms.txt', 'llms-full.txt']) assert.ok(!(await readFile(`dist/${file}`, 'utf8')).includes('/design/'), `Review page leaked to ${file}`);
+
+// Security headers: one policy for every page, and every inline script on every page is allowed by hash.
+const headers = await readFile('dist/_headers', 'utf8'), policy = /Content-Security-Policy: (.+)/.exec(headers)?.[1] ?? '';
+for (const name of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy: strict-origin-when-cross-origin', 'Strict-Transport-Security: ', 'Permissions-Policy: ', 'Cross-Origin-Opener-Policy: same-origin']) assert.ok(headers.includes(name), `Missing header: ${name}`);
+for (const part of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", "form-action 'self'"]) assert.ok(policy.includes(part), `Policy lacks ${part}`);
+const scriptPolicy = /script-src ([^;]+)/.exec(policy)?.[1] ?? '';
+assert.ok(!/unsafe-inline|unsafe-eval(?!')|\*|https?:/.test(scriptPolicy.replace(/'wasm-unsafe-eval'/g, '')), 'Script policy must stay strict');
+for (const line of headers.split('\n')) assert.ok(line.length <= 2000, 'Header line too long for the host');
+async function checkInlineScripts(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = resolve(directory, entry.name);
-    if (entry.isDirectory()) { await checkReviewLinks(path); continue; }
+    if (entry.isDirectory()) { await checkInlineScripts(path); continue; }
     if (!entry.name.endsWith('.html')) continue;
-    const dom = new JSDOM(await readFile(path, 'utf8'));
-    assert.equal(dom.window.document.querySelector(`a[href="${reviewPath}"]`), null, `Review page linked from ${path}`);
-    dom.window.close();
+    const html = await readFile(path, 'utf8');
+    for (const hash of inlineScriptHashes(html)) assert.ok(scriptPolicy.includes(`'sha256-${hash}'`), `Inline script not allowed by the policy: ${path}`);
+    assert.doesNotMatch(html, /\son[a-z]+="/, `Inline event handler: ${path}`);
   }
 }
-await checkReviewLinks(resolve('dist'));
+await checkInlineScripts(resolve('dist'));
+console.log('Build verified: review page unpublished, security headers cover every inline script');
 // Initial home Bricolage text must fit the subset, so no full-font request is hidden by the report.
 const homeDom = new JSDOM(home), subset = createFont(await readFile('apps/web/public/fonts/bricolage-grotesque-home.woff2'));
 assert.ok(!subset.isCollection);
@@ -414,4 +418,4 @@ for (const node of homeDom.window.document.querySelectorAll('h1,h2,h3,.box-title
 }
 assert.equal(subset.variationAxes.wght.min, 200); assert.equal(subset.variationAxes.wght.max, 800);
 homeDom.window.close();
-console.log('Build verified: private scene sheet, tool-specific scene controls and complete home font subset');
+console.log('Build verified: tool-specific scene controls and complete home font subset');

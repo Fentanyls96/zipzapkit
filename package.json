@@ -16,7 +16,7 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 npm run dev -w @repo/web -- --host 127.0.0.1",
     "typecheck": "tsc -p tsconfig.engine.json && tsc -p tsconfig.json && tsc -p packages/license/tsconfig.json && tsc -p packages/license/tsconfig.browser.json && tsc -p workers/gateway/tsconfig.json && node scripts/check-no-dom.mjs && ASTRO_TELEMETRY_DISABLED=1 npm run check -w @repo/web",
     "test": "vitest run",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 npm run build -w @repo/web && node scripts/check-build.mjs && node scripts/build-gateway.mjs && npm run report:coverage",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 npm run build -w @repo/web && node scripts/write-headers.mjs && node scripts/check-build.mjs && node scripts/build-gateway.mjs && npm run report:coverage",
     "license:dev-key": "node scripts/license-dev-key.mjs",
     "check:licenses": "node --import tsx scripts/check-licenses.mjs",
     "report:size": "node --import tsx scripts/report-size.ts",

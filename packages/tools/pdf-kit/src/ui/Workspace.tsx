@@ -129,6 +129,7 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
     <div className="pdf-controls">
       {operations.length>1 && <label>{l.mode}<select aria-label={l.mode} value={mode} disabled={busy||loading} onChange={event=>setModeValue(event.target.value)}>{operations.map(op=><option key={op} value={op}>{l[op]}</option>)}</select></label>}
       {mode==='split' && <>{params.intent!=='extract' && select('splitMode',['ranges','every'],'ranges')}{params.splitMode==='every' && params.intent!=='extract'?number('every',1,1,2000):<label>{l.ranges}<input aria-label={l.ranges} value={String(params.ranges ?? '')} placeholder={u.rangeExample} disabled={busy} onChange={event=>change('ranges',event.target.value)} /></label>}</>}
+      {mode==='text' && select('textFormat',['plain','md'],'plain')}
       {mode==='images' && <>{select('format',['image/png','image/jpeg'],'image/png')}{number('scale',1.5,0.25,4,0.25)}</>}
       {(mode==='from-images'||mode==='merge'&&files.some(file=>file.type!=='application/pdf')) && <>{select('pageSize',['fit','a4','letter'],'fit')}{number('margin',0,0,144)}</>}
       <details className="pdf-help"><summary aria-label={u.help}>{u.helpSymbol}</summary><p>{params.intent==='remove'?u.removeHelp:params.intent==='extract'?u.extractHelp:mode==='split'?u.rangeHint:u.helpText}</p></details>

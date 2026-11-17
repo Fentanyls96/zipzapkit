@@ -39,7 +39,8 @@ function bodySize(all: Line[]) {
   for (const line of all) { const key = Math.round(line.size * 2) / 2; weight.set(key, (weight.get(key) ?? 0) + line.text.length); }
   return [...weight.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 10;
 }
-/** Running heads, feet and page numbers repeat at the same height across pages. */
+/** Running heads, feet and page numbers repeat at the same height across pages:
+ * on both pages of a two-page file, on most pages of a longer one. */
 function furniture(pages: TextPage[], all: Line[][]) {
   const seen = new Map<string, number>(), drop = new Set<Line>();
   const key = (line: Line, page: TextPage) => `${Math.round(line.y / 4)}|${line.text.replace(/\d+/g, '#')}`;
@@ -47,7 +48,7 @@ function furniture(pages: TextPage[], all: Line[][]) {
   all.forEach((list, i) => list.forEach(line => { if (edge(line, pages[i]!)) seen.set(key(line, pages[i]!), (seen.get(key(line, pages[i]!)) ?? 0) + 1); }));
   all.forEach((list, i) => list.forEach(line => {
     if (!edge(line, pages[i]!)) return;
-    if (/^(?:page\s+)?\d{1,4}(?:\s*(?:\/|of)\s*\d{1,4})?$/i.test(line.text) || (pages.length >= 3 && (seen.get(key(line, pages[i]!)) ?? 0) >= Math.max(3, Math.ceil(pages.length * 0.6)))) drop.add(line);
+    if (/^(?:page\s+)?\d{1,4}(?:\s*(?:\/|of)\s*\d{1,4})?$/i.test(line.text) || (seen.get(key(line, pages[i]!)) ?? 0) >= (pages.length === 2 ? 2 : Math.max(3, Math.ceil(pages.length * 0.6)))) drop.add(line);
   }));
   return drop;
 }

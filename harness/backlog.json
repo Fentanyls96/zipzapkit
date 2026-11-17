@@ -47,7 +47,7 @@
     {
       "id": "text-to-markdown",
       "priority": 3,
-      "status": "ready",
+      "status": "done",
       "title": "Plain text, JSON, YAML and source code to Markdown",
       "why": "Convert to Markdown covers documents but not the plain files people also paste into notes and AI assistants. The roadmap lists them as zero-dependency work.",
       "scope": "`packages/tools/doc-text`: plain text passes through with paragraphs kept; JSON, YAML and common source files are wrapped in a fenced block with the right language tag and a fence longer than any run of backticks inside. Join the mixed action. Type detection in `packages/core/src/detect.ts` and `selection.ts`.",

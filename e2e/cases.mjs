@@ -164,13 +164,15 @@ export const cases = [
     await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
       assert.equal(document.numPages, 1);
       const page = await document.getPage(1); await hasPicture(page);
-      const { data, width, height } = await renderedPage(page);
+      // At native size the 60pt-wide signature has subpixel strokes. Render at
+      // 2× so antialiasing does not hide its dark centre from the ink check.
+      const { data, width, height } = await renderedPage(page, 2);
       // The source is blank. Dark ink must appear where the signature was placed.
       let ink = 0;
       for (let y = Math.floor(height * 0.75); y < height; y++) for (let x = Math.floor(width * 0.1); x < width * 0.4; x++) {
         if (data[(y * width + x) * 4] < 100) ink++;
       }
-      assert.ok(ink > 10, 'drawn signature is visible in the downloaded PDF');
+      assert.ok(ink > 100, 'drawn signature is visible in the downloaded PDF');
     });
   } },
 
@@ -181,11 +183,11 @@ export const cases = [
   { id: 'deduplicate-csv-rows', slug: 'remove-duplicate-rows', files: [csv('duplicates.csv', 'id,name\n001,Tea\n001,Tea\n002,Coffee\n')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Tea'], ['002', 'Coffee']]) },
   { id: 'sort-csv-numbers', slug: 'sort-csv', files: [table()], before: async page => {
     await page.getByLabel('Sort columns').selectOption('#2');
-    await page.getByLabel('Read as', { exact: true }).selectOption('number');
+    await page.getByLabel(/^Read as/).selectOption('number');
   }, check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name', 'amount'], ['001', 'Coffee', '3'], ['002', 'Tea', '12'], ['003', 'Tea', '20']]) },
   { id: 'filter-csv-rows-and-columns', slug: 'filter-csv', files: [table()], before: async page => {
     await page.getByRole('button', { name: 'Add filter', exact: true }).click();
-    await page.getByLabel('Row filters', { exact: true }).selectOption('#2');
+    await page.getByLabel(/^Row filters/).selectOption('#2');
     await page.getByLabel('Keep rows where').selectOption('gt');
     await page.getByLabel('Value', { exact: true }).fill('10');
     await page.getByRole('checkbox', { name: 'id', exact: true }).uncheck();
@@ -223,7 +225,7 @@ export const cases = [
     await page.getByLabel('Left (%)', { exact: true }).fill('25');
     await page.getByLabel('Width (%)', { exact: true }).fill('50');
   }, check: imageCheck('png', 2, 2, [40, 80, 120, 128]) },
-  { id: 'rotate-image-quarter-turn', slug: 'rotate-image', files: [image('rgba-metadata.png')], before: page => page.getByLabel('Rotation', { exact: true }).selectOption('90'), check: imageCheck('png', 2, 4, [40, 80, 120, 128]) },
+  { id: 'rotate-image-quarter-turn', slug: 'rotate-image', files: [image('rgba-metadata.png')], before: page => page.getByLabel(/^Rotation/).selectOption('90'), check: imageCheck('png', 2, 4, [40, 80, 120, 128]) },
   { id: 'resize-image-dimensions', slug: 'resize-image', files: [image('rgba-metadata.png')], before: async page => {
     await page.getByLabel('Maximum width in pixels').fill('2');
     await page.getByLabel('Maximum height in pixels').fill('2');
@@ -288,7 +290,7 @@ export const cases = [
     assert.equal(list, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  abc.txt\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  empty.txt\n');
     assert.match(text, /Matches/); assert.match(text, /Does not match/);
   } })),
-  { id: 'zip-kit-mixed-files', slug: 'zip-kit', files: [inline('hello.txt', 'Hello from the browser.\n'), pdf('pixel.png')], before: page => pickAction(page, 'Zip it'), check: async ({ downloads }) => {
+  { id: 'zip-kit-mixed-files', slug: 'zip-kit', files: [inline('hello.txt', 'Hello from the browser.\n'), { name: 'pixel.png', mimeType: 'image/png', buffer: await readFile(pdf('pixel.png')) }], before: page => pickAction(page, 'Zip it'), check: async ({ downloads }) => {
     const files = archive(named(downloads, /\.zip$/));
     assert.deepEqual(Object.keys(files).sort(), ['hello.txt', 'pixel.png']);
     assert.equal(files['hello.txt'].toString(), 'Hello from the browser.\n');

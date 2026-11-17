@@ -3,6 +3,7 @@ import React from 'react';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import {webcrypto} from 'node:crypto';
+import {unzipSync,strFromU8} from 'fflate';
 import {MemoryFileStore,RejectingAssetLoader,StaticEntitlements} from '@repo/core/memory';
 import {resolveParams} from '@repo/core';
 import type {ToolManifest,ToolEngine,WorkspaceHost,JsonValue} from '@repo/core/contract';
@@ -36,6 +37,26 @@ it.each(['sort','filter','compare','join'])('guides %s through its options, resu
  await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.click(primary());await waitFor(()=>expect(primary().textContent).toBe(mode==='compare'?'Download report':'Download'));expect(host.download).not.toHaveBeenCalled();expect(document.querySelector('.step-question')?.textContent).toBe(sheet.content.en.ui[`done.${mode}`]);expect(document.querySelector('.step-outcome')?.textContent).toBeTruthy();
  if(mode==='compare'){expect(document.querySelectorAll('mark')).toHaveLength(2);expect(screen.getByText('Added: 0. Removed: 0. Changed: 1.')).toBeTruthy();}
  fireEvent.click(primary());await waitFor(()=>expect(host.download).toHaveBeenCalled());
+});
+it.each(['compare','join'])('runs %s with automatically selected keys from the shell defaults',async mode=>{
+ const host=await setup(sheet,sheets,mode,2);
+ // resolveParams supplies empty strings, rather than missing keys, on real pages.
+ expect(host.initialParams).toMatchObject({key:'',rightKey:'',header:'auto'});
+ render(<Sheet host={host}/>);
+ await waitFor(()=>expect(primary().disabled).toBe(false));
+ expect((screen.getByLabelText('Key column') as HTMLSelectElement).value).toBe('#0');
+ expect((screen.getByLabelText('Other key column') as HTMLSelectElement).value).toBe('#0');
+ fireEvent.click(primary());
+ await waitFor(()=>expect(primary().textContent).toBe(mode==='compare'?'Download report':'Download'));
+ expect(vi.mocked(host.run).mock.calls.find(([id])=>id===mode)![1].params).toMatchObject({key:'#0',rightKey:'#0'});
+ fireEvent.click(primary());await waitFor(()=>expect(host.download).toHaveBeenCalledOnce());
+ const output=vi.mocked(host.download).mock.calls[0]![0],bytes=await host.files.read(output);
+ if(mode==='compare')expect(new TextDecoder().decode(bytes)).toContain('Changed,001,name,Ada,Ann');
+ else {
+  expect(Array.from(bytes.subarray(0,4))).toEqual([80,75,3,4]);
+  const entries=unzipSync(bytes);expect(Object.keys(entries).sort()).toEqual(['joined.csv','keys.csv']);
+  expect(strFromU8(entries['joined.csv']!)).toContain('001,Ada,001,Ann');
+ }
 });
 it.each(['sort','filter'])('applies %s settings to CSV and TSV together, then offers one ZIP',async mode=>{
  const host=await setup(sheet,sheets,mode,2,{header:'yes'});host.inputs[1]!.type='text/tab-separated-values';render(<Sheet host={host}/>);await screen.findByRole('region');if(mode==='sort')fireEvent.change(screen.getByLabelText('Sort columns'),{target:{value:'#0'}});expect(screen.getByText(sheet.content.en.ui.batchTransform!)).toBeTruthy();fireEvent.click(primary());await waitFor(()=>expect(primary().textContent).toBe('Download'));fireEvent.click(primary());await waitFor(()=>expect(host.download).toHaveBeenCalledWith(expect.objectContaining({type:'application/zip'})));

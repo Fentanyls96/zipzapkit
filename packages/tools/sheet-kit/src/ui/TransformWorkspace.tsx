@@ -26,7 +26,7 @@ export default function TransformWorkspace({host,scene,onStateChange,onOptionsCh
   useEffect(()=>{if(mode==='sort'&&table)setKeys(old=>old.length===1&&!old[0]!.column?[{...old[0]!,column:'#0'}]:old);},[mode,table?.id]);
   // Pre-select a likely key so the button is usable at once; the user can change it.
   useEffect(()=>{if(!pair||!left||!right)return;const pick=(t:Inspection)=>{const n=t.columns.findIndex(name=>/^(?:id|key|code|no\.?|number|sku|e-?mail)$|[ _-]id$/i.test(name.trim()));return n<0?0:n;};
-    setParams(p=>{if(p.key&&p.rightKey)return p;const leftAt=p.key?Number(String(p.key).slice(1)):pick(left),same=right.columns.indexOf(left.columns[leftAt]??'');return {...p,key:p.key??`#${leftAt}`,rightKey:p.rightKey??`#${same<0?pick(right):same}`};});
+    setParams(p=>{if(p.key&&p.rightKey)return p;const leftAt=p.key?Number(String(p.key).slice(1)):pick(left),same=right.columns.indexOf(left.columns[leftAt]??'');return {...p,key:p.key||`#${leftAt}`,rightKey:p.rightKey||`#${same<0?pick(right):same}`};});
   },[pair,left?.id,right?.id]);
   const colSelect=(label:string,value:string,source:Inspection|undefined,onChange:(value:string)=>void)=><label>{label}<select value={value} disabled={busy||loading} onChange={e=>onChange(e.target.value)}><option value="">{u.columnFallback!.replace('{n}','')}</option>{source?.columns.map((name,i)=><option key={i} value={`#${i}`}>{name||u.columnFallback!.replace('{n}',String(i+1))}</option>)}</select></label>;
   const select=(key:string,values:string[],fallback:string)=><label>{l[key]}<select value={String(params[key]??fallback)} disabled={busy||loading} onChange={e=>change(key,e.target.value)}>{values.map(v=><option key={v} value={v}>{l[v]??u[v]}</option>)}</select></label>;

@@ -366,3 +366,36 @@ Supersedes the kitten, bubble and logo points of v4.
   a type badge and a one-line hint (`actionHint.<id>` in manifest content).
   After a drop the box shows the file, the question, and one card per action
   with the same hint.
+
+---
+
+## Tool workspace layout (owner decision, 2026-11-17)
+
+Reference picture: `docs/design/tool-layout-mock.html` (open it in a browser). It applies to tools that take files and
+give files back, once files are in. The statement tool keeps its table view.
+
+**Parts**
+
+- **Files area** (left on desktop, top on phone; `--mist` background). A heading with the count ("3 files") and, where
+  order matters, the hint "Drag to reorder". One card per file: a picture (first page of a PDF, the picture itself for
+  an image, the type badge for anything else), the name on one line, and a meta line ("4 pages · 312 KB",
+  "Picture · 1.4 MB"). Where order matters the card shows its position number. Each card has a remove control. The last
+  cell is an "Add files" tile with a dashed edge. Under the cards: "Sort by name" where order matters.
+- **Side panel** (right on desktop, 340px; below the files on phone). The action name as its heading. Each choice with a
+  fixed set of values is a group of option cards: a radio mark, the value's name, and one sentence saying what it does.
+  A choice that needs text or a number (page ranges, watermark text, a password) is a labelled field in the panel.
+  Nothing opens a second screen.
+- **Panel foot**, always in the same place: one sentence saying what you will get, the single primary button at full
+  width, then the lock line "No upload. No account.". On phone the foot sticks to the bottom of the screen.
+- **When the work is done**, the top of the panel shows the status (bolt, "All yours.", the measured time) and, where
+  the tool has one, a headline result in large type (for example "76% smaller" with the sizes under it). The button
+  becomes Download in the same place. Changing a choice runs the work again.
+- The "Do more with this file" cards sit under the two columns at full width.
+
+**Rules**
+
+- One primary button per screen, never two. Secondary controls are text buttons or small bordered buttons.
+- Every option card's sentence is true of what the engine does and comes from the manifest. No measured figure unless
+  that run measured it.
+- No new colours, no shadows, no gradients in the interface. The yellow bolt appears only as the status mark.
+- At 375px wide nothing scrolls sideways and every control is at least 40px tall.

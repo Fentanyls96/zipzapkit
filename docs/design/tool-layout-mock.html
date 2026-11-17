@@ -1,0 +1,133 @@
+<!doctype html><meta charset="utf-8"><title>Tool page layout</title>
+<style>
+:root{--paper:#fff;--mist:#F8FAFC;--line:#E2E8F0;--line-strong:#CBD5E1;--ink:#0F172A;--ink-soft:#475569;--zap:#FACC15;--zap-deep:#F59E0B;--zap-wash:#FEFCE8;--vault:#10B981}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#EEF2F6}
+.frame{background:var(--paper);margin:24px auto;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.desk{width:1160px}.phone{width:390px}
+.top{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-weight:700}
+.top span:last-child{font-weight:500;font-size:15px}
+.logo{display:flex;align-items:center;gap:8px}.logo i{width:26px;height:26px;border-radius:7px;background:var(--ink);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;left:9px;top:5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid var(--zap);transform:skewX(-14deg)}
+.head{padding:26px 28px 14px}.head h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;margin:0 0 6px;font-weight:800}.head p{margin:0;color:var(--ink-soft)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--line);min-height:470px}
+.files{padding:24px 28px;background:var(--mist)}
+.files h2,.side h2{font-size:15px;margin:0 0 14px;font-weight:700}
+.files h2 small{font-weight:400;color:var(--ink-soft);margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+.thumb{height:150px;border-radius:8px;background:#fff;border:1px solid var(--line);padding:12px 12px 0;overflow:hidden}
+.thumb b{display:block;height:7px;border-radius:3px;background:#CBD5E1;margin-bottom:7px}.thumb b:nth-child(1){width:60%;background:#94A3B8}.thumb b:nth-child(3){width:85%}.thumb b:nth-child(5){width:70%}.thumb b:nth-child(7){width:40%}
+.thumb.img{padding:0;background:linear-gradient(135deg,#7DD3FC,#FDE68A 60%,#86EFAC)}
+.name{font-size:13px;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:var(--ink-soft);margin:0 2px}
+.x{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:13px;line-height:20px;text-align:center;color:var(--ink-soft)}
+.num{position:absolute;left:6px;top:6px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:12px;line-height:22px;text-align:center}
+.add{border:2px dashed var(--line-strong);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink-soft);font-size:14px;min-height:206px;background:transparent}
+.add em{font-style:normal;font-size:26px;line-height:1;color:var(--ink)}
+.tip{font-size:13px;color:var(--ink-soft);margin-top:14px}
+.side{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.opt{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt u{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);margin-top:3px;text-decoration:none}.opt.on u{border:5px solid var(--ink)}
+.opt strong{display:block;font-size:14.5px}.opt span{font-size:13px;color:var(--ink-soft);line-height:1.35;display:block}
+.lab{font-size:13px;color:var(--ink-soft);margin:10px 0 6px}
+.foot{margin-top:auto;padding-top:16px}
+.out{font-size:14px;margin:0 0 10px}.out b{font-weight:700}
+.btn{display:block;width:100%;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;border:0}
+.lock{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-soft);margin-top:12px}.lock i{width:11px;height:10px;border-radius:2px;background:var(--vault);display:inline-block;position:relative}.lock i:before{content:"";position:absolute;left:2px;top:-6px;width:7px;height:7px;border:2px solid var(--vault);border-bottom:0;border-radius:4px 4px 0 0;box-sizing:border-box}
+.done{display:flex;align-items:center;gap:12px;margin-bottom:14px}.bolt{width:30px;height:38px;background:var(--zap);clip-path:polygon(60% 0,6% 55%,40% 55%,31% 100%,94% 40%,56% 40%)}
+.done strong{font-size:20px;letter-spacing:-.01em}.done span{display:block;font-size:13px;color:var(--ink-soft)}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}.big+p{margin:4px 0 0;font-size:13px;color:var(--ink-soft)}
+.next{padding:22px 28px 28px;border-top:1px solid var(--line)}.next h2{font-size:17px;margin:0 0 4px}.next p{margin:0 0 12px;font-size:14px;color:var(--ink-soft)}
+.nx{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.nx div{border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:600;font-size:14.5px}.nx span{display:block;font-weight:400;font-size:13px;color:var(--ink-soft)}
+.cap{width:1160px;margin:28px auto -10px;font-size:15px;font-weight:700;color:#334155}.cap small{font-weight:400;color:#64748B;margin-left:8px}
+.phone .head{padding:18px 16px 10px}.phone .head h1{font-size:27px}.phone .top{padding:0 16px}
+.phone .work{display:block;min-height:0}.phone .files{padding:16px}.phone .cards{grid-template-columns:1fr 1fr;gap:10px}.phone .thumb{height:120px}.phone .add{min-height:172px}
+.phone .side{border-left:0;border-top:1px solid var(--line);padding:16px 16px 96px}
+.bar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px 14px}.bar .out{margin:0 0 8px;font-size:13px}
+.row{display:flex;gap:28px;justify-content:center;align-items:flex-start;width:1160px;margin:0 auto}
+.note{width:700px;margin:24px 0;font-size:14px;color:#334155;line-height:1.6}.note b{color:var(--ink)}.note li{margin-bottom:6px}
+</style>
+
+<p class="cap">1 · Merge PDF, before running <small>files on the left, choices on the right, one button</small></p>
+<div class="frame desk" id="m1">
+  <div class="top"><span class="logo"><i></i>zipzapkit</span><span>Tools</span></div>
+  <div class="head"><h1>Merge PDFs.</h1><p>Put your PDFs in order.</p></div>
+  <div class="work">
+    <div class="files">
+      <h2>3 files<small>Drag to reorder</small></h2>
+      <div class="cards">
+        <div class="card"><span class="num">1</span><span class="x">×</span><div class="thumb"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><p class="name">contract-2026.pdf</p><p class="meta">4 pages · 312 KB</p></div>
+        <div class="card"><span class="num">2</span><span class="x">×</span><div class="thumb"><b></b><b></b><b></b><b></b><b></b></div><p class="name">appendix-a.pdf</p><p class="meta">2 pages · 88 KB</p></div>
+        <div class="card"><span class="num">3</span><span class="x">×</span><div class="thumb img"></div><p class="name">site-photo.jpg</p><p class="meta">Picture · 1.4 MB</p></div>
+        <div class="add"><em>+</em>Add files</div>
+      </div>
+      <p class="tip">Sort by name · Remove all</p>
+    </div>
+    <div class="side">
+      <h2>Merge options</h2>
+      <p class="lab" style="margin-top:0">Page size for pictures</p>
+      <div class="opt on"><u></u><div><strong>Fit the picture</strong><span>Each picture becomes a page of its own size.</span></div></div>
+      <div class="opt"><u></u><div><strong>A4</strong><span>Pictures are centred on A4 pages.</span></div></div>
+      <div class="opt"><u></u><div><strong>Letter</strong><span>Pictures are centred on US Letter pages.</span></div></div>
+      <div class="foot"><p class="out">You'll get <b>one PDF</b> with 7 pages.</p><button class="btn">Merge 3 files</button><div class="lock"><i></i>No upload. No account.</div></div>
+    </div>
+  </div>
+</div>
+
+<p class="cap">2 · Compress PDF, finished <small>the result replaces the button; the file card says what changed</small></p>
+<div class="frame desk" id="m2">
+  <div class="top"><span class="logo"><i></i>zipzapkit</span><span>Tools</span></div>
+  <div class="head"><h1>Make your PDF smaller.</h1><p>Keep text sharp. Trim eligible pictures.</p></div>
+  <div class="work" style="min-height:400px">
+    <div class="files">
+      <h2>1 file</h2>
+      <div class="cards">
+        <div class="card"><div class="thumb img"></div><p class="name">photo-page.pdf</p><p class="meta">1.8 MB → 452 KB</p></div>
+        <div class="add"><em>+</em>Add files</div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="done"><div class="bolt"></div><div><strong>All yours.</strong><span>Done in 87 ms</span></div></div>
+      <div class="big">76% smaller</div><p>1.8 MB → 452 KB</p>
+      <p class="lab" style="margin-top:18px">Compression</p>
+      <div class="opt"><u></u><div><strong>Light</strong><span>Keeps the most picture detail. Smallest saving.</span></div></div>
+      <div class="opt on"><u></u><div><strong>Balanced</strong><span>Good for sharing and email.</span></div></div>
+      <div class="opt"><u></u><div><strong>Strong</strong><span>Smallest file. Pictures lose visible detail.</span></div></div>
+      <div class="foot"><button class="btn">Download</button><div class="lock"><i></i>No upload. No account.</div></div>
+    </div>
+  </div>
+  <div class="next"><h2>Do more with this file</h2><p>The file carries over. No second drop.</p><div class="nx"><div>Protect PDF<span>Add a password</span></div><div>Add page numbers<span>Number each page</span></div><div>Merge PDFs<span>Combine with other files</span></div><div>PDF to images<span>A PNG or JPG per page</span></div></div></div>
+</div>
+
+<div class="row">
+  <div>
+    <p class="cap" style="width:auto;margin:28px 0 -10px">3 · Phone <small>same parts, stacked; the button stays at the bottom</small></p>
+    <div class="frame phone" id="m3">
+      <div class="top"><span class="logo"><i></i>zipzapkit</span><span>Tools</span></div>
+      <div class="head"><h1>Merge PDFs.</h1><p>Put your PDFs in order.</p></div>
+      <div class="work">
+        <div class="files"><h2>3 files<small>Hold and drag to reorder</small></h2>
+          <div class="cards">
+            <div class="card"><span class="num">1</span><span class="x">×</span><div class="thumb"><b></b><b></b><b></b><b></b><b></b><b></b></div><p class="name">contract-2026.pdf</p><p class="meta">4 pages · 312 KB</p></div>
+            <div class="card"><span class="num">2</span><span class="x">×</span><div class="thumb"><b></b><b></b><b></b><b></b></div><p class="name">appendix-a.pdf</p><p class="meta">2 pages · 88 KB</p></div>
+            <div class="card"><span class="num">3</span><span class="x">×</span><div class="thumb img"></div><p class="name">site-photo.jpg</p><p class="meta">Picture · 1.4 MB</p></div>
+            <div class="add"><em>+</em>Add files</div>
+          </div>
+        </div>
+        <div class="side" style="padding-bottom:16px"><h2>Merge options</h2><p class="lab" style="margin-top:0">Page size for pictures</p>
+          <div class="opt on"><u></u><div><strong>Fit the picture</strong><span>Each picture becomes a page of its own size.</span></div></div>
+          <div class="opt"><u></u><div><strong>A4</strong><span>Pictures are centred on A4 pages.</span></div></div>
+        </div>
+      </div>
+      <div class="bar"><p class="out">You'll get <b>one PDF</b> with 7 pages.</p><button class="btn">Merge 3 files</button></div>
+    </div>
+  </div>
+  <ul class="note" id="notes">
+    <li><b>What stays ours.</b> One page from drop to download, no upload wait, no adverts, the lock line under the button, the yellow bolt only as a status mark.</li>
+    <li><b>What we borrow.</b> File cards with a picture of the first page; choices as cards that say what they do; one primary button in a fixed place; a plain sentence that says what you will get.</li>
+    <li><b>What changes when the work is done.</b> The button becomes Download in the same place. The headline number sits above it. Changing a choice runs it again.</li>
+    <li><b>Where a choice needs a number or text</b> (page ranges, watermark text, password), the card opens to show the field. Nothing moves to a second screen.</li>
+    <li><b>The statement tool keeps its own table view.</b> This layout is for the tools that take files and give files back.</li>
+  </ul>
+</div>

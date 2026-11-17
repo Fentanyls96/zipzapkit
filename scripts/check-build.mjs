@@ -210,9 +210,9 @@ async function checkDiscovery(directory) {
       if (path.endsWith('/404.html')) assert.ok(doc.querySelector('main a[href="/"]'), '404 must offer a link home');
       assert.equal(doc.querySelector('.privacy-chip'), null);
       assert.equal(doc.querySelector('.site-header .header-nav').textContent.trim().startsWith(messages.tools), true);
-      assert.equal(doc.querySelector('meta[property="og:image"]')?.getAttribute('content'), `${site.url}/assets/mascot-social.jpg`);
+      assert.equal(doc.querySelector('meta[property="og:image"]')?.getAttribute('content'), `${site.url}/assets/social-card.jpg`);
       assert.equal(doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content'), 'summary_large_image');
-      assert.equal(doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content'), `${site.url}/assets/mascot-social.jpg`);
+      assert.equal(doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content'), `${site.url}/assets/social-card.jpg`);
       const picture = doc.querySelector('picture.kitten-head, picture.about-mascot');
       const imagePreloads = doc.querySelectorAll('link[rel=preload][as=image]');
       assert.equal(imagePreloads.length, picture ? 1 : 0, `Preload only visible mascot: ${path}`);

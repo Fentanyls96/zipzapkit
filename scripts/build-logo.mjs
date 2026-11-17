@@ -2,7 +2,8 @@
 // logo (mark and name) and the icon badge (mark alone). The artwork is used as drawn; nothing is redrawn.
 // The earlier kitten logo is kept at docs/design/logo-source.jpg.
 import sharp from 'sharp';
-import { writeFile } from 'node:fs/promises';
+import { readdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 const source = 'docs/design/logo-source-v2.webp';
 const { data, info } = await sharp(source).rotate().toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width, height } = info, at = p => p * 3;
@@ -39,13 +40,16 @@ const bounds = (x0, x1) => { let l = width, t = height, r = 0, b = 0; for (let y
 const image = sharp(rgba, { raw: { width, height, channels: 4 } });
 const pad = 4, whole = bounds(0, width), crop = { left: whole.left - pad, top: whole.top - pad, width: whole.width + pad * 2, height: whole.height + pad * 2 };
 const cut = await image.clone().extract(crop).png().toBuffer();
+// The file names carry a short hash of the artwork, so a new logo is never hidden by a browser's cached copy of the old one.
+const tag = createHash('sha256').update(cut).digest('hex').slice(0, 8);
+for (const name of await readdir('apps/web/public/assets')) if (/^logo-.*\.(?:png|webp)$/.test(name)) await rm(`apps/web/public/assets/${name}`);
 const sizes = [];
 for (const h of [44, 88, 132]) {
   const resized = sharp(cut).resize({ height: h });
   const meta = await resized.clone().png().toBuffer({ resolveWithObject: true });
-  await writeFile(`apps/web/public/assets/logo-${h}.png`, await resized.clone().png({ compressionLevel: 9 }).toBuffer());
-  await writeFile(`apps/web/public/assets/logo-${h}.webp`, await resized.clone().webp({ quality: 90, alphaQuality: 100, effort: 6 }).toBuffer());
-  sizes.push({ height: h, width: meta.info.width, png: `/assets/logo-${h}.png`, webp: `/assets/logo-${h}.webp` });
+  await writeFile(`apps/web/public/assets/logo-${tag}-${h}.png`, await resized.clone().png({ compressionLevel: 9 }).toBuffer());
+  await writeFile(`apps/web/public/assets/logo-${tag}-${h}.webp`, await resized.clone().webp({ quality: 90, alphaQuality: 100, effort: 6 }).toBuffer());
+  sizes.push({ height: h, width: meta.info.width, png: `/assets/logo-${tag}-${h}.png`, webp: `/assets/logo-${tag}-${h}.webp` });
 }
 await writeFile('apps/web/src/brand/logo.json', JSON.stringify({ sizes }, null, 2) + '\n');
 // The icon is the kitten badge alone, centred on a transparent square.
@@ -54,4 +58,8 @@ const badgeCut = await image.clone().extract(badge).png().toBuffer();
 const square = await sharp({ create: { width: side, height: side, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
   .composite([{ input: badgeCut, left: (side - badge.width) >> 1, top: (side - badge.height) >> 1 }]).png().toBuffer();
 await writeFile('apps/web/src/brand/icon-badge.png', await sharp(square).resize(512, 512).png({ compressionLevel: 9 }).toBuffer());
+// The share card is the artwork itself, name and line included, framed to the card's proportions. The stamp in the
+// corner of the source lies outside this frame.
+const cardHeight = Math.round(width * 630 / 1200), cardTop = Math.max(0, Math.min(height - cardHeight, Math.round(whole.top + whole.height / 2 - cardHeight / 2)));
+await writeFile('apps/web/public/assets/social-card.jpg', await sharp(source).rotate().extract({ left: 0, top: cardTop, width, height: cardHeight }).resize(1200, 630).flatten({ background: '#ffffff' }).jpeg({ quality: 88, mozjpeg: true }).toBuffer());
 console.log('Generated header logo and icon badge', { paper, split, crop, badge }, sizes.map(s => `${s.width}x${s.height}`).join(' '));

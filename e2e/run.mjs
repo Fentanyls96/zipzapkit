@@ -8,7 +8,7 @@ import { cases } from './cases.mjs';
 
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '', smoke = !process.argv.includes('--no-smoke') && !only;
 const site = await serve(), browser = await chromium.launch({ channel: 'chrome', headless: true });
-const results = [];
+const results = [], toolPages = [];
 
 async function open(path, viewport) {
   const context = await browser.newContext({ acceptDownloads: true, viewport: viewport ?? { width: 1280, height: 900 } }), page = await context.newPage(), problems = [];
@@ -67,6 +67,7 @@ async function smokeCase(slug) {
   try {
     if (status !== 200) throw new Error(`Page status ${status}`);
     const input = page.locator('[data-testid=file-input]');
+    if (await input.count()) toolPages.push(slug);
     if (await input.count()) await waitFor(async () => !(await input.isDisabled().catch(() => true)), 20000, 'tool ready for files');
     else await page.waitForTimeout(300);
     if (!(await page.locator('h1').count())) throw new Error('No heading');
@@ -83,9 +84,13 @@ try {
   if (!only) { const { context, status } = await open('/design/scene/'); results.push({ id: 'gone:design-scene', ok: status === 404, error: status === 404 ? undefined : `status ${status}` }); await context.close(); }
 } finally { await browser.close(); await site.close(); }
 
+// Coverage ratchet: tool pages without a functional case may only go down (harness/e2e-coverage.json).
+const covered = new Set(cases.map(item => item.slug)), uncovered = toolPages.filter(slug => slug && !covered.has(slug)).sort();
+if (smoke) { const allowed = JSON.parse(await readFile('harness/e2e-coverage.json', 'utf8')).allowedUncovered; results.push({ id: 'coverage', ok: uncovered.length <= allowed, error: uncovered.length <= allowed ? undefined : `${uncovered.length} tool pages have no functional case (allowed ${allowed}): ${uncovered.join(', ')}` }); }
 const failed = results.filter(item => !item.ok);
 await mkdir('harness/runs', { recursive: true });
-await writeFile('harness/runs/e2e-last.json', JSON.stringify({ at: new Date().toISOString(), total: results.length, failed: failed.length, results }, null, 1));
+await writeFile('harness/runs/e2e-last.json', JSON.stringify({ at: new Date().toISOString(), total: results.length, failed: failed.length, uncovered, results }, null, 1));
 for (const item of failed) console.log(`FAIL ${item.id}\n  ${String(item.error).replace(/\n/g, '\n  ')}`);
+if (smoke) console.log(`Tool pages without a functional case: ${uncovered.length}`);
 console.log(`Browser tests: ${results.length - failed.length} passed, ${failed.length} failed (${results.filter(item => !item.id.startsWith('smoke:') && !item.id.startsWith('gone:')).length} functional, ${results.filter(item => item.id.startsWith('smoke:')).length} page checks)`);
 process.exit(failed.length ? 1 : 0);

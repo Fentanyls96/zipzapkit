@@ -10,11 +10,19 @@ interface Inspection { total: number; documents: {id: string; pages: {page: numb
 interface Queue { current: Promise<unknown> }
 /** Prime the visible first row without waiting for an observer; queue the rest lazily. */
 function Thumbnail({host,page,queue,active}:{host:WorkspaceHost;page:PageItem;queue:Queue;active:boolean}) {
-  const c=resolveContent(host.manifest,host.locale),root=useRef<HTMLDivElement>(null);
-  const [url,setUrl]=useState(''),[failed,setFailed]=useState(false);
+  const c=resolveContent(host.manifest,host.locale),root=useRef<HTMLDivElement>(null),preview=useRef<HTMLImageElement>(null);
+  const [data,setData]=useState<Blob>(),[failed,setFailed]=useState(false);
   useEffect(()=>{
-    let disposed=false,version=0,objectUrl='',scheduled=false;
-    const clear=()=>{scheduled=false;version++;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';setUrl('');};
+    if(!data || !preview.current)return;
+    const image=preview.current,url=URL.createObjectURL(data);image.src=url;
+    // Detach the image before releasing its URL, including when a page is
+    // removed or processing pauses previews while an image is still loading.
+    return()=>{image.removeAttribute('src');URL.revokeObjectURL(url);};
+  },[data]);
+  useEffect(()=>{
+    let disposed=false,version=0,scheduled=false;
+    setData(undefined);setFailed(false);
+    const clear=()=>{scheduled=false;version++;setData(undefined);};
     const render=()=>{
       if(scheduled)return;scheduled=true;
       const token=++version;
@@ -26,7 +34,7 @@ function Thumbnail({host,page,queue,active}:{host:WorkspaceHost;page:PageItem;qu
           if(!ref || disposed || token!==version)return;
           const data=await host.files.read(ref);
           if(disposed || token!==version)return;
-          objectUrl=URL.createObjectURL(new Blob([new Uint8Array(data)],{type:'image/png'}));setUrl(objectUrl);
+          setData(new Blob([new Uint8Array(data)],{type:'image/png'}));
         }catch{if(!disposed && token===version)setFailed(true);}
         finally{if(ref)await host.files.remove(ref.id);}
       });
@@ -37,9 +45,9 @@ function Thumbnail({host,page,queue,active}:{host:WorkspaceHost;page:PageItem;qu
       if(rect.height>0 && rect.top===first?.top && rect.bottom>0 && rect.top<window.innerHeight)render();
       observer.observe(root.current);
     }
-    return()=>{disposed=true;observer.disconnect();if(objectUrl)URL.revokeObjectURL(objectUrl);};
+    return()=>{disposed=true;observer.disconnect();};
   },[host,page.page,active]);
-  return <div className="pdf-thumbnail" ref={root}>{url ? <img src={url} alt={c.ui.preview!.replace('{n}',String(page.page))} style={{transform:`rotate(${page.rotation}deg)`}} /> : <span>{failed ? c.ui.previewError : c.ui.preview!.replace('{n}',String(page.page))}</span>}</div>;
+  return <div className="pdf-thumbnail" ref={root}>{data ? <img ref={preview} alt={c.ui.preview!.replace('{n}',String(page.page))} style={{transform:`rotate(${page.rotation}deg)`}} /> : <span>{failed ? c.ui.previewError : c.ui.preview!.replace('{n}',String(page.page))}</span>}</div>;
 }
 function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onModeChange,onUnlockFirst}:{host:WorkspaceHost;scene?:ReactNode;duration?:string;onStateChange?:(state:'idle'|'working'|'done'|'error')=>void;onOptionsChange?:(operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void;onModeChange:(mode:string,params:Record<string,JsonValue>)=>void;onUnlockFirst:()=>void}) {
   const c=resolveContent(host.manifest,host.locale),u=c.ui,l=c.paramLabels;

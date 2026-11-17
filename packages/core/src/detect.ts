@@ -1,4 +1,5 @@
 import { actionAvailability } from './selection.js';
+import { textFileType } from './text-formats.js';
 import type { ToolManifest } from './contract.js';
 
 const extensions: Record<string, string> = {
@@ -31,7 +32,7 @@ export function detectFileType(bytes: Uint8Array, name = ''): string {
     if (brands.some(offset => ['heic','heix','hevc','hevx'].some(brand => text(offset, brand)))) return 'image/heic';
     if (brands.some(offset => text(offset, 'mif1'))) return 'image/heif';
   }
-  return extensions[name.toLowerCase().split('.').pop() ?? ''] ?? 'application/octet-stream';
+  return extensions[name.toLowerCase().split('.').pop() ?? ''] ?? textFileType(name) ?? 'application/octet-stream';
 }
 
 export interface RoutedFile<T> { file: T; type: string; }

@@ -105,7 +105,7 @@ it('rejects broken notebooks, unterminated quotes and other types', async () => 
   await expect(convert('{"cells":7}', 'a.ipynb', IPYNB)).rejects.toMatchObject({ code: 'document-invalid' });
   await expect(convert('a,b\n"x', 'a.csv', CSV)).rejects.toMatchObject({ code: 'document-invalid' });
   await expect(convert(new Uint8Array([0xc3, 0x28]), 'a.csv', CSV)).rejects.toMatchObject({ code: 'invalid-encoding' });
-  await expect(convert('x', 'a.txt', 'text/plain')).rejects.toMatchObject({ code: 'intake-invalid' });
+  await expect(convert('x', 'a.bin', 'application/octet-stream')).rejects.toMatchObject({ code: 'intake-invalid' });
 });
 it('sends a Word file through the mixed action to the existing Word reader', async () => {
   const { readFile } = await import('node:fs/promises'), { unzipSync } = await import('fflate');

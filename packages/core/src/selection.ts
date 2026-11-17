@@ -1,4 +1,5 @@
 import type { ActionSpec, ToolManifest } from './contract.js';
+import { textFileTypes } from './text-formats.js';
 
 export type SelectionKind = 'pdf' | 'images' | 'tables' | 'text' | 'archives' | 'other';
 export interface SelectionFile { type: string; bytes?: number }
@@ -12,6 +13,7 @@ export function selectionKind(type: string): SelectionKind {
   if (['text/csv','text/tab-separated-values','application/json','application/x-ndjson','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'].includes(type)) return 'tables';
   if (type.startsWith('text/') || ['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/epub+zip','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.oasis.opendocument.text','application/x-ipynb+json','application/rtf'].includes(type)) return 'text';
   if (type === 'application/zip') return 'archives';
+  if (textFileTypes.includes(type)) return 'text';
   return 'other';
 }
 /** Detected types, never extensions. First appearance determines chip order. */
@@ -25,7 +27,7 @@ export function groupSelection<T extends SelectionFile>(files: readonly T[]) {
   return [...groups.values()];
 }
 const independent: Record<string, Record<string,string>> = {
-  'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html','html-md':'text/markdown','epub-md':'text/markdown','pptx-md':'text/markdown','odt-md':'text/markdown','ipynb-md':'text/markdown','sheet-md':'text/markdown','rtf-md':'text/markdown','mixed-md':'text/markdown'}, 'pdf-kit': {text:'text/plain',markdown:'text/markdown'},
+  'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html','html-md':'text/markdown','epub-md':'text/markdown','pptx-md':'text/markdown','odt-md':'text/markdown','ipynb-md':'text/markdown','sheet-md':'text/markdown','rtf-md':'text/markdown','text-md':'text/markdown','mixed-md':'text/markdown'}, 'pdf-kit': {text:'text/plain',markdown:'text/markdown'},
   'sheet-kit': {'xlsx-csv':'text/csv','table-csv':'text/csv','json-csv':'text/csv','csv-json':'application/json'}, 'image-convert': {svg:'image/png'},
 };
 /** These existing actions consume one input at a time, even when offered to many. */

@@ -51,6 +51,18 @@ async function picturePdf({ downloads }) {
 }
 
 export const cases = [
+  { id: 'text-to-markdown', slug: 'text-to-markdown', files: [inline('settings.json', '{\r\n  "name": "Field notes",\r\n  "ticks": "```"\r\n}\r\n', 'application/json')], check: ({ downloads }) => {
+    assert.equal(textOf(named(downloads, /^settings\.md$/)), '````json\n{\n  "name": "Field notes",\n  "ticks": "```"\n}\n````\n');
+  } },
+  ...['text-to-markdown', 'convert-to-markdown'].map(slug => ({ id: slug + '-mixed-text-code', slug, files: [inline('notes.txt', 'First paragraph.\r\n\r\n\r\n  Second paragraph.\r\n'), inline('script.py', 'print("````")\r\n', 'text/x-python')], check: ({ downloads }) => {
+    const expected = { 'notes.md': 'First paragraph.\n\n\n  Second paragraph.\n', 'script.md': '`````python\nprint("````")\n`````\n' };
+    const zipped = unzipSync(new Uint8Array(named(downloads, /\.zip$/).bytes));
+    assert.deepEqual(Object.keys(zipped).sort(), Object.keys(expected).sort());
+    for (const [name, text] of Object.entries(expected)) {
+      assert.equal(textOf(named(downloads, new RegExp('^' + name.replace('.', '\\.') + '$'))), text);
+      assert.equal(strFromU8(zipped[name]), text);
+    }
+  } })),
   // Home first screen: the agreed wording, in its three layers, on desktop and phone (owner decision 2026-11-17).
   ...[['home-first-screen', undefined], ['home-first-screen-phone', { width: 375, height: 812 }]].map(([id, viewport]) => ({ id, slug: '', path: '/', viewport, downloads: false, until: async page => (await page.locator('h1').count()) > 0, check: async ({ page }) => {
     assert.equal((await page.locator('h1').innerText()).trim(), 'Zip-zap your files, on your device.');
@@ -99,7 +111,12 @@ export const cases = [
     await page.getByLabel('First page to number').fill('2');
     await page.getByLabel('Number format').selectOption('page-label');
   }, check: checkPdf([fixturePages[0], ...fixturePages.slice(1).map((text, i) => `${text} Page ${i + 7}`)], [0, 90, 0, 0]) },
-  { id: 'delete-pdf-page', slug: 'delete-pdf-pages', files: [pdf('mixed.pdf')], before: page => pageCard(page, 1).getByRole('button', { name: 'Remove page', exact: true }).click(), check: checkPdf([fixturePages[0], fixturePages[2], fixturePages[3]]) },
+  { id: 'delete-pdf-page', slug: 'delete-pdf-pages', files: [pdf('mixed.pdf')], before: async page => {
+    // Exercise removal with a thumbnail source attached, even before it loads.
+    await pageCard(page, 1).scrollIntoViewIfNeeded();
+    await pageCard(page, 1).locator('img[src^="blob:"]').waitFor({ state: 'visible' });
+    await pageCard(page, 1).getByRole('button', { name: 'Remove page', exact: true }).click();
+  }, check: checkPdf([fixturePages[0], fixturePages[2], fixturePages[3]]) },
   { id: 'extract-pdf-range', slug: 'extract-pdf-pages', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Page ranges').fill('2-3'), check: checkPdf(fixturePages.slice(1, 3), [90, 0]) },
   { id: 'organize-pdf-pages', slug: 'organize-pdf', files: [pdf('mixed.pdf')], before: page => pageCard(page, 1).getByRole('button', { name: 'Move before', exact: true }).click(), check: checkPdf([fixturePages[1], fixturePages[0], fixturePages[2], fixturePages[3]], [90, 0, 0, 0]) },
   { id: 'rotate-pdf-page', slug: 'rotate-pdf', files: [pdf('mixed.pdf')], before: page => pageCard(page, 0).getByRole('button', { name: 'Rotate page', exact: true }).click(), check: checkPdf(fixturePages, [90, 90, 0, 0]) },

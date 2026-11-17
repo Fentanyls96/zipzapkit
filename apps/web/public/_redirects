@@ -1,0 +1,3 @@
+# The design review sheet was removed on 2026-11-17. The host keeps files of earlier deployments for a while;
+# a redirect is followed before any file is served, so the old page is unreachable at once.
+/design/* / 302

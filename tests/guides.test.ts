@@ -26,6 +26,9 @@ describe('guide content checks', () => {
   it('validates all published guide text', () => {
     expect(guideContentProblems(guides, toolRoutes)).toEqual([]);
   });
+  it('keeps published titles within the six-word H1 limit', () => {
+    for (const guide of guides) expect(guide.title.trim().split(/\s+/).length, guide.slug).toBeLessThanOrEqual(6);
+  });
   it('rejects duplicate and unsafe slugs, and references to absent pages', () => {
     expect(guideContentProblems([sample, sample], toolRoutes).join()).toContain('Duplicate slug');
     for (const slug of ['Bad', '../bad', 'has space', 'bad/', 'bad?x', '-bad', 'bad--slug']) {

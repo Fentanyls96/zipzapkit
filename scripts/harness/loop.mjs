@@ -8,7 +8,7 @@
 // The Planner writes harness/backlog.json. The Executor works on branch harness/<id>. The Verifier is scripts/harness/verify.mjs.
 // Nothing here ever deploys to production.
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -53,9 +53,12 @@ async function run(id) {
   const item = task(id), rounds = Number(flag('--rounds', 3)), executor = flag('--executor', 'codex'), branch = `harness/${id}`;
   if (git('status', '--porcelain')) throw new Error('Working tree is not clean. Commit or stash first.');
   if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'main') throw new Error('Start from main.');
-  const base = git('rev-parse', 'HEAD'), dir = join(runsDir, `${id}-${stamp()}`); mkdirSync(dir, { recursive: true });
+  let base = git('rev-parse', 'HEAD'); const dir = join(runsDir, `${id}-${stamp()}`); mkdirSync(dir, { recursive: true });
   if (sh('git', ['rev-parse', '--verify', branch]).status === 0) throw new Error(`Branch ${branch} exists. Accept it, or delete it to start over.`);
   git('switch', '-c', branch);
+  // Acceptance tests written by the Planner join the task branch first. They are protected: the executor has to make them pass.
+  const taskTests = join('harness/task-tests', id);
+  if (existsSync(taskTests)) { for (const name of readdirSync(taskTests)) cpSync(join(taskTests, name), join('tests', `task-${name}`)); git('add', '-A'); git('commit', '-q', '-m', `harness(${id}): acceptance tests from the planner`); base = git('rev-parse', 'HEAD'); }
   const record = { id, branch, base, executor, startedAt: new Date().toISOString(), rounds: [], status: 'running', dir };
   const save = () => { const all = state(); all[id] = record; saveState(all); };
   let feedback = '';

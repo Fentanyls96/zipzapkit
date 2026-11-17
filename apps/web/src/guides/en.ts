@@ -21,7 +21,7 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: 'bank-statement-pdf-to-excel',
-    title: 'Turn a bank statement PDF into Excel, and check it',
+    title: 'Bank statement PDF to Excel',
     description: 'Convert a bank statement PDF to Excel or CSV on your own device, then confirm the rows against the balances printed on the statement.',
     answer: 'Drop the statement PDF into the box below. The transactions are read on your device into a table with dates, descriptions, money out, money in and balance. Each row is checked against the running balance printed on the statement, so a misread amount is flagged before you export to Excel or CSV.',
     tool: 'bank-pdf-to-excel',
@@ -67,7 +67,7 @@ export const guides: Guide[] = [
   },
   {
     slug: 'merge-csv-files-different-columns',
-    title: 'Merge CSV files when the columns are in a different order',
+    title: 'Merge CSV files by column heading',
     description: 'Combine several CSV tables into one, matching columns by their headings so that reordered or missing columns line up correctly.',
     answer: 'Drop the files into the box below and choose to combine them. Columns are matched by heading, not by position, so a file with the same columns in another order lines up correctly. A column that one file lacks is left blank for its rows, and the result is one table.',
     tool: 'merge-csv',
@@ -82,7 +82,7 @@ export const guides: Guide[] = [
     ],
     faq: [
       { q: 'Do the files need the same delimiter?', a: 'No. Commas, semicolons and tabs are detected for each file.' },
-      { q: 'Are numbers or dates changed?', a: 'No. Values are kept as written. A cell that looks like a formula is marked so a spreadsheet will not run it.' },
+      { q: 'Are numbers or dates changed?', a: 'No. Values are kept as written; a cell that looks like a formula is marked so a spreadsheet will not run it.' },
       { q: 'Are my files uploaded?', a: 'No. They are read and combined in your browser.' },
     ],
     related: ['remove-duplicate-rows', 'compare-csv', 'csv-to-xlsx'],

@@ -132,3 +132,28 @@ it('adds clipboard files while showing choices and keeps exact duplicates out',a
   const paste=new Event('paste',{bubbles:true,cancelable:true});Object.defineProperty(paste,'clipboardData',{value:{files:[png()]}});fireEvent(document,paste);
   await screen.findByRole('button',{name:'All 2 files'});expect(screen.getByRole('button',{name:'1 PDF'})).toBeTruthy();expect(screen.getByRole('button',{name:'1 image'})).toBeTruthy();
 });
+
+it('uses the current routing inventory for clipboard files without opening an old default',async()=>{
+  const {toolCatalog}=await import('../apps/web/src/catalog');
+  const manifests=toolCatalog.map(entry=>entry.manifest);
+  const view=setup([bank]);
+  // Selection and workspace are unchanged; the listener must still see this render's tools.
+  view.rerender(<HomeDropzone manifests={manifests}/>);
+  const event=new Event('paste',{bubbles:true,cancelable:true});
+  Object.defineProperty(event,'clipboardData',{value:{files:[pdf()]}});fireEvent(document,event);
+  await screen.findByRole('button',{name:'Split PDF'});
+  expect(screen.queryByTestId('routed-workspace')).toBeNull();expect(mocks.received).toEqual([]);
+});
+
+it('appends page-wide drops and duplicate paste to the current selection',async()=>{
+  const {toolCatalog}=await import('../apps/web/src/catalog');setup(toolCatalog.map(entry=>entry.manifest));
+  const statement=pdf(),image=png();drop([statement]);await screen.findByRole('button',{name:'Split PDF'});
+  fireEvent.drop(document,{dataTransfer:{files:[image]}});
+  await screen.findByRole('button',{name:'All 2 files'});
+  const paste=new Event('paste',{bubbles:true,cancelable:true});
+  Object.defineProperty(paste,'clipboardData',{value:{files:[image,statement]}});fireEvent(document,paste);
+  await waitFor(()=>expect(screen.getByTestId('file-input').hasAttribute('disabled')).toBe(false));
+  expect(screen.getByRole('button',{name:'All 2 files'})).toBeTruthy();
+  expect(screen.getByRole('button',{name:'1 PDF'})).toBeTruthy();expect(screen.getByRole('button',{name:'1 image'})).toBeTruthy();
+  expect(mocks.received).toEqual([]);
+});

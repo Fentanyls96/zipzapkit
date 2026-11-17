@@ -88,6 +88,28 @@ export const cases = [
     assert.match(await cards.first().getAttribute('href'), /^\/[a-z-]+\/$/);
   } },
   { id: 'home-mixed-drop-offers-actions', slug: '', path: '/', files: [statement, image('rgba-metadata.png'), sheet('bom.csv')], downloads: false, until: async page => /What would you like to do\?/.test(await page.locator('main').innerText()), check: ({ text }) => { assert.match(text, /PDF/); assert.match(text, /image/i); } },
+  { id: 'home-appends-drop-and-paste', slug: '', path: '/', files: [statement], downloads: false, until: async page => (await page.getByRole('button', { name: 'Split PDF', exact: true }).count()) > 0, check: async ({ page }) => {
+    const bytes = [...await readFile(image('rgba-metadata.png'))];
+    await page.evaluate(bytes => {
+      const data = new DataTransfer(); data.items.add(new File([new Uint8Array(bytes)], 'clipboard.png', { type: 'image/png', lastModified: 1 }));
+      document.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: data }));
+    }, bytes);
+    await page.getByRole('button', { name: 'All 2 files', exact: true }).waitFor();
+    await page.evaluate(bytes => {
+      const data = new DataTransfer(); data.items.add(new File([new Uint8Array(bytes)], 'dropped.png', { type: 'image/png', lastModified: 2 }));
+      document.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }));
+    }, bytes);
+    await page.getByRole('button', { name: 'All 3 files', exact: true }).waitFor();
+    await page.evaluate(bytes => {
+      const data = new DataTransfer(); data.items.add(new File([new Uint8Array(bytes)], 'dropped.png', { type: 'image/png', lastModified: 2 }));
+      document.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: data }));
+    }, bytes);
+    await page.waitForFunction(() => !document.querySelector('[data-testid=file-input]').disabled);
+    assert.equal(await page.getByRole('button', { name: 'All 3 files', exact: true }).count(), 1);
+    await page.getByRole('button', { name: '2 images', exact: true }).click();
+    assert.ok(await page.getByRole('button', { name: 'Convert images', exact: true }).isVisible());
+    assert.equal(await page.getByRole('button', { name: '1 PDF', exact: true }).count(), 1);
+  } },
 
   { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },
   ...[

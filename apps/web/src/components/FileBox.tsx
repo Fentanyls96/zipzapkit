@@ -1,5 +1,5 @@
 import { droppedFiles } from '../dropped-files';
-import { useEffect, useId, type ReactNode, type RefObject } from 'react';
+import { useEffect, useEffectEvent, useId, type ReactNode, type RefObject } from 'react';
 import type { SceneGeometry } from '../scene-geometry';
 import BoxScene, { type KitState } from './BoxScene';
 import { messages as m } from '../messages/en';
@@ -14,14 +14,16 @@ export function dragSummary(data: DataTransfer | null | undefined): string {
 }
 
 export function usePageDrop(enabled: boolean, onFiles: (files: File[]) => void, onOver: (over: boolean, summary?: string) => void) {
+  const filesReceived=useEffectEvent((files:File[])=>onFiles(files));
+  const hoverChanged=useEffectEvent((over:boolean,summary?:string)=>onOver(over,summary));
   useEffect(() => {
     if (!enabled) return;
-    const over = (event: DragEvent) => { if (!event.defaultPrevented && event.dataTransfer?.types.includes('Files')) { event.preventDefault(); onOver(true, dragSummary(event.dataTransfer)); } };
-    const leave = (event: DragEvent) => { if (!event.relatedTarget) onOver(false); };
-    const drop = (event: DragEvent) => { if (!event.defaultPrevented && event.dataTransfer && (event.dataTransfer.files.length || [...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory))) { event.preventDefault(); onOver(false); if ([...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory)) void droppedFiles(event.dataTransfer).then(onFiles,()=>onFiles([])); else onFiles([...event.dataTransfer.files]); } };
+    const over = (event: DragEvent) => { if (!event.defaultPrevented && event.dataTransfer?.types.includes('Files')) { event.preventDefault(); hoverChanged(true, dragSummary(event.dataTransfer)); } };
+    const leave = (event: DragEvent) => { if (!event.relatedTarget) hoverChanged(false); };
+    const drop = (event: DragEvent) => { if (!event.defaultPrevented && event.dataTransfer && (event.dataTransfer.files.length || [...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory))) { event.preventDefault(); hoverChanged(false); if ([...event.dataTransfer.items ?? []].some(item=>item.webkitGetAsEntry?.()?.isDirectory)) void droppedFiles(event.dataTransfer).then(filesReceived,()=>filesReceived([])); else filesReceived([...event.dataTransfer.files]); } };
     document.addEventListener('dragover', over); document.addEventListener('dragleave', leave); document.addEventListener('drop', drop);
     return () => { document.removeEventListener('dragover', over); document.removeEventListener('dragleave', leave); document.removeEventListener('drop', drop); };
-  }, [enabled, onFiles, onOver]);
+  }, [enabled]);
 }
 export default function FileBox({ state, idle, hint, disabled, inputRef, multiple, many, accept, geometry, frozen, label, bubble, chips, onFiles, onOver, children }: {
   state: KitState; idle: string; hint?: string | undefined; disabled: boolean; inputRef: RefObject<HTMLInputElement | null>; multiple?: boolean; /** The button says "files" when this place takes several. */ many?: boolean; accept?: string | undefined; geometry?: SceneGeometry | undefined; frozen?: boolean | undefined; label?: ReactNode; bubble?: string | undefined; chips?: readonly string[] | undefined;

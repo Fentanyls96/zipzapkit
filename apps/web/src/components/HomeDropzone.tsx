@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react';
 import { resolveContent, type RouteGroup } from '@repo/core';
 import type { ArtifactRef, IntakeSource, ToolManifest } from '@repo/core/contract';
 import { getBrowserFileStore } from '@repo/core/browser';
@@ -36,13 +36,15 @@ export default function HomeDropzone({ manifests }: { manifests: (ToolManifest |
     return ()=>{window.removeEventListener('popstate',pop);window.removeEventListener('pageshow',restored);generation.current++;const files=getBrowserFileStore();for(const ref of owned.current)void files.remove(ref.id);};
   },[]);
   useEffect(()=>{if(phase==='choice'){const target=input.current?.closest('section')?.querySelector<HTMLButtonElement>('.action-picker button');if(target)target.focus();else input.current?.closest('section')?.querySelector<HTMLElement>('.step-question')?.focus();}},[phase]);
+  // Document listeners must read the committed selection even before passive effects rerun.
+  const onPaste=useEffectEvent((event:ClipboardEvent)=>{
+    if(!active && event.clipboardData?.files.length) {event.preventDefault();void intake([...event.clipboardData.files],'paste');}
+  });
   useEffect(()=>{
-    const paste=(event:ClipboardEvent)=>{
-      if(!active && event.clipboardData?.files.length) {event.preventDefault();void intake([...event.clipboardData.files],'paste');}
-    };
+    const paste=(event:ClipboardEvent)=>onPaste(event);
     document.addEventListener('paste',paste);
     return ()=>document.removeEventListener('paste',paste);
-  },[active,selection]);
+  },[]);
   useEffect(()=>{
     if(!active)return;
     const title=document.title,description=document.querySelector('meta[name="description"]'),oldDescription=description?.getAttribute('content');

@@ -32,6 +32,7 @@ interface LicenseOptions {
   now?: () => number;
   online?: () => boolean;
   randomId?: () => string;
+  onCheckoutCompleted?: () => void;
 }
 class LicenseFailure extends Error {
   constructor(readonly state: LicenseState) { super(state); }
@@ -263,7 +264,10 @@ export class WebLicense implements Entitlements {
         throw error;
       }
       if (typeof data.token !== 'string') throw new LicenseFailure('verification-error');
-      if (await this.accept(data.token, generation)) this.options.session.removeItem(licenseStorage.checkout);
+      if (await this.accept(data.token, generation)) {
+        this.options.session.removeItem(licenseStorage.checkout);
+        try { this.options.onCheckoutCompleted?.(); } catch { /* Counting cannot affect verified access. */ }
+      }
     });
   }
   async refresh() {

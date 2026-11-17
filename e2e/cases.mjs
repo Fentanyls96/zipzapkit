@@ -30,6 +30,17 @@ const imageCheck = (format, width, height, color) => async ({ downloads }) => {
   near([...data.subarray(0, 4)], color);
 };
 const checkPdf = (texts, rotations) => ({ downloads }) => pdfPages(named(downloads, /\.pdf$/).bytes, texts, rotations);
+const withUsage = (tool, action, slug, check) => async result => {
+  await check(result);
+  assert.deepEqual(result.events.map(({ e, t, a, p }) => ({ e, t, a, p })),
+    ['page_view', 'intake', 'operation_success', 'download'].map(e => ({ e, t: tool, a: action, p: slug })));
+  for (const event of result.events) {
+    assert.deepEqual(Object.keys(event).sort(), ['a', 'b', 'e', 'm', 'p', 'r', 't']);
+    assert.equal(event.m, 'computer');
+    assert.equal(event.r, '');
+    assert.match(event.b, /^(?:dev|[a-f\d]{7,64})$/i);
+  }
+};
 const pageCard = (page, index) => page.locator('.pdf-pages > li').nth(index);
 const red = [254, 0, 0, 255];
 // No existing WebP/GPS fixture fits these journeys. libwebp writes this inline
@@ -340,11 +351,11 @@ export const cases = [
     const data = await pixels(files['pdf-1-page-3.png'], 'png', 612, 792);
     near([...data.subarray((742 * 612 + 50) * 4, (742 * 612 + 50) * 4 + 4)], [255, 0, 0, 255]);
   } },
-  { id: 'pdf-to-text-content', slug: 'pdf-to-text', files: [pdf('mixed.pdf')], check: ({ downloads }) => {
+  { id: 'pdf-to-text-content', slug: 'pdf-to-text', files: [pdf('mixed.pdf')], check: withUsage('pdf-kit', 'text', 'pdf-to-text', ({ downloads }) => {
     const text = textOf(named(downloads, /\.txt$/));
     assert.match(text, /^--- Page 1 ---\nFixture page 1/);
     assert.deepEqual(text.split('\n\f\n').map(part => part.trim()), fixturePages.map((text, index) => `--- Page ${index + 1} ---\n${text}`));
-  } },
+  }) },
   { id: 'protect-pdf-password', slug: 'protect-pdf', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Open password').fill('fixture'), check: async ({ downloads }) => {
     const bytes = named(downloads, /\.pdf$/).bytes;
     await assert.rejects(readPdf(bytes, () => {}), { name: 'PasswordException' });
@@ -397,7 +408,15 @@ export const cases = [
   } },
 
   // Delimited tables: assert whole rows, preserving identifiers and ordering.
-  { id: 'csv-to-json-content', slug: 'csv-to-json', files: [sheet('bom.csv')], check: ({ downloads }) => assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }]) },
+  { id: 'csv-to-json-content', slug: 'csv-to-json', files: [sheet('bom.csv')], check: withUsage('sheet-kit', 'csv-json', 'csv-to-json', ({ downloads }) => assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }])) },
+  ...['gpc', 'dnt'].map(signal => ({
+    id: `usage-respects-${signal}`, slug: 'csv-to-json', files: [sheet('bom.csv')],
+    init: signal === 'gpc' ? () => Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true }) : () => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' }),
+    check: ({ downloads, events }) => {
+      assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }]);
+      assert.deepEqual(events, [], 'privacy signal suppresses every event, including page_view');
+    },
+  })),
   { id: 'json-to-csv-content', slug: 'json-to-csv', files: [inline('items.json', '[{"id":"001","name":"Café"},{"id":"002","name":"Tea"}]', 'application/json')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
   { id: 'tsv-to-csv-content', slug: 'tsv-to-csv', files: [inline('items.tsv', 'id\tname\n001\tCafé\n002\tTea\n', 'text/tab-separated-values')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
   { id: 'deduplicate-csv-rows', slug: 'remove-duplicate-rows', files: [csv('duplicates.csv', 'id,name\n001,Tea\n001,Tea\n002,Coffee\n')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Tea'], ['002', 'Coffee']]) },
@@ -433,7 +452,7 @@ export const cases = [
 
   // Images: decode the actual file, check format, geometry and a known pixel.
   { id: 'compress-jpg-content', slug: 'compress-jpg', files: [pdf('pixel.jpg')], check: imageCheck('jpeg', 1, 1, red) },
-  { id: 'jpg-to-png-content', slug: 'jpg-to-png', files: [pdf('pixel.jpg')], check: imageCheck('png', 1, 1, red) },
+  { id: 'jpg-to-png-content', slug: 'jpg-to-png', files: [pdf('pixel.jpg')], check: withUsage('image-convert', 'convert', 'jpg-to-png', imageCheck('png', 1, 1, red)) },
   { id: 'jpg-to-webp-content', slug: 'jpg-to-webp', files: [pdf('pixel.jpg')], check: imageCheck('webp', 1, 1, red) },
   { id: 'png-to-jpg-content', slug: 'png-to-jpg', files: [pdf('pixel.png')], check: imageCheck('jpeg', 1, 1, red) },
   { id: 'webp-to-jpg-content', slug: 'webp-to-jpg', files: [redWebp], check: imageCheck('jpeg', 1, 1, red) },

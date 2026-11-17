@@ -15,13 +15,13 @@ import { preselectedAction } from '../apps/web/src/preselection';
 const h=vi.hoisted(()=>({files:undefined as unknown as MemoryFileStore,host:undefined as WorkspaceHost|undefined,worker:undefined as unknown as EventTarget & {postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>}}));
 vi.mock('@repo/core/browser',()=>({getBrowserFileStore:()=>h.files,detectCapabilities:async()=>({supported:[],tier:'minimal',hardwareConcurrency:1})}));
 vi.mock('../apps/web/src/registry',()=>({get registry(){return toolCatalog.map(({manifest})=>({manifest,createWorker:()=>h.worker,loadWorkspace:async()=>({default:({host}:{host:WorkspaceHost})=>{h.host=host;return <div data-testid="pdf-host"/>;}})}));}}));
-vi.mock('../apps/web/src/license-browser',()=>({getWebLicense:()=>({start:async()=>{},getSnapshot:()=>({features:[],expiresAt:null}),connectWorker:()=>()=>{},has:()=>false})}));
+vi.mock('../apps/web/src/license-browser',()=>({getWebLicense:()=>({start:async()=>{},getSnapshot:()=>({features:[],expiresAt:null}),connectWorker:()=>()=>{},has:()=>false,beginProcessing:async()=>()=>{}})}));
 beforeEach(()=>{
   vi.stubGlobal('crypto',webcrypto);h.files=Object.assign(new MemoryFileStore(),{ready:Promise.resolve()});h.host=undefined;history.replaceState(null,'','/pdf-kit/');
   const target=new EventTarget();h.worker=Object.assign(target,{postMessage:vi.fn(message=>{if(message.kind==='init')queueMicrotask(()=>target.dispatchEvent(new MessageEvent('message',{data:{kind:'ready'}})));}),terminate:vi.fn()});
   HTMLDialogElement.prototype.close=vi.fn();HTMLDialogElement.prototype.showModal=vi.fn();
 });
-afterEach(()=>{cleanup();vi.unstubAllGlobals();vi.restoreAllMocks();});
+afterEach(()=>{cleanup();vi.unstubAllEnvs();vi.unstubAllGlobals();vi.restoreAllMocks();});
 it('keeps a tool drop in the box until an action is selected, retaining refs and params',async()=>{
   history.replaceState(null,'','/pdf-kit/?scale=2');render(<ToolIsland manifest={manifest}/>);await screen.findByText(m.ready);
   const file=new NodeFile(['%PDF-1.7'],'test.pdf') as unknown as File,read=vi.spyOn(file,'arrayBuffer'),write=vi.spyOn(h.files,'write');fireEvent.drop(screen.getByTestId('box-drop-target'),{dataTransfer:{files:[file]}});
@@ -43,6 +43,36 @@ function acceptedFile(type:string) {
   const names:Record<string,string>={'text/plain':'test.txt','application/pdf':'test.pdf','application/rtf':'test.rtf','image/svg+xml':'test.svg','image/png':'test.png','image/jpeg':'test.jpg','text/csv':'test.csv','text/markdown':'test.md','application/zip':'test.zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'test.docx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'test.xlsx','application/json':'test.json','text/tab-separated-values':'test.tsv','text/html':'test.html','application/epub+zip':'test.epub','application/vnd.openxmlformats-officedocument.presentationml.presentation':'test.pptx','application/vnd.oasis.opendocument.text':'test.odt','application/x-ipynb+json':'test.ipynb'};
   return new NodeFile(['test'],names[type]??'test.bin',{lastModified:timestamp++}) as unknown as File;
 }
+it.each([
+  ['pdf-kit','pdf-to-text','text'],
+  ['image-convert','jpg-to-png','convert'],
+  ['sheet-kit','csv-to-json','csv-json'],
+])('counts the %s shell journey without counting preparation operations or leaking files',async(tool,slug,actionId)=>{
+  vi.stubEnv('DEV',false);vi.stubEnv('MODE','production');vi.stubEnv('VITEST','');
+  const beacon=vi.fn();Object.defineProperty(navigator,'sendBeacon',{configurable:true,value:beacon});
+  vi.stubGlobal('matchMedia',()=>({matches:false}));
+  const manifest=toolCatalog.find(entry=>entry.manifest.id===tool)!.manifest,preset=manifest.presets.find(preset=>preset.slug===slug)!,action=manifest.actions.find(action=>action.id===actionId)!;
+  history.replaceState(null,'',`/${slug}/`);render(<ToolIsland manifest={manifest} preset={preset} presetParams={preset.params}/>);await screen.findByText(m.ready);
+  fireEvent.change(screen.getByTestId('file-input'),{target:{files:[acceptedFile(action.accepts[0]!)]}});await screen.findByTestId('pdf-host');
+  const output=await h.files.write(new TextEncoder().encode('result'),{name:'confidential-output.txt',type:'text/plain'});
+  async function run(operation:string,params:Record<string,string>) {
+    await act(async()=>{
+      const previous=h.worker.postMessage.mock.calls.length;
+      const promise=h.host!.run(operation,{inputs:h.host!.inputs,params});
+      await waitFor(()=>expect(h.worker.postMessage.mock.calls.slice(previous).some(([message])=>message.operation===operation)).toBe(true));
+      const message=h.worker.postMessage.mock.calls.slice(previous).find(([message])=>message.operation===operation)![0];
+      h.worker.dispatchEvent(new MessageEvent('message',{data:{channel:'engine',kind:'result',id:message.id,result:{outputs:operation===action.operation?[output]:[]}}}));
+      await promise;
+    });
+  }
+  await run('inspect',{});await run('capabilities',{});await run('preview',{});
+  await run(action.operation,preset.params as Record<string,string>);
+  await run('bundle',{});
+  vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});URL.createObjectURL=vi.fn(()=>'blob:local');URL.revokeObjectURL=vi.fn();
+  await h.host!.download(output);
+  expect(beacon.mock.calls.map(([,body])=>JSON.parse(body))).toEqual(['intake','operation_success','download'].map(e=>({e,t:tool,a:actionId,p:slug,r:'',m:'computer',b:'dev'})));
+  expect(JSON.stringify(beacon.mock.calls)).not.toMatch(/confidential|test\.(?:pdf|jpg|csv)|bytes|size/);
+});
 it.each(presets)('opens $preset.slug directly after an accepted drop, with no operation before intake',async({manifest,preset})=>{
   const action=preselectedAction(manifest,preset,preset.params,new URLSearchParams());expect(action).toBeDefined();
   render(<ToolIsland manifest={manifest} preset={preset} presetParams={preset.params}/>);await screen.findByText(m.ready);

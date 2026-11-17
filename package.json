@@ -25,6 +25,7 @@
     "build:font": "node --import tsx scripts/build-heading-font.mjs",
     "report:coverage": "node --import tsx scripts/report-coverage.ts",
     "e2e": "node e2e/run.mjs",
+    "stats": "node scripts/stats.mjs",
     "verify": "node scripts/harness/verify.mjs",
     "loop": "node scripts/harness/loop.mjs"
   },

@@ -14,9 +14,19 @@ import { identityGraph } from '../discovery';
 import { discovery as d } from '../messages/discovery/en';
 import ToolsMenu from '../components/ToolsMenu.astro';
 import { headingFallback } from '../../../../scripts/heading-fallback';
+import { toolRoutes } from '../catalog';
+import { guides } from '../guides/en';
+import { preselectedAction } from '../preselection';
 interface Props { title: string; description: string; locale?: string; staticPage?: boolean; preloadMascot?: boolean | 'full'; alternates?: { locale: string; href: string }[]; structuredData?: object }
 const { title, description, locale = 'en' } = Astro.props;
 const home = Astro.url.pathname === '/';
+const usagePath = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const usageGuide = guides.find(guide => `guides/${guide.slug}` === usagePath);
+const usageRoute = toolRoutes.find(route => route.slug === (usageGuide?.tool ?? usagePath));
+const usageContext = usageRoute ? {
+  manifest: { id: usageRoute.manifest.id, actions: usageRoute.manifest.actions.map(({ id }) => ({ id })) },
+  action: preselectedAction(usageRoute.manifest, usageRoute.preset, {}, new URLSearchParams())?.id ?? (usageRoute.manifest.actions.length === 1 ? usageRoute.manifest.actions[0]!.id : ''),
+} : {};
 const fontUrl = home ? '/fonts/bricolage-grotesque-home.woff2' : headingFont;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const socialImage = new URL('/assets/social-card.jpg', site.url).href;
@@ -40,7 +50,7 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
     {home && <style set:html={`@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-weight:200 800;font-display:swap;src:url('${fontUrl}') format('woff2');unicode-range:${homeFont.unicodeRange}}`} />}
     <style set:html={headingFallback} />
     <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png" /><link rel="icon" href="/icon-16.png" sizes="16x16" type="image/png" /><link rel="apple-touch-icon" href="/icon-180.png" /><link rel="manifest" href="/site.webmanifest" /><script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} /><slot name="head" /></head>
-  <body>
+  <body data-usage={JSON.stringify(usageContext)}>
     <a href="#main" class="skip" data-testid="skip-content">{m.skip}</a>
     <header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href="/" data-testid="brand-home" aria-label={`${site.name} ${m.home}`}><img class="brand-logo" src={logo.sizes[0]!.png} srcset={logo.sizes.map((size, index) => `${size.webp} ${index + 1}x`).join(', ')} width={logo.sizes[0]!.width} height={logo.sizes[0]!.height} alt="" decoding="async" /></a><span class="brand-tagline">{site.tagline}</span></div><nav class="header-nav" aria-label={m.nav}><ToolsMenu /></nav></div></header>
     <main id="main" tabindex="-1"><slot /></main>
@@ -55,8 +65,10 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
       {paymentConfig && !Astro.props.staticPage && <ManageLicense client:idle />}
     </footer>
     <script>
+      import { createUsage, pageUsageContext } from '../usage';
       import { sweepBrowserFiles } from '@repo/core/browser-cleanup';
       import { attachToolsMenu } from '../tools-menu';
+      createUsage(pageUsageContext()).page();
       document.querySelectorAll<HTMLElement>('[data-tools-menu]').forEach(attachToolsMenu);
       // Every entry route removes abandoned sessions without creating a workspace.
       const cleanup = () => { void sweepBrowserFiles().catch(() => {}); };

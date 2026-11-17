@@ -419,3 +419,9 @@ This section replaces what earlier sections say about the kitten logo, the yello
   the artwork.
 - The earlier kitten artwork stays in the repository (`docs/design/logo-source.jpg`, `docs/design/mascot-source.jpeg`)
   and is not shown on the site.
+
+## Brand is frozen (owner decision, 2026-11-17)
+
+The logo above and the purple palette above are final. A green theme with a redrawn mark was explored on the same day
+and rejected. Do not reopen the name, logo, tagline or palette unless usage counts or user research give a reason;
+design effort goes to the tool flow (states, settings, results) instead.

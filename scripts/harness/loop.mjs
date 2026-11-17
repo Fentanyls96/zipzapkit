@@ -26,6 +26,11 @@ const saveState = value => { mkdirSync(runsDir, { recursive: true }); writeFileS
 const task = id => { const found = backlog().tasks.find(item => item.id === id); if (!found) throw new Error(`No task ${id} in harness/backlog.json`); return found; };
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-');
 
+/** The usage-count endpoint (functions/) and its storage binding (apps/web/pages.wrangler.toml) are deployed beside the site. */
+function withEndpoint(folder) {
+  if (existsSync('functions')) cpSync('functions', join(folder, 'functions'), { recursive: true });
+  if (existsSync('apps/web/pages.wrangler.toml')) cpSync('apps/web/pages.wrangler.toml', join(folder, 'wrangler.toml'));
+}
 function brief(item, feedback = '') {
   const pitfalls = JSON.parse(readFileSync('harness/escapes.json', 'utf8')).map(entry => `- ${entry.what}`).join('\n');
   const values = { id: item.id, title: item.title, why: item.why, scope: item.scope, acceptance: item.acceptance.map(line => `- ${line}`).join('\n'), pitfalls, feedback: feedback ? `\n## The Verifier rejected your previous round\nFix these and nothing unrelated. Output of the failing gates:\n\n${feedback}\n` : '' };
@@ -107,7 +112,7 @@ else if (command === 'auto') {
   if (git('status', '--porcelain')) throw new Error('Working tree is not clean.');
   const out = join(runsDir, 'verify-preview.json'), head = git('rev-parse', 'HEAD'), check = sh('node', ['scripts/harness/verify.mjs', '--out', out], { stdio: ['ignore', 'inherit', 'inherit'] });
   const result = JSON.parse(readFileSync(out, 'utf8')); if (check.status !== 0 || !result.ok || result.commit !== head) throw new Error('Not deploying: verification did not pass for this commit.');
-  const folder = join(tmpdir(), `zipzap-preview-${stamp()}`); mkdirSync(folder, { recursive: true }); cpSync('dist', join(folder, 'site'), { recursive: true });
+  const folder = join(tmpdir(), `zipzap-preview-${stamp()}`); mkdirSync(folder, { recursive: true }); cpSync('dist', join(folder, 'site'), { recursive: true }); withEndpoint(folder);
   const deploy = sh('npx', ['--yes', 'wrangler@4.162.0', 'pages', 'deploy', 'site', '--project-name', 'zipzap', '--branch', 'redesign', '--commit-dirty=true'], { cwd: folder, stdio: ['ignore', 'inherit', 'inherit'] });
   rmSync(folder, { recursive: true, force: true }); process.exit(deploy.status ?? 1);
 } else if (command === 'release') {
@@ -117,7 +122,7 @@ else if (command === 'auto') {
   if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'main') throw new Error('Release from main.');
   const out = join(runsDir, 'verify-release.json'), head = git('rev-parse', 'HEAD'), check = sh('node', ['scripts/harness/verify.mjs', '--out', out], { stdio: ['ignore', 'inherit', 'inherit'] });
   const result = JSON.parse(readFileSync(out, 'utf8')); if (check.status !== 0 || !result.ok || result.commit !== head || result.dirty) throw new Error('Not releasing: verification did not pass for this commit.');
-  const folder = join(tmpdir(), `zipzap-release-${stamp()}`), site = join(folder, 'site'); mkdirSync(folder, { recursive: true }); cpSync('dist', site, { recursive: true });
+  const folder = join(tmpdir(), `zipzap-release-${stamp()}`), site = join(folder, 'site'); mkdirSync(folder, { recursive: true }); cpSync('dist', site, { recursive: true }); withEndpoint(folder);
   // While the new version spreads, some visitors still get the previous pages. Those pages ask for the previous
   // hashed scripts, so the files of the last two releases ride along. Hashed names never collide with new ones.
   const archive = join(runsDir, 'released-assets'), kept = existsSync(archive) ? readdirSync(archive).sort().slice(-2) : []; let carried = 0;

@@ -110,8 +110,12 @@ export const legalPages = {
         ],
       },
       {
-        id: 'analytics', title: 'No analytics today',
-        paragraphs: [`We collect no product analytics now. Production telemetry does nothing and sends no events. We will update this policy before adding any analytics. Hosting request data is described below.`],
+        id: 'analytics', title: 'Usage counts',
+        paragraphs: [
+          'We count how the site is used, without identifying you. When a page opens, and when a tool takes in files, finishes, fails or hands you a download, your browser sends one short message. It holds the name of the event, the tool and action, the page path, the site that linked you here, and whether the device is a phone or a computer. Our host adds the country the request came from.',
+          'The message never includes file names, file contents, file sizes or anything read from your files. We set no cookie and keep no identifier, so the counts cannot be joined into a record of what you did.',
+          'If your browser sends Global Privacy Control or Do Not Track, nothing is sent. The counts are stored with Cloudflare.',
+        ],
       },
       {
         id: 'hosting', title: 'Hosting and standard request data',

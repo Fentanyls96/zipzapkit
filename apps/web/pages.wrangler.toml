@@ -1,0 +1,9 @@
+# Deployed beside the built site by the loop (preview and release). It gives the usage-count endpoint in functions/
+# a place to write: a Cloudflare Analytics Engine dataset. No other setting of the Pages project is changed.
+name = "zipzap"
+pages_build_output_dir = "site"
+compatibility_date = "2026-01-01"
+
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "zipzap_events"

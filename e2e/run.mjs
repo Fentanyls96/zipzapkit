@@ -10,12 +10,13 @@ const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf
 const site = await serve(), browser = await chromium.launch({ channel: 'chrome', headless: true });
 const results = [], toolPages = [];
 
-async function open(path, viewport) {
+async function open(path, viewport, init) {
   const context = await browser.newContext({ acceptDownloads: true, viewport: viewport ?? { width: 1280, height: 900 } }), page = await context.newPage(), problems = [];
   page.on('console', message => { if (message.type() === 'error') problems.push('console error: ' + message.text().slice(0, 300)); });
   page.on('pageerror', error => problems.push('page error: ' + String(error.message).slice(0, 300)));
   // Hard rule: no network beyond the site itself. Any other host is a failure.
   context.on('request', request => { const url = request.url(); if (!url.startsWith(site.url) && !/^(?:blob|data|about):/.test(url)) problems.push('external request: ' + url.slice(0, 200)); });
+  if (init) await page.addInitScript(init); // a case's `init` runs before any page script, e.g. to set a privacy signal
   await page.addInitScript(() => document.addEventListener('securitypolicyviolation', event => console.error('CSP violation: ' + event.violatedDirective + ' ' + event.blockedURI)));
   const response = await page.goto(site.url + path, { waitUntil: 'load' });
   return { context, page, problems, status: response?.status() ?? 0 };
@@ -26,7 +27,8 @@ const state = page => page.locator('[data-testid=tool-island]').getAttribute('da
 async function waitFor(check, ms, label) { const end = Date.now() + ms; for (;;) { const value = await check(); if (value) return value; if (Date.now() > end) throw new Error('Timed out: ' + label); await new Promise(done => setTimeout(done, 100)); } }
 
 async function runCase(item) {
-  const started = Date.now(), { context, page, problems, status } = await open(item.path ?? `/${item.slug}/`, item.viewport);
+  site.events.length = 0;
+  const started = Date.now(), { context, page, problems, status } = await open(item.path ?? `/${item.slug}/`, item.viewport, item.init);
   try {
     if (status !== 200) throw new Error(`Page status ${status}`);
     const input = page.locator('[data-testid=file-input]');
@@ -56,7 +58,11 @@ async function runCase(item) {
       if (!downloads.length) throw new Error('No download was offered');
     }
     const text = await page.locator('main').innerText();
-    if (item.check) await item.check({ downloads, text, page });
+    // Usage events must never carry a file name, whatever the case does.
+    await page.waitForTimeout(150);
+    const sent = JSON.stringify(site.events);
+    for (const file of item.files ?? []) { const name = (typeof file === 'string' ? file.split('/').pop() : file.name) ?? ''; if (name && sent.includes(name)) problems.push(`usage event carries a file name: ${name}`); if (name && sent.includes(name.replace(/\.[^.]+$/, '')) && name.replace(/\.[^.]+$/, '').length > 5) problems.push(`usage event carries part of a file name: ${name}`); }
+    if (item.check) await item.check({ downloads, text, page, events: [...site.events] });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (overflow > 1) throw new Error(`Page scrolls sideways by ${overflow}px`);
     if (problems.length) throw new Error(problems.join('\n'));

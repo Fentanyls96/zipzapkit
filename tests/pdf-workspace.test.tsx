@@ -61,6 +61,35 @@ it('renders thumbnails only in view, serialises them and releases local artifact
   await waitFor(()=>expect(host.files.remove).toHaveBeenCalledTimes(3));expect(screen.getAllByRole('img')).toHaveLength(3);expect(vi.mocked(host.run).mock.calls.filter(call=>call[0]==='thumbnail').map(call=>call[1].params.page)).toEqual([1,2,3]);
   await act(async()=>{visible[0]!.callback([{isIntersecting:false}] as IntersectionObserverEntry[],{} as IntersectionObserver);});expect(URL.revokeObjectURL).toHaveBeenCalled();unmount();expect(URL.revokeObjectURL).toHaveBeenCalledTimes(3);
 });
+it('detaches thumbnail sources before revoking URLs on scroll, page deletion, processing and unmount',async()=>{
+  let nextUrl=0;
+  const images=new Set<HTMLImageElement>();
+  URL.createObjectURL=vi.fn(()=>`blob:page-${++nextUrl}`);
+  URL.revokeObjectURL=vi.fn(url=>{
+    // Include detached nodes: a removed image may still be loading its source.
+    for(const image of images)expect(image.getAttribute('src')).not.toBe(url);
+  });
+  const {unmount}=setup('organise');
+  await waitFor(()=>expect(observers.filter(observer=>observer.target)).toHaveLength(3));
+  const show=async()=>{
+    await act(async()=>{for(const observer of observers.filter(entry=>entry.target&&!entry.disconnected))observer.callback([{isIntersecting:true}] as IntersectionObserverEntry[],{} as IntersectionObserver);});
+    await waitFor(()=>expect(screen.getAllByRole('img').length).toBe(screen.getAllByRole('button',{name:u.delete!}).length));
+    for(const image of screen.getAllByRole('img'))images.add(image as HTMLImageElement);
+  };
+  await show();
+  await act(async()=>{observers[0]!.callback([{isIntersecting:false}] as IntersectionObserverEntry[],{} as IntersectionObserver);});
+  expect(URL.revokeObjectURL).toHaveBeenCalledTimes(1);
+  await show();
+  fireEvent.click(screen.getAllByRole('button',{name:u.delete!})[1]!);
+  expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2);
+  fireEvent.click(screen.getByRole('button',{name:/Save 2 pages/}));
+  await screen.findByRole('button',{name:u.download!});
+  expect(URL.revokeObjectURL).toHaveBeenCalledTimes(4);
+  await show();
+  unmount();
+  expect(URL.revokeObjectURL).toHaveBeenCalledTimes(6);
+  expect(vi.mocked(URL.revokeObjectURL).mock.calls.map(([url])=>url).sort()).toEqual(vi.mocked(URL.createObjectURL).mock.results.map(result=>result.value).sort());
+});
 it('automatically gets PDF text and lets a failed attempt retry',async()=>{
   const {host,output}=setup('text');
   vi.mocked(host.run).mockRejectedValueOnce({code:'no-text-layer'});

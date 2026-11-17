@@ -10,13 +10,23 @@ import { TABLE_TYPE } from '../src/engine/statement/types.js';
 beforeEach(() => vi.stubGlobal('fetch', vi.fn(() => { throw new Error('Processing must stay offline'); })));
 afterEach(() => { expect(fetch).not.toHaveBeenCalled(); vi.unstubAllGlobals(); });
 
-// Discover PDFs independently of the oracle list: adding a fixture must also add
-// truth, and may never silently omit it from the public-operation round trip.
+// Discover public PDFs independently of the oracle list: adding a fixture must
+// also add truth. The ignored real/ directory holds private local statements,
+// not reviewed fixtures (see the package README), and must stay out of this gate.
 const root = new URL('../fixtures/', import.meta.url);
 const fixtures = await evaluationFixtures();
 const sampleTruth = fixtures.find(fixture => fixture.id === 'separate')!.expected;
 fixtures.push({ id: 'sample', pdf: new URL('statement.pdf', root), expected: sampleTruth });
-const discovered = (await readdir(root, { recursive: true })).filter(name => name.endsWith('.pdf')).map(name => new URL(name, root).href).sort();
+async function discoverPublicPdfs(directory: URL): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = await Promise.all(entries.map(entry => {
+    const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
+    if (entry.isDirectory()) return url.href === new URL('real/', root).href ? [] : discoverPublicPdfs(url);
+    return entry.name.endsWith('.pdf') ? [url.href] : [];
+  }));
+  return files.flat();
+}
+const discovered = (await discoverPublicPdfs(root)).sort();
 const covered = fixtures.map(fixture => fixture.pdf.href).sort();
 it('covers every fixture PDF, including the sample', () => {
   expect(covered).toEqual(discovered);

@@ -104,7 +104,12 @@ export const cases = [
     await page.getByLabel('First page to number').fill('2');
     await page.getByLabel('Number format').selectOption('page-label');
   }, check: checkPdf([fixturePages[0], ...fixturePages.slice(1).map((text, i) => `${text} Page ${i + 7}`)], [0, 90, 0, 0]) },
-  { id: 'delete-pdf-page', slug: 'delete-pdf-pages', files: [pdf('mixed.pdf')], before: page => pageCard(page, 1).getByRole('button', { name: 'Remove page', exact: true }).click(), check: checkPdf([fixturePages[0], fixturePages[2], fixturePages[3]]) },
+  { id: 'delete-pdf-page', slug: 'delete-pdf-pages', files: [pdf('mixed.pdf')], before: async page => {
+    // Exercise removal with a thumbnail source attached, even before it loads.
+    await pageCard(page, 1).scrollIntoViewIfNeeded();
+    await pageCard(page, 1).locator('img[src^="blob:"]').waitFor({ state: 'visible' });
+    await pageCard(page, 1).getByRole('button', { name: 'Remove page', exact: true }).click();
+  }, check: checkPdf([fixturePages[0], fixturePages[2], fixturePages[3]]) },
   { id: 'extract-pdf-range', slug: 'extract-pdf-pages', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Page ranges').fill('2-3'), check: checkPdf(fixturePages.slice(1, 3), [90, 0]) },
   { id: 'organize-pdf-pages', slug: 'organize-pdf', files: [pdf('mixed.pdf')], before: page => pageCard(page, 1).getByRole('button', { name: 'Move before', exact: true }).click(), check: checkPdf([fixturePages[1], fixturePages[0], fixturePages[2], fixturePages[3]], [90, 0, 0, 0]) },
   { id: 'rotate-pdf-page', slug: 'rotate-pdf', files: [pdf('mixed.pdf')], before: page => pageCard(page, 0).getByRole('button', { name: 'Rotate page', exact: true }).click(), check: checkPdf(fixturePages, [90, 90, 0, 0]) },

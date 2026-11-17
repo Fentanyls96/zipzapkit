@@ -15,10 +15,14 @@ export function sectionSign(title: string, accountKind?: 'card' | 'deposit' | 'u
   return credit === debit ? null : credit ? 'credit' : 'debit';
 }
 export function balanceKind(text: string): 'opening' | 'closing' | null {
-  const label=text.toLowerCase().replace(/[^a-z]+/g,' ').trim();
+  const label=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,' ').trim();
   // Transaction actions qualify a narrative, rather than a printed boundary.
   if(/\b(?:fee|adjustment|transfer|payment)\b/.test(label))return null;
   // Retain the conventional balance-less forward labels as well.
+  if(/\bsolde\b/.test(label)) {
+    if(/\bouverture\b/.test(label))return 'opening';
+    if(/\bfermeture\b/.test(label))return 'closing';
+  }
   if(!/\bbalance\b/.test(label) && !/^(?:brought|carried) forward(?: on | as of |$)/.test(label))return null;
   const opening=/\b(?:start|starting|begin|beginning|opening|previous|prior|brought)\b|\blast statement\b/.test(label);
   const closing=/\b(?:end|ending|closing|new|carried|current)\b|\bthis statement\b/.test(label);
@@ -28,14 +32,17 @@ export function balanceKind(text: string): 'opening' | 'closing' | null {
 export function boundaryBalances(line: Line, convention: DecimalConvention): {kind:'opening'|'closing';value:number}[] {
   // Summary grids may print several independent label/amount pairs on a line.
   const result:{kind:'opening'|'closing';value:number}[]=[];
-  let label='';
+  let label='',active=-1;
   for(const cell of line.cells.filter(c=>!isDate(c.str))) {
-    const inline=moneySuffix.exec(cell.str);
-    const raw=isMoney(cell.str) ? cell.str : inline?.[1];
+    const cellText=cell.str.replace(/^=\s*/,'');
+    const inline=moneySuffix.exec(cellText);
+    const raw=isMoney(cellText) ? cellText : inline?.[1];
+    if(!raw)active=-1;
     label=[label,raw ? inline ? cell.str.slice(0,inline.index) : '' : cell.str].filter(Boolean).join(' ');
     if(!raw)continue;
     const kind=balanceKind(label),value=parseMoney(raw,convention)?.value;
-    if(kind && value!==undefined)result.push({kind,value});
+    if(kind && value!==undefined) {result.push({kind,value});active=result.length-1;}
+    else if(active>=0 && value!==undefined)result[active]!.value=value;
     label='';
   }
   return result;
@@ -44,7 +51,7 @@ export function boundaryBalance(line: Line, convention: DecimalConvention): {kin
   return boundaryBalances(line,convention)[0] ?? null;
 }
 export function sectionTotal(line: Line, convention: DecimalConvention, sign: SectionSign | null): number | null {
-  if(!/^totals?\b/i.test(line.text))return null;
+  if(!/^totals?\b/i.test(line.text) || (line.text.match(/\btotals?\b/gi)?.length ?? 0)>1)return null;
   const raw=line.cells.filter(c=>isMoney(c.str)).at(-1)?.str ?? moneySuffix.exec(line.text)?.[1];
   const amount=raw ? parseMoney(raw,convention) : null;
   if(!amount)return null;

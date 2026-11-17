@@ -110,7 +110,7 @@ export const manifest: ToolManifest = {
     "h1": "Bank statement to Excel.",
     "tagline": "Drop the PDF. Check the numbers. Export.",
     "description": "Turn a bank statement PDF into Excel or CSV. Check balances, edit rows and fix columns before downloading.",
-    "answer": "This tool reads bank statement PDFs with selectable text and exports reviewed transactions as Excel or CSV. Processing runs in a worker on the device without uploading files. Transactions and detected columns can be edited before export. Scanned statements without a text layer and OCR are not supported. Balance checks do not verify every extracted value.",
+    "answer": "Turn bank statement PDFs with selectable text into Excel or CSV. Read dot or comma decimals, common thousands separators, signed amounts and English, Dutch or French month names. Missing years use printed statement dates. Review rows and balances before exporting. Files stay on your device. Scans need a text layer; balance checks do not verify every value.",
     "featureList": [
       "Processed on your device",
       "No file uploads",
@@ -122,6 +122,18 @@ export const manifest: ToolManifest = {
       "Download Excel or CSV. The first page is free."
     ],
     "faq": [
+      {
+        "q": "Which number formats can I read?",
+        "a": "Amounts can use dot or comma decimals, with comma, period or space thousands separators and currency before or after the number. Separate debit and credit columns, signed amounts and CR or DR markers are read; check the direction against your statement."
+      },
+      {
+        "q": "Which date formats can I read?",
+        "a": "Dates can use slashes, periods, ISO year first dates, or English, Dutch and French month names, including abbreviations and two digit years. Missing years use the printed statement period or date; choose Date order when numeric dates are ambiguous."
+      },
+      {
+        "q": "Can I read wrapped rows and several accounts?",
+        "a": "Wrapped descriptions and several transaction tables can be read from one PDF. Check each account against the original; a first balance without an opening balance remains unchecked."
+      },
       {
         "q": "Can I fix a transaction?",
         "a": "Edit dates, descriptions, debits, credits and balances, then check the updated totals. You can add, delete or merge rows and undo changes."
@@ -148,7 +160,7 @@ export const manifest: ToolManifest = {
       },
       {
         "q": "Can I use a scan?",
-        "a": "Scans without selectable text are not supported. OCR is not included."
+        "a": "Scans without selectable text and OCR are not supported. Choose a PDF with a text layer."
       },
       {
         "q": "Do I need an account?",

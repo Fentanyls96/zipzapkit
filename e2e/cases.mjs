@@ -90,6 +90,26 @@ export const cases = [
   { id: 'home-mixed-drop-offers-actions', slug: '', path: '/', files: [statement, image('rgba-metadata.png'), sheet('bom.csv')], downloads: false, until: async page => /What would you like to do\?/.test(await page.locator('main').innerText()), check: ({ text }) => { assert.match(text, /PDF/); assert.match(text, /image/i); } },
 
   { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },
+  ...[
+    ['bsb-001',12,'2025-01-01','1902.69','passed'],
+    ['bsb-002',15,'2025-09-01','531.56','totals'],
+    ['bsb-003',22,'2025-05-01','114,83','unchecked'],
+    ['bsb-004',25,'2025-09-01','153.01','passed'],
+    ['bsb-005',25,'2025-01-02','151,30','passed'],
+  ].map(([id,count,date,amount,status])=>({
+    id:`statement-open-${id}`,slug:'bank-pdf-to-excel',
+    files:[`packages/tools/bank-pdf-to-excel/fixtures/open-benchmark/${id}/${id}-statement.pdf`],
+    downloads:false,until:async page=>(await page.getByTestId('statement-grid').count())>0,
+    check:async({page,text})=>{
+      assert.equal(await page.getByTestId('statement-grid').getAttribute('aria-rowcount'),String(count+1));
+      const first=page.locator('.grid-data').first();
+      assert.match(await first.innerText(),new RegExp(date));
+      assert.ok((await first.innerText()).includes(amount),'first amount retains its decimal format');
+      if(status==='passed')assert.match(text,/Balances add up/);
+      if(status==='totals')assert.match(text,/Totals add up/);
+      if(status==='unchecked')assert.match(text,/No balances to check/);
+    },
+  })),
   { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); } },
   { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => starts(named(downloads, /\.xlsx$/).bytes, 'PK') },
   { id: 'excel-to-csv', slug: 'xlsx-to-csv', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },

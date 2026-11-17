@@ -15,6 +15,8 @@ export type CheckStatus = 'ok' | 'mismatch' | 'inferred' | 'unchecked';
 export interface StatementRow {
   id: string;
   page: number;
+  /** Independent account arithmetic; absent for a single account. */
+  balanceGroup?: string;
   date: string | null;
   dateRaw: string;
   secondaryDate?: string | null;
@@ -70,6 +72,7 @@ export interface StatementTable {
   rows: StatementRow[];
   pages: PageGeometry[];
   sections?: StatementSection[];
+  balanceGroups?: {id:string;openingBalance:number|null;closingBalance:number|null}[];
   checkSummary: CheckSummary;
 }
 

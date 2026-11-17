@@ -7,6 +7,22 @@ import type { Cell, Line } from './types.js';
 export interface Candidate { start:number; end:number; date:Cell; money:Cell[]; textX:number }
 export interface Region { start:number; end:number; candidates:Candidate[]; rightEdges:number[] }
 const textOnly = (line:Line) => !line.cells.some(c=>isDate(c.str) || isMoney(c.str));
+/** A numeric lane may be aligned on either edge. Prefer the alignment that
+ * explains all cells with fewer lanes; width changes are not new columns. */
+export function moneyLanes(cells:readonly Cell[]):{cells:Cell[];edge:number;left:number;alignment:'left'|'right'}[] {
+  function cluster(alignment:'left'|'right') {
+    const position=(c:Cell)=>c.x+(alignment==='right' ? c.w : 0);
+    const groups:Cell[][]=[];
+    for(const cell of cells.slice().sort((a,b)=>position(a)-position(b))) {
+      const last=groups.at(-1);
+      if(last && Math.abs(position(cell)-position(last[0]!))<=cell.h*.8)last.push(cell);
+      else groups.push([cell]);
+    }
+    return groups.map(group=>({cells:group,edge:group.reduce((sum,c)=>sum+c.x+c.w,0)/group.length,left:Math.min(...group.map(c=>c.x)),alignment}));
+  }
+  const right=cluster('right'),left=cluster('left');
+  return left.length<right.length ? left : right;
+}
 /** An undated label with money away from the observed lanes is summary text. */
 export function outsideAmountLine(line:Line,rightEdges:readonly number[]):boolean {
   const money=line.cells.filter(c=>isMoney(c.str));
@@ -40,11 +56,8 @@ export function findRegions(lines:readonly Line[]):Region[] {
   for(const candidate of candidates) {
     const previous=regions.at(-1),anchor=previous?.candidates[0];
     const tolerance=candidate.date.h*1.5;
-    const edges=previous ? previous.rightEdges.slice() : [];
-    for(const cell of candidate.money) {
-      const edge=cell.x+cell.w;
-      if(!edges.some(e=>Math.abs(e-edge)<=candidate.date.h*.8))edges.push(edge);
-    }
+    const lanes=moneyLanes([...(previous?.candidates.flatMap(c=>c.money) ?? []),...candidate.money]);
+    const edges=lanes.map(lane=>lane.edge);
     // Allow exclusive movement lanes, but require a bounded, repeated set of
     // money edges. A changed layout starts another independent region.
     const newAccount=previous && lines.slice(previous.end,candidate.start).some(line=>accountHeading(line));
@@ -60,7 +73,7 @@ export function findRegions(lines:readonly Line[]):Region[] {
     while(region.end<limit) {
       const next=lines[region.end]!,before=lines[region.end-1]!;
       if(accountHeading(next) || before.y-next.y>h*4 || next.cells.some(c=>c.x<left-h) || /^(?:page\s+\d|annual\b)/i.test(next.text))break;
-      if(textOnly(next) && next.cells.length>1 && next.cells[0]!.x<=left+h)break;
+      if(textOnly(next) && next.cells[0] && next.cells[0].x<=left+h)break;
       region.end++;
     }
   }

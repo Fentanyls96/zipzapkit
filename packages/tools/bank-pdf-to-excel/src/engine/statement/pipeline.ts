@@ -1,7 +1,7 @@
 import { accountHeading } from './tables.js';
 import { detectDecimal, isMoney } from './amounts.js';
-import { columnFor, columnsFromRegion, headerRoles, isHeader } from './columns.js';
-import { findRegions } from './regions.js';
+import { columnFor, columnsFromRegion, headerRoles, isHeader, regionHeaders } from './columns.js';
+import { findRegions, moneyLanes, type Region } from './regions.js';
 import { detectDateOrder, isDate, resolveDates } from './dates.js';
 import { boundaryBalance, boundaryBalances, sectionSign } from './labels.js';
 import { detectAccountKind } from './account.js';
@@ -37,21 +37,53 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
     }
     accountByLine.push(keys);
   }
-  const blocks: {page:number;start:number;end:number;columns:Column[];title:string}[]=[];
-  function addBlocks(page:number,start:number,end:number,columns:Column[],initialTitle:string) {
+  // Pagination and vertical spacing do not establish independent tables. Pool
+  // the data for compatible lanes within one account before assigning roles.
+  const groups:{parts:{page:number;region:Region}[];account:string;width:number}[]=[];
+  for(const [page,pageRegions] of regions.entries())for(const region of pageRegions) {
+    const previous=groups.at(-1),anchor=previous?.parts[0]!.region.candidates[0];
+    const candidate=region.candidates[0]!,account=accountByLine[page]![region.start]!;
+    const cells=region.candidates.flatMap(c=>c.money);
+    const prior=previous?.parts.flatMap(part=>part.region.candidates.flatMap(c=>c.money)) ?? [];
+    const tolerance=candidate.date.h*1.5;
+    const compatible=previous && previous.account===account && previous.width===pages[page]!.width && anchor &&
+      Math.abs(anchor.date.x-candidate.date.x)<=tolerance && Math.abs(anchor.textX-candidate.textX)<=tolerance &&
+      moneyLanes([...prior,...cells]).length<=3 && prior.some(a=>cells.some(b=>Math.abs(a.x-b.x)<=tolerance || Math.abs(a.x+a.w-b.x-b.w)<=tolerance));
+    if(compatible)previous.parts.push({page,region});
+    else groups.push({parts:[{page,region}],account,width:pages[page]!.width});
+  }
+  const decisions=new Map<Region,ReturnType<typeof columnsFromRegion>>();
+  const tableIds=new Map<Region,number>();
+  groups.forEach((group,id)=>{
+    const evidence=group.parts.flatMap(({page,region})=>lines[page]!.slice(region.start,region.end));
+    let offset=0;
+    const candidates=group.parts.flatMap(({region})=>{
+      const result=region.candidates.map(c=>({...c,start:c.start-region.start+offset,end:c.end-region.start+offset}));
+      offset+=region.end-region.start;return result;
+    });
+    const pooled:Region={start:0,end:evidence.length,candidates,rightEdges:moneyLanes(candidates.flatMap(c=>c.money)).map(lane=>lane.edge)};
+    const initial=columnsFromRegion(evidence,pooled,group.width,dateOrder,text,table.accountKind);
+    const headers=group.parts.flatMap(({page,region})=>regionHeaders(lines[page]!,region,initial.columns));
+    const decision=columnsFromRegion(evidence,pooled,group.width,dateOrder,text,table.accountKind,headers);
+    for(const {page,region} of group.parts) {
+      decisions.set(region,{...decision,headers:regionHeaders(lines[page]!,region,decision.columns)});tableIds.set(region,id);
+    }
+  });
+  const blocks: {page:number;start:number;end:number;columns:Column[];title:string;tableId:number}[]=[];
+  function addBlocks(page:number,start:number,end:number,columns:Column[],initialTitle:string,tableId:number) {
     let title=initialTitle;
     for(let j=start;j<end;j++) {
       const line=lines[page]![j]!;
       if(/^totals?\b/i.test(line.text)) {
-        blocks.push({page,start,end:j+1,columns,title});start=j+1;
+        blocks.push({page,start,end:j+1,columns,title,tableId});start=j+1;
         continue;
       }
       if(!/^totals?\b/i.test(line.text) && sectionSign(line.text,table.accountKind) && !line.cells.some(c=>isMoney(c.str)||isDate(c.str))) {
-        if(j>start)blocks.push({page,start,end:j,columns,title});
+        if(j>start)blocks.push({page,start,end:j,columns,title,tableId});
         title=line.text;start=j+1;
       }
     }
-    if(start<end)blocks.push({page,start,end,columns,title});
+    if(start<end)blocks.push({page,start,end,columns,title,tableId});
   }
   lines.forEach((pageLines,p)=>{
     pageLines.forEach((line,i)=>{
@@ -60,7 +92,7 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
       if(roles.length)debug?.({event:'header-candidate',page:p+1,line:i+1,accepted:isHeader(line,table.accountKind),roles:roles.map(r=>r.role)});
     });
     for(const region of regions[p]!) {
-      const detected=columnsFromRegion(pageLines,region,pages[p]!.width,dateOrder,text,table.accountKind);
+      const detected=decisions.get(region)!;
       const columns=manual ? columnsForWidth(manual,pages[p]!.width) : detected.columns;
       if(!columns.length)continue;
       if(!manual && !detected.directionConfirmed)table.directionConfirmed=false;
@@ -75,7 +107,7 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
         if(before.cells.some(c=>isMoney(c.str)||isDate(c.str)))break;
         if(sectionSign(before.text,table.accountKind)) {title=before.text;break;}
       }
-      addBlocks(p,region.start,region.end,columns,title);
+      addBlocks(p,region.start,region.end,columns,title,tableIds.get(region)!);
     }
     const first=blocks.find(b=>b.page===p);
     table.pages.push({...pages[p]!,page:p+1,columns:first?.columns ?? []});
@@ -95,6 +127,7 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
     }
   }
   const raws:string[]=[];
+  const rowTables=new Map<string,number>();
   let carryDate='';
   for(const block of blocks) {
     const {page,start,end,columns,title}=block;
@@ -102,7 +135,8 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
     debug?.({event:'columns',page:page+1,line:start+1,endLine:end,title,columns});
     const sign=sectionSign(title,table.accountKind);
     const preceding=table.sections!.at(-1);
-    const continues=preceding && preceding.total===null && ((sign && preceding.sign===sign && preceding.title===title) || (!sign && page>0 && preceding.sign));
+    const sameTable=table.rows.length>0 && rowTables.get(table.rows.at(-1)!.id)===block.tableId;
+    const continues=preceding && sameTable && preceding.total===null && ((sign && preceding.sign===sign && preceding.title===title) || (!sign && (preceding.sign || preceding.title===title)));
     const section:StatementSection=continues ? preceding : {id:`p${page+1}-s${start+1}`,title,sign,rowIds:[],total:null};
     // A wrapped row may finish at the top of the next page before the first
     // dated entry. Accept only nearby text within the established narrative
@@ -126,6 +160,7 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
     if(!continues && (section.rowIds.length || section.total!==null))table.sections!.push(section);
     if(accounts.size>1)for(const row of extracted.rows)row.balanceGroup=accountByLine[page]![start] || 'unassigned';
     table.rows.push(...extracted.rows);
+    for(const row of extracted.rows)rowTables.set(row.id,block.tableId);
   }
   if(!table.rows.length)throw {code:'no-table-found'};
   table.dateOrder=detectDateOrder(raws,dateOrder,text);
@@ -134,12 +169,12 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
   table.rows.forEach((row,i)=>{row.date=dates[i]!;if(table.columnRoles.includes('secondaryDate'))row.secondaryDate=secondaryDates[i]!;});
   // Explicit +/- establishes the document's signed-amount convention. Section
   // headings and separate debit/credit columns retain their own direction.
-  const signedAmounts=table.rows.some(row=>row.amountRaw && (/^[\s$€£]*[+-]/.test(row.amountRaw)||/-\s*$/.test(row.amountRaw)));
+  const signedTables=new Set(table.rows.filter(row=>row.amountRaw && (/^[\s$€£]*[+-]/.test(row.amountRaw)||/-\s*$/.test(row.amountRaw))).map(row=>rowTables.get(row.id)));
   const byId=new Map(table.rows.map(row=>[row.id,row]));
   for(const section of table.sections!) {
     const rows=section.rowIds.map(id=>byId.get(id)!);
-    if(table.accountKind!=='card' && !section.sign && signedAmounts)for(const row of rows) {
-      if(row.amountRaw && row.amount!==null && !/[()+\-]|\b(?:CR|DR)\b/i.test(row.amountRaw)) {row.signSource='signed';row.credit=row.amount;row.debit=null;}
+    if(table.accountKind!=='card' && !section.sign)for(const row of rows) {
+      if(signedTables.has(rowTables.get(row.id)) && row.amountRaw && row.amount!==null && !/[()+\-]|\b(?:CR|DR)\b/i.test(row.amountRaw)) {row.signSource='signed';row.credit=row.amount;row.debit=null;}
     }
   }
   table.rowOrder=detectRowOrder(table.rows);

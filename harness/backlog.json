@@ -32,7 +32,7 @@
     {
       "id": "zip-unsafe-entries",
       "priority": 2,
-      "status": "ready",
+      "status": "done",
       "title": "Unzip: skip unsafe entries and say so, instead of refusing the whole archive",
       "why": "An archive with one unsafe path (for example `../evil.txt` or an absolute path) is rejected entirely. Users lose the safe files. The safe behaviour is to extract the safe entries and list what was skipped.",
       "scope": "`packages/tools/zip-kit` engine and UI, and the shared reader in `packages/core/src/archive.ts` if needed. Size and ratio limits (zip bombs) must still reject the archive as today. Fixtures `zip-slip.zip` and `zip-bomb.zip` exist.",

@@ -366,7 +366,7 @@ for (const [label, html] of [['home',home],['bank',page],['about',await readFile
   try {
     const doc = dom.window.document;
     const headerLogo = doc.querySelector('.site-header .brand img.brand-logo');
-    assert.match(headerLogo?.getAttribute('src') ?? '', /^\/assets\/logo-44\.png$/, `Header must use the owner's logo: ${label}`);
+    assert.match(headerLogo?.getAttribute('src') ?? '', /^\/assets\/logo-[0-9a-f]{8}-44\.png$/, `Header must use the owner's logo: ${label}`);
     assert.equal(headerLogo.getAttribute('alt'), '');
     assert.ok(doc.querySelector('.site-header .brand')?.getAttribute('aria-label')?.includes(site.name));
     if (label === 'about') assert.ok(doc.querySelector('picture.about-mascot[aria-hidden=true] img[alt=""]'));

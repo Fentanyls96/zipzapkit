@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { ActionSpec, ArtifactRef, IntakeSource, JsonValue, Locale, PresetSpec, ToolManifest, WorkspaceHost } from '@repo/core/contract';
 import { createEngineClient, exposeFileStore, ownedFiles } from '@repo/core/runtime';
-import { NoopTelemetry } from '@repo/core/memory';
+import { createUsage, usageAction } from '../usage';
 import { getBrowserFileStore, detectCapabilities, type OpfsFileStore } from '@repo/core/browser';
 import { resolveContent, resolveParams, matchingActions, isIndependentAction } from '@repo/core';
 import { registry } from '../registry';
@@ -38,6 +38,7 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
   const [replacement,setReplacement]=useState<{files:File[];source:IntakeSource}>();
   const selectionFiles=useRef<LocalFile[]>([]);
   const currentOperation=useRef('');
+  const currentAction=useRef('');
   const currentOptions=useRef<Record<string,JsonValue>>({});
   const currentInputs=useRef<ArtifactRef[]>([]);
   const runs=useRef(0);
@@ -130,7 +131,7 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
     return () => document.removeEventListener('paste', paste);
   }, [runtime, host, pending,kitState]);
   useEffect(()=>{if(replacement)replacePanel.current?.querySelector('button')?.focus();},[replacement]);
-  const telemetry = import.meta.env.DEV ? { track(event: string) { console.debug('[telemetry]', event); } } : new NoopTelemetry();
+  const telemetry = createUsage({ manifest, action: () => currentAction.current });
   function closeUnlock(value = false) { runtime?.license.endPendingAction(); unlock?.resolve(value); setUnlock(undefined); }
   async function choose(choice:ActionChoice, files:LocalFile[], source:IntakeSource) {
     if(!runtime || lock.current)return;
@@ -208,6 +209,7 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
   }
   function openRefs(runtime: Runtime, refs: ArtifactRef[], source: IntakeSource, actionParams: Record<string,JsonValue> = {}, action?:ActionSpec) {
     const selected=action ?? preselectedAction(manifest,preset,{...presetParams,...actionParams},new URLSearchParams(location.search)) ?? matchingActions(refs,[manifest])[0]?.action;
+    currentAction.current=selected?.id??'';
     setWorkspaceAction(selected);currentOperation.current=selected?.operation??String(actionParams.mode??'');currentOptions.current=actionParams;currentInputs.current=refs;
     setPending(undefined);
     let activeRuns = 0;
@@ -218,6 +220,12 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
         files: ownedFiles(runtime.files,ref=>runtime.owned.add(ref.id),id=>runtime.owned.delete(id)), entitlements: { has: id => runtime.license.has(id) || runtime.unlocked.has(id) }, telemetry,
         async run(operation, request, onProgress) {
           activeRuns++; runs.current++;
+          // Inspectors, previews and export packaging are not another user action.
+          const counted = operation === '__for-each' || manifest.actions.some(action => action.operation === operation) && (operation !== 'inspect' || manifest.actions.find(action => action.id === currentAction.current)?.operation === 'inspect');
+          if (counted && operation !== '__for-each') {
+            currentAction.current=usageAction(manifest, operation, request.params, currentAction.current);
+          }
+          const action = currentAction.current;
           if (!['capabilities','inspect','thumbnail','preview','signature','photo-details','__for-each'].includes(operation))currentOperation.current=operation;
           const token = generation.current;
           const visible = !['capabilities','inspect','thumbnail','preview','signature','photo-details'].includes(operation);
@@ -230,8 +238,8 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
             if (visible && token === generation.current) { setDuration(formatDuration(performance.now() - started, locale)); setKitState(result.warnings?.length ? 'error' : 'done'); }
             for (const ref of result.outputs) runtime.owned.add(ref.id);
             if (visible && token === generation.current) setOutputs(result.outputs);
-            telemetry.track('operation_success'); return result;
-          } catch (error) { if (visible && token === generation.current) setKitState('error'); telemetry.track('operation_failure'); throw error; }
+            if (counted) telemetry.track('operation_success', { action }); return result;
+          } catch (error) { if (visible && token === generation.current) setKitState('error'); if (counted || operation === 'export' || operation === 'bundle') telemetry.track('operation_failure', { action }); throw error; }
           finally { activeRuns--; runs.current--; endProcessing(); }
         },
         requestUnlock(feature) { if (runtime.license.has(feature) || runtime.unlocked.has(feature)) return Promise.resolve(true); telemetry.track('paywall_shown'); runtime.license.beginPendingAction(); return new Promise(resolve => setUnlock({ feature, resolve })); },
@@ -249,7 +257,7 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
               // Stores without Blob access already return independent bytes.
               : new Blob([new Uint8Array(await runtime.files.read(ref))], { type: ref.type });
             const url = URL.createObjectURL(blob);
-            try { const anchor = document.createElement('a'); anchor.href = url; anchor.download = ref.name; anchor.click(); }
+            try { const anchor = document.createElement('a'); anchor.href = url; anchor.download = ref.name; anchor.click(); telemetry.download(); }
             finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
           } catch { throw { code: 'export-failed' }; }
         },
@@ -288,7 +296,7 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="kit-status">{pending ? m.actionChoice : bubbleText(kitState, content.ui.bubbleIdle)}{kitState === 'done' && duration ? ` ${m.done.replace('{time}',duration)}` : ''}</p>
     {host&&<SkippedSelection names={skippedNames}/>}
     {host&&manifest.id==='pdf-kit'&&<input ref={input} data-testid="file-input" type="file" hidden multiple accept={manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')} disabled={busy||kitState==='working'} onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';if(files.length)void intake(files,'picker');}}/>}
-    {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(manifest.id==='pdf-kit'?{onAddFiles:addPdfFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
+    {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(manifest.id==='pdf-kit'?{onAddFiles:addPdfFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentAction.current=usageAction(manifest,operation,params,currentAction.current);currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
       <FileBox state={kitState} idle={content.ui.bubbleIdle ?? m.bubbleIdle} bubble={pending ? '' : error ? error.startsWith(m.unsupportedFile) ? m.unsupportedFile : undefined : undefined} label={pending ? <SelectionChoice selection={pending} tools={tools} onGroup={id=>setPending({...pending,active:id})} onClear={()=>{generation.current++;for(const item of selectionFiles.current)if(item.ref){void runtime?.files.remove(item.ref.id);runtime?.owned.delete(item.ref.id);}selectionFiles.current=[];currentInputs.current=[];currentOptions.current={};setPending(undefined);setError('');setKitState('idle');if(input.current)input.current.value='';}} onAdd={()=>input.current?.click()} onPick={(choice,files)=>void choose(choice,files,pending.source)}/> : undefined} hint={pending ? undefined : kitState==='over' && dragNote ? dragNote : dropHint} disabled={!runtime || busy} inputRef={input} multiple many={fileLimit>1} accept={routingManifests.some(tool=>tool.id==='file-hash')?undefined:routingManifests.flatMap(tool=>[...tool.accepts.types.filter(type=>type!=='*'),...tool.accepts.extensions]).join(',')} onFiles={(files,source)=>void intake(files,source)} onOver={(over,summary)=>{if(!lock.current){setKitState(over ? 'over' : error ? 'error' : 'idle');setDragNote(over ? summary ?? '' : '');}}}>
         {manifest.samples.map(sample => <button key={sample.id} className="secondary" data-testid={`sample-${sample.id}`} disabled={!runtime || busy} onClick={() => { const bytes = runtime?.samples.get(sample.id); if (!bytes?.length) { setError(m.sampleError); return; } void intake([new File([new Uint8Array(bytes)], sample.file.split('/').pop()!, { type: sample.type })], 'sample'); }}>{content.sampleLabels[sample.id]}</button>)}
       </FileBox>

@@ -1,4 +1,5 @@
 import { paymentConfiguration, WebLicense, licenseStorage } from './license';
+import { createUsage, pageUsageContext } from './usage';
 
 export const paymentConfig = import.meta.env.PUBLIC_GATEWAY_URL && import.meta.env.PUBLIC_LICENSE_PUBLIC_KEY && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ? paymentConfiguration({
   gatewayUrl: import.meta.env.PUBLIC_GATEWAY_URL,
@@ -23,7 +24,8 @@ export function getWebLicense(): WebLicense {
       removeItem: (key: string) => window[kind].removeItem(key),
     });
     const license = singleton = new WebLicense({ config: paymentConfig, storage: storage('localStorage'), session: storage('sessionStorage'),
-      fetch: (...args) => fetch(...args), online: () => navigator.onLine });
+      fetch: (...args) => fetch(...args), online: () => navigator.onLine,
+      onCheckoutCompleted: () => createUsage(pageUsageContext()).track('checkout_completed') });
     if (paymentConfig) {
       window.addEventListener('focus', () => { void license.wake(); });
       window.addEventListener('online', () => { void license.wake(); });

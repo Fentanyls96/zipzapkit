@@ -9,6 +9,10 @@ import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPic
 const fx = tool => name => `packages/tools/${tool}/fixtures/${name}`;
 const pdf = fx('pdf-kit'), doc = fx('doc-text'), sheet = fx('sheet-kit'), zip = fx('zip-kit'), image = fx('image-convert'), real = name => doc('real-exports/' + name);
 const statement = 'packages/tools/bank-pdf-to-excel/fixtures/statement.pdf';
+// Distinctive upload names keep the runner's substring leak check meaningful:
+// "statement" is a public action id and "location" occurs in a public page slug.
+// The fixture bytes and the runner's file-name checks stay unchanged.
+const usageStatement = { name: 'cedar-private-7b4f2.pdf', mimeType: 'application/pdf', buffer: await readFile(statement) };
 const inline = (name, text, mimeType = 'text/plain') => ({ name, mimeType, buffer: Buffer.from(text) });
 const starts = (bytes, text) => assert.equal(bytes.subarray(0, text.length).toString('latin1'), text, `expected a file starting with ${JSON.stringify(text)}`);
 const textOf = download => download.bytes.toString('utf8');
@@ -30,6 +34,17 @@ const imageCheck = (format, width, height, color) => async ({ downloads }) => {
   near([...data.subarray(0, 4)], color);
 };
 const checkPdf = (texts, rotations) => ({ downloads }) => pdfPages(named(downloads, /\.pdf$/).bytes, texts, rotations);
+const withUsage = (tool, action, slug, check) => async result => {
+  await check(result);
+  assert.deepEqual(result.events.map(({ e, t, a, p }) => ({ e, t, a, p })),
+    ['page_view', 'intake', 'operation_success', 'download'].map(e => ({ e, t: tool, a: action, p: slug })));
+  for (const event of result.events) {
+    assert.deepEqual(Object.keys(event).sort(), ['a', 'b', 'e', 'm', 'p', 'r', 't']);
+    assert.equal(event.m, 'computer');
+    assert.equal(event.r, '');
+    assert.match(event.b, /^(?:dev|[a-f\d]{7,64})$/i);
+  }
+};
 const pageCard = (page, index) => page.locator('.pdf-pages > li').nth(index);
 const red = [254, 0, 0, 255];
 // No existing WebP/GPS fixture fits these journeys. libwebp writes this inline
@@ -38,7 +53,7 @@ const redWebp = { name: 'red.webp', mimeType: 'image/webp', buffer: await sharp(
 const xmp = Buffer.from('http://ns.adobe.com/xap/1.0/\0<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:exif="http://ns.adobe.com/exif/1.0/" exif:GPSLatitude="1,0N" exif:GPSLongitude="2,0E"/></rdf:RDF></x:xmpmeta>');
 const app1 = Buffer.alloc(4); app1[0] = 255; app1[1] = 225; app1.writeUInt16BE(xmp.length + 2, 2);
 const jpeg = await readFile(pdf('pixel.jpg'));
-const locatedPhoto = { name: 'location.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([jpeg.subarray(0, 2), app1, xmp, jpeg.subarray(2)]) };
+const locatedPhoto = { name: 'cedar-private-8f2d4.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([jpeg.subarray(0, 2), app1, xmp, jpeg.subarray(2)]) };
 
 async function picturePdf({ downloads }) {
   await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
@@ -147,11 +162,11 @@ export const cases = [
   })),
   // Guides run the same embedded workspaces and assert the downloaded content.
   // The free export covers the first page, so this case uses the bundled sample, whose first page has rows.
-  { id: 'guide-bank-statement', slug: 'guides/bank-statement-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads, text }) => {
+  { id: 'guide-bank-statement', slug: 'guides/bank-statement-pdf-to-excel', files: [usageStatement], before: page => page.getByTestId('export-format').selectOption('csv'), check: withUsage('bank-pdf-to-excel', 'statement', 'guides', ({ downloads, text }) => {
     assert.match(text, /Balances add up/);
     const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/);
     assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'the first page exports with its rows'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/);
-  } },
+  }) },
   { id: 'guide-merge-pdf', slug: 'guides/merge-pdf-without-uploading', files: [pdf('mixed.pdf'), pdf('pixel.png')], check: async ({ downloads }) => {
     await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
       assert.equal(document.numPages, 5);
@@ -239,7 +254,7 @@ export const cases = [
     assert.equal(await page.getByRole('button', { name: '1 PDF', exact: true }).count(), 1);
   } },
 
-  { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },
+  { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [usageStatement], check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); }) },
   ...[
     ['bsb-001',12,'2025-01-01','1902.69','passed'],
     ['bsb-002',15,'2025-09-01','531.56','totals'],
@@ -260,7 +275,7 @@ export const cases = [
       if(status==='unchecked')assert.match(text,/No balances to check/);
     },
   })),
-  { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); } },
+  { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [usageStatement], before: page => page.getByTestId('export-format').selectOption('csv'), check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); }) },
   { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => starts(named(downloads, /\.xlsx$/).bytes, 'PK') },
   { id: 'excel-to-csv', slug: 'xlsx-to-csv', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },
   { id: 'excel-to-markdown', slug: 'excel-to-markdown', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /\| --- /) },
@@ -340,11 +355,11 @@ export const cases = [
     const data = await pixels(files['pdf-1-page-3.png'], 'png', 612, 792);
     near([...data.subarray((742 * 612 + 50) * 4, (742 * 612 + 50) * 4 + 4)], [255, 0, 0, 255]);
   } },
-  { id: 'pdf-to-text-content', slug: 'pdf-to-text', files: [pdf('mixed.pdf')], check: ({ downloads }) => {
+  { id: 'pdf-to-text-content', slug: 'pdf-to-text', files: [pdf('mixed.pdf')], check: withUsage('pdf-kit', 'text', 'pdf-to-text', ({ downloads }) => {
     const text = textOf(named(downloads, /\.txt$/));
     assert.match(text, /^--- Page 1 ---\nFixture page 1/);
     assert.deepEqual(text.split('\n\f\n').map(part => part.trim()), fixturePages.map((text, index) => `--- Page ${index + 1} ---\n${text}`));
-  } },
+  }) },
   { id: 'protect-pdf-password', slug: 'protect-pdf', files: [pdf('mixed.pdf')], before: page => page.getByLabel('Open password').fill('fixture'), check: async ({ downloads }) => {
     const bytes = named(downloads, /\.pdf$/).bytes;
     await assert.rejects(readPdf(bytes, () => {}), { name: 'PasswordException' });
@@ -397,7 +412,15 @@ export const cases = [
   } },
 
   // Delimited tables: assert whole rows, preserving identifiers and ordering.
-  { id: 'csv-to-json-content', slug: 'csv-to-json', files: [sheet('bom.csv')], check: ({ downloads }) => assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }]) },
+  { id: 'csv-to-json-content', slug: 'csv-to-json', files: [sheet('bom.csv')], check: withUsage('sheet-kit', 'csv-json', 'csv-to-json', ({ downloads }) => assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }])) },
+  ...['gpc', 'dnt'].map(signal => ({
+    id: `usage-respects-${signal}`, slug: 'csv-to-json', files: [sheet('bom.csv')],
+    init: signal === 'gpc' ? () => Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true }) : () => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' }),
+    check: ({ downloads, events }) => {
+      assert.deepEqual(jsonDownload(downloads), [{ id: '001', name: 'Café' }]);
+      assert.deepEqual(events, [], 'privacy signal suppresses every event, including page_view');
+    },
+  })),
   { id: 'json-to-csv-content', slug: 'json-to-csv', files: [inline('items.json', '[{"id":"001","name":"Café"},{"id":"002","name":"Tea"}]', 'application/json')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
   { id: 'tsv-to-csv-content', slug: 'tsv-to-csv', files: [inline('items.tsv', 'id\tname\n001\tCafé\n002\tTea\n', 'text/tab-separated-values')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
   { id: 'deduplicate-csv-rows', slug: 'remove-duplicate-rows', files: [csv('duplicates.csv', 'id,name\n001,Tea\n001,Tea\n002,Coffee\n')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Tea'], ['002', 'Coffee']]) },
@@ -433,7 +456,7 @@ export const cases = [
 
   // Images: decode the actual file, check format, geometry and a known pixel.
   { id: 'compress-jpg-content', slug: 'compress-jpg', files: [pdf('pixel.jpg')], check: imageCheck('jpeg', 1, 1, red) },
-  { id: 'jpg-to-png-content', slug: 'jpg-to-png', files: [pdf('pixel.jpg')], check: imageCheck('png', 1, 1, red) },
+  { id: 'jpg-to-png-content', slug: 'jpg-to-png', files: [pdf('pixel.jpg')], check: withUsage('image-convert', 'convert', 'jpg-to-png', imageCheck('png', 1, 1, red)) },
   { id: 'jpg-to-webp-content', slug: 'jpg-to-webp', files: [pdf('pixel.jpg')], check: imageCheck('webp', 1, 1, red) },
   { id: 'png-to-jpg-content', slug: 'png-to-jpg', files: [pdf('pixel.png')], check: imageCheck('jpeg', 1, 1, red) },
   { id: 'webp-to-jpg-content', slug: 'webp-to-jpg', files: [redWebp], check: imageCheck('jpeg', 1, 1, red) },
@@ -463,13 +486,13 @@ export const cases = [
     assert.match(files['favicon.html'].toString(), /rel="icon"/);
     assert.match(files['favicon.html'].toString(), /favicon\.ico/);
   } },
-  { id: 'remove-photo-location-content', slug: 'remove-photo-location', files: [locatedPhoto], check: async ({ downloads }) => {
+  { id: 'remove-photo-location-content', slug: 'remove-photo-location', files: [locatedPhoto], check: withUsage('image-convert', 'remove-details', 'remove-photo-location', async ({ downloads }) => {
     const bytes = named(downloads, /\.jpe?g$/).bytes;
     near([...(await pixels(bytes, 'jpeg', 1, 1)).subarray(0, 4)], red);
     assert.doesNotMatch(bytes.toString('latin1'), /GPSLatitude|GPSLongitude|xmpmeta/);
     assert.equal((await sharp(bytes).metadata()).xmp, undefined);
     assert.deepEqual(await sharp(bytes).raw().toBuffer(), await sharp(locatedPhoto.buffer).raw().toBuffer(), 'location removal preserves decoded pixels');
-  } },
+  }) },
 
   // Documents: assert structure as well as source words in each output format.
   { id: 'docx-to-text-content', slug: 'docx-to-text', files: [doc('text.docx')], check: ({ downloads }) => {

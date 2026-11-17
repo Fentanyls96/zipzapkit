@@ -90,7 +90,7 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
   const setModeValue=(value:string)=>{if(upgradeModes.includes(value)){onModeChange(value,params);return;}invalidate();setMode(value);setParams(current=>({...current,mode:value,intent:'all'}));};
   const operations=[...new Set(available.map(choice=>choice.action.operation))];
   const heading=output ? mode==='merge'?formatCount(u,'merged',Number(summary.files)):mode==='split'?formatCount(u,'split',Number(summary.files)):mode==='organise'?formatCount(u,'organised',Number(summary.pages),{removed:Number(summary.removed)}):mode==='images'?formatCount(u,'imagesDone',Number(summary.pages)):mode==='text'?u.textDone!:formatCount(u,'pdfDone',Number(summary.pages)) : mode==='organise' && !loading ? formatCount(u,'organised',pages.length,{removed:total-new Set(pages.map(page=>page.page)).size}) : total ? formatCount(u,'pageCount',total) : formatCount(u,'ready',files.length);
-  const action=params.intent==='extract'?'extract':params.intent==='remove'?'remove':mode;
+  const action=params.intent==='extract'?'extract':params.intent==='remove'?'remove':mode==='text'&&params.textFormat==='md'?'markdown':mode;
   let groups:number[][]|undefined,valid=true;
   if(mode==='split'&&!loading){
     try {

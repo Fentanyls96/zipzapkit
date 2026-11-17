@@ -141,7 +141,7 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
   const pdfOutputs=outputs.filter(ref=>ref.type==='application/pdf');
   return <section className="workspace-result pdf-workspace" aria-label={u.workspace}>
     <div className="workspace-heading">{scene}<div><h2 role="status">{busy?u.working:done?mode==='text'?u.textDone:formatCount(u,'batchReady',successful.length):formatCount(u,'ready',host.inputs.length)}</h2>{done&&duration&&<p className="muted">{u.done!.replace('{time}',duration)}</p>}</div><button className="text-button" onClick={()=>{setPassword('');host.reset();}}>{busy?u.cancel:u.reset}</button></div>
-    <Guide ui={u} action={mode} done={done}/>
+    <Guide ui={u} action={mode==='text'&&params.textFormat==='md'?'markdown':mode} done={done}/>
     {batch&&<p className="step-help">{u.batchNotice}</p>}
     <div className="pdf-controls">
       {operations.length>1&&<label>{l.mode}<select aria-label={l.mode} value={mode} disabled={busy} onChange={e=>onModeChange(e.target.value,params,mode==='unlock'&&done&&successful.length===host.inputs.length?pdfOutputs:undefined)}>{operations.map(op=><option value={op} key={op}>{l[op]}</option>)}</select></label>}

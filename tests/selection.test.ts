@@ -11,7 +11,7 @@ it('groups detected kinds in stable order; each input appears once',()=>{
 it('offers mixed merge and zip to all, with PDF and image actions to their groups',()=>{
  const files=[file('application/pdf'),file('image/png'),file('application/pdf'),file('image/jpeg'),file('image/png')];
  const match=matchSelection(files,manifests);expect(match.all.files).toEqual(files);expect(match.all.offered.map(item=>item.action.id)).toEqual(['merge','zip','checksum']);
- expect(match.groups[0]!.offered.map(item=>item.action.id)).toEqual(['merge','images','text','zip','protect','unlock','numbers','watermark','sign','clean','compress','checksum']);
+ expect(match.groups[0]!.offered.map(item=>item.action.id)).toEqual(['merge','images','text','markdown','zip','protect','unlock','numbers','watermark','sign','clean','compress','checksum']);
  expect(match.groups[1]!.offered.map(item=>item.action.id)).toEqual(['convert','merge','remove-details','from-images','zip','checksum']);
  expect(match.all.unavailable.find(item=>item.action.id==='split')!.reasons).toContainEqual({code:'type'});
 });

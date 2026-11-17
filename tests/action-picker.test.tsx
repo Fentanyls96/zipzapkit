@@ -21,7 +21,7 @@ afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 const types=(type:string,n=1)=>Array.from({length:n},()=>({type}));
 it('matches only actions that accept every file and the complete count, in rank order',()=>{
   expect(matchingActions(types('application/octet-stream'),[bank,images,pdf])).toEqual([]);
-  expect(matchingActions(types('application/pdf',2),[bank,images,pdf]).map(choice=>choice.action.id)).toEqual(['merge','images','text','protect','unlock','numbers','watermark','sign','clean','compress']);
+  expect(matchingActions(types('application/pdf',2),[bank,images,pdf]).map(choice=>choice.action.id)).toEqual(['merge','images','text','markdown','protect','unlock','numbers','watermark','sign','clean','compress']);
   expect(matchingActions(types('image/png',51),[bank,images,pdf]).map(choice=>choice.action.id)).toEqual(['from-images']);
   expect(matchingActions([...types('application/pdf'),...types('image/png')],[bank,images,pdf]).map(choice=>choice.action.id)).toEqual(['merge']);
 });

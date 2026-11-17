@@ -1,4 +1,5 @@
 import { check, step, limit, read, load, integer, save } from './common.js';
+import { pagesToMarkdown, type TextPage } from './markdown.js';
 import { upgrades } from './upgrades.js';
 import { PDFDocument, degrees } from '@cantoo/pdf-lib';
 import { openPdf } from './reader.js';
@@ -162,7 +163,8 @@ const handlers: Record<string, OperationHandler> = {
     for(const ref of inputs) {await imagePage(doc,ref,params,ctx);await step(ctx,++done,inputs.length);}
     return {outputs:[await save(doc,'images.pdf',ctx)],summary:{files:inputs.length,pages:inputs.length}};
   },
-  async text({inputs},ctx) {
+  async text({inputs,params},ctx) {
+    const markdown=params.textFormat==='md';if(params.textFormat!==undefined&&params.textFormat!=='plain'&&!markdown)throw {code:'invalid-options'};const layout:TextPage[]=[];
     validate(inputs,'pdf');const bytes=await read(inputs[0]!,ctx);await load(bytes);check(ctx);
     const loading=openPdf(bytes);
     try {
@@ -171,12 +173,14 @@ const handlers: Record<string, OperationHandler> = {
         check(ctx);const page=await doc.getPage(i);
         try {
           const text=await page.getTextContent();let value='';
+          if(markdown){const view=page.getViewport({scale:1});layout.push({width:view.width,height:view.height,runs:text.items.flatMap(item=>'str' in item?[{str:item.str,x:item.transform[4] as number,y:item.transform[5] as number,width:item.width,size:Math.hypot(item.transform[1] as number,item.transform[3] as number)||item.height}]:[])});}
           for(const item of text.items)if('str' in item) {value+=item.str+(item.hasEOL?'\n':' ');if(item.str.trim())hasText=true;}
           pages.push(`${manifest.content.en.ui.pageMarker!.replace('{n}',String(i))}\n${value.trim()}`);
         } finally {page.cleanup();}
         await step(ctx,i,doc.numPages);
       }
       if(!hasText)throw {code:'no-text-layer'};
+      if(markdown){check(ctx);const base=(inputs[0]!.name.split(/[\\/]/).at(-1)??'').replace(/\.[^.]*$/,'').replace(/[\x00-\x1f\x7f]/g,'_').replace(/^\.+/,'').slice(0,120)||'document';return {outputs:[await ctx.files.write(new TextEncoder().encode(pagesToMarkdown(layout)),{type:'text/markdown',name:`${base}.md`})],summary:{pages:doc.numPages}};}
       check(ctx);return {outputs:[await ctx.files.write(new TextEncoder().encode(pages.join('\n\f\n')),{type:'text/plain',name:'pdf-text.txt'})],summary:{pages:doc.numPages}};
     } catch(error) {
       check(ctx);if(error && typeof error==='object' && 'code' in error)throw error;

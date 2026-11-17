@@ -39,7 +39,7 @@ it('keeps format choices from a PDF preset when selecting its image action',asyn
 const presets=toolCatalog.flatMap(({manifest})=>manifest.presets.map(preset=>({manifest,preset})));
 let timestamp=1;
 function acceptedFile(type:string) {
-  const names:Record<string,string>={'application/pdf':'test.pdf','image/svg+xml':'test.svg','image/png':'test.png','image/jpeg':'test.jpg','text/csv':'test.csv','text/markdown':'test.md','application/zip':'test.zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'test.docx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'test.xlsx','application/json':'test.json','text/tab-separated-values':'test.tsv'};
+  const names:Record<string,string>={'application/pdf':'test.pdf','image/svg+xml':'test.svg','image/png':'test.png','image/jpeg':'test.jpg','text/csv':'test.csv','text/markdown':'test.md','application/zip':'test.zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'test.docx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'test.xlsx','application/json':'test.json','text/tab-separated-values':'test.tsv','text/html':'test.html','application/epub+zip':'test.epub','application/vnd.openxmlformats-officedocument.presentationml.presentation':'test.pptx','application/vnd.oasis.opendocument.text':'test.odt','application/x-ipynb+json':'test.ipynb'};
   return new NodeFile(['test'],names[type]??'test.bin',{lastModified:timestamp++}) as unknown as File;
 }
 it.each(presets)('opens $preset.slug directly after an accepted drop, with no operation before intake',async({manifest,preset})=>{

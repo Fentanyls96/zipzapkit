@@ -4,6 +4,7 @@ import mammoth from 'mammoth';
 import { marked } from 'marked';
 import { cleanHtml, htmlDocument, toText } from './text.js';
 import { manifest } from '../manifest.js';
+import { markdownSources, toMarkdown } from './markdown.js';
 const DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 function input(request:OperationRequest) {const ref=request.inputs[0];if(request.inputs.length!==1||!ref||ref.bytes>manifest.accepts.maxBytes||ref.bytes<0)throw {code:'intake-invalid'};if(ref.type==='application/msword')throw {code:'legacy-doc'};return ref;}
 export const engine:ToolEngine={operations:{
@@ -32,6 +33,15 @@ export const engine:ToolEngine={operations:{
       else {output=await ctx.files.write(data,{name,type:format==='html'?'text/html':format==='md'?'text/markdown':'text/plain'});owned.add(output.id);}
       check(ctx);return {outputs:[output],summary:{preview:format==='html'?toText(body,false).slice(0,20_000):text,images:images.length,format}};
     } catch(error) {for(const id of owned)await ctx.files.remove(id);const code=(error as {code?:unknown})?.code;if(code==='archive-size')throw {code:'document-limit'};if(typeof code==='string')throw error;throw {code:'document-invalid'};} finally{archive?.stop();}
+  },
+  /** Web pages, e-books, slides, OpenDocument text, notebooks and tables become one Markdown file each. */
+  async tomd(request,ctx) {
+    const ref=input(request);if(!markdownSources.includes(ref.type))throw {code:'intake-invalid'};
+    let text;try{text=await toMarkdown(ctx,ref);}catch(error){const code=(error as {code?:unknown})?.code;if(code==='archive-size'||code==='archive-ratio'||code==='archive-limit')throw {code:'document-limit'};if(typeof code==='string')throw error;throw {code:'document-invalid'};}
+    check(ctx);const base=(ref.name.split(/[\\/]/).at(-1)??'').replace(/\.[^.]*$/,'').replace(/[\x00-\x1f\x7f]/g,'_').replace(/^\.+/,'').slice(0,120)||'document';
+    const output=await ctx.files.write(new TextEncoder().encode(text),{name:`${base}.md`,type:'text/markdown'});
+    if(ctx.signal.aborted){await ctx.files.remove(output.id);check(ctx);}
+    return {outputs:[output],summary:{preview:text.length>200_000?text.slice(0,200_000):text,format:'md',characters:text.length}};
   },
   async markdown(request,ctx) {
     const ref=input(request);if(ref.type!=='text/markdown')throw {code:'intake-invalid'};

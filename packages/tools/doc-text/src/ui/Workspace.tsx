@@ -7,10 +7,10 @@ export default function Workspace({host,scene,duration,onOptionsChange}:{host:Wo
   const c=resolveContent(host.manifest,host.locale),u=c.ui,l=c.paramLabels,mode=String(host.initialParams.mode??'word');
   const [format,setFormat]=useState(String(host.initialParams.format??'text')),[busy,setBusy]=useState(false),[error,setError]=useState(''),[help,setHelp]=useState(false),[outputs,setOutputs]=useState<ArtifactRef[]>([]),[preview,setPreview]=useState(''),[html,setHtml]=useState('');
   const lock=useRef(false),generation=useRef(0),attempt=useRef('');useEffect(()=>()=>{generation.current++;},[]);
-  useEffect(()=>{onOptionsChange?.(mode==='word'?'word':'markdown',{mode,format},host.inputs);},[host,mode,format]);
+  useEffect(()=>{onOptionsChange?.(mode==='word'?'word':mode==='tomd'?'tomd':'markdown',{mode,format},host.inputs);},[host,mode,format]);
   const message=(e:unknown)=>c.errorMessages[(e as {code?:string})?.code??'internal-error']??c.errorMessages['internal-error']!;
-  async function run(){if(lock.current)return;lock.current=true;setBusy(true);setError('');const token=++generation.current;try{for(const ref of outputs)await host.files.remove(ref.id);setOutputs([]);setHtml('');setPreview('');const result=await host.run(mode==='word'?'word':'markdown',{inputs:host.inputs,params:{format}});if(token!==generation.current){for(const ref of result.outputs)await host.files.remove(ref.id);return;}setOutputs(result.outputs);setPreview((result.summary as {preview:string}).preview);if(mode==='print')setHtml(new TextDecoder().decode(await host.files.read(result.outputs[0]!)));}catch(e){if(token===generation.current)setError(message(e));}finally{lock.current=false;if(token===generation.current)setBusy(false);}}
-  const action=mode==='word'?format:mode;
+  async function run(){if(lock.current)return;lock.current=true;setBusy(true);setError('');const token=++generation.current;try{for(const ref of outputs)await host.files.remove(ref.id);setOutputs([]);setHtml('');setPreview('');const result=await host.run(mode==='word'?'word':mode==='tomd'?'tomd':'markdown',{inputs:host.inputs,params:{format}});if(token!==generation.current){for(const ref of result.outputs)await host.files.remove(ref.id);return;}setOutputs(result.outputs);setPreview((result.summary as {preview:string}).preview);if(mode==='print')setHtml(new TextDecoder().decode(await host.files.read(result.outputs[0]!)));}catch(e){if(token===generation.current)setError(message(e));}finally{lock.current=false;if(token===generation.current)setBusy(false);}}
+  const action=mode==='word'?format:mode==='tomd'?`${String(host.initialParams.source??'html')}-md`:mode;
   useEffect(()=>{
     let cancelled=false;
     if(mode!=='print'&&attempt.current!==action){

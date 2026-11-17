@@ -7,6 +7,8 @@ const extensions: Record<string, string> = {
   svg: 'image/svg+xml', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', md: 'text/markdown', markdown: 'text/markdown',
   heic: 'image/heic', heif: 'image/heif',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  html: 'text/html', htm: 'text/html', epub: 'application/epub+zip', ipynb: 'application/x-ipynb+json',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', odt: 'application/vnd.oasis.opendocument.text',
   csv: 'text/csv', tsv: 'text/tab-separated-values', json: 'application/json', ndjson: 'application/x-ndjson', jsonl: 'application/x-ndjson',
 };
 /** A short local header is enough. A recognised signature always wins over the name. */
@@ -18,7 +20,7 @@ export function detectFileType(bytes: Uint8Array, name = ''): string {
   if (at(0, [255,216,255])) return 'image/jpeg';
   if (text(0, 'RIFF') && text(8, 'WEBP')) return 'image/webp';
   if (text(0, 'GIF87a') || text(0, 'GIF89a')) return 'image/gif';
-  if (at(0, [80,75,3,4]) || at(0, [80,75,5,6]) || at(0, [80,75,7,8])) return name.toLowerCase().endsWith('.xlsx') ? extensions.xlsx! : name.toLowerCase().endsWith('.docx') ? extensions.docx! : 'application/zip';
+  if (at(0, [80,75,3,4]) || at(0, [80,75,5,6]) || at(0, [80,75,7,8])) { const extension = name.toLowerCase().split('.').pop() ?? ''; return ['xlsx','docx','pptx','epub','odt'].includes(extension) ? extensions[extension]! : 'application/zip'; }
   if (bytes.length >= 16 && text(4, 'ftyp')) {
     const size = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(0);
     // ISO BMFF: major brand, minor version, then compatible brands.

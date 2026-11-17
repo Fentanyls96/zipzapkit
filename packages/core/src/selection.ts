@@ -10,7 +10,7 @@ export function selectionKind(type: string): SelectionKind {
   if (type === 'application/pdf') return 'pdf';
   if (['image/jpeg','image/png','image/webp','image/avif','image/gif','image/svg+xml'].includes(type)) return 'images';
   if (['text/csv','text/tab-separated-values','application/json','application/x-ndjson','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'].includes(type)) return 'tables';
-  if (type.startsWith('text/') || ['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(type)) return 'text';
+  if (type.startsWith('text/') || ['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/epub+zip','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.oasis.opendocument.text','application/x-ipynb+json'].includes(type)) return 'text';
   if (type === 'application/zip') return 'archives';
   return 'other';
 }
@@ -25,7 +25,7 @@ export function groupSelection<T extends SelectionFile>(files: readonly T[]) {
   return [...groups.values()];
 }
 const independent: Record<string, Record<string,string>> = {
-  'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html'}, 'pdf-kit': {text:'text/plain'},
+  'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html','html-md':'text/markdown','epub-md':'text/markdown','pptx-md':'text/markdown','odt-md':'text/markdown','ipynb-md':'text/markdown','sheet-md':'text/markdown'}, 'pdf-kit': {text:'text/plain'},
   'sheet-kit': {'xlsx-csv':'text/csv','table-csv':'text/csv','json-csv':'text/csv','csv-json':'application/json'}, 'image-convert': {svg:'image/png'},
 };
 /** These existing actions consume one input at a time, even when offered to many. */

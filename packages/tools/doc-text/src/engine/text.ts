@@ -5,13 +5,13 @@ const allowed = new Set(['p','h1','h2','h3','h4','h5','h6','ul','ol','li','table
 const blocked = new Set(['script','style','iframe','object','embed','svg','math','template','link','meta','base','form','input','button','textarea','select']);
 function link(value: string) { return /^(?:https?:\/\/|mailto:|#[\w.-])/i.test(value) && !/[\x00-\x20]/.test(value); }
 /** Rebuild from an allowlist. Raw HTML in Markdown never reaches the browser unchanged. */
-export function cleanHtml(html: string, images: ReadonlySet<string> = new Set()) {
+export function cleanHtml(html: string, images: ReadonlySet<string> = new Set(), alsoBlocked: readonly string[] = []) {
   const doc = parseDocument(html);
   function render(node: AnyNode, depth=0): string {
     if (depth > 100) throw {code:'document-limit'};
     if (node.type==='text') return escapeHtml(node.data);
     if (!('attribs' in node)) return '';
-    const tag=node.name.toLowerCase(); if(blocked.has(tag))return '';
+    const tag=node.name.toLowerCase(); if(blocked.has(tag)||alsoBlocked.includes(tag))return '';
     const children=node.children.map(child=>render(child,depth+1)).join('');
     if(!allowed.has(tag))return children;
     if(tag==='img') { const src=node.attribs.src; return src && images.has(src) ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(node.attribs.alt ?? '')}">` : ''; }
@@ -20,7 +20,7 @@ export function cleanHtml(html: string, images: ReadonlySet<string> = new Set())
   }
   return doc.children.map(node=>render(node)).join('');
 }
-const mdEscape=(s:string)=>s.replace(/[\\`*_[\]<>#|]/g,'\\$&');
+export const mdEscape=(s:string)=>s.replace(/[\\`*_[\]<>#|]/g,'\\$&');
 export function toText(html:string, markdown:boolean) {
   const doc=parseDocument(html);
   function render(node:AnyNode,depth=0,listDepth=0):string {
@@ -28,6 +28,12 @@ export function toText(html:string, markdown:boolean) {
     if(node.type==='text')return markdown?mdEscape(node.data):node.data;
     if(!('attribs' in node))return '';
     const tag=node.name, children=()=>node.children.map(n=>render(n,depth+1,listDepth)).join(''), text=['table','ul','ol'].includes(tag)?'':children();
+    if(tag==='pre'&&markdown){
+      // Code keeps its characters: no escaping, and a fence longer than any run of backticks inside.
+      const raw=(n:AnyNode,d=0):string=>d>100?'':n.type==='text'?n.data:'attribs' in n?(n.name==='br'?'\n':n.children.map(c=>raw(c,d+1)).join('')):'';
+      const code=raw(node).replace(/\n+$/,''),ticks='`'.repeat(Math.max(3,...(code.match(/`+/g)??[]).map(run=>run.length+1)));
+      return code.trim()?`\n\n${ticks}\n${code}\n${ticks}\n\n`:'';
+    }
     if(/^h[1-6]$/.test(tag))return `\n\n${markdown?'#'.repeat(Number(tag[1]))+' ':''}${text}\n\n`;
     if(['p','blockquote','pre'].includes(tag))return `\n\n${tag==='blockquote'&&markdown?'> ':''}${text}\n\n`;
     if(tag==='br')return '\n';

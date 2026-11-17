@@ -57,6 +57,21 @@
         "Browser case `text-to-markdown` with a JSON file and a mixed drop with a .txt and a .py.",
         "No new dependency."
       ]
+    },
+    {
+      "id": "sitemap-lastmod",
+      "priority": 4,
+      "status": "ready",
+      "title": "Sitemap: a truthful last-modified date for every page",
+      "why": "Search engines use <lastmod> to decide what to re-crawl. The sitemap has none, so a changed page looks the same as an unchanged one.",
+      "scope": "`apps/web/src/pages/sitemap.xml.ts` and a small build-time helper. The date for a tool or preset page is the commit date of the last change to that tool's package (`packages/tools/<id>/`); for the home, about and legal pages, the last change to their own source files. Read it from git at build time (`git log -1 --format=%cI -- <path>`). When git or history is unavailable (for example a source archive), leave <lastmod> out rather than writing today's date. Never use the build time.",
+      "acceptance": [
+        "Every <url> in dist/sitemap.xml has a <lastmod> in W3C date format when built inside the git repository.",
+        "Two builds of the same commit produce an identical sitemap.",
+        "A unit test covers the helper: a path with history, a path without history, and git missing.",
+        "The build check asserts that no <lastmod> is later than the build's HEAD commit date.",
+        "No network access and no new dependency."
+      ]
     }
   ]
 }

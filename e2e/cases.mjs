@@ -277,9 +277,10 @@ export const cases = [
   })),
   { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [usageStatement], before: page => page.getByTestId('export-format').selectOption('csv'), check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); }) },
   { id: 'statement-signed-bilingual-csv', slug: 'bank-pdf-to-excel',
-    files: ['packages/tools/bank-pdf-to-excel/fixtures/layouts/cn-signed-bilingual/statement.pdf'],
+    // Keep the upload name distinct from the public "statement" action ID.
+    files: [{ name: 'cedar-private-9c6e1.pdf', mimeType: 'application/pdf', buffer: await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/cn-signed-bilingual/statement.pdf') }],
     before: page => page.getByTestId('export-format').selectOption('csv'),
-    check: async ({ downloads, text, page }) => {
+    check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', async ({ downloads, text, page }) => {
       assert.match(text, /Balances add up/);
       const expected = JSON.parse(await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/cn-signed-bilingual/expected.json', 'utf8'));
       assert.equal(await page.getByTestId('statement-grid').getAttribute('aria-rowcount'), String(expected.rows.length + 1));
@@ -296,7 +297,7 @@ export const cases = [
         assert.equal(actual[4], (row.balance / 100).toFixed(2));
         assert.notEqual(actual[6], 'mismatch');
       }
-    },
+    }),
   },
   { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => starts(named(downloads, /\.xlsx$/).bytes, 'PK') },
   { id: 'excel-to-csv', slug: 'xlsx-to-csv', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },

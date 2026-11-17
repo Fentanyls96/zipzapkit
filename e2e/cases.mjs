@@ -51,6 +51,28 @@ async function picturePdf({ downloads }) {
 }
 
 export const cases = [
+  // Guides run the same embedded workspaces and assert the downloaded content.
+  // The free export covers the first page, so this case uses the bundled sample, whose first page has rows.
+  { id: 'guide-bank-statement', slug: 'guides/bank-statement-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads, text }) => {
+    assert.match(text, /Balances add up/);
+    const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/);
+    assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'the first page exports with its rows'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/);
+  } },
+  { id: 'guide-merge-pdf', slug: 'guides/merge-pdf-without-uploading', files: [pdf('mixed.pdf'), pdf('pixel.png')], check: async ({ downloads }) => {
+    await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
+      assert.equal(document.numPages, 5);
+      for (let i = 1; i <= 4; i++) {
+        const page = await document.getPage(i);
+        assert.equal((await page.getTextContent()).items.filter(item => 'str' in item).map(item => item.str).join(' '), fixturePages[i - 1]);
+      }
+      const picture = await document.getPage(5);
+      await hasPicture(picture);
+      near([...(await renderedPage(picture, 8)).data.subarray(0, 4)], red);
+    });
+  } },
+  { id: 'guide-merge-csv', slug: 'guides/merge-csv-files-different-columns', files: [csv('orders.csv', 'id,name,amount\n001,Tea,12\n'), csv('extra.csv', 'amount;id\n3;002\n')], check: ({ downloads }) => {
+    assert.deepEqual(csvDownload(downloads), [['id', 'name', 'amount'], ['001', 'Tea', '12'], ['002', '', '3']]);
+  } },
   { id: 'text-to-markdown', slug: 'text-to-markdown', files: [inline('settings.json', '{\r\n  "name": "Field notes",\r\n  "ticks": "```"\r\n}\r\n', 'application/json')], check: ({ downloads }) => {
     assert.equal(textOf(named(downloads, /^settings\.md$/)), '````json\n{\n  "name": "Field notes",\n  "ticks": "```"\n}\n````\n');
   } },

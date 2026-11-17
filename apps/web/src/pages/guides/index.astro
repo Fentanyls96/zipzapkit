@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { guides } from '../../guides/en';
+import { guidePath } from '../../guides/discovery';
+import { messages as m } from '../../messages/en';
+---
+<Layout staticPage title={m.guides} description={m.guidesDescription}>
+  <section class="hero tool-hero"><h1>{m.guides}</h1><p class="tagline">{m.guidesDescription}</p></section>
+  <section class="below-section next-tools"><ul>{guides.map(guide => <li><a class="tool-card" href={`/${guidePath(guide)}/`}><h2>{guide.title}</h2><p>{guide.answer}</p></a></li>)}</ul></section>
+</Layout>

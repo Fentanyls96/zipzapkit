@@ -1,4 +1,5 @@
 export const messages = {
+  guides: 'Guides', guidesDescription: 'Answers to file questions, with the tool ready to use.', relatedTools: 'Related tools',
   selectionGroups: 'Choose files', selectionAdd: 'Add files', selectionSeparator: ' · ',
   selectionAll: 'All {n} files', selectionAllOne: 'All {n} file',
   selectionSkipped: "Can't open {n} files: {names}", selectionSkippedOne: "Can't open {n} file: {names}",

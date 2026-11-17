@@ -51,6 +51,18 @@ async function picturePdf({ downloads }) {
 }
 
 export const cases = [
+  // Home first screen: the agreed wording, in its three layers, on desktop and phone (owner decision 2026-11-17).
+  ...[['home-first-screen', undefined], ['home-first-screen-phone', { width: 375, height: 812 }]].map(([id, viewport]) => ({ id, slug: '', path: '/', viewport, downloads: false, until: async page => (await page.locator('h1').count()) > 0, check: async ({ page }) => {
+    assert.equal((await page.locator('h1').innerText()).trim(), 'Zip-zap your files, on your device.');
+    assert.equal((await page.locator('.tagline').innerText()).trim(), 'Convert, merge, compress and more. Your files are never uploaded.');
+    assert.equal((await page.locator('.box-title').innerText()).trim(), 'Drop files here');
+    assert.equal((await page.locator('.label-hint').innerText()).trim(), "One or many. We'll suggest the next step.");
+    assert.equal((await page.locator('.box-label button').first().innerText()).trim(), 'Choose files');
+    assert.equal((await page.locator('.box-privacy').innerText()).trim(), 'No upload. No account.');
+    assert.ok(await page.locator('.box-privacy').isVisible(), 'the lock line is visible');
+  } })),
+  { id: 'home-mixed-drop-offers-actions', slug: '', path: '/', files: [statement, image('rgba-metadata.png'), sheet('bom.csv')], downloads: false, until: async page => /What would you like to do\?/.test(await page.locator('main').innerText()), check: ({ text }) => { assert.match(text, /PDF/); assert.match(text, /image/i); } },
+
   { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [statement], check: ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); } },
   { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [statement], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); } },
   { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => starts(named(downloads, /\.xlsx$/).bytes, 'PK') },

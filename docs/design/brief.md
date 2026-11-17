@@ -19,8 +19,11 @@ Written for the person holding the file, not for an engineer.
 - Never on the first screen: worker, WebAssembly, WebGPU, OPFS, client-side,
   manifest, artifact, bytes, intake. Technical truth lives in FAQ, About,
   Privacy and the llms files.
-- The privacy promise is said once per screen, in five words or fewer:
-  "Stays on your device."
+- The privacy promise has three fixed places on the home page and no others
+  (owner decision, 2026-11-17): the slogan says it ("on your device"), the
+  line under it states the fact ("Your files are never uploaded."), and the
+  foot of the drop box carries the lock line "No upload. No account.". Tool
+  pages carry only the lock line in the box. Do not add a fourth.
 - No exclamation marks. No "simply", "just", "easily", "powerful", "seamless".
 - Errors say what happened and the next step, in one sentence each.
 
@@ -29,11 +32,13 @@ Written for the person holding the file, not for an engineer.
 | Place | Text |
 | --- | --- |
 | Site name | ZipZapKit |
-| Home H1 | Zip-zap your files. |
-| Home line | Drop one in. It stays on your device. |
-| Home dropzone | Drop a file |
-| Home dropzone button | Choose a file |
-| Home dropzone hint | PDF statements and images, for now. |
+| Home H1 (slogan) | Zip-zap your files, on your device. |
+| Home line (explains the slogan) | Convert, merge, compress and more. Your files are never uploaded. |
+| Home dropzone | Drop files here |
+| Home dropzone hint | One or many. We'll suggest the next step. |
+| Dropzone button | Choose files (Choose a file where only one is taken) |
+| Dropzone lock line | No upload. No account. |
+| Tool dropzone hint | The file kind, then the limit from the manifest: "Up to {n} at once." or "One at a time." |
 | Home section title | In the box |
 | Privacy chip | Stays on your device |
 | Bank tool H1 | Bank statement to Excel. |

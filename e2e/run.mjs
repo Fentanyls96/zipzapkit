@@ -26,17 +26,19 @@ const state = page => page.locator('[data-testid=tool-island]').getAttribute('da
 async function waitFor(check, ms, label) { const end = Date.now() + ms; for (;;) { const value = await check(); if (value) return value; if (Date.now() > end) throw new Error('Timed out: ' + label); await new Promise(done => setTimeout(done, 100)); } }
 
 async function runCase(item) {
-  const started = Date.now(), { context, page, problems, status } = await open(`/${item.slug}/`, item.viewport);
+  const started = Date.now(), { context, page, problems, status } = await open(item.path ?? `/${item.slug}/`, item.viewport);
   try {
     if (status !== 200) throw new Error(`Page status ${status}`);
     const input = page.locator('[data-testid=file-input]');
     await waitFor(async () => !(await input.isDisabled().catch(() => true)), 20000, 'tool ready for files');
-    await input.setInputFiles(item.files);
+    if (item.files?.length) await input.setInputFiles(item.files);
     if (item.before) await item.before(page);
     // The file is taken in; then either the tool runs by itself or a primary button starts it.
     const primary = page.locator('main button.primary:not([disabled])').first();
     let clicked = false;
-    await waitFor(async () => {
+    // A case may name its own finish line (for pages that end in a choice, not a download).
+    if (item.until) await waitFor(() => item.until(page), item.timeout ?? 30000, 'case condition');
+    else await waitFor(async () => {
       const now = await state(page);
       if (now === 'error') { if (item.expectError) return true; throw new Error('Tool reported an error: ' + (await page.locator('[role=alert]').allTextContents()).join(' | ').slice(0, 300)); }
       const label = (await primary.textContent().catch(() => '')) ?? '', download = /^(?:Download|Print)/.test(label.trim());

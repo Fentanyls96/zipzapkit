@@ -244,8 +244,11 @@ async function checkDiscovery(directory) {
         assert.deepEqual(voiceProblems([content.ui,content.faq]), [], `Preset voice: ${path}`);
         assert.equal(doc.querySelector('.box-title')?.textContent, content.ui.bubbleIdle, `Tool title: ${path}`);
         const presetAccepts = route.manifest.actions.find(action => action.presetId === route.preset?.id)?.accepts;
-        assert.equal(doc.querySelector('.box-label .label-hint')?.textContent, presetAccepts?.length === 1 ? content.ui[`dropHint.${presetAccepts[0]}`] ?? content.ui.dropHint : content.ui.dropHint, `Tool label: ${path}`);
-        assert.deepEqual([...doc.querySelectorAll('.box-label button')].map(node => node.textContent), [messages.choose, ...route.manifest.samples.map(sample => content.sampleLabels[sample.id])], `Tool controls: ${path}`);
+        // The hint is the file kind plus the limit read from the manifest, so the words cannot drift from what the page takes.
+        const typeHint = presetAccepts?.length === 1 ? content.ui[`dropHint.${presetAccepts[0]}`] ?? content.ui.dropHint : content.ui.dropHint;
+        const fileLimit = route.manifest.actions.find(action => action.presetId === route.preset?.id)?.maxFiles ?? Math.max(1, ...route.manifest.actions.map(action => action.maxFiles));
+        assert.equal(doc.querySelector('.box-label .label-hint')?.textContent, [typeHint?.replace(/\.$/, ''), fileLimit > 1 ? messages.dropLimitMany.replace('{n}', String(fileLimit)) : messages.dropLimitOne].filter(Boolean).join('. '), `Tool label: ${path}`);
+        assert.deepEqual([...doc.querySelectorAll('.box-label button')].map(node => node.textContent), [fileLimit > 1 ? messages.chooseMany : messages.choose, ...route.manifest.samples.map(sample => content.sampleLabels[sample.id])], `Tool controls: ${path}`);
         assert.equal(doc.querySelector('.details > [data-answer]')?.textContent, content.answer, `Answer must be under The details after FAQ: ${path}`);
         assert.deepEqual(graph, toolGraph(route, content, site, { configured: paymentConfigured, skus }), `Graph differs from manifest: ${path}`);
         assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), `${site.url}/${route.slug}/`, `Wrong canonical: ${path}`);

@@ -18,9 +18,11 @@ it.each([null, ...manifest.presets])('renders the image scene and label controls
   const scene = parent.querySelector('[data-box-scene]')!, label = scene.querySelector('.box-label')!;
   expect(scene.getAttribute('data-state')).toBe('idle');
   expect(scene.querySelector('.box-title')!.textContent).toBe('Drop your images.');
-  expect(label.querySelector('button')!.textContent).toBe(m.choose);
+  // The button and the hint follow the action's own file limit in the manifest.
+  const limit = manifest.actions.find(action => action.presetId === preset?.id)?.maxFiles ?? Math.max(1, ...manifest.actions.map(action => action.maxFiles));
+  expect(label.querySelector('button')!.textContent).toBe(limit > 1 ? m.chooseMany : m.choose);
   expect(label.querySelectorAll('button')).toHaveLength(1);
-  expect(label.querySelector('.label-hint')!.textContent).toBe(content.ui.dropHint);
+  expect(label.querySelector('.label-hint')!.textContent).toBe(`${content.ui.dropHint}. ${limit > 1 ? m.dropLimitMany.replace('{n}', String(limit)) : m.dropLimitOne}`);
   expect(label.querySelector('input')!.accept).toBe(''); // Checksums accept any file type.
   expect(label.querySelector('input')!.multiple).toBe(true);
   expect(label.textContent).not.toContain('Try a sample');

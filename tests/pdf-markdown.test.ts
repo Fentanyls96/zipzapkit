@@ -34,3 +34,14 @@ it('converts a real PDF written by an independent library through the engine', a
   const plain = await engine.operations.text!({ inputs: [ref], params: { mode: 'text' } }, ctx); expect(plain.outputs[0]).toMatchObject({ type: 'text/plain' });
   await expect(engine.operations.text!({ inputs: [ref], params: { mode: 'text', textFormat: 'docx' } }, ctx)).rejects.toMatchObject({ code: 'invalid-options' });
 });
+it('builds a table when numbers are right aligned under their headings and some cells are empty', () => {
+  const right = (str: string, edge: number, y: number) => ({ str, x: edge - str.length * 5, y, size: 10, width: str.length * 5 });
+  const text = pagesToMarkdown([{ width: 600, height: 800, runs: [
+    run('Date', 50, 700), run('Description', 110, 700), right('Withdrawals', 380, 700), right('Deposits', 460, 700), right('Balance', 550, 700),
+    run('Opening balance', 110, 686), right('1,827.35', 550, 686),
+    run('01/02', 50, 672), run('Cedar market', 110, 672), right('98.02', 380, 672), right('1,729.33', 550, 672),
+    run('01/03', 50, 658), run('Salary deposit', 110, 658), right('311.53', 460, 658), right('2,040.86', 550, 658),
+    run('A sentence after the table ends here.', 50, 620),
+  ] }]);
+  expect(text).toBe('| Date | Description | Withdrawals | Deposits | Balance |\n| --- | --- | --- | --- | --- |\n|  | Opening balance |  |  | 1,827.35 |\n| 01/02 | Cedar market | 98.02 |  | 1,729.33 |\n| 01/03 | Salary deposit |  | 311.53 | 2,040.86 |\n\nA sentence after the table ends here.\n');
+});

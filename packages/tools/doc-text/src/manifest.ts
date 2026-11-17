@@ -275,7 +275,7 @@ export const manifest: ToolManifest = {
     "en": {
       "title": "Document text",
       "h1": "Get the words.",
-      "tagline": "Word to text. Markdown to HTML or print.",
+      "tagline": "Documents to Markdown, text or HTML.",
       "description": "Export DOCX as text, Markdown or HTML with extracted images. Turn Markdown into clean HTML, or let your browser print it to PDF.",
       "answer": "This tool reads DOCX documents into text, Markdown or HTML on your device. Headings, lists, tables, links and emphasis carry into structured exports, with images saved alongside in a ZIP. Page layout, headers, footers and fonts do not carry over. Markdown becomes HTML; your browser makes the PDF through printing.",
       "featureList": [
@@ -355,7 +355,7 @@ export const manifest: ToolManifest = {
         "cancel": "Cancel",
         "accountRequirement": "No account needed.",
         "browserStorage": "Temporary files use browser storage. Start over clears this session.",
-        "menuLine": "Keep words, export readable documents.",
+        "menuLine": "Documents to Markdown or text.",
         "bubbleIdle": "Drop your document.",
         "dropHint": "DOCX or Markdown",
         "openGroup": "Document text",

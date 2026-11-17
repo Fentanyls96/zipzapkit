@@ -3,7 +3,8 @@
  * tables by aligned columns over consecutive lines, and paragraphs by spacing. */
 export interface TextRun { str: string; x: number; y: number; width: number; size: number }
 export interface TextPage { width: number; height: number; runs: TextRun[] }
-interface Line { y: number; x: number; right: number; size: number; text: string; cells: { x: number; text: string }[]; page: number }
+interface Line { y: number; x: number; right: number; size: number; text: string; cells: Cell[]; page: number }
+interface Cell { x: number; right: number; text: string }
 
 const escape = (text: string) => text.replace(/[\\`*_[\]<>#|]/g, '\\$&');
 const bullet = /^\s*(?:[•◦▪▫■□●○‣⁃∙·–—-]|•)\s+(.*)$/, ordered = /^\s*(\d{1,3})[.)]\s+(.*)$/;
@@ -18,13 +19,13 @@ function lines(page: TextPage, index: number): Line[] {
   }
   return rows.map(row => {
     row.sort((a, b) => a.x - b.x);
-    const size = [...row].sort((a, b) => b.str.length - a.str.length)[0]!.size, cells: { x: number; text: string }[] = [];
+    const size = [...row].sort((a, b) => b.str.length - a.str.length)[0]!.size, cells: Cell[] = [];
     let text = '', end = -Infinity;
     for (const run of row) {
       const gap = run.x - end, value = run.str.replace(/\s+/g, ' ');
       // A gap wider than about three spaces separates columns; a small positive gap is a word space.
-      if (!cells.length || gap > Math.max(size * 1.6, 14)) { cells.push({ x: run.x, text: value.trimStart() }); text += (text ? '   ' : '') + value.trimStart(); }
-      else { const joiner = gap > size * 0.18 && !/\s$/.test(text) && !/^\s/.test(value) ? ' ' : ''; cells.at(-1)!.text += joiner + value; text += joiner + value; }
+      if (!cells.length || gap > Math.max(size * 1.6, 14)) { cells.push({ x: run.x, right: run.x + run.width, text: value.trimStart() }); text += (text ? '   ' : '') + value.trimStart(); }
+      else { const joiner = gap > size * 0.18 && !/\s$/.test(text) && !/^\s/.test(value) ? ' ' : ''; cells.at(-1)!.text += joiner + value; cells.at(-1)!.right = Math.max(cells.at(-1)!.right, run.x + run.width); text += joiner + value; }
       end = Math.max(end, run.x + run.width);
     }
     for (const item of cells) item.text = item.text.trim();
@@ -50,18 +51,31 @@ function furniture(pages: TextPage[], all: Line[][]) {
   }));
   return drop;
 }
-function tableBlock(list: Line[], start: number) {
-  const first = list[start]!; if (first.cells.length < 2) return 0;
-  const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(6, first.size * 0.8);
-  let end = start + 1;
-  while (end < list.length) {
-    const line = list[end]!, previous = list[end - 1]!;
-    if (line.page !== previous.page || previous.y - line.y > Math.max(previous.size, line.size) * 3.2) break;
-    // A row belongs when every cell starts where a column of the first row starts.
-    if (line.cells.length < 2 || line.cells.length > first.cells.length || !line.cells.every(item => first.cells.some(column => near(column.x, item.x)))) break;
-    end++;
+/** Place each cell of a row in a column band: the band it overlaps most, else the nearest edge.
+ * Left, right and centre aligned columns all pass; a cell that fits no band ends the table. */
+function place(row: Line, bands: { x: number; right: number }[]): number[] | undefined {
+  const used: number[] = [];
+  for (const item of row.cells) {
+    let best = -1, score = 0;
+    bands.forEach((band, index) => { const overlap = Math.min(item.right, band.right) - Math.max(item.x, band.x); if (overlap > score) { score = overlap; best = index; } });
+    if (best < 0) { let distance = row.size * 1.5; bands.forEach((band, index) => { const d = Math.min(Math.abs(item.x - band.x), Math.abs(item.right - band.right)); if (d < distance) { distance = d; best = index; } }); }
+    if (best < 0 || (used.length && best <= used.at(-1)!)) return;
+    used.push(best);
   }
-  return end - start >= 3 ? end - start : 0;
+  return used;
+}
+function tableBlock(list: Line[], start: number): number[][] | undefined {
+  const first = list[start]!; if (first.cells.length < 2) return;
+  const bands = first.cells.map(item => ({ x: item.x, right: item.right })), placed: number[][] = [first.cells.map((_, index) => index)];
+  for (let end = start + 1; end < list.length; end++) {
+    const line = list[end]!, previous = list[end - 1]!;
+    if (line.page !== previous.page || previous.y - line.y > Math.max(previous.size, line.size) * 3.2 || line.cells.length < 2) break;
+    const columns = place(line, bands); if (!columns) break;
+    // Bands widen to the cells seen so far, without ever touching a neighbour.
+    columns.forEach((column, index) => { const band = bands[column]!, item = line.cells[index]!, left = bands[column - 1]?.right ?? -Infinity, right = bands[column + 1]?.x ?? Infinity; band.x = Math.max(left + 1, Math.min(band.x, item.x)); band.right = Math.min(right - 1, Math.max(band.right, item.right)); });
+    placed.push(columns);
+  }
+  return placed.length >= 3 ? placed : undefined;
 }
 
 export function pagesToMarkdown(pages: TextPage[]): string {
@@ -70,12 +84,12 @@ export function pagesToMarkdown(pages: TextPage[]): string {
   let paragraph = '', last: Line | undefined;
   const flush = () => { if (paragraph.trim()) out.push(paragraph.trim()); paragraph = ''; };
   for (let i = 0; i < list.length; i++) {
-    const line = list[i]!, rows = tableBlock(list, i);
-    if (rows) {
-      flush(); const block = list.slice(i, i + rows), columns = block[0]!.cells.map(item => item.x);
-      const grid = block.map(row => columns.map(x => escape(row.cells.find(item => Math.abs(item.x - x) <= Math.max(6, row.size * 0.8))?.text ?? '')));
-      out.push(['| ' + grid[0]!.join(' | ') + ' |', '| ' + columns.map(() => '---').join(' | ') + ' |', ...grid.slice(1).map(row => '| ' + row.join(' | ') + ' |')].join('\n'));
-      i += rows - 1; last = undefined; continue;
+    const line = list[i]!, placed = tableBlock(list, i);
+    if (placed) {
+      flush(); const width = list[i]!.cells.length;
+      const grid = placed.map((columns, row) => { const cells = Array<string>(width).fill(''); columns.forEach((column, index) => { cells[column] = escape(list[i + row]!.cells[index]!.text); }); return cells; });
+      out.push(['| ' + grid[0]!.join(' | ') + ' |', '| ' + grid[0]!.map(() => '---').join(' | ') + ' |', ...grid.slice(1).map(row => '| ' + row.join(' | ') + ' |')].join('\n'));
+      i += placed.length - 1; last = undefined; continue;
     }
     const ratio = line.size / body, short = line.text.length <= 120;
     const level = short && ratio >= 1.7 ? 1 : short && ratio >= 1.35 ? 2 : short && ratio >= 1.15 ? 3 : 0;

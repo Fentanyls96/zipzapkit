@@ -61,7 +61,7 @@
     {
       "id": "sitemap-lastmod",
       "priority": 4,
-      "status": "ready",
+      "status": "done",
       "title": "Sitemap: a truthful last-modified date for every page",
       "why": "Search engines use <lastmod> to decide what to re-crawl. The sitemap has none, so a changed page looks the same as an unchanged one.",
       "scope": "`apps/web/src/pages/sitemap.xml.ts` and a small build-time helper. The date for a tool or preset page is the commit date of the last change to that tool's package (`packages/tools/<id>/`); for the home, about and legal pages, the last change to their own source files. Read it from git at build time (`git log -1 --format=%cI -- <path>`). When git or history is unavailable (for example a source archive), leave <lastmod> out rather than writing today's date. Never use the build time.",

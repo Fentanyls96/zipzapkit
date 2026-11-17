@@ -17,7 +17,14 @@ const fixtures = await evaluationFixtures();
 const sampleTruth = fixtures.find(fixture => fixture.id === 'separate')!.expected;
 fixtures.push({ id: 'sample', pdf: new URL('statement.pdf', root), expected: sampleTruth });
 const discovered = (await readdir(root, { recursive: true })).filter(name => name.endsWith('.pdf')).map(name => new URL(name, root).href).sort();
-const covered = fixtures.map(fixture => fixture.pdf.href).sort();
+const openCases=[
+  {id:'bsb-001',count:12,firstPage:0,credit:200215,debit:218167},
+  {id:'bsb-002',count:15,firstPage:0,credit:1384,debit:769943},
+  {id:'bsb-003',count:22,firstPage:14,credit:598338,debit:662842},
+  {id:'bsb-004',count:25,firstPage:0,credit:3666482,debit:4072985},
+  {id:'bsb-005',count:25,firstPage:19,credit:726981,debit:688621},
+].map(sample=>({...sample,pdf:new URL(`open-benchmark/${sample.id}/${sample.id}-statement.pdf`,root)}));
+const covered = [...fixtures,...openCases].map(fixture => fixture.pdf.href).sort();
 it('covers every fixture PDF, including the sample', () => {
   expect(covered).toEqual(discovered);
 });
@@ -105,4 +112,27 @@ for (const { id, pdf, expected } of fixtures) describe(`public operations: ${id}
       }
     }
   });
+});
+
+// Independent counts and printed totals, with both entitlement paths. These
+// PDFs have no project-authored per-row oracle and are covered separately.
+for(const sample of openCases)for(const paid of [false,true])it(`open statement ${sample.id}: ${paid ? 'all pages' : 'first page'} exports`,async()=>{
+  const ctx=context(paid ? ['export-all-pages'] : []);
+  const input=await ctx.files.write(new Uint8Array(await readFile(sample.pdf)),{type:'application/pdf',name:'statement.pdf'});
+  const parsed=await engine.operations.parse!({inputs:[input],params:{dateOrder:'auto'}},ctx);
+  expect(parsed.summary).toMatchObject({rowCount:sample.count});
+  const data=JSON.parse(new TextDecoder().decode(await ctx.files.read(parsed.outputs[0]!))) as {rows:{credit:number|null;debit:number|null}[]};
+  expect(data.rows.reduce((n,r)=>n+(r.credit ?? 0),0)).toBe(sample.credit);
+  expect(data.rows.reduce((n,r)=>n+(r.debit ?? 0),0)).toBe(sample.debit);
+  for(const format of ['csv','xlsx']) {
+    const exported=await engine.operations.export!({inputs:[parsed.outputs[0]!],params:{format,redact:false}},ctx);
+    const count=paid ? sample.count : sample.firstPage;
+    expect(exported.summary).toEqual({exportedRows:count,totalRows:sample.count,truncated:count<sample.count});
+    const bytes=await ctx.files.read(exported.outputs[0]!);
+    if(format==='csv')expect(csvRecords(new TextDecoder().decode(bytes))).toHaveLength(count+1);
+    else {
+      const book=new ExcelJS.Workbook();await book.xlsx.load(Buffer.from(bytes) as never);
+      expect(book.worksheets[0]!.rowCount).toBe(count+1);
+    }
+  }
 });

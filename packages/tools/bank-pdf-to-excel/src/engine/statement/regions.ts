@@ -1,3 +1,4 @@
+import { accountHeading } from './tables.js';
 import { isDate } from './dates.js';
 import { isMoney, detectDecimal } from './amounts.js';
 import { boundaryBalance } from './labels.js';
@@ -46,7 +47,8 @@ export function findRegions(lines:readonly Line[]):Region[] {
     }
     // Allow exclusive movement lanes, but require a bounded, repeated set of
     // money edges. A changed layout starts another independent region.
-    const compatible=edges.length<=3 && anchor && Math.abs(anchor.date.x-candidate.date.x)<=tolerance && Math.abs(anchor.textX-candidate.textX)<=tolerance;
+    const newAccount=previous && lines.slice(previous.end,candidate.start).some(line=>accountHeading(line));
+    const compatible=!newAccount && edges.length<=3 && anchor && Math.abs(anchor.date.x-candidate.date.x)<=tolerance && Math.abs(anchor.textX-candidate.textX)<=tolerance;
     if(previous && compatible) {previous.candidates.push(candidate);previous.end=candidate.end+1;previous.rightEdges=edges;}
     else regions.push({start:candidate.start,end:candidate.end+1,candidates:[candidate],rightEdges:candidate.money.map(c=>c.x+c.w)});
   }
@@ -57,7 +59,7 @@ export function findRegions(lines:readonly Line[]):Region[] {
     const left=region.candidates[0]!.date.x,h=region.candidates[0]!.date.h;
     while(region.end<limit) {
       const next=lines[region.end]!,before=lines[region.end-1]!;
-      if(before.y-next.y>h*4 || next.cells.some(c=>c.x<left-h) || /^(?:page\s+\d|annual\b)/i.test(next.text))break;
+      if(accountHeading(next) || before.y-next.y>h*4 || next.cells.some(c=>c.x<left-h) || /^(?:page\s+\d|annual\b)/i.test(next.text))break;
       if(textOnly(next) && next.cells.length>1 && next.cells[0]!.x<=left+h)break;
       region.end++;
     }

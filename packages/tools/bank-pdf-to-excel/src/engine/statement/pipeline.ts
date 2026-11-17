@@ -1,5 +1,6 @@
+import { accountHeading } from './tables.js';
 import { detectDecimal, isMoney } from './amounts.js';
-import { columnsFromRegion, headerRoles, isHeader } from './columns.js';
+import { columnFor, columnsFromRegion, headerRoles, isHeader } from './columns.js';
 import { findRegions } from './regions.js';
 import { detectDateOrder, isDate, resolveDates } from './dates.js';
 import { boundaryBalance, boundaryBalances, sectionSign } from './labels.js';
@@ -22,6 +23,20 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
     checkSummary:{status:'unavailable',ok:0,mismatch:0,inferred:0,unchecked:0,groupsChecked:0,closingBalanceMatches:null}};
   Object.assign(table,detectAccountKind(lines.flat()));
   table.directionConfirmed=true;
+  const accounts=new Map<string,string>(),accountByLine:string[][]=[];
+  let activeAccount='';
+  for(const page of lines) {
+    const keys:string[]=[];
+    for(const line of page) {
+      const heading=accountHeading(line);
+      if(heading) {
+        if(!accounts.has(heading))accounts.set(heading,`account-${accounts.size+1}`);
+        activeAccount=accounts.get(heading)!;
+      }
+      keys.push(activeAccount);
+    }
+    accountByLine.push(keys);
+  }
   const blocks: {page:number;start:number;end:number;columns:Column[];title:string}[]=[];
   function addBlocks(page:number,start:number,end:number,columns:Column[],initialTitle:string) {
     let title=initialTitle;
@@ -89,11 +104,27 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
     const preceding=table.sections!.at(-1);
     const continues=preceding && preceding.total===null && ((sign && preceding.sign===sign && preceding.title===title) || (!sign && page>0 && preceding.sign));
     const section:StatementSection=continues ? preceding : {id:`p${page+1}-s${start+1}`,title,sign,rowIds:[],total:null};
+    // A wrapped row may finish at the top of the next page before the first
+    // dated entry. Accept only nearby text within the established narrative
+    // lanes, stopping at any header, money, date or account boundary.
+    const previousRow=table.rows.at(-1);
+    if(previousRow && previousRow.page<page+1 && blocks.find(b=>b.page===page)===block &&
+      (!previousRow.balanceGroup || previousRow.balanceGroup===accountByLine[page]![start])) {
+      const continuation:string[]=[];
+      for(let i=start-1;i>=0;i--) {
+        const line=lines[page]![i]!,next=lines[page]![i+1]!;
+        if(!line.cells.length || /\bcontinued\b|^(?:page|statement|account summary)\b/i.test(line.text) || line.y-next.y>next.h*4 || accountHeading(line) || sectionSign(line.text,table.accountKind) ||
+          line.cells.some(cell=>isDate(cell.str)||isMoney(cell.str)||!['description','reference'].includes(columnFor(cell,columns)?.role ?? '')))break;
+        continuation.unshift(line.text);
+      }
+      if(continuation.length)previousRow.description+='\n'+continuation.join('\n');
+    }
     const extracted=extractRows(lines[page]!.slice(start,end),columns,page+1,decimalConvention,-1,carryDate,pages[page]!.height,{shape,accountKind:table.accountKind,sign:section.sign,lineOffset:start,debug});
     carryDate=extracted.lastDate;raws.push(...extracted.dateTexts);
     section.rowIds.push(...extracted.rows.map(row=>row.id));
     if(extracted.total!==null)section.total=extracted.total;
     if(!continues && (section.rowIds.length || section.total!==null))table.sections!.push(section);
+    if(accounts.size>1)for(const row of extracted.rows)row.balanceGroup=accountByLine[page]![start] || 'unassigned';
     table.rows.push(...extracted.rows);
   }
   if(!table.rows.length)throw {code:'no-table-found'};
@@ -113,5 +144,25 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
   }
   table.rowOrder=detectRowOrder(table.rows);
   Object.assign(table,selectBoundaryBalances(table,balances));
+  // Card PDFs use both signed conventions. Change the conventional polarity
+  // only when printed boundary balances prove the opposite; sections and CR/DR
+  // markers keep their explicit direction.
+  if(table.accountKind==='card' && !table.rows.some(row=>row.balance!==null) && table.openingBalance!==null && table.closingBalance!==null) {
+    const net=(rows:typeof table.rows)=>rows.reduce((sum,row)=>sum+(row.credit ?? 0)-(row.debit ?? 0),0);
+    if(table.openingBalance-net(table.rows)!==table.closingBalance) {
+      const reversed=table.rows.map(row=>row.signSource==='signed' ? {...row,debit:row.credit,credit:row.debit} : row);
+      const bounds=selectBoundaryBalances({...table,rows:reversed},balances);
+      if(bounds.openingBalance!==null && bounds.closingBalance!==null && bounds.openingBalance-net(reversed)===bounds.closingBalance) {
+        table.rows=reversed;Object.assign(table,bounds);
+      }
+    }
+  }
+  if(accounts.size>1) {
+    table.balanceGroups=[...new Set(table.rows.map(row=>row.balanceGroup!))].map(id=>{
+      const scoped=lines.flatMap((page,p)=>page.flatMap((line,i)=>accountByLine[p]![i]===id ? boundaryBalances(line,decimalConvention) : []));
+      return {id,...selectBoundaryBalances({...table,rows:table.rows.filter(row=>row.balanceGroup===id)},scoped)};
+    });
+    table.openingBalance=null;table.closingBalance=null;
+  }
   return recompute(table);
 }

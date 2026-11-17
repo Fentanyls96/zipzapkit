@@ -83,10 +83,15 @@ export function extractRows(lines: readonly Line[], columns: readonly Column[], 
       closed=true;previous=undefined;pending=undefined;debug(index,'section total');continue;
     }
     if(closed && fields(line,columns).dateRaw)closed=false;
-    if(noise(line,height) || closed) {previous=undefined;pending=undefined;debug(index,closed ? 'after table boundary' : 'footer or document metadata');continue;}
+    if((noise(line,height) && !fields(line,columns).dateRaw) || closed) {previous=undefined;pending=undefined;debug(index,closed ? 'after table boundary' : 'footer or document metadata');continue;}
     const f=fields(line,columns);
     if(f.dateRaw) {carry=f.dateRaw;result.lastDate=carry;}
     const hasAmount=['debit','credit','amount'].some(role=>f.money.has(role));
+    // A wrapped narrative can carry printed zero placeholders. They supply no
+    // movement or balance evidence and belong to the preceding dated entry.
+    if(previous && !f.dateRaw && !f.secondaryDateRaw && !pending && f.description && !f.money.has('balance') && f.money.size && [...f.money.values()].every(raw=>parseMoney(raw,convention)?.value===0)) {
+      previous.description+='\n'+f.description;continue;
+    }
     if(!hasAmount) {
       if(f.description || f.dateRaw) {
         if(shape==='last') {

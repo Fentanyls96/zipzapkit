@@ -5,13 +5,15 @@ import { check, entryChunks, inspectArchive, pause, type ZipEntry } from '@repo/
 import { cleanHtml, mdEscape, toText } from './text.js';
 import { manifest } from '../manifest.js';
 import { rtfToMarkdown } from './rtf.js';
+import { textFileTypes } from '@repo/core/text-formats';
+import { plainToMarkdown } from './plain.js';
 
 /** Sources this operation reads. Each one becomes Markdown text; nothing is rendered or executed. */
 export const HTML = 'text/html', EPUB = 'application/epub+zip', PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 export const ODT = 'application/vnd.oasis.opendocument.text', IPYNB = 'application/x-ipynb+json';
 export const CSV = 'text/csv', TSV = 'text/tab-separated-values', XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 export const RTF = 'application/rtf';
-export const markdownSources = [HTML, EPUB, PPTX, ODT, IPYNB, CSV, TSV, XLSX, RTF];
+export const markdownSources = [HTML, EPUB, PPTX, ODT, IPYNB, CSV, TSV, XLSX, RTF, ...textFileTypes];
 
 const LIMIT = 20_000_000, ENTRY_LIMIT = 60_000_000, ROW_LIMIT = 20_000, CELL_LIMIT = 2_000_000;
 const invalid = (): never => { throw { code: 'document-invalid' }; };
@@ -313,6 +315,14 @@ async function workbook(ctx: EngineContext, ref: ArtifactRef) {
 /** One source file in, Markdown text out. */
 export async function toMarkdown(ctx: EngineContext, ref: ArtifactRef): Promise<string> {
   if (!markdownSources.includes(ref.type)) throw { code: 'intake-invalid' };
+  if (textFileTypes.includes(ref.type)) {
+    if (ref.bytes > LIMIT) tooLarge();
+    const bytes = await ctx.files.read(ref); check(ctx);
+    if (bytes.length > LIMIT) tooLarge();
+    const text = plainToMarkdown(bytes, ref.type, ref.name);
+    if (text.length > LIMIT) tooLarge();
+    return text;
+  }
   let text: string;
   if (ref.type === EPUB) text = await epub(ctx, ref);
   else if (ref.type === PPTX) text = await pptx(ctx, ref);

@@ -1,4 +1,5 @@
 import type { ToolManifest } from '@repo/core/contract';
+import { textFileExtensions, textFileTypes } from '@repo/core/text-formats';
 export const manifest: ToolManifest = {
   "id": "doc-text",
   "version": "0.1.0",
@@ -399,7 +400,7 @@ export const manifest: ToolManifest = {
         "legacy-doc": "Legacy .doc is not supported. Save it as .docx first.",
         "document-invalid": "Couldn’t read this document. Save a new DOCX and try again.",
         "document-limit": "This document exceeds the content limit. Split it first.",
-        "invalid-encoding": "This Markdown is not UTF-8. Save it as UTF-8 first."
+        "invalid-encoding": "This text encoding cannot be read. Save it as UTF-8 or UTF-16 with a byte order mark first."
       }
     }
   }
@@ -452,4 +453,52 @@ for (const [id, page] of Object.entries({"markdown-to-pdf": {"answer": "Markdown
   if (page.answer) content.answer = page.answer;
   if (page.steps) content.steps = page.steps;
   content.faq = [...(content.faq ?? []), ...page.faq];
+}
+
+// Plain files join the same per-file Markdown operation and mixed document action.
+{
+  const operation = manifest.operations.find(operation => operation.id === 'tomd')!;
+  operation.input = [...operation.input, ...textFileTypes];
+  const source = operation.params.source!;
+  if (source.type === 'enum') (source.values as string[]).push('text');
+  (manifest.accepts.types as string[]).push(...textFileTypes.filter(type => !manifest.accepts.types.includes(type)));
+  (manifest.accepts.extensions as string[]).push(...textFileExtensions);
+  const mixed = manifest.actions.find(action => action.id === 'mixed-md')!;
+  mixed.accepts = [...mixed.accepts, ...textFileTypes];
+}
+manifest.actions.push({ id: 'text-md', operation: 'tomd', params: { mode: 'tomd', source: 'text' }, accepts: [...textFileTypes], minFiles: 1, maxFiles: 50, rank: 40, presetId: 'text-to-markdown' });
+manifest.presets.push({
+  id: 'text-to-markdown', slug: 'text-to-markdown', params: { mode: 'tomd', source: 'text' },
+  content: { en: {
+    title: 'Text to Markdown', h1: 'Text to Markdown.', tagline: 'Notes and code, ready to paste.',
+    description: 'Convert plain text, JSON, YAML and source files to Markdown. Keep paragraphs in text and put code in labelled blocks, with a separate result for each file.',
+    answer: 'Text to Markdown converts plain text, JSON, YAML and source files on your device. Plain text keeps paragraphs, blank lines and indentation. JSON, YAML and code become labelled blocks with fences longer than any backtick run inside. Nothing is run or uploaded. Choose one file or a mixed set for separate Markdown files and a ZIP.',
+    steps: ['Choose text, JSON, YAML or source files.', 'Check the Markdown preview.', 'Download the Markdown files or the ZIP.'],
+    faq: [
+      { q: 'Will my text keep its paragraphs?', a: 'Yes. Plain text passes through with blank lines, indentation and Markdown characters kept; line endings become LF.' },
+      { q: 'Which source files can I use?', a: 'JavaScript, TypeScript, Python, Ruby, shell scripts, C, C++, C#, Java, Go, Rust, PHP, Swift, Kotlin, R, SQL, CSS, SCSS, XML and TOML are supported. JSON, JSONL, YAML and plain text files work too.' },
+      { q: 'What if my code contains backticks?', a: 'The surrounding fence is longer than every run of backticks inside the file. Code stays together as one block.' },
+      { q: 'Is code run or JSON reformatted?', a: 'No. The file stays as written inside its code block, with line endings changed to LF.' },
+      { q: 'How large can a text file be?', a: 'Files beyond the text content limit are rejected. Split larger files into smaller parts before choosing them.' },
+      { q: 'Which text encodings can I use?', a: 'UTF-8 and UTF-16 with a byte order mark are supported. The Markdown result is saved as UTF-8.' },
+      { q: 'Can I mix text with other documents?', a: 'Yes. Use Convert to Markdown for a mix that also includes Word, spreadsheets, web pages or other supported documents.' },
+      { q: 'Are my files uploaded?', a: 'No. Every file is read and converted in your browser, and nothing is sent to a server.' },
+    ],
+  } },
+});
+Object.assign(manifest.content.en.paramLabels, { source: 'Source', text: 'Text' });
+Object.assign(manifest.content.en.ui, {
+  'action.text-md': 'Text to Markdown', 'actionHint.text-md': 'Keep paragraphs or wrap code, plus a ZIP',
+  'question.text-md': 'Want this text as Markdown?', 'help.text-md': 'Paragraphs stay as written. Code goes in labelled blocks. Check the preview, then download.',
+  'buttonPlain.text-md': 'Make Markdown', 'outcomePlain.text-md': "You'll get **one Markdown file**.", 'done.text-md': 'Your Markdown is ready.',
+});
+for (const type of textFileTypes) {
+  manifest.content.en.ui[type] ??= type === 'application/json' ? 'JSON' : type === 'application/x-ndjson' ? 'JSONL'
+    : type.includes('yaml') ? 'YAML' : type.includes('xml') ? 'XML' : type.includes('sql') ? 'SQL' : type.includes('toml') ? 'TOML' : 'Source code';
+}
+{
+  const hub = manifest.presets.find(preset => preset.id === 'convert-to-markdown')!.content.en!;
+  hub.description = 'Convert documents, plain text, JSON, YAML and source files to Markdown. Drop different kinds together and get one Markdown file for each, plus a ZIP.';
+  hub.answer = 'Convert to Markdown turns Word, RTF, spreadsheets, web pages, books, slides, notebooks, text, JSON, YAML and source files into Markdown on your device. Each file gets a Markdown result, plus a ZIP for the set. Text keeps paragraphs; code becomes labelled blocks. Nothing is uploaded or run, and pictures are left out. PDFs have their own PDF to Markdown page.';
+  hub.faq = hub.faq!.map(item => item.q === 'Which files can I convert?' ? { q: item.q, a: 'Word DOCX, PowerPoint PPTX, Excel XLSX, CSV, TSV, EPUB, ODT, RTF, HTML, Jupyter notebooks, plain text, JSON, YAML and common source files. PDFs have their own PDF to Markdown page.' } : item);
 }

@@ -12,7 +12,8 @@
     "./runtime": "./src/runtime/index.ts",
     "./memory": "./src/platform/memory.ts",
     "./node": "./src/platform/node/image.ts",
-    "./archive": "./src/archive.ts"
+    "./archive": "./src/archive.ts",
+    "./text-formats": "./src/text-formats.ts"
   },
   "dependencies": {
     "fflate": "0.8.3"

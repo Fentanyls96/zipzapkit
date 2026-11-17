@@ -9,7 +9,8 @@ interface PageItem { key: number; page: number; rotation: number; originalRotati
 interface Inspection { total: number; documents: {id: string; pages: {page: number; width: number; height: number; rotation: number}[]}[] }
 interface Queue { current: Promise<unknown> }
 /** Prime the visible first row without waiting for an observer; queue the rest lazily. */
-function Thumbnail({host,page,queue,active}:{host:WorkspaceHost;page:PageItem;queue:Queue;active:boolean}) {
+/** With `input`, the picture is the first page of that one file (for file lists) rather than a page of the whole selection. */
+function Thumbnail({host,page,queue,active,input,compact}:{host:WorkspaceHost;page:PageItem;queue:Queue;active:boolean;input?:ArtifactRef;compact?:boolean}) {
   const c=resolveContent(host.manifest,host.locale),root=useRef<HTMLDivElement>(null),preview=useRef<HTMLImageElement>(null);
   const [data,setData]=useState<Blob>(),[failed,setFailed]=useState(false);
   useEffect(()=>{
@@ -30,7 +31,7 @@ function Thumbnail({host,page,queue,active}:{host:WorkspaceHost;page:PageItem;qu
         if(disposed || token!==version || !active)return;
         let ref:ArtifactRef|undefined;
         try {
-          const result=await host.run('thumbnail',{inputs:host.inputs,params:{page:page.page}});ref=result.outputs[0];
+          const result=await host.run('thumbnail',{inputs:input?[input]:host.inputs,params:{page:page.page}});ref=result.outputs[0];
           if(!ref || disposed || token!==version)return;
           const data=await host.files.read(ref);
           if(disposed || token!==version)return;
@@ -47,7 +48,7 @@ function Thumbnail({host,page,queue,active}:{host:WorkspaceHost;page:PageItem;qu
     }
     return()=>{disposed=true;observer.disconnect();};
   },[host,page.page,active]);
-  return <div className="pdf-thumbnail" ref={root}>{data ? <img ref={preview} alt={c.ui.preview!.replace('{n}',String(page.page))} style={{transform:`rotate(${page.rotation}deg)`}} /> : <span>{failed ? c.ui.previewError : c.ui.preview!.replace('{n}',String(page.page))}</span>}</div>;
+  return <div className={compact?'pdf-thumbnail pdf-thumbnail-small':'pdf-thumbnail'} ref={root}>{data ? <img ref={preview} alt={c.ui.preview!.replace('{n}',String(page.page))} style={{transform:`rotate(${page.rotation}deg)`}} /> : <span>{failed ? c.ui.previewError : c.ui.preview!.replace('{n}',String(page.page))}</span>}</div>;
 }
 function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onModeChange,onUnlockFirst}:{host:WorkspaceHost;scene?:ReactNode;duration?:string;onStateChange?:(state:'idle'|'working'|'done'|'error')=>void;onOptionsChange?:(operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void;onModeChange:(mode:string,params:Record<string,JsonValue>)=>void;onUnlockFirst:()=>void}) {
   const c=resolveContent(host.manifest,host.locale),u=c.ui,l=c.paramLabels;
@@ -146,7 +147,7 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
     {(busy||loading) && <p role="status">{progress}</p>}
     {error && <p role="alert">{error}</p>}{locked&&<button className="secondary" disabled={busy||loading} onClick={onUnlockFirst}>{u.unlockFirst}</button>}
     {(mode==='merge'||mode==='from-images') && <ol className="pdf-files" aria-label={u.files}>{files.map((file,index)=><li key={file.id} draggable={!busy} onDragStart={event=>{event.dataTransfer.setData('application/x-pdf-file',String(index));}} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const from=event.dataTransfer.getData('application/x-pdf-file');if(from!==''&&!busy)moveFile(Number(from),index);}} onKeyDown={event=>{if(event.altKey && ['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();moveFile(index,index+(event.key==='ArrowUp'?-1:1));}}}>
-      <span className={`type-badge type-${fileBadge(file.name,u.fileBadgeOther!).kind}`} aria-hidden="true">{fileBadge(file.name,u.fileBadgeOther!).label}</span><span className="pdf-file-name">{file.name}</span><button className="secondary" disabled={busy||index===0} onClick={()=>moveFile(index,index-1)}>{u.moveBefore}</button><button className="secondary" disabled={busy||index===files.length-1} onClick={()=>moveFile(index,index+1)}>{u.moveAfter}</button>
+      {file.type==='application/pdf'&&<Thumbnail host={host} page={{key:index,page:1,rotation:0,originalRotation:0}} queue={queue} active={!loading&&!busy} input={file} compact />}<span className={`type-badge type-${fileBadge(file.name,u.fileBadgeOther!).kind}`} aria-hidden="true">{fileBadge(file.name,u.fileBadgeOther!).label}</span><span className="pdf-file-name">{file.name}</span><button className="secondary" disabled={busy||index===0} onClick={()=>moveFile(index,index-1)}>{u.moveBefore}</button><button className="secondary" disabled={busy||index===files.length-1} onClick={()=>moveFile(index,index+1)}>{u.moveAfter}</button>
     </li>)}</ol>}
     {mode==='organise' && <ol className="pdf-pages" aria-label={u.pagesLabel}>{pages.map((page,index)=><li key={page.key} draggable={!busy} tabIndex={0} aria-label={u.selected!.replace('{n}',String(page.page)).replace('{rotation}',String((page.originalRotation+page.rotation)%360))} onKeyDown={event=>{if(event.altKey && ['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();movePage(index,index+(event.key==='ArrowLeft'?-1:1));}}} onDragStart={event=>{event.dataTransfer.setData('application/x-pdf-page',String(index));}} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const from=event.dataTransfer.getData('application/x-pdf-page');if(from!==''&&!busy)movePage(Number(from),index);}}>
       <Thumbnail host={host} page={page} queue={queue} active={!loading&&!busy} /><p>{u.preview!.replace('{n}',String(page.page))}</p><div className="pdf-page-controls">

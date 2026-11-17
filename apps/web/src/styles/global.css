@@ -274,6 +274,10 @@ main:has(.home-workspace)>.first-screen>.index-hero, main:has(.home-workspace)>.
 .pdf-pages li[draggable=true],.pdf-files li[draggable=true] {cursor:grab}
 .pdf-thumbnail {height:192px; display:flex; align-items:center; justify-content:center; background:var(--mist); border-radius:10px; overflow:hidden; font-size:.875rem; color:var(--ink-soft)}
 .pdf-thumbnail img {max-width:160px; max-height:160px; object-fit:contain}
+.pdf-thumbnail-small {height:64px; width:52px; flex:none; border:1px solid var(--line); border-radius:6px; font-size:0}
+.pdf-thumbnail-small img {max-width:50px; max-height:62px}
+.control-hint {font-size:.8125rem; color:var(--ink-soft); max-width:224px}
+.result-saving strong {font-size:1.125rem; margin-right:8px}
 .pdf-page-controls {display:flex; flex-wrap:wrap; gap:4px}
 .pdf-page-controls button {font-size:.875rem; padding:4px 8px}
 @media(max-width:640px) {.pdf-controls {top:56px; padding:12px}.pdf-primary {margin-left:0}.pdf-pages {grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}

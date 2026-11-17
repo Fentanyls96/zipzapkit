@@ -79,7 +79,12 @@ it('draws with pointer capture, keeps a drawing only in session memory, supports
   expect(localStorage.length).toBe(0);expect(sessionStorage.length).toBe(0);expect(second.host.files.write).not.toHaveBeenCalled();fireEvent.click(screen.getByLabelText(u.keepSignature!));
 });
 it('shows real compression sizes and explicitly offers an unchanged original',async()=>{
-  const {host,outputs}=setup('compress');vi.mocked(host.run).mockResolvedValueOnce({outputs:[outputs[0]!],summary:{before:100,after:100,smaller:false}});fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.compress']!}));await screen.findByText(u.nothingSmaller!);expect(screen.getByText('document-0.pdf: 100 bytes → 100 bytes')).toBeTruthy();expect(host.download).not.toHaveBeenCalled();
+  const {host,outputs}=setup('compress');vi.mocked(host.run).mockResolvedValueOnce({outputs:[outputs[0]!],summary:{before:100,after:100,smaller:false}});fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.compress']!}));await screen.findByText(u.nothingSmaller!);expect(screen.getByText('document-0.pdf: 100 B → 100 B')).toBeTruthy();expect(screen.queryByText(/% smaller/)).toBeNull();expect(host.download).not.toHaveBeenCalled();
+});
+it('says how much smaller the copy is and explains the chosen level',async()=>{
+  const {host,outputs}=setup('compress');expect(screen.getByText(u['compressionHelp.balanced']!)).toBeTruthy();
+  vi.mocked(host.run).mockResolvedValueOnce({outputs:[outputs[0]!],summary:{before:1950347,after:522099,smaller:true}});fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.compress']!}));
+  expect(await screen.findByText('73% smaller')).toBeTruthy();expect(screen.getByText('document-0.pdf: 2.0 MB → 522 KB')).toBeTruthy();
 });
 it('names removed metadata categories without exposing values and makes comment removal explicit',async()=>{
   const {host}=setup('clean');fireEvent.click(screen.getByLabelText(l.removeComments!));fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.clean']!}));await screen.findByText(u.removalList!);expect(screen.getByText('Info fields: Title')).toBeTruthy();expect(vi.mocked(host.run).mock.calls.at(-1)![1].params.removeComments).toBe(true);expect(screen.getByText(u.cleanNotice!)).toBeTruthy();

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import type { ArtifactRef, JsonValue, OperationResult, WorkspaceHost } from '@repo/core/contract';
 import type { EachSummary } from '@repo/core/runtime';
-import { formatCount, matchingActions, resolveContent } from '@repo/core';
+import { formatCount, formatFileSize, matchingActions, resolveContent } from '@repo/core';
 import { Guide, Outcome } from '../../../image-convert/src/ui/Guide';
 import { parseRanges } from '../engine/ranges';
 import SignaturePad from './SignaturePad';
@@ -150,7 +150,7 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
       {mode==='watermark'&&<><label>{l.watermarkText}<input aria-label={l.watermarkText} maxLength={200} value={String(params.watermarkText??'DRAFT')} disabled={busy} onChange={e=>change('watermarkText',e.target.value)}/></label>{select('watermarkStyle',['diagonal','centred'],'diagonal')}{number('opacity',0.25,0.05,1,0.05)}{number('watermarkSize',48,6,144)}</>}
       {(mode==='watermark'||mode==='sign')&&<label>{l.ranges}<input aria-label={l.ranges} value={ranges} placeholder={u.rangesAll} disabled={busy} onChange={e=>change('ranges',e.target.value)}/></label>}
       {mode==='clean'&&<label><input type="checkbox" checked={params.removeComments===true} disabled={busy} onChange={e=>change('removeComments',e.target.checked)}/>{l.removeComments}</label>}
-      {mode==='compress'&&select('compression',['light','balanced','strong'],'balanced')}
+      {mode==='compress'&&<div>{select('compression',['light','balanced','strong'],'balanced')}<p className="control-hint">{u[`compressionHelp.${String(params.compression??'balanced')}`]}</p></div>}
       <button className="pdf-primary primary" disabled={busy||!done&&!valid||done&&batch&&!archive} onClick={()=>void(done?download(batch?outputs.find(ref=>ref.id===archive):outputs[0]):run())}>{primary}</button>
     </div>
     {mode==='sign'&&!done&&<div className="step-guide">
@@ -178,7 +178,7 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
       const input=host.inputs.find(ref=>ref.id===row.input)!,summary=(row.summary??{}) as Record<string,JsonValue>,removed=summary.removed as Record<string,JsonValue>|undefined;
       return <li key={row.input}>
         {row.error?<p role="alert">{u.batchFailed!.replace('{name}',input.name).replace('{error}',c.errorMessages[row.error]??u.downloadFailed!)}</p>:<>
-          {mode==='compress'&&<><p>{u.sizeBeforeAfter!.replace('{name}',input.name).replace('{before}',formatCount(u,'bytes',Number(summary.before))).replace('{after}',formatCount(u,'bytes',Number(summary.after)))}</p><p>{summary.smaller?u.smallerReady:u.nothingSmaller}</p></>}
+          {mode==='compress'&&<><p className="result-saving">{summary.smaller&&Number(summary.before)>0&&<strong>{u.smallerBy!.replace('{percent}',String(Math.round((1-Number(summary.after)/Number(summary.before))*100)))}</strong>}{u.sizeBeforeAfter!.replace('{name}',input.name).replace('{before}',formatFileSize(Number(summary.before),host.locale)).replace('{after}',formatFileSize(Number(summary.after),host.locale))}</p><p>{summary.smaller?u.smallerReady:u.nothingSmaller}</p></>}
           {mode==='clean'&&removed&&<><p>{u.removalList}</p><ul>{Object.entries(removed).map(([key,value])=><li key={key}>{u[key]}{': '}{Array.isArray(value)?value.length?value.join(', '):'0':String(value)}</li>)}</ul></>}
           {batch&&row.outputs.map(id=>{const ref=outputs.find(ref=>ref.id===id);return ref&&<button className="secondary" key={id} onClick={()=>void download(ref)}>{u.batchDownload!.replace('{name}',ref.name)}</button>;})}
         </>}

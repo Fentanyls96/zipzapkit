@@ -23,7 +23,10 @@
     "build:mascot": "node --import tsx scripts/build-mascot.mjs",
     "fixture": "node packages/tools/bank-pdf-to-excel/fixtures/generate.mjs",
     "build:font": "node --import tsx scripts/build-heading-font.mjs",
-    "report:coverage": "node --import tsx scripts/report-coverage.ts"
+    "report:coverage": "node --import tsx scripts/report-coverage.ts",
+    "e2e": "node e2e/run.mjs",
+    "verify": "node scripts/harness/verify.mjs",
+    "loop": "node scripts/harness/loop.mjs"
   },
   "devDependencies": {
     "@babel/parser": "7.29.14",
@@ -37,6 +40,7 @@
     "jsdom": "26.1.0",
     "node": "22.23.5",
     "papaparse": "5.7.1",
+    "playwright-core": "1.65.1",
     "sharp": "0.35.5",
     "tsx": "4.23.15",
     "typescript": "7.0.2",

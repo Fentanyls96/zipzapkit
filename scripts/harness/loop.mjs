@@ -1,0 +1,107 @@
+// Planner–Executor–Verifier loop.
+//   node scripts/harness/loop.mjs status
+//   node scripts/harness/loop.mjs brief <id>
+//   node scripts/harness/loop.mjs run <id> [--rounds 3] [--executor codex|claude]
+//   node scripts/harness/loop.mjs auto [--max 1]         run the next ready tasks by priority
+//   node scripts/harness/loop.mjs accept <id>            merge a verified branch into main and mark the task done
+//   node scripts/harness/loop.mjs preview                deploy the verified main build to the preview address
+// The Planner writes harness/backlog.json. The Executor works on branch harness/<id>. The Verifier is scripts/harness/verify.mjs.
+// Nothing here ever deploys to production.
+import { spawn, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const [command, ...rest] = process.argv.slice(2);
+const flag = (name, fallback) => rest.includes(name) ? rest[rest.indexOf(name) + 1] : fallback;
+const sh = (program, args, options = {}) => spawnSync(program, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options });
+const git = (...args) => { const run = sh('git', args); if (run.status !== 0) throw new Error(`git ${args.join(' ')}: ${run.stderr.trim()}`); return run.stdout.trim(); };
+const runsDir = 'harness/runs', statePath = join(runsDir, 'state.json');
+const backlog = () => JSON.parse(readFileSync('harness/backlog.json', 'utf8'));
+const state = () => existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {};
+const saveState = value => { mkdirSync(runsDir, { recursive: true }); writeFileSync(statePath, JSON.stringify(value, null, 1)); };
+const task = id => { const found = backlog().tasks.find(item => item.id === id); if (!found) throw new Error(`No task ${id} in harness/backlog.json`); return found; };
+const stamp = () => new Date().toISOString().replace(/[:.]/g, '-');
+
+function brief(item, feedback = '') {
+  const pitfalls = JSON.parse(readFileSync('harness/escapes.json', 'utf8')).map(entry => `- ${entry.what}`).join('\n');
+  const values = { id: item.id, title: item.title, why: item.why, scope: item.scope, acceptance: item.acceptance.map(line => `- ${line}`).join('\n'), pitfalls, feedback: feedback ? `\n## The Verifier rejected your previous round\nFix these and nothing unrelated. Output of the failing gates:\n\n${feedback}\n` : '' };
+  return readFileSync('harness/brief-template.md', 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? '');
+}
+const executors = {
+  // The Codex CLI bundled with the ChatGPT desktop app; it writes code inside this repository only.
+  codex: (briefPath, reportPath) => ['/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex', ['exec', '--skip-git-repo-check', '-s', 'workspace-write', '-c', 'sandbox_workspace_write.network_access=true', '--add-dir', join(homedir(), '.npm'), '--color', 'never', '-o', reportPath, '-'], briefPath],
+  claude: (briefPath, reportPath) => ['claude', ['-p', '--permission-mode', 'acceptEdits', '--output-format', 'text'], briefPath, reportPath],
+};
+function execute(name, briefPath, reportPath, logPath, minutes) {
+  const [program, args, stdin, stdoutTo] = executors[name](briefPath, reportPath);
+  return new Promise(resolve => {
+    const child = spawn(program, args, { stdio: ['pipe', 'pipe', 'pipe'] }), log = createWriteStream(logPath), chunks = [];
+    const timer = setTimeout(() => child.kill('SIGTERM'), minutes * 60_000);
+    child.stdout.on('data', data => { log.write(data); if (stdoutTo) chunks.push(data); }); child.stderr.on('data', data => log.write(data));
+    child.stdin.end(readFileSync(stdin));
+    child.on('close', code => { clearTimeout(timer); log.end(); if (stdoutTo) writeFileSync(stdoutTo, Buffer.concat(chunks)); resolve(code); });
+    child.on('error', error => { clearTimeout(timer); log.end(String(error)); resolve(-1); });
+  });
+}
+function verify(base, out) {
+  const run = sh('node', ['scripts/harness/verify.mjs', '--base', base, '--out', out], { stdio: ['ignore', 'inherit', 'inherit'] });
+  return { ok: run.status === 0, result: JSON.parse(readFileSync(out, 'utf8')) };
+}
+
+async function run(id) {
+  const item = task(id), rounds = Number(flag('--rounds', 3)), executor = flag('--executor', 'codex'), branch = `harness/${id}`;
+  if (git('status', '--porcelain')) throw new Error('Working tree is not clean. Commit or stash first.');
+  if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'main') throw new Error('Start from main.');
+  const base = git('rev-parse', 'HEAD'), dir = join(runsDir, `${id}-${stamp()}`); mkdirSync(dir, { recursive: true });
+  if (sh('git', ['rev-parse', '--verify', branch]).status === 0) throw new Error(`Branch ${branch} exists. Accept it, or delete it to start over.`);
+  git('switch', '-c', branch);
+  const record = { id, branch, base, executor, startedAt: new Date().toISOString(), rounds: [], status: 'running', dir };
+  const save = () => { const all = state(); all[id] = record; saveState(all); };
+  let feedback = '';
+  try {
+    for (let round = 1; round <= rounds; round++) {
+      const briefPath = join(dir, `brief-${round}.md`), reportPath = join(dir, `report-${round}.md`), verifyPath = join(dir, `verify-${round}.json`);
+      writeFileSync(briefPath, brief(item, feedback));
+      console.log(`\n[${id}] round ${round}/${rounds}: executor ${executor} is working`);
+      const started = Date.now(), code = await execute(executor, briefPath, reportPath, join(dir, `executor-${round}.log`), Number(flag('--minutes', 45)));
+      // Everything the executor left is committed on the task branch, so each round is reviewable.
+      git('add', '-A'); if (git('status', '--porcelain')) git('commit', '-q', '-m', `harness(${id}): executor round ${round}\n\nCo-Authored-By: Codex <noreply@openai.com>`);
+      console.log(`[${id}] executor finished (exit ${code}, ${Math.round((Date.now() - started) / 60000)} min); verifying`);
+      const { ok, result } = verify(base, verifyPath), failed = result.gates.filter(gate => !gate.ok);
+      record.rounds.push({ round, executorExit: code, minutes: Math.round((Date.now() - started) / 6000) / 10, ok, failed: failed.map(gate => gate.gate), review: result.gates.find(gate => gate.gate === 'guard')?.review ?? [] });
+      if (git('status', '--porcelain')) { git('add', '-A'); git('stash', '-q'); git('stash', 'drop', '-q'); } // gates must not leave files behind
+      if (ok) { record.status = 'verified'; record.commit = git('rev-parse', 'HEAD'); break; }
+      feedback = failed.map(gate => `### ${gate.gate}\n\`\`\`\n${gate.output ?? ''}\n\`\`\``).join('\n\n');
+      record.status = round === rounds ? 'blocked' : 'running'; save();
+    }
+  } finally { record.finishedAt = new Date().toISOString(); if (record.status === 'running') record.status = 'blocked'; save(); git('switch', '-q', 'main'); }
+  console.log(`\n[${id}] ${record.status.toUpperCase()} after ${record.rounds.length} round(s). Branch ${branch}. Logs: ${dir}`);
+  return record;
+}
+
+if (command === 'status') {
+  const local = state();
+  for (const item of backlog().tasks.sort((a, b) => a.priority - b.priority)) { const run = local[item.id]; console.log(`${String(item.priority).padStart(2)}  ${(run && item.status !== 'done' ? run.status : item.status).padEnd(9)} ${item.id.padEnd(24)} ${item.title}${run ? `  [rounds: ${run.rounds.length}${run.rounds.at(-1)?.failed.length ? ', last failed: ' + run.rounds.at(-1).failed.join(',') : ''}]` : ''}`); }
+} else if (command === 'brief') console.log(brief(task(rest[0])));
+else if (command === 'run') { const record = await run(rest[0]); process.exit(record.status === 'verified' ? 0 : 1); }
+else if (command === 'auto') {
+  const max = Number(flag('--max', 1)), local = state(); let done = 0;
+  for (const item of backlog().tasks.filter(item => item.status === 'ready' && !local[item.id]).sort((a, b) => a.priority - b.priority)) { if (done++ >= max) break; await run(item.id); }
+  if (!done) console.log('Nothing ready: every ready task already has a run. Accept or clear them first.');
+} else if (command === 'accept') {
+  const id = rest[0], local = state(), record = local[id]; if (record?.status !== 'verified') throw new Error(`${id} has no verified run.`);
+  if (git('status', '--porcelain')) throw new Error('Working tree is not clean.');
+  git('merge', '--no-ff', '-q', record.branch, '-m', `Accept ${id}: ${task(id).title}\n\nVerified by the loop in ${record.rounds.length} round(s).\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`);
+  const data = backlog(); data.tasks.find(item => item.id === id).status = 'done'; writeFileSync('harness/backlog.json', JSON.stringify(data, null, 2) + '\n');
+  git('add', 'harness/backlog.json'); git('commit', '-q', '-m', `Backlog: ${id} done\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`); git('branch', '-q', '-d', record.branch);
+  record.status = 'accepted'; saveState(local); console.log(`Merged ${record.branch} into main.`);
+} else if (command === 'preview') {
+  // Only a tree that the Verifier passed, at this exact commit, may be deployed, and only to the preview.
+  if (git('status', '--porcelain')) throw new Error('Working tree is not clean.');
+  const out = join(runsDir, 'verify-preview.json'), head = git('rev-parse', 'HEAD'), check = sh('node', ['scripts/harness/verify.mjs', '--out', out], { stdio: ['ignore', 'inherit', 'inherit'] });
+  const result = JSON.parse(readFileSync(out, 'utf8')); if (check.status !== 0 || !result.ok || result.commit !== head) throw new Error('Not deploying: verification did not pass for this commit.');
+  const folder = join(tmpdir(), `zipzap-preview-${stamp()}`); mkdirSync(folder, { recursive: true }); cpSync('dist', join(folder, 'site'), { recursive: true });
+  const deploy = sh('npx', ['--yes', 'wrangler@4.162.0', 'pages', 'deploy', 'site', '--project-name', 'zipzap', '--branch', 'redesign', '--commit-dirty=true'], { cwd: folder, stdio: ['ignore', 'inherit', 'inherit'] });
+  rmSync(folder, { recursive: true, force: true }); process.exit(deploy.status ?? 1);
+} else { console.log('Commands: status | brief <id> | run <id> | auto | accept <id> | preview'); process.exit(command ? 1 : 0); }

@@ -78,6 +78,15 @@ npm run check:licenses
 All five must pass before you report a task as done. If one fails and you
 cannot fix it, say so plainly and include the output.
 
+## Verification loop
+
+Feature work runs through a Planner–Executor–Verifier loop (`docs/自动迭代方案.md`). If your brief says you are the Executor:
+
+- The Verifier runs after you stop: the five commands above, the statement evaluation, `npm run e2e` (a real browser against the built site with production response headers) and reviewer tests you cannot see. Rule 13 still applies to you: do not launch a browser yourself.
+- A new or changed user journey needs a case in `e2e/cases.mjs`. Never remove or weaken a case or an existing test.
+- Do not edit `AGENTS.md`, `packages/core/src/contract.ts`, `harness/`, `scripts/harness/`, `e2e/run.mjs`, `e2e/server.mjs`, the build check scripts, `docs/design/` or reviewed expected outputs. The run fails if you do.
+- Do not commit. The loop commits your work on a task branch.
+
 ## Out of scope unless a task says otherwise
 
 Payments, the gateway worker, ads, cloud processing, OCR, other languages,

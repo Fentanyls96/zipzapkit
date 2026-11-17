@@ -12,3 +12,7 @@ dist/
 .DS_Store
 # Real bank statements never enter the repository
 packages/tools/bank-pdf-to-excel/fixtures/real/
+
+# Verification loop: run logs and reports
+harness/runs/
+tests/zz-holdout-*

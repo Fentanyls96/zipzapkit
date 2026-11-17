@@ -1,0 +1,48 @@
+{
+  "note": "The Planner (Claude, with the owner) writes tasks here. status: ready | done | parked. The loop keeps run state (verified, blocked, rounds) in harness/runs/, which is not committed.",
+  "tasks": [
+    {
+      "id": "statement-download",
+      "priority": 1,
+      "status": "ready",
+      "title": "Statement export: the downloaded file must arrive",
+      "why": "On the bank statement page, pressing Download Excel (or CSV) starts a browser download and then immediately removes the exported file from browser storage. The download reads that file lazily, so the browser cancels it. The browser case `statement-excel` fails with `download.path: canceled`. This is the flagship tool.",
+      "scope": "Look at `download(ref)` in `apps/web/src/components/ToolIsland.tsx` (it builds a Blob from `runtime.files.blob(ref)`, which for stored files is backed by the browser's private file system) and at `packages/tools/bank-pdf-to-excel/src/ui/Workspace.tsx` (it calls `host.files.remove` right after `host.download`). Make a download independent of what happens to the stored file afterwards, for every tool, without loading very large results fully into memory when that can be avoided. Keep the main thread responsive.",
+      "acceptance": [
+        "The browser case `statement-excel` passes: the downloaded .xlsx starts with PK and is complete.",
+        "Add a browser case `statement-csv` that switches the export format to CSV, downloads, and checks the CSV has a header row and at least one data row.",
+        "A unit test covers the download path: a caller that removes the stored file immediately after `download()` resolves still gets the full bytes.",
+        "No other browser case regresses."
+      ]
+    },
+    {
+      "id": "zip-unsafe-entries",
+      "priority": 2,
+      "status": "ready",
+      "title": "Unzip: skip unsafe entries and say so, instead of refusing the whole archive",
+      "why": "An archive with one unsafe path (for example `../evil.txt` or an absolute path) is rejected entirely. Users lose the safe files. The safe behaviour is to extract the safe entries and list what was skipped.",
+      "scope": "`packages/tools/zip-kit` engine and UI, and the shared reader in `packages/core/src/archive.ts` if needed. Size and ratio limits (zip bombs) must still reject the archive as today. Fixtures `zip-slip.zip` and `zip-bomb.zip` exist.",
+      "acceptance": [
+        "Unzipping `fixtures/zip-slip.zip` yields the safe entries and a visible note naming how many entries were skipped; the text lives in the manifest.",
+        "`fixtures/zip-bomb.zip` is still rejected.",
+        "Engine tests cover: traversal path, absolute path, backslash traversal, duplicate names.",
+        "A browser case `unzip-skips-unsafe` uses `zip-slip.zip` and checks a download is offered and the note is shown.",
+        "The landing page answer and FAQ for unzip mention the behaviour truthfully."
+      ]
+    },
+    {
+      "id": "text-to-markdown",
+      "priority": 3,
+      "status": "ready",
+      "title": "Plain text, JSON, YAML and source code to Markdown",
+      "why": "Convert to Markdown covers documents but not the plain files people also paste into notes and AI assistants. The roadmap lists them as zero-dependency work.",
+      "scope": "`packages/tools/doc-text`: plain text passes through with paragraphs kept; JSON, YAML and common source files are wrapped in a fenced block with the right language tag and a fence longer than any run of backticks inside. Join the mixed action. Type detection in `packages/core/src/detect.ts` and `selection.ts`.",
+      "acceptance": [
+        "New action and landing page `/text-to-markdown/` with its own answer, steps and FAQ; joins `convert-to-markdown`.",
+        "Engine tests: backticks inside code, CRLF, UTF-16 with BOM, an empty file, a file over the size limit.",
+        "Browser case `text-to-markdown` with a JSON file and a mixed drop with a .txt and a .py.",
+        "No new dependency."
+      ]
+    }
+  ]
+}

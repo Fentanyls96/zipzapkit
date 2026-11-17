@@ -1,0 +1,2225 @@
+{
+ "note": "Invented data. Amounts in minor units; a negative amount is money out.",
+ "pages": 13,
+ "rows": [
+  {
+   "date": "2025-01-06",
+   "currency": "CNY",
+   "amount": -53004,
+   "balance": 9023355,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-01-06",
+   "currency": "CNY",
+   "amount": 929394,
+   "balance": 9952749,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-01-07",
+   "currency": "CNY",
+   "amount": -9099,
+   "balance": 9943650,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-01-08",
+   "currency": "CNY",
+   "amount": -228507,
+   "balance": 9715143,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-01-08",
+   "currency": "CNY",
+   "amount": -12309,
+   "balance": 9702834,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-09",
+   "currency": "CNY",
+   "amount": -43053,
+   "balance": 9659781,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-01-09",
+   "currency": "CNY",
+   "amount": -72869,
+   "balance": 9586912,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-01-10",
+   "currency": "CNY",
+   "amount": 49397,
+   "balance": 9636309,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-01-10",
+   "currency": "CNY",
+   "amount": -39923,
+   "balance": 9596386,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-01-11",
+   "currency": "CNY",
+   "amount": -66589,
+   "balance": 9529797,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-01-12",
+   "currency": "CNY",
+   "amount": -73972,
+   "balance": 9455825,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-12",
+   "currency": "CNY",
+   "amount": -28432,
+   "balance": 9427393,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-12",
+   "currency": "CNY",
+   "amount": -76531,
+   "balance": 9350862,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-01-12",
+   "currency": "CNY",
+   "amount": 1548406,
+   "balance": 10899268,
+   "summary": "利息"
+  },
+  {
+   "date": "2025-01-13",
+   "currency": "CNY",
+   "amount": -61828,
+   "balance": 10837440,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-14",
+   "currency": "CNY",
+   "amount": -74774,
+   "balance": 10762666,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-01-15",
+   "currency": "CNY",
+   "amount": -1576900,
+   "balance": 9185766,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-16",
+   "currency": "CNY",
+   "amount": -75520,
+   "balance": 9110246,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": 1249834,
+   "balance": 10360080,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": -38220,
+   "balance": 10321860,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": -321,
+   "balance": 10321539,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": -30611,
+   "balance": 10290928,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": 76940,
+   "balance": 10367868,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": -5647,
+   "balance": 10362221,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": -34810,
+   "balance": 10327411,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-17",
+   "currency": "CNY",
+   "amount": -44479,
+   "balance": 10282932,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-18",
+   "currency": "CNY",
+   "amount": -62330,
+   "balance": 10220602,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-01-19",
+   "currency": "CNY",
+   "amount": -64377,
+   "balance": 10156225,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-01-19",
+   "currency": "CNY",
+   "amount": -51903,
+   "balance": 10104322,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-01-19",
+   "currency": "CNY",
+   "amount": -89232,
+   "balance": 10015090,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-19",
+   "currency": "CNY",
+   "amount": -13657,
+   "balance": 10001433,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-19",
+   "currency": "CNY",
+   "amount": 883587,
+   "balance": 10885020,
+   "summary": "报销"
+  },
+  {
+   "date": "2025-01-20",
+   "currency": "CNY",
+   "amount": -73409,
+   "balance": 10811611,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-01-21",
+   "currency": "CNY",
+   "amount": -18483,
+   "balance": 10793128,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-21",
+   "currency": "CNY",
+   "amount": -19950,
+   "balance": 10773178,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-01-21",
+   "currency": "CNY",
+   "amount": -57706,
+   "balance": 10715472,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-22",
+   "currency": "CNY",
+   "amount": -465597,
+   "balance": 10249875,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-22",
+   "currency": "CNY",
+   "amount": -48017,
+   "balance": 10201858,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-01-22",
+   "currency": "CNY",
+   "amount": -8691,
+   "balance": 10193167,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-23",
+   "currency": "CNY",
+   "amount": -37395,
+   "balance": 10155772,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-23",
+   "currency": "CNY",
+   "amount": -13039,
+   "balance": 10142733,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-01-23",
+   "currency": "CNY",
+   "amount": -32390,
+   "balance": 10110343,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-01-23",
+   "currency": "CNY",
+   "amount": -84853,
+   "balance": 10025490,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-24",
+   "currency": "CNY",
+   "amount": -1957943,
+   "balance": 8067547,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-01-25",
+   "currency": "CNY",
+   "amount": -8229,
+   "balance": 8059318,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-26",
+   "currency": "CNY",
+   "amount": -44798,
+   "balance": 8014520,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-01-27",
+   "currency": "CNY",
+   "amount": 81294,
+   "balance": 8095814,
+   "summary": "报销"
+  },
+  {
+   "date": "2025-01-27",
+   "currency": "CNY",
+   "amount": -65701,
+   "balance": 8030113,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-01-27",
+   "currency": "CNY",
+   "amount": -23041,
+   "balance": 8007072,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-27",
+   "currency": "CNY",
+   "amount": -25393,
+   "balance": 7981679,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-28",
+   "currency": "CNY",
+   "amount": 35632,
+   "balance": 8017311,
+   "summary": "利息"
+  },
+  {
+   "date": "2025-01-28",
+   "currency": "CNY",
+   "amount": 11081,
+   "balance": 8028392,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-01-28",
+   "currency": "CNY",
+   "amount": -69614,
+   "balance": 7958778,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-28",
+   "currency": "CNY",
+   "amount": -61428,
+   "balance": 7897350,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-01-28",
+   "currency": "CNY",
+   "amount": -228165,
+   "balance": 7669185,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-01-29",
+   "currency": "CNY",
+   "amount": -45754,
+   "balance": 7623431,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-01-30",
+   "currency": "CNY",
+   "amount": 18205,
+   "balance": 7641636,
+   "summary": "报销"
+  },
+  {
+   "date": "2025-01-30",
+   "currency": "CNY",
+   "amount": 8352,
+   "balance": 7649988,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-01-30",
+   "currency": "CNY",
+   "amount": -79049,
+   "balance": 7570939,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-01-30",
+   "currency": "CNY",
+   "amount": 67817,
+   "balance": 7638756,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-01-31",
+   "currency": "CNY",
+   "amount": -82188,
+   "balance": 7556568,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-01-31",
+   "currency": "CNY",
+   "amount": -60207,
+   "balance": 7496361,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-01-31",
+   "currency": "CNY",
+   "amount": 38448,
+   "balance": 7534809,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-01-31",
+   "currency": "CNY",
+   "amount": -947084,
+   "balance": 6587725,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-02-01",
+   "currency": "CNY",
+   "amount": -71221,
+   "balance": 6516504,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-02-02",
+   "currency": "CNY",
+   "amount": -34469,
+   "balance": 6482035,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-03",
+   "currency": "CNY",
+   "amount": -10914,
+   "balance": 6471121,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-02-03",
+   "currency": "CNY",
+   "amount": -66327,
+   "balance": 6404794,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-02-03",
+   "currency": "CNY",
+   "amount": -82913,
+   "balance": 6321881,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-04",
+   "currency": "CNY",
+   "amount": 13560,
+   "balance": 6335441,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-02-05",
+   "currency": "CNY",
+   "amount": -101559,
+   "balance": 6233882,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-05",
+   "currency": "CNY",
+   "amount": -7428,
+   "balance": 6226454,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-05",
+   "currency": "CNY",
+   "amount": -21652,
+   "balance": 6204802,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-02-06",
+   "currency": "CNY",
+   "amount": -63211,
+   "balance": 6141591,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-06",
+   "currency": "CNY",
+   "amount": -45727,
+   "balance": 6095864,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-07",
+   "currency": "CNY",
+   "amount": -35557,
+   "balance": 6060307,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-02-07",
+   "currency": "CNY",
+   "amount": 30577,
+   "balance": 6090884,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-02-07",
+   "currency": "CNY",
+   "amount": -6754,
+   "balance": 6084130,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-02-08",
+   "currency": "CNY",
+   "amount": -10089,
+   "balance": 6074041,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-08",
+   "currency": "CNY",
+   "amount": 79293,
+   "balance": 6153334,
+   "summary": "基金赎回"
+  },
+  {
+   "date": "2025-02-08",
+   "currency": "CNY",
+   "amount": -79418,
+   "balance": 6073916,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-08",
+   "currency": "CNY",
+   "amount": -77075,
+   "balance": 5996841,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-08",
+   "currency": "CNY",
+   "amount": -78689,
+   "balance": 5918152,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-02-08",
+   "currency": "CNY",
+   "amount": 2177474,
+   "balance": 8095626,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-02-09",
+   "currency": "CNY",
+   "amount": -30016,
+   "balance": 8065610,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-10",
+   "currency": "CNY",
+   "amount": 54057,
+   "balance": 8119667,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-02-11",
+   "currency": "CNY",
+   "amount": -24660,
+   "balance": 8095007,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-12",
+   "currency": "CNY",
+   "amount": -70229,
+   "balance": 8024778,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-12",
+   "currency": "CNY",
+   "amount": 85411,
+   "balance": 8110189,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-02-13",
+   "currency": "CNY",
+   "amount": -1694,
+   "balance": 8108495,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-14",
+   "currency": "CNY",
+   "amount": -77086,
+   "balance": 8031409,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-02-14",
+   "currency": "CNY",
+   "amount": -88528,
+   "balance": 7942881,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-02-14",
+   "currency": "CNY",
+   "amount": -22559,
+   "balance": 7920322,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-02-14",
+   "currency": "CNY",
+   "amount": 77848,
+   "balance": 7998170,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-02-15",
+   "currency": "CNY",
+   "amount": -51040,
+   "balance": 7947130,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-02-16",
+   "currency": "CNY",
+   "amount": -39013,
+   "balance": 7908117,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-17",
+   "currency": "CNY",
+   "amount": -36314,
+   "balance": 7871803,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-17",
+   "currency": "CNY",
+   "amount": 58594,
+   "balance": 7930397,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-02-17",
+   "currency": "CNY",
+   "amount": -72738,
+   "balance": 7857659,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-18",
+   "currency": "CNY",
+   "amount": -41937,
+   "balance": 7815722,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-18",
+   "currency": "CNY",
+   "amount": -670882,
+   "balance": 7144840,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-19",
+   "currency": "CNY",
+   "amount": -1449821,
+   "balance": 5695019,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-02-19",
+   "currency": "CNY",
+   "amount": -52505,
+   "balance": 5642514,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-02-20",
+   "currency": "CNY",
+   "amount": -19295,
+   "balance": 5623219,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-20",
+   "currency": "CNY",
+   "amount": -2116905,
+   "balance": 3506314,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-20",
+   "currency": "CNY",
+   "amount": -22282,
+   "balance": 3484032,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-21",
+   "currency": "CNY",
+   "amount": -25215,
+   "balance": 3458817,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-02-22",
+   "currency": "CNY",
+   "amount": 37262,
+   "balance": 3496079,
+   "summary": "基金赎回"
+  },
+  {
+   "date": "2025-02-22",
+   "currency": "CNY",
+   "amount": -83402,
+   "balance": 3412677,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-23",
+   "currency": "CNY",
+   "amount": 30482,
+   "balance": 3443159,
+   "summary": "基金赎回"
+  },
+  {
+   "date": "2025-02-24",
+   "currency": "CNY",
+   "amount": -2344353,
+   "balance": 1098806,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-02-24",
+   "currency": "CNY",
+   "amount": -156972,
+   "balance": 941834,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -134547,
+   "balance": 807287,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -78693,
+   "balance": 728594,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -5326,
+   "balance": 723268,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -11797,
+   "balance": 711471,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -15555,
+   "balance": 695916,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -89280,
+   "balance": 606636,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-25",
+   "currency": "CNY",
+   "amount": -29782,
+   "balance": 576854,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-26",
+   "currency": "CNY",
+   "amount": -1912,
+   "balance": 574942,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-27",
+   "currency": "CNY",
+   "amount": -5411,
+   "balance": 569531,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-27",
+   "currency": "CNY",
+   "amount": 48572,
+   "balance": 618103,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-02-28",
+   "currency": "CNY",
+   "amount": -69578,
+   "balance": 548525,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-02-28",
+   "currency": "CNY",
+   "amount": -22132,
+   "balance": 526393,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-02-28",
+   "currency": "CNY",
+   "amount": -75199,
+   "balance": 451194,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-01",
+   "currency": "CNY",
+   "amount": 44894,
+   "balance": 496088,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-03-01",
+   "currency": "CNY",
+   "amount": 18389,
+   "balance": 514477,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-03-01",
+   "currency": "CNY",
+   "amount": -57069,
+   "balance": 457408,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-01",
+   "currency": "CNY",
+   "amount": -16148,
+   "balance": 441260,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-02",
+   "currency": "CNY",
+   "amount": 32398,
+   "balance": 473658,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-03-02",
+   "currency": "CNY",
+   "amount": -5396,
+   "balance": 468262,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-03-03",
+   "currency": "CNY",
+   "amount": -13958,
+   "balance": 454304,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-03-03",
+   "currency": "CNY",
+   "amount": -70992,
+   "balance": 383312,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-04",
+   "currency": "CNY",
+   "amount": -75052,
+   "balance": 308260,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-03-04",
+   "currency": "CNY",
+   "amount": -82470,
+   "balance": 225790,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-05",
+   "currency": "CNY",
+   "amount": 2329962,
+   "balance": 2555752,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-03-05",
+   "currency": "CNY",
+   "amount": -17762,
+   "balance": 2537990,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-03-06",
+   "currency": "CNY",
+   "amount": -49555,
+   "balance": 2488435,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-03-06",
+   "currency": "CNY",
+   "amount": -25918,
+   "balance": 2462517,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-03-06",
+   "currency": "CNY",
+   "amount": 69466,
+   "balance": 2531983,
+   "summary": "基金赎回"
+  },
+  {
+   "date": "2025-03-07",
+   "currency": "CNY",
+   "amount": -51752,
+   "balance": 2480231,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-07",
+   "currency": "CNY",
+   "amount": -55943,
+   "balance": 2424288,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-03-07",
+   "currency": "CNY",
+   "amount": -1337200,
+   "balance": 1087088,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-03-07",
+   "currency": "CNY",
+   "amount": -715597,
+   "balance": 371491,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-07",
+   "currency": "CNY",
+   "amount": -51305,
+   "balance": 320186,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-07",
+   "currency": "CNY",
+   "amount": -20252,
+   "balance": 299934,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-08",
+   "currency": "CNY",
+   "amount": -76959,
+   "balance": 222975,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-09",
+   "currency": "CNY",
+   "amount": -53546,
+   "balance": 169429,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-10",
+   "currency": "CNY",
+   "amount": -24204,
+   "balance": 145225,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-03-10",
+   "currency": "CNY",
+   "amount": -20746,
+   "balance": 124479,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-03-10",
+   "currency": "CNY",
+   "amount": -5131,
+   "balance": 119348,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-03-11",
+   "currency": "CNY",
+   "amount": -17049,
+   "balance": 102299,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-12",
+   "currency": "CNY",
+   "amount": -9332,
+   "balance": 92967,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-12",
+   "currency": "CNY",
+   "amount": 276,
+   "balance": 93243,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-03-12",
+   "currency": "CNY",
+   "amount": -3641,
+   "balance": 89602,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-03-13",
+   "currency": "CNY",
+   "amount": -12800,
+   "balance": 76802,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-14",
+   "currency": "CNY",
+   "amount": -10971,
+   "balance": 65831,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-14",
+   "currency": "CNY",
+   "amount": -9404,
+   "balance": 56427,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-03-15",
+   "currency": "CNY",
+   "amount": -8061,
+   "balance": 48366,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-03-15",
+   "currency": "CNY",
+   "amount": 2442674,
+   "balance": 2491040,
+   "summary": "报销"
+  },
+  {
+   "date": "2025-03-15",
+   "currency": "CNY",
+   "amount": 25881,
+   "balance": 2516921,
+   "summary": "报销"
+  },
+  {
+   "date": "2025-03-15",
+   "currency": "CNY",
+   "amount": -39295,
+   "balance": 2477626,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-03-16",
+   "currency": "CNY",
+   "amount": -37292,
+   "balance": 2440334,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-17",
+   "currency": "CNY",
+   "amount": -900149,
+   "balance": 1540185,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-03-18",
+   "currency": "CNY",
+   "amount": 13591,
+   "balance": 1553776,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-03-18",
+   "currency": "CNY",
+   "amount": 76910,
+   "balance": 1630686,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-03-19",
+   "currency": "CNY",
+   "amount": -8199,
+   "balance": 1622487,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-03-20",
+   "currency": "CNY",
+   "amount": -72003,
+   "balance": 1550484,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-20",
+   "currency": "CNY",
+   "amount": -62961,
+   "balance": 1487523,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-03-20",
+   "currency": "CNY",
+   "amount": 22307,
+   "balance": 1509830,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-03-21",
+   "currency": "CNY",
+   "amount": -74316,
+   "balance": 1435514,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-21",
+   "currency": "CNY",
+   "amount": 10236,
+   "balance": 1445750,
+   "summary": "利息"
+  },
+  {
+   "date": "2025-03-21",
+   "currency": "CNY",
+   "amount": -35589,
+   "balance": 1410161,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-03-22",
+   "currency": "CNY",
+   "amount": 52598,
+   "balance": 1462759,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-03-22",
+   "currency": "CNY",
+   "amount": -45774,
+   "balance": 1416985,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-03-23",
+   "currency": "CNY",
+   "amount": -2093,
+   "balance": 1414892,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-23",
+   "currency": "CNY",
+   "amount": -42074,
+   "balance": 1372818,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-03-23",
+   "currency": "CNY",
+   "amount": -33626,
+   "balance": 1339192,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-24",
+   "currency": "CNY",
+   "amount": -84430,
+   "balance": 1254762,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-03-25",
+   "currency": "CNY",
+   "amount": -12751,
+   "balance": 1242011,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-26",
+   "currency": "CNY",
+   "amount": -9585,
+   "balance": 1232426,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-27",
+   "currency": "CNY",
+   "amount": -83868,
+   "balance": 1148558,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-28",
+   "currency": "CNY",
+   "amount": -26879,
+   "balance": 1121679,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-03-28",
+   "currency": "CNY",
+   "amount": -21349,
+   "balance": 1100330,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-03-29",
+   "currency": "CNY",
+   "amount": -71242,
+   "balance": 1029088,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-03-30",
+   "currency": "CNY",
+   "amount": -74717,
+   "balance": 954371,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-03-30",
+   "currency": "CNY",
+   "amount": -900070,
+   "balance": 54301,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-30",
+   "currency": "CNY",
+   "amount": -7757,
+   "balance": 46544,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-03-31",
+   "currency": "CNY",
+   "amount": 87500,
+   "balance": 134044,
+   "summary": "利息"
+  },
+  {
+   "date": "2025-03-31",
+   "currency": "CNY",
+   "amount": 35132,
+   "balance": 169176,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-03-31",
+   "currency": "CNY",
+   "amount": -6859,
+   "balance": 162317,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-04-01",
+   "currency": "CNY",
+   "amount": -39104,
+   "balance": 123213,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-02",
+   "currency": "CNY",
+   "amount": 48358,
+   "balance": 171571,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-04-02",
+   "currency": "CNY",
+   "amount": 34874,
+   "balance": 206445,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-04-02",
+   "currency": "CNY",
+   "amount": -16161,
+   "balance": 190284,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-04-02",
+   "currency": "CNY",
+   "amount": -66322,
+   "balance": 123962,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-03",
+   "currency": "CNY",
+   "amount": 71099,
+   "balance": 195061,
+   "summary": "基金赎回"
+  },
+  {
+   "date": "2025-04-03",
+   "currency": "CNY",
+   "amount": -30962,
+   "balance": 164099,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-03",
+   "currency": "CNY",
+   "amount": -18940,
+   "balance": 145159,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-03",
+   "currency": "CNY",
+   "amount": -76518,
+   "balance": 68641,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-04",
+   "currency": "CNY",
+   "amount": -9805,
+   "balance": 58836,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-04",
+   "currency": "CNY",
+   "amount": -4638,
+   "balance": 54198,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-04",
+   "currency": "CNY",
+   "amount": -7742,
+   "balance": 46456,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-05",
+   "currency": "CNY",
+   "amount": -6636,
+   "balance": 39820,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-05",
+   "currency": "CNY",
+   "amount": -5688,
+   "balance": 34132,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-06",
+   "currency": "CNY",
+   "amount": 19402,
+   "balance": 53534,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-04-06",
+   "currency": "CNY",
+   "amount": -7647,
+   "balance": 45887,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-07",
+   "currency": "CNY",
+   "amount": 11110,
+   "balance": 56997,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-04-07",
+   "currency": "CNY",
+   "amount": -2423,
+   "balance": 54574,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-04-07",
+   "currency": "CNY",
+   "amount": -7796,
+   "balance": 46778,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-04-08",
+   "currency": "CNY",
+   "amount": -6682,
+   "balance": 40096,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-08",
+   "currency": "CNY",
+   "amount": -5728,
+   "balance": 34368,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -4909,
+   "balance": 29459,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -4208,
+   "balance": 25251,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -3607,
+   "balance": 21644,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -3092,
+   "balance": 18552,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -2650,
+   "balance": 15902,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -2271,
+   "balance": 13631,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-04-09",
+   "currency": "CNY",
+   "amount": -1947,
+   "balance": 11684,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-04-10",
+   "currency": "CNY",
+   "amount": 13831,
+   "balance": 25515,
+   "summary": "利息"
+  },
+  {
+   "date": "2025-04-10",
+   "currency": "CNY",
+   "amount": -3645,
+   "balance": 21870,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-11",
+   "currency": "CNY",
+   "amount": -3124,
+   "balance": 18746,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-04-11",
+   "currency": "CNY",
+   "amount": -2678,
+   "balance": 16068,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-11",
+   "currency": "CNY",
+   "amount": -2295,
+   "balance": 13773,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-11",
+   "currency": "CNY",
+   "amount": -1967,
+   "balance": 11806,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-04-12",
+   "currency": "CNY",
+   "amount": -1686,
+   "balance": 10120,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-12",
+   "currency": "CNY",
+   "amount": -1445,
+   "balance": 8675,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-13",
+   "currency": "CNY",
+   "amount": -1239,
+   "balance": 7436,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-04-13",
+   "currency": "CNY",
+   "amount": -1062,
+   "balance": 6374,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-14",
+   "currency": "CNY",
+   "amount": -910,
+   "balance": 5464,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-14",
+   "currency": "CNY",
+   "amount": -780,
+   "balance": 4684,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-14",
+   "currency": "CNY",
+   "amount": -669,
+   "balance": 4015,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-04-14",
+   "currency": "CNY",
+   "amount": 1090977,
+   "balance": 1094992,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-04-14",
+   "currency": "CNY",
+   "amount": -67671,
+   "balance": 1027321,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-14",
+   "currency": "CNY",
+   "amount": -121,
+   "balance": 1027200,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-15",
+   "currency": "CNY",
+   "amount": 75092,
+   "balance": 1102292,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-04-15",
+   "currency": "CNY",
+   "amount": -85763,
+   "balance": 1016529,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-16",
+   "currency": "CNY",
+   "amount": -74713,
+   "balance": 941816,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-17",
+   "currency": "CNY",
+   "amount": -83839,
+   "balance": 857977,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-18",
+   "currency": "CNY",
+   "amount": -64004,
+   "balance": 793973,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-19",
+   "currency": "CNY",
+   "amount": -69010,
+   "balance": 724963,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-19",
+   "currency": "CNY",
+   "amount": -74293,
+   "balance": 650670,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-20",
+   "currency": "CNY",
+   "amount": 43716,
+   "balance": 694386,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-04-20",
+   "currency": "CNY",
+   "amount": -2091,
+   "balance": 692295,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-04-21",
+   "currency": "CNY",
+   "amount": -28263,
+   "balance": 664032,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-21",
+   "currency": "CNY",
+   "amount": -22805,
+   "balance": 641227,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-22",
+   "currency": "CNY",
+   "amount": -71784,
+   "balance": 569443,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-23",
+   "currency": "CNY",
+   "amount": -31811,
+   "balance": 537632,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-04-23",
+   "currency": "CNY",
+   "amount": -58811,
+   "balance": 478821,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-23",
+   "currency": "CNY",
+   "amount": -60186,
+   "balance": 418635,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-04-23",
+   "currency": "CNY",
+   "amount": 3803,
+   "balance": 422438,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-04-23",
+   "currency": "CNY",
+   "amount": -89185,
+   "balance": 333253,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-24",
+   "currency": "CNY",
+   "amount": -47607,
+   "balance": 285646,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-25",
+   "currency": "CNY",
+   "amount": -22583,
+   "balance": 263063,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-04-25",
+   "currency": "CNY",
+   "amount": 1093349,
+   "balance": 1356412,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-04-26",
+   "currency": "CNY",
+   "amount": -32104,
+   "balance": 1324308,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-04-27",
+   "currency": "CNY",
+   "amount": 81199,
+   "balance": 1405507,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-04-28",
+   "currency": "CNY",
+   "amount": -74294,
+   "balance": 1331213,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-04-29",
+   "currency": "CNY",
+   "amount": 89300,
+   "balance": 1420513,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-04-29",
+   "currency": "CNY",
+   "amount": -14911,
+   "balance": 1405602,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-04-30",
+   "currency": "CNY",
+   "amount": -20462,
+   "balance": 1385140,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-05-01",
+   "currency": "CNY",
+   "amount": -66795,
+   "balance": 1318345,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-01",
+   "currency": "CNY",
+   "amount": -70574,
+   "balance": 1247771,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-05-01",
+   "currency": "CNY",
+   "amount": -76783,
+   "balance": 1170988,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-01",
+   "currency": "CNY",
+   "amount": -9934,
+   "balance": 1161054,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-05-02",
+   "currency": "CNY",
+   "amount": -19853,
+   "balance": 1141201,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-05-03",
+   "currency": "CNY",
+   "amount": -49887,
+   "balance": 1091314,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-04",
+   "currency": "CNY",
+   "amount": 141843,
+   "balance": 1233157,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-05-04",
+   "currency": "CNY",
+   "amount": 78114,
+   "balance": 1311271,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-05-04",
+   "currency": "CNY",
+   "amount": -6784,
+   "balance": 1304487,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-05-05",
+   "currency": "CNY",
+   "amount": 22774,
+   "balance": 1327261,
+   "summary": "基金赎回"
+  },
+  {
+   "date": "2025-05-05",
+   "currency": "CNY",
+   "amount": 80457,
+   "balance": 1407718,
+   "summary": "利息"
+  },
+  {
+   "date": "2025-05-06",
+   "currency": "CNY",
+   "amount": -76490,
+   "balance": 1331228,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-07",
+   "currency": "CNY",
+   "amount": -190175,
+   "balance": 1141053,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-07",
+   "currency": "CNY",
+   "amount": -398154,
+   "balance": 742899,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-07",
+   "currency": "CNY",
+   "amount": -12405,
+   "balance": 730494,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-08",
+   "currency": "CNY",
+   "amount": -7739,
+   "balance": 722755,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-08",
+   "currency": "CNY",
+   "amount": 42896,
+   "balance": 765651,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-05-09",
+   "currency": "CNY",
+   "amount": 74505,
+   "balance": 840156,
+   "summary": "转账汇入"
+  },
+  {
+   "date": "2025-05-09",
+   "currency": "CNY",
+   "amount": -37611,
+   "balance": 802545,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-05-10",
+   "currency": "CNY",
+   "amount": -85717,
+   "balance": 716828,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-05-10",
+   "currency": "CNY",
+   "amount": -82556,
+   "balance": 634272,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-05-10",
+   "currency": "CNY",
+   "amount": -12498,
+   "balance": 621774,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-10",
+   "currency": "CNY",
+   "amount": 54223,
+   "balance": 675997,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-05-11",
+   "currency": "CNY",
+   "amount": -6100,
+   "balance": 669897,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-05-11",
+   "currency": "CNY",
+   "amount": -29337,
+   "balance": 640560,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-05-11",
+   "currency": "CNY",
+   "amount": 6212,
+   "balance": 646772,
+   "summary": "工资"
+  },
+  {
+   "date": "2025-05-12",
+   "currency": "CNY",
+   "amount": -48063,
+   "balance": 598709,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-13",
+   "currency": "CNY",
+   "amount": -75519,
+   "balance": 523190,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-14",
+   "currency": "CNY",
+   "amount": 19477,
+   "balance": 542667,
+   "summary": "退款"
+  },
+  {
+   "date": "2025-05-14",
+   "currency": "CNY",
+   "amount": -43387,
+   "balance": 499280,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-14",
+   "currency": "CNY",
+   "amount": -71325,
+   "balance": 427955,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-15",
+   "currency": "CNY",
+   "amount": -37092,
+   "balance": 390863,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-15",
+   "currency": "CNY",
+   "amount": -20772,
+   "balance": 370091,
+   "summary": "网上支付"
+  },
+  {
+   "date": "2025-05-15",
+   "currency": "CNY",
+   "amount": -47490,
+   "balance": 322601,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-15",
+   "currency": "CNY",
+   "amount": 10923,
+   "balance": 333524,
+   "summary": "报销"
+  },
+  {
+   "date": "2025-05-15",
+   "currency": "CNY",
+   "amount": -83145,
+   "balance": 250379,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-16",
+   "currency": "CNY",
+   "amount": -36254,
+   "balance": 214125,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-16",
+   "currency": "CNY",
+   "amount": -42568,
+   "balance": 171557,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-17",
+   "currency": "CNY",
+   "amount": -71082,
+   "balance": 100475,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-17",
+   "currency": "CNY",
+   "amount": -27876,
+   "balance": 72599,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-05-18",
+   "currency": "CNY",
+   "amount": -10371,
+   "balance": 62228,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-19",
+   "currency": "CNY",
+   "amount": -8889,
+   "balance": 53339,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-05-20",
+   "currency": "CNY",
+   "amount": -7619,
+   "balance": 45720,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-20",
+   "currency": "CNY",
+   "amount": -6531,
+   "balance": 39189,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-05-21",
+   "currency": "CNY",
+   "amount": -5598,
+   "balance": 33591,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-22",
+   "currency": "CNY",
+   "amount": -4798,
+   "balance": 28793,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -4113,
+   "balance": 24680,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -3525,
+   "balance": 21155,
+   "summary": "快捷支付"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -3022,
+   "balance": 18133,
+   "summary": "基金申购"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -2590,
+   "balance": 15543,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -2220,
+   "balance": 13323,
+   "summary": "转账汇款"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -1903,
+   "balance": 11420,
+   "summary": "信用卡还款"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -1631,
+   "balance": 9789,
+   "summary": "跨行转出"
+  },
+  {
+   "date": "2025-05-23",
+   "currency": "CNY",
+   "amount": -1398,
+   "balance": 8391,
+   "summary": "手续费"
+  },
+  {
+   "date": "2025-05-24",
+   "currency": "CNY",
+   "amount": -1198,
+   "balance": 7193,
+   "summary": "银联消费"
+  },
+  {
+   "date": "2025-05-25",
+   "currency": "CNY",
+   "amount": -1027,
+   "balance": 6166,
+   "summary": "银联消费"
+  }
+ ]
+}

@@ -145,6 +145,20 @@
         "The privacy policy text is unchanged and every sentence in its 'Usage counts' section is true of the code. If one is not, change the code, not the text.",
         "No new runtime dependency; no cookie; nothing stored in the browser for this feature."
       ]
+    },
+    {
+      "id": "statement-cn-signed",
+      "priority": 0,
+      "status": "ready",
+      "title": "Statements: a Chinese-bank layout with one signed amount column reads wrong (first real statement tested)",
+      "why": "The first real statement the owner obtained (a year of transactions, 32 pages, 771 rows) failed. The engine read the right number of rows, every date, every amount magnitude and every balance, and the document's own balance chain is unbroken on all 771 rows, but: (a) the table was cut into 74 sections and only some of them treated the amount column as signed, so 130 rows got the wrong direction and the check reported 'failed'; (b) every description came out as 'CNY' because the currency column was taken as the description and the real summary column was dropped. The real file is private and must not be read, copied or referred to by name. A made-up statement in the same layout is in `packages/tools/bank-pdf-to-excel/fixtures/layouts/cn-signed-bilingual/` (statement.pdf, expected.json, generate.mjs) and reproduces the same failures.",
+      "scope": "Work in `packages/tools/bank-pdf-to-excel/src/engine/statement/`. Layout facts: columns at fixed x positions on every page: date (YYYY-MM-DD), currency code (CNY), amount (one column; minus sign for money out; thousands separators; no sign for money in), running balance, one-line summary. Headings repeat at the top of every page: a Chinese line (记账日期 货币 交易金额 联机余额 交易摘要), then English spread over three lines (Transaction / Date Currency Balance Transaction Type / Amount). Row pitch varies between 24 and 27 points. The first page has an account header block above the table, including a line whose first word is 'Date' that is not the table heading; the last page has a notes block and every page a page counter such as 3/13. Fix the general causes, not this file: (1) one table continuing over pages with a repeated heading is one table and one decision about column roles; a decision made from all rows must not be re-made per page or per vertical gap; (2) when a column holds values with and without a minus sign and a balance column exists, the sign gives the direction, and the balance chain is used to confirm it; where the chain can be satisfied on every row by one consistent reading, that reading wins; (3) a column whose values are all the same short currency code (ISO 4217, three capitals) is a currency column, never the description; the description is the text column; recognise Chinese headings 交易摘要/摘要/对手信息/交易金额/联机余额/余额/记账日期/交易日期/货币/币种 and their English partners when they sit on separate lines; (4) keep every existing fixture, the open benchmark and the hidden tests passing; do not special-case by file name, bank name or fixture path. Do not edit the fixture or its expected.json. If the currency is constant, it need not appear as a column in the export, but it must not replace the description. Add unit tests for the three rules on small synthetic inputs.",
+      "acceptance": [
+        "tests/task-statement-cn-signed.test.ts passes unchanged.",
+        "Every existing statement test, the five open-benchmark statements and statement-eval still pass.",
+        "No rule is keyed on a file name, bank name or fixture path.",
+        "Engine code still has no DOM use and no new dependency."
+      ]
     }
   ]
 }

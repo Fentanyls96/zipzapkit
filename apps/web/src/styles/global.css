@@ -282,6 +282,73 @@ main:has(.home-workspace)>.first-screen>.index-hero, main:has(.home-workspace)>.
 .pdf-page-controls button {font-size:.875rem; padding:4px 8px}
 @media(max-width:640px) {.pdf-controls {top:56px; padding:12px}.pdf-primary {margin-left:0}.pdf-pages {grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 
+/* PDF file workspaces follow the approved files / options / fixed action layout. */
+.workspace-result.tool-layout { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.tool-files { min-width: 0; padding: 24px 28px; background: var(--mist); border-radius: 12px 0 0 12px; }
+.tool-files-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.tool-files-heading h2 { font-size: 1rem; }
+.tool-files-heading p { font-size: .875rem; color: var(--ink-soft); }
+.tool-layout .tool-file-cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tool-layout .tool-file-card { display: block; min-width: 0; position: relative; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.tool-file-card[draggable=true] { cursor: grab; }
+.tool-thumb, .tool-file-card .pdf-thumbnail-small { display: flex; align-items: center; justify-content: center; height: 150px; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; }
+.tool-thumb img, .tool-file-card .pdf-thumbnail-small img { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+.tool-layout .tool-file-card .tool-file-name { display: block; min-width: 0; margin: 8px 2px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .875rem; }
+.tool-file-meta { margin: 0 2px; font-size: .75rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.tool-remove { position: absolute; top: 6px; right: 6px; min-height: 40px; width: 40px; padding: 0; border-radius: 50%; z-index: 1; }
+.tool-num { position: absolute; top: 6px; left: 6px; min-width: 22px; height: 22px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: .75rem; text-align: center; line-height: 22px; z-index: 1; }
+.tool-file-moves { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tool-file-moves button { flex: 1; min-height: 40px; padding: 4px; font-size: .75rem; }
+.tool-layout .tool-add-cell { display: flex; padding: 0; margin: 0; border: 0; min-width: 0; }
+.tool-file-add { width: 100%; min-height: 206px; flex-direction: column; gap: 6px; border: 2px dashed var(--line-strong); border-radius: 12px; background: transparent; font-size: .875rem; color: var(--ink-soft); }
+.tool-file-add span { font-size: 1.875rem; line-height: 1; color: var(--ink); }
+.tool-sort { margin-top: 14px; }
+.tool-side { display: flex; flex-direction: column; min-width: 0; padding: 24px; border-left: 1px solid var(--line); }
+.tool-side-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tool-layout .workspace-heading { gap: 8px; }
+.tool-layout .workspace-heading h2 { font-size: 1.25rem; }
+.tool-layout .workspace-heading .box-scene { max-width: 64px; }
+.tool-controls { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tool-controls > label, .tool-side .step-guide > label { display: flex; flex-direction: column; gap: 4px; font-size: .875rem; }
+.tool-side input:not([type=radio]):not([type=checkbox]), .tool-side select { width: 100%; min-width: 0; min-height: 40px; }
+.tool-side label:has(> input[type=checkbox]) { flex-direction: row; align-items: center; min-height: 40px; }
+.tool-options { border: 0; padding: 0; margin: 0; min-width: 0; }
+.tool-options legend { padding: 0; margin-bottom: 6px; font-size: .875rem; color: var(--ink-soft); }
+.tool-option { display: grid; grid-template-columns: 18px minmax(0,1fr); align-items: start; gap: 10px; min-height: 40px; margin-bottom: 8px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.tool-option:has(:checked) { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: -2px; }
+.tool-option:hover { background: var(--mist); }
+.tool-option:active { transform: translateY(1px); }
+.tool-option:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tool-option:has(:disabled) { color: var(--ink-soft); cursor: default; }
+.tool-option input[type=radio] { appearance: auto; width: 16px; height: 16px; min-height: 0; padding: 0; margin: 3px 0 0; accent-color: var(--ink); }
+.tool-option strong { display: block; font-size: .875rem; }
+.tool-option span span { display: block; font-size: .875rem; color: var(--ink-soft); line-height: 1.35; }
+.tool-side-foot { margin-top: auto; padding-top: 16px; }
+.tool-side-foot .step-outcome { margin: 0 0 10px; font-size: .875rem; }
+.tool-side-foot .pdf-primary { display: flex; width: 100%; height: 52px; margin: 0; border-radius: 12px; background: var(--ink); color: var(--paper); }
+.tool-side-foot .pdf-primary:hover { background: var(--ink-soft); }
+.tool-side-foot .pdf-primary:disabled { background: var(--mist); color: var(--ink-soft); }
+.tool-lock { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .875rem; color: var(--ink-soft); }
+.tool-lock svg { flex: none; width: 16px; height: 18px; }
+.tool-lock rect { fill: var(--vault); }
+.tool-lock path { fill: none; stroke: var(--vault); stroke-width: 2; }
+.tool-layout .tool-headline { display: block; font-size: 1.875rem; line-height: 1; font-weight: 700; margin-bottom: 4px; }
+.tool-side-body > ul { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
+.tool-layout .pdf-help p { position: static; width: auto; box-shadow: none; }
+.tool-layout .pdf-page-controls button { min-height: 40px; }
+@media(max-width:760px) {
+  .workspace-result.tool-layout { display: block; }
+  .tool-files { padding: 16px; border-radius: 12px 12px 0 0; }
+  .tool-layout .tool-file-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .tool-thumb, .tool-file-card .pdf-thumbnail-small { height: 120px; }
+  .tool-file-add { min-height: 172px; }
+  /* The foot belongs to the whole workspace, so it can stick while files are in view. */
+  .tool-side { display: contents; }
+  .tool-side-body { padding: 16px; border-top: 1px solid var(--line); }
+  .tool-side-foot { position: sticky; bottom: 0; z-index: 4; padding: 10px 16px 14px; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: var(--paper); }
+  .tool-layout .pdf-pages { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
 .image-editor-preview {margin:24px 0; display:grid; gap:12px; justify-items:center; padding:16px; background:var(--mist); border-radius:16px}
 .image-editor-preview img {display:block; max-width:100%; max-height:480px; object-fit:contain}
 .document-preview {max-height:480px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--mist); padding:16px; border-radius:10px; font:inherit; tab-size:4}

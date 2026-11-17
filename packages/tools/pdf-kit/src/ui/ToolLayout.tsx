@@ -1,0 +1,55 @@
+import { useEffect, useId, useRef } from 'react';
+import type { ArtifactRef, WorkspaceHost } from '@repo/core/contract';
+import { fileBadge, formatCount, formatFileSize, resolveContent } from '@repo/core';
+import { Thumbnail } from './Thumbnail';
+
+/** Native radios retain tab, arrow and space behaviour without a custom focus model. */
+export function OptionField({name,values,value,labels,ui,disabled,onChange}:{name:string;values:string[];value:string;labels:Record<string,string>;ui:Record<string,string>;disabled:boolean;onChange:(value:string)=>void}) {
+  const id=useId();
+  if(!values.every(option=>ui[`optionHelp.${name}.${option}`]))return <label>{labels[name]}<select aria-label={labels[name]} value={value} disabled={disabled} onChange={event=>onChange(event.target.value)}>{values.map(option=><option key={option} value={option}>{labels[option]}</option>)}</select></label>;
+  return <fieldset className="tool-options" disabled={disabled}><legend>{labels[name]}</legend>{values.map(option=><label className="tool-option" key={option}>
+    <input type="radio" name={`${id}-${name}`} value={option} checked={value===option} aria-labelledby={`${id}-${option}-label`} aria-describedby={`${id}-${option}-help`} onChange={()=>onChange(option)}/>
+    <span><strong id={`${id}-${option}-label`}>{ui[`optionLabel.${name}.${option}`]??labels[option]}</strong><span id={`${id}-${option}-help`}>{ui[`optionHelp.${name}.${option}`]}</span></span>
+  </label>)}</fieldset>;
+}
+
+export function Picture({host,file}:{host:WorkspaceHost;file:ArtifactRef}) {
+  const image=useRef<HTMLImageElement>(null);
+  useEffect(()=>{
+    let ended=false,url:string|undefined;const node=image.current;
+    void host.files.read(file).then(bytes=>{
+      if(ended||!node)return;
+      url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:file.type}));node.src=url;
+    }).catch(()=>{});
+    return()=>{ended=true;node?.removeAttribute('src');if(url)URL.revokeObjectURL(url);};
+  },[host.files,file.id]);
+  return <div className="tool-thumb"><img ref={image} alt={file.name}/></div>;
+}
+
+export function FileCards({host,files,pageCounts={},queue,active,busy,reorder=false,onMove,onRemove,onSort,onAdd,mode}:{host:WorkspaceHost;files:ArtifactRef[];pageCounts?:Record<string,number>;queue:{current:Promise<unknown>};active:boolean;busy:boolean;reorder?:boolean;onMove?:(from:number,to:number)=>void;onRemove:(index:number)=>void;onSort?:()=>void;onAdd?:()=>void;mode:string}) {
+  const u=resolveContent(host.manifest,host.locale).ui;
+  const action=host.manifest.actions.find(action=>action.operation===mode);
+  const canAdd=onAdd&&action&&action.maxFiles>files.length;
+  return <>
+    <ol className="tool-file-cards pdf-files" aria-label={u.files}>{files.map((file,index)=>{
+      const badge=fileBadge(file.name,u.fileBadgeOther!),pages=pageCounts[file.id];
+      return <li className="tool-file-card" key={file.id} draggable={reorder&&!busy} tabIndex={reorder?0:undefined}
+        onDragStart={event=>event.dataTransfer.setData('application/x-pdf-file',String(index))}
+        onDragOver={event=>{if(reorder)event.preventDefault();}}
+        onDrop={event=>{event.preventDefault();const from=event.dataTransfer.getData('application/x-pdf-file');if(reorder&&!busy&&/^\d+$/.test(from)&&Number(from)<files.length)onMove?.(Number(from),index);}}
+        onKeyDown={event=>{if(reorder&&!busy&&event.altKey&&['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();onMove?.(index,index+(event.key==='ArrowUp'?-1:1));}}}>
+        {reorder&&<span className="tool-num">{index+1}</span>}
+        <button className="tool-remove secondary" aria-label={u.removeFile!.replace('{name}',file.name)} disabled={busy} onClick={()=>onRemove(index)}>{u.removeSymbol}</button>
+        {file.type==='application/pdf'?<Thumbnail host={host} page={{key:index,page:1,rotation:0,originalRotation:0}} queue={queue} active={active} input={file} compact/>:['image/png','image/jpeg'].includes(file.type)?<Picture host={host} file={file}/>:<div className="tool-thumb"><span className={`type-badge type-${badge.kind}`} aria-hidden="true">{badge.label}</span></div>}
+        <p className="tool-file-name pdf-file-name" title={file.name}>{file.name}</p>
+        <p className="tool-file-meta">{file.type==='application/pdf'&&pages!==undefined?`${formatCount(u,'pageCount',pages)} · `:''}{formatFileSize(file.bytes,host.locale)}</p>
+        {reorder&&<div className="tool-file-moves"><button className="secondary" disabled={busy||index===0} onClick={()=>onMove?.(index,index-1)}>{u.moveBefore}</button><button className="secondary" disabled={busy||index===files.length-1} onClick={()=>onMove?.(index,index+1)}>{u.moveAfter}</button></div>}
+      </li>;
+    })}{canAdd&&<li className="tool-add-cell"><button className="tool-file-add secondary" disabled={busy} onClick={onAdd}><span aria-hidden="true">+</span>{u.addFiles}</button></li>}</ol>
+    {reorder&&<button className="text-button tool-sort" disabled={busy} onClick={onSort}>{u.sortByName}</button>}
+  </>;
+}
+
+export function PrivacyLine({text}:{text:string}) {
+  return <p className="tool-lock"><svg viewBox="0 0 16 18" aria-hidden="true" focusable="false"><rect x="1" y="7" width="14" height="10" rx="2.5"/><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2"/></svg>{text}</p>;
+}

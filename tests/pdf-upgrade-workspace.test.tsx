@@ -50,7 +50,7 @@ for(const mode of upgradeModes)it.each([1,2])('%s file guide, result button and 
 it('clears wrong passwords after errors, never stores them and allows an empty unlock password',async()=>{
   const {host}=setup('unlock');fireEvent.change(screen.getByLabelText(l.password!),{target:{value:'wrong'}});vi.mocked(host.run).mockRejectedValueOnce({code:'wrong-password'});fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.unlock']!}));await screen.findByText(manifest.content.en.errorMessages['wrong-password']!);
   expect((screen.getByLabelText(l.password!) as HTMLInputElement).value).toBe('');expect(localStorage.length).toBe(0);expect(sessionStorage.length).toBe(0);expect(location.search).toBe('');
-  fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.unlock']!}));await screen.findByRole('button',{name:u.download!});expect(vi.mocked(host.run).mock.calls.at(-1)![1].params.password).toBe('');
+  fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.unlock']!}));await screen.findByRole('button',{name:u.download!});expect(vi.mocked(host.run).mock.calls.filter(([op])=>op==='unlock').at(-1)![1].params.password).toBe('');
 });
 it('offers Unlock first and resumes the original PDF action and options with unencrypted copies',async()=>{
   const {host,outputs}=setup('organise',1,{intent:'remove'});
@@ -87,7 +87,7 @@ it('says how much smaller the copy is and explains the chosen level',async()=>{
   expect(await screen.findByText('73% smaller')).toBeTruthy();expect(screen.getByText('document-0.pdf: 2.0 MB → 522 KB')).toBeTruthy();
 });
 it('names removed metadata categories without exposing values and makes comment removal explicit',async()=>{
-  const {host}=setup('clean');fireEvent.click(screen.getByLabelText(l.removeComments!));fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.clean']!}));await screen.findByText(u.removalList!);expect(screen.getByText('Info fields: Title')).toBeTruthy();expect(vi.mocked(host.run).mock.calls.at(-1)![1].params.removeComments).toBe(true);expect(screen.getByText(u.cleanNotice!)).toBeTruthy();
+  const {host}=setup('clean');fireEvent.click(screen.getByLabelText(l.removeComments!));fireEvent.click(screen.getByRole('button',{name:u['buttonPlain.clean']!}));await screen.findByText(u.removalList!);expect(screen.getByText('Info fields: Title')).toBeTruthy();expect(vi.mocked(host.run).mock.calls.filter(([op])=>op==='clean').at(-1)![1].params.removeComments).toBe(true);expect(screen.getByText(u.cleanNotice!)).toBeTruthy();
 });
 it('preselects every non-secret option from URLs, excludes signature data and passwords, and keeps mixed type routing honest',()=>{
   const schema=Object.assign({},...manifest.operations.map(op=>op.params)),query=new URLSearchParams('mode=numbers&position=top-right&startNumber=42&firstPage=2&numberFormat=fraction&fontSize=18&watermarkText=PRIVATE&opacity=0.5&watermarkStyle=centred&watermarkSize=60&ranges=2-3&signatureKind=type&keepDrawing=true&signatureX=0.4&signatureY=0.2&signatureWidth=0.5&removeComments=true&compression=strong&password=secret&signatureText=private&signatureStrokes=private&signatureData=private&signatureUpload=private');

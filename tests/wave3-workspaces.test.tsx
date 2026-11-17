@@ -3,7 +3,7 @@ import React from 'react';
 import { webcrypto } from 'node:crypto';
 import { Blob as NodeBlob } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
-import { unzipSync } from 'fflate';
+import { zipSync, unzipSync } from 'fflate';
 import { afterEach,beforeEach,expect,it,vi } from 'vitest';
 import { cleanup,fireEvent,render,screen,waitFor } from '@testing-library/react';
 import type { EngineContext,ToolEngine,ToolManifest,WorkspaceHost } from '@repo/core/contract';
@@ -40,7 +40,24 @@ it('lists ZIP sizes, downloads one, selected or all and clears selection',async(
  fireEvent.click(screen.getByRole('button',{name:zm.content.en.ui.downloadAll!}));await waitFor(()=>expect(h.host.download).toHaveBeenCalledTimes(3));
  fireEvent.click(screen.getAllByRole('button',{name:zm.content.en.ui.downloadOne!})[0]!);await waitFor(()=>expect(h.host.download).toHaveBeenCalledTimes(4));expect(h.host.requestUnlock).not.toHaveBeenCalled();
 });
-it.each(['zip-slip.zip','zip-bomb.zip','locked.zip'])('shows an actionable error for %s',async(name)=>{
+it('shows the skipped count while offering and downloading safe files',async()=>{
+ const h=await setup(zm,ze,'zip-slip.zip','application/zip',{mode:'unzip'});render(<Zip host={h.host}/>);
+ await screen.findByText('safe.txt');expect(screen.getByText('Skipped 1 unsafe entry. Only safe files are available to download.').getAttribute('role')).toBe('status');
+ expect(screen.queryByText('../outside.txt')).toBeNull();expect(screen.queryByRole('alert')).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:'Download 1 file'}));
+ await waitFor(()=>expect(h.host.download).toHaveBeenCalledWith(expect.objectContaining({name:'safe.txt'})));
+ const ref=vi.mocked(h.host.download).mock.calls[0]![0];expect(new TextDecoder().decode(await h.host.files.read(ref))).toBe('Safe file from the archive.\n');
+ expect(screen.getByText(/Skipped 1 unsafe entry/)).toBeTruthy();
+});
+it('shows a plural skipped note and disables downloads when no safe files remain',async()=>{
+ const h=await setup(zm,ze,'zip-slip.zip','application/zip',{mode:'unzip'});
+ h.host.inputs=[await h.host.files.write(zipSync({'../a':new Uint8Array([1]),'/b':new Uint8Array([2])}),{name:'unsafe.zip',type:'application/zip'})];
+ render(<Zip host={h.host}/>);await screen.findByText('Skipped 2 unsafe entries. Only safe files are available to download.');
+ expect(screen.getByText(zm.content.en.ui.empty!)).toBeTruthy();
+ for(const name of [zm.content.en.ui['buttonPlain.unzip']!,zm.content.en.ui.downloadAll!])expect((screen.getByRole('button',{name}) as HTMLButtonElement).disabled).toBe(true);
+ expect(h.host.download).not.toHaveBeenCalled();
+});
+it.each(['zip-bomb.zip','locked.zip'])('shows an actionable error for %s',async(name)=>{
  const h=await setup(zm,ze,name,'application/zip',{mode:'unzip'});render(<Zip host={h.host}/>);expect((await screen.findByRole('alert')).textContent).toMatch(/Recreate|Unlock/);expect(h.host.download).not.toHaveBeenCalled();
 });
 it.each(['text','md','html'])('exports and downloads the Word %s action as soon as the file is loaded',async(format)=>{

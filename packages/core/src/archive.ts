@@ -55,6 +55,10 @@ export interface ZipEntry { name: string; size: number; compressed: number; meth
 const view = (data: Uint8Array) => new DataView(data.buffer, data.byteOffset, data.byteLength);
 /** Inspect central and local records before allocating or inflating any entry. ZIP64 is rejected. */
 export async function inspectArchive(ctx: EngineContext, ref: ArtifactRef, maxExpanded = ARCHIVE_LIMIT): Promise<ZipEntry[]> {
+  return (await readArchive(ctx, ref, maxExpanded)).entries;
+}
+/** Skipping unsafe entries is opt-in; limits and record validation still cover every entry. */
+export async function readArchive(ctx: EngineContext, ref: ArtifactRef, maxExpanded = ARCHIVE_LIMIT, options: { skipUnsafe?: boolean } = {}): Promise<{ entries: ZipEntry[]; skippedEntries: number }> {
   check(ctx); if (ref.bytes < 22) throw { code: 'archive-invalid' };
   const start = Math.max(0, ref.bytes - 65557), tail = await range(ctx, ref, start, ref.bytes - start), v = view(tail);
   let end = tail.length - 22;
@@ -64,7 +68,7 @@ export async function inspectArchive(ctx: EngineContext, ref: ArtifactRef, maxEx
   if (v.getUint16(end + 4, true) || v.getUint16(end + 6, true) || count !== v.getUint16(end + 8, true) || count === 65535 || length === 0xffffffff || offset === 0xffffffff) throw { code: 'archive-unsupported' };
   if (count > 10_000 || length > 16_000_000) throw { code: 'archive-limit' };
   if (offset + length !== start + end) throw { code: 'archive-invalid' };
-  const data = await range(ctx, ref, offset, length), cd = view(data), entries: ZipEntry[] = [], names = new Set<string>(); let at = 0, total = 0;
+  const data = await range(ctx, ref, offset, length), cd = view(data), entries: ZipEntry[] = [], safeEntries: ZipEntry[] = [], names = new Set<string>(); let at = 0, total = 0;
   for (let n = 0; n < count; n++) {
     await pause(ctx);
     if (at + 46 > length || cd.getUint32(at, true) !== 0x02014b50) throw { code: 'archive-invalid' };
@@ -73,8 +77,11 @@ export async function inspectArchive(ctx: EngineContext, ref: ArtifactRef, maxEx
     if (flags & 1 || flags & 64 || method === 99) throw { code: 'archive-locked' };
     if (![0, 8].includes(method) || flags & ~(0x800 | 8 | 6) || cd.getUint16(at + 34, true) || [size, compressed, local].includes(0xffffffff)) throw { code: 'archive-unsupported' };
     if (at + 46 + nameLength + extra + comment > length) throw { code: 'archive-invalid' };
-    let name: string; try { const raw = data.subarray(at + 46, at + 46 + nameLength); if (!(flags & 0x800) && raw.some(byte => byte > 127)) throw 0; name = safePath(new TextDecoder('utf-8', { fatal: true }).decode(raw)); } catch (error) { if ((error as {code?: string})?.code) throw error; throw { code: 'archive-unsupported' }; }
-    if (names.has(name) || (cd.getUint32(at + 38, true) >>> 16 & 0xf000) === 0xa000) throw { code: 'unsafe-path' }; names.add(name);
+    let name: string; try { const raw = data.subarray(at + 46, at + 46 + nameLength); if (!(flags & 0x800) && raw.some(byte => byte > 127)) throw 0; name = new TextDecoder('utf-8', { fatal: true }).decode(raw); } catch { throw { code: 'archive-unsupported' }; }
+    let unsafe = names.has(name) || (cd.getUint32(at + 38, true) >>> 16 & 0xf000) === 0xa000;
+    try { safePath(name); } catch { unsafe = true; }
+    if (unsafe && !options.skipUnsafe) throw { code: 'unsafe-path' };
+    names.add(name);
     total += size;
     if (total > maxExpanded) throw { code: 'archive-size' };
     if (size > compressed * 200) throw { code: 'archive-ratio' };
@@ -83,16 +90,21 @@ export async function inspectArchive(ctx: EngineContext, ref: ArtifactRef, maxEx
     if (lf & 1 || lf & 64) throw { code: 'archive-locked' };
     if (lv.getUint32(0, true) !== 0x04034b50 || lf !== flags || lv.getUint16(8, true) !== method || lv.getUint16(26, true) !== nameLength) throw { code: 'archive-invalid' };
     const localName = await range(ctx, ref, local + 30, nameLength);
-    if (localName.some((byte, i) => byte !== data[at + 46 + i])) throw { code: 'unsafe-path' };
+    if (localName.some((byte, i) => byte !== data[at + 46 + i])) {
+      if (!options.skipUnsafe) throw { code: 'unsafe-path' };
+      unsafe = true;
+    }
     const payload = local + 30 + nameLength + lv.getUint16(28, true);
     if (payload + compressed > offset || (method === 0 && size !== compressed) || (!(flags & 8) && (lv.getUint32(18, true) !== compressed || lv.getUint32(22, true) !== size || lv.getUint32(14, true) !== cd.getUint32(at + 16, true)))) throw { code: 'archive-invalid' };
-    entries.push({ name, size, compressed, method, crc: cd.getUint32(at + 16, true), offset: payload, directory: name.endsWith('/') });
+    const entry = { name, size, compressed, method, crc: cd.getUint32(at + 16, true), offset: payload, directory: name.endsWith('/') };
+    entries.push(entry);
+    if (!unsafe) safeEntries.push(entry);
     at += 46 + nameLength + extra + comment;
   }
   if (at !== length) throw { code: 'archive-invalid' };
   const spans = entries.filter(e => e.compressed).sort((a,b) => a.offset - b.offset);
   if (spans.some((entry, i) => i > 0 && entry.offset < spans[i-1]!.offset + spans[i-1]!.compressed)) throw { code: 'archive-invalid' };
-  return entries;
+  return { entries: safeEntries, skippedEntries: entries.length - safeEntries.length };
 }
 const crcTable = Uint32Array.from({length:256}, (_,n) => { let c=n; for(let i=0;i<8;i++)c=c>>>1^(c&1?0xedb88320:0);return c; });
 export async function* entryChunks(ctx: EngineContext, ref: ArtifactRef, entry: ZipEntry) {

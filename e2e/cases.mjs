@@ -83,6 +83,13 @@ export const cases = [
   { id: 'remove-exif', slug: 'remove-exif', files: [pdf('pixel.jpg')], check: ({ downloads }) => starts(named(downloads, /\.jpe?g$/).bytes, '\xff\xd8') },
   { id: 'zip-files', slug: 'zip-files', files: [inline('a.txt', 'aaa'), inline('b.txt', 'bbb')], check: ({ downloads }) => assert.deepEqual(entries(named(downloads, /\.zip$/)).sort(), ['a.txt', 'b.txt']) },
   { id: 'unzip-files', slug: 'unzip-files', files: [zip('files.zip')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },
+  { id: 'unzip-skips-unsafe', slug: 'unzip-files', maxDownloads: 1, files: [zip('zip-slip.zip')], check: async ({ downloads, text, page }) => {
+    assert.deepEqual(downloads.map(file => file.name), ['safe.txt']);
+    assert.equal(textOf(named(downloads, /^safe\.txt$/)), 'Safe file from the archive.\n');
+    assert.match(text, /Skipped 1 unsafe entry\./);
+    assert.ok(await page.getByRole('status').filter({ hasText: 'Skipped 1 unsafe entry.' }).isVisible());
+    assert.equal(await page.getByRole('button', { name: 'Download file', exact: true }).count(), 1);
+  } },
   { id: 'markdown-to-pdf', slug: 'markdown-to-pdf', files: [doc('notes.md')], downloads: false, check: ({ text }) => assert.match(text, /Print PDF/) },
   { id: 'phone-rtf-to-markdown', slug: 'rtf-to-markdown', viewport: { width: 375, height: 812 }, files: [real('libreoffice.rtf')], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /# Trip report/) },
 

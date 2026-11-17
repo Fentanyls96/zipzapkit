@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, it, vi } from 'vitest';
 import { zipSync, unzipSync } from 'fflate';
+import { inspectArchive } from '@repo/core/archive';
 import { MemoryFileStore, RejectingAssetLoader, StaticEntitlements } from '@repo/core/memory';
 import { createNodeImageCodec } from '@repo/core/node';
 import type { EngineContext, ToolEngine } from '@repo/core/contract';
@@ -32,11 +33,61 @@ it.each([0,1,6,9])('packs and extracts relative folders with compression %s and 
  const output=await zip.operations.extract!({inputs:made.outputs,params:{selected:'[0,2]'}},h.ctx);expect(output.outputs.map(r=>r.name)).toEqual(['folder/a.txt','other/a (2).txt']);expect(new TextDecoder().decode(await h.files.read(output.outputs[1]!))).toBe('Hello');
  const flat=await zip.operations.zip!({inputs:refs,params:{level:0,keepFolders:false}},h.ctx);expect(Object.keys(unzipSync(await h.files.read(flat.outputs[0]!)))).toEqual(['a.txt','a (2).txt','a (3).txt']);
 });
-it.each([['zip-slip.zip','unsafe-path'],['zip-bomb.zip','archive-ratio'],['locked.zip','archive-locked']])('rejects hostile fixture %s before writing outputs',async(name,code)=>{
+it.each([['zip-bomb.zip','archive-ratio'],['locked.zip','archive-locked']])('rejects hostile fixture %s before writing outputs',async(name,code)=>{
  const h=setup(),ref=await fixture(h,'zip-kit',name!,'application/zip'),write=vi.spyOn(h.files,'write');await expect(zip.operations.inspect!({inputs:[ref],params:{}},h.ctx)).rejects.toMatchObject({code});expect(write).not.toHaveBeenCalled();
+ await expect(zip.operations.extract!({inputs:[ref],params:{selected:'[0]'}},h.ctx)).rejects.toMatchObject({code});expect(write).not.toHaveBeenCalled();
 });
-it.each(['/etc/passwd','C:/file','a/../../bad','a\\..\\bad','./bad'])('rejects unsafe archive name %s',async(name)=>{
- const h=setup(),ref=await h.files.write(zipSync({[name]:new Uint8Array([1])}),{name:'bad.zip',type:'application/zip'});await expect(zip.operations.inspect!({inputs:[ref],params:{}},h.ctx)).rejects.toMatchObject({code:'unsafe-path'});
+it('extracts the safe zip-slip fixture entry and reports the skipped entry',async()=>{
+ const h=setup(),ref=await fixture(h,'zip-kit','zip-slip.zip','application/zip'),write=vi.spyOn(h.files,'write');
+ const inspected=await zip.operations.inspect!({inputs:[ref],params:{}},h.ctx);
+ expect(inspected.summary).toMatchObject({skippedEntries:1,totalEntries:1,fileIndices:[0],entries:[{index:0,name:'safe.txt'}]});expect(write).not.toHaveBeenCalled();
+ const result=await zip.operations.extract!({inputs:[ref],params:{selected:'[0]'}},h.ctx);
+ expect(result.outputs.map(ref=>ref.name)).toEqual(['safe.txt']);expect(result.summary).toEqual({skippedEntries:1});
+ expect(new TextDecoder().decode(await h.files.read(result.outputs[0]!))).toBe('Safe file from the archive.\n');
+ await expect(inspectArchive(h.ctx,ref)).rejects.toMatchObject({code:'unsafe-path'});
+});
+it.each(['/etc/passwd','C:/file','a/../../bad','a\\..\\bad','./bad'])('skips unsafe archive name %s and extracts safe entries',async(name)=>{
+ const h=setup(),ref=await h.files.write(zipSync({[name]:new Uint8Array([1]),'safe.txt':new Uint8Array([2,3]),'last.txt':new Uint8Array([4])}),{name:'bad.zip',type:'application/zip'});
+ const inspected=await zip.operations.inspect!({inputs:[ref],params:{}},h.ctx);
+ expect(inspected.summary).toMatchObject({skippedEntries:1,totalEntries:2,fileIndices:[0,1],entries:[{index:0,name:'safe.txt'},{index:1,name:'last.txt'}]});
+ const result=await zip.operations.extract!({inputs:[ref],params:{selected:'[1,0]'}},h.ctx);
+ expect(result.outputs.map(ref=>ref.name)).toEqual(['last.txt','safe.txt']);expect(await h.files.read(result.outputs[1]!)).toEqual(new Uint8Array([2,3]));
+ await expect(zip.operations.extract!({inputs:[ref],params:{selected:'[2]'}},h.ctx)).rejects.toMatchObject({code:'invalid-options'});
+});
+it('keeps the first duplicate name and skips the later entry without overwriting',async()=>{
+ // Independent ZIP writer, then change both local and central names of the second entry.
+ const raw=zipSync({'a.txt':new Uint8Array([1]),'b.txt':new Uint8Array([2]),'c.txt':new Uint8Array([3])},{level:0});
+ for(let i=0;i<raw.length-4;i++)if(raw[i]===98&&new TextDecoder().decode(raw.subarray(i,i+5))==='b.txt')raw[i]=97;
+ const h=setup(),ref=await h.files.write(raw,{name:'duplicates.zip',type:'application/zip'});
+ expect((await zip.operations.inspect!({inputs:[ref],params:{}},h.ctx)).summary).toMatchObject({skippedEntries:1,totalEntries:2,fileIndices:[0,1],entries:[{name:'a.txt'},{name:'c.txt'}]});
+ const result=await zip.operations.extract!({inputs:[ref],params:{selected:'[0,1]'}},h.ctx);
+ expect(result.outputs.map(ref=>ref.name)).toEqual(['a.txt','c.txt']);expect(await h.files.read(result.outputs[0]!)).toEqual(new Uint8Array([1]));
+});
+it('returns an empty safe list when every path is unsafe',async()=>{
+ const h=setup(),ref=await h.files.write(zipSync({'../bad':new Uint8Array([1]),'/bad':new Uint8Array([2])}),{name:'unsafe.zip',type:'application/zip'});
+ expect((await zip.operations.inspect!({inputs:[ref],params:{}},h.ctx)).summary).toEqual({skippedEntries:2,totalEntries:0,entries:[],fileIndices:[]});
+ await expect(zip.operations.extract!({inputs:[ref],params:{selected:'[0]'}},h.ctx)).rejects.toMatchObject({code:'invalid-options'});
+});
+it.each(['symlink','local-name-mismatch'])('skips a %s entry while keeping record validation',async(kind)=>{
+ const raw=zipSync({'bad.txt':new Uint8Array([1]),'safe.txt':new Uint8Array([2])},{level:0}),v=new DataView(raw.buffer);
+ if(kind==='symlink'){
+  for(let i=0;i<raw.length-46;i++)if(v.getUint32(i,true)===0x02014b50){v.setUint32(i+38,0xa0000000,true);break;}
+ }else raw[30]=120;
+ const h=setup(),ref=await h.files.write(raw,{name:'unsafe.zip',type:'application/zip'});
+ expect((await zip.operations.inspect!({inputs:[ref],params:{}},h.ctx)).summary).toMatchObject({skippedEntries:1,totalEntries:1,entries:[{index:0,name:'safe.txt'}]});
+ const result=await zip.operations.extract!({inputs:[ref],params:{selected:'[0]'}},h.ctx);expect(result.outputs[0]!.name).toBe('safe.txt');
+ // Corrupt the skipped local header: partial extraction must still reject malformed records.
+ v.setUint32(0,0,true);const malformed=await h.files.write(raw,{name:'malformed.zip',type:'application/zip'});
+ await expect(zip.operations.inspect!({inputs:[malformed],params:{}},h.ctx)).rejects.toMatchObject({code:'archive-invalid'});
+});
+it('checks expansion limits on skipped entries as well as safe entries',async()=>{
+ const h=setup(),raw=zipSync({'safe.txt':new Uint8Array([1]),'../bomb':new Uint8Array(1_000_000)},{level:9});
+ const ref=await h.files.write(raw,{name:'unsafe-bomb.zip',type:'application/zip'}),write=vi.spyOn(h.files,'write');
+ for(const operation of ['inspect','extract'])await expect(zip.operations[operation]!({inputs:[ref],params:operation==='extract'?{selected:'[0]'}:{}},h.ctx)).rejects.toMatchObject({code:'archive-ratio'});
+ expect(write).not.toHaveBeenCalled();
+ const v=new DataView(raw.buffer);for(let i=0;i<raw.length-46;i++)if(v.getUint32(i,true)===0x02014b50&&v.getUint16(i+28,true)===7)v.setUint32(i+24,2_000_000_001,true);
+ const huge=await h.files.write(raw,{name:'unsafe-huge.zip',type:'application/zip'});
+ await expect(zip.operations.inspect!({inputs:[huge],params:{}},h.ctx)).rejects.toMatchObject({code:'archive-size'});
 });
 it('rejects a declared 2 GB expansion and a lying size during inflation',async()=>{
  const h=setup();const raw=zipSync({'a.txt':new TextEncoder().encode('hello'.repeat(30))},{level:6});const v=new DataView(raw.buffer);let cd=0;while(v.getUint32(cd,true)!==0x02014b50)cd++;

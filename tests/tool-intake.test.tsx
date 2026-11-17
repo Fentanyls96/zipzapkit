@@ -108,6 +108,63 @@ it.each(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','im
   await h.host!.download(ref);const blob=vi.mocked(URL.createObjectURL).mock.calls[0]![0] as Blob;
   expect(blob.type).toBe(type);expect(new Uint8Array(await blob.arrayBuffer())).toEqual(new Uint8Array([1,2,3]));expect(click).toHaveBeenCalledOnce();
 });
+it.each(['statement.xlsx','statement.csv','results.zip'])('finishes copying %s before download resolves, surviving immediate source removal',async(name)=>{
+  const input=await picker(images);fireEvent.change(input,{target:{files:[png()]}});await screen.findByTestId('taken-in');
+  // Independent bytes spanning multiple reads, including a short final chunk.
+  const expected=Uint8Array.from({length:1_048_613},(_,index)=>index%251);
+  const type=name.endsWith('.csv')?'text/csv':name.endsWith('.zip')?'application/zip':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  const ref=await h.files.write(expected,{name,type});
+  let release!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve;});
+  const read=vi.spyOn(h.files,'read'),range=vi.spyOn(h.files,'readRange');
+  // Model OPFS: every read depends on the entry still existing. Merely wrapping
+  // or slicing this Blob must not turn it into a deletion-safe snapshot.
+  const stored=Object.assign(new NodeBlob([expected],{type}),{
+    arrayBuffer:async()=>new Uint8Array(await h.files.read(ref)).buffer,
+    stream:vi.fn(()=>{
+      let offset=0;
+      return new ReadableStream<Uint8Array>({async pull(controller){
+        if(offset===ref.bytes){await gate;controller.close();return;}
+        const chunk=await h.files.readRange(ref,offset,65_536);
+        offset+=chunk.length;controller.enqueue(chunk);
+      }});
+    }),
+  });
+  Object.assign(h.files,{blob:async()=>stored});
+  const click=vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});
+  let resolved=false;
+  const downloading=h.host!.download(ref).then(()=>{resolved=true;});
+  try {
+    await waitFor(()=>expect(range).toHaveBeenCalledTimes(17));
+    expect(resolved).toBe(false);expect(click).not.toHaveBeenCalled();expect(URL.createObjectURL).not.toHaveBeenCalled();expect(read).not.toHaveBeenCalled();
+  } finally {release();await downloading;}
+  await h.host!.files.remove(ref.id);
+  await expect(stored.arrayBuffer()).rejects.toMatchObject({code:'file-not-found'});
+  read.mockClear();
+  const downloaded=vi.mocked(URL.createObjectURL).mock.calls[0]![0] as Blob;
+  expect(new Uint8Array(await downloaded.arrayBuffer())).toEqual(expected);
+  expect(downloaded.type).toBe(type);expect(click).toHaveBeenCalledOnce();
+  expect(click.mock.instances[0]).toMatchObject({download:name,href:expect.stringContaining('blob:test')});
+  expect(read).not.toHaveBeenCalled();expect(stored.stream).toHaveBeenCalledOnce();
+});
+it('does not start a partial download when the stored stream fails',async()=>{
+  const input=await picker(images);fireEvent.change(input,{target:{files:[png()]}});await screen.findByTestId('taken-in');
+  const ref=await h.files.write(new Uint8Array([1,2,3]),{name:'result.csv',type:'text/csv'});
+  Object.assign(h.files,{blob:async()=>Object.assign(new NodeBlob([]),{stream:()=>new ReadableStream({start(controller){controller.enqueue(new Uint8Array([1]));controller.error(new Error('file disappeared'));}})})});
+  const click=vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});
+  await expect(h.host!.download(ref)).rejects.toEqual({code:'export-failed'});
+  expect(URL.createObjectURL).not.toHaveBeenCalled();expect(click).not.toHaveBeenCalled();
+});
+it('keeps the memory-store fallback independent of immediate removal',async()=>{
+  const input=await picker(images);fireEvent.change(input,{target:{files:[png()]}});await screen.findByTestId('taken-in');
+  const expected=new Uint8Array([80,75,3,4,0,255,17]);
+  const ref=await h.files.write(expected,{name:'result.zip',type:'application/zip'});
+  vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});
+  await h.host!.download(ref);await h.host!.files.remove(ref.id);
+  await expect(h.files.read(ref)).rejects.toMatchObject({code:'file-not-found'});
+  const downloaded=vi.mocked(URL.createObjectURL).mock.calls[0]![0] as Blob;
+  expect(new Uint8Array(await downloaded.arrayBuffer())).toEqual(expected);
+});
 it('never offers semantic JSON artifacts as downloads',async()=>{
   const input=await picker(images);fireEvent.change(input,{target:{files:[png()]}});await screen.findByTestId('taken-in');
   const ref=await h.files.write(new Uint8Array([1]),{name:'internal.json',type:'application/x-sheet-table+json'});

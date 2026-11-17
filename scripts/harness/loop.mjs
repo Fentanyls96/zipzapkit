@@ -10,7 +10,6 @@
 // Production is deployed only by `release`, and only when the owner has confirmed that release in words.
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -124,20 +123,23 @@ else if (command === 'auto') {
   const archive = join(runsDir, 'released-assets'), kept = existsSync(archive) ? readdirSync(archive).sort().slice(-2) : []; let carried = 0;
   for (const release of kept) for (const name of readdirSync(join(archive, release))) { const target = join(site, '_astro', name); if (!existsSync(target)) { cpSync(join(archive, release, name), target); carried++; } }
   console.log(`Carrying ${carried} script and style files from the last ${kept.length} release(s).`);
+  // A plain-text stamp tells which build an edge node is serving. Pages cannot be compared byte for byte, because
+  // the host rewrites e-mail addresses in HTML on the way out.
+  writeFileSync(join(site, 'build.txt'), head + '\n');
   const deploy = sh('npx', ['--yes', 'wrangler@4.162.0', 'pages', 'deploy', 'site', '--project-name', 'zipzap', '--branch', 'main', '--commit-dirty=true'], { cwd: folder, stdio: ['ignore', 'inherit', 'inherit'] });
   rmSync(folder, { recursive: true, force: true }); if (deploy.status !== 0) process.exit(deploy.status ?? 1);
   // Archive this release's own files for the next two releases, and drop older archives.
   const mine = join(archive, `${stamp()}-${head.slice(0, 7)}`); mkdirSync(mine, { recursive: true }); cpSync('dist/_astro', mine, { recursive: true });
   for (const old of readdirSync(archive).sort().slice(0, -2)) rmSync(join(archive, old), { recursive: true, force: true });
-  // Wait until the live home page is this build on eight requests in a row, so checks are not run against a mix.
-  const want = createHash('sha256').update(readFileSync('dist/index.html')).digest('hex'), url = (process.env.RELEASE_URL ?? 'https://zipzapkit.com') + '/';
+  // Wait until the live site reports this build on eight requests in a row, so checks are not run against a mix.
+  const url = (process.env.RELEASE_URL ?? 'https://zipzapkit.com') + '/build.txt';
   let streak = 0; const started = Date.now();
   while (streak < 8 && Date.now() - started < 300_000) {
-    const body = await fetch(`${url}?release=${Date.now()}`, { cache: 'no-store' }).then(response => response.arrayBuffer(), () => new ArrayBuffer(0));
-    streak = createHash('sha256').update(new Uint8Array(body)).digest('hex') === want ? streak + 1 : 0;
+    const body = await fetch(`${url}?release=${Date.now()}`, { cache: 'no-store' }).then(response => response.text(), () => '');
+    streak = body.trim() === head ? streak + 1 : 0;
     if (streak < 8) await new Promise(done => setTimeout(done, 3000));
   }
   git('tag', '-f', `production-${new Date().toISOString().slice(0, 10)}-${head.slice(0, 7)}`);
-  console.log(streak >= 8 ? `Released ${head.slice(0, 7)}: the live home page is this build on 8 requests in a row (${Math.round((Date.now() - started) / 1000)} s).` : 'Deployed, but the live site had not fully switched after 5 minutes. Check before testing.');
+  console.log(streak >= 8 ? `Released ${head.slice(0, 7)}: the live site reports this build on 8 requests in a row (${Math.round((Date.now() - started) / 1000)} s).` : 'Deployed, but the live site had not fully switched after 5 minutes. Check before testing.');
   process.exit(streak >= 8 ? 0 : 2);
 } else { console.log('Commands: status | brief <id> | run <id> | auto | accept <id> | preview | release --owner-confirmed'); process.exit(command ? 1 : 0); }

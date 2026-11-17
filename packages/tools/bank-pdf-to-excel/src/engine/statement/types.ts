@@ -9,7 +9,7 @@ export interface TextPage { width: number; height: number; items: TextItem[] }
 export interface Cell extends TextItem {}
 export interface Line { y: number; h: number; cells: Cell[]; text: string }
 /** PDF coordinates, origin at bottom left. Ranges partition a page horizontally. */
-export interface Column { role: ColumnRole; xMin: number; xMax: number; rightEdge: number; source: 'header' | 'inferred' | 'manual' }
+export interface Column { role: ColumnRole; xMin: number; xMax: number; rightEdge: number; leftEdge?: number; source: 'header' | 'inferred' | 'manual' }
 export interface PageGeometry extends TextPage { page: number; columns: Column[] }
 export type CheckStatus = 'ok' | 'mismatch' | 'inferred' | 'unchecked';
 export interface StatementRow {

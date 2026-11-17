@@ -1,11 +1,14 @@
 import { isMoney, parseMoney, detectDecimal } from './amounts.js';
 import { detectDateOrder, isDate, resolveDates } from './dates.js';
 import { boundaryBalance, sectionSign } from './labels.js';
-import { findRegions, outsideAmountLine, type Region } from './regions.js';
+import { findRegions, moneyLanes, outsideAmountLine, type Region } from './regions.js';
 import { detectAccountKind } from './account.js';
 import type { Cell, Column, ColumnRole, DateOrder, Line, StatementTable } from './types.js';
 
 type AccountKind = StatementTable['accountKind'];
+// ISO 4217 codes, including fund/metal units. A three-letter transaction type
+// such as POS is still narrative text, even when it is constant.
+const currencies=new Set(('AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UYW UZS VED VES VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XCG XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWG').split(' '));
 function dateHeaderRole(text:string,accountKind:AccountKind):'date'|'secondaryDate'|undefined {
   const words=text.toLowerCase().replace(/[^a-z]+/g,' ');
   if(/\b(?:value|val|interest)\b/.test(words))return 'secondaryDate';
@@ -16,6 +19,11 @@ function dateHeaderRole(text:string,accountKind:AccountKind):'date'|'secondaryDa
 
 /** Header tokens refine existing data columns; they never establish a table. */
 function namedRole(text:string,accountKind:AccountKind):ColumnRole|undefined {
+  if(/记账日期|交易日期/.test(text))return 'date';
+  if(/交易摘要|摘要|对手信息/.test(text))return 'description';
+  if(/联机余额|余额/.test(text))return 'balance';
+  if(/交易金额/.test(text))return 'amount';
+  if(/货币|币种/.test(text))return 'ignore';
   const words=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z]+/g,' ').trim();
   if(/\b(?:date|dt)\b/.test(words))return dateHeaderRole(words,accountKind) ?? 'date';
   if(/\b(reference|ref)\b/.test(words))return 'reference';
@@ -23,7 +31,8 @@ function namedRole(text:string,accountKind:AccountKind):ColumnRole|undefined {
   if(/\b(withdrawals?|debits?|payments?|cheques?)\b|\b(paid|money) out\b/.test(words))return 'debit';
   if(/\b(deposits?|depots?|credits?)\b|\b(paid|money) in\b/.test(words))return 'credit';
   if(/\bamount\b/.test(words))return 'amount';
-  if(/\b(description|text|details|particulars|narrative|transaction)\b/.test(words))return 'description';
+  if(/\bcurrency\b/.test(words))return 'ignore';
+  if(/\b(description|summary|counterparty|text|details|particulars|narrative|transaction)\b/.test(words))return 'description';
   return undefined;
 }
 export function headerRoles(line:Line,accountKind:AccountKind='unknown'):{role:ColumnRole;cell:Cell}[] {
@@ -69,7 +78,7 @@ export function rightEdgeClusters(cells:readonly Cell[]):{edge:number;cells:Cell
   }
   return result;
 }
-interface Anchor {role:ColumnRole;cells:Cell[];x:number;edge:number}
+interface Anchor {role:ColumnRole;cells:Cell[];x:number;edge:number;leftEdge?:number}
 function leftClusters(cells:readonly Cell[]):Cell[][] {
   const result:Cell[][]=[];
   for(const cell of cells.slice().sort((a,b)=>a.x-b.x)) {
@@ -100,15 +109,15 @@ export function regionHeaders(lines:readonly Line[],region:Region,columns:readon
       const col=columnFor(c,columns);
       return col && c.x>=col.xMin-line.h && c.x+c.w<=col.xMax+line.h && c.w<=col.xMax-col.xMin;
     });
-    while(start>0 && end-start<3 && lines[start-1]!.y-lines[start]!.y<=lines[start]!.h*2 && fragment(lines[start-1]!))start--;
-    while(end<lines.length && end-start<3 && lines[end-1]!.y-lines[end]!.y<=lines[end]!.h*2 && fragment(lines[end]!))end++;
+    while(start>0 && end-start<6 && lines[start-1]!.y-lines[start]!.y<=lines[start]!.h*2 && fragment(lines[start-1]!))start--;
+    while(end<lines.length && end-start<6 && lines[end-1]!.y-lines[end]!.y<=lines[end]!.h*2 && fragment(lines[end]!))end++;
     headers.push({start,end,line:combineHeaders(lines.slice(start,end),columns)});
   }
   return headers;
 }
 export interface RegionColumns {columns:Column[];headers:Header[];directionConfirmed:boolean}
 /** Data provides dates, reference strings, text and money lanes before headers. */
-export function columnsFromRegion(lines:readonly Line[],region:Region,width:number,requestedDateOrder:DateOrder='auto',periodText=lines.map(l=>l.text).join('\n'),accountKind:AccountKind=detectAccountKind(lines).accountKind):RegionColumns {
+export function columnsFromRegion(lines:readonly Line[],region:Region,width:number,requestedDateOrder:DateOrder='auto',periodText=lines.map(l=>l.text).join('\n'),accountKind:AccountKind=detectAccountKind(lines).accountKind,namedHeaders?:Header[]):RegionColumns {
   const body=lines.slice(region.start,region.end).filter(l=>!outsideAmountLine(l,region.rightEdges) && !boundaryBalance(l,detectDecimal(l.cells.map(c=>c.str))) && !/^totals?\b/i.test(l.text) && !(l.cells.length>1 && l.cells[0]!.x<=region.candidates[0]!.date.x+l.h && l.cells.every(c=>!isDate(c.str)&&!isMoney(c.str))));
   const dated=region.candidates.map(c=>lines[c.start]!);
   const dateCells=dated.flatMap((l,index)=>{
@@ -116,12 +125,13 @@ export function columnsFromRegion(lines:readonly Line[],region:Region,width:numb
   });
   const dateGroups=leftClusters(dateCells);
   const dateRight=Math.max(...dateCells.map(c=>c.x+c.w));
-  const money=rightEdgeClusters(body.flatMap(l=>l.cells.filter(c=>c.x>dateRight && isMoney(c.str))));
+  const money=moneyLanes(body.flatMap(l=>l.cells.filter(c=>c.x>dateRight && isMoney(c.str))));
   if(!money.length)return {columns:[],headers:[],directionConfirmed:false};
   const moneyLeft=Math.min(...money.flatMap(m=>m.cells.map(c=>c.x)));
-  const texts=leftClusters(body.flatMap(l=>l.cells.filter(c=>c.x>dateGroups[0]![0]!.x+dateGroups[0]![0]!.w && c.x+c.w<=moneyLeft && !isMoney(c.str) && !dateCells.includes(c))));
+  const lastMoneyRight=Math.max(...money.flatMap(m=>m.cells.map(c=>c.x+c.w)));
+  const texts=leftClusters(body.flatMap(l=>l.cells.filter(c=>c.x>dateGroups[0]![0]!.x+dateGroups[0]![0]!.w && (c.x+c.w<=moneyLeft || c.x>=lastMoneyRight && dated.includes(l)) && !isMoney(c.str) && !dateCells.includes(c))));
   const anchors:Anchor[]=dateGroups.map((cells,i)=>({role:i ? 'secondaryDate' : 'date',cells,x:Math.min(...cells.map(c=>c.x)),edge:Math.max(...cells.map(c=>c.x+c.w))}));
-  for(const cells of texts)anchors.push({role:cells.every(c=>/^\d{4,}$/.test(c.str.trim())) ? 'reference' : 'description',cells,x:Math.min(...cells.map(c=>c.x)),edge:Math.max(...cells.map(c=>c.x+c.w))});
+  for(const cells of texts)anchors.push({role:cells.every(c=>c.str.trim()===cells[0]!.str.trim() && currencies.has(c.str.trim())) ? 'ignore' : cells.every(c=>/^\d{4,}$/.test(c.str.trim())) ? 'reference' : 'description',cells,x:Math.min(...cells.map(c=>c.x)),edge:Math.max(...cells.map(c=>c.x+c.w))});
   const decimal=detectDecimal(money.flatMap(m=>m.cells.map(c=>c.str)));
   const lanes=new Map(money.flatMap((m,i)=>m.cells.map(c=>[c,i] as const)));
   const lane=(cell:Cell)=>lanes.get(cell)!;
@@ -131,9 +141,10 @@ export function columnsFromRegion(lines:readonly Line[],region:Region,width:numb
   const exclusive=entries.every(cells=>cells.filter(c=>lane(c)!==last).length<=1);
   // Try both display orders. Signed movements, unsigned magnitudes, and the
   // two orientations of exclusive lanes are independent arithmetic evidence.
-  let proofs=0,comparisons=0,normal=0,swapped=0;
+  let proofs=0,comparisons=0,normal=0,swapped=0,consistentSigned=false;
   for(const reverse of [false,true]) {
     let previous:number|undefined,net=0,magnitude=0,directional=0;
+    let signedProofs=0,transitions=0;
     for(const cells of reverse ? entries.slice().reverse() : entries) {
       for(const cell of cells.filter(c=>lane(c)!==last)) {
         const amount=parseMoney(cell.str,decimal)?.value;
@@ -146,6 +157,7 @@ export function columnsFromRegion(lines:readonly Line[],region:Region,width:numb
       if(value!==undefined) {
         if(previous!==undefined) {
           const delta=value-previous;
+          transitions++;if(delta===net)signedProofs++;
           comparisons++;
           if(delta===directional)normal++;
           if(delta===-directional)swapped++;
@@ -154,18 +166,20 @@ export function columnsFromRegion(lines:readonly Line[],region:Region,width:numb
         previous=value;net=0;magnitude=0;directional=0;
       }
     }
+    consistentSigned ||= transitions>0 && signedProofs===transitions;
   }
   // A lone co-occurring pair cannot yet prove a running balance. Preserve that
   // geometry provisionally; arithmetic checks still expose insufficient proof.
   const hasBalance=money.length>1 && coexists && (proofs>0 || comparisons===0);
   const movements=money.length-(hasBalance ? 1 : 0);
+  const signedWins=hasBalance && movements===1 && consistentSigned && money[0]!.cells.some(c=>(parseMoney(c.str,decimal)?.value ?? 0)<0) && money[0]!.cells.some(c=>(parseMoney(c.str,decimal)?.value ?? -1)>=0);
   let directionConfirmed=movements===1;
   const debitLane=hasBalance && swapped>normal ? 1 : 0;
   if(movements===2 && hasBalance)directionConfirmed=normal!==swapped;
-  money.forEach((m,i)=>anchors.push({role:hasBalance && i===last ? 'balance' : movements===1 ? 'amount' : i===debitLane ? 'debit' : 'credit',cells:m.cells,x:Math.min(...m.cells.map(c=>c.x)),edge:m.edge}));
+  money.forEach((m,i)=>anchors.push({role:hasBalance && i===last ? 'balance' : movements===1 ? 'amount' : i===debitLane ? 'debit' : 'credit',cells:m.cells,x:Math.min(...m.cells.map(c=>c.x)),edge:m.edge,...m.alignment==='left' ? {leftEdge:m.left} : {}}));
   anchors.sort((a,b)=>a.x-b.x);
-  const columns:Column[]=anchors.map((a,i)=>({role:a.role,xMin:i===0 ? 0 : (anchors[i-1]!.edge+a.x)/2,xMax:i===anchors.length-1 ? width : (a.edge+anchors[i+1]!.x)/2,rightEdge:a.edge,source:'inferred'}));
-  const headers=regionHeaders(lines,region,columns);
+  const columns:Column[]=anchors.map((a,i)=>({role:a.role,xMin:i===0 ? 0 : (anchors[i-1]!.edge+a.x)/2,xMax:i===anchors.length-1 ? width : (a.edge+anchors[i+1]!.x)/2,rightEdge:a.edge,...a.leftEdge!==undefined ? {leftEdge:a.leftEdge} : {},source:'inferred'}));
+  const headers=namedHeaders ?? regionHeaders(lines,region,columns);
   for(const header of headers)for(const cell of header.line.cells) {
     const role=namedRole(cell.str,accountKind);
     const numeric=columns.filter(c=>moneyRoles.includes(c.role));
@@ -173,6 +187,7 @@ export function columnsFromRegion(lines:readonly Line[],region:Region,width:numb
     if(!col || !role || moneyRoles.includes(role) && Math.abs(cell.x+cell.w-col.rightEdge)>Math.max(cell.h*2,cell.w*.6))continue;
     // Text stays text unless a reference is named.
     if(moneyRoles.includes(col.role) && moneyRoles.includes(role)) {
+      if(signedWins && col.role==='amount')continue;
       if(col.role==='balance' && role!=='balance')continue;
       if(role==='balance' && col.role!=='balance')continue;
       if(movements===2 && (role==='debit'||role==='credit')) {
@@ -217,7 +232,8 @@ export function columnFor(cell: Cell, columns: readonly Column[]): Column | unde
   const numeric = columns.filter(c => moneyRoles.includes(c.role));
   const firstNumeric = numeric[0];
   if (isMoney(cell.str) && firstNumeric && cell.x+cell.w/2 >= firstNumeric.xMin) {
-    return numeric.reduce((a,b) => Math.abs(cell.x+cell.w-a.rightEdge) <= Math.abs(cell.x+cell.w-b.rightEdge) ? a : b);
+    const distance=(c:Column)=>c.leftEdge===undefined ? Math.abs(cell.x+cell.w-c.rightEdge) : Math.abs(cell.x-c.leftEdge);
+    return numeric.reduce((a,b) => distance(a)<=distance(b) ? a : b);
   }
   const center = cell.x+cell.w/2;
   return columns.find(c => center >= c.xMin && center < c.xMax);

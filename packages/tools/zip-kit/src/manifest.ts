@@ -152,10 +152,10 @@ export const manifest: ToolManifest = {
           "title": "Unzip files",
           "h1": "Unzip files.",
           "tagline": "Look inside. Take what you need.",
-          "description": "List ZIP entries and their packed and expanded sizes. Download one file, a selection or every file after archive safety checks.",
+          "description": "List ZIP entries and their packed and expanded sizes. Download one file, a selection or every safe file. Unsafe entries are skipped and counted; size and compression limits still stop the archive.",
           "steps": [
             "Open a standard ZIP archive.",
-            "Review its file names and sizes.",
+            "Review safe file names, sizes and any skipped entry count.",
             "Download one, some or all files."
           ],
           "faq": [
@@ -176,7 +176,7 @@ export const manifest: ToolManifest = {
       "h1": "Zip your files.",
       "tagline": "Pack files together. Look inside a ZIP.",
       "description": "Create ZIP archives or inspect and extract their files on your device. Choose compression, keep folder paths and download selected entries.",
-      "answer": "This tool creates standard ZIP archives and lists or extracts their files on your device without uploads. Keep folder names or choose compression when packing. Extraction checks file paths, expanded sizes and compression ratios before opening entries. Locked archives, ZIP64 and other archive formats are not supported.",
+      "answer": "Create ZIP archives or extract selected files on your device without uploads. Choose compression and keep folders when packing. Unzipping skips unsafe paths, symbolic links and later duplicate names, and shows the skipped count. Expanded size and compression limits reject the whole archive. Locked archives, ZIP64 and other formats are not supported.",
       "featureList": [
         "All features free",
         "No file uploads"
@@ -193,7 +193,7 @@ export const manifest: ToolManifest = {
         },
         {
           "q": "Why was my ZIP stopped?",
-          "a": "Unsafe paths, more than 2 GB expanded data or an entry over 200:1 are rejected. Recreate or split the archive in another app."
+          "a": "More than 2 GB expanded data or an entry over 200:1 stops the whole archive; recreate or split it in another app. Unsafe entries are skipped and counted so you can download the safe files."
         },
         {
           "q": "Can I keep folders?",
@@ -267,8 +267,10 @@ export const manifest: ToolManifest = {
         "entries": "Files inside",
         "select": "Select {name}",
         "folder": "Folder",
-        "empty": "This ZIP has no files.",
-        "helpText": "Only ZIP is supported. Unsafe paths, locked entries, more than 2 GB expanded data or an entry over 200:1 stop extraction."
+        "empty": "This ZIP has no safe files.",
+        "skippedEntries": "Skipped {n} unsafe entries. Only safe files are available to download.",
+        "skippedEntriesOne": "Skipped {n} unsafe entry. Only safe files are available to download.",
+        "helpText": "Only ZIP is supported. Unsafe paths, symbolic links and later duplicate names are skipped and counted. Locked entries, more than 2 GB expanded data or an entry over 200:1 stop the archive."
       },
       "sampleLabels": {},
       "featureLabels": {},
@@ -312,7 +314,7 @@ manifest.content.en.ui.legacyDoc='Legacy .doc is not supported. Save it as .docx
 manifest.dependencies.push({name:'@fontsource-variable/bricolage-grotesque',spdx:'OFL-1.1',url:'https://fontsource.org/fonts/bricolage-grotesque',use:'font'});
 
 // Landing pages: each action page carries its own answer and questions (reviewer audit, 2026-11-17).
-for (const [id, page] of Object.entries({"zip-files": {"answer": "ZIP files packs the files you choose into one standard ZIP archive on this device, without uploading them. Choose a compression level, and keep folder names from a dropped folder or flatten everything into one level. Repeated names are kept with numbers added. The archive opens with the built-in tools on Windows, macOS and Linux.", "faq": [{"q": "Can I zip a whole folder?", "a": "Drop the folder onto the page. Leave Keep folders on to store the same paths inside the ZIP."}, {"q": "Which compression should I choose?", "a": "Stronger compression takes longer and helps most with text and documents. Photos, video and existing archives barely shrink at any level."}]}, "unzip-files": {"answer": "Unzip files lists what is inside a ZIP archive and extracts the entries you pick, on this device and without uploads. See each entry's packed and expanded size, then download one file, a selection or everything. File paths, expanded sizes and compression ratios are checked before anything is opened. Locked archives and ZIP64 are not supported.", "faq": [{"q": "Can I take out only one file?", "a": "Yes. Tick the entries you want and download those; the rest of the archive is left alone."}, {"q": "Why are archives checked before extraction?", "a": "Unsafe paths and extreme compression ratios are signs of a harmful archive. The check runs before any entry is opened."}]}} as Record<string,{answer?:string;steps?:string[];faq:{q:string;a:string}[]}>)) {
+for (const [id, page] of Object.entries({"zip-files": {"answer": "ZIP files packs the files you choose into one standard ZIP archive on this device, without uploading them. Choose a compression level, and keep folder names from a dropped folder or flatten everything into one level. Repeated names are kept with numbers added. The archive opens with the built-in tools on Windows, macOS and Linux.", "faq": [{"q": "Can I zip a whole folder?", "a": "Drop the folder onto the page. Leave Keep folders on to store the same paths inside the ZIP."}, {"q": "Which compression should I choose?", "a": "Stronger compression takes longer and helps most with text and documents. Photos, video and existing archives barely shrink at any level."}]}, "unzip-files": {"answer": "Unzip files lists ZIP contents and extracts selected files on this device without uploads. Review packed and expanded sizes, then download safe files. Unsafe paths, symbolic links and later duplicate names are skipped and counted. Expanded size and compression limits still reject the whole archive before extraction. Locked archives and ZIP64 are not supported.", "faq": [{"q": "Can I take out only one file?", "a": "Yes. Tick the entries you want and download those; the rest of the archive is left alone."}, {"q": "Why are archives checked before extraction?", "a": "Unsafe paths, symbolic links and later duplicate names are skipped and counted, leaving safe files available to download. More than 2 GB expanded data or an entry over 200:1 rejects the whole archive before extraction."}]}} as Record<string,{answer?:string;steps?:string[];faq:{q:string;a:string}[]}>)) {
   const content = manifest.presets.find(preset => preset.id === id)!.content.en!;
   if (page.answer) content.answer = page.answer;
   if (page.steps) content.steps = page.steps;

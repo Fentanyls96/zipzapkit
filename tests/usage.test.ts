@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createUsage, pageUsageContext, usageAction, usageEvents } from '../apps/web/src/usage';
 import { manifest as pdfManifest } from '../packages/tools/pdf-kit/src/manifest';
+import { manifest as statementManifest } from '../packages/tools/bank-pdf-to-excel/src/manifest';
+import { manifest as imageManifest } from '../packages/tools/image-convert/src/manifest';
 
 const manifest = { id: 'pdf-kit', actions: [{ id: 'merge' }, { id: 'text' }] };
 const beacon = vi.fn();
@@ -34,6 +36,27 @@ it('uses the latest selected action and the phone breakpoint, with dev as the mi
   usage.track('intake'); action = 'text'; usage.download();
   expect(JSON.parse(beacon.mock.calls[0]![1])).toMatchObject({ a: 'merge', m: 'phone', b: 'dev' });
   expect(JSON.parse(beacon.mock.calls[1]![1])).toMatchObject({ a: 'text' });
+});
+
+it.each([
+  { manifest: statementManifest, action: 'statement', slug: 'bank-pdf-to-excel', filename: 'cedar-private-7b4f2.pdf' },
+  { manifest: statementManifest, action: 'statement', slug: 'guides', filename: 'cedar-private-7b4f2.pdf' },
+  { manifest: imageManifest, action: 'remove-details', slug: 'remove-photo-location', filename: 'cedar-private-8f2d4.jpg' },
+])('keeps public catalog values independent of file metadata on $slug', ({ manifest, action, slug, filename }) => {
+  vi.stubGlobal('location', { hostname: 'tools.example', pathname: `/${slug}/` });
+  const usage = createUsage({ manifest, action });
+  usage.page();
+  usage.track('intake', { action, filename, bytes: 907891 });
+  usage.track('operation_success', { action, filename, bytes: 907891 });
+  usage.download();
+  expect(beacon.mock.calls.map(([url, body]) => [url, JSON.parse(body)])).toEqual(
+    ['page_view', 'intake', 'operation_success', 'download'].map(e => ['/t', {
+      e, t: manifest.id, a: action, p: slug, r: 'search.example', m: 'computer', b: 'abcdef0123456789',
+    }]),
+  );
+  const sent = JSON.stringify(beacon.mock.calls);
+  expect(sent).not.toContain(filename.replace(/\.[^.]+$/, ''));
+  expect(sent).not.toContain('907891');
 });
 
 it.each(['', 'https://tools.example/other', 'not a URL', 'file:///secret', 'https://198.51.100.1/secret'])('omits non-external-site referrer %s', referrer => {

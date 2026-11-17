@@ -16,6 +16,8 @@ const [command, ...rest] = process.argv.slice(2);
 const flag = (name, fallback) => rest.includes(name) ? rest[rest.indexOf(name) + 1] : fallback;
 const sh = (program, args, options = {}) => spawnSync(program, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options });
 const git = (...args) => { const run = sh('git', args); if (run.status !== 0) throw new Error(`git ${args.join(' ')}: ${run.stderr.trim()}`); return run.stdout.trim(); };
+// A second working copy can run its own task at the same time: set HARNESS_BRANCH to the branch that copy is on.
+const home = process.env.HARNESS_BRANCH ?? 'main';
 const runsDir = 'harness/runs', statePath = join(runsDir, 'state.json');
 const backlog = () => JSON.parse(readFileSync('harness/backlog.json', 'utf8'));
 const state = () => existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {};
@@ -52,7 +54,7 @@ function verify(base, out) {
 async function run(id) {
   const item = task(id), rounds = Number(flag('--rounds', 3)), executor = flag('--executor', 'codex'), branch = `harness/${id}`;
   if (git('status', '--porcelain')) throw new Error('Working tree is not clean. Commit or stash first.');
-  if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'main') throw new Error('Start from main.');
+  if (git('rev-parse', '--abbrev-ref', 'HEAD') !== home) throw new Error(`Start from ${home}.`);
   let base = git('rev-parse', 'HEAD'); const dir = join(runsDir, `${id}-${stamp()}`); mkdirSync(dir, { recursive: true });
   if (sh('git', ['rev-parse', '--verify', branch]).status === 0) throw new Error(`Branch ${branch} exists. Accept it, or delete it to start over.`);
   git('switch', '-c', branch);
@@ -78,7 +80,7 @@ async function run(id) {
       feedback = failed.map(gate => `### ${gate.gate}\n\`\`\`\n${gate.output ?? ''}\n\`\`\``).join('\n\n');
       record.status = round === rounds ? 'blocked' : 'running'; save();
     }
-  } finally { record.finishedAt = new Date().toISOString(); if (record.status === 'running') record.status = 'blocked'; save(); git('switch', '-q', 'main'); }
+  } finally { record.finishedAt = new Date().toISOString(); if (record.status === 'running') record.status = 'blocked'; save(); git('switch', '-q', home); }
   console.log(`\n[${id}] ${record.status.toUpperCase()} after ${record.rounds.length} round(s). Branch ${branch}. Logs: ${dir}`);
   return record;
 }

@@ -51,6 +51,30 @@ async function picturePdf({ downloads }) {
 }
 
 export const cases = [
+  // Guides run the same embedded workspaces and assert the downloaded content.
+  { id: 'guide-bank-statement', slug: 'guides/bank-statement-pdf-to-excel', files: ['packages/tools/bank-pdf-to-excel/fixtures/open-benchmark/bsb-001/bsb-001-statement.pdf'], before: page => page.getByTestId('export-format').selectOption('csv'), check: ({ downloads, text }) => {
+    assert.match(text, /Balances add up/);
+    const rows = csvDownload(downloads);
+    assert.deepEqual(rows[0], ['Date', 'Description', 'Debit', 'Credit', 'Balance', 'Source page', 'Check']);
+    assert.equal(rows.length, 13, 'all twelve independently authored benchmark transactions are exported');
+    assert.equal(rows[1][0], '2025-01-01');
+    assert.ok(rows[1].includes('1902.69'), 'first amount agrees with the source statement');
+  } },
+  { id: 'guide-merge-pdf', slug: 'guides/merge-pdf-without-uploading', files: [pdf('mixed.pdf'), pdf('pixel.png')], check: async ({ downloads }) => {
+    await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
+      assert.equal(document.numPages, 5);
+      for (let i = 1; i <= 4; i++) {
+        const page = await document.getPage(i);
+        assert.equal((await page.getTextContent()).items.filter(item => 'str' in item).map(item => item.str).join(' '), fixturePages[i - 1]);
+      }
+      const picture = await document.getPage(5);
+      await hasPicture(picture);
+      near([...(await renderedPage(picture, 8)).data.subarray(0, 4)], red);
+    });
+  } },
+  { id: 'guide-merge-csv', slug: 'guides/merge-csv-files-different-columns', files: [csv('orders.csv', 'id,name,amount\n001,Tea,12\n'), csv('extra.csv', 'amount;id\n3;002\n')], check: ({ downloads }) => {
+    assert.deepEqual(csvDownload(downloads), [['id', 'name', 'amount'], ['001', 'Tea', '12'], ['002', '', '3']]);
+  } },
   { id: 'text-to-markdown', slug: 'text-to-markdown', files: [inline('settings.json', '{\r\n  "name": "Field notes",\r\n  "ticks": "```"\r\n}\r\n', 'application/json')], check: ({ downloads }) => {
     assert.equal(textOf(named(downloads, /^settings\.md$/)), '````json\n{\n  "name": "Field notes",\n  "ticks": "```"\n}\n````\n');
   } },

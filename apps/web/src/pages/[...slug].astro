@@ -9,12 +9,15 @@ import { site } from '../site.config';
 import { alternateLinks, localizedToolPath, processingRows, relatedTools, toolGraph } from '../discovery';
 import { paymentConfig } from '../license-browser';
 import { skus } from '@repo/gateway/skus';
+import { guides } from '../guides/en';
+import { guidePath } from '../guides/discovery';
 export function getStaticPaths() { return toolRoutes.map(route => ({ params: { slug: route.slug }, props: route })); }
 type Props = (typeof toolRoutes)[number];
 const { manifest, locale, preset } = Astro.props;
 const content = resolveContent(manifest, locale, preset);
 const jsonld = toolGraph(Astro.props, content, site, { configured: paymentConfig !== null, skus });
 const next = relatedTools(manifest, toolCatalog.map(entry => entry.manifest));
+const reading = guides.filter(guide => guide.tool === Astro.props.slug || guide.related.includes(Astro.props.slug));
 // A tool may show what goes in and what comes out before any file is dropped. The text lives in its manifest.
 const example = content.ui['example.before'] && content.ui['example.after'] ? { before: content.ui['example.before'], rows: content.ui['example.after'].split('\n').map(line => line.split('|')), note: content.ui['example.note'] } : undefined;
 ---
@@ -30,6 +33,7 @@ const example = content.ui['example.before'] && content.ui['example.after'] ? { 
     </div></section>}
   <section class="below-section"><h2>{m.steps}</h2><ol class="steps">{content.steps.map(step => <li>{step}</li>)}</ol></section>
   <section class="below-section faq"><h2>{m.faq}</h2>{content.faq.map((item,index) => <details><summary data-testid={`faq-${index}`}>{item.q}</summary><p>{item.a}</p></details>)}</section>
+  {reading.length > 0 && <section class="below-section"><h2>{m.guides}</h2><ul>{reading.map(guide => <li><a href={`/${guidePath(guide)}/`}>{guide.title}</a></li>)}</ul></section>}
   <section class="below-section details"><h2>{m.details}</h2><p class="answer" data-answer>{content.answer}</p><div class="table-wrap"><table class="processing-table"><thead><tr><th scope="col">{d.fact}</th><th scope="col">{d.thisTool}</th><th scope="col">{d.uploadConverters}</th></tr></thead><tbody>{processingRows(manifest).map(row => <tr><th scope="row">{row.label}</th><td>{row.local}</td><td>{row.remote}</td></tr>)}</tbody></table></div></section>
   {manifest.benchmarks.length > 0 && <section class="below-section"><h2>{m.benchmarks}</h2><div class="table-wrap"><table><thead><tr>{m.benchmarkHeaders.map(label => <th scope="col">{label}</th>)}</tr></thead><tbody>{manifest.benchmarks.map(row => <tr><td>{row.label}</td><td>{row.inputBytes}</td><td>{row.medianMs}</td><td>{row.runs}</td><td>{row.device}</td><td>{row.measuredAt}</td></tr>)}</tbody></table></div></section>}
   {next.length > 0 && <section class="below-section next-tools"><h2>{d.next}</h2><ul>{next.map(tool => <li><a class="tool-card" href={localizedToolPath(tool, locale)}><h3>{resolveContent(tool, locale).title}</h3><p>{resolveContent(tool, locale).description}</p></a></li>)}</ul></section>}

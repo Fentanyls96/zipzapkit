@@ -2,12 +2,16 @@ import { toolRoutes } from '../catalog';
 import { site } from '../site.config';
 import { legalPages } from '../messages/legal/en';
 import { assertLastModifiedDates, gitLastModified } from '../build/git-lastmod';
+import { guides } from '../guides/en';
+import { guidePath, guideSource } from '../guides/discovery';
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 export function GET() {
   const pages = [
     { path: '', source: 'apps/web/src/pages/index.astro' },
     { path: 'about/', source: 'apps/web/src/pages/about.astro' },
+    { path: 'guides/', source: guideSource },
+    ...guides.map(guide => ({ path: `${guidePath(guide)}/`, source: guideSource })),
     ...toolRoutes.map(route => ({ path: `${route.slug}/`, source: `packages/tools/${route.manifest.id}/` })),
     ...Object.values(legalPages).map(page => ({ path: `${page.slug}/`, source: `apps/web/src/pages/${page.slug}.astro` })),
   ];

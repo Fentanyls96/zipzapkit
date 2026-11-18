@@ -16,3 +16,9 @@ packages/tools/bank-pdf-to-excel/fixtures/real/
 # Verification loop: run logs and reports
 harness/runs/
 tests/zz-holdout-*
+
+# Files dropped in the repo root by hand are never committed
+/*.zip
+/*.pdf
+/*.xlsx
+/*.csv

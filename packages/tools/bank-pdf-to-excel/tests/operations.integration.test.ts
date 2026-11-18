@@ -27,7 +27,9 @@ const openCases=[
 ].map(sample=>({...sample,pdf:new URL(`open-benchmark/${sample.id}/${sample.id}-statement.pdf`,root)}));
 // Layout samples are checked row by row in tests/task-statement-*.test.ts and export.test.ts.
 const layoutCases=[{pdf:new URL('layouts/cn-signed-bilingual/statement.pdf',root)},
-  {pdf:new URL('layouts/two-accounts/statement.pdf',root)}];
+  {pdf:new URL('layouts/two-accounts/statement.pdf',root)},
+  // Password-protected copies of generated/signed.pdf, checked in tests/task-statement-password.test.ts.
+  ...['aes256','aes128','owner-only'].map(name=>({pdf:new URL(`layouts/locked/${name}.pdf`,root)}))];
 const covered = [...fixtures,...openCases,...layoutCases].map(fixture => fixture.pdf.href).sort();
 it('covers every fixture PDF, including the sample', () => {
   expect(covered).toEqual(discovered);

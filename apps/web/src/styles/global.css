@@ -99,6 +99,14 @@ main { max-width: 1072px; padding-inline: 16px; margin: auto; }
 .statement-controls select { padding-inline: 8px; font-size: .875rem; }
 .workspace-help { display: grid; gap: 16px; padding: 16px; background: var(--mist); border: 1px solid var(--line); border-radius: 16px; font-size: .875rem; }
 .workspace-help select { display: block; }
+.password-form { grid-template-columns: minmax(0, 340px) auto; justify-content: start; align-items: end; gap: 12px 12px; padding: 20px; }
+.password-form p { grid-column: 1 / -1; margin: 0; }
+.password-form p[role=status] { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.password-form p:last-child { color: var(--ink-soft); }
+.password-form label { display: grid; gap: 6px; font-weight: 600; }
+.password-form input { width: 100%; min-height: 48px; }
+.password-form button { min-height: 48px; padding-inline: 24px; }
+@media (max-width: 560px) { .password-form { grid-template-columns: 1fr; } }
 .help-button { width: 44px; flex: none; }
 .help-button[aria-expanded=true] { background: var(--zap-wash); border-color: var(--zap); }
 .check-counts, .printed-balances { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 0; }

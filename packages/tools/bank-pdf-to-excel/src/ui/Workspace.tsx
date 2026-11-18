@@ -119,7 +119,7 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
     <div className="workspace-sheet">
     {running && <div role="status" aria-live="polite" data-testid="progress"><p>{ui.progress} {progress?.done ?? 0}{progress?.total ? ` / ${progress.total}` : ''}</p><progress aria-label={ui.progress} value={progress?.done ?? 0} max={progress?.total ?? 1} /></div>}
     {error && <p role="alert" data-testid="engine-error">{error}</p>}
-    {passwordProblem && <form className="workspace-help" data-testid="password-form" onSubmit={event=>{
+    {passwordProblem && <form className="workspace-help password-form" data-testid="password-form" onSubmit={event=>{
       event.preventDefault();if(running || !password)return;
       filePassword.current=password;setPassword('');void parse();
     }}>

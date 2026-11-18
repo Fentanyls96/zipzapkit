@@ -159,6 +159,21 @@
         "No rule is keyed on a file name, bank name or fixture path.",
         "Engine code still has no DOM use and no new dependency."
       ]
+    },
+    {
+      "id": "statement-followups",
+      "priority": 0,
+      "status": "ready",
+      "title": "Statements: watermark text in descriptions, totals check for signed layouts, account names on multi-account statements",
+      "why": "Three faults remain on the open benchmark statements. (1) A page watermark ('SYNTHETIC BENCHMARK DOCUMENT') ends up inside descriptions on bsb-002, bsb-003 and bsb-005; a real bank watermark ('COPY', 'DUPLICATE', a bank name printed diagonally) would do the same and corrupt the export. (2) bsb-003 has no balance column, but page 1 prints 'Total incoming' and 'Total outgoing'; the rows sum to exactly those totals, yet the check reports 'unavailable' instead of 'totals-verified' as bsb-002 does. (3) bsb-004 holds two account tables; its two sections have empty titles, so the user cannot tell which rows belong to which account.",
+      "scope": "Engine only (`packages/tools/bank-pdf-to-excel/src/engine/`), plus the workspace UI and export only as far as needed for (3). (1) Recognise watermark text by what makes it a watermark, not by its words: text set at an angle, or far larger than the table text, or the same string at the same position on every page and overlapping the table area without aligning to any column. Keep enough of pdf.js's transform to tell rotation and size; drop such items before lines are built. Never drop text that aligns with a column and occurs on one row only. (2) Reuse the totals check for layouts with one signed amount column: find printed totals for money in and money out in their common wordings (English, Dutch, French, as already supported for month names; e.g. Total incoming/outgoing, Totaal bij/af, Total credits/debits, Total des crédits/débits) and compare with the row sums; report 'totals-verified' only when both match exactly, otherwise keep 'unavailable' or report the mismatch as the existing code does for bsb-002. (3) When a statement has more than one table, take the heading printed above each table (account name, type, number, currency) as that section's title; in the workspace show the title above its rows, and in Excel and CSV add an 'Account' column only when there is more than one section. Mask nothing and invent nothing: when no heading is printed, the title stays empty and no column is added. All new UI text goes in the manifest content. Do not change the open-benchmark files. No rule keyed on a file name, bank name or the watermark's wording.",
+      "acceptance": [
+        "tests/task-statement-followups.test.ts passes unchanged.",
+        "All existing statement tests, tests/task-statement-open-benchmark.test.ts, tests/task-statement-cn-signed.test.ts and statement-eval still pass.",
+        "A unit test shows a diagonal or oversized repeated string is dropped while a same-sized, column-aligned string that happens to repeat on every page (e.g. 'CARD PAYMENT') is kept.",
+        "An e2e case covers a two-account statement: both account titles are visible and the Excel file has the Account column.",
+        "Engine code has no DOM use and no new dependency."
+      ]
     }
   ]
 }

@@ -22,3 +22,6 @@ tests/zz-holdout-*
 /*.pdf
 /*.xlsx
 /*.csv
+
+# Packed mini tools are build output
+minitools/dist/

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>报名照压缩</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header class="top"><span class="name">报名照压缩</span><button id="again" class="pill" type="button" hidden>换一张</button></header>
+
+  <section id="pick" class="screen">
+    <h1>报名照片<br>压到要求的大小</h1>
+    <p class="sub">考公、考研、考证报名：指定像素，指定 KB。</p>
+    <label class="drop" for="file"><span class="plus" aria-hidden="true">+</span><b>选一张照片</b><small>从相册选，或现在拍</small></label>
+    <input id="file" class="hide" type="file" accept="image/*">
+    <p id="pickError" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="edit" class="screen" hidden>
+    <div id="stage" class="stage"><div id="frame" class="frame"><canvas id="view"></canvas></div></div>
+    <p class="hint">拖动照片，把人像放进框里。</p>
+    <label class="field-label" for="zoom">放大</label>
+    <input id="zoom" type="range" min="0" max="100" value="0">
+
+    <p class="field-label">尺寸（像素）</p>
+    <div id="presets" class="chips"></div>
+    <div id="custom" class="row" hidden>
+      <label class="in"><span>宽</span><input id="width" type="text" inputmode="numeric" maxlength="4" value="295"></label>
+      <label class="in"><span>高</span><input id="height" type="text" inputmode="numeric" maxlength="4" value="413"></label>
+    </div>
+
+    <p class="field-label">文件大小（KB）</p>
+    <div class="row">
+      <label class="in"><span>不超过</span><input id="max" type="text" inputmode="numeric" maxlength="4" value="20"></label>
+      <label class="in"><span>不小于</span><input id="min" type="text" inputmode="numeric" maxlength="4" placeholder="不限"></label>
+    </div>
+    <div id="steps" class="chips"></div>
+    <p id="editError" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="done" class="screen" hidden>
+    <div id="card" class="card"><img id="thumb" alt="压缩后的照片"><div><span id="badge" class="badge"></span><div id="size" class="big"></div><div id="dims" class="sub"></div></div></div>
+    <div class="list">
+      <div><span>原图</span><b id="rowSource"></b></div>
+      <div><span>要求</span><b id="rowWanted"></b></div>
+      <div><span>结果</span><b id="rowResult"></b></div>
+      <div><span>拍摄位置等信息</span><b>已去除</b></div>
+    </div>
+    <p id="note" class="sub small"></p>
+    <p id="saved" class="ok" role="status" hidden></p>
+    <p id="doneError" class="error" role="alert" hidden></p>
+    <div id="followBox" class="follow" hidden><span>好用的话，关注作者看下一个小工具。</span><button id="follow" class="pill" type="button">关注作者</button></div>
+  </section>
+
+  <footer class="foot">
+    <button id="go" class="btn primary" type="button" hidden>压缩</button>
+    <button id="save" class="btn primary" type="button" hidden>保存到相册</button>
+    <button id="back" class="btn" type="button" hidden>改尺寸或大小</button>
+    <p class="lock"><i aria-hidden="true"></i>照片只在你的手机里处理，不上传。</p>
+  </footer>
+</main>
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

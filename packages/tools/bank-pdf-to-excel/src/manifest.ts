@@ -1,14 +1,14 @@
 import type { ToolManifest } from '@repo/core/contract';
 import metadata from '../fixtures/metadata.json';
-export const engineErrorCodes = ['no-text-layer','no-table-found','invalid-table','invalid-format','feature-required','invalid-columns','invalid-pdf','cancelled','internal-error','unknown-operation','file-unavailable','file-not-found','asset-unavailable'] as const;
+export const engineErrorCodes = ['no-text-layer','no-table-found','invalid-table','invalid-format','feature-required','invalid-columns','invalid-pdf','password-required','wrong-password','cancelled','internal-error','unknown-operation','file-unavailable','file-not-found','asset-unavailable'] as const;
 export const manifest: ToolManifest = {
   id: 'bank-pdf-to-excel', version: '0.1.0', category: 'documents', status: 'beta',
   related: [],
   accepts: { types: ['application/pdf'], extensions: ['.pdf'], maxFiles: 1, maxBytes: 52428800 },
   actions: [{ id: 'statement', operation: 'parse', params: {}, accepts: ['application/pdf'], minFiles: 1, maxFiles: 1, rank: 10 }],
   operations: [
-    { id: 'parse', input: ['application/pdf','application/x-statement-columns+json'], output: ['application/x-statement-table+json'], params: { dateOrder: { type: 'enum', values: ['auto','mdy','dmy','ymd'], default: 'auto' } } },
-    { id: 'inspect', input: ['application/pdf'], output: ['application/x-statement-pages+json'], params: {} },
+    { id: 'parse', input: ['application/pdf','application/x-statement-columns+json'], output: ['application/x-statement-table+json'], params: { dateOrder: { type: 'enum', values: ['auto','mdy','dmy','ymd'], default: 'auto' }, password: { type: 'string', default: '', url: false, maxLength: 256 } } },
+    { id: 'inspect', input: ['application/pdf'], output: ['application/x-statement-pages+json'], params: { password: { type: 'string', default: '', url: false, maxLength: 256 } } },
     { id: 'export', input: ['application/x-statement-table+json'], output: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','text/csv'], params: { format: { type: 'enum', values: ['xlsx','csv'], default: 'xlsx' }, redact: { type: 'boolean', default: false } } },
   ],
   features: [{ id: 'export-all-pages', tier: 'paid' }, { id: 'redact', tier: 'paid' }], freeLimits: { exportPages: 1 },
@@ -110,18 +110,22 @@ export const manifest: ToolManifest = {
     "h1": "Bank statement to Excel.",
     "tagline": "Drop the PDF. Check the numbers. Export.",
     "description": "Turn a bank statement PDF into Excel or CSV. Check balances, edit rows and fix columns before downloading.",
-    "answer": "Turn bank statement PDFs with selectable text into Excel or CSV. Read dot or comma decimals, common thousands separators, signed amounts and English, Dutch or French month names. Missing years use printed statement dates. Review rows and balances before exporting. Files stay on your device. Scans need a text layer; balance checks do not verify every value.",
+    "answer": "Turn bank statement PDFs with selectable text into Excel or CSV, including password protected statements. Read dot or comma decimals, thousands separators, signed amounts and English, Dutch or French month names. Missing years use printed statement dates. Review rows and balances before exporting. Files stay on your device. Scans need a text layer; balance checks do not verify every value.",
     "featureList": [
       "Processed on your device",
       "No file uploads",
       "No login required"
     ],
     "steps": [
-      "Use a PDF with selectable text.",
+      "Use a PDF with selectable text. Type its password if asked.",
       "Check the rows against your statement.",
       "Download Excel or CSV. The first page is free."
     ],
     "faq": [
+      {
+        "q": "Do statements with passwords work?",
+        "a": "Yes, type the PDF password on this device; it is not stored or uploaded. The tool does not guess passwords or remove them from the original file."
+      },
       {
         "q": "Which number formats can I read?",
         "a": "Amounts can use dot or comma decimals, with comma, period or space thousands separators and currency before or after the number. Separate debit and credit columns, signed amounts and CR or DR markers are read; check the direction against your statement."
@@ -176,6 +180,7 @@ export const manifest: ToolManifest = {
       }
     ],
     "paramLabels": {
+      "password": "PDF password",
       "dateOrder": "Date order",
       "auto": "Automatic",
       "mdy": "Month / day / year",
@@ -195,6 +200,8 @@ export const manifest: ToolManifest = {
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel (XLSX)",
       "workspace": "Your statement",
       "extract": "Read statement",
+      "openPassword": "Open statement",
+      "passwordPrivacy": "Your password is used on this device only and is neither stored nor sent.",
       "working": "Zapping…",
       "reset": "Start over",
       "progress": "Reading pages",
@@ -312,7 +319,9 @@ export const manifest: ToolManifest = {
       "invalid-table": "The transaction table could not be read. Read the PDF again.",
       "invalid-format": "That format is not available. Choose Excel or CSV.",
       "feature-required": "Paid options aren’t open yet. Choose a free option.",
-      "invalid-pdf": "This PDF could not be read. Choose an unencrypted, valid PDF.",
+      "password-required": "This PDF needs a password. Type it to read your statement.",
+      "wrong-password": "That password did not open the PDF. Try again.",
+      "invalid-pdf": "This PDF could not be read. Choose a valid PDF.",
       "cancelled": "Reading cancelled. You can try again.",
       "internal-error": "The file could not be processed. Try again or choose another PDF.",
       "unknown-operation": "That action is not available. Start over.",

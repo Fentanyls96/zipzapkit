@@ -19,6 +19,10 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
   const [problemsFirst,setProblemsFirst]=useState(false);
   const [exportResult,setExportResult]=useState<ExportSummary>();
   const [error,setError]=useState('');
+  const [password,setPassword]=useState('');
+  const [passwordProblem,setPasswordProblem]=useState('');
+  // These secrets never enter host.initialParams, reusable options or history.
+  const filePassword=useRef(''),passwordInput=useRef<HTMLInputElement>(null);
   const [running,setRunning]=useState(true);
   const [exporting,setExporting]=useState(false);
   const [dateOrder,setDateOrder]=useState(String(host.initialParams.dateOrder ?? 'auto'));
@@ -29,24 +33,29 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
   const change=(action:HistoryAction)=>{setHistory(previous=>previous ? historyReducer(previous,action) : previous);setExportResult(undefined);};
   function fail(problem:unknown,fallback='internal-error') {const code=(problem as {code?:string})?.code ?? fallback;setError(content.errorMessages[code] ?? content.errorMessages[fallback]!);}
   async function readArtifact<T>(ref:ArtifactRef):Promise<T> {try{return JSON.parse(new TextDecoder().decode(await host.files.read(ref))) as T;}finally{await host.files.remove(ref.id);}}
-  async function parse(order=dateOrder,columns=manual) {
+  async function parse(order=dateOrder,columns:ManualColumns|null|undefined=manual) {
     const token=++generation.current;
-    setRunning(true);setProgress(undefined);setError('');setHistory(undefined);setExportResult(undefined);setFixing(false);
+    setRunning(true);setProgress(undefined);setError('');setPasswordProblem('');setHistory(undefined);setExportResult(undefined);setFixing(false);
     let columnRef:ArtifactRef|undefined;
     try {
       if(columns)columnRef=await host.files.write(new TextEncoder().encode(JSON.stringify(columns)),{type:COLUMNS_TYPE,name:'statement-columns.json'});
       if(token!==generation.current)return;
-      const result=await host.run('parse',{inputs:[...host.inputs,...columnRef ? [columnRef] : []],params:{dateOrder:order}},value=>{if(token===generation.current)setProgress(value);});
+      const result=await host.run('parse',{inputs:[...host.inputs,...columnRef ? [columnRef] : []],params:{dateOrder:order,...filePassword.current ? {password:filePassword.current} : {}}},value=>{if(token===generation.current)setProgress(value);});
       const parsed=await readArtifact<StatementTable>(result.outputs.find(ref=>ref.type===TABLE_TYPE)!);
       if(token!==generation.current)return;
-      setHistory(historyFor(parsed));setPages(parsed.pages);setProblemsFirst(parsed.rows.some(row=>row.check==='mismatch'));setManual(columns);
+      setHistory(historyFor(parsed));setPages(parsed.pages);setProblemsFirst(parsed.rows.some(row=>row.check==='mismatch'));setManual(columns ?? undefined);
     } catch(problem) {
       if(token!==generation.current)return;
+      const code=(problem as {code?:string})?.code;
+      if(code==='password-required' || code==='wrong-password') {
+        filePassword.current='';setPassword('');setPasswordProblem(code);setPages([]);
+        return;
+      }
       fail(problem);
       if((problem as {code?:string})?.code==='no-text-layer')setPages([]);
       if((problem as {code?:string})?.code==='no-table-found') {
         try {
-          const preview=await host.run('inspect',{inputs:host.inputs,params:{}},value=>{if(token===generation.current)setProgress(value);});
+          const preview=await host.run('inspect',{inputs:host.inputs,params:{...filePassword.current ? {password:filePassword.current} : {}}},value=>{if(token===generation.current)setProgress(value);});
           const geometry=await readArtifact<PageGeometry[]>(preview.outputs[0]!);
           if(token===generation.current)setPages(geometry);
         } catch(previewError) {if(token===generation.current)fail(previewError);}
@@ -70,7 +79,12 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
       if(token===generation.current)setExportResult(output.summary as unknown as ExportSummary);
     } catch(problem) {if(token===generation.current)fail(problem,'export-failed');} finally {if(input)await host.files.remove(input.id);exportLock.current=false;if(token===generation.current)setExporting(false);}
   }
-  useEffect(()=>{void parse();return()=>{generation.current++;};},[host]);
+  useEffect(()=>{
+    filePassword.current='';setPassword('');setPasswordProblem('');setPages([]);setManual(undefined);
+    void parse(String(host.initialParams.dateOrder ?? 'auto'),null);
+    return()=>{generation.current++;filePassword.current='';};
+  },[host]);
+  useEffect(()=>{if(passwordProblem && !running)passwordInput.current?.focus();},[passwordProblem,running]);
   function edit(id:string,field:Field,value:string|number|null) {
     if(!table || exportLock.current)return;
     change({type:'change',rows:table.rows.map(row=>row.id!==id ? row : {...row,[field]:value,...field==='date' ? {dateRaw:String(value ?? '')} : {},...field==='secondaryDate' ? {secondaryDateRaw:String(value ?? '')} : {},...field==='debit'||field==='credit' ? {signSource:'separate' as const,amount:null,amountRaw:null} : {}}),marks:[`${id}:${field}`]});
@@ -94,18 +108,27 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
     change({type:'change',rows,marks,...sections ? {sections} : {}});
   }
   const summary=table?.checkSummary;
-  useEffect(()=>{if(error)onStateChange?.('error');else if(!running && !exporting && summary)onStateChange?.(summary.status==='failed' ? 'error' : 'done');},[error,summary?.status,running,exporting,onStateChange]);
+  useEffect(()=>{if(passwordProblem && !running)onStateChange?.('idle');else if(error)onStateChange?.('error');else if(!running && !exporting && summary)onStateChange?.(summary.status==='failed' ? 'error' : 'done');},[passwordProblem,error,summary?.status,running,exporting,onStateChange]);
   const reviewCount=summary?.mismatch || table?.rows.length || 0;
   const status=running || exporting ? ui.working : table && summary ? formatCount(ui,summary.status,reviewCount) : ui.extract;
   return <section className="workspace-result statement-workspace" aria-label={ui.workspace} data-testid="workspace" onKeyDown={event=>{
     if(exportLock.current)return;
     if((event.ctrlKey||event.metaKey) && !['INPUT','TEXTAREA','SELECT'].includes((event.target as HTMLElement).tagName) && ['z','y'].includes(event.key.toLowerCase())) {event.preventDefault();change({type:event.key.toLowerCase()==='y'||event.shiftKey ? 'redo' : 'undo'});}
   }}>
-    <div className="workspace-heading statement-heading">{scene}<div role="status" aria-live="polite" aria-atomic="true"><h2 className={`workspace-status ${summary ? `status-${summary.status}` : ''}`} data-testid="check-status">{status}</h2>{!running && !exporting && duration && <p>{ui.done!.replace('{time}',duration)}</p>}</div><button className="reset-link" data-testid="reset" disabled={exporting} onClick={()=>{generation.current++;host.reset();}}>{ui.reset}</button></div>
+    <div className="workspace-heading statement-heading">{scene}<div role="status" aria-live="polite" aria-atomic="true"><h2 className={`workspace-status ${summary ? `status-${summary.status}` : ''}`} data-testid="check-status">{status}</h2>{!running && !exporting && !passwordProblem && duration && <p>{ui.done!.replace('{time}',duration)}</p>}</div><button className="reset-link" data-testid="reset" disabled={exporting} onClick={()=>{generation.current++;filePassword.current='';setPassword('');setPasswordProblem('');host.reset();}}>{ui.reset}</button></div>
     <div className="workspace-sheet">
     {running && <div role="status" aria-live="polite" data-testid="progress"><p>{ui.progress} {progress?.done ?? 0}{progress?.total ? ` / ${progress.total}` : ''}</p><progress aria-label={ui.progress} value={progress?.done ?? 0} max={progress?.total ?? 1} /></div>}
     {error && <p role="alert" data-testid="engine-error">{error}</p>}
-    {!running && <>
+    {passwordProblem && <form className="workspace-help" data-testid="password-form" onSubmit={event=>{
+      event.preventDefault();if(running || !password)return;
+      filePassword.current=password;setPassword('');void parse();
+    }}>
+      <p id="statement-password-message" role={passwordProblem==='wrong-password' ? 'alert' : 'status'}>{content.errorMessages[passwordProblem]}</p>
+      <label>{labels.password}<input ref={passwordInput} data-testid="pdf-password" type="password" autoComplete="off" spellCheck={false} maxLength={256} value={password} disabled={running} aria-invalid={passwordProblem==='wrong-password'} aria-describedby="statement-password-message statement-password-privacy" onChange={event=>setPassword(event.target.value)} /></label>
+      <button className="primary" data-testid="open-password" type="submit" disabled={running || !password}>{ui.openPassword}</button>
+      <p id="statement-password-privacy">{ui.passwordPrivacy}</p>
+    </form>}
+    {!running && !passwordProblem && <>
       <div className="control-bar statement-controls" role="group" aria-label={ui.controls}>
         <div className="export-controls" role="group" aria-label={ui.exportControls}>
           {table ? <>

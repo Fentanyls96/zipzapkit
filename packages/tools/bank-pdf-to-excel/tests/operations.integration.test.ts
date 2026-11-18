@@ -25,8 +25,9 @@ const openCases=[
   {id:'bsb-004',count:25,firstPage:0,credit:3666482,debit:4072985},
   {id:'bsb-005',count:25,firstPage:19,credit:726981,debit:688621},
 ].map(sample=>({...sample,pdf:new URL(`open-benchmark/${sample.id}/${sample.id}-statement.pdf`,root)}));
-// Layout samples (invented data in a real layout) are checked row by row in tests/task-statement-*.test.ts.
-const layoutCases=[{pdf:new URL('layouts/cn-signed-bilingual/statement.pdf',root)}];
+// Layout samples are checked row by row in tests/task-statement-*.test.ts and export.test.ts.
+const layoutCases=[{pdf:new URL('layouts/cn-signed-bilingual/statement.pdf',root)},
+  {pdf:new URL('layouts/two-accounts/statement.pdf',root)}];
 const covered = [...fixtures,...openCases,...layoutCases].map(fixture => fixture.pdf.href).sort();
 it('covers every fixture PDF, including the sample', () => {
   expect(covered).toEqual(discovered);

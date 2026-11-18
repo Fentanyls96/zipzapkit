@@ -33,10 +33,14 @@ export const exportTable: OperationHandler = async (request, ctx) => {
   } catch { throw {code:'invalid-table'}; }
   const rows = table.rows.filter(row => ctx.entitlements.has('export-all-pages') || row.page <= manifest.freeLimits.exportPages!);
   const labels = resolveContent(manifest, 'en').ui;
-  const fields = ['date',...table.columnRoles.includes('secondaryDate') ? ['secondaryDate'] : [],...table.columnRoles.includes('reference') ? ['reference'] : [],'description','debit','credit','balance','page','check'] as (keyof StatementRow)[];
+  const sections=table.sections ?? [];
+  const accounts=new Map(sections.flatMap(section=>section.rowIds.map(id=>[id,section.title] as const)));
+  const hasAccounts=sections.length>1 && sections.some(section=>section.sign===null && section.title.trim());
+  const fields = [...hasAccounts ? ['account'] : [],'date',...table.columnRoles.includes('secondaryDate') ? ['secondaryDate'] : [],...table.columnRoles.includes('reference') ? ['reference'] : [],'description','debit','credit','balance','page','check'] as (keyof StatementRow|'account')[];
   const headers=fields.map(field=>labels[`export${field[0]!.toUpperCase()+field.slice(1)}`]!);
   const description = (value: string) => request.params.redact === true ? redactDescription(value) : value;
   const values=(row:StatementRow,csv:boolean)=>fields.map(field=>{
+    if(field==='account')return csv ? safeCsvText(accounts.get(row.id) ?? '') : accounts.get(row.id) ?? '';
     const value=row[field];
     if(field==='date' || field==='secondaryDate')return csv ? value ?? '' : value ? new Date(value+'T00:00:00Z') : null;
     if(['debit','credit','balance'].includes(field))return csv ? decimalString(value as number|null,table.minorUnitDigits) : value===null ? null : (value as number)/10**table.minorUnitDigits;
@@ -67,7 +71,7 @@ export const exportTable: OperationHandler = async (request, ctx) => {
       fields.forEach((field,index)=>{
         const cell=row.getCell(index+1);
         if(field==='date' || field==='secondaryDate')cell.numFmt='yyyy-mm-dd';
-        else if(field==='description' || field==='reference')cell.numFmt='@';
+        else if(field==='description' || field==='reference' || field==='account')cell.numFmt='@';
         else if(['debit','credit','balance'].includes(field))cell.numFmt=table.minorUnitDigits ? '0.'+'0'.repeat(table.minorUnitDigits) : '0';
       });
       if (value.check === 'mismatch') { row.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FFFFD6D6'}}; row.font = {color:{argb:'FF9C0006'}}; }

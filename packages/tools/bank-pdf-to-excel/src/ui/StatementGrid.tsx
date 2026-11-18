@@ -24,8 +24,27 @@ export default function StatementGrid({table,edited,problemsFirst,ui,onEdit,onAc
   const [focus,setFocus] = useState({id:table.rows[0]?.id ?? '',col:1});
   const [editing,setEditing] = useState<{id:string;field:Field;draft:string}>();
   const [error,setError] = useState('');
-  const rows = useMemo(() => problemsFirst ? [...table.rows.filter(row=>row.check==='mismatch'),...table.rows.filter(row=>row.check!=='mismatch')] : table.rows,[table.rows,problemsFirst]);
-  const start = Math.max(0,Math.min(Math.max(0,rows.length-16),Math.floor(Math.max(0,scrollTop-48)/rowHeight)-4));
+  const sections=useMemo(()=>new Map((table.sections ?? []).flatMap((section,index)=>section.rowIds.map(id=>[id,{...section,index}] as const))),[table.sections]);
+  const rows = useMemo(() => problemsFirst ? table.rows.slice().sort((a,b)=>{
+    // Keep accounts together when bringing their problem rows to the top.
+    const group=table.sections?.some(section=>section.title) ? (sections.get(a.id)?.index ?? -1)-(sections.get(b.id)?.index ?? -1) : 0;
+    return group || Number(b.check==='mismatch')-Number(a.check==='mismatch');
+  }) : table.rows,[table.rows,table.sections,sections,problemsFirst]);
+  const layout=useMemo(()=>{
+    let height=0,previous='';
+    const headings:{id:string;title:string;top:number}[]=[];
+    const tops=rows.map(row=>{
+      const section=sections.get(row.id);
+      if(section && section.id!==previous) {
+        if(section.title) {headings.push({id:section.id,title:section.title,top:height});height+=48;}
+        previous=section.id;
+      }
+      const top=height;height+=rowHeight;return top;
+    });
+    return {tops,headings,height};
+  },[rows,sections]);
+  const firstInView=layout.tops.findIndex(top=>top+rowHeight>scrollTop-48);
+  const start = Math.max(0,Math.min(Math.max(0,rows.length-16),(firstInView<0 ? rows.length : firstInView)-4));
   const visible = rows.slice(start,start+16);
   const label = (pattern:string,row:string,column='') => (ui[pattern] ?? '').replace('{row}',row).replace('{column}',column);
   const heading = (key:typeof columns[number]) => ui[key==='check' ? 'status' : key==='actions' || key==='page' ? key : `export${key[0]!.toUpperCase()+key.slice(1)}`]!;
@@ -43,7 +62,7 @@ export default function StatementGrid({table,edited,problemsFirst,ui,onEdit,onAc
   function move(index:number,col:number) {
     if (!rows.length)return;
     index=Math.max(0,Math.min(rows.length-1,index));col=Math.max(0,Math.min(columns.length-1,col));
-    const top=index*rowHeight+48,view=viewport.current;
+    const top=layout.tops[index]!+48,view=viewport.current;
     if(view) {
       if(top<view.scrollTop+48)view.scrollTop=top-48;
       else if(top+rowHeight>view.scrollTop+(view.clientHeight||480))view.scrollTop=top+rowHeight-(view.clientHeight||480);
@@ -80,9 +99,10 @@ export default function StatementGrid({table,edited,problemsFirst,ui,onEdit,onAc
     <div className="cell-feedback" aria-live="polite">{error && <p id={errorId} role="alert" data-testid="cell-error">{error}</p>}</div>
     <div ref={viewport} className="statement-grid" role="grid" aria-label={ui.grid} aria-describedby="grid-help" aria-rowcount={rows.length+1} aria-colcount={columns.length} data-testid="statement-grid" onScroll={event=>setScrollTop(event.currentTarget.scrollTop)}>
       <div role="row" className="grid-line grid-header" style={gridStyle} aria-rowindex={1}>{columns.map((key,i)=><div role="columnheader" aria-colindex={i+1} key={key}>{heading(key)}</div>)}</div>
-      <div role="rowgroup" className="grid-body" style={{height:rows.length*rowHeight,minWidth:gridStyle.minWidth}}>
+      <div role="rowgroup" className="grid-body" style={{height:layout.height,minWidth:gridStyle.minWidth}}>
+        {layout.headings.map(heading=><div role="presentation" key={heading.id} style={{position:'absolute',top:heading.top,height:48,padding:12}}><h3 data-testid="account-title" style={{margin:0,fontSize:'1rem'}}>{heading.title}</h3></div>)}
         {visible.map((row,index)=>{const position=start+index;const original=table.rows.indexOf(row);const number=String(original+1);
-          return <div role="row" className="grid-line grid-data" style={{...gridStyle,top:position*rowHeight,height:rowHeight}} aria-rowindex={position+2} key={row.id} data-testid={`row-${row.id}`}>
+          return <div role="row" className="grid-line grid-data" style={{...gridStyle,top:layout.tops[position],height:rowHeight}} aria-rowindex={position+2} key={row.id} data-testid={`row-${row.id}`}>
             {columns.map((key,col)=>{const field=key as Field;const isEditing=editing?.id===row.id && editing.field===field;const marked=edited.has(`${row.id}:${key}`);
               return <div role="gridcell" aria-colindex={col+1} key={key} tabIndex={row.id===activeId && col===focus.col ? 0 : -1} className={marked ? 'edited-cell' : ''} data-testid={`cell-${row.id}-${key}`} data-row-id={row.id} data-col={col} aria-label={`${label('cellLabel',number,heading(key))}${key==='check' ? ': '+ui[`row${row.check[0]!.toUpperCase()+row.check.slice(1)}`] : editable.has(columns[col]!) ? ': '+(value(row,field)||ui.emptyCell)+(marked ? ', '+ui.edited : '') : key==='page' ? ': '+row.page : ''}`} onFocus={event=>{if(event.target===event.currentTarget)setFocus({id:row.id,col});}} onKeyDown={event=>navigate(event,position,col)} onDoubleClick={()=>{if(editable.has(columns[col]!))begin(row,field);}}>
                 {key==='check' ? <span className={`row-status status-${row.check}`} data-testid={`status-${row.id}`}><span aria-hidden="true">{symbols[row.check]}</span> {ui[`row${row.check[0]!.toUpperCase()+row.check.slice(1)}`]}</span>

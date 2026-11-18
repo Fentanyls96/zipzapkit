@@ -82,6 +82,38 @@ it('defaults to problems first and restores source ordering when disabled',async
   expect(order()).toEqual(['row-second','row-first']);
   fireEvent.click(screen.getByTestId('problems-first'));expect(order()).toEqual(['row-first','row-second']);
 });
+it('shows account headings above their rows and keeps problems within their account',async()=>{
+  const table=statement([row('checking-ok'),row('checking-problem'),row('savings-ok'),row('savings-problem')]);
+  table.rows.forEach(row=>{row.check=row.id.endsWith('problem') ? 'mismatch' : 'ok';});
+  table.sections=[{id:'checking',title:'USD Checking Account 004271',sign:null,rowIds:['checking-ok','checking-problem'],total:null},
+    {id:'savings',title:'EUR Savings Account 009183',sign:null,rowIds:['savings-ok','savings-problem'],total:null}];
+  setup(table);await ready();
+  expect(screen.getAllByTestId('account-title').map(element=>element.textContent)).toEqual(table.sections.map(section=>section.title));
+  const grid=screen.getByTestId('statement-grid');
+  const order=()=>within(grid).getAllByRole('row').slice(1).map(element=>element.dataset.testid);
+  expect(order()).toEqual(['row-checking-problem','row-checking-ok','row-savings-problem','row-savings-ok']);
+  const titles=screen.getAllByTestId('account-title');
+  expect(Number.parseFloat(titles[0]!.parentElement!.style.top)).toBeLessThan(Number.parseFloat(screen.getByTestId('row-checking-problem').style.top));
+  expect(Number.parseFloat(titles[1]!.parentElement!.style.top)).toBeLessThan(Number.parseFloat(screen.getByTestId('row-savings-problem').style.top));
+  expect(grid.getAttribute('aria-rowcount')).toBe('5');
+  fireEvent.click(screen.getByTestId('problems-first'));
+  expect(order()).toEqual(['row-checking-ok','row-checking-problem','row-savings-ok','row-savings-problem']);
+});
+
+it('keeps account headings and keyboard movement aligned across virtualized rows',async()=>{
+  const table=statement(Array.from({length:30},(_,index)=>row(`entry-${index}`,{balance:null,check:'unchecked'})));
+  table.openingBalance=null;table.closingBalance=null;
+  table.sections=[{id:'first',title:'Checking Account 004271',sign:null,rowIds:table.rows.slice(0,20).map(row=>row.id),total:null},
+    {id:'second',title:'Savings Account 009183',sign:null,rowIds:table.rows.slice(20).map(row=>row.id),total:null}];
+  setup(table);await ready();
+  const grid=screen.getByTestId('statement-grid');
+  fireEvent.scroll(grid,{target:{scrollTop:20*64+48+48}});
+  expect(screen.getByTestId('row-entry-20')).toBeTruthy();
+  fireEvent.keyDown(screen.getByTestId('cell-entry-20-date'),{key:'ArrowDown'});
+  expect(document.activeElement).toBe(screen.getByTestId('cell-entry-21-date'));
+  fireEvent.keyDown(screen.getByTestId('cell-entry-21-date'),{key:'Home',ctrlKey:true});
+  expect(document.activeElement).toBe(screen.getByTestId('cell-entry-0-check'));
+});
 it('shows the exported and total row counts, then unlocks and continues export',async()=>{
   const {host,run}=setup(statement(),{truncated:true});await ready();fireEvent.click(screen.getByTestId('download-result'));
   expect((await screen.findByTestId('export-notice')).textContent).toContain('Exported 1 of 2 rows.');

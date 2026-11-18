@@ -4,7 +4,7 @@ export const TABLE_TYPE = 'application/x-statement-table+json';
 export type ColumnRole = 'date' | 'secondaryDate' | 'reference' | 'description' | 'debit' | 'credit' | 'amount' | 'balance' | 'ignore';
 export type DateOrder = 'auto' | 'mdy' | 'dmy' | 'ymd';
 export type DecimalConvention = 'dot' | 'comma';
-export interface TextItem { str: string; x: number; y: number; w: number; h: number }
+export interface TextItem { str: string; x: number; y: number; w: number; h: number; rotation?: number; fontSize?: number }
 export interface TextPage { width: number; height: number; items: TextItem[] }
 export interface Cell extends TextItem {}
 export interface Line { y: number; h: number; cells: Cell[]; text: string }
@@ -73,6 +73,7 @@ export interface StatementTable {
   pages: PageGeometry[];
   sections?: StatementSection[];
   balanceGroups?: {id:string;openingBalance:number|null;closingBalance:number|null}[];
+  printedTotals?: {debit:number;credit:number};
   checkSummary: CheckSummary;
 }
 

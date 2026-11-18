@@ -263,6 +263,7 @@ export const manifest: ToolManifest = {
       "aggregateFailed": "Printed totals differ. Check the rows.",
       "closingFailed": "The closing balance differs. Check the rows.",
       "exportDate": "Date",
+      "exportAccount": "Account",
       "exportSecondaryDate": "Posting / value date",
       "exportReference": "Reference",
       "secondaryDate": "Posting / value date",

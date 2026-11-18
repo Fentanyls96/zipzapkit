@@ -258,7 +258,7 @@ export const cases = [
   ...[
     ['bsb-001',12,'2025-01-01','1902.69','passed'],
     ['bsb-002',15,'2025-09-01','531.56','totals'],
-    ['bsb-003',22,'2025-05-01','114,83','unchecked'],
+    ['bsb-003',22,'2025-05-01','114,83','totals'],
     ['bsb-004',25,'2025-09-01','153.01','passed'],
     ['bsb-005',25,'2025-01-02','151,30','passed'],
   ].map(([id,count,date,amount,status])=>({
@@ -275,6 +275,24 @@ export const cases = [
       if(status==='unchecked')assert.match(text,/No balances to check/);
     },
   })),
+  { id: 'statement-two-accounts', slug: 'bank-pdf-to-excel',
+    files: [{ name: 'cedar-private-accounts-2f9a.pdf', mimeType: 'application/pdf', buffer: await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/two-accounts/statement.pdf') }],
+    check: async ({ page, downloads }) => {
+      const titles=['USD Checking Account 004271','EUR Savings Account 009183'];
+      assert.deepEqual(await page.getByTestId('account-title').allTextContents(),titles);
+      for(const title of titles)assert.ok(await page.getByRole('heading',{name:title,exact:true}).isVisible());
+      const files=archive(named(downloads,/\.xlsx$/));
+      const strings=files['xl/sharedStrings.xml'].toString('utf8');
+      assert.match(strings,/<t>Account<\/t>/);
+      for(const title of titles)assert.ok(strings.includes(`<t>${title}</t>`),'workbook retains the full printed account heading');
+      const shared=[...strings.matchAll(/<si><t>(.*?)<\/t><\/si>/g)].map(match=>match[1]);
+      const xml=files['xl/worksheets/sheet1.xml'].toString('utf8');
+      for(const [cell,value] of [['A1','Account'],['A2',titles[0]],['A3',titles[0]],['A4',titles[1]],['A5',titles[1]]]) {
+        const index=Number(new RegExp(`<c r="${cell}"[^>]*><v>(\\d+)</v></c>`).exec(xml)?.[1]);
+        assert.equal(shared[index],value,`${cell} holds the matching account`);
+      }
+    },
+  },
   { id: 'statement-csv', slug: 'bank-pdf-to-excel', files: [usageStatement], before: page => page.getByTestId('export-format').selectOption('csv'), check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads }) => { const rows = textOf(named(downloads, /\.csv$/)).trim().split(/\r?\n/); assert.equal(rows[0], 'Date,Description,Debit,Credit,Balance,Source page,Check'); assert.ok(rows.length >= 2, 'CSV contains a header and a data row'); assert.match(rows[1], /^2026-01-02,Cedar market 1,/); }) },
   { id: 'statement-signed-bilingual-csv', slug: 'bank-pdf-to-excel',
     // Keep the upload name distinct from the public "statement" action ID.

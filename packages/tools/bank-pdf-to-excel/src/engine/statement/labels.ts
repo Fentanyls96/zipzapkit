@@ -58,3 +58,29 @@ export function sectionTotal(line: Line, convention: DecimalConvention, sign: Se
   const direction=sign ?? sectionSign(line.text);
   return direction==='debit' ? -Math.abs(amount.value) : direction==='credit' ? Math.abs(amount.value) : amount.value;
 }
+
+/** Printed directional summaries are independent evidence, never inferred from rows. */
+export function movementTotals(lines:readonly Line[],convention:DecimalConvention):{debit:number;credit:number}|undefined {
+  const found={debit:new Set<number>(),credit:new Set<number>()};
+  const direction=(text:string):SectionSign|null=>{
+    const label=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,' ').trim();
+    if(!/^(?:total|totals|totaal)\b/.test(label))return null;
+    const credit=/\b(?:incoming|credits?|deposits?|bij|ontvangen|entrees)\b|\bmoney in\b/.test(label);
+    const debit=/\b(?:outgoing|debits?|withdrawals?|af|uitgaand|sorties)\b|\bmoney out\b/.test(label);
+    return credit===debit ? null : credit ? 'credit' : 'debit';
+  };
+  for(const line of lines) {
+    let label='';
+    for(const cell of line.cells) {
+      const inline=/^(.*?)\s*([($€£¥₹+\-]*\s*\d[\d,. ]*[.,]\d{2}\s*(?:CR|DR|[-+)])?\s*(?:€|£|\$|EUR|USD|GBP|CAD)?)\s*$/i.exec(cell.str);
+      const raw=isMoney(cell.str) ? cell.str : inline?.[2];
+      label=[label,raw ? inline?.[1] ?? '' : cell.str].filter(Boolean).join(' ');
+      if(!raw)continue;
+      const sign=direction(label),value=parseMoney(raw,convention)?.value;
+      if(sign && value!==undefined)found[sign].add(Math.abs(value));
+      label='';
+    }
+  }
+  // Conflicting or incomplete summaries provide no whole-statement proof.
+  return found.debit.size===1 && found.credit.size===1 ? {debit:[...found.debit][0]!,credit:[...found.credit][0]!} : undefined;
+}

@@ -86,6 +86,12 @@ export function recompute(table: StatementTable): StatementTable {
     summary.status=summary.aggregateChecks!.some(check=>check.matches===false) || failed ? 'failed' : summary.ok+summary.inferred>0 ? 'passed' : totalsVerified ? 'totals-verified' : 'unavailable';
     return result;
   }
+  if(table.printedTotals)for(const direction of ['credit','debit'] as const) {
+    const known=result.rows.length>0 && result.rows.every(row=>row.credit!==null || row.debit!==null);
+    const actual=known ? result.rows.reduce((total,row)=>total+(row[direction] ?? 0),0) : null;
+    const expected=table.printedTotals[direction];
+    summary.aggregateChecks!.push({kind:'statement',expected,actual,matches:actual===null ? null : actual===expected});
+  }
   const hasRowBalances=result.rows.some(row=>row.balance!==null);
   if(!hasRowBalances && result.openingBalance!==null && result.closingBalance!==null) {
     const delta=sum(result.rows),actual=delta===null ? null : result.openingBalance+balanceDirection*delta;

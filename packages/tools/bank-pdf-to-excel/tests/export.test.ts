@@ -87,3 +87,27 @@ it('exports secondary dates and reference numbers as optional typed columns with
   expect(sheet.getCell('C2').type).toBe(ExcelJS.ValueType.String);expect(sheet.getCell('C2').value).toBe('74400215362000111');expect(sheet.getCell('C2').numFmt).toBe('@');
   expect(sheet.getCell('F2').value).toBe(250);expect(sheet.autoFilter).toBe('A1:I1');
 });
+
+it('exports printed account headings for both accounts in CSV and typed Excel cells',async()=>{
+  const data=await parseBytes(new Uint8Array(await readFile(new URL('../fixtures/layouts/two-accounts/statement.pdf',import.meta.url))));
+  const titles=['USD Checking Account 004271','EUR Savings Account 009183'];
+  expect(data.sections?.map(section=>section.title)).toEqual(titles);
+  const csv=new TextDecoder().decode((await exported(data,{format:'csv',redact:true},context(['redact']))).bytes);
+  expect(csv.split('\r\n')[0]).toBe('Account,Date,Description,Debit,Credit,Balance,Source page,Check');
+  expect(csv).toContain(titles[0]+',2025-01-02,Cedar market,12.00,');
+  expect(csv).toContain(titles[1]+',2025-01-04,Interest,,2.00,');
+  const {bytes}=await exported(data,{format:'xlsx'});
+  const workbook=new ExcelJS.Workbook();await workbook.xlsx.load(Buffer.from(bytes) as never);
+  const sheet=workbook.worksheets[0]!;
+  expect(sheet.getCell('A1').value).toBe('Account');
+  expect([2,3,4,5].map(row=>sheet.getCell(row,1).value)).toEqual([titles[0],titles[0],titles[1],titles[1]]);
+  expect(sheet.getCell('A2').type).toBe(ExcelJS.ValueType.String);
+  expect(sheet.getCell('A2').numFmt).toBe('@');
+  expect(sheet.getCell('B2').value).toEqual(new Date('2025-01-02T00:00:00Z'));
+  expect(sheet.getCell('D2').value).toBe(12);
+  for(const sections of [data.sections!.map(section=>({...section,title:''})),[data.sections![0]!]]) {
+    expect(new TextDecoder().decode((await exported({...data,sections},{format:'csv'})).bytes).startsWith('Date,')).toBe(true);
+  }
+  data.sections![0]!.title='=Private account 004271';
+  expect(new TextDecoder().decode((await exported(data,{format:'csv'})).bytes)).toContain("'=Private account 004271");
+});

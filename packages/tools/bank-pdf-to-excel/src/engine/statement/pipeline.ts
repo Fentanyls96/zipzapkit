@@ -3,9 +3,10 @@ import { detectDecimal, isMoney } from './amounts.js';
 import { columnFor, columnsFromRegion, headerRoles, isHeader, regionHeaders } from './columns.js';
 import { findRegions, moneyLanes, type Region } from './regions.js';
 import { detectDateOrder, isDate, resolveDates } from './dates.js';
-import { boundaryBalance, boundaryBalances, sectionSign } from './labels.js';
+import { boundaryBalance, boundaryBalances, movementTotals, sectionSign } from './labels.js';
 import { detectAccountKind } from './account.js';
 import { groupLines } from './lines.js';
+import { withoutWatermarks } from './watermarks.js';
 import { extractRows, inferEntryShape, type Diagnostic } from './rows.js';
 import { detectRowOrder, recompute, selectBoundaryBalances } from './check.js';
 import { columnsForWidth, readManualColumns } from './manual.js';
@@ -15,6 +16,7 @@ import type { ManualColumns, Column, DateOrder, StatementSection, StatementTable
 export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder = 'auto', debug?: Diagnostic, manual?: ManualColumns): StatementTable {
   if (!pages.some(page => page.items.some(item => item.str.trim()))) throw {code:'no-text-layer'};
   if (manual) readManualColumns(manual);
+  pages=withoutWatermarks(pages);
   const lines=pages.map(page=>groupLines(page.items));
   const text=lines.flatMap(page=>page.map(line=>line.text)).join('\n');
   const regions=lines.map(page=>findRegions(page));
@@ -39,18 +41,20 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
   }
   // Pagination and vertical spacing do not establish independent tables. Pool
   // the data for compatible lanes within one account before assigning roles.
-  const groups:{parts:{page:number;region:Region}[];account:string;width:number}[]=[];
+  const groups:{parts:{page:number;region:Region}[];account:string;title:string;width:number}[]=[];
   for(const [page,pageRegions] of regions.entries())for(const region of pageRegions) {
     const previous=groups.at(-1),anchor=previous?.parts[0]!.region.candidates[0];
     const candidate=region.candidates[0]!,account=accountByLine[page]![region.start]!;
+    const previousRegion=pageRegions[pageRegions.indexOf(region)-1];
+    const title=lines[page]!.slice(previousRegion?.end ?? 0,region.start).map(accountHeading).filter(heading=>heading!==null).at(-1) ?? '';
     const cells=region.candidates.flatMap(c=>c.money);
     const prior=previous?.parts.flatMap(part=>part.region.candidates.flatMap(c=>c.money)) ?? [];
     const tolerance=candidate.date.h*1.5;
     const compatible=previous && previous.account===account && previous.width===pages[page]!.width && anchor &&
       Math.abs(anchor.date.x-candidate.date.x)<=tolerance && Math.abs(anchor.textX-candidate.textX)<=tolerance &&
       moneyLanes([...prior,...cells]).length<=3 && prior.some(a=>cells.some(b=>Math.abs(a.x-b.x)<=tolerance || Math.abs(a.x+a.w-b.x-b.w)<=tolerance));
-    if(compatible)previous.parts.push({page,region});
-    else groups.push({parts:[{page,region}],account,width:pages[page]!.width});
+    if(compatible) {previous.parts.push({page,region});previous.title ||= title;}
+    else groups.push({parts:[{page,region}],account,title,width:pages[page]!.width});
   }
   const decisions=new Map<Region,ReturnType<typeof columnsFromRegion>>();
   const tableIds=new Map<Region,number>();
@@ -100,7 +104,7 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
       const excluded=new Set(detected.headers.flatMap(h=>Array.from({length:h.end-h.start},(_,i)=>h.start+i)));
       // Remove structural headers from the row stream, preserving source line IDs.
       for(const index of excluded)if(index>=region.start && index<region.end)pageLines[index]={...pageLines[index]!,cells:[],text:''};
-      let title='';
+      let title=groups[tableIds.get(region)!]!.title;
       for(let i=region.start-1;i>=0 && pageLines[i]!.y-pageLines[region.start]!.y<=pageLines[region.start]!.h*10;i--) {
         const before=pageLines[i]!;
         if(excluded.has(i) || boundaryBalance(before,decimalConvention))continue;
@@ -198,6 +202,10 @@ export function parseStatement(pages: readonly TextPage[], dateOrder: DateOrder 
       return {id,...selectBoundaryBalances({...table,rows:table.rows.filter(row=>row.balanceGroup===id)},scoped)};
     });
     table.openingBalance=null;table.closingBalance=null;
+  }
+  if(!table.balanceGroups?.length && table.columnRoles.includes('amount')) {
+    const totals=movementTotals(lines.flat(),decimalConvention);
+    if(totals)table.printedTotals=totals;
   }
   return recompute(table);
 }

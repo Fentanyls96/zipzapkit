@@ -3,6 +3,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { parseStatement } from './statement/pipeline.js';
 import { detectColumns } from './statement/columns.js';
 import { groupLines } from './statement/lines.js';
+import { withoutWatermarks } from './statement/watermarks.js';
 import { detectAccountKind } from './statement/account.js';
 import { readManualColumns } from './statement/manual.js';
 import { COLUMNS_TYPE, PAGES_TYPE, TABLE_TYPE, type DateOrder, type TextItem, type TextPage } from './statement/types.js';
@@ -22,7 +23,8 @@ export async function readTextPages(bytes: Uint8Array, ctx: EngineContext): Prom
       checkCancelled(ctx);
       const page=await doc.getPage(number),viewport=page.getViewport({scale:1}),text=await page.getTextContent();
       const items:TextItem[]=[];
-      for(const item of text.items)if('str' in item && item.str.trim())items.push({str:item.str,x:item.transform[4] ?? 0,y:item.transform[5] ?? 0,w:item.width,h:item.height});
+      for(const item of text.items)if('str' in item && item.str.trim())items.push({str:item.str,x:item.transform[4] ?? 0,y:item.transform[5] ?? 0,w:item.width,h:item.height,
+        rotation:Math.atan2(item.transform[1] ?? 0,item.transform[0] ?? 1),fontSize:Math.hypot(item.transform[2] ?? 0,item.transform[3] ?? item.height)});
       pages.push({width:viewport.width,height:viewport.height,items});
       page.cleanup();ctx.report({stage:'parse',done:number,total:doc.numPages});
     }
@@ -55,7 +57,7 @@ export const engine:ToolEngine={operations:{
   async inspect(request,ctx) {
     const input=request.inputs[0];
     if (!input || request.inputs.length!==1 || input.type!=='application/pdf') throw {code:'invalid-pdf'};
-    const textPages=await readTextPages(await ctx.files.read(input),ctx);
+    const textPages=withoutWatermarks(await readTextPages(await ctx.files.read(input),ctx));
     const {accountKind}=detectAccountKind(textPages.flatMap(page=>groupLines(page.items)));
     const pages=textPages.map((page,i)=>({...page,page:i+1,columns:detectColumns(groupLines(page.items),page.width,accountKind).columns}));
     if (!pages.some(page=>page.items.length)) throw {code:'no-text-layer'};

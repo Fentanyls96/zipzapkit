@@ -255,6 +255,42 @@ export const cases = [
   } },
 
   { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [usageStatement], check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); }) },
+  { id: 'statement-password', slug: 'bank-pdf-to-excel',
+    files: [{ name: 'cedar-private-locked-4c8a.pdf', mimeType: 'application/pdf', buffer: await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/locked/aes256.pdf') }],
+    before: async page => {
+      let downloads = 0;
+      page.on('download', () => downloads++);
+      const field = page.getByLabel('PDF password', { exact: true });
+      await field.waitFor({ state: 'visible' });
+      assert.equal(await field.getAttribute('type'), 'password');
+      assert.equal(await field.getAttribute('autocomplete'), 'off');
+      assert.equal(await page.getByTestId('download-result').count(), 0);
+      assert.equal(downloads, 0, 'no download before a password');
+      await page.waitForFunction(() => document.querySelector('[data-testid=tool-island]').dataset.state === 'idle');
+      await field.fill('wrong-local-password');
+      await field.press('Enter');
+      await page.getByRole('alert').filter({ hasText: 'That password did not open the PDF. Try again.' }).waitFor();
+      await page.waitForFunction(() => document.querySelector('[data-testid=pdf-password]') === document.activeElement);
+      assert.equal(downloads, 0, 'a wrong password does not download anything');
+      await field.fill('Fixture-2026');
+      await field.press('Enter');
+      await page.getByTestId('statement-grid').waitFor();
+      assert.equal(downloads, 0, 'opening a statement does not export it');
+    },
+    check: async ({ page, text, downloads, events }) => {
+      assert.match(text, /Balances add up/);
+      assert.equal(await page.getByTestId('statement-grid').getAttribute('aria-rowcount'), '13');
+      const workbook = named(downloads, /\.xlsx$/);
+      starts(workbook.bytes, 'PK');
+      assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'));
+      const storage = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } }));
+      for (const secret of ['Fixture-2026', 'wrong-local-password']) {
+        assert.ok(!page.url().includes(secret), 'the page URL contains no password');
+        assert.ok(!JSON.stringify(events).includes(secret), 'usage events contain no password');
+        assert.ok(!storage.includes(secret), 'browser storage contains no password');
+      }
+    },
+  },
   ...[
     ['bsb-001',12,'2025-01-01','1902.69','passed'],
     ['bsb-002',15,'2025-09-01','531.56','totals'],

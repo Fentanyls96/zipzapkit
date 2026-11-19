@@ -10,6 +10,7 @@ export class OpfsFileStore implements FileStore {
   /** Always resolves, including when startup has selected the memory fallback. */
   readonly ready: Promise<void>;
   private memory = new MemoryFileStore();
+  private localInputs = new Map<string, File>();
   private directory: FileSystemDirectoryHandle | undefined;
   private sessions: FileSystemDirectoryHandle | undefined;
   private releaseLock: (() => void) | undefined;
@@ -71,6 +72,16 @@ export class OpfsFileStore implements FileStore {
     void task.finally(() => this.pending.delete(task)).catch(() => {});
     return task;
   }
+  /** Keep private artifacts in page memory, while accepting refs from this page's store. */
+  readonly transient: FileStore = {
+    read: ref => this.read(ref),
+    write: (bytes, meta) => this.writeTransient(bytes, meta),
+    remove: id => this.remove(id),
+  };
+  private async writeTransient(data: Uint8Array, meta: { type: string; name: string }) {
+    if (this.ended) throw { code: 'file-unavailable' };
+    return this.memory.write(data, meta);
+  }
   write(data: Uint8Array, meta: { type: string; name: string }): Promise<ArtifactRef> {
     return this.track(this.writeFile(data, meta));
   }
@@ -93,6 +104,8 @@ export class OpfsFileStore implements FileStore {
   async read(ref: ArtifactRef): Promise<Uint8Array> {
     await this.ready;
     if (this.ended) throw { code: 'file-unavailable' };
+    const local = this.localInputs.get(ref.id);
+    if (local) return new Uint8Array(await local.arrayBuffer());
     if (!ref.id.startsWith('opfs-')) return this.memory.read(ref);
     if (!ref.id.startsWith(this.prefix) || !this.directory) throw { code: 'file-unavailable' };
     try {
@@ -102,6 +115,8 @@ export class OpfsFileStore implements FileStore {
   async readRange(ref: ArtifactRef, offset: number, length: number): Promise<Uint8Array> {
     await this.ready;
     if(this.ended)throw {code:'file-unavailable'};
+    const local = this.localInputs.get(ref.id);
+    if (local) return new Uint8Array(await local.slice(offset, offset + length).arrayBuffer());
     if(!ref.id.startsWith('opfs-'))return this.memory.readRange(ref,offset,length);
     if(!ref.id.startsWith(this.prefix)||!this.directory)throw {code:'file-unavailable'};
     const file=await (await this.directory.getFileHandle(ref.id)).getFile();
@@ -130,7 +145,14 @@ export class OpfsFileStore implements FileStore {
     try{await this.track(target.writer.close());this.writers.delete(ref.id);return {...ref,bytes:target.bytes};}catch{throw {code:'storage-required'};}
   }
   /** Copy slices without allocating the input or download as one JS buffer. */
-  async importFile(file: File, type: string, cancelled: () => boolean = () => false): Promise<ArtifactRef> {
+  async importFile(file: File, type: string, cancelled: () => boolean = () => false, memoryOnly = false): Promise<ArtifactRef> {
+    if (memoryOnly) {
+      if (cancelled()) throw { code: 'cancelled' };
+      if (this.ended) throw { code: 'file-unavailable' };
+      const id = crypto.randomUUID();
+      this.localInputs.set(id, file);
+      return { id, type, name: file.webkitRelativePath || file.name, bytes: file.size };
+    }
     // Preserve the existing small-file path for other tools and memory fallback.
     if(file.size<=1_048_576)return this.write(new Uint8Array(await file.arrayBuffer()),{type,name:file.webkitRelativePath || file.name});
     const ref=await this.begin({type,name:file.webkitRelativePath || file.name});
@@ -144,11 +166,14 @@ export class OpfsFileStore implements FileStore {
   }
   async blob(ref: ArtifactRef): Promise<Blob> {
     await this.ready;
+    const local = this.localInputs.get(ref.id);
+    if (local) return local.slice(0, local.size, ref.type);
     if(ref.id.startsWith(this.prefix)&&this.directory){const file=await (await this.directory.getFileHandle(ref.id)).getFile();return file.slice(0,file.size,ref.type);}
     return new Blob([new Uint8Array(await this.read(ref))],{type:ref.type});
   }
   async remove(id: string): Promise<void> {
     await this.ready;
+    if (this.localInputs.delete(id)) return;
     const target=this.writers.get(id);if(target){this.writers.delete(id);await target.writer.abort().catch(()=>{});}
     if (!id.startsWith('opfs-')) return this.memory.remove(id);
     if (id.startsWith(this.prefix)) await this.directory?.removeEntry(id).catch(() => {});
@@ -163,6 +188,7 @@ export class OpfsFileStore implements FileStore {
       await this.ready;
       await Promise.allSettled([...this.pending]);
       await Promise.allSettled([...this.writers.values()].map(target=>target.writer.abort()));this.writers.clear();
+      this.localInputs.clear();
       this.memory = new MemoryFileStore();
       try { await this.sessions?.removeEntry(this.sessionId, { recursive: true }); }
       catch { /* Retry on the next startup; never block navigation. */ }

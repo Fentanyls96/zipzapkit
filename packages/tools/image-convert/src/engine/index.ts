@@ -1,3 +1,5 @@
+import { extraModes, isExtraMode } from '../extra-options.js';
+import { imageExtra } from './extras.js';
 import { imageAction } from './actions.js';
 import { photoDetails, removeDetails } from './details.js';
 import type { ArtifactRef, EngineContext, ImageCodec, OperationRequest, OperationResult, RasterImage, ToolEngine } from '@repo/core/contract';
@@ -98,6 +100,9 @@ export const engine: ToolEngine = { operations: {
   rotate: (request,ctx)=>imageAction(request,ctx,'rotate'),
   svg: (request,ctx)=>imageAction(request,ctx,'svg'),
   favicon: (request,ctx)=>imageAction(request,ctx,'favicon'),
-  preview: (request,ctx)=>imageAction(request,ctx,'preview'),
+  ...Object.fromEntries(extraModes.map(mode => [mode, (request: OperationRequest, ctx: EngineContext) => imageExtra(request, ctx, mode)])),
+  preview: (request, ctx) => isExtraMode(request.params.mode)
+    ? imageExtra(request, ctx, request.params.mode, true)
+    : imageAction(request, ctx, 'preview'),
   async capabilities(_request,ctx) { check(ctx); const image = codec(ctx); return {outputs:[],summary:{decodes:[...image.decodes],encodes:[...image.encodes]}}; },
 } };

@@ -82,7 +82,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     let worker: Worker;
     try { worker = entry.createWorker(); }
     catch { setError(m.failedLoad); setLoadFailed(true); for (const id of owned) void files.remove(id); return; }
-    const unexpose = exposeFileStore(ownedFiles(files, ref => { if(disposed)void files.remove(ref.id);else owned.add(ref.id); }, id => owned.delete(id)), worker);
+    const unexpose = exposeFileStore(ownedFiles(manifest.id === 'image-convert' ? files.transient ?? files : files, ref => { if(disposed)void files.remove(ref.id);else owned.add(ref.id); }, id => owned.delete(id)), worker);
     const client = createEngineClient(worker);
     const disconnectPlatform = entry.connectPlatform?.(worker);
     const license = getWebLicense();
@@ -142,7 +142,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     try {
       for(const item of files) {
         const {file,type}=item;
-        const ref=item.ref ?? (runtime.files.importFile?await runtime.files.importFile(file,type,()=>token!==generation.current):await runtime.files.write(new Uint8Array(await file.arrayBuffer()),{type,name:file.webkitRelativePath||file.name}));
+        const ref=item.ref ?? (runtime.files.importFile?await runtime.files.importFile(file,type,()=>token!==generation.current,type.startsWith('image/')):await runtime.files.write(new Uint8Array(await file.arrayBuffer()),{type,name:file.webkitRelativePath||file.name}));
         if(!item.ref)created.add(ref.id);item.ref=ref;refs.push(ref);runtime.owned.add(ref.id);
         if(token!==generation.current)throw {code:'cancelled'};
       }
@@ -164,7 +164,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     if (!runtime || lock.current || forward) return;
     if(host && !replacing) {
       const operation=currentOperation.current;
-      const multiple=manifest.id==='pdf-kit'&&manifest.actions.some(action=>action.operation===operation&&action.maxFiles>1) || ['merge','zip','convert','combine','csv-xlsx','from-images','sort','filter','hash','remove-details'].includes(operation) || manifest.actions.some(action=>action.operation===operation && isIndependentAction(manifest.id,action.id));
+      const multiple=['pdf-kit','image-convert'].includes(manifest.id)&&manifest.actions.some(action=>action.operation===operation&&action.maxFiles>1) || ['merge','zip','convert','combine','csv-xlsx','from-images','sort','filter','hash','remove-details'].includes(operation) || manifest.actions.some(action=>action.operation===operation && isIndependentAction(manifest.id,action.id));
       if(!multiple){setReplacement({files,source});return;}
     }
     lock.current=true;setBusy(true);setError('');setNotice('');
@@ -179,10 +179,10 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
       // A wildcard archive workspace explicitly handles opaque files too.
       const matches=selectionMatch(next,routingManifests);
       const selected=preselectedAction(manifest,preset,presetParams,new URLSearchParams(location.search));
-      const preferredSpec=host?manifest.actions.find(action=>action.operation===currentOperation.current):selected;
+      const preferredSpec=host?manifest.actions.find(action=>action.id===currentAction.current):selected;
       const preferredFiles=preferredSpec?detected.filter(file=>preferredSpec.accepts.includes(file.type)||preferredSpec.accepts.includes('*')):[];
       const own=preferredSpec&&preferredFiles.length?matchingActions(preferredFiles,[manifest]):manifest.accepts.types.includes('*')?matchingActions(detected,[manifest]):matches.all.offered.filter(choice=>choice.toolId===manifest.id);
-      const preferred=own.find(choice=>choice.action.id===(host?manifest.actions.find(action=>action.operation===currentOperation.current && (action.operation!=='word'||action.params.format===currentOptions.current.format))?.id:selected?.id));
+      const preferred=own.find(choice=>choice.action.id===preferredSpec?.id);
       const choice=preferred ?? (!pending && matches.groups.length<=1 && !matches.skipped.length && own.length===1?own[0]:undefined);
       if(host){runtime.client.cancelAll();const inputs=new Set(host.inputs.map(ref=>ref.id));for(const id of runtime.owned)if(!inputs.has(id)){void runtime.files.remove(id);runtime.owned.delete(id);}setHost(undefined);setOutputs([]);}
       const chosenFiles=choice&&choice.action.id===preferredSpec?.id?preferredFiles:manifest.accepts.types.includes('*')?detected:matches.all.files;
@@ -193,7 +193,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     finally{lock.current=false;setBusy(false);}
     if(direct)await choose(direct.choice,direct.files,source);
   }
-  function addPdfFiles() {
+  function addWorkspaceFiles() {
     const picker=input.current;if(!picker)return;
     picker.accept=manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')??'';
     picker.click();
@@ -206,7 +206,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     for(const key of ['mode','intent'])if(schema[key] && !(key in selected))selected[key]=schema[key].default;
     for(const key of Object.keys(resolved)) {
       if(key==='mode' || key==='intent')continue;
-      if(query.has(key) || key in explicit && (!fromQuery || !(key in selected)))selected[key]=resolved[key]!;
+      if ((schema[key]?.url !== false && query.has(key)) || (key in explicit && (!fromQuery || !(key in selected))))selected[key]=resolved[key]!;
     }
     if(resolved.mode===selected.mode && !('intent' in choice.action.params) && (!fromQuery && 'intent' in explicit || query.has('intent')))selected.intent=resolved.intent!;
     return selected;
@@ -230,16 +230,20 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
             currentAction.current=usageAction(manifest, operation, request.params, currentAction.current);
           }
           const action = currentAction.current;
-          if (!['capabilities','inspect','thumbnail','preview','signature','photo-details','__for-each'].includes(operation))currentOperation.current=operation;
+          const visible = !['capabilities','inspect','thumbnail','preview','signature','photo-details','bundle'].includes(operation);
+          if (visible && operation !== '__for-each') currentOperation.current = operation;
           const token = generation.current;
-          const visible = !['capabilities','inspect','thumbnail','preview','signature','photo-details'].includes(operation);
           if (visible) { setOutputs([]); setKitState('working'); setDuration(undefined); }
           let endProcessing = () => {};
           try {
             if (manifest.features.length) endProcessing = await runtime.license.beginProcessing();
             const started = performance.now();
             const result = await runtime.client.run(operation, request, onProgress);
-            if (visible && token === generation.current) { setDuration(formatDuration(performance.now() - started, locale)); setKitState(result.warnings?.length ? 'error' : 'done'); }
+            if (visible && token === generation.current) {
+              const partialImageBatch = manifest.id === 'image-convert' && ['watermark','grayscale','pad','stitch'].includes(operation) && result.outputs.length > 0;
+              setDuration(formatDuration(performance.now() - started, locale));
+              setKitState(result.warnings?.length && !partialImageBatch ? 'error' : 'done');
+            }
             for (const ref of result.outputs) runtime.owned.add(ref.id);
             if (visible && token === generation.current) setOutputs(result.outputs);
             if (counted) telemetry.track('operation_success', { action }); return result;
@@ -295,12 +299,13 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     }).slice(0, 3) : []),
     ...next.map(tool => { const other = tools.find(item=>item.id===tool.id); return { key: tool.id, href: localePath(locale, `/${tool.id}/`), name: other?.title, line: other?.menuLine }; }),
   ].slice(0, 6);
+  const canAddFiles = manifest.id === 'pdf-kit' || manifest.id === 'image-convert' && workspaceAction && ['watermark','grayscale','pad','stitch'].includes(workspaceAction.operation);
   if(forward)return <ToolIsland manifest={forward.manifest} locale={locale} initialInputs={forward.refs} initialSource={forward.source} presetParams={forward.params} initialSelection={forward.files}/>;
   return <div className="tool-island" data-state={kitState} data-testid="tool-island">
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="kit-status">{pending ? m.actionChoice : bubbleText(kitState, content.ui.bubbleIdle, m)}{kitState === 'done' && duration ? ` ${m.done.replace('{time}',duration)}` : ''}</p>
     {host&&<SkippedSelection names={skippedNames}/>}
-    {host&&manifest.id==='pdf-kit'&&<input ref={input} data-testid="file-input" type="file" hidden multiple accept={manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')} disabled={busy||kitState==='working'} onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';if(files.length)void intake(files,'picker');}}/>}
-    {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(manifest.id==='pdf-kit'?{onAddFiles:addPdfFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentAction.current=usageAction(manifest,operation,params,currentAction.current);currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
+    {host&&canAddFiles&&<input ref={input} data-testid="file-input" type="file" hidden multiple accept={manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')} disabled={busy||kitState==='working'} onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';if(files.length)void intake(files,'picker');}}/>}
+    {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(canAddFiles?{onAddFiles:addWorkspaceFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentAction.current=usageAction(manifest,operation,params,currentAction.current);currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
       <FileBox state={kitState} idle={content.ui.bubbleIdle ?? m.bubbleIdle} bubble={pending ? '' : error ? error.startsWith(m.unsupportedFile) ? m.unsupportedFile : undefined : undefined} label={pending ? <SelectionChoice selection={pending} tools={tools} onGroup={id=>setPending({...pending,active:id})} onClear={()=>{generation.current++;for(const item of selectionFiles.current)if(item.ref){void runtime?.files.remove(item.ref.id);runtime?.owned.delete(item.ref.id);}selectionFiles.current=[];currentInputs.current=[];currentOptions.current={};setPending(undefined);setError('');setKitState('idle');if(input.current)input.current.value='';}} onAdd={()=>input.current?.click()} onPick={(choice,files)=>void choose(choice,files,pending.source)}/> : undefined} hint={pending ? undefined : kitState==='over' && dragNote ? dragNote : dropHint} disabled={!runtime || busy} inputRef={input} multiple many={fileLimit>1} accept={routingManifests.some(tool=>tool.id==='file-hash')?undefined:routingManifests.flatMap(tool=>[...tool.accepts.types.filter(type=>type!=='*'),...tool.accepts.extensions]).join(',')} onFiles={(files,source)=>void intake(files,source)} onOver={(over,summary)=>{if(!lock.current){setKitState(over ? 'over' : error ? 'error' : 'idle');setDragNote(over ? summary ?? '' : '');}}}>
         {manifest.samples.map(sample => <button key={sample.id} className="secondary" data-testid={`sample-${sample.id}`} disabled={!runtime || busy} onClick={() => { const bytes = runtime?.samples.get(sample.id); if (!bytes?.length) { setError(m.sampleError); return; } void intake([new File([new Uint8Array(bytes)], sample.file.split('/').pop()!, { type: sample.type })], 'sample'); }}>{content.sampleLabels[sample.id]}</button>)}
       </FileBox>

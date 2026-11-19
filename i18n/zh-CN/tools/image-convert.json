@@ -107,7 +107,70 @@
       "flipY": "垂直翻转",
       "svgWidth": "PNG 宽度",
       "svgHeight": "PNG 高度",
-      "remove-details": "去除照片信息"
+      "remove-details": "去除照片信息",
+      "watermark": "⟦todo⟧ Add watermark",
+      "grayscale": "⟦todo⟧ Black and white",
+      "pad": "⟦todo⟧ Fit to shape",
+      "stitch": "⟦todo⟧ Combine images",
+      "split": "⟦todo⟧ Split image",
+      "outputFormat": "⟦todo⟧ Output format",
+      "outputQuality": "⟦todo⟧ Quality",
+      "auto": "⟦todo⟧ Auto",
+      "markText": "⟦todo⟧ Watermark text",
+      "markPosition": "⟦todo⟧ Position",
+      "markSize": "⟦todo⟧ Size (%)",
+      "markOpacity": "⟦todo⟧ Opacity",
+      "markColor": "⟦todo⟧ Text colour",
+      "markOutline": "⟦todo⟧ Outline text",
+      "markAngle": "⟦todo⟧ Angle",
+      "markSpacing": "⟦todo⟧ Spacing",
+      "top-left": "⟦todo⟧ Top left",
+      "top": "⟦todo⟧ Top",
+      "top-right": "⟦todo⟧ Top right",
+      "left": "⟦todo⟧ Left",
+      "centre": "⟦todo⟧ Centre",
+      "right": "⟦todo⟧ Right",
+      "bottom-left": "⟦todo⟧ Bottom left",
+      "bottom": "⟦todo⟧ Bottom",
+      "bottom-right": "⟦todo⟧ Bottom right",
+      "tiled": "⟦todo⟧ Tiled",
+      "-30": "⟦todo⟧ 30° left",
+      "-45": "⟦todo⟧ 45° left",
+      "sparse": "⟦todo⟧ Sparse",
+      "normal": "⟦todo⟧ Normal",
+      "dense": "⟦todo⟧ Dense",
+      "padMode": "⟦todo⟧ Padding",
+      "padRatio": "⟦todo⟧ Shape",
+      "padFill": "⟦todo⟧ Fill",
+      "padColor": "⟦todo⟧ Fill colour",
+      "borderSize": "⟦todo⟧ Thickness (%)",
+      "ratio": "⟦todo⟧ Fit to shape",
+      "border": "⟦todo⟧ Even border",
+      "colour": "⟦todo⟧ Solid colour",
+      "transparent": "⟦todo⟧ Clear",
+      "4:5": "⟦todo⟧ 4:5",
+      "3:4": "⟦todo⟧ 3:4",
+      "2:3": "⟦todo⟧ 2:3",
+      "9:16": "⟦todo⟧ 9:16",
+      "3:2": "⟦todo⟧ 3:2",
+      "stitchDirection": "⟦todo⟧ Direction",
+      "stitchFit": "⟦todo⟧ Image fit",
+      "gap": "⟦todo⟧ Gap (px)",
+      "vertical": "⟦todo⟧ Vertical",
+      "horizontal": "⟦todo⟧ Side by side",
+      "smallest": "⟦todo⟧ Match smallest",
+      "largest": "⟦todo⟧ Match largest",
+      "none": "⟦todo⟧ Original sizes",
+      "grid": "⟦todo⟧ Grid",
+      "gridRows": "⟦todo⟧ Rows",
+      "gridCols": "⟦todo⟧ Columns",
+      "squareTiles": "⟦todo⟧ Make square tiles",
+      "1x2": "⟦todo⟧ 1 × 2",
+      "2x1": "⟦todo⟧ 2 × 1",
+      "1x3": "⟦todo⟧ 1 × 3",
+      "3x1": "⟦todo⟧ 3 × 1",
+      "2x2": "⟦todo⟧ 2 × 2",
+      "3x3": "⟦todo⟧ 3 × 3"
     },
     "ui": {
       "outcomeReady.convert": "你会得到 **{n} 张图片**，格式为 {format}。",
@@ -243,7 +306,96 @@
       "photoNo": "否",
       "photoUnknown": "未找到",
       "photoOrientation": "保留显示方向。其他 Exif 信息全部删除。",
-      "retry": "重试"
+      "retry": "重试",
+      "action.watermark": "⟦todo⟧ Add watermark",
+      "actionHint.watermark": "⟦todo⟧ Put text on your pictures",
+      "action.grayscale": "⟦todo⟧ Black and white",
+      "actionHint.grayscale": "⟦todo⟧ Turn colours into shades of grey",
+      "action.pad": "⟦todo⟧ Fit to shape",
+      "actionHint.pad": "⟦todo⟧ Add space to fit a shape",
+      "action.border": "⟦todo⟧ Add border",
+      "actionHint.border": "⟦todo⟧ Frame the whole picture",
+      "action.stitch": "⟦todo⟧ Combine images",
+      "actionHint.stitch": "⟦todo⟧ Join pictures into one",
+      "action.split": "⟦todo⟧ Split image",
+      "actionHint.split": "⟦todo⟧ Cut a picture into numbered tiles",
+      "buttonPlain.watermark": "⟦todo⟧ Apply watermark",
+      "outcomePlain.watermark": "⟦todo⟧ Get a marked copy of each picture.",
+      "buttonPlain.grayscale": "⟦todo⟧ Make grey copies",
+      "outcomePlain.grayscale": "⟦todo⟧ Get a grey copy of each picture.",
+      "buttonPlain.pad": "⟦todo⟧ Apply padding",
+      "outcomePlain.pad": "⟦todo⟧ Get copies with space to fit the shape.",
+      "buttonPlain.border": "⟦todo⟧ Apply border",
+      "outcomePlain.border": "⟦todo⟧ Get a framed copy of each picture.",
+      "buttonPlain.stitch": "⟦todo⟧ Combine images",
+      "outcomePlain.stitch": "⟦todo⟧ Get one picture in the order shown.",
+      "buttonPlain.split": "⟦todo⟧ Split image",
+      "outcomePlain.split": "⟦todo⟧ Get numbered tiles and one ZIP.",
+      "extra.lock": "⟦todo⟧ No upload. No account.",
+      "extra.placeholder": "⟦todo⟧ For verification only",
+      "extra.hex": "⟦todo⟧ Hex colour",
+      "extra.background": "⟦todo⟧ Background colour",
+      "extra.gridCustom": "⟦todo⟧ Custom grid",
+      "extra.downloadZip": "⟦todo⟧ Download ZIP",
+      "extra.add": "⟦todo⟧ Add files",
+      "extra.removeSymbol": "⟦todo⟧ ×",
+      "extra.remove": "⟦todo⟧ Remove {name}",
+      "extra.earlier": "⟦todo⟧ Move up",
+      "extra.later": "⟦todo⟧ Move down",
+      "extra.reorder": "⟦todo⟧ Drag to reorder",
+      "extra.sort": "⟦todo⟧ Sort by name",
+      "extra.needTwo": "⟦todo⟧ Add another image to combine.",
+      "extra.tiles": "⟦todo⟧ Tiles",
+      "extra.edited": "⟦todo⟧ Your edited images are ready.",
+      "extra.batchSummary": "⟦todo⟧ {converted} ready, {skipped} skipped.",
+      "extra.previewFailed": "⟦todo⟧ Couldn’t show the preview. Check the image and settings.",
+      "extra.scaled": "⟦todo⟧ The combined image was scaled down to fit.",
+      "extra.jpegClear": "⟦todo⟧ Choose Auto, PNG or WebP for clear padding.",
+      "option.outputFormat.auto": "⟦todo⟧ Keep the source format when possible.",
+      "option.outputFormat.image/jpeg": "⟦todo⟧ Save JPEG with a white background.",
+      "option.outputFormat.image/png": "⟦todo⟧ Keep clear areas and save without quality loss.",
+      "option.outputFormat.image/webp": "⟦todo⟧ Keep clear areas and set the quality.",
+      "option.markPosition.top-left": "⟦todo⟧ Place the text in the upper left corner.",
+      "option.markPosition.top": "⟦todo⟧ Centre the text along the top.",
+      "option.markPosition.top-right": "⟦todo⟧ Place the text in the upper right corner.",
+      "option.markPosition.left": "⟦todo⟧ Centre the text along the left edge.",
+      "option.markPosition.centre": "⟦todo⟧ Put the text in the middle.",
+      "option.markPosition.right": "⟦todo⟧ Centre the text along the right edge.",
+      "option.markPosition.bottom-left": "⟦todo⟧ Place the text in the lower left corner.",
+      "option.markPosition.bottom": "⟦todo⟧ Centre the text along the bottom.",
+      "option.markPosition.bottom-right": "⟦todo⟧ Place the text in the lower right corner.",
+      "option.markPosition.tiled": "⟦todo⟧ Repeat the text across the picture.",
+      "option.markAngle.0": "⟦todo⟧ Keep the repeated text level.",
+      "option.markAngle.-30": "⟦todo⟧ Tilt the repeated text slightly.",
+      "option.markAngle.-45": "⟦todo⟧ Tilt the repeated text further.",
+      "option.markSpacing.sparse": "⟦todo⟧ Leave more space between marks.",
+      "option.markSpacing.normal": "⟦todo⟧ Leave a moderate gap between marks.",
+      "option.markSpacing.dense": "⟦todo⟧ Put the marks closer together.",
+      "option.padMode.ratio": "⟦todo⟧ Add space to reach the chosen shape.",
+      "option.padMode.border": "⟦todo⟧ Add the same thickness to each edge.",
+      "option.padRatio.1:1": "⟦todo⟧ Make the width and height equal.",
+      "option.padRatio.4:5": "⟦todo⟧ Make a slightly tall picture.",
+      "option.padRatio.3:4": "⟦todo⟧ Use a classic portrait shape.",
+      "option.padRatio.2:3": "⟦todo⟧ Use a tall photo shape.",
+      "option.padRatio.9:16": "⟦todo⟧ Use a tall phone screen shape.",
+      "option.padRatio.16:9": "⟦todo⟧ Use a widescreen shape.",
+      "option.padRatio.4:3": "⟦todo⟧ Use a classic landscape shape.",
+      "option.padRatio.3:2": "⟦todo⟧ Use a wide photo shape.",
+      "option.padRatio.custom": "⟦todo⟧ Enter your own width and height ratio.",
+      "option.padFill.colour": "⟦todo⟧ Fill the new space with a colour.",
+      "option.padFill.transparent": "⟦todo⟧ Leave the new space clear.",
+      "option.stitchDirection.vertical": "⟦todo⟧ Stack the pictures from top to bottom.",
+      "option.stitchDirection.horizontal": "⟦todo⟧ Lay the pictures from left to right.",
+      "option.stitchFit.smallest": "⟦todo⟧ Match the narrowest width or shortest height.",
+      "option.stitchFit.largest": "⟦todo⟧ Match the widest width or tallest height.",
+      "option.stitchFit.none": "⟦todo⟧ Centre each picture at its own size.",
+      "option.grid.1x2": "⟦todo⟧ Cut one row of two tiles.",
+      "option.grid.2x1": "⟦todo⟧ Cut two rows of one tile.",
+      "option.grid.1x3": "⟦todo⟧ Cut one row of three tiles.",
+      "option.grid.3x1": "⟦todo⟧ Cut three rows of one tile.",
+      "option.grid.2x2": "⟦todo⟧ Cut four tiles in two rows.",
+      "option.grid.3x3": "⟦todo⟧ Cut nine tiles in three rows.",
+      "option.grid.custom": "⟦todo⟧ Enter your own row and column counts."
     },
     "sampleLabels": {},
     "featureLabels": {},
@@ -615,6 +767,196 @@
         {
           "q": "损坏的照片会被修复吗？",
           "a": "格式异常的文件会在保存前被拒绝。请选择完好的原图再试。"
+        }
+      ]
+    },
+    "add-watermark-to-image": {
+      "title": "⟦todo⟧ Add a watermark to an image",
+      "h1": "⟦todo⟧ Add a watermark.",
+      "tagline": "⟦todo⟧ Put your text on a picture.",
+      "description": "⟦todo⟧ Add a text watermark to an image. Pick a corner or repeat the mark across the picture, then check the preview and download.",
+      "answer": "⟦todo⟧ Put a name, date or note on a picture with a text watermark. Pick the size, colour and position, or repeat the mark across the picture. Preview the text before saving each picture or a ZIP. A visible watermark marks a copy that someone can still edit or share.",
+      "steps": [
+        "⟦todo⟧ Choose the images to mark.",
+        "⟦todo⟧ Enter your text and check its placement in the preview.",
+        "⟦todo⟧ Apply the watermark and download the images."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ Can I use Chinese or Japanese text?",
+          "a": "⟦todo⟧ Watermarks use your device’s fonts. Some devices lack Chinese or Japanese fonts, so check the preview."
+        },
+        {
+          "q": "⟦todo⟧ Does a watermark protect the copy?",
+          "a": "⟦todo⟧ A visible watermark marks the copy. Someone can still edit or share it."
+        },
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ Can I edit several images at once?",
+          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+        }
+      ]
+    },
+    "watermark-id-copy": {
+      "title": "⟦todo⟧ Watermark an ID copy",
+      "h1": "⟦todo⟧ Watermark an ID copy.",
+      "tagline": "⟦todo⟧ Mark your copy with its purpose.",
+      "description": "⟦todo⟧ Add your own note across an ID copy. Check that the document stays readable before you download it.",
+      "answer": "⟦todo⟧ Put a note on an ID copy to show who it is for or why it was made. The tool starts with a light, angled mark across the picture. You supply the text and can check the document’s readability in the preview before you download the marked copy.",
+      "steps": [
+        "⟦todo⟧ Choose a picture of your ID copy.",
+        "⟦todo⟧ Enter its purpose and check that the copy stays readable.",
+        "⟦todo⟧ Apply the watermark and download the marked copy."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ Does a watermark protect the copy?",
+          "a": "⟦todo⟧ A visible watermark marks the copy. Someone can still edit or share it."
+        },
+        {
+          "q": "⟦todo⟧ Can I use Chinese or Japanese text?",
+          "a": "⟦todo⟧ Watermarks use your device’s fonts. Some devices lack Chinese or Japanese fonts, so check the preview."
+        },
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ What could the note say?",
+          "a": "⟦todo⟧ Use the name of the recipient, the date or what the copy is for. Leave personal numbers out of the note."
+        }
+      ]
+    },
+    "black-and-white-image": {
+      "title": "⟦todo⟧ Make an image black and white",
+      "h1": "⟦todo⟧ Make images black and white.",
+      "tagline": "⟦todo⟧ Turn colours into shades of grey.",
+      "description": "⟦todo⟧ Make a photo or screenshot black and white. Check the grey tones in the preview and save as JPG, PNG or WebP.",
+      "answer": "⟦todo⟧ Black and white converts the colours in a picture to shades of grey. The picture keeps its dimensions, and PNG and WebP can keep clear areas. Use it on a single picture or on a batch, then download each image or collect them in a ZIP.",
+      "steps": [
+        "⟦todo⟧ Choose the pictures to turn black and white.",
+        "⟦todo⟧ Check the preview and choose an output format.",
+        "⟦todo⟧ Make the grey copies and download them."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ Can I edit several images at once?",
+          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+        },
+        {
+          "q": "⟦todo⟧ Will clear areas stay clear?",
+          "a": "⟦todo⟧ PNG and WebP keep clear areas. JPEG fills them with white."
+        }
+      ]
+    },
+    "pad-image-to-square": {
+      "title": "⟦todo⟧ Pad an image to a square",
+      "h1": "⟦todo⟧ Fit images to a square.",
+      "tagline": "⟦todo⟧ Keep the whole picture inside a square.",
+      "description": "⟦todo⟧ Make an image square by adding space around it. Choose a colour or clear padding and preview the whole picture.",
+      "answer": "⟦todo⟧ Make an image square by adding space to its shorter side. The picture is centred and keeps its original size and pixels before encoding. You can pick another ratio or enter your own. Fill the extra space with any colour or leave it clear for use on another background.",
+      "steps": [
+        "⟦todo⟧ Choose the images to fit.",
+        "⟦todo⟧ Pick a shape and choose what fills the extra space.",
+        "⟦todo⟧ Apply the padding and download."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ Can I edit several images at once?",
+          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+        },
+        {
+          "q": "⟦todo⟧ Can the added space be transparent?",
+          "a": "⟦todo⟧ Choose Clear with PNG, WebP or Auto. Auto uses PNG for a JPEG source when the padding is clear."
+        }
+      ]
+    },
+    "add-border-to-image": {
+      "title": "⟦todo⟧ Add a border to an image",
+      "h1": "⟦todo⟧ Add an image border.",
+      "tagline": "⟦todo⟧ Put the same border on every side.",
+      "description": "⟦todo⟧ Add an even border around a photo or screenshot. Choose its thickness and colour, then preview and download.",
+      "answer": "⟦todo⟧ Add an even border outside every edge of a picture. The thickness is a percentage of the shorter side. The picture inside the border keeps its original dimensions. Set the colour and preview the result, then download one picture or a ZIP of the batch.",
+      "steps": [
+        "⟦todo⟧ Choose the images to frame.",
+        "⟦todo⟧ Set the border thickness and fill.",
+        "⟦todo⟧ Preview and download the framed images."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ Can I edit several images at once?",
+          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+        },
+        {
+          "q": "⟦todo⟧ Does the border cover the picture?",
+          "a": "⟦todo⟧ The border adds space outside your picture. Each side gets the same thickness."
+        }
+      ]
+    },
+    "combine-images-vertically": {
+      "title": "⟦todo⟧ Combine images vertically",
+      "h1": "⟦todo⟧ Combine images vertically.",
+      "tagline": "⟦todo⟧ Stack your pictures into one long image.",
+      "description": "⟦todo⟧ Stack photos or screenshots into one long picture. Reorder them, set a gap and choose how to fit their widths.",
+      "answer": "⟦todo⟧ Combine two or more images in the order you set. Stack them vertically for a long screenshot, or lay them side by side. You can match their widths or heights, or keep each image at its own size. Add a gap to give each picture room.",
+      "steps": [
+        "⟦todo⟧ Choose the pictures to combine.",
+        "⟦todo⟧ Put them in order and set the fit and spacing.",
+        "⟦todo⟧ Combine and download one image."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ Can I keep each picture at its own size?",
+          "a": "⟦todo⟧ Choose Original sizes to centre each picture on the background. A combined picture beyond the size limit is scaled down."
+        },
+        {
+          "q": "⟦todo⟧ Can I join screenshots side by side?",
+          "a": "⟦todo⟧ Choose Side by side. The fit options then match heights instead of widths."
+        }
+      ]
+    },
+    "split-image-grid": {
+      "title": "⟦todo⟧ Split an image into a grid",
+      "h1": "⟦todo⟧ Split an image into tiles.",
+      "tagline": "⟦todo⟧ Get numbered tiles and one ZIP.",
+      "description": "⟦todo⟧ Cut an image into a grid of numbered tiles. Choose rows and columns or make square tiles, then download a ZIP.",
+      "answer": "⟦todo⟧ Split one picture into a grid and get numbered files in reading order. Download the tiles individually or together in a ZIP. Square tiles crop the picture around its centre before splitting. For a social grid, start with the last tile and post the rest in reverse order.",
+      "steps": [
+        "⟦todo⟧ Choose the picture to split.",
+        "⟦todo⟧ Pick the grid or enter rows and columns.",
+        "⟦todo⟧ Split the picture and download the ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ What happens to JPEG files?",
+          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+        },
+        {
+          "q": "⟦todo⟧ Which tile should I post first?",
+          "a": "⟦todo⟧ Social grids show the newest post first. Post the last numbered tile first and work backwards."
+        },
+        {
+          "q": "⟦todo⟧ Where do uneven pixels go?",
+          "a": "⟦todo⟧ Any extra pixels go to the first rows and columns. Choose Square tiles for equal squares cut from the centre."
         }
       ]
     }

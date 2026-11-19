@@ -70,7 +70,7 @@ function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
       const selected = 'content' in manifest ? manifest : await module.manifestFor(manifest.id,locale);
       for(const {file,type} of group.files) {
         if(token!==generation.current)return;
-        const ref=files.importFile ? await files.importFile(file,type,()=>token!==generation.current) : await files.write(new Uint8Array(await file.arrayBuffer()),{name:file.webkitRelativePath || file.name,type});refs.push(ref);
+        const ref=files.importFile ? await files.importFile(file,type,()=>token!==generation.current,type.startsWith('image/')) : await files.write(new Uint8Array(await file.arrayBuffer()),{name:file.webkitRelativePath || file.name,type});refs.push(ref);
       }
       if(token!==generation.current)return;
       owned.current=refs;

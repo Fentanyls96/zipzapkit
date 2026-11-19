@@ -1,3 +1,4 @@
+import { addImageActions } from './extra-content.js';
 import type { ToolManifest } from '@repo/core/contract';
 
 export const engineErrorCodes = ['codec-unavailable','decode-unsupported','encode-unsupported','image-invalid','image-too-large','invalid-options','intake-invalid','cancelled','file-unavailable','file-not-found','internal-error','unknown-operation','svg-invalid'] as const;
@@ -423,3 +424,5 @@ for (const [id, page] of Object.entries({"png-to-jpg": {"answer": "PNG to JPG co
   if (page.steps) content.steps = page.steps;
   content.faq = [...(content.faq ?? []), ...page.faq];
 }
+
+addImageActions(manifest, rasterTypes);

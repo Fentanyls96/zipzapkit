@@ -12,17 +12,20 @@ import { paymentConfig } from '../license-browser';
 import { skus } from '@repo/gateway/skus';
 
 import { guidePath } from '../guides/discovery';
+import { languageName } from '../locale-path';
 type Props = (typeof toolRoutes)[number];
 const { manifest, locale, preset } = Astro.props;
 const { messages: m, discovery: d, guides } = translations(locale);
 const content = resolveContent(manifest, locale, preset);
+// Distinguish provisional metadata when locales carry the same English copy.
+const metadata = (value: string) => value.startsWith('⟦todo⟧ ') ? `${value} (${languageName(locale)})` : value;
 const jsonld = toolGraph(Astro.props, content, site, { configured: paymentConfig !== null, skus }, {messages:m,discovery:d});
 const next = relatedTools(manifest, toolCatalog.map(entry => entry.manifest));
 const reading = guides.filter(guide => guide.tool === (preset?.slug ?? manifest.id) || guide.related.includes(preset?.slug ?? manifest.id));
 // A tool may show what goes in and what comes out before any file is dropped. The text lives in its manifest.
 const example = content.ui['example.before'] && content.ui['example.after'] ? { before: content.ui['example.before'], rows: content.ui['example.after'].split('\n').map(line => line.split('|')), note: content.ui['example.note'] } : undefined;
 ---
-<Layout preloadMascot title={content.title} description={content.description} locale={locale} alternates={alternateLinks(Astro.props, toolRoutes, site)} structuredData={jsonld}>
+<Layout preloadMascot title={metadata(content.title)} description={metadata(content.description)} locale={locale} alternates={alternateLinks(Astro.props, toolRoutes, site)} structuredData={jsonld}>
   <section class="first-screen" aria-labelledby="tool-title">
     <div class="hero tool-hero"><h1 id="tool-title">{content.h1}</h1><p class="tagline">{content.tagline}</p></div>
     <div class="workspace-wrap"><ToolIsland client:load routingTools={toolCatalog.map(entry=>homeTool(entry.manifest,locale))} manifest={pageManifest(manifest, locale)} copy={{messages:m,discovery:d}} locale={locale} presetParams={preset?.params ?? {}} preset={pagePreset(manifest, locale, preset)} /></div>

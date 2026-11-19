@@ -102,6 +102,24 @@ afterEach(async () => {
   vi.useRealTimers();
 });
 
+it('keeps private image imports and derived artifacts out of OPFS', async () => {
+  const root = new FakeDirectory();
+  const store = open(root, new FakeLocks());
+  await store.ready;
+  const input = await store.importFile(new File([bytes], 'private.png', { type: 'image/png' }), 'image/png', () => false, true);
+  const output = await store.transient.write(bytes, { name: 'marked.png', type: 'image/png' });
+  expect(await store.transient.read(input)).toEqual(bytes);
+  expect(await store.readRange(input, 1, 1)).toEqual(bytes.slice(1, 2));
+  expect(await store.read(output)).toEqual(bytes);
+  const sessions = await root.getDirectoryHandle('sessions');
+  const directory = await sessions.getDirectoryHandle(store.sessionId);
+  expect([...directory.children.keys()]).toEqual(['heartbeat']);
+  await store.remove(input.id);
+  await store.transient.remove(output.id);
+  await expect(store.read(input)).rejects.toMatchObject({ code: 'file-not-found' });
+  await expect(store.read(output)).rejects.toMatchObject({ code: 'file-not-found' });
+});
+
 it('sweeps a dead session but preserves a live session in another tab', async () => {
   const root = new FakeDirectory();
   const locks = new FakeLocks();

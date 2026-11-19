@@ -1,10 +1,12 @@
 import { formatNumber } from '@repo/core';
 import { resolveContent } from '@repo/core';
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { formatCount, independentFormat } from '@repo/core';
 import type { ActionSpec, ArtifactRef, JsonValue, WorkspaceHost } from '@repo/core/contract';
 import type { EachSummary } from '@repo/core/runtime';
 import { useCopy, stringMessages } from '../locale-copy';
+
+const CsvTextOptions = lazy(() => import('../../../../packages/tools/sheet-kit/src/ui/CsvTextOptions'));
 
 export default function BatchWorkspace({host,action,scene,onUnlockFirst}:{host:WorkspaceHost;action:ActionSpec;scene?:ReactNode;onUnlockFirst?:()=>void}) {
   const {messages:m, locale} = useCopy();
@@ -12,15 +14,19 @@ export default function BatchWorkspace({host,action,scene,onUnlockFirst}:{host:W
   const content=resolveContent(host.manifest,host.locale);
   const format=m.batchFormats[independentFormat(host.manifest.id,action.id)! as keyof typeof m.batchFormats];
   const [result,setResult]=useState<{outputs:ArtifactRef[];summary:EachSummary}>(),[progress,setProgress]=useState(''),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[downloadError,setDownloadError]=useState('');
+  const [keepText, setKeepText] = useState<boolean>();
+  const [downloadsInProgress, setDownloadsInProgress] = useState(0);
+  const schema = host.manifest.operations.find(operation => operation.id === action.operation)!.params;
+  const writesCsv = !!schema.keepText;
   useEffect(()=>{
     let ended=false;setResult(undefined);setError('');setDownloadError('');
-    const schema=host.manifest.operations.find(operation=>operation.id===action.operation)!.params;
     const options={...action.params,...Object.fromEntries(Object.entries(host.initialParams).filter(([key])=>Object.hasOwn(schema,key)))};
+    if (writesCsv && keepText !== undefined) options.keepText = keepText;
     void host.run('__for-each',{inputs:host.inputs,params:{operation:action.operation,options}},p=>{
       if(!ended)setProgress(m.batchProgress.replace('{done}',formatNumber(Math.min((p.done??0)+1,host.inputs.length), locale)).replace('{total}',formatNumber(host.inputs.length,locale)).replace('{name}',host.inputs[Math.min(p.done??0,host.inputs.length-1)]!.name));
     }).then(value=>{if(!ended)setResult({outputs:value.outputs,summary:value.summary as unknown as EachSummary});},()=>{if(!ended)setError(m.batchError);});
     return()=>{ended=true;};
-  },[host,action,attempt]);
+  },[host,action,attempt,schema,writesCsv,keepText]);
   const archive=result?.outputs.find(ref=>ref.id===result.summary.archive);
   const u=content.ui;
   const validating=host.manifest.id==='text-kit'&&(action.operation==='json'&&host.initialParams.jsonMode==='validate'||action.operation==='xml'&&host.initialParams.xmlMode==='validate');
@@ -30,19 +36,44 @@ export default function BatchWorkspace({host,action,scene,onUnlockFirst}:{host:W
     if(typeof value?.valid!=='boolean')return null;
     return <div role={value.valid?'status':'alert'}><p>{value.valid?u.valid:u.invalid}</p>{value.errors?.map((error,i)=><p key={i}>{content.errorMessages[error.code]} {detailText(error)}</p>)}</div>;
   }
-  const download=(ref:ArtifactRef)=>{setDownloadError('');void host.download(ref).catch(()=>setDownloadError(m.batchDownloadError));};
+  async function download(ref: ArtifactRef) {
+    setDownloadError('');
+    setDownloadsInProgress(count => count + 1);
+    try { await host.download(ref); }
+    catch { setDownloadError(m.batchDownloadError); }
+    finally { setDownloadsInProgress(count => count - 1); }
+  }
+  function changeKeepText(value: boolean) {
+    for (const ref of result?.outputs ?? []) void host.files.remove(ref.id);
+    setResult(undefined);
+    setError('');
+    setProgress('');
+    setKeepText(value);
+  }
+  const downloadZip = archive && <button className="primary" onClick={()=>void download(archive)}>{m.batchZip}</button>;
   return <section className="workspace-result" aria-label={content.ui[`action.${action.id}`]}>
     <div className="workspace-heading">{scene}<h2 role="status">{result?formatCount(countMessages,'batchReady',result.summary.completed, undefined, locale):error?m.error:progress||m.working}</h2><button className="text-button" onClick={()=>host.reset()}>{content.ui.reset||m.homeBack}</button></div>
+    <div className={writesCsv ? 'sheet-csv-layout' : undefined}>
+    <div>
     <div className="step-guide"><h2 className="step-question">{validating?u.validationResult:m.batchQuestion.replace('{format}',format)}</h2><p className="step-help">{m.batchHelp}</p></div>
     <p className="step-outcome">{(validating?u.validationHelp!:formatCount(countMessages,result?.summary.archiveError?'batchOutcomeFiles':'batchOutcome',result?.summary.completed??host.inputs.length,{format}, locale)).split('**').map((part,i)=>i%2?<strong key={i}>{part}</strong>:part)}</p>
+    </div>
+    {writesCsv && <aside className="sheet-csv-panel">
+      <Suspense fallback={null}>
+        <CsvTextOptions label={content.paramLabels.keepText!} ui={u} keepText={keepText ?? (host.initialParams.keepText === true)}
+          disabled={(!result && !error) || downloadsInProgress > 0} onChange={changeKeepText}/>
+      </Suspense>
+      {downloadZip}
+    </aside>}
+    </div>
     {onUnlockFirst&&result?.summary.files.some(file=>file.error==='locked-pdf')&&<button className="secondary" onClick={onUnlockFirst}>{content.ui.unlockFirst}</button>}
     {downloadError&&<p role="alert">{downloadError}</p>}
     {result?.summary.archiveError&&<p role="alert">{m.batchArchiveError}</p>}
-    {archive&&<button className="primary" onClick={()=>download(archive)}>{m.batchZip}</button>}
+    {!writesCsv && downloadZip}
     {(error||result&&!result.summary.completed)&&<><p role="alert">{error||m.batchEmpty}</p><button className="primary" onClick={()=>setAttempt(n=>n+1)}>{m.batchRetry}</button></>}
     {result&&<ul>{result.summary.files.map(file=>{const input=host.inputs.find(ref=>ref.id===file.input)!;return <li key={file.input}>{file.error?<p role="status">{input.name}{m.selectionSeparator}{content.errorMessages[file.error]||m.batchError} {detailText(file.errorDetail)}</p>:<>
       {!file.outputs.length&&<p>{input.name}</p>}{validation(file.summary)}
-      {file.outputs.map(id=>{const ref=result.outputs.find(ref=>ref.id===id)!;return <button className={!archive&&id===result.outputs[0]?.id?'primary':'secondary'} key={id} onClick={()=>download(ref)}>{m.batchDownload.replace('{name}',ref.name)}</button>;})}
+      {file.outputs.map(id=>{const ref=result.outputs.find(ref=>ref.id===id)!;return <button className={!archive&&id===result.outputs[0]?.id?'primary':'secondary'} key={id} onClick={()=>void download(ref)}>{m.batchDownload.replace('{name}',ref.name)}</button>;})}
       {file.warnings?.map((warning,i)=><p role="status" key={i}>{u[`warning.${warning.code}`]?.replace('{count}',String((warning.detail as {count?:number}|undefined)?.count??0))}</p>)}
     </>}</li>;})}</ul>}
   </section>;

@@ -1330,8 +1330,8 @@ export const manifest: ToolManifest = {
           "title": "JSON to CSV",
           "h1": "JSON to CSV.",
           "tagline": "Give your JSON a table shape.",
-          "description": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected. Choose one file or several; get separate results and a ZIP.",
-          "answer": "JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected. Several files produce independent results and one ZIP. A failed file does not stop the others.",
+          "description": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected by default. Choose one file or several; get separate results and a ZIP.",
+          "answer": "JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected by default. Several files produce independent results and one ZIP. A failed file does not stop the others.",
           "steps": [
             "Give your JSON a table shape.",
             "Check the preview and your choices.",
@@ -1365,8 +1365,8 @@ export const manifest: ToolManifest = {
           "title": "TSV to CSV",
           "h1": "TSV to CSV.",
           "tagline": "Swap tabs for commas. Keep text.",
-          "description": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
-          "answer": "TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
+          "description": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection by default. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
+          "answer": "TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection by default. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
           "steps": [
             "Swap tabs for commas. Keep text.",
             "Check the preview and your choices.",
@@ -1941,7 +1941,7 @@ export const manifest: ToolManifest = {
       "h1": "Make room for your data.",
       "tagline": "Convert, combine and clean your tables.",
       "description": "Convert Excel, CSV and JSON, combine matching tables, clean rows or split files. Check your data on your device.",
-      "answer": "The data kit converts Excel, CSV, TSV and JSON on this device. Preview rows, check detected formatting, combine matching columns, clean tables or split them into files. CSV values stay text in Excel unless you choose detection. Nested JSON uses dotted keys. CSV formula starters are protected, and combined tables are matched by heading.",
+      "answer": "The data kit converts Excel, CSV, TSV and JSON on this device. Preview rows, check detected formatting, combine matching columns, clean tables or split them into files. CSV values stay text in Excel unless you choose detection. Nested JSON uses dotted keys. CSV formula starters are protected by default, and combined tables are matched by heading.",
       "featureList": [
         "All actions free",
         "No file uploads",
@@ -1971,7 +1971,7 @@ export const manifest: ToolManifest = {
         },
         {
           "q": "How are formulas handled?",
-          "a": "CSV formula starters get an apostrophe; plain signed numbers stay as typed. XLSX cells use stored values without executing formulas."
+          "a": "CSV exports add an apostrophe before formula starters by default, with an exception for plain signed numbers. XLSX cells use stored values without executing formulas."
         },
         {
           "q": "What are the limits?",
@@ -1985,6 +1985,7 @@ export const manifest: ToolManifest = {
       "paramLabels": {
         "previewOnly": "Preview first rows",
         "mode": "Action",
+        "keepText": "Cells that start with + − = @",
         "encoding": "Encoding",
         "delimiter": "Delimiter",
         "quote": "Quotes",
@@ -2145,7 +2146,11 @@ export const manifest: ToolManifest = {
         "helpSymbol": "?",
         "helpText": "Text stays text unless you turn on number and date detection.",
         "flattenHelp": "Nested JSON uses dotted keys. Arrays keep their JSON text.",
-        "formulaHelp": "CSV formula starters get an apostrophe. Excel cells use text values.",
+        "formulaHelp": "CSV formula starters get an apostrophe by default. Excel cells use text values.",
+        "optionLabel.keepText.false": "Protect for spreadsheets",
+        "optionHelp.keepText.false": "Adds an apostrophe before formula starters so Excel and Google Sheets read them as text.",
+        "optionLabel.keepText.true": "Keep exactly",
+        "optionHelp.keepText.true": "Keeps phone numbers and text as written for other programs, though a spreadsheet may read some cells as formulas.",
         "typesHelp": "Detection reads plain numbers and ISO dates. Ambiguous dates stay text.",
         "orderHelp": "Tables combine in the order shown.",
         "detected": "Detected: {encoding}, {delimiter}, {quote}, {lineEnding}",
@@ -2263,4 +2268,22 @@ for (const [id, page] of Object.entries({"csv-to-xlsx": {"faq": [{"q": "Will ZIP
   if (page.answer) content.answer = page.answer;
   if (page.steps) content.steps = page.steps;
   content.faq = [...(content.faq ?? []), ...page.faq];
+}
+
+const csvOperationIds = new Set<string>();
+for (const op of manifest.operations) {
+  if (!op.output.includes('text/csv')) continue;
+  op.params = { ...op.params, keepText: { type: 'boolean', default: false, url: false } };
+  csvOperationIds.add(op.id);
+}
+
+const csvTextFaq = {
+  q: 'Why did my phone number gain an apostrophe?',
+  a: 'Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula.',
+};
+manifest.content.en.faq = [...(manifest.content.en.faq ?? []), csvTextFaq];
+for (const preset of manifest.presets) {
+  if (!manifest.actions.some(action => action.presetId === preset.id && csvOperationIds.has(action.operation))) continue;
+  const content = preset.content.en!;
+  content.faq = [...(content.faq ?? []), csvTextFaq];
 }

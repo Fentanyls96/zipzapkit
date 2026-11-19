@@ -2,19 +2,37 @@ import type { EngineContext } from '@repo/core/contract';
 import Papa from 'papaparse';
 import { writeXlsx, XLSX_DATA_ROWS, type CellValue, type XlsxSheet } from '@repo/core/xlsx';
 import { check, CHUNK, Sink } from './io.js';
-import type { Params, Table } from './tables.js';
+import { CSV, type Params, type Table } from './tables.js';
 import { manifest } from '../manifest.js';
 /** A signed plain number (-3, +1.5, -1,200.50, -1e3, -4%) is data, not a formula: leave it as typed. */
 const plainNumber=/^[+-]?(?=\.?\d)(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?:[eE][+-]?\d+)?%?$/;
 export function safeCsv(value:string){return /^[=+\-@\t\r]/.test(value)&&!(/\d/.test(value)&&plainNumber.test(value))?"'"+value:value;}
-export function csvLine(row:string[]){return Papa.unparse([row.map(safeCsv)],{delimiter:',',newline:'\r\n'})+'\r\n';}
+export function csvLine(row:string[], keepText = false){
+  return Papa.unparse([keepText ? row : row.map(safeCsv)], {delimiter:',',newline:'\r\n'})+'\r\n';
+}
 export class TextWriter {
   private buffer='';
-  constructor(private sink:Sink){}
+  constructor(private sink:Sink, private keepText = false){}
   async text(value:string){this.buffer+=value;if(this.buffer.length>=CHUNK)await this.flush();}
-  async row(row:string[]){await this.text(csvLine(row));}
+  async row(row:string[]){await this.text(csvLine(row, this.keepText));}
   async flush(){if(this.buffer){const text=this.buffer;this.buffer='';await this.sink.text(text);}}
   async finish(){await this.flush();return this.sink.finish();}
+}
+
+export async function csvWriter(ctx: EngineContext, owned: Set<string>, keepText: boolean, name = manifest.content.en.ui.csvName!) {
+  const sink = await new Sink(ctx, { name, type: CSV }, owned).open();
+  return new TextWriter(sink, keepText);
+}
+
+export async function tableCsv(ctx: EngineContext, table: Table, owned: Set<string>, keepText: boolean, name?: string) {
+  const writer = await csvWriter(ctx, owned, keepText, name);
+  await writer.row(table.columns);
+  let rows = 0;
+  for await (const row of table.rows()) {
+    await writer.row(row);
+    rows++;
+  }
+  return { ref: await writer.finish(), rows };
 }
 function detectedValue(value: string): CellValue {
   if (/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) && value.replace(/\D/g, '').length <= 15) {

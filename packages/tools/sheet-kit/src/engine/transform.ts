@@ -1,8 +1,8 @@
 import type {ArtifactRef,EngineContext,JsonValue,OperationResult} from '@repo/core/contract';
 import {manifest} from '../manifest.js';
 import {Archive,artifactChunks,check,Sink,textChunks} from './io.js';
-import {openTables,pickTables,selection,type Params,type Table,CSV,XLSX,inspectTables} from './tables.js';
-import {TextWriter,writeWorkbook} from './outputs.js';
+import {openTables,pickTables,selection,type Params,type Table,XLSX,inspectTables} from './tables.js';
+import {csvWriter,tableCsv,TextWriter,writeWorkbook} from './outputs.js';
 export const transformModes=['sort','filter','compare','join'];
 interface SortKey {column:string;type:'text'|'number'|'date'|'auto';direction:'asc'|'desc'}
 interface Rule {column:string;op:string;value:string}
@@ -65,7 +65,6 @@ function filterTable(table:Table,params:Params):Table{
     const result=cols.map(i=>row[i]!);if(result.reduce((n,v)=>n+v.length,0)>manifest.freeLimits.rowChars!)throw {code:'row-limit'};yield result;
   }}};
 }
-async function saveCsv(ctx:EngineContext,table:Table,owned:Set<string>,name:string){const w=new TextWriter(await new Sink(ctx,{name,type:CSV},owned).open());await w.row(table.columns);let rows=0;for await(const row of table.rows()){await w.row(row);rows++;}return {ref:await w.finish(),rows};}
 function pair(tables:Table[],inputs:ArtifactRef[],params:Params){
   if(inputs.length!==2)fail();const left=tables.find(t=>t.id===params.leftTable)??tables.find(t=>t.id===inputs[0]!.id||t.id.startsWith(inputs[0]!.id+':')),right=tables.find(t=>t.id===params.rightTable)??tables.find(t=>t.id===inputs[1]!.id||t.id.startsWith(inputs[1]!.id+':'));
   if(!left||!right||left===right||!(left.id===inputs[0]!.id||left.id.startsWith(inputs[0]!.id+':'))||!(right.id===inputs[1]!.id||right.id.startsWith(inputs[1]!.id+':')))fail();return [left!,right!] as const;
@@ -73,12 +72,13 @@ function pair(tables:Table[],inputs:ArtifactRef[],params:Params){
 async function* uniqueRows(rows:AsyncGenerator<string[]>,key:number){let previous:string|undefined;try{for await(const row of rows){if(row[key]===previous)throw {code:'duplicate-key'};previous=row[key];yield row;}}finally{await rows.return(undefined);}}
 export async function transform(mode:string,inputs:ArtifactRef[],params:Params,ctx:EngineContext,owned:Set<string>):Promise<OperationResult>{
   const tables=await openTables(ctx,inputs,params),u=manifest.content.en.ui;
+  const keepText = params.keepText === true;
   if(mode==='sort'||mode==='filter'){
     const chosen=pickTables(tables,params),outputs:ArtifactRef[]=[];let rows=0;
     for(let index=0;index<chosen.length;index++){
       const table=chosen[index]!,keys=mode==='sort'?sortKeys(table,params):[];
       const resultTable=mode==='sort'?{...table,rows:()=>sorted(table,keys,ctx,owned)}:filterTable(table,params);
-      const result=await saveCsv(ctx,resultTable,owned,`${index+1}-${u.csvName}`);outputs.push(result.ref);rows+=result.rows;
+      const result=await tableCsv(ctx,resultTable,owned,keepText,`${index+1}-${u.csvName}`);outputs.push(result.ref);rows+=result.rows;
     }
     if(outputs.length===1)return {outputs,summary:{rows,columns:chosen[0]!.columns.length,files:1}};
     const archive=await new Archive(ctx,u.zipName!,'application/zip',owned).open();try{for(const ref of outputs){await archive.entry(ref.name,artifactChunks(ctx,ref));await ctx.files.remove(ref.id);owned.delete(ref.id);}return {outputs:[await archive.finish()],summary:{rows,files:outputs.length}};}finally{archive.stop();}
@@ -95,7 +95,7 @@ export async function transform(mode:string,inputs:ArtifactRef[],params:Params,c
       else {let differs=false;for(let col=0;col<left.columns.length;col++)if(a.value![col]!==b.value![col]){differs=true;reportRows++;yield [u.changedStatus!,key,left.columns[col]!,a.value![col]!,b.value![col]!];}if(differs)changed++;else unchanged++;a=await leftRows.next();b=await rightRows.next();}
     }}finally{await leftRows.return(undefined);await rightRows.return(undefined);}}};
     // Materialise once: report generators count changes and must not be replayed.
-    const saved=await saveCsv(ctx,report,owned,u.compareCsv!);
+    const saved=await tableCsv(ctx,report,owned,keepText && params.reportFormat !== 'xlsx',u.compareCsv!);
     const parsed=(await openTables(ctx,[saved.ref],{encoding:'utf-8',delimiter:',',quote:'"',header:'yes'}))[0]!;
     const preview=(await inspectTables([parsed],true))[0];
     if(params.reportFormat==='xlsx'){const result=await writeWorkbook(ctx,[parsed],{detectTypes:false},owned);await ctx.files.remove(saved.ref.id);owned.delete(saved.ref.id);return {outputs:[result.ref],summary:{added,removed,changed,unchanged,rows:reportRows,preview:preview as unknown as JsonValue}};}
@@ -104,7 +104,7 @@ export async function transform(mode:string,inputs:ArtifactRef[],params:Params,c
   // Lookup join holds one row per cursor and one right-key group summary.
   const selected=indices(right,params.joinColumns),columns=[...left.columns,...selected.map(i=>right.columns[i]!)];if(columns.length>manifest.freeLimits.columns!)throw {code:'column-limit'};
   const a=sorted(left,[{column:`#${lk}`,type:'text',direction:'asc'}],ctx,owned),b=sorted(right,[{column:`#${rk}`,type:'text',direction:'asc'}],ctx,owned);
-  const audit=new TextWriter(await new Sink(ctx,{name:u.joinAudit!,type:CSV},owned).open());await audit.row([u.reportStatus!,u.reportSide!,u.reportKey!,u.reportCount!]);
+  const audit=await csvWriter(ctx,owned,keepText,u.joinAudit!);await audit.row([u.reportStatus!,u.reportSide!,u.reportKey!,u.reportCount!]);
   let unmatchedLeft=0,unmatchedRight=0,duplicateLeft=0,duplicateRight=0,rows=0;
   async function* rightGroups(){let next=await b.next();try{while(!next.done){const first=next.value!,key=first[rk]!;let count=0;do{count++;next=await b.next();}while(!next.done&&next.value![rk]===key);if(count>1){duplicateRight+=count-1;await audit.row([u.duplicateStatus!,u.rightSide!,key,String(count)]);}yield {first,key,count};}}finally{await b.return(undefined);}}
   const groups=rightGroups();
@@ -117,6 +117,6 @@ export async function transform(mode:string,inputs:ArtifactRef[],params:Params,c
       else{unmatchedLeft++;missing++;yield [...row,...selected.map(()=>'')];}
     }await flushLeft();while(!lookup.done)await advance();}finally{await a.return(undefined);await groups.return(undefined);}
   }};
-  const data=await saveCsv(ctx,joined,owned,u.joinCsv!),auditRef=await audit.finish(),archive=await new Archive(ctx,u.joinZip!,'application/zip',owned).open();
+  const data=await tableCsv(ctx,joined,owned,keepText,u.joinCsv!),auditRef=await audit.finish(),archive=await new Archive(ctx,u.joinZip!,'application/zip',owned).open();
   try{for(const ref of [data.ref,auditRef])await archive.entry(ref.name,artifactChunks(ctx,ref));const output=await archive.finish();const parsed=(await openTables(ctx,[data.ref],{encoding:'utf-8',delimiter:',',quote:'"',header:'yes'}))[0]!,preview=(await inspectTables([parsed],true))[0];return {outputs:[output],summary:{rows,unmatchedLeft,unmatchedRight,duplicateLeft,duplicateRight,preview:preview as unknown as JsonValue}};}finally{archive.stop();}
 }

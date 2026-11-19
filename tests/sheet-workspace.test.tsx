@@ -63,4 +63,17 @@ it('uses the TSV preset choices for a tab-separated input',async()=>{
   const preset=manifest.presets.find(item=>item.id==='tsv-to-csv')!;const {host,state}=await setup('table-csv',preset.params,'id\tname\n001\tAda\n');expect(screen.getByText(/Detected: UTF-8, Tab/)).toBeTruthy();await waitFor(()=>expect(state).toHaveBeenCalledWith('done'));expect(vi.mocked(host.run).mock.calls.find(call=>call[0]==='table-csv')![1].params.delimiter).toBe('\t');
 });
 
+it('prepares a fresh TSV conversion when the CSV text choice changes', async () => {
+  const preset = manifest.presets.find(item => item.id === 'tsv-to-csv')!;
+  const { host, files } = await setup('table-csv', preset.params, 'name\tphone\nCedar\t+86 138 0013 8000\n');
+  await screen.findByRole('button', { name: u.download! });
+  expect((screen.getByRole('radio', { name: 'Protect for spreadsheets' }) as HTMLInputElement).checked).toBe(true);
+  fireEvent.click(screen.getByRole('radio', { name: 'Keep exactly' }));
+  const download = await screen.findByRole('button', { name: u.download! });
+  fireEvent.click(download);
+  const ref = vi.mocked(host.download).mock.calls[0]![0];
+  expect(new TextDecoder().decode(await files.read(ref))).toBe('name,phone\r\nCedar,+86 138 0013 8000\r\n');
+  expect(vi.mocked(host.run).mock.calls.filter(([id]) => id === 'table-csv').at(-1)![1].params.keepText).toBe(true);
+});
+
 it('prepares Excel to CSV automatically and leaves downloading explicit',async()=>{const {host}=await setup('xlsx-csv');const button=await screen.findByRole('button',{name:u.download!});expect(vi.mocked(host.run).mock.calls.filter(([id])=>id==='xlsx-csv')).toHaveLength(1);expect(host.download).not.toHaveBeenCalled();fireEvent.click(button);await waitFor(()=>expect(host.download).toHaveBeenCalledOnce());});

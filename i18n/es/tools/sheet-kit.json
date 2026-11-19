@@ -4,7 +4,7 @@
     "h1": "Haz sitio para tus datos.",
     "tagline": "Convierte, combina y limpia tus tablas.",
     "description": "Convierte Excel, CSV y JSON, combina tablas con las mismas columnas, limpia filas o divide archivos. Revisa tus datos en tu dispositivo.",
-    "answer": "El kit de datos convierte, ordena, filtra, compara y cruza tablas CSV, TSV y Excel en tu dispositivo. También puedes convertir JSON, limpiar filas, combinar y dividir. Los datos delimitados se leen por partes; los libros de Excel tienen un límite de tamaño. Por defecto, el texto sigue siendo texto. Los resultados protegen las celdas CSV que empiezan como una fórmula y nunca ejecutan las fórmulas del original.",
+    "answer": "⟦todo⟧ The data kit converts, sorts, filters, compares and joins CSV, TSV and Excel tables on your device. JSON conversion, row cleanup, combining and splitting are also available. Delimited data is read in chunks; Excel input has a workbook size limit. Text stays text by default. CSV exports protect formula starters by default. The tool uses stored values from source formulas.",
     "featureList": [
       "Todas las acciones, gratis",
       "Sin subir archivos",
@@ -34,7 +34,7 @@
       },
       {
         "q": "¿Qué pasa con las fórmulas?",
-        "a": "En CSV, las celdas que empiezan como una fórmula reciben un apóstrofo; los números simples con signo se quedan como se escribieron. Las celdas XLSX usan los valores guardados sin ejecutar fórmulas."
+        "a": "⟦todo⟧ CSV exports add an apostrophe before formula starters by default, with an exception for plain signed numbers. XLSX cells use stored values without executing formulas."
       },
       {
         "q": "¿Qué límites hay?",
@@ -43,11 +43,16 @@
       {
         "q": "¿Puedo trabajar sin conexión?",
         "a": "Cuando la herramienta está lista, el procesamiento no necesita conexión. Los trabajos grandes necesitan espacio libre en el almacenamiento local."
+      },
+      {
+        "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+        "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
       }
     ],
     "paramLabels": {
       "previewOnly": "Ver primeras filas",
       "mode": "Acción",
+      "keepText": "⟦todo⟧ Cells that start with + − = @",
       "encoding": "Codificación",
       "delimiter": "Delimitador",
       "quote": "Comillas",
@@ -232,7 +237,11 @@
       "helpSymbol": "?",
       "helpText": "El texto sigue siendo texto salvo que actives la detección de números y fechas.",
       "flattenHelp": "El JSON anidado usa claves con puntos. Los arrays conservan su texto JSON.",
-      "formulaHelp": "En CSV, las celdas que empiezan como una fórmula reciben un apóstrofo. Las celdas de Excel usan valores de texto.",
+      "formulaHelp": "⟦todo⟧ CSV formula starters get an apostrophe by default. Excel cells use text values.",
+      "optionLabel.keepText.false": "⟦todo⟧ Protect for spreadsheets",
+      "optionHelp.keepText.false": "⟦todo⟧ Adds an apostrophe before formula starters so Excel and Google Sheets read them as text.",
+      "optionLabel.keepText.true": "⟦todo⟧ Keep exactly",
+      "optionHelp.keepText.true": "⟦todo⟧ Keeps phone numbers and text as written for other programs, though a spreadsheet may read some cells as formulas.",
       "typesHelp": "La detección lee números simples y fechas ISO. Las fechas ambiguas siguen siendo texto.",
       "orderHelp": "Las tablas se combinan en el orden mostrado.",
       "detected": "Detectado: {encoding}, {delimiter}, {quote}, {lineEnding}",
@@ -452,6 +461,10 @@
         {
           "q": "¿Puedo trabajar sin conexión?",
           "a": "Cuando la herramienta está lista, el procesamiento no necesita conexión. Mantén la página abierta."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -515,8 +528,8 @@
       "title": "JSON a CSV",
       "h1": "JSON a CSV.",
       "tagline": "Dale forma de tabla a tu JSON.",
-      "description": "Convierte en CSV un array de objetos u objetos JSON separados por saltos de línea. Los campos anidados pasan a nombres de columna con puntos y los arrays conservan su texto JSON. La tabla incluye las claves encontradas en todas las filas. Se avisa de los nombres con puntos que chocan para que los revises. Los valores que faltan quedan como celdas vacías y las celdas que empiezan como una fórmula se protegen. Elige uno o varios archivos; obtendrás resultados separados y un ZIP.",
-      "answer": "JSON a CSV lee arrays de objetos o JSON separado por saltos de línea en este dispositivo. Los campos anidados pasan a columnas con puntos; los arrays conservan su texto JSON y los valores que faltan quedan como celdas vacías. Los nombres con puntos que chocan se rechazan y las celdas que empiezan como una fórmula se protegen. Varios archivos dan resultados independientes y un ZIP. Si un archivo falla, los demás siguen.",
+      "description": "⟦todo⟧ Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected by default. Choose one file or several; get separate results and a ZIP.",
+      "answer": "⟦todo⟧ JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected by default. Several files produce independent results and one ZIP. A failed file does not stop the others.",
       "steps": [
         "Dale forma de tabla a tu JSON.",
         "Revisa la vista previa y tus opciones.",
@@ -538,6 +551,10 @@
         {
           "q": "¿Puedo trabajar sin conexión?",
           "a": "Cuando la herramienta está lista, el procesamiento no necesita conexión. Mantén la página abierta."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -545,8 +562,8 @@
       "title": "TSV a CSV",
       "h1": "TSV a CSV.",
       "tagline": "Cambia tabulaciones por comas. Conserva el texto.",
-      "description": "Convierte una tabla separada por tabulaciones en un CSV separado por comas en este dispositivo. Las tabulaciones y los saltos de línea entre comillas se quedan dentro de sus celdas. Revisa la codificación, las comillas y los finales de línea detectados antes de guardar. Los valores de texto conservan sus caracteres; las celdas que empiezan como una fórmula se protegen. Se avisa de las filas con distinto número de columnas para que las revises. Elige uno o varios archivos; obtendrás resultados separados y un ZIP.",
-      "answer": "TSV a CSV lee tablas separadas por tabulaciones en este dispositivo. Las tabulaciones y los saltos de línea entre comillas se quedan dentro de las celdas; los valores de texto conservan sus caracteres y las celdas que empiezan como una fórmula se protegen. Las filas cuyo número de columnas no coincide con el resto se rechazan. Varios archivos se procesan por separado, con descargas individuales y un ZIP. Revisa aparte las codificaciones dudosas; si un archivo falla, los demás siguen.",
+      "description": "⟦todo⟧ Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection by default. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
+      "answer": "⟦todo⟧ TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection by default. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
       "steps": [
         "Cambia tabulaciones por comas. Conserva el texto.",
         "Revisa la vista previa y tus opciones.",
@@ -568,6 +585,10 @@
         {
           "q": "¿Puedo trabajar sin conexión?",
           "a": "Cuando la herramienta está lista, el procesamiento no necesita conexión. Mantén la página abierta."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -594,6 +615,10 @@
         {
           "q": "¿Y si los archivos tienen las columnas en otro orden?",
           "a": "Las columnas se emparejan por encabezado, así que el orden no importa. Si a un archivo le falta un encabezado, sus filas quedan con celdas vacías en esa columna."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -620,6 +645,10 @@
         {
           "q": "¿Cada parte conserva la fila de encabezado?",
           "a": "Sí. Cada archivo del ZIP empieza con el mismo encabezado que la tabla original."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -646,6 +675,10 @@
         {
           "q": "¿Qué cuenta como fila duplicada?",
           "a": "Las filas cuyas celdas coinciden todas exactamente. Activa antes el recorte de espacios si los espacios sueltos no deben contar como diferencias."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -672,6 +705,10 @@
         {
           "q": "¿Puedo ordenar tablas grandes?",
           "a": "Los archivos delimitados se leen por partes y se ordenan en tramos temporales. Al abrir archivos de Excel se mantiene el límite de tamaño de libro."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -680,7 +717,7 @@
       "h1": "Quédate con las filas que necesitas.",
       "tagline": "Elige columnas. Filtra filas. Reemplaza texto.",
       "description": "Filtra CSV desde archivos CSV, TSV o Excel en tu dispositivo. Deben cumplirse todos los filtros. Elige y reordena columnas; luego, elige los reemplazos.",
-      "answer": "Filtrar CSV conserva las filas que coinciden y las columnas elegidas de tablas CSV, TSV y Excel en tu dispositivo. Conserva o quita columnas, reordena el resultado y combina comparaciones de «contiene», «es igual a», «vacío» y numéricas. Buscar y reemplazar literal se aplica en una columna elegida después de filtrar. Los valores siguen siendo texto y las celdas CSV que empiezan como una fórmula se protegen. Varias tablas se descargan en un ZIP.",
+      "answer": "⟦todo⟧ Filter CSV keeps matching rows and selected columns from CSV, TSV and Excel tables on your device. Keep or drop columns, reorder the output, and combine contains, equals, empty and numeric comparisons. Literal find and replace applies within one chosen column after filtering. Values remain text, and CSV formula starters are protected by default. Several tables download as ZIP.",
       "steps": [
         "Elige tus tablas.",
         "Deben cumplirse todos los filtros. Elige y reordena columnas; después, elige los reemplazos.",
@@ -698,6 +735,10 @@
         {
           "q": "¿Buscar y reemplazar usa patrones?",
           "a": "Reemplaza cada aparición exacta del texto dentro de una columna. No se ejecutan expresiones regulares."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -724,6 +765,10 @@
         {
           "q": "¿Puedo comparar filas que están en distinto orden?",
           "a": "Emparejar por clave no tiene en cuenta el orden de las filas. Emparejar por posición compara la primera fila con la primera fila y sigue en orden."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     },
@@ -750,6 +795,10 @@
         {
           "q": "¿Las claves se convierten en números?",
           "a": "Las claves se comparan como texto exacto. Los identificadores con ceros a la izquierda, los espacios y las mayúsculas y minúsculas cuentan."
+        },
+        {
+          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
+          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
         }
       ]
     }

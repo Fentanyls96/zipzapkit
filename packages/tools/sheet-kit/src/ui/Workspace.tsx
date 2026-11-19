@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { fileBadge, formatCount, matchingActions, resolveContent } from '@repo/core';
 import type { ArtifactRef, JsonValue, WorkspaceHost } from '@repo/core/contract';
 import { Guide, Outcome } from '../../../image-convert/src/ui/Guide';
+import CsvTextOptions from './CsvTextOptions';
 import TransformWorkspace from './TransformWorkspace';
 export interface Inspection {id:string;file:string;name:string;columns:string[];rows:number;partial?:boolean;shortened?:boolean;preview:string[][];types:string[];detection:{encoding:string;encodingSource:string;delimiter:string;delimiterUncertain:boolean;quote:string;lineEnding:string;bom:boolean}|null}
 export function Preview({table,u,markChanges=false,locale='en'}:{table:Inspection;u:Record<string,string>;markChanges?:boolean;locale?:string}){
@@ -25,6 +26,7 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
   const [loading,setLoading]=useState(true),[counting,setCounting]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[detail,setDetail]=useState(''),[progress,setProgress]=useState('');
   const [resultPreview,setResultPreview]=useState<Inspection>(),[inspectionAttempt,setInspectionAttempt]=useState(0);
   const [output,setOutput]=useState<ArtifactRef>(),[summary,setSummary]=useState<Record<string,JsonValue>>({});
+  const [downloading,setDownloading]=useState(false);
   const mounted=useRef(true),generation=useRef(0),runLock=useRef(false),outputRef=useRef<ArtifactRef|undefined>(undefined),autoAttempt=useRef('');
   const table=tables.find(item=>item.id===active)??tables[0];
   const selected=(key:string):string[]=>{try{return JSON.parse(String(params[key]??'[]')) as string[];}catch{return [];}};
@@ -73,7 +75,7 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
     }catch(error){if(mounted.current&&token===generation.current){setError(errorText(error));onStateChange?.('error');}}
     finally{runLock.current=false;if(mounted.current){setBusy(false);setProgress('');}}
   }
-  async function download(){if(!output||runLock.current)return;runLock.current=true;try{await host.download(output);}catch(error){setError(errorText(error));}finally{runLock.current=false;}}
+  async function download(){if(!output||runLock.current)return;runLock.current=true;setDownloading(true);try{await host.download(output);}catch(error){setError(errorText(error));}finally{runLock.current=false;setDownloading(false);}}
   function select(key:string,values:string[],fallback:string){return <label>{l[key]}<select aria-label={l[key]} value={String(params[key]??fallback)} disabled={busy||counting} onChange={event=>change(key,event.target.value)}>{values.map(value=><option key={value} value={value}>{l[value]}</option>)}</select></label>;}
   const rowCount=Number(summary.rows??table?.rows??0),columnCount=Number(summary.columns??table?.columns.length??0);
   const status=u[`status${rowCount===1?'OneRow':''}${columnCount===1?'OneColumn':''}`]??u.status!;
@@ -90,7 +92,7 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
   let outcome=u[`outcomePlain.${action}`]!;
   if(count!==undefined&&valid&&['xlsx-csv','csv-xlsx','split'].includes(mode))outcome=formatCount(u,`outcome.${mode}`,count, undefined, host.locale);
   const unambiguous=mode==='xlsx-csv'||tables.length===1&&detection?.encodingSource!=='suggested'&&(mode==='json-csv'||!detection?.delimiterUncertain);
-  const autoKey=JSON.stringify([mode,inputs.map(input=>input.id),params.encoding,params.delimiter,params.quote,active]);
+  const autoKey=JSON.stringify([mode,inputs.map(input=>input.id),params.encoding,params.delimiter,params.quote,active,params.keepText===true]);
   useEffect(()=>{
     let cancelled=false;
     if(['xlsx-csv','json-csv','csv-json','table-csv'].includes(mode)&&unambiguous&&!loading&&!counting&&!busy&&!output&&!error&&autoAttempt.current!==autoKey){
@@ -99,9 +101,12 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
     return()=>{cancelled=true;};
   },[autoKey,unambiguous,loading,counting,busy,output,error]);
   const disabled=busy||loading||counting;
+  const writesCsv = !!host.manifest.operations.find(op => op.id === mode)?.params.keepText;
+  const primary = <button className="sheet-primary primary" disabled={disabled||!table&&!error||!valid&&!error} onClick={()=>{if(!table&&error)setInspectionAttempt(n=>n+1);else void(output?download():run());}}>{!table&&error?u.retry:button}</button>;
   return <section className="workspace-result sheet-workspace" aria-label={u.workspace}>
     <div className="workspace-heading">{scene}<div><h2 role="status">{headline}</h2>{output&&duration&&<p className="muted">{u.done!.replace('{time}',duration)}</p>}</div><button className="text-button" onClick={()=>host.reset()}>{disabled?u.cancel:u.reset}</button></div>
     <Guide ui={u} action={mode==='split'&&params.splitMode==='value'?'split-value':action} done={!!output||mode==='inspect'&&!loading&&!!table}/>
+    <div className={writesCsv ? 'sheet-csv-layout' : undefined}>
     <div className="sheet-controls">
       {operations.length>1&&<label>{l.mode}<select aria-label={l.mode} value={mode} disabled={disabled} onChange={event=>{invalidate();setMode(event.target.value);}}>{operations.map(value=><option key={value} value={value}>{l[value]}</option>)}</select></label>}
       {select('encoding',['auto','utf-8','utf-16le','utf-16be','windows-1252','windows-1251','iso-8859-2'],'auto')}
@@ -110,7 +115,13 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
       {mode==='clean'&&['trim','empty','duplicates'].map(key=><label className="sheet-check" key={key}><input type="checkbox" checked={params[key]!==false} disabled={disabled} onChange={event=>change(key,event.target.checked)}/>{l[key]}</label>)}
       {mode==='split'&&<>{select('splitMode',['rows','value'],'rows')}{params.splitMode==='value'?<label>{l.column}<select aria-label={l.column} value={String(params.column??'')} disabled={disabled} onChange={event=>change('column',event.target.value)}><option value="" disabled>{l.column}</option>{table?.columns.map((col,index)=><option key={index} value={`#${index}`}>{col||u.columnFallback!.replace('{n}',formatNumber(index+1,host.locale))}</option>)}</select></label>:<label>{l.every}<input type="number" min={1} max={1048575} value={Number(params.every??10000)} disabled={disabled} onChange={event=>change('every',event.target.valueAsNumber)}/></label>}</>}
       <details className="sheet-help"><summary aria-label={u.help}>{u.helpSymbol}</summary><p>{u.helpText}</p><p>{u.flattenHelp}</p><p>{u.formulaHelp}</p><p>{u.typesHelp}</p></details>
-      <button className="sheet-primary primary" disabled={disabled||!table&&!error||!valid&&!error} onClick={()=>{if(!table&&error)setInspectionAttempt(n=>n+1);else void(output?download():run());}}>{!table&&error?u.retry:button}</button>
+      {!writesCsv && primary}
+    </div>
+    {writesCsv && <aside className="sheet-csv-panel">
+      <CsvTextOptions label={l.keepText!} ui={u} keepText={params.keepText===true} disabled={disabled||downloading}
+        onChange={value=>change('keepText',value)}/>
+      {primary}
+    </aside>}
     </div>
     {(loading||busy||counting)&&<p role="status">{counting?u.counting:progress}</p>}
     {error&&<div role="alert"><p>{error}</p>{detail&&<p>{detail}</p>}</div>}

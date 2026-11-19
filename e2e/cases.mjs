@@ -848,6 +848,13 @@ export const cases = [
   })),
   { id: 'json-to-csv-content', slug: 'json-to-csv', files: [inline('items.json', '[{"id":"001","name":"Café"},{"id":"002","name":"Tea"}]', 'application/json')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
   { id: 'tsv-to-csv-content', slug: 'tsv-to-csv', files: [inline('items.tsv', 'id\tname\n001\tCafé\n002\tTea\n', 'text/tab-separated-values')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Café'], ['002', 'Tea']]) },
+  { id: 'tsv-to-csv-protect-text', slug: 'tsv-to-csv', files: [inline('contacts.tsv', 'name\tphone\nCedar\t+86 138 0013 8000\n', 'text/tab-separated-values')], check: async ({ page, downloads }) => {
+    assert.equal(await page.getByRole('radio', { name: 'Protect for spreadsheets', exact: true }).isChecked(), true);
+    assert.deepEqual(csvDownload(downloads), [['name', 'phone'], ['Cedar', "'+86 138 0013 8000"]]);
+  } },
+  { id: 'tsv-to-csv-keep-text', slug: 'tsv-to-csv', files: [inline('contacts.tsv', 'name\tphone\nCedar\t+86 138 0013 8000\n', 'text/tab-separated-values')], before: page => page.getByRole('radio', { name: 'Keep exactly', exact: true }).check(), check: ({ downloads }) => {
+    assert.deepEqual(csvDownload(downloads), [['name', 'phone'], ['Cedar', '+86 138 0013 8000']]);
+  } },
   { id: 'deduplicate-csv-rows', slug: 'remove-duplicate-rows', files: [csv('duplicates.csv', 'id,name\n001,Tea\n001,Tea\n002,Coffee\n')], check: ({ downloads }) => assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Tea'], ['002', 'Coffee']]) },
   { id: 'sort-csv-numbers', slug: 'sort-csv', files: [table()], before: async page => {
     await page.getByLabel('Sort columns').selectOption('#2');

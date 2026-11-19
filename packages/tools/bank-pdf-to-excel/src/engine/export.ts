@@ -1,15 +1,11 @@
-import type { OperationHandler } from '@repo/core/contract';
+import type { ArtifactRef, OperationHandler } from '@repo/core/contract';
 import { resolveContent } from '@repo/core';
+import { writeXlsx, type CellFormat, type XlsxRow } from '@repo/core/xlsx';
 import { manifest } from '../manifest.js';
 import { recompute } from './statement/check.js';
 import { decimalString } from './statement/amounts.js';
 import { redactDescription } from './statement/redact.js';
 import { TABLE_TYPE, type StatementRow, type StatementTable } from './statement/types.js';
-
-// A browser host caches module bytes after parsing without evaluating ExcelJS.
-// The module is still imported only by the XLSX operation. Node needs no setup.
-let spreadsheetModuleUrl: string | undefined;
-export function setSpreadsheetModuleUrl(url: string): void { spreadsheetModuleUrl = url; }
 
 export function safeCsvText(value: string): string {
   return /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
@@ -47,40 +43,32 @@ export const exportTable: OperationHandler = async (request, ctx) => {
     if(field==='description' || field==='reference')return csv ? safeCsvText(description(String(value ?? ''))) : description(String(value ?? ''));
     return value;
   });
-  let bytes: Uint8Array;
-  let type: string, name: string;
+  let output: ArtifactRef;
   if (request.params.format === 'csv') {
     const lines = [headers.map(quoted).join(','), ...rows.map(row => values(row,true).map(value=>quoted(String(value ?? ''))).join(','))];
-    bytes = new TextEncoder().encode(lines.join('\r\n') + '\r\n'); type = 'text/csv'; name = 'statement.csv';
+    const bytes = new TextEncoder().encode(lines.join('\r\n') + '\r\n');
+    if (ctx.signal.aborted) throw {code:'cancelled'};
+    output = await ctx.files.write(bytes, { type: 'text/csv', name: 'statement.csv' });
   } else if (request.params.format === undefined || request.params.format === 'xlsx') {
-    // Explicit browser build avoids filesystem/stream modules in a module worker.
-    // This import is only evaluated on XLSX export, never on parse or CSV export.
-    // A variable fallback keeps the Node-only resolver out of Vite's graph.
-    // The browser host supplies the one cached lazy module, evaluated here only.
-    const moduleUrl=spreadsheetModuleUrl ?? 'exceljs/dist/exceljs.min.js';
-    const {default: ExcelJS} = await import(/* @vite-ignore */ moduleUrl) as typeof import('exceljs/dist/exceljs.min.js');
-    const workbook = new ExcelJS.Workbook();
-    workbook.creator = '';
-    const sheet = workbook.addWorksheet(labels.exportSheet!);
-    sheet.columns = headers.map((header,index) => ({header,key:String(index),width:fields[index]==='description' ? 60 : fields[index]==='reference' ? 26 : 18}));
-    sheet.getRow(1).font = {bold:true};
-    sheet.views = [{state:'frozen',ySplit:1}]; sheet.autoFilter = `A1:${String.fromCharCode(64+fields.length)}1`;
-    for (const value of rows) {
-      if (ctx.signal.aborted) throw {code:'cancelled'};
-      const row = sheet.addRow(values(value,false));
-      fields.forEach((field,index)=>{
-        const cell=row.getCell(index+1);
-        if(field==='date' || field==='secondaryDate')cell.numFmt='yyyy-mm-dd';
-        else if(field==='description' || field==='reference' || field==='account')cell.numFmt='@';
-        else if(['debit','credit','balance'].includes(field))cell.numFmt=table.minorUnitDigits ? '0.'+'0'.repeat(table.minorUnitDigits) : '0';
-      });
-      if (value.check === 'mismatch') { row.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FFFFD6D6'}}; row.font = {color:{argb:'FF9C0006'}}; }
+    const formats: Partial<Record<(typeof fields)[number], CellFormat>> = {
+      date: 'date', secondaryDate: 'date', description: 'text', reference: 'text', account: 'text',
+      debit: table.minorUnitDigits, credit: table.minorUnitDigits, balance: table.minorUnitDigits,
+    };
+    const columns = fields.map((field, index) => ({
+      header: headers[index]!, width: field === 'description' ? 60 : field === 'reference' ? 26 : 18,
+      format: formats[field],
+    }));
+    function* statementRows(): Iterable<XlsxRow> {
+      for (const row of rows) yield { values: values(row, false), warning: row.check === 'mismatch' };
     }
-    bytes = new Uint8Array(await workbook.xlsx.writeBuffer());
-    type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'; name = 'statement.xlsx';
+    const owned = new Set<string>();
+    try {
+      output = await writeXlsx(ctx, 'statement.xlsx', [{ name: labels.exportSheet!, columns, rows: statementRows() }], owned);
+    } catch (error) {
+      for (const id of owned) await ctx.files.remove(id);
+      throw error;
+    }
   } else throw {code:'invalid-format'};
-  if (ctx.signal.aborted) throw {code:'cancelled'};
-  const output = await ctx.files.write(bytes,{type,name});
   if (ctx.signal.aborted) {await ctx.files.remove(output.id); throw {code:'cancelled'};}
   return {outputs:[output],summary:{exportedRows:rows.length,totalRows:table.rows.length,truncated:rows.length < table.rows.length}};
 };

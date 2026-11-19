@@ -38,7 +38,6 @@ export const manifest: ToolManifest = {
     {"name":"dayjs","spdx":"MIT","url":"https://www.npmjs.com/package/dayjs","use":"runtime"},
     {"name":"duplexer2","spdx":"BSD-3-Clause","url":"https://www.npmjs.com/package/duplexer2","use":"runtime"},
     {"name":"end-of-stream","spdx":"MIT","url":"https://www.npmjs.com/package/end-of-stream","use":"runtime"},
-    {"name":"exceljs","spdx":"MIT","url":"https://www.npmjs.com/package/exceljs","use":"runtime"},
     {"name":"fast-csv","spdx":"MIT","url":"https://www.npmjs.com/package/fast-csv","use":"runtime"},
     {"name":"fs-constants","spdx":"MIT","url":"https://www.npmjs.com/package/fs-constants","use":"runtime"},
     {"name":"fs-extra","spdx":"MIT","url":"https://www.npmjs.com/package/fs-extra","use":"runtime"},

@@ -2,7 +2,9 @@ import { type ReactNode } from 'react';
 import type { SceneGeometry } from '../scene-geometry';
 import { useCopy, englishCopy } from '../locale-copy';
 export type KitState = 'idle' | 'over' | 'working' | 'done' | 'error';
-export function bubbleText(state: KitState, idle = englishCopy.messages.bubbleIdle, m = englishCopy.messages) { return state === 'idle' ? idle : m.bubbles[state]; }
+export function bubbleText(state: KitState, idle?: string, messages = englishCopy.messages) {
+  return state === 'idle' ? (idle ?? messages.bubbleIdle) : messages.bubbles[state];
+}
 
 /** Brief v4.1: a plain dashed drop box with no mascot. The title line carries what the kitten used to say. */
 export const boltPath = 'M9.5 0 1 11h5.5L5 20l10-12.5H9z';

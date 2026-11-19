@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { resolveContent } from '@repo/core';
-import ToolIsland from '../apps/web/src/components/ToolIsland';
+import ToolIsland from './helpers/tool-island';
 import SceneReview from '../apps/web/src/components/SceneReview';
 import { manifest } from '../packages/tools/image-convert/src/manifest';
 import { messages as m } from '../apps/web/src/messages/en';

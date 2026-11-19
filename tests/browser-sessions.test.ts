@@ -15,8 +15,22 @@ class FakeFile {
   async getFile() { return new File([new Uint8Array(this.bytes)], this.name); }
   async createWritable() {
     let bytes = new Uint8Array();
+    let cursor = 0;
     return {
-      write: async (data: string | Uint8Array) => { bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data.slice(); },
+      write: async (chunk: string | Uint8Array | { type: 'write'; position: number; data: Uint8Array }) => {
+        if (typeof chunk === 'object' && 'position' in chunk) cursor = chunk.position;
+        const data = typeof chunk === 'string' ? new TextEncoder().encode(chunk) :
+          chunk instanceof Uint8Array ? chunk : chunk.data;
+        const end = cursor + data.length;
+        if (end > bytes.length) {
+          const next = new Uint8Array(end);
+          next.set(bytes);
+          bytes = next;
+        }
+        bytes.set(data, cursor);
+        cursor = end;
+      },
+      abort: async () => {},
       close: async () => { this.bytes = bytes; },
     };
   }
@@ -347,4 +361,28 @@ it('shares one default store per page and creates a fresh session after pagehide
   const sessions = await root.getDirectoryHandle('sessions');
   expect([...sessions.children.keys()]).toEqual([restored.sessionId]);
   await expect(restored.read(ref)).rejects.toEqual({ code: 'file-unavailable' });
+});
+
+
+it('appends at the end of an OPFS file after rewriting its header over the port', async () => {
+  const main = open(new FakeDirectory(), new FakeLocks());
+  const { port1, port2 } = new MessageChannel();
+  const stop = exposeFileStore(ownedFiles(main, () => {}, () => {}), port1);
+  const remote = createRemoteFileStore(port2);
+  try {
+    const pending = await remote.begin(meta);
+    expect(pending.id).toMatch(/^opfs-/);
+    await remote.append(pending, Uint8Array.of(1, 2, 3));
+    await remote.append(pending, Uint8Array.of(4, 5));
+    await remote.writeAt(pending, 2, Uint8Array.of(9, 8));
+    await remote.append(pending, Uint8Array.of(6));
+    const complete = await remote.finish(pending);
+    expect(complete.bytes).toBe(6);
+    expect(await main.read(complete)).toEqual(Uint8Array.of(1, 2, 9, 8, 5, 6));
+  } finally {
+    remote.dispose();
+    stop();
+    port1.close();
+    port2.close();
+  }
 });

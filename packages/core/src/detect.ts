@@ -1,8 +1,10 @@
+import { detectMediaType, mediaExtensions } from './media-formats.js';
 import { acceptsType, actionAvailability } from './selection.js';
 import { textFileType } from './text-formats.js';
 import type { ToolManifest } from './contract.js';
 
 const extensions: Record<string, string> = {
+  ...mediaExtensions,
   ics: 'text/calendar', pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
   webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', zip: 'application/zip',
   svg: 'image/svg+xml', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', md: 'text/markdown', markdown: 'text/markdown',
@@ -31,8 +33,14 @@ export function detectFileType(bytes: Uint8Array, name = '', reportedType = ''):
     if (brands.some(offset => text(offset, 'avif') || text(offset, 'avis'))) return 'image/avif';
     if (brands.some(offset => ['heic','heix','hevc','hevx'].some(brand => text(offset, brand)))) return 'image/heic';
     if (brands.some(offset => text(offset, 'mif1'))) return 'image/heif';
+    const hasBrand = (values: string[]) => brands.some(offset => values.some(brand => text(offset, brand)));
+    if (text(8, 'qt  ')) return 'video/quicktime';
+    if (hasBrand(['M4A ', 'M4B ', 'M4P ', 'F4A ', 'F4B '])) return 'audio/mp4';
+    if (hasBrand(['qt  '])) return 'video/quicktime';
+    if (hasBrand(['isom', 'iso2', 'iso3', 'iso4', 'iso5', 'iso6', 'iso7', 'iso8', 'iso9', 'mp41', 'mp42',
+      'avc1', 'hvc1', 'hev1', 'av01', 'M4V ', 'M4VH', 'M4VP', 'MSNV', 'dash', 'cmfc', 'cmfs'])) return 'video/mp4';
   }
-  return extensions[name.toLowerCase().split('.').pop() ?? ''] ?? textFileType(name) ?? (/^text\/[a-z0-9.+_-]+$/i.test(reportedType) ? reportedType.toLowerCase() : 'application/octet-stream');
+  return detectMediaType(bytes, text) ?? extensions[name.toLowerCase().split('.').pop() ?? ''] ?? textFileType(name) ?? (/^text\/[a-z0-9.+_-]+$/i.test(reportedType) ? reportedType.toLowerCase() : 'application/octet-stream');
 }
 
 export interface RoutedFile<T> { file: T; type: string; }

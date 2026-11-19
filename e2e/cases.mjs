@@ -6,7 +6,7 @@ import { unzipSync, strFromU8 } from 'fflate';
 import { applyPatch } from 'diff';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction } from './output-checks.mjs';
+import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction, movieInfo, waveInfo, flacInfo, playableMedia } from './output-checks.mjs';
 
 const fx = tool => name => `packages/tools/${tool}/fixtures/${name}`;
 const pdf = fx('pdf-kit'), doc = fx('doc-text'), sheet = fx('sheet-kit'), zip = fx('zip-kit'), image = fx('image-convert'), real = name => doc('real-exports/' + name);
@@ -142,7 +142,79 @@ function gbkBytes(source) {
 const originalText = 'old line\n';
 const revisedText = '<script>globalThis.reportRan = true</script><img src="https://example.invalid/report.png">\n';
 
+const media = fx('media-kit');
+const checkMovie = async (page, bytes, tracks, duration) => {
+  const info = movieInfo(bytes);
+  assert.deepEqual(info.tracks, tracks);
+  assert.ok(Math.abs(info.duration - duration) <= 0.04);
+  await playableMedia(page, bytes, 'video', duration);
+};
+
 export const cases = [
+  { id: 'media:batch', slug: 'media-kit', files: [media('tone.wav'), media('gop-av.mov')],
+    before: async page => { await pickAction(page, 'Extract audio'); },
+    check: async ({ downloads }) => {
+      assert.equal(downloads.length, 2);
+      for (const download of downloads) assert.equal(waveInfo(download.bytes).frames, 96000);
+    } },
+  { id: 'media:home-trim', slug: 'media-kit', path: '/', files: [media('gop.mp4')],
+    before: async page => {
+      await pickAction(page, 'Trim video');
+      await page.getByLabel('Start time').fill('00:01.5');
+      await page.getByLabel('End time').fill('00:03.0');
+    },
+    check: async ({ downloads, page }) => {
+      await checkMovie(page, named(downloads, /\.mp4$/).bytes, ['vide'], 2);
+    } },
+  { id: 'media:mov-to-mp4', slug: 'mov-to-mp4', files: [media('gop-av.mov')],
+    check: withUsage('media-kit', 'remux', 'mov-to-mp4', async ({ downloads, page, text }) => {
+      assert.match(text, /Some players cannot play the PCM audio/);
+      const { bytes } = named(downloads, /\.mp4$/);
+      await checkMovie(page, bytes, ['vide', 'soun'], 4);
+      for (const tag of ['Private fixture title', 'com.apple.quicktime.location.ISO6709']) assert.ok(!bytes.includes(tag));
+    }) },
+  { id: 'media:trim-video', slug: 'trim-video', files: [media('gop.mp4')],
+    before: async page => {
+      await page.getByLabel('Start time').fill('00:01.5');
+      await page.getByLabel('End time').fill('00:03.0');
+      await page.context().setOffline(true);
+    },
+    check: async ({ downloads, page, text }) => {
+      assert.match(text, /Actual clip 00:01\.000 to 00:03\.000/);
+      await checkMovie(page, named(downloads, /\.mp4$/).bytes, ['vide'], 2);
+      await playableMedia(page, await readFile(media('gop.mp4')), 'video', 4);
+    } },
+  { id: 'media:remove-audio', slug: 'remove-audio-from-video', files: [media('gop-av.mov')],
+    check: async ({ downloads, page }) => {
+      await checkMovie(page, named(downloads, /\.mov$/).bytes, ['vide'], 4);
+      await playableMedia(page, await readFile(media('gop-av.mov')), 'video', 4);
+    } },
+  { id: 'media:extract-audio', slug: 'extract-audio', files: [media('gop-av.mov')],
+    check: async ({ downloads, page }) => {
+      const { bytes } = named(downloads, /\.wav$/);
+      const info = waveInfo(bytes);
+      assert.equal(info.frames, 96000);
+      assert.equal(info.rate, 48000);
+      assert.equal(info.channels, 2);
+      assert.deepEqual(info.data, waveInfo(await readFile(media('tone.wav'))).data);
+      await playableMedia(page, bytes, 'audio', 2);
+      await playableMedia(page, await readFile(media('tone.wav')), 'audio', 2);
+    } },
+  { id: 'media:wav-to-flac', slug: 'wav-to-flac',
+    before: async page => {
+      // Let page-load requests finish before testing intake and conversion offline.
+      await page.waitForLoadState('networkidle');
+      await page.context().setOffline(true);
+      await page.waitForFunction(() => navigator.onLine === false);
+      await page.getByTestId('file-input').setInputFiles(media('tone.wav'));
+    },
+    check: async ({ downloads, page, events }) => {
+      assert.deepEqual(events.map(({ e }) => e), ['page_view']);
+      assert.doesNotMatch(JSON.stringify(events), /tone\.wav/);
+      const { bytes } = named(downloads, /\.flac$/);
+      assert.deepEqual(flacInfo(bytes), { rate: 48000, channels: 2, bits: 16, samples: 96000 });
+      await playableMedia(page, bytes, 'audio', 2);
+    } },
   {
     id: 'srt-to-vtt', slug: 'srt-to-vtt', files: [subtitleFile],
     before: async page => { await page.waitForSelector('.tool-layout'); await page.context().setOffline(true); },

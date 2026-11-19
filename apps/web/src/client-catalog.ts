@@ -10,3 +10,12 @@ export async function localizeTools(manifests: ToolManifest[], locale: Locale): 
     return { ...translated, content: { en: resolveContent(translated, locale), [locale]: resolveContent(translated, locale) }, presets: translated.presets.map(preset => ({ ...preset, content: { [locale]: resolveContent(translated, locale, preset) } })) };
   }));
 }
+
+// Each manifest is loaded when opening that tool from a file selection.
+const manifests = import.meta.glob<{ manifest: ToolManifest }>('../../../packages/tools/*/src/manifest.ts');
+export async function loadToolManifest(id: string, locale: Locale): Promise<ToolManifest> {
+  const load = manifests[`../../../packages/tools/${id}/src/manifest.ts`];
+  if (!load) throw new Error(`Unknown tool: ${id}`);
+  const { manifest } = await load();
+  return (await localizeTools([manifest], locale))[0]!;
+}

@@ -1,3 +1,4 @@
+import { manifest as mediaManifest, engineErrorCodes as mediaErrorCodes } from '@repo/media-kit/manifest';
 import { manifest as zipManifest, engineErrorCodes as zipErrorCodes } from '@repo/zip-kit/manifest';
 import { manifest as docManifest, engineErrorCodes as docErrorCodes } from '@repo/doc-text/manifest';
 import { manifest, engineErrorCodes } from '@repo/bank-pdf-to-excel/manifest';
@@ -13,6 +14,7 @@ import type { Locale, ToolManifest } from '@repo/core/contract';
 export const toolCatalog = [
   { manifest, errorCodes: engineErrorCodes },
   { manifest: imageManifest, errorCodes: imageErrorCodes },
+  { manifest: mediaManifest, errorCodes: mediaErrorCodes },
   { manifest: pdfManifest, errorCodes: pdfErrorCodes },
   { manifest: sheetManifest, errorCodes: sheetErrorCodes },
   { manifest: textManifest, errorCodes: textErrorCodes },

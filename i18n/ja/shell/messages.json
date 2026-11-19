@@ -23,6 +23,7 @@
     "tables": "CSV",
     "text": "DOC",
     "archives": "ZIP",
+    "media": "AV",
     "other": "FILE"
   },
   "selectionLabels": {
@@ -36,6 +37,8 @@
     "textOne": "{n}件の文書",
     "archives": "{n}件の圧縮ファイル",
     "archivesOne": "{n}件の圧縮ファイル",
+    "media": "⟦todo⟧ {n} audio and video files",
+    "mediaOne": "⟦todo⟧ {n} audio or video file",
     "other": "{n}件のファイル",
     "otherOne": "{n}件のファイル"
   },
@@ -82,7 +85,8 @@
     "images": "画像",
     "tables": "表",
     "text": "文書",
-    "archives": "ZIP"
+    "archives": "ZIP",
+    "media": "⟦todo⟧ audio or video"
   },
   "dragSeparator": " · ",
   "searchTools": "ツールを探す",

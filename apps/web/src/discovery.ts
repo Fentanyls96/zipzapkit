@@ -23,7 +23,7 @@ export function processingRows(manifest: ToolManifest, locale: Locale = 'en', d 
 }
 
 /** Match actual output artifacts, not extensions or advertised operation names. */
-export function acceptingTools(sourceId: string, outputs: readonly ArtifactRef[], manifests: readonly ToolManifest[]) {
+export function acceptingTools(sourceId: string, outputs: readonly ArtifactRef[], manifests: readonly Pick<ToolManifest, 'id' | 'accepts'>[]) {
   return manifests.filter(manifest => manifest.id !== sourceId && outputs.some(output => acceptsType(manifest.accepts.types, output.type) && output.bytes <= manifest.accepts.maxBytes) && manifest.accepts.maxFiles > 0);
 }
 export function relatedTools(manifest: ToolManifest, manifests: readonly ToolManifest[]) {

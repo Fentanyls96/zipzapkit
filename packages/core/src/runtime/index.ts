@@ -4,7 +4,7 @@ import { listen, type MessagePortLike } from './port.js';
 export type { MessagePortLike } from './port.js';
 export { exposeFileStore, createRemoteFileStore } from './files.js';
 export { bootToolWorker } from './boot.js';
-export { hasChunks, ownedFiles, type ChunkedFileStore } from './chunks.js';
+export { hasChunks, hasPositionedWrites, ownedFiles, type ChunkedFileStore, type PositionedFileStore } from './chunks.js';
 
 export function asEngineError(error: unknown): EngineError {
   if (typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string') {

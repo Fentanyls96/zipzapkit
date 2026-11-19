@@ -1,12 +1,12 @@
-import type { ArtifactRef, FileStore } from '../../contract.js';
-import type { ChunkedFileStore } from '../../runtime/chunks.js';
+import type { ArtifactRef } from '../../contract.js';
+import { writeEnd, type PositionedFileStore } from '../../runtime/chunks.js';
 import { MemoryFileStore } from '../memory.js';
 
 import { browserFileEnvironment, sweepBrowserFiles, sessionLockName, type BrowserFileEnvironment } from './cleanup.js';
 export type { SessionLocks, BrowserFileEnvironment } from './cleanup.js';
 
 /** One authoritative store per page; worker calls reach it through the file port. */
-export class OpfsFileStore implements FileStore {
+export class OpfsFileStore implements PositionedFileStore {
   readonly sessionId = crypto.randomUUID();
   /** Always resolves, including when startup has selected the memory fallback. */
   readonly ready: Promise<void>;
@@ -20,7 +20,7 @@ export class OpfsFileStore implements FileStore {
   private ended = false;
   private closing: Promise<void> | undefined;
   private pending = new Set<Promise<unknown>>();
-  private writers = new Map<string, {writer:FileSystemWritableFileStream;ref:ArtifactRef;bytes:number}>();
+  private writers = new Map<string, {writer:FileSystemWritableFileStream;bytes:number;pending:Promise<void>;closing:boolean}>();
   private prefix = `opfs-${this.sessionId}-`;
   private onPageHide = () => { void this.dispose(); };
   get closed(): boolean { return this.ended; }
@@ -75,7 +75,7 @@ export class OpfsFileStore implements FileStore {
     return task;
   }
   /** Keep private artifacts in page memory, while accepting refs from this page's store. */
-  readonly transient: ChunkedFileStore = {
+  readonly transient: PositionedFileStore = {
     read: ref => this.read(ref),
     readRange: (ref, offset, length) => this.readRange(ref, offset, length),
     write: (bytes, meta) => this.writeTransient(bytes, meta),
@@ -90,6 +90,18 @@ export class OpfsFileStore implements FileStore {
       const parts = this.transientWriters.get(ref.id);
       if (this.ended || !parts) throw { code: 'file-unavailable' };
       parts.push(new Blob([new Uint8Array(data)]));
+    },
+    writeAt: async (ref, position, data) => {
+      const parts = this.transientWriters.get(ref.id);
+      if (this.ended || !parts) throw { code: 'file-unavailable' };
+      const end = writeEnd(position, data.length);
+      if (!data.length) return;
+      const blob = new Blob(parts);
+      const gap = Math.max(0, position - blob.size);
+      if (gap > 8_000_000) throw { code: 'storage-required' };
+      this.transientWriters.set(ref.id, [new Blob([
+        blob.slice(0, position), new Uint8Array(gap), new Uint8Array(data), blob.slice(end),
+      ])]);
     },
     finish: async ref => {
       const parts = this.transientWriters.get(ref.id);
@@ -152,19 +164,42 @@ export class OpfsFileStore implements FileStore {
     try {
       const handle=await this.directory.getFileHandle(ref.id,{create:true});
       const writer=await handle.createWritable();
-      this.writers.set(ref.id,{writer,ref,bytes:0});return ref;
+      this.writers.set(ref.id,{writer,bytes:0,pending:Promise.resolve(),closing:false});return ref;
     }catch{await this.directory.removeEntry(ref.id).catch(()=>{});throw {code:'storage-required'};}
   }
   async append(ref: ArtifactRef, data: Uint8Array): Promise<void> {
     if(this.ended)throw {code:'file-unavailable'};
     if(!ref.id.startsWith('opfs-'))return this.memory.append(ref,data);
-    const target=this.writers.get(ref.id);if(!target)throw {code:'file-unavailable'};
-    try{await this.track(target.writer.write(new Uint8Array(data)));target.bytes+=data.length;}catch{throw {code:'storage-required'};}
+    return this.writeChunk(ref, data);
+  }
+  async writeAt(ref: ArtifactRef, position: number, data: Uint8Array): Promise<void> {
+    if (this.ended) throw { code: 'file-unavailable' };
+    if (!ref.id.startsWith('opfs-')) return this.memory.writeAt(ref, position, data);
+    writeEnd(position, data.length);
+    return this.writeChunk(ref, data, position);
+  }
+  private writeChunk(ref: ArtifactRef, data: Uint8Array, position?: number): Promise<void> {
+    const target = this.writers.get(ref.id);
+    if (!target || target.closing) throw { code: 'file-unavailable' };
+    const bytes = new Uint8Array(data);
+    target.pending = target.pending.then(async () => {
+      const offset = position ?? target.bytes;
+      if (!bytes.length) return;
+      await target.writer.write({ type: 'write', position: offset, data: bytes });
+      target.bytes = Math.max(target.bytes, offset + bytes.length);
+    }).catch(() => { throw { code: 'storage-required' }; });
+    return this.track(target.pending);
   }
   async finish(ref: ArtifactRef): Promise<ArtifactRef> {
-    if(!ref.id.startsWith('opfs-'))return this.memory.finish(ref);
-    const target=this.writers.get(ref.id);if(!target)throw {code:'file-unavailable'};
-    try{await this.track(target.writer.close());this.writers.delete(ref.id);return {...ref,bytes:target.bytes};}catch{throw {code:'storage-required'};}
+    if (!ref.id.startsWith('opfs-')) return this.memory.finish(ref);
+    const target = this.writers.get(ref.id);
+    if (!target || target.closing) throw { code: 'file-unavailable' };
+    target.closing = true;
+    try {
+      await this.track(target.pending.then(() => target.writer.close()));
+      this.writers.delete(ref.id);
+      return { ...ref, bytes: target.bytes };
+    } catch { throw { code: 'storage-required' }; }
   }
   /** Copy slices without allocating the input or download as one JS buffer. */
   async importFile(file: File, type: string, cancelled: () => boolean = () => false, memoryOnly = false): Promise<ArtifactRef> {

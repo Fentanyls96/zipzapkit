@@ -1,7 +1,7 @@
 import type { ActionSpec, ToolManifest } from './contract.js';
 import { subtitleAndDiffTypes, textFileTypes } from './text-formats.js';
 
-export type SelectionKind = 'pdf' | 'images' | 'tables' | 'text' | 'archives' | 'other';
+export type SelectionKind = 'pdf' | 'images' | 'tables' | 'text' | 'archives' | 'media' | 'other';
 export interface SelectionFile { type: string; bytes?: number }
 export type RoutingManifest = Pick<ToolManifest, 'id' | 'actions' | 'accepts'>;
 export interface OfferedAction { toolId: string; action: ActionSpec }
@@ -15,6 +15,7 @@ export function selectionKind(type: string): SelectionKind {
   if (['image/jpeg','image/png','image/webp','image/avif','image/gif','image/svg+xml'].includes(type)) return 'images';
   if (['text/csv','text/tab-separated-values','application/json','application/x-ndjson','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'].includes(type)) return 'tables';
   if (type.startsWith('text/') || ['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/epub+zip','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.oasis.opendocument.text','application/x-ipynb+json','application/rtf'].includes(type)) return 'text';
+  if (type.startsWith('audio/') || type.startsWith('video/')) return 'media';
   if (type === 'application/zip') return 'archives';
   if (textFileTypes.includes(type) || subtitleAndDiffTypes.includes(type)) return 'text';
   return 'other';

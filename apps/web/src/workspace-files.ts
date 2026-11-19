@@ -20,8 +20,8 @@ export function workspaceFiles(toolId: string): WorkspaceFiles {
 }
 
 export async function importWorkspaceFile(files: WorkspaceFiles, file: File, type: string, cancelled: () => boolean) {
-  // Pictures stay in memory (image-extras, 2026-11-19); everything else goes to private storage when available.
-  if (files.importFile) return files.importFile(file, type, cancelled, type.startsWith('image/'));
+  // Keep pictures and media input as local File snapshots. Media outputs still use OPFS.
+  if (files.importFile) return files.importFile(file, type, cancelled, /^(image|audio|video)\//.test(type));
   const buffer = await file.arrayBuffer();
   if (cancelled()) throw { code: 'cancelled' };
   return files.write(new Uint8Array(buffer), { type, name: file.webkitRelativePath || file.name });

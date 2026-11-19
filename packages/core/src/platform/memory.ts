@@ -1,3 +1,4 @@
+import { writeEnd } from '../runtime/chunks.js';
 import type { ArtifactRef, AssetLoader, Entitlements, FileStore, Telemetry, TelemetryEvent, AssetSpec } from '../contract.js';
 
 export class MemoryFileStore implements FileStore {
@@ -18,6 +19,26 @@ export class MemoryFileStore implements FileStore {
     // Memory fallback has an explicit ceiling; large jobs need disk storage.
     if(target.bytes+data.length>this.maxChunkBytes)throw {code:'storage-required'};
     target.parts.push(data.slice()); target.bytes+=data.length;
+  }
+  async writeAt(ref: ArtifactRef, position: number, data: Uint8Array): Promise<void> {
+    const target = this.chunks.get(ref.id);
+    if (!target) throw { code: 'file-not-found' };
+    const end = writeEnd(position, data.length);
+    if (end > this.maxChunkBytes) throw { code: 'storage-required' };
+    if (!data.length) return;
+    let offset = 0;
+    for (const part of target.parts) {
+      const start = Math.max(offset, position);
+      const stop = Math.min(offset + part.length, end);
+      if (start < stop) part.set(data.subarray(start - position, stop - position), start - offset);
+      offset += part.length;
+      if (offset >= end) break;
+    }
+    if (end > target.bytes) {
+      if (position > target.bytes) target.parts.push(new Uint8Array(position - target.bytes));
+      target.parts.push(data.slice(Math.max(0, target.bytes - position)));
+      target.bytes = end;
+    }
   }
   async finish(ref: ArtifactRef): Promise<ArtifactRef> {
     const target=this.chunks.get(ref.id); if(!target)throw {code:'file-not-found'};

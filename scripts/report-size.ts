@@ -148,7 +148,10 @@ export async function reportSize(dist = resolve('dist')): Promise<string> {
     const files = staticAssets([workspace], graph);
     for (const file of staticAssets([worker[0]!.file], graph, true, manifest.id === 'sheet-kit' ? new Set() : deferredAssets)) files.add(file);
     for(const asset of manifest.assets)files.add(asset.url.replace(/^\//,''));
-    return { id: manifest.id, workspace, worker: worker[0]!.file, files };
+    const flacEncoder = manifest.id === 'media-kit'
+      ? worker[0]!.dynamicImports.find(file => /mediabunny-flac-encoder/.test(file))
+      : undefined;
+    return { id: manifest.id, workspace, worker: worker[0]!.file, files, flacEncoder };
   });
   const lines = [
     '# Size report', '',
@@ -165,8 +168,12 @@ export async function reportSize(dist = resolve('dist')): Promise<string> {
     const route = file === 'index.html' ? '/' : file.endsWith('/index.html') ? `/${file.slice(0, -10)}` : `/${file}`;
     const html = await readFile(path, 'utf8');
     const files = staticAssets(htmlAssets(html, route), graph);
-    const tool = tools.find(tool => toolRoutes.some(entry => entry.manifest.id === tool.id && `/${entry.slug}/` === route));
+    const entry = toolRoutes.find(entry => `/${entry.slug}/` === route);
+    const tool = tools.find(tool => tool.id === entry?.manifest.id);
     if (tool) for (const asset of tool.files) files.add(asset);
+    if (entry?.preset?.params.audioFormat === 'flac' && tool?.flacEncoder) {
+      for (const asset of staticAssets([tool.flacEncoder], graph)) files.add(asset);
+    }
     const htmlSize = await measure(file), css = await total([...files].filter(file => file.endsWith('.css'))), js = await total([...files].filter(file => /\.m?js$/.test(file)));
     inventories.push({ route, files, html, code: { raw: htmlSize.raw + css.raw + js.raw, gzip: htmlSize.gzip + css.gzip + js.gzip } });
     lines.push(`| ${route} | ${htmlSize.raw} | ${htmlSize.gzip} | ${css.raw} | ${css.gzip} | ${js.raw} | ${js.gzip} | ${htmlSize.raw + css.raw + js.raw} | ${htmlSize.gzip + css.gzip + js.gzip} |`);
@@ -208,6 +215,14 @@ export async function reportSize(dist = resolve('dist')): Promise<string> {
     }
     const sum = await total(files);
     lines.push(`| **Total additional to home** | | **${sum.raw}** | **${sum.gzip}** |`, '');
+  }
+  const flacEncoder = tools.find(tool => tool.id === 'media-kit')?.flacEncoder;
+  if (flacEncoder) {
+    const size = await measure(flacEncoder);
+    lines.push('## FLAC encoder', '',
+      'WAV to FLAC preselects FLAC and warms the encoder at startup. Other media pages load the encoder when FLAC is selected.', '',
+      '| Chunk | Raw bytes | Gzip bytes |', '| --- | ---: | ---: |',
+      `| ${flacEncoder} | ${size.raw} | ${size.gzip} |`, '');
   }
   lines.push('## After the first successful bank statement parse', '', '| Chunk | Loaded when | Raw bytes | Gzip bytes |', '| --- | --- | ---: | ---: |');
   for (const file of [...deferredAssets].sort()) {

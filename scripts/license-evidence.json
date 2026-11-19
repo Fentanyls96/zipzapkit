@@ -4,5 +4,11 @@
     "spdx": "BSD-2-Clause",
     "file": "LICENSE",
     "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1"
+  },
+  "gifenc@1.0.3": {
+    "declared": "MIT",
+    "spdx": "MIT AND MPL-2.0",
+    "file": "src/pnnquant2.js",
+    "sha256": "267a6034fee19ccf783a6ca6dc32bdb2ffea637e633abb6fd9929f8692ec932a"
   }
 }

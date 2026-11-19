@@ -1,14 +1,18 @@
 // All Mediabunny input, output and codec APIs are kept here.
 import {
   ADTS, FLAC, MATROSKA, MP3, MP4, OGG, QTFF, WAVE, WEBM,
-  Conversion, CustomSource, EncodedAudioPacketSource, EncodedPacketSink, Input, Output, StreamTarget,
+  CanvasSink, Conversion, CustomSource, EncodedAudioPacketSource, EncodedPacketSink, Input, Output, StreamTarget,
   FlacOutputFormat, MkvOutputFormat, MovOutputFormat, Mp3OutputFormat, Mp4OutputFormat,
   OggOutputFormat, WavOutputFormat, WebMOutputFormat, PCM_AUDIO_CODECS,
   canDecode, canEncodeAudio,
-  type AudioCodec, type InputAudioTrack, type InputFormat, type InputTrack, type OutputFormat, type StreamTargetChunk,
+  type AudioCodec, type InputAudioTrack, type InputFormat, type InputTrack, type InputVideoTrack, type OutputFormat, type ConversionAudioOptions, type ConversionVideoOptions, type StreamTargetChunk,
 } from 'mediabunny';
 import type { ArtifactRef, EngineContext, JsonValue, OperationResult } from '@repo/core/contract';
 import { hasPositionedWrites } from '@repo/core/runtime';
+import { gifLimits } from '../manifest.js';
+import { encodeGif } from './gif.js';
+import { audioPlan, canEncodeInBrowser, checkGif, encoderSettings, videoFamily, videoPlan,
+  type AudioSettings, type Quality, type VideoFormat } from './transcode.js';
 
 const nameFor = new Map<InputFormat, string>([
   [MP4, 'mp4'], [QTFF, 'mov'], [MATROSKA, 'mkv'], [WEBM, 'webm'], [WAVE, 'wav'],
@@ -26,16 +30,16 @@ const pcm = new Set<string>(PCM_AUDIO_CODECS);
 const flacRates = new Set([8000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000, 176400, 192000]);
 const runtime = globalThis as unknown as {
   WritableStream: new (sink: { write(chunk: StreamTargetChunk): Promise<void> }) => ConstructorParameters<typeof StreamTarget>[0];
-  AudioEncoder?: unknown;
-  process?: { versions?: { node?: string } };
 };
 
 export type Container = keyof typeof containers;
-export type AudioFormat = 'wav' | 'flac' | 'aac' | 'opus';
-export type AudioSettings = { audioFormat: AudioFormat; sampleRate: string; channels: string };
+export type { AudioSettings, VideoFormat, Quality } from './transcode.js';
 type ExportJob = { operation: 'remux'; container: Container }
-  | { operation: 'trim'; start: number; end: number }
-  | { operation: 'remove-audio' | 'extract-audio' }
+  | { operation: 'trim'; mode: 'fast' | 'exact'; start: number; end: number }
+  | { operation: 'convert'; videoFormat: VideoFormat }
+  | { operation: 'compress'; maxHeight: number; quality: Quality }
+  | { operation: 'extract-audio'; audioFormat: 'original' | 'aac' | 'opus' }
+  | { operation: 'remove-audio' }
   | ({ operation: 'audio-convert' } & AudioSettings);
 
 function poll(ctx: EngineContext) {
@@ -66,6 +70,7 @@ function errorFor(error: unknown, ctx: EngineContext, otherwise: string) {
   const code = (error as { code?: string } | undefined)?.code;
   if (ctx.signal.aborted) return { code: 'cancelled' };
   return { code: code && ['cancelled', 'storage-required', 'decode-unavailable', 'audio-encode-unavailable',
+    'video-encode-unavailable', 'codec-unavailable', 'gif-limit', 'input-unsupported',
     'codec-not-allowed-in-container', 'invalid-options', 'file-unavailable', 'file-not-found'].includes(code)
     ? code === 'file-not-found' ? 'file-unavailable' : code : otherwise };
 }
@@ -111,18 +116,6 @@ export async function inspect(ref: ArtifactRef, ctx: EngineContext): Promise<Ope
   finally { input.dispose(); }
 }
 
-function encoderSettings(track: InputAudioTrack | undefined, settings: AudioSettings) {
-  return Promise.all([
-    settings.sampleRate === 'keep' ? track?.getSampleRate() ?? 48000 : Number(settings.sampleRate),
-    settings.channels === 'keep' ? track?.getNumberOfChannels() ?? 2 : settings.channels === 'mono' ? 1 : 2,
-  ]).then(([sampleRate, numberOfChannels]) => ({ sampleRate, numberOfChannels }));
-}
-
-async function canEncodeInBrowser(codec: 'aac' | 'opus', settings: Awaited<ReturnType<typeof encoderSettings>>) {
-  if (!runtime.AudioEncoder || runtime.process?.versions?.node) return false;
-  return canEncodeAudio(codec, settings).catch(() => false);
-}
-
 let flacReady: Promise<void> | undefined;
 export function prepareFlacEncoder() {
   return flacReady ??= import('@mediabunny/flac-encoder').then(({ registerFlacEncoder }) => {
@@ -162,10 +155,10 @@ async function copyPcmToWave(track: InputAudioTrack, codec: AudioCodec, output: 
   await output.finalize();
 }
 
-function audioDestination(codec: AudioCodec | null) {
+function audioDestination(codec: AudioCodec | null | undefined) {
   switch (codec) {
     case 'aac': return { format: containers.mp4(), ext: 'm4a', type: 'audio/mp4' };
-    case 'opus': return { format: new OggOutputFormat(), ext: 'opus', type: 'audio/ogg' };
+    case 'opus': return { format: new OggOutputFormat(), ext: 'ogg', type: 'audio/ogg' };
     case 'vorbis': return { format: new OggOutputFormat() };
     case 'mp3': return { format: new Mp3OutputFormat() };
     case 'flac': return { format: new FlacOutputFormat() };
@@ -183,12 +176,34 @@ async function fits(format: OutputFormat, tracks: InputTrack[]) {
     (await Promise.all(tracks.map(track => track.getCodec()))).every(codec => codec !== null && codecs.includes(codec));
 }
 
-export async function capabilities(ref: ArtifactRef | undefined, settings: AudioSettings, ctx: EngineContext, prepareFlac: boolean): Promise<OperationResult> {
+async function videoExportPlan(tracks: InputTrack[], container: Container, quality: Quality, height?: number, exact = false) {
+  const video = new Map<InputVideoTrack, ConversionVideoOptions>();
+  const audio = new Map<InputAudioTrack, ConversionAudioOptions>();
+  if (!tracks.some(track => track.isVideoTrack())) throw { code: 'input-unsupported' };
+  const format = videoFamily(container);
+  const counts = containers[container]().getSupportedTrackCounts();
+  if (tracks.length > counts.total.max) throw { code: 'codec-not-allowed-in-container' };
+  for (const track of tracks) {
+    if (track.isVideoTrack()) video.set(track, await videoPlan(track, format, quality, height));
+    if (track.isAudioTrack()) audio.set(track, await audioPlan(track, format === 'webm' ? 'opus' : 'aac', exact));
+  }
+  if (video.size > counts.video.max || audio.size > counts.audio.max) throw { code: 'codec-not-allowed-in-container' };
+  return { video, audio };
+}
+
+async function refusal(check: Promise<unknown>) {
+  try { await check; return null; }
+  catch (error) { return (error as { code?: string }).code ?? 'codec-unavailable'; }
+}
+
+export async function capabilities(ref: ArtifactRef | undefined, settings: AudioSettings & { quality: Quality }, ctx: EngineContext, prepareFlac: boolean): Promise<OperationResult> {
   const input = ref && source(ref, ctx, true);
   try {
     const tracks = (input ? await input.getTracks() : []).filter(track => track.isVideoTrack() || track.isAudioTrack());
     const audio = await (input ? input.getPrimaryAudioTrack() : undefined);
     const codec = audio ? await audio.getCodec() : null;
+    const inputContainer = input && nameFor.get(await input.getFormat())!;
+    const video = input && await input.getPrimaryVideoTrack();
     const config = await encoderSettings(audio ?? undefined, settings);
     const flac = prepareFlac
       ? await prepareFlacEncoder().then(() => canEncodeAudio('flac', config)).catch(() => false)
@@ -202,23 +217,44 @@ export async function capabilities(ref: ArtifactRef | undefined, settings: Audio
       audio ? audio.canDecode().catch(() => false) : Promise.resolve(false),
     ]);
     const extract = audioDestination(codec);
+    const [mp4, webm, exact, gif, compress, extractAac, extractOpus] = await Promise.all([
+      refusal(videoExportPlan(tracks, 'mp4', 'high')),
+      refusal(videoExportPlan(tracks, 'webm', 'high')),
+      inputContainer && Object.hasOwn(containers, inputContainer)
+        ? refusal(videoExportPlan(tracks, inputContainer as Container, 'high', undefined, true)) : 'input-unsupported',
+      video ? refusal(checkGif(video)) : 'input-unsupported',
+      Promise.all([1080, 720, 480].map(async height => [
+        height, await refusal(videoExportPlan(tracks, videoFamily(inputContainer ?? ''), settings.quality, height)),
+      ] as const)),
+      audio ? refusal(audioPlan(audio, 'aac', true)) : 'input-unsupported',
+      audio ? refusal(audioPlan(audio, 'opus', true)) : 'input-unsupported',
+    ]);
+    const videoDuration = gif === null && video
+      ? await video.computeDuration() - await videoOrigin(video) : null;
     poll(ctx);
     return { outputs: [], summary: {
       encode: { wav, flac, aac, opus },
       decode: Object.fromEntries(decode), containers: Object.fromEntries(allowedContainers),
       audioDecode, audioExtract: !!extract && !!codec && extract.format.getSupportedCodecs().includes(waveCodec(codec)),
+      video: { mp4, webm, exact, gif }, videoDuration, compress: Object.fromEntries(compress), extract: { aac: extractAac, opus: extractOpus },
     } };
   } catch (error) { throw errorFor(error, ctx, 'input-unsupported'); }
   finally { if (input) input.dispose(); }
 }
 
 function destination(inputContainer: string, job: ExportJob, codec: AudioCodec | null, hasVideo: boolean) {
-  if (job.operation === 'extract-audio') return audioDestination(codec);
+  if (job.operation === 'extract-audio') {
+    if (job.audioFormat !== 'original') return audioDestination(job.audioFormat);
+    // Retain the original extension for a track-copy request.
+    return codec === 'opus' ? { ...audioDestination(codec)!, ext: 'opus' } : audioDestination(codec);
+  }
   if (job.operation === 'audio-convert') {
     if (job.audioFormat === 'wav') return { format: new WavOutputFormat() };
     return audioDestination(job.audioFormat);
   }
-  const container = job.operation === 'remux' ? job.container : inputContainer;
+  const container = job.operation === 'remux' ? job.container :
+    job.operation === 'convert' ? job.videoFormat :
+    job.operation === 'compress' ? videoFamily(inputContainer) : inputContainer;
   if (!Object.hasOwn(containers, container)) return;
   const format = containers[container as Container]();
   if (!hasVideo && container === 'mp4') return { format, type: 'audio/mp4' };
@@ -226,10 +262,54 @@ function destination(inputContainer: string, job: ExportJob, codec: AudioCodec |
 }
 
 const round = (seconds: number) => Math.round(seconds * 1e9) / 1e9;
+const videoOrigin = async (video: InputVideoTrack) => Math.max(0, await video.getFirstTimestamp());
+const baseName = (ref: ArtifactRef) => ref.name.replace(/^.*[/\\]/, '').replace(/\.[^.]+$/, '') || 'media';
+
+export async function exportGif(ref: ArtifactRef, { start, end, width, fps }: {
+  start: number; end: number; width: number; fps: number;
+}, ctx: EngineContext): Promise<OperationResult> {
+  if (end <= start || round(end - start) > gifLimits.seconds || !Number.isInteger(width)) throw { code: 'gif-limit' };
+  const input = source(ref, ctx);
+  let pending: ArtifactRef | undefined;
+  try {
+    const video = await input.getPrimaryVideoTrack();
+    if (!video) throw { code: 'input-unsupported' };
+    const origin = await videoOrigin(video);
+    if (origin + end > await video.computeDuration() + 1e-7) throw { code: 'gif-limit' };
+    const height = Math.max(1, Math.round(width * await video.getDisplayHeight() / await video.getDisplayWidth()));
+    if (height > 65535) throw { code: 'gif-limit' };
+    await checkGif(video);
+    const sink = new CanvasSink(video, { width, height, fit: 'contain', poolSize: 1 });
+    const total = Math.max(1, Math.ceil(round((end - start) * fps)));
+    const timestamps = Array.from({ length: total }, (_, index) => origin + start + index / fps);
+    async function* frames() {
+      let done = 0;
+      ctx.report({ stage: 'gif', done, total });
+      for await (const frame of sink.canvasesAtTimestamps(timestamps)) {
+        poll(ctx);
+        if (!frame) throw { code: 'decode-unavailable' };
+        const pixels = frame.canvas.getContext('2d')!.getImageData(0, 0, width, height).data;
+        yield { width, height, data: new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength) };
+        ctx.report({ stage: 'gif', done: ++done, total });
+        // Service the worker's cancellation message even when frames are buffered.
+        await new Promise<void>(resolve => setTimeout(resolve, 0));
+        poll(ctx);
+      }
+    }
+    poll(ctx);
+    const bytes = await encodeGif(frames(), { delayMs: (end - start) * 1000 / total });
+    poll(ctx);
+    pending = await ctx.files.write(bytes, { name: `${baseName(ref)}.gif`, type: 'image/gif' });
+    poll(ctx);
+    return { outputs: [pending] };
+  } catch (error) {
+    if (pending) await ctx.files.remove(pending.id).catch(() => {});
+    throw errorFor(error, ctx, 'decode-unavailable');
+  } finally { input.dispose(); }
+}
 
 export async function exportMedia(ref: ArtifactRef, job: ExportJob, ctx: EngineContext): Promise<OperationResult> {
   const files = ctx.files;
-  if (!hasPositionedWrites(files)) throw { code: 'storage-required' };
   poll(ctx);
   const input = source(ref, ctx);
   let pending: ArtifactRef | undefined;
@@ -247,17 +327,43 @@ export async function exportMedia(ref: ArtifactRef, job: ExportJob, ctx: EngineC
       job.operation === 'extract-audio' || job.operation === 'audio-convert' ? audio ? [audio] : [] : tracks;
     if (!selected.length || (job.operation === 'trim' && !video.length)) throw { code: 'input-unsupported' };
 
+    const exact = job.operation === 'trim' && job.mode === 'exact';
+    const encodesVideo = exact || job.operation === 'convert' || job.operation === 'compress';
+    const encodesAudio = job.operation === 'audio-convert' || job.operation === 'extract-audio' && job.audioFormat !== 'original';
     const target = destination(inputContainer, job, codec, selected.some(track => track.isVideoTrack()));
-    const unpackPcm = job.operation === 'extract-audio' && codec && audio && waveCodec(codec) !== codec
+    const unpackPcm = job.operation === 'extract-audio' && job.audioFormat === 'original' && codec && audio && waveCodec(codec) !== codec
       ? { codec, audio } : undefined;
-    if (!target || (job.operation !== 'audio-convert' && !unpackPcm && !await fits(target.format, selected))) {
+    if (!target || (!encodesVideo && !encodesAudio && !unpackPcm && !await fits(target.format, selected))) {
       throw { code: 'codec-not-allowed-in-container' };
     }
 
-    let convertAudio: { codec: AudioCodec; sampleRate?: number; numberOfChannels?: number; sampleFormat?: 's16' | 's32' } | undefined;
+    const plan = encodesVideo ? await videoExportPlan(selected,
+      job.operation === 'convert' ? job.videoFormat : exact ? inputContainer as Container : videoFamily(inputContainer),
+      job.operation === 'compress' ? job.quality : 'high',
+      job.operation === 'compress' ? job.maxHeight : undefined, exact,
+    ) : { video: new Map<InputVideoTrack, ConversionVideoOptions>(), audio: new Map<InputAudioTrack, ConversionAudioOptions>() };
+
+    let hasPcmWarning = false;
+    if (job.operation === 'remux' && inputContainer === 'mov' && job.container === 'mp4') {
+      for (const track of selected) {
+        if (!track.isAudioTrack() || !pcm.has(await track.getCodec() ?? '')) continue;
+        try { plan.audio.set(track, await audioPlan(track, 'aac')); }
+        catch (error) {
+          if ((error as { code?: string }).code !== 'audio-encode-unavailable') throw error;
+          hasPcmWarning = true;
+        }
+      }
+    } else if (!encodesAudio && !encodesVideo && target.format instanceof Mp4OutputFormat) {
+      hasPcmWarning = (await Promise.all(selected.map(track => track.getCodec()))).some(codec => !!codec && pcm.has(codec));
+    }
+    if (job.operation === 'extract-audio' && job.audioFormat !== 'original') {
+      plan.audio.set(audio!, await audioPlan(audio!, job.audioFormat, true));
+    }
+    let convertAudio: (ConversionAudioOptions & { codec: AudioCodec }) | undefined;
     if (job.operation === 'audio-convert') {
       const config = await encoderSettings(audio!, job);
-      if ((job.audioFormat === 'aac' || job.audioFormat === 'opus') && !await canEncodeInBrowser(job.audioFormat, config)) {
+      const nativeCodec = job.audioFormat === 'aac' || job.audioFormat === 'opus' ? job.audioFormat : undefined;
+      if (nativeCodec && !await canEncodeInBrowser(nativeCodec, config)) {
         throw { code: 'audio-encode-unavailable' };
       }
       if (!codec || !await audio!.canDecode().catch(() => false)) throw { code: 'decode-unavailable' };
@@ -271,28 +377,31 @@ export async function exportMedia(ref: ArtifactRef, job: ExportJob, ctx: EngineC
         ...(job.channels === 'keep' ? {} : { numberOfChannels: config.numberOfChannels }),
         ...(job.audioFormat === 'flac' && /^pcm-s(?:24|32)/.test(codec) ? { sampleFormat: 's32' as const } : {}),
       };
-      if (!await canEncodeAudio(convertAudio.codec, config).catch(() => false)) throw { code: 'audio-encode-unavailable' };
+      if (!nativeCodec && !await canEncodeAudio(convertAudio.codec, config).catch(() => false)) throw { code: 'audio-encode-unavailable' };
     }
 
     let trim: { start: number; end: number } | undefined;
     if (job.operation === 'trim') {
       const duration = await input.computeDuration(selected);
       if (job.end > duration + 1e-7 || job.end <= job.start) throw { code: 'invalid-options' };
-      const starts = await Promise.all(video.map(async track => {
-        const sink = new EncodedPacketSink(track);
-        const key = await sink.getKeyPacket(job.start, { verifyKeyPackets: true })
-          ?? await sink.getFirstKeyPacket({ verifyKeyPackets: true });
-        if (!key || key.timestamp >= job.end) throw { code: 'invalid-options' };
-        return key.timestamp;
-      }));
-      trim = { start: Math.min(...starts), end: Math.min(job.end, duration) };
+      if (exact) trim = { start: job.start, end: Math.min(job.end, duration) };
+      else {
+        const starts = await Promise.all(video.map(async track => {
+          const sink = new EncodedPacketSink(track);
+          const key = await sink.getKeyPacket(job.start, { verifyKeyPackets: true })
+            ?? await sink.getFirstKeyPacket({ verifyKeyPackets: true });
+          if (!key || key.timestamp >= job.end) throw { code: 'invalid-options' };
+          return key.timestamp;
+        }));
+        trim = { start: Math.min(...starts), end: Math.min(job.end, duration) };
+      }
     }
 
+    if (!hasPositionedWrites(files)) throw { code: 'storage-required' };
     const extension = 'ext' in target ? target.ext : target.format.fileExtension.slice(1);
     const type = 'type' in target ? target.type : target.format.mimeType;
-    const base = ref.name.replace(/^.*[/\\]/, '').replace(/\.[^.]+$/, '') || 'media';
     poll(ctx);
-    pending = await files.begin({ name: `${base}.${extension}`, type });
+    pending = await files.begin({ name: `${baseName(ref)}.${extension}`, type });
     const outputRef = pending;
     let length = 0;
     output = new Output({
@@ -306,17 +415,18 @@ export async function exportMedia(ref: ArtifactRef, job: ExportJob, ctx: EngineC
         },
       }), { chunked: true, chunkSize: 256 * 1024 }),
     });
-    conversionError = job.operation === 'audio-convert' ? 'audio-encode-unavailable' : 'codec-not-allowed-in-container';
+    conversionError = encodesVideo ? 'codec-unavailable' :
+      encodesAudio || plan.audio.size ? 'audio-encode-unavailable' : 'codec-not-allowed-in-container';
     if (unpackPcm) {
       await copyPcmToWave(unpackPcm.audio, unpackPcm.codec, output, ctx);
     } else {
       conversion = await Conversion.init({
         input, output,
-        video: track => selected.includes(track) ? {} : { discard: true },
-        audio: track => selected.includes(track) ? convertAudio ?? {} : { discard: true },
+        video: track => selected.includes(track) ? plan.video.get(track) ?? {} : { discard: true },
+        audio: track => selected.includes(track) ? convertAudio ?? plan.audio.get(track) ?? {} : { discard: true },
         tags: {}, showWarnings: false,
         ...(trim ? { trim } : {}),
-        copy: { mode: job.operation === 'audio-convert' ? 'preferred' : 'forced', boundaryPolicy: 'expand', shiftTolerance: Infinity },
+        copy: { mode: encodesVideo || encodesAudio || plan.audio.size ? 'preferred' : 'forced', boundaryPolicy: 'expand', shiftTolerance: Infinity },
       });
       if (!conversion.isValid || selected.some(track => !conversion!.utilizedTracks.includes(track))) {
         throw { code: conversionError };
@@ -346,7 +456,11 @@ export async function exportMedia(ref: ArtifactRef, job: ExportJob, ctx: EngineC
           (await Promise.all(resultTracks.map(track => track.getFirstTimestampOrNull()))).some(time => time === null)) {
         throw { code: conversionError };
       }
-      if (trim) {
+      if (trim && exact) {
+        const start = round(trim.start + await savedInput.getFirstTimestamp());
+        const end = round(trim.start + await savedInput.computeDuration());
+        summary = { start, end, duration: round(end - start) };
+      } else if (trim) {
         // The copy can include audio pre-roll ahead of the video anchor.
         const firstVideo = (await savedInput.getVideoTracks())[0]!;
         const originalFirstVideo = new EncodedPacketSink(video[0]!);
@@ -359,9 +473,8 @@ export async function exportMedia(ref: ArtifactRef, job: ExportJob, ctx: EngineC
       }
     } finally { savedInput.dispose(); }
     poll(ctx);
-    const warnings = target.format instanceof Mp4OutputFormat &&
-      (await Promise.all(selected.map(track => track.getCodec()))).some(codec => codec && pcm.has(codec)) &&
-      job.operation !== 'audio-convert' ? [{ code: 'pcm-audio' }] : undefined;
+    if (job.operation === 'compress') summary = { beforeBytes: ref.bytes, afterBytes: saved.bytes };
+    const warnings = hasPcmWarning ? [{ code: 'pcm-audio' }] : undefined;
     poll(ctx);
     pending = undefined;
     return { outputs: [saved], ...(summary ? { summary } : {}), ...(warnings ? { warnings } : {}) };

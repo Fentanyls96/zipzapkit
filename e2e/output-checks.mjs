@@ -220,7 +220,7 @@ export function mp4VideoPackets(bytes) {
   assert.fail('No video track found');
 }
 
-export function mkvVideoPackets(bytes) {
+function ebmlVideo(bytes) {
   function vint(at, id = false) {
     let width = 1;
     while (width <= 8 && !(bytes[at] & (0x80 >> (width - 1)))) width++;
@@ -250,6 +250,22 @@ export function mkvVideoPackets(bytes) {
   const uint = element => bytes.readUIntBE(element.start, element.end - element.start);
   const video = children(tracks).map(children).find(track => track.some(item => item.id === 0x83 && uint(item) === 1));
   assert.ok(video, 'video track');
+  return { vint, children, sections, uint, video };
+}
+
+export function webmVideoInfo(bytes) {
+  const { children, uint, video } = ebmlVideo(bytes);
+  const codec = video.find(item => item.id === 0x86);
+  const settings = children(video.find(item => item.id === 0xe0));
+  return {
+    codec: bytes.toString('ascii', codec.start, codec.end),
+    width: uint(settings.find(item => item.id === 0xb0)),
+    height: uint(settings.find(item => item.id === 0xba)),
+  };
+}
+
+export function mkvVideoPackets(bytes) {
+  const { vint, children, sections, uint, video } = ebmlVideo(bytes);
   const number = uint(video.find(item => item.id === 0xd7));
   assert.ok(sections.some(element => element.id === 0x1c53bb6b), 'seek cues');
   const packets = [];
@@ -264,4 +280,54 @@ export function mkvVideoPackets(bytes) {
     }
   }
   return packets;
+}
+
+export function mp4SampleEntries(bytes) {
+  const child = (parent, type) => {
+    const match = boxes(bytes, parent.start, parent.end).find(box => box.type === type);
+    assert.ok(match, type);
+    return match;
+  };
+  const movie = child({ start: 0, end: bytes.length }, 'moov');
+  return boxes(bytes, movie.start, movie.end).filter(box => box.type === 'trak').map(track => {
+    const media = child(track, 'mdia');
+    const table = child(child(media, 'minf'), 'stbl');
+    const descriptions = child(table, 'stsd');
+    const entries = boxes(bytes, descriptions.start + 8, descriptions.end);
+    assert.equal(entries.length, bytes.readUInt32BE(descriptions.start + 4));
+    return entries.map(entry => entry.type);
+  });
+}
+
+export function gifInfo(bytes) {
+  signature(bytes, 'GIF89a');
+  const width = bytes.readUInt16LE(6), height = bytes.readUInt16LE(8);
+  const paletteBytes = packed => packed & 0x80 ? 3 * (2 << (packed & 7)) : 0;
+  let at = 13 + paletteBytes(bytes[10]), frames = 0, delayMs = 0, loops = null;
+  function skipSubBlocks() {
+    while (bytes[at]) at += 1 + bytes[at];
+    assert.ok(at < bytes.length, 'GIF data terminator');
+    at++;
+  }
+  while (at < bytes.length) {
+    const block = bytes[at++];
+    if (block === 0x3b) {
+      assert.equal(at, bytes.length, 'GIF trailer');
+      return { width, height, frames, delayMs, loops };
+    }
+    if (block === 0x21) {
+      const kind = bytes[at++];
+      if (kind === 0xf9) delayMs += bytes.readUInt16LE(at + 2) * 10;
+      if (kind === 0xff && bytes.toString('ascii', at + 1, at + 12) === 'NETSCAPE2.0') {
+        loops = bytes.readUInt16LE(at + 14);
+      }
+      skipSubBlocks();
+    } else {
+      assert.equal(block, 0x2c, 'GIF image descriptor');
+      at += 9 + paletteBytes(bytes[at + 8]) + 1;
+      skipSubBlocks();
+      frames++;
+    }
+  }
+  assert.fail('No GIF trailer found');
 }

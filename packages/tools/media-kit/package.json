@@ -10,8 +10,9 @@
     "./ui": "./src/ui/Workspace.tsx"
   },
   "dependencies": {
-    "@repo/core": "0.1.0",
     "@mediabunny/flac-encoder": "1.66.1",
+    "@repo/core": "0.1.0",
+    "gifenc": "1.0.3",
     "mediabunny": "1.66.1"
   },
   "peerDependencies": {

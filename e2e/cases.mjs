@@ -200,9 +200,17 @@ export const cases = [
       await playableMedia(page, bytes, 'audio', 2);
       await playableMedia(page, await readFile(media('tone.wav')), 'audio', 2);
     } },
-  { id: 'media:wav-to-flac', slug: 'wav-to-flac', files: [media('tone.wav')],
-    before: async page => { await page.context().setOffline(true); },
-    check: async ({ downloads, page }) => {
+  { id: 'media:wav-to-flac', slug: 'wav-to-flac',
+    before: async page => {
+      // Let page-load requests finish before testing intake and conversion offline.
+      await page.waitForLoadState('networkidle');
+      await page.context().setOffline(true);
+      await page.waitForFunction(() => navigator.onLine === false);
+      await page.getByTestId('file-input').setInputFiles(media('tone.wav'));
+    },
+    check: async ({ downloads, page, events }) => {
+      assert.deepEqual(events.map(({ e }) => e), ['page_view']);
+      assert.doesNotMatch(JSON.stringify(events), /tone\.wav/);
       const { bytes } = named(downloads, /\.flac$/);
       assert.deepEqual(flacInfo(bytes), { rate: 48000, channels: 2, bits: 16, samples: 96000 });
       await playableMedia(page, bytes, 'audio', 2);

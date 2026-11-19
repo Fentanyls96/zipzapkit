@@ -217,6 +217,19 @@ const offlineCases = [
     },
   },
   {
+    id: 'offline-excel-to-csv-real-export', slug: 'xlsx-to-csv',
+    before: offlineDrop([[sheet('real-exports/libreoffice-mixed.xlsx'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']]),
+    check: async ({ downloads, page }) => {
+      const csvs = archive(named(downloads, /\.zip$/));
+      const names = ['sheet-1.csv', 'sheet-2.csv', 'sheet-3.csv'];
+      assert.deepEqual(Object.keys(csvs).sort(), names);
+      for (const name of names) {
+        assert.deepEqual(csvs[name], await readFile(sheet('real-exports/expected/libreoffice-mixed/' + name)), name);
+      }
+      assert.deepEqual(offlineFailures.get(page), []);
+    },
+  },
+  {
     id: 'offline-csv-to-excel', slug: 'csv-to-xlsx', before: offlineDrop([[sheet('bom.csv'), 'text/csv']]),
     check: ({ downloads, page }) => {
       const workbook = archive(named(downloads, /\.xlsx$/));
@@ -769,6 +782,13 @@ export const cases = [
   } },
   { id: 'excel-to-csv', slug: 'xlsx-to-csv', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },
   { id: 'excel-to-markdown', slug: 'excel-to-markdown', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /\| --- /) },
+  { id: 'excel-to-markdown-real-export', slug: 'excel-to-markdown', files: [sheet('real-exports/libreoffice-mixed.xlsx')], check: ({ downloads }) => {
+    const markdown = textOf(named(downloads, /\.md$/));
+    assert.match(markdown, /^## Orders$/m);
+    assert.match(markdown, /\| 2026-03-04 \| Café crème — 中文 ✓ \| 3 \| 2.5 \| 7.5 \| 007 \|/);
+    assert.match(markdown, /^## Sparse$/m);
+    assert.doesNotMatch(markdown, /Hidden notes/);
+  } },
   { id: 'merge-csv', slug: 'merge-csv', files: [inline('a.csv', 'name,amount\nTea,-3.50\n', 'text/csv'), inline('b.csv', 'amount,name\n12,Rent\n', 'text/csv')], check: ({ downloads }) => { const text = textOf(named(downloads, /\.csv$/)); assert.match(text, /Tea,-3\.50/); assert.match(text, /Rent,12/); } },
   { id: 'pdf-to-jpg', slug: 'pdf-to-jpg', files: [statement], check: ({ downloads }) => assert.ok(entries(named(downloads, /\.zip$/)).filter(name => /\.jpe?g$/.test(name)).length >= 2) },
   { id: 'pdf-to-markdown', slug: 'pdf-to-markdown', files: [statement], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /\| --- /) },

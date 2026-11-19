@@ -157,6 +157,8 @@ export const manifest: ToolManifest = {
   })),
   features: [], freeLimits: {}, requires: [], assets: [], network: 'none', samples: [], presets, benchmarks: [],
   dependencies: [
+    { name: 'saxes', spdx: 'ISC', url: 'https://www.npmjs.com/package/saxes', use: 'runtime' },
+    { name: 'xmlchars', spdx: 'MIT', url: 'https://www.npmjs.com/package/xmlchars', use: 'runtime' },
     { name: 'mediabunny', spdx: 'MPL-2.0', url: source, use: 'runtime' },
     { name: '@mediabunny/flac-encoder', spdx: 'MPL-2.0', url: source + '/packages/flac-encoder', use: 'runtime' },
     { name: '@types/dom-mediacapture-transform', spdx: 'MIT', url: 'https://www.npmjs.com/package/@types/dom-mediacapture-transform', use: 'runtime' },

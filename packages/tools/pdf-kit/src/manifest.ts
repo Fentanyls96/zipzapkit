@@ -831,6 +831,18 @@ export const manifest: ToolManifest = {
   ],
   "benchmarks": [],
   "dependencies": [
+    {
+      "name": "saxes",
+      "spdx": "ISC",
+      "url": "https://www.npmjs.com/package/saxes",
+      "use": "runtime"
+    },
+    {
+      "name": "xmlchars",
+      "spdx": "MIT",
+      "url": "https://www.npmjs.com/package/xmlchars",
+      "use": "runtime"
+    },
     {name:"culori",spdx:"MIT",url:"https://www.npmjs.com/package/culori",use:"runtime"},
     {name:"node-html-better-parser",spdx:"MIT",url:"https://www.npmjs.com/package/node-html-better-parser",use:"runtime"},
     {name:"html-entities",spdx:"MIT",url:"https://www.npmjs.com/package/html-entities",use:"runtime"},

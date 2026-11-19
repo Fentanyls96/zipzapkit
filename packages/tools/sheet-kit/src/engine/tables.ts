@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { address, inlineEscapes } from './xlsx-text.js';
+import { openXlsx } from '@repo/core/xlsx-reader';
 import type { ArtifactRef, EngineContext, JsonValue } from '@repo/core/contract';
 import { manifest } from '../manifest.js';
 import { check, range, textChunks } from './io.js';
@@ -7,13 +7,6 @@ export const XLSX='application/vnd.openxmlformats-officedocument.spreadsheetml.s
 export type Params=Record<string,JsonValue>;
 export interface Detection {encoding:string;encodingSource:string;delimiter:string;delimiterUncertain:boolean;quote:string;lineEnding:string;bom:boolean}
 export interface Table {id:string;file:string;name:string;columns:string[];detection:Detection|null;rows:()=>AsyncGenerator<string[]>}
-export interface ExcelCell {value:unknown;text:string}
-export interface ExcelSheet {id:number;name:string;rowCount:number;columnCount:number;getRow(n:number):{values:unknown[];getCell(n:number):ExcelCell};addRow(values:unknown[]):unknown}
-export interface ExcelBook {worksheets:ExcelSheet[];addWorksheet(name:string):ExcelSheet;xlsx:{load(data:Uint8Array):Promise<unknown>;writeBuffer():Promise<Uint8Array>}}
-export interface Excel {Workbook:new()=>ExcelBook}
-let excelUrl:string|undefined;
-export function setExcelUrl(url:string){excelUrl=url;}
-export async function excel():Promise<Excel>{const moduleUrl=excelUrl??'exceljs/dist/exceljs.min.js';return (await import(/* @vite-ignore */ moduleUrl)).default as Excel;}
 export function validColumns(columns:string[],unique=false){if(columns.length>manifest.freeLimits.columns!)throw {code:'column-limit'};if(unique&&(!columns.length||columns.some(key=>!key.trim())||new Set(columns).size!==columns.length))throw {code:'invalid-columns'};}
 export async function detect(ctx:EngineContext,ref:ArtifactRef,params:Params):Promise<Detection>{
   const bytes=await range(ctx,ref,0,65_536),bom=bytes[0]===239&&bytes[1]===187&&bytes[2]===191;
@@ -88,18 +81,10 @@ export async function* jsonObjects(ctx:EngineContext,ref:ArtifactRef,encoding:st
   }
   if(record||array===undefined||array&&!ended||!array&&!seen)throw {code:'invalid-json'};
 }
-function cellText(value:unknown,inline=false):string{
-  if(value===null||value===undefined)return '';
-  if(value instanceof Date)return value.toISOString();
-  if(typeof value==='object'){
-    const cell=value as {formula?:string;sharedFormula?:string;result?:unknown;richText?:{text:string}[];text?:string;error?:string};
-    if(cell.formula!==undefined||cell.sharedFormula!==undefined){if(cell.result===undefined)throw {code:'formula-result-missing'};return cellText(cell.result,inline);}
-    if(cell.richText)return cellText(cell.richText.map(part=>part.text).join(''),inline);if(cell.text!==undefined)return cellText(cell.text,inline);if(cell.error)return cell.error;
-    return JSON.stringify(value);
-  }
-  // ExcelJS leaves OOXML character escapes in text cells unchanged. Decode once,
-  // so _x005F_x0041_ remains the literal _x0041_ rather than becoming A.
-  return inline?String(value).replace(/_x([\da-f]{4})_/gi,(_match,hex:string)=>String.fromCharCode(parseInt(hex,16))):String(value);
+function workbookError(error: unknown): never {
+  const code = (error as { code?: string })?.code;
+  if (code === 'cancelled' || code === 'formula-result-missing') throw error;
+  throw { code: 'invalid-table' };
 }
 export function selection(value:JsonValue|undefined):string[]{if(value===undefined||value==='')return [];try{const keys=JSON.parse(String(value));if(!Array.isArray(keys)||!keys.every(key=>typeof key==='string'))throw 0;return keys;}catch{throw {code:'invalid-options'};}}
 function headerPresent(first:string[],params:Params){
@@ -111,13 +96,30 @@ export async function openTables(ctx:EngineContext,inputs:ArtifactRef[],params:P
   for(const ref of inputs){check(ctx);
     if(ref.type===XLSX){
       if(ref.bytes>manifest.freeLimits.workbookBytes!)throw {code:'workbook-limit'};
-      const Excel=await excel(),book=new Excel.Workbook();let escaped:Map<number,Set<string>>;
-      try{const data=await ctx.files.read(ref);escaped=inlineEscapes(data);await book.xlsx.load(data);}catch{throw {code:'invalid-table'};}
-      for(let index=0;index<book.worksheets.length;index++){
-        const sheet=book.worksheets[index]!,inline=escaped.get(sheet.id);
-        const text=(row:number,col:number)=>cellText(sheet.getRow(row).getCell(col).value,inline?.has(address(row,col)));
-        const first=Array.from({length:sheet.columnCount},(_,col)=>text(1,col+1)),header=headerPresent(first,params),columns=header?first:first.map((_,i)=>manifest.content.en.ui.columnFallback!.replace('{n}',String(i+1)));validColumns(columns);
-        tables.push({id:`${ref.id}:${index}`,file:ref.name,name:sheet.name,columns,detection:null,async *rows(){for(let n=header?2:1;n<=sheet.rowCount;n++){check(ctx);if(n%256===0){ctx.report({stage:'rows',done:n-1,total:sheet.rowCount-1});await new Promise<void>(resolve=>setTimeout(resolve,0));}yield columns.map((_,col)=>text(n,col+1));}}});
+      const sheets = await openXlsx(ctx, ref).catch(workbookError);
+      for (const [index, sheet] of sheets.entries()) {
+        const layout = await sheet.csvLayout().catch(workbookError);
+        const header = headerPresent(layout.first, params);
+        const columns = header ? layout.first : layout.first.map((_, i) => manifest.content.en.ui.columnFallback!.replace('{n}', String(i + 1)));
+        validColumns(columns);
+        tables.push({
+          id: `${ref.id}:${index}`, file: ref.name, name: sheet.name, columns, detection: null,
+          async *rows() {
+            let number = 0;
+            try {
+              for await (const row of sheet.csvRows(layout)) {
+                check(ctx);
+                number++;
+                if (number === 1 && header) continue;
+                if (number % 256 === 0) {
+                  ctx.report({ stage: 'rows', done: number - 1, total: layout.rowCount - 1 });
+                  await new Promise<void>(resolve => setTimeout(resolve, 0));
+                }
+                yield row;
+              }
+            } catch (error) { workbookError(error); }
+          },
+        });
       }
     }else if(ref.type==='application/json'||ref.type==='application/x-ndjson'){
       const d=await detect(ctx,ref,params),columns:string[]=[];const keys=new Set<string>();

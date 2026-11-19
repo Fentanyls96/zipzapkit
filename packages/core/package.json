@@ -14,9 +14,11 @@
     "./node": "./src/platform/node/image.ts",
     "./archive": "./src/archive.ts",
     "./text-formats": "./src/text-formats.ts",
-    "./xlsx": "./src/xlsx.ts"
+    "./xlsx": "./src/xlsx.ts",
+    "./xlsx-reader": "./src/xlsx-reader.ts"
   },
   "dependencies": {
-    "fflate": "0.8.3"
+    "fflate": "0.8.3",
+    "saxes": "5.0.1"
   }
 }

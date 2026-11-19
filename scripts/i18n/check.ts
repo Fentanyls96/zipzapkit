@@ -8,6 +8,7 @@
 // kept, every number in the English kept, no exclamation marks, no new numbers, non-empty values, valid JSON.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { englishHash, flatten } from './stamp';
 
 // Type badges (PDF, IMG, XLS, DOC, ZIP, FILE) stay English everywhere: they pick icons and fit a fixed-width box.
 const badgeKeys = ['menuBadge', 'fileBadgeOther', 'selectionBadges'];
@@ -61,6 +62,23 @@ export function checkLocale(locale: string, dir = root, partial = false, strict 
     if (!existsSync(target)) { if (!partial) problems.push(`${name}: missing file`); continue; }
     let tr: unknown; try { tr = JSON.parse(readFileSync(target, 'utf8')); } catch (error) { problems.push(`${name}: invalid JSON (${(error as Error).message})`); continue; }
     compare(name, JSON.parse(readFileSync(join(root, 'en', name), 'utf8')), tr, [], problems);
+  }
+  // Stale translations: English changed after the string was translated (see stamp.ts).
+  const stampFile = join(dir, locale, '_stamps.json');
+  if (existsSync(stampFile)) {
+    const recorded = JSON.parse(readFileSync(stampFile, 'utf8')) as Record<string, string>;
+    for (const folder of ['tools', 'shell']) for (const file of readdirSync(join(root, 'en', folder))) {
+      const target = join(dir, locale, folder, file);
+      if (!existsSync(target)) continue;
+      const en = flatten(JSON.parse(readFileSync(join(root, 'en', folder, file), 'utf8')));
+      const tr = flatten(JSON.parse(readFileSync(target, 'utf8')));
+      for (const [key, value] of Object.entries(tr)) {
+        const id = `${folder}/${file}:${key}`;
+        if (!(key in en) || value.startsWith('⟦')) continue;
+        if (recorded[id] && recorded[id] !== englishHash(en[key]!)) problems.push(`${id}: English changed since this was translated; replace it with ⟦todo⟧ + the new English`);
+        else if (!recorded[id] && strict) problems.push(`${id}: translated but not stamped; run scripts/i18n/stamp.ts ${locale}`);
+      }
+    }
   }
   return problems;
 }

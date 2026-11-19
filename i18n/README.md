@@ -4,6 +4,10 @@
 Do not edit it by hand; edit the English sources (tool manifests, `apps/web/src/messages`, `apps/web/src/guides`) and
 re-run the script. `i18n/<locale>/` mirrors it file for file and key for key.
 
+Stale translations: `i18n/<locale>/_stamps.json` records which English each translated string came from
+(`node --import tsx scripts/i18n/stamp.ts <locale>` after accepting a translation). If you change English that is
+already translated, replace each affected translation with `⟦todo⟧ ` + the new English; `check.ts` fails otherwise.
+
 Locales in use: `es` (Spanish), `ja` (Japanese), `zh-CN` (Simplified Chinese, pending the contract change).
 
 ## Rules for every translated file

@@ -3,7 +3,8 @@ import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
-import { registry, toolRoutes } from '../apps/web/src/registry.js';
+import { registry } from '../apps/web/src/registry.js';
+import { toolRoutes } from '../apps/web/src/catalog.js';
 
 // Reuse the installed dev-only HTML parser without another type dependency.
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as {

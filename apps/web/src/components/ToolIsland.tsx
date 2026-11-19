@@ -5,33 +5,36 @@ import { createUsage, usageAction } from '../usage';
 import { getBrowserFileStore, detectCapabilities, type OpfsFileStore } from '@repo/core/browser';
 import { resolveContent, resolveParams, matchingActions, isIndependentAction } from '@repo/core';
 import { registry } from '../registry';
-import { messages as m } from '../messages/en';
+import { CopyContext, useCopy, type ShellCopy } from '../locale-copy';
+import { localizeTools } from '../client-catalog';
+import { localePath } from '../locale-path';
 import { getWebLicense } from '../license-browser';
 import type { WebLicense } from '../license';
 import UnlockPanel from './UnlockPanel';
 import BoxScene, { bubbleText, type KitState } from './BoxScene';
 import FileBox, { usePageDrop } from './FileBox';
 import { formatDuration } from '../duration';
-import { acceptingTools, localizedToolPath } from '../discovery';
-import { discovery as d } from '../messages/discovery/en';
+import { acceptingTools } from '../discovery';
+
 import { type ActionChoice } from './ActionPicker';
-import { reloadPage } from '../navigation';
+import { reloadPage, syncLanguageLinks } from '../navigation';
 import SelectionChoice, {detectSelection, selectionMatch, SkippedSelection, type LocalSelection, type LocalFile} from './SelectionChoice';
-import { homeTool } from '../home-tools';
+import { homeTool, type HomeTool } from '../home-tools';
 import BatchWorkspace from './BatchWorkspace';
 import { preselectedAction } from '../preselection';
 
 type Runtime = { retire(refs:readonly ArtifactRef[]):void; worker: Worker; client: ReturnType<typeof createEngineClient>; files: OpfsFileStore; Workspace: ComponentType<{ onAddFiles?:()=>void; host: WorkspaceHost; duration?: string; scene?: ReactNode; onStateChange?: (state: KitState) => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void }>; samples: Map<string, Uint8Array>; owned: Set<string>; unlocked: Set<string>; license: WebLicense };
-export default function ToolIsland({ manifest, locale = 'en', presetParams = {}, preset, initialInputs = [], initialSource = 'drop', initialSelection }: { manifest: ToolManifest; locale?: Locale; presetParams?: Record<string, JsonValue>; preset?: PresetSpec | null; initialInputs?: ArtifactRef[]; initialSource?: IntakeSource; initialSelection?:LocalFile[]|undefined }) {
+function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, initialInputs = [], initialSource = 'drop', initialSelection }: { manifest: ToolManifest; locale?: Locale; presetParams?: Record<string, JsonValue>; preset?: PresetSpec | null; initialInputs?: ArtifactRef[]; initialSource?: IntakeSource; initialSelection?:LocalFile[]|undefined }) {
+  const {messages:m,discovery:d,tools:routingCopy} = useCopy();
   const content = resolveContent(manifest, locale, preset);
   const [pending, setPending] = useState<LocalSelection>(), [dragNote, setDragNote] = useState('');
-  const routingManifests=registry.map(entry=>entry.manifest.id===manifest.id?manifest:entry.manifest);
-  const tools=routingManifests.map(homeTool);
+  const routingManifests=registry.map(entry=>entry.manifest).map(tool=>tool.id===manifest.id?manifest:tool);
+  const tools=routingCopy ?? routingManifests.map(tool=>homeTool(tool,locale));
   const [workspaceAction,setWorkspaceAction]=useState<ActionSpec>();
   // A page for one action names only what that action takes.
   const presetAccepts=manifest.actions.find(action=>action.presetId===preset?.id)?.accepts,typeHint=presetAccepts?.length===1?content.ui[`dropHint.${presetAccepts[0]}`]??content.ui.dropHint:content.ui.dropHint;
   // The hint states how many files this page takes, read from the manifest so the words always match the limit.
-  const fileLimit=manifest.actions.find(action=>action.presetId===preset?.id)?.maxFiles??Math.max(1,...manifest.actions.map(action=>action.maxFiles)),limitHint=fileLimit>1?m.dropLimitMany.replace('{n}',String(fileLimit)):m.dropLimitOne;
+  const fileLimit=manifest.actions.find(action=>action.presetId===preset?.id)?.maxFiles??Math.max(1,...manifest.actions.map(action=>action.maxFiles)),limitHint=fileLimit>1?m.dropLimitMany.replace('{n}',new Intl.NumberFormat(locale).format(fileLimit)):m.dropLimitOne;
   const dropHint=[typeHint?.replace(/\.$/,''),limitHint].filter(Boolean).join('. ');
   const [forward,setForward]=useState<{manifest:ToolManifest;refs:ArtifactRef[];source:IntakeSource;params:Record<string,JsonValue>;files:LocalFile[]}>();
   const [skippedNames,setSkippedNames]=useState<string[]>([]);
@@ -146,8 +149,9 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
       const keep=new Set(refs.map(ref=>ref.id));for(const previous of selectionFiles.current)if(previous.ref&&!keep.has(previous.ref.id)){void runtime.files.remove(previous.ref.id);runtime.owned.delete(previous.ref.id);}
       selectionFiles.current=files;
       if(choice.toolId!==manifest.id) {
-        const target=registry.find(entry=>entry.manifest.id===choice.toolId)!.manifest;
-        setPending(undefined);history.pushState({localTool:target.id},'',`/${target.id}/`);
+        const target=(await localizeTools([routingManifests.find(tool=>tool.id===choice.toolId)!],locale))[0]!;
+        if(token!==generation.current)throw {code:'cancelled'};
+        setPending(undefined);history.pushState({localTool:target.id},'',localePath(locale, `/${target.id}/`));syncLanguageLinks();
         runtime.retire(refs);setRuntime(undefined);
         setForward({manifest:target,refs,source,params:choice.action.params,files});
       } else openRefs(runtime,refs,source,{...actionParams(choice),...(currentInputs.current.length&&currentOperation.current===choice.action.operation?currentOptions.current:{})},choice.action);
@@ -281,19 +285,19 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
   }, [runtime]);
   useEffect(() => { if (error) setKitState('error'); }, [error]);
   usePageDrop(!forward, files => { void intake(files, 'drop'); }, (over, summary) => { if (!host && !lock.current) { setKitState(over ? 'over' : error ? 'error' : 'idle'); setDragNote(over ? summary ?? '' : ''); } });
-  const next = acceptingTools(manifest.id, outputs, registry.map(entry => entry.manifest));
+  const next = acceptingTools(manifest.id, outputs, routingManifests);
   // The closest next steps are this tool's other actions that take the result (compress, protect, number pages…); other tools follow.
   const nextCards = [
     ...(outputs.length ? [...manifest.actions].sort((a, b) => a.rank - b.rank).flatMap(action => {
       const page = manifest.presets.find(item => item.id === action.presetId);
       if (!page || action.id === workspaceAction?.id || page.id === preset?.id || action.minFiles > outputs.length || !outputs.every(output => action.accepts.includes(output.type))) return [];
-      return [{ key: `${manifest.id}:${action.id}`, href: `/${page.slug}/`, name: content.ui[`action.${action.id}`] ?? resolveContent(manifest, locale, page).title, line: content.ui[`actionHint.${action.id}`] }];
+      return [{ key: `${manifest.id}:${action.id}`, href: localePath(locale, `/${page.slug}/`), name: content.ui[`action.${action.id}`] ?? resolveContent(manifest, locale, page).title, line: content.ui[`actionHint.${action.id}`] }];
     }).slice(0, 3) : []),
-    ...next.map(tool => { const other = resolveContent(tool, locale); return { key: tool.id, href: localizedToolPath(tool, locale), name: other.title, line: other.ui.menuLine }; }),
+    ...next.map(tool => { const other = tools.find(item=>item.id===tool.id); return { key: tool.id, href: localePath(locale, `/${tool.id}/`), name: other?.title, line: other?.menuLine }; }),
   ].slice(0, 6);
   if(forward)return <ToolIsland manifest={forward.manifest} locale={locale} initialInputs={forward.refs} initialSource={forward.source} presetParams={forward.params} initialSelection={forward.files}/>;
   return <div className="tool-island" data-state={kitState} data-testid="tool-island">
-    <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="kit-status">{pending ? m.actionChoice : bubbleText(kitState, content.ui.bubbleIdle)}{kitState === 'done' && duration ? ` ${m.done.replace('{time}',duration)}` : ''}</p>
+    <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="kit-status">{pending ? m.actionChoice : bubbleText(kitState, content.ui.bubbleIdle, m)}{kitState === 'done' && duration ? ` ${m.done.replace('{time}',duration)}` : ''}</p>
     {host&&<SkippedSelection names={skippedNames}/>}
     {host&&['pdf-kit','text-kit'].includes(manifest.id)&&<input ref={input} data-testid="file-input" type="file" hidden multiple accept={manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')} disabled={busy||kitState==='working'} onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';if(files.length)void intake(files,'picker');}}/>}
     {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(['pdf-kit','text-kit'].includes(manifest.id)?{onAddFiles:addPdfFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentAction.current=usageAction(manifest,operation,params,currentAction.current);currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
@@ -312,4 +316,11 @@ export default function ToolIsland({ manifest, locale = 'en', presetParams = {},
       } } : {})} />}
     </dialog>
   </div>;
+}
+
+export default function ToolIsland(props: Parameters<typeof ToolWorkspace>[0] & {copy?: ShellCopy; routingTools?:HomeTool[]}) {
+  const inherited = useCopy();
+  const locale = props.locale ?? inherited.locale;
+  const value = {...inherited,...props.copy,locale,tools:props.routingTools ?? inherited.tools};
+  return <CopyContext.Provider value={value}><ToolWorkspace {...props} locale={locale}/></CopyContext.Provider>;
 }

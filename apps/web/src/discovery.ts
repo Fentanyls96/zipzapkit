@@ -1,8 +1,9 @@
 import { formatFileSize, resolveContent } from '@repo/core';
 import type { ArtifactRef, Locale, ToolContent, ToolManifest } from '@repo/core/contract';
 import type { ToolRoute } from './catalog';
-import { messages as m } from './messages/en';
-import { discovery as d } from './messages/discovery/en';
+import { englishCopy, type ShellCopy } from './locale-copy';
+import { localePath } from './locale-path';
+const {messages:m, discovery:d} = englishCopy;
 
 export interface SiteIdentity { name: string; url: string; supportEmail: string; operator: string }
 export interface DiscoverySku { id: string; nameKey: string; features: readonly string[]; priceMinor: number; currency: string; durationSeconds: number }
@@ -10,8 +11,8 @@ export interface DiscoveryPayment { configured: boolean; skus: readonly Discover
 export const entityDefinition = (site: SiteIdentity) => d.entity.replace('{name}', site.name);
 export const pageUrl = (slug: string, site: SiteIdentity) => `${site.url}/${slug ? `${slug}/` : ''}`;
 
-export function processingRows(manifest: ToolManifest) {
-  const content = resolveContent(manifest, 'en');
+export function processingRows(manifest: ToolManifest, locale: Locale = 'en', d = englishCopy.discovery) {
+  const content = resolveContent(manifest, locale);
   return [
     { label: d.processing, local: manifest.network === 'optional-cloud' ? d.optionalCloud : d.local, remote: d.remote },
     { label: d.uploads, local: manifest.network === 'optional-cloud' ? d.optInUpload : d.noUpload, remote: d.upload },
@@ -41,26 +42,27 @@ export function paidSkus(manifest: ToolManifest, payment: DiscoveryPayment) {
   // Zero-price fake-provider placeholders are not paid offers.
   return payment.configured ? payment.skus.filter(sku => sku.priceMinor > 0 && manifest.features.some(feature => feature.tier === 'paid' && sku.features.includes(feature.id))) : [];
 }
-export function identityGraph(site: SiteIdentity) {
+export function identityGraph(site: SiteIdentity, locale: Locale = 'en') {
   return [
     { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: `${site.url}/`, email: site.supportEmail },
-    { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#organization` } },
+    { '@type': 'WebSite', inLanguage: locale, '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#organization` } },
   ];
 }
-export function toolGraph(route: ToolRoute, content: ToolContent, site: SiteIdentity, payment: DiscoveryPayment) {
+export function toolGraph(route: ToolRoute, content: ToolContent, site: SiteIdentity, payment: DiscoveryPayment, copy: ShellCopy = englishCopy) {
+  const {messages:m, discovery:d} = copy;
   const url = pageUrl(route.slug, site), app = `${url}#software`, page = `${url}#page`;
-  const crumbs = [{ name: m.home, item: `${site.url}/` }, ...(route.preset ? [{ name: resolveContent(route.manifest, route.locale).title, item: `${site.url}${localizedToolPath(route.manifest, route.locale)}` }] : []), { name: content.title, item: url }];
+  const crumbs = [{ name: m.home, item: `${site.url}${localePath(route.locale, '/')}` }, ...(route.preset ? [{ name: resolveContent(route.manifest, route.locale).title, item: `${site.url}${localizedToolPath(route.manifest, route.locale)}` }] : []), { name: content.title, item: url }];
   return { '@context': 'https://schema.org', '@graph': [
-    ...identityGraph(site),
-    { '@type': 'SoftwareApplication', '@id': app, name: content.title, description: content.answer, url,
-      applicationCategory: m.categories[route.manifest.category], operatingSystem: 'Web browser', featureList: [...new Set([...content.featureList, ...route.manifest.actions.map(action => content.ui[`action.${action.id}`]!)])],
+    ...identityGraph(site, route.locale),
+    { '@type': 'SoftwareApplication', inLanguage: route.locale, '@id': app, name: content.title, description: content.answer, url,
+      applicationCategory: m.categories[route.manifest.category], operatingSystem: m.webBrowser, featureList: [...new Set([...content.featureList, ...route.manifest.actions.map(action => content.ui[`action.${action.id}`]!)])],
       publisher: { '@id': `${site.url}/#organization` }, isPartOf: { '@id': `${site.url}/#website` }, mainEntityOfPage: { '@id': page },
       offers: [
         { '@type': 'Offer', '@id': `${url}#free`, price: '0', priceCurrency: 'USD', description: d.free, seller: { '@id': `${site.url}/#organization` }, itemOffered: { '@id': app } },
         ...paidSkus(route.manifest, payment).map(sku => ({ '@type': 'Offer', '@id': `${url}#${sku.id}`, sku: sku.id, price: (sku.priceMinor / 100).toFixed(2), priceCurrency: sku.currency, seller: { '@id': `${site.url}/#organization` }, itemOffered: { '@id': app } })),
       ],
     },
-    { '@type': 'FAQPage', '@id': page, url, name: content.title, isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': app }, breadcrumb: { '@id': `${url}#breadcrumbs` },
+    { '@type': 'FAQPage', inLanguage: route.locale, '@id': page, url, name: content.title, isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': app }, breadcrumb: { '@id': `${url}#breadcrumbs` },
       mainEntity: content.faq.map((faq, index) => ({ '@type': 'Question', '@id': `${url}#question-${index + 1}`, name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })),
     },
     { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`, itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })) },

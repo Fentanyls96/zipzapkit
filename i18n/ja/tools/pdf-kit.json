@@ -1,1022 +1,1022 @@
 {
   "content": {
-    "title": "⟦ja⟧ PDF kit",
-    "h1": "⟦ja⟧ Make room for your PDF.",
-    "tagline": "⟦ja⟧ Merge, split, arrange. Keep the pages you need.",
-    "description": "⟦ja⟧ Merge and split PDFs, arrange pages, make page images or extract text. Bring images together into a PDF, with files kept on your device.",
-    "answer": "⟦ja⟧ The PDF kit merges, splits and arranges PDFs on the device without uploading files. Structural edits keep page contents, sizes and rotations. It also renders page images, makes PDFs from images and extracts existing text. Use Unlock with your password for locked files; scanned text and OCR are not supported. Files are limited to 200 MB and 2000 pages total.",
+    "title": "PDFツール",
+    "h1": "PDFをすっきり整理。",
+    "tagline": "結合、分割、並べ替え。必要なページだけ残せます。",
+    "description": "PDFの結合・分割・ページの並べ替え、ページの画像化やテキスト抽出、画像からのPDF作成。ファイルは端末の外に出ません。",
+    "answer": "PDFツールは、ファイルをアップロードせずに端末上でPDFの結合・分割・並べ替えを行います。構造を編集する操作では、ページの内容・サイズ・回転が保たれます。ページの画像化、画像からのPDF作成、既存テキストの抽出もできます。ロックされたファイルは、「パスワード解除」でご自身のパスワードを入力してください。スキャンした文字やOCRには対応していません。各ファイル200 MBまで、合計2000ページまでです。",
     "featureList": [
-      "⟦ja⟧ All actions free",
-      "⟦ja⟧ No file uploads",
-      "⟦ja⟧ Structural edits keep selectable text"
+      "すべての機能が無料",
+      "ファイルのアップロードなし",
+      "構造の編集後もテキストは選択可能"
     ],
     "steps": [
-      "⟦ja⟧ Choose an action for your PDFs or images.",
-      "⟦ja⟧ Arrange pages or choose the output.",
-      "⟦ja⟧ Save a copy. Keep your originals."
+      "PDFまたは画像に行う操作を選びます。",
+      "ページを並べ替えるか、出力内容を選びます。",
+      "コピーを保存します。元のファイルは手元に残ります。"
     ],
     "faq": [
       {
-        "q": "⟦ja⟧ Will my text stay selectable?",
-        "a": "⟦ja⟧ Merge, split and page edits copy PDF pages without rendering them. PDF to images creates pictures instead."
+        "q": "PDFのテキストは選択できるまま残りますか？",
+        "a": "結合・分割・ページ編集では、PDFのページを画像化せずにそのままコピーします。「PDFを画像に変換」の場合は画像が作られます。"
       },
       {
-        "q": "⟦ja⟧ Can I open a locked PDF?",
-        "a": "⟦ja⟧ Choose Unlock first and supply your password. This tool does not guess passwords."
+        "q": "パスワード付きのPDFを開けますか？",
+        "a": "先に「パスワード解除」を選び、パスワードを入力してください。このツールはパスワードを推測しません。"
       },
       {
-        "q": "⟦ja⟧ What are the limits?",
-        "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        "q": "ファイルサイズやページ数に上限はありますか？",
+        "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
       },
       {
-        "q": "⟦ja⟧ What text can I get?",
-        "a": "⟦ja⟧ Scanned text and OCR are not supported. Get the text reads an existing text layer."
+        "q": "どんなテキストを取り出せますか？",
+        "a": "スキャンした文字やOCRには対応していません。「テキストを抽出」は、PDFにすでにあるテキストレイヤーを読み取ります。"
       },
       {
-        "q": "⟦ja⟧ Can I work offline?",
-        "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        "q": "オフラインでも使えますか？",
+        "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
       }
     ],
     "paramLabels": {
-      "protect": "⟦ja⟧ Protect PDF",
-      "unlock": "⟦ja⟧ Unlock PDF",
-      "numbers": "⟦ja⟧ Add page numbers",
-      "watermark": "⟦ja⟧ Watermark PDF",
-      "sign": "⟦ja⟧ Sign PDF",
-      "clean": "⟦ja⟧ Clean PDF details",
-      "compress": "⟦ja⟧ Compress PDF",
-      "password": "⟦ja⟧ Open password",
-      "position": "⟦ja⟧ Position",
-      "top-left": "⟦ja⟧ Top left",
-      "top-centre": "⟦ja⟧ Top centre",
-      "top-right": "⟦ja⟧ Top right",
-      "bottom-left": "⟦ja⟧ Bottom left",
-      "bottom-centre": "⟦ja⟧ Bottom centre",
-      "bottom-right": "⟦ja⟧ Bottom right",
-      "startNumber": "⟦ja⟧ Start number",
-      "firstPage": "⟦ja⟧ First page to number",
-      "numberFormat": "⟦ja⟧ Number format",
-      "number": "⟦ja⟧ 1",
-      "fraction": "⟦ja⟧ 1 / 7",
-      "page-label": "⟦ja⟧ Page 1",
-      "fontSize": "⟦ja⟧ Number size",
-      "watermarkText": "⟦ja⟧ Watermark text",
-      "watermarkStyle": "⟦ja⟧ Watermark layout",
-      "diagonal": "⟦ja⟧ Diagonal",
-      "centred": "⟦ja⟧ Centred",
-      "opacity": "⟦ja⟧ Opacity",
-      "watermarkSize": "⟦ja⟧ Watermark size",
-      "signatureKind": "⟦ja⟧ Signature",
-      "keepDrawing": "⟦ja⟧ Keep drawing for this session",
-      "draw": "⟦ja⟧ Draw",
-      "type": "⟦ja⟧ Type",
-      "upload": "⟦ja⟧ Choose picture",
-      "signatureText": "⟦ja⟧ Your name",
-      "signatureStrokes": "⟦ja⟧ Signature strokes",
-      "signatureUpload": "⟦ja⟧ Signature picture",
-      "signatureUploadType": "⟦ja⟧ Picture type",
-      "signatureData": "⟦ja⟧ Signature image",
-      "signatureX": "⟦ja⟧ Horizontal position",
-      "signatureY": "⟦ja⟧ Vertical position",
-      "signatureWidth": "⟦ja⟧ Signature width",
-      "removeComments": "⟦ja⟧ Remove comments",
-      "compression": "⟦ja⟧ Compression",
-      "light": "⟦ja⟧ Light",
-      "balanced": "⟦ja⟧ Balanced",
-      "strong": "⟦ja⟧ Strong",
-      "mode": "⟦ja⟧ Action",
-      "intent": "⟦ja⟧ Page choice",
-      "ranges": "⟦ja⟧ Page ranges",
-      "splitMode": "⟦ja⟧ Split by",
-      "every": "⟦ja⟧ Pages per file",
-      "format": "⟦ja⟧ Image format",
-      "scale": "⟦ja⟧ Image scale",
-      "pageSize": "⟦ja⟧ Page size",
-      "margin": "⟦ja⟧ Margins in points",
-      "pages": "⟦ja⟧ Page arrangement",
-      "page": "⟦ja⟧ Page number",
-      "merge": "⟦ja⟧ Merge PDFs",
-      "split": "⟦ja⟧ Split PDF",
-      "organise": "⟦ja⟧ Organise pages",
-      "images": "⟦ja⟧ PDF to images",
-      "from-images": "⟦ja⟧ Images to PDF",
-      "text": "⟦ja⟧ Get text",
-      "all": "⟦ja⟧ All pages",
-      "remove": "⟦ja⟧ Remove pages",
-      "extract": "⟦ja⟧ Extract pages",
-      "rotate": "⟦ja⟧ Rotate pages",
-      "image/png": "⟦ja⟧ PNG",
-      "image/jpeg": "⟦ja⟧ JPG",
-      "fit": "⟦ja⟧ Fit to image",
-      "a4": "⟦ja⟧ A4",
-      "letter": "⟦ja⟧ Letter",
-      "textFormat": "⟦ja⟧ Text format",
-      "plain": "⟦ja⟧ Plain text",
-      "md": "⟦ja⟧ Markdown"
+      "protect": "PDFにパスワードを設定",
+      "unlock": "PDFのパスワード解除",
+      "numbers": "ページ番号を追加",
+      "watermark": "PDFに透かしを追加",
+      "sign": "PDFに署名",
+      "clean": "PDFの情報を削除",
+      "compress": "PDF圧縮",
+      "password": "閲覧パスワード",
+      "position": "位置",
+      "top-left": "左上",
+      "top-centre": "上中央",
+      "top-right": "右上",
+      "bottom-left": "左下",
+      "bottom-centre": "下中央",
+      "bottom-right": "右下",
+      "startNumber": "開始番号",
+      "firstPage": "番号を付ける最初のページ",
+      "numberFormat": "番号の形式",
+      "number": "1",
+      "fraction": "1 / 7",
+      "page-label": "Page 1",
+      "fontSize": "番号のサイズ",
+      "watermarkText": "透かしの文字",
+      "watermarkStyle": "透かしの配置",
+      "diagonal": "斜め",
+      "centred": "中央",
+      "opacity": "不透明度",
+      "watermarkSize": "透かしのサイズ",
+      "signatureKind": "署名",
+      "keepDrawing": "手書き署名をこのセッション中は保持",
+      "draw": "手書き",
+      "type": "文字入力",
+      "upload": "画像を選択",
+      "signatureText": "お名前",
+      "signatureStrokes": "署名の筆跡",
+      "signatureUpload": "署名の画像",
+      "signatureUploadType": "画像の種類",
+      "signatureData": "署名画像",
+      "signatureX": "横の位置",
+      "signatureY": "縦の位置",
+      "signatureWidth": "署名の幅",
+      "removeComments": "コメントを削除",
+      "compression": "圧縮",
+      "light": "軽め",
+      "balanced": "標準",
+      "strong": "強め",
+      "mode": "操作",
+      "intent": "ページの選び方",
+      "ranges": "ページ範囲",
+      "splitMode": "分割方法",
+      "every": "ファイルあたりのページ数",
+      "format": "画像形式",
+      "scale": "画像の倍率",
+      "pageSize": "ページサイズ",
+      "margin": "余白（ポイント）",
+      "pages": "ページの並び",
+      "page": "ページ番号",
+      "merge": "PDF結合",
+      "split": "PDF分割",
+      "organise": "ページの整理",
+      "images": "PDFを画像に変換",
+      "from-images": "画像をPDFに変換",
+      "text": "テキストを抽出",
+      "all": "全ページ",
+      "remove": "ページを削除",
+      "extract": "ページを抽出",
+      "rotate": "ページを回転",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "fit": "画像に合わせる",
+      "a4": "A4",
+      "letter": "Letter",
+      "textFormat": "テキスト形式",
+      "plain": "プレーンテキスト",
+      "md": "Markdown"
     },
     "ui": {
-      "action.protect": "⟦ja⟧ Protect PDF",
-      "actionHint.protect": "⟦ja⟧ An open password with AES-256 encryption",
-      "question.protect": "⟦ja⟧ Which password should open this PDF?",
-      "help.protect": "⟦ja⟧ Keep a copy of the password. It is cleared after use.",
-      "buttonPlain.protect": "⟦ja⟧ Protect PDF",
-      "outcomePlain.protect": "⟦ja⟧ You'll get **a password protected PDF** for each file.",
-      "done.protect": "⟦ja⟧ Your PDFs are ready.",
-      "action.unlock": "⟦ja⟧ Unlock PDF",
-      "actionHint.unlock": "⟦ja⟧ Use your password to save an unlocked copy",
-      "question.unlock": "⟦ja⟧ What password opens your PDF?",
-      "help.unlock": "⟦ja⟧ Use the password for your own file. Leave blank for owner restrictions.",
-      "buttonPlain.unlock": "⟦ja⟧ Unlock PDF",
-      "outcomePlain.unlock": "⟦ja⟧ You'll get **an unlocked PDF** for each file.",
-      "done.unlock": "⟦ja⟧ Your PDFs are ready.",
-      "action.numbers": "⟦ja⟧ Add page numbers",
-      "actionHint.numbers": "⟦ja⟧ Six positions, your starting page and number",
-      "question.numbers": "⟦ja⟧ Where should the page numbers go?",
-      "help.numbers": "⟦ja⟧ Choose a position, first page, start number, format and size.",
-      "buttonPlain.numbers": "⟦ja⟧ Number PDF",
-      "outcomePlain.numbers": "⟦ja⟧ You'll get **a numbered PDF** for each file.",
-      "done.numbers": "⟦ja⟧ Your PDFs are ready.",
-      "action.watermark": "⟦ja⟧ Watermark PDF",
-      "actionHint.watermark": "⟦ja⟧ Your text, diagonal or centred",
-      "question.watermark": "⟦ja⟧ What should the watermark say?",
-      "help.watermark": "⟦ja⟧ Choose text, layout, opacity, size and page ranges. Blank ranges means all pages.",
-      "buttonPlain.watermark": "⟦ja⟧ Watermark PDF",
-      "outcomePlain.watermark": "⟦ja⟧ You'll get **a watermarked PDF** for each file.",
-      "done.watermark": "⟦ja⟧ Your PDFs are ready.",
-      "action.sign": "⟦ja⟧ Sign PDF",
-      "actionHint.sign": "⟦ja⟧ A signature picture, not a digital certificate",
-      "question.sign": "⟦ja⟧ Where should your signature go?",
-      "help.sign": "⟦ja⟧ Draw, type or choose a PNG or JPG. Drag the signature on the preview, then choose its size and pages.",
-      "buttonPlain.sign": "⟦ja⟧ Sign PDF",
-      "outcomePlain.sign": "⟦ja⟧ You'll get **a PDF with a signature picture** for each file.",
-      "done.sign": "⟦ja⟧ Your PDFs are ready.",
-      "action.clean": "⟦ja⟧ Clean PDF details",
-      "actionHint.clean": "⟦ja⟧ Details, scripts, attachments and thumbnails",
-      "question.clean": "⟦ja⟧ Remove comments as well?",
-      "help.clean": "⟦ja⟧ Details, XMP, scripts, attachments and thumbnails are removed. Page text and images stay.",
-      "buttonPlain.clean": "⟦ja⟧ Clean PDF",
-      "outcomePlain.clean": "⟦ja⟧ You'll get **a PDF with details removed** for each file.",
-      "done.clean": "⟦ja⟧ Your PDFs are ready.",
-      "action.compress": "⟦ja⟧ Compress PDF",
-      "actionHint.compress": "⟦ja⟧ Smaller JPEGs while text and vectors stay",
-      "question.compress": "⟦ja⟧ How much picture detail should stay?",
-      "help.compress": "⟦ja⟧ Light keeps more picture detail. Balanced and Strong use fewer pixels and lower JPEG quality.",
-      "buttonPlain.compress": "⟦ja⟧ Compress PDF",
-      "outcomePlain.compress": "⟦ja⟧ You'll get **a smaller PDF**, or the original if nothing shrinks.",
-      "done.compress": "⟦ja⟧ Your PDFs are ready.",
-      "unlockFirst": "⟦ja⟧ Unlock first",
-      "unlockContinue": "⟦ja⟧ Continue editing",
-      "unlockedHelp": "⟦ja⟧ Download the unlocked copy or continue with your previous action.",
-      "signatureCanvas": "⟦ja⟧ Draw your signature",
-      "clearSignature": "⟦ja⟧ Clear signature",
-      "keepSignature": "⟦ja⟧ Keep drawing for this session",
-      "signatureNotice": "⟦ja⟧ This adds a picture of a signature, not a certificate based digital signature.",
-      "signaturePicture": "⟦ja⟧ Signature picture",
-      "signatureMove": "⟦ja⟧ Signature position",
-      "signatureMoveHelp": "⟦ja⟧ Drag to place it. Arrow keys move it; Shift moves further.",
-      "signatureUploadHelp": "⟦ja⟧ PNG or JPG. White backgrounds become transparent.",
-      "previewLive": "⟦ja⟧ First affected page",
-      "previewPending": "⟦ja⟧ Updating preview…",
-      "previewRetry": "⟦ja⟧ Refresh preview",
-      "batchTextOutcome": "⟦ja⟧ You'll get **separate text files**, plus a ZIP.",
-      "batchNotice": "⟦ja⟧ Each PDF gets the same settings. Page ranges must fit each file.",
-      "batchOutcome": "⟦ja⟧ You'll get **{n} separate PDFs**, plus a ZIP.",
-      "batchReady": "⟦ja⟧ {n} PDFs ready",
-      "batchReadyOne": "⟦ja⟧ {n} PDF ready",
-      "batchZip": "⟦ja⟧ Download ZIP",
-      "batchDownload": "⟦ja⟧ Download {name}",
-      "batchFailed": "⟦ja⟧ {name}: {error}",
-      "sizeBeforeAfter": "⟦ja⟧ {name}: {before} → {after}",
-      "smallerBy": "⟦ja⟧ {percent}% smaller",
-      "compressionHelp.light": "⟦ja⟧ Keeps the most picture detail. Smallest saving.",
-      "compressionHelp.balanced": "⟦ja⟧ Good for sharing and email.",
-      "compressionHelp.strong": "⟦ja⟧ Smallest file. Pictures lose visible detail.",
-      "nothingSmaller": "⟦ja⟧ Nothing got smaller. The original is ready.",
-      "smallerReady": "⟦ja⟧ The smaller copy is ready.",
-      "bytes": "⟦ja⟧ {n} bytes",
-      "bytesOne": "⟦ja⟧ {n} byte",
-      "removalList": "⟦ja⟧ Found and removed",
-      "noDetails": "⟦ja⟧ No matching details were found.",
-      "infoFields": "⟦ja⟧ Info fields",
-      "xmp": "⟦ja⟧ XMP streams",
-      "javascript": "⟦ja⟧ JavaScript actions",
-      "attachments": "⟦ja⟧ Embedded attachments",
-      "thumbnails": "⟦ja⟧ Page thumbnails",
-      "comments": "⟦ja⟧ Page annotations",
-      "cleanNotice": "⟦ja⟧ Page text and images remain. This is not redaction.",
-      "numberPreviewHelp": "⟦ja⟧ Preview uses the first numbered page of the first PDF.",
-      "rangesAll": "⟦ja⟧ All pages",
-      "signatureDefaultPages": "⟦ja⟧ Blank ranges signs all pages.",
-      "privacyLine": "⟦ja⟧ No upload. No account.",
-      "fileCount": "⟦ja⟧ {n} files",
-      "fileCountOne": "⟦ja⟧ {n} file",
-      "reorderHint": "⟦ja⟧ Drag to reorder",
-      "addFiles": "⟦ja⟧ Add files",
-      "sortByName": "⟦ja⟧ Sort by name",
-      "removeFile": "⟦ja⟧ Remove {name}",
-      "removeSymbol": "⟦ja⟧ ×",
-      "optionHelp.pageSize.fit": "⟦ja⟧ Each picture becomes a page of its own size.",
-      "optionHelp.pageSize.a4": "⟦ja⟧ Pictures are centred on A4 pages.",
-      "optionHelp.pageSize.letter": "⟦ja⟧ Pictures are centred on US Letter pages.",
-      "optionHelp.compression.light": "⟦ja⟧ Keeps the most picture detail. Smallest saving.",
-      "optionHelp.compression.balanced": "⟦ja⟧ Good for sharing and email.",
-      "optionHelp.compression.strong": "⟦ja⟧ Smallest file. Pictures lose visible detail.",
-      "optionHelp.format.image/png": "⟦ja⟧ Sharp text and flat colour. Larger files.",
-      "optionHelp.format.image/jpeg": "⟦ja⟧ Smaller files. Suits photos.",
-      "optionLabel.splitMode.ranges": "⟦ja⟧ Typed ranges",
-      "optionLabel.splitMode.every": "⟦ja⟧ Every few pages",
-      "optionHelp.splitMode.ranges": "⟦ja⟧ One PDF for each range you type.",
-      "optionHelp.splitMode.every": "⟦ja⟧ A new PDF every few pages.",
-      "optionHelp.textFormat.plain": "⟦ja⟧ Text only, in reading order.",
-      "optionHelp.textFormat.md": "⟦ja⟧ Headings, lists and tables as Markdown.",
-      "optionHelp.watermarkStyle.diagonal": "⟦ja⟧ Across the page, corner to corner.",
-      "optionHelp.watermarkStyle.centred": "⟦ja⟧ Level, in the middle of the page.",
-      "question.split-every": "⟦ja⟧ How many pages belong in each file?",
-      "help.split-every": "⟦ja⟧ Choose pages per file. The last file may have fewer.",
-      "done.split-every": "⟦ja⟧ Your files are ready.",
-      "fileBadgeOther": "⟦ja⟧ FILE",
-      "question.merge": "⟦ja⟧ What order should they go in?",
-      "help.merge": "⟦ja⟧ Move files into order. Choose page size and margins for pictures.",
-      "buttonPlain.merge": "⟦ja⟧ Merge PDFs",
-      "outcomePlain.merge": "⟦ja⟧ You'll get **one PDF**.",
-      "done.merge": "⟦ja⟧ Your PDF is ready.",
-      "question.split": "⟦ja⟧ Which pages go in each new file?",
-      "help.split": "⟦ja⟧ Type ranges separated by commas. Each range becomes one PDF.",
-      "buttonPlain.split": "⟦ja⟧ Split PDF",
-      "outcomePlain.split": "⟦ja⟧ You'll get **PDF files** for your page ranges.",
-      "done.split": "⟦ja⟧ Your files are ready.",
-      "question.organise": "⟦ja⟧ Arrange the pages the way you want them.",
-      "help.organise": "⟦ja⟧ Move, rotate, duplicate or remove pages before saving.",
-      "buttonPlain.organise": "⟦ja⟧ Save PDF",
-      "outcomePlain.organise": "⟦ja⟧ You'll get **one PDF** with your chosen pages.",
-      "done.organise": "⟦ja⟧ Your PDF is ready.",
-      "question.remove": "⟦ja⟧ Which pages should go?",
-      "help.remove": "⟦ja⟧ Remove the pages you do not need, then save a copy.",
-      "buttonPlain.remove": "⟦ja⟧ Save PDF",
-      "outcomePlain.remove": "⟦ja⟧ You'll get **one PDF** with the pages you keep.",
-      "done.remove": "⟦ja⟧ Your PDF is ready.",
-      "question.extract": "⟦ja⟧ Which pages do you want to keep?",
-      "help.extract": "⟦ja⟧ Type page ranges separated by commas. They become one PDF.",
-      "buttonPlain.extract": "⟦ja⟧ Extract pages",
-      "outcomePlain.extract": "⟦ja⟧ You'll get **one PDF** with your chosen pages.",
-      "done.extract": "⟦ja⟧ Your PDF is ready.",
-      "question.images": "⟦ja⟧ Which image type do you want?",
-      "help.images": "⟦ja⟧ Choose PNG or JPG. Each page becomes an image.",
-      "buttonPlain.images": "⟦ja⟧ Make images",
-      "outcomePlain.images": "⟦ja⟧ You'll get **page images** in one ZIP.",
-      "done.images": "⟦ja⟧ Your files are ready.",
-      "question.from-images": "⟦ja⟧ What order should the pictures go in?",
-      "help.from-images": "⟦ja⟧ Move pictures into order, then choose page size and margins.",
-      "buttonPlain.from-images": "⟦ja⟧ Make PDF",
-      "outcomePlain.from-images": "⟦ja⟧ You'll get **one PDF**.",
-      "done.from-images": "⟦ja⟧ Your PDF is ready.",
-      "question.text": "⟦ja⟧ Want the words from this PDF?",
-      "help.text": "⟦ja⟧ The text is being prepared. Download it when ready.",
-      "buttonPlain.text": "⟦ja⟧ Get text",
-      "outcomePlain.text": "⟦ja⟧ You'll get **one text file**.",
-      "done.text": "⟦ja⟧ Your text is ready.",
-      "button.merge": "⟦ja⟧ Merge {n} files",
-      "button.mergeOne": "⟦ja⟧ Merge {n} file",
-      "button.split": "⟦ja⟧ Split into {n} files",
-      "button.splitOne": "⟦ja⟧ Split into {n} file",
-      "button.organise": "⟦ja⟧ Save {n} pages",
-      "button.organiseOne": "⟦ja⟧ Save {n} page",
-      "button.remove": "⟦ja⟧ Save {n} pages",
-      "button.removeOne": "⟦ja⟧ Save {n} page",
-      "button.extract": "⟦ja⟧ Extract {n} pages",
-      "button.extractOne": "⟦ja⟧ Extract {n} page",
-      "button.images": "⟦ja⟧ Make {n} images",
-      "button.imagesOne": "⟦ja⟧ Make {n} image",
-      "outcome.pages": "⟦ja⟧ You'll get **one PDF** with {n} pages.",
-      "outcome.pagesOne": "⟦ja⟧ You'll get **one PDF** with {n} page.",
-      "outcome.split": "⟦ja⟧ You'll get **{n} PDFs** in one ZIP: {ranges}.",
-      "outcome.splitOne": "⟦ja⟧ You'll get **{n} PDF**: {ranges}.",
-      "rangeSingle": "⟦ja⟧ page {n}",
-      "rangeMany": "⟦ja⟧ pages {first}–{last}",
-      "rangeJoin": "⟦ja⟧ , ",
-      "rangeLast": "⟦ja⟧  and ",
-      "outcome.images": "⟦ja⟧ You'll get **{n} images** in one ZIP.",
-      "outcome.imagesOne": "⟦ja⟧ You'll get **{n} image** in one ZIP.",
-      "menuBadge": "⟦ja⟧ PDF",
-      "actionHint.merge": "⟦ja⟧ PDFs and pictures in one PDF, in your order",
-      "action.merge": "⟦ja⟧ Merge PDFs",
-      "actionHint.split": "⟦ja⟧ By page ranges or every few pages",
-      "action.split": "⟦ja⟧ Split PDF",
-      "actionHint.organise": "⟦ja⟧ Reorder, rotate, duplicate or remove",
-      "action.organise": "⟦ja⟧ Organise pages",
-      "actionHint.images": "⟦ja⟧ A PNG or JPG for each page",
-      "action.images": "⟦ja⟧ Export images",
-      "actionHint.from-images": "⟦ja⟧ One page per picture",
-      "action.from-images": "⟦ja⟧ Make PDF",
-      "actionHint.text": "⟦ja⟧ One result per file, plus a ZIP",
-      "action.text": "⟦ja⟧ Get the text",
-      "actionHint.remove": "⟦ja⟧ Drop the pages you don't need",
-      "action.remove": "⟦ja⟧ Remove pages",
-      "actionHint.extract": "⟦ja⟧ Keep only the pages you pick",
-      "action.extract": "⟦ja⟧ Extract pages",
-      "bubbleIdle": "⟦ja⟧ Drop your files.",
-      "dropHint": "⟦ja⟧ PDFs, JPGs or PNGs",
-      "dropHint.application/pdf": "⟦ja⟧ PDF files",
-      "menuLine": "⟦ja⟧ Merge, split, arrange PDF pages.",
-      "openGroup": "⟦ja⟧ Open PDFs",
-      "unsupportedNext": "⟦ja⟧ Choose PDFs or images.",
-      "accountRequirement": "⟦ja⟧ No account needed.",
-      "browserStorage": "⟦ja⟧ Temporary files stay in browser storage or page memory. Start over clears this workspace.",
-      "workspace": "⟦ja⟧ Your PDF",
-      "ready": "⟦ja⟧ {n} files in the box",
-      "readyOne": "⟦ja⟧ {n} file in the box",
-      "extractRun": "⟦ja⟧ Extract",
-      "removeHelp": "⟦ja⟧ Remove pages, then save a copy.",
-      "extractHelp": "⟦ja⟧ Choose the page ranges to keep.",
-      "pageCount": "⟦ja⟧ {n} pages",
-      "pageCountOne": "⟦ja⟧ {n} page",
-      "organised": "⟦ja⟧ {n} pages, {removed} removed",
-      "organisedOne": "⟦ja⟧ {n} page, {removed} removed",
-      "merged": "⟦ja⟧ {n} files merged",
-      "mergedOne": "⟦ja⟧ {n} file merged",
-      "split": "⟦ja⟧ {n} PDFs ready",
-      "splitOne": "⟦ja⟧ {n} PDF ready",
-      "imagesDone": "⟦ja⟧ {n} images ready",
-      "imagesDoneOne": "⟦ja⟧ {n} image ready",
-      "pdfDone": "⟦ja⟧ {n} pages saved",
-      "pdfDoneOne": "⟦ja⟧ {n} page saved",
-      "textDone": "⟦ja⟧ Text is ready",
-      "working": "⟦ja⟧ Zapping…",
-      "progress": "⟦ja⟧ Page {done} of {total}",
-      "merge": "⟦ja⟧ Merge",
-      "splitRun": "⟦ja⟧ Split",
-      "save": "⟦ja⟧ Save PDF",
-      "imagesRun": "⟦ja⟧ Make images",
-      "fromImagesRun": "⟦ja⟧ Make PDF",
-      "textRun": "⟦ja⟧ Get text",
-      "download": "⟦ja⟧ Download",
-      "reset": "⟦ja⟧ Start over",
-      "cancel": "⟦ja⟧ Cancel",
-      "loading": "⟦ja⟧ Opening pages…",
-      "preview": "⟦ja⟧ Page {n}",
-      "previewError": "⟦ja⟧ Preview unavailable. Try another page.",
-      "files": "⟦ja⟧ File order",
-      "pagesLabel": "⟦ja⟧ Page order",
-      "moveBefore": "⟦ja⟧ Move before",
-      "moveAfter": "⟦ja⟧ Move after",
-      "rotate": "⟦ja⟧ Rotate page",
-      "delete": "⟦ja⟧ Remove page",
-      "duplicate": "⟦ja⟧ Duplicate page",
-      "select": "⟦ja⟧ Select page {n}",
-      "help": "⟦ja⟧ Open PDF help",
-      "helpSymbol": "⟦ja⟧ ?",
-      "helpText": "⟦ja⟧ Reorder by dragging, or use Move before and Move after.",
-      "rangeHint": "⟦ja⟧ Use ranges such as 1-3, 7, 10-.",
-      "downloadFailed": "⟦ja⟧ Couldn’t save the download. Try again.",
-      "done": "⟦ja⟧ Done in {time}",
-      "application/pdf": "⟦ja⟧ PDF",
-      "application/zip": "⟦ja⟧ ZIP",
-      "image/jpeg": "⟦ja⟧ JPG",
-      "image/png": "⟦ja⟧ PNG",
-      "image/webp": "⟦ja⟧ WebP",
-      "image/avif": "⟦ja⟧ AVIF",
-      "image/gif": "⟦ja⟧ GIF",
-      "text/plain": "⟦ja⟧ Text",
-      "pageMarker": "⟦ja⟧ --- Page {n} ---",
-      "rangeExample": "⟦ja⟧ 1-3, 7, 10-",
-      "rangesHelp": "⟦ja⟧ Page ranges",
-      "clearResult": "⟦ja⟧ Change choices",
-      "selected": "⟦ja⟧ Page {n}, rotation {rotation}°",
-      "text/markdown": "⟦ja⟧ Markdown",
-      "action.markdown": "⟦ja⟧ PDF to Markdown",
-      "actionHint.markdown": "⟦ja⟧ Headings, lists and tables, plus a ZIP",
-      "question.markdown": "⟦ja⟧ Want this PDF as Markdown?",
-      "help.markdown": "⟦ja⟧ Headings, lists and tables are worked out from the layout. Download it when ready.",
-      "buttonPlain.markdown": "⟦ja⟧ Make Markdown",
-      "outcomePlain.markdown": "⟦ja⟧ You'll get **one Markdown file**.",
-      "done.markdown": "⟦ja⟧ Your Markdown is ready."
+      "action.protect": "PDFにパスワードを設定",
+      "actionHint.protect": "AES-256暗号化による閲覧パスワード",
+      "question.protect": "どのパスワードでこのPDFを開けるようにしますか？",
+      "help.protect": "パスワードは控えておいてください。使用後に消去されます。",
+      "buttonPlain.protect": "パスワードを設定",
+      "outcomePlain.protect": "ファイルごとに**パスワード付きのPDF**ができます。",
+      "done.protect": "PDFの準備ができました。",
+      "action.unlock": "PDFのパスワード解除",
+      "actionHint.unlock": "パスワードを使い、解除したコピーを保存",
+      "question.unlock": "このPDFを開くパスワードは何ですか？",
+      "help.unlock": "ご自身のファイルのパスワードを使ってください。権限の制限だけなら空欄のままにします。",
+      "buttonPlain.unlock": "パスワード解除",
+      "outcomePlain.unlock": "ファイルごとに**パスワードを解除したPDF**ができます。",
+      "done.unlock": "PDFの準備ができました。",
+      "action.numbers": "ページ番号を追加",
+      "actionHint.numbers": "六つの位置、開始ページと番号を指定",
+      "question.numbers": "ページ番号をどこに入れますか？",
+      "help.numbers": "位置、最初のページ、開始番号、形式、サイズを選んでください。",
+      "buttonPlain.numbers": "番号を付ける",
+      "outcomePlain.numbers": "ファイルごとに**ページ番号付きのPDF**ができます。",
+      "done.numbers": "PDFの準備ができました。",
+      "action.watermark": "PDFに透かしを追加",
+      "actionHint.watermark": "好きな文字を斜めか中央に",
+      "question.watermark": "透かしの文字は何にしますか？",
+      "help.watermark": "文字、配置、不透明度、サイズ、ページ範囲を選んでください。範囲が空欄なら全ページに入ります。",
+      "buttonPlain.watermark": "透かしを入れる",
+      "outcomePlain.watermark": "ファイルごとに**透かし入りのPDF**ができます。",
+      "done.watermark": "PDFの準備ができました。",
+      "action.sign": "PDFに署名",
+      "actionHint.sign": "署名の画像（電子証明書ではありません）",
+      "question.sign": "署名をどこに入れますか？",
+      "help.sign": "手書き、文字入力、またはPNGかJPGを選んでください。プレビュー上で署名をドラッグし、サイズとページを選びます。",
+      "buttonPlain.sign": "署名する",
+      "outcomePlain.sign": "ファイルごとに**署名画像入りのPDF**ができます。",
+      "done.sign": "PDFの準備ができました。",
+      "action.clean": "PDFの情報を削除",
+      "actionHint.clean": "文書情報、スクリプト、添付ファイル、サムネイル",
+      "question.clean": "コメントも削除しますか？",
+      "help.clean": "文書情報、XMP、スクリプト、添付ファイル、サムネイルを削除します。ページ上の文字と画像は残ります。",
+      "buttonPlain.clean": "情報を削除",
+      "outcomePlain.clean": "ファイルごとに**情報を削除したPDF**ができます。",
+      "done.clean": "PDFの準備ができました。",
+      "action.compress": "PDF圧縮",
+      "actionHint.compress": "文字とベクターはそのまま、JPEG画像を小さく",
+      "question.compress": "画像の細部をどのくらい残しますか？",
+      "help.compress": "「軽め」は画像の細部を多く残します。「標準」と「強め」はピクセル数を減らし、JPEG画質を下げます。",
+      "buttonPlain.compress": "PDFを圧縮",
+      "outcomePlain.compress": "**小さくしたPDF**ができます。小さくならない場合は元のファイルになります。",
+      "done.compress": "PDFの準備ができました。",
+      "unlockFirst": "先にパスワード解除",
+      "unlockContinue": "編集を続ける",
+      "unlockedHelp": "解除したコピーをダウンロードするか、前の操作を続けてください。",
+      "signatureCanvas": "署名を手書き",
+      "clearSignature": "署名を消去",
+      "keepSignature": "手書き署名をこのセッション中は保持",
+      "signatureNotice": "署名の画像を追加するもので、証明書による電子署名ではありません。",
+      "signaturePicture": "署名の画像",
+      "signatureMove": "署名の位置",
+      "signatureMoveHelp": "ドラッグして配置します。矢印キーで移動し、Shiftを押しながらだと大きく動きます。",
+      "signatureUploadHelp": "PNGまたはJPG。白い背景は透明になります。",
+      "previewLive": "最初の対象ページ",
+      "previewPending": "プレビューを更新中…",
+      "previewRetry": "プレビューを更新",
+      "batchTextOutcome": "**個別のテキストファイル**と、まとめたZIPができます。",
+      "batchNotice": "すべてのPDFに同じ設定を使います。ページ範囲はどのファイルにも収まる必要があります。",
+      "batchOutcome": "**個別のPDF {n}件**と、まとめたZIPができます。",
+      "batchReady": "{n}件のPDFの準備ができました",
+      "batchReadyOne": "{n}件のPDFの準備ができました",
+      "batchZip": "ZIPをダウンロード",
+      "batchDownload": "{name}をダウンロード",
+      "batchFailed": "{name}：{error}",
+      "sizeBeforeAfter": "{name}：{before} → {after}",
+      "smallerBy": "{percent}%小さく",
+      "compressionHelp.light": "画像の細部を最も多く残します。削減量は最小です。",
+      "compressionHelp.balanced": "共有やメール送信に向いています。",
+      "compressionHelp.strong": "ファイルは最も小さくなります。画像の細部は目に見えて失われます。",
+      "nothingSmaller": "小さくなりませんでした。元のファイルを用意しました。",
+      "smallerReady": "小さくしたコピーの準備ができました。",
+      "bytes": "{n}バイト",
+      "bytesOne": "{n}バイト",
+      "removalList": "検出して削除した項目",
+      "noDetails": "該当する情報は見つかりませんでした。",
+      "infoFields": "文書情報（Info）の項目",
+      "xmp": "XMPストリーム",
+      "javascript": "JavaScriptアクション",
+      "attachments": "埋め込み添付ファイル",
+      "thumbnails": "ページのサムネイル",
+      "comments": "ページの注釈",
+      "cleanNotice": "ページ上の文字と画像は残ります。墨消し（黒塗り）ではありません。",
+      "numberPreviewHelp": "プレビューには、最初のPDFで番号が付く最初のページを表示します。",
+      "rangesAll": "全ページ",
+      "signatureDefaultPages": "範囲が空欄なら全ページに署名します。",
+      "privacyLine": "アップロードなし。登録不要。",
+      "fileCount": "{n}件のファイル",
+      "fileCountOne": "{n}件のファイル",
+      "reorderHint": "ドラッグで並べ替え",
+      "addFiles": "ファイルを追加",
+      "sortByName": "名前順に並べる",
+      "removeFile": "{name}を取り除く",
+      "removeSymbol": "×",
+      "optionHelp.pageSize.fit": "画像ごとに、その画像のサイズのページになります。",
+      "optionHelp.pageSize.a4": "画像はA4ページの中央に配置されます。",
+      "optionHelp.pageSize.letter": "画像はUS Letterページの中央に配置されます。",
+      "optionHelp.compression.light": "画像の細部を最も多く残します。削減量は最小です。",
+      "optionHelp.compression.balanced": "共有やメール送信に向いています。",
+      "optionHelp.compression.strong": "ファイルは最も小さくなります。画像の細部は目に見えて失われます。",
+      "optionHelp.format.image/png": "文字がくっきりし、ベタ塗りの色に向きます。ファイルは大きめです。",
+      "optionHelp.format.image/jpeg": "ファイルは小さめ。写真に向いています。",
+      "optionLabel.splitMode.ranges": "範囲を入力",
+      "optionLabel.splitMode.every": "一定ページごと",
+      "optionHelp.splitMode.ranges": "入力した範囲ごとにPDFを作ります。",
+      "optionHelp.splitMode.every": "指定したページ数ごとに新しいPDFを作ります。",
+      "optionHelp.textFormat.plain": "テキストのみを、読む順に並べます。",
+      "optionHelp.textFormat.md": "見出し、箇条書き、表をMarkdownで表します。",
+      "optionHelp.watermarkStyle.diagonal": "ページの角から角へ、斜めに。",
+      "optionHelp.watermarkStyle.centred": "ページの中央に、水平に。",
+      "question.split-every": "ファイルごとに何ページずつ入れますか？",
+      "help.split-every": "ファイルあたりのページ数を選んでください。最後のファイルは少なくなることがあります。",
+      "done.split-every": "ファイルの準備ができました。",
+      "fileBadgeOther": "FILE",
+      "question.merge": "どの順番に並べますか？",
+      "help.merge": "ファイルを並べ替えてください。画像のページサイズと余白も選べます。",
+      "buttonPlain.merge": "PDFを結合",
+      "outcomePlain.merge": "**ひとつのPDF**ができます。",
+      "done.merge": "PDFの準備ができました。",
+      "question.split": "新しいファイルごとに、どのページを入れますか？",
+      "help.split": "範囲をカンマで区切って入力してください。範囲ごとにPDFがひとつできます。",
+      "buttonPlain.split": "PDFを分割",
+      "outcomePlain.split": "ページ範囲ごとに**PDFファイル**ができます。",
+      "done.split": "ファイルの準備ができました。",
+      "question.organise": "ページを好きな順に並べてください。",
+      "help.organise": "保存する前に、ページの移動・回転・複製・削除ができます。",
+      "buttonPlain.organise": "PDFを保存",
+      "outcomePlain.organise": "選んだページで**ひとつのPDF**ができます。",
+      "done.organise": "PDFの準備ができました。",
+      "question.remove": "どのページを削除しますか？",
+      "help.remove": "不要なページを削除してから、コピーを保存してください。",
+      "buttonPlain.remove": "PDFを保存",
+      "outcomePlain.remove": "残したページで**ひとつのPDF**ができます。",
+      "done.remove": "PDFの準備ができました。",
+      "question.extract": "どのページを残しますか？",
+      "help.extract": "ページ範囲をカンマで区切って入力してください。まとめてひとつのPDFになります。",
+      "buttonPlain.extract": "ページを抽出",
+      "outcomePlain.extract": "選んだページで**ひとつのPDF**ができます。",
+      "done.extract": "PDFの準備ができました。",
+      "question.images": "どの画像形式にしますか？",
+      "help.images": "PNGかJPGを選んでください。各ページが画像になります。",
+      "buttonPlain.images": "画像を作成",
+      "outcomePlain.images": "**ページ画像**をまとめたZIPができます。",
+      "done.images": "ファイルの準備ができました。",
+      "question.from-images": "画像をどの順番に並べますか？",
+      "help.from-images": "画像を並べ替えてから、ページサイズと余白を選んでください。",
+      "buttonPlain.from-images": "PDFを作成",
+      "outcomePlain.from-images": "**ひとつのPDF**ができます。",
+      "done.from-images": "PDFの準備ができました。",
+      "question.text": "このPDFの文字を取り出しますか？",
+      "help.text": "テキストを準備しています。できたらダウンロードしてください。",
+      "buttonPlain.text": "テキストを抽出",
+      "outcomePlain.text": "**ひとつのテキストファイル**ができます。",
+      "done.text": "テキストの準備ができました。",
+      "button.merge": "{n}件を結合",
+      "button.mergeOne": "{n}件を結合",
+      "button.split": "{n}件に分割",
+      "button.splitOne": "{n}件に分割",
+      "button.organise": "{n}ページを保存",
+      "button.organiseOne": "{n}ページを保存",
+      "button.remove": "{n}ページを保存",
+      "button.removeOne": "{n}ページを保存",
+      "button.extract": "{n}ページを抽出",
+      "button.extractOne": "{n}ページを抽出",
+      "button.images": "{n}枚の画像を作成",
+      "button.imagesOne": "{n}枚の画像を作成",
+      "outcome.pages": "{n}ページの**ひとつのPDF**ができます。",
+      "outcome.pagesOne": "{n}ページの**ひとつのPDF**ができます。",
+      "outcome.split": "**{n}件のPDF**をまとめたZIPができます：{ranges}。",
+      "outcome.splitOne": "**{n}件のPDF**ができます：{ranges}。",
+      "rangeSingle": "{n}ページ",
+      "rangeMany": "{first}〜{last}ページ",
+      "rangeJoin": "、",
+      "rangeLast": "、",
+      "outcome.images": "**{n}枚の画像**をまとめたZIPができます。",
+      "outcome.imagesOne": "**{n}枚の画像**を入れたZIPができます。",
+      "menuBadge": "PDF",
+      "actionHint.merge": "PDFと画像を好きな順でひとつのPDFに",
+      "action.merge": "PDF結合",
+      "actionHint.split": "ページ範囲または一定ページごとに",
+      "action.split": "PDF分割",
+      "actionHint.organise": "並べ替え、回転、複製、削除",
+      "action.organise": "ページの整理",
+      "actionHint.images": "ページごとにPNGまたはJPG",
+      "action.images": "画像として書き出し",
+      "actionHint.from-images": "画像ごとに別のページ",
+      "action.from-images": "PDFを作成",
+      "actionHint.text": "ファイルごとの結果と、まとめたZIP",
+      "action.text": "テキストを抽出",
+      "actionHint.remove": "不要なページを削除",
+      "action.remove": "ページを削除",
+      "actionHint.extract": "選んだページだけを残す",
+      "action.extract": "ページを抽出",
+      "bubbleIdle": "ファイルをドロップしてください。",
+      "dropHint": "PDF、JPG、PNG",
+      "dropHint.application/pdf": "PDFファイル",
+      "menuLine": "PDFページの結合、分割、並べ替え。",
+      "openGroup": "PDFを開く",
+      "unsupportedNext": "PDFか画像を選んでください。",
+      "accountRequirement": "登録は不要です。",
+      "browserStorage": "一時ファイルはブラウザのストレージかページのメモリに置かれます。「最初からやり直す」でこの作業領域を消去します。",
+      "workspace": "作業中のPDF",
+      "ready": "{n}件のファイルを追加しました",
+      "readyOne": "{n}件のファイルを追加しました",
+      "extractRun": "抽出",
+      "removeHelp": "ページを削除してから、コピーを保存してください。",
+      "extractHelp": "残すページ範囲を選んでください。",
+      "pageCount": "{n}ページ",
+      "pageCountOne": "{n}ページ",
+      "organised": "{n}ページ（{removed}ページ削除）",
+      "organisedOne": "{n}ページ（{removed}ページ削除）",
+      "merged": "{n}件のファイルを結合しました",
+      "mergedOne": "{n}件のファイルを結合しました",
+      "split": "{n}件のPDFができました",
+      "splitOne": "{n}件のPDFができました",
+      "imagesDone": "{n}枚の画像ができました",
+      "imagesDoneOne": "{n}枚の画像ができました",
+      "pdfDone": "{n}ページを保存しました",
+      "pdfDoneOne": "{n}ページを保存しました",
+      "textDone": "テキストの準備ができました",
+      "working": "処理中…",
+      "progress": "{total}ページ中{done}ページ目",
+      "merge": "結合",
+      "splitRun": "分割",
+      "save": "PDFを保存",
+      "imagesRun": "画像を作成",
+      "fromImagesRun": "PDFを作成",
+      "textRun": "テキストを抽出",
+      "download": "ダウンロード",
+      "reset": "最初からやり直す",
+      "cancel": "キャンセル",
+      "loading": "ページを開いています…",
+      "preview": "{n}ページ",
+      "previewError": "プレビューを表示できません。別のページで試してください。",
+      "files": "ファイルの順番",
+      "pagesLabel": "ページの順番",
+      "moveBefore": "前へ移動",
+      "moveAfter": "後ろへ移動",
+      "rotate": "ページを回転",
+      "delete": "ページを削除",
+      "duplicate": "ページを複製",
+      "select": "{n}ページを選択",
+      "help": "PDFのヘルプを開く",
+      "helpSymbol": "?",
+      "helpText": "ドラッグするか、「前へ移動」「後ろへ移動」で並べ替えます。",
+      "rangeHint": "「1-3, 7, 10-」のように範囲を指定します。",
+      "downloadFailed": "ダウンロードを保存できませんでした。もう一度お試しください。",
+      "done": "{time}で完了",
+      "application/pdf": "PDF",
+      "application/zip": "ZIP",
+      "image/jpeg": "JPG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "image/avif": "AVIF",
+      "image/gif": "GIF",
+      "text/plain": "テキスト",
+      "pageMarker": "--- Page {n} ---",
+      "rangeExample": "1-3, 7, 10-",
+      "rangesHelp": "ページ範囲",
+      "clearResult": "設定を変更",
+      "selected": "{n}ページ、回転{rotation}°",
+      "text/markdown": "Markdown",
+      "action.markdown": "PDFをMarkdownに変換",
+      "actionHint.markdown": "見出し、箇条書き、表。ZIPも作成",
+      "question.markdown": "このPDFをMarkdownにしますか？",
+      "help.markdown": "見出し、箇条書き、表はレイアウトから推定します。できたらダウンロードしてください。",
+      "buttonPlain.markdown": "Markdownを作成",
+      "outcomePlain.markdown": "**ひとつのMarkdownファイル**ができます。",
+      "done.markdown": "Markdownの準備ができました。"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "totalPages": "⟦ja⟧ At most 2000 pages per job.",
-      "maxRenderedPixels": "⟦ja⟧ At most 40 million pixels per rendered page.",
-      "signatureBytes": "⟦ja⟧ Signature pictures can be up to 10 MB.",
-      "lightPixelsPerInch": "⟦ja⟧ Light targets 200 pixels per inch.",
-      "balancedPixelsPerInch": "⟦ja⟧ Balanced targets 144 pixels per inch.",
-      "strongPixelsPerInch": "⟦ja⟧ Strong targets 96 pixels per inch.",
-      "lightQuality": "⟦ja⟧ Light uses JPEG quality 0.85.",
-      "balancedQuality": "⟦ja⟧ Balanced uses JPEG quality 0.72.",
-      "strongQuality": "⟦ja⟧ Strong uses JPEG quality 0.55."
+      "totalPages": "処理ごとに最大2000ページまでです。",
+      "maxRenderedPixels": "画像化するページは、ページごとに最大40メガピクセルまでです。",
+      "signatureBytes": "署名画像は10 MBまでです。",
+      "lightPixelsPerInch": "「軽め」の目標は200ピクセル/インチです。",
+      "balancedPixelsPerInch": "「標準」の目標は144ピクセル/インチです。",
+      "strongPixelsPerInch": "「強め」の目標は96ピクセル/インチです。",
+      "lightQuality": "「軽め」のJPEG画質は0.85です。",
+      "balancedQuality": "「標準」のJPEG画質は0.72です。",
+      "strongQuality": "「強め」のJPEG画質は0.55です。"
     },
     "errorMessages": {
-      "wrong-password": "⟦ja⟧ That password didn’t open this PDF. Check it and try again.",
-      "password-required": "⟦ja⟧ Choose an open password within 127 UTF-8 bytes. Try another password.",
-      "signature-required": "⟦ja⟧ Add a signature first. Draw, type or choose a picture.",
-      "font-unavailable": "⟦ja⟧ The PDF font is unavailable. Reload this tool.",
-      "unsupported-text": "⟦ja⟧ Some characters are not in this font. Use supported letters.",
-      "locked-pdf": "⟦ja⟧ This PDF is locked. Unlock it first.",
-      "invalid-pdf": "⟦ja⟧ Couldn’t read this PDF. Choose another file.",
-      "file-too-large": "⟦ja⟧ This file exceeds 200 MB. Choose a smaller file.",
-      "page-limit": "⟦ja⟧ These files exceed 2000 pages. Choose fewer pages.",
-      "too-many-files": "⟦ja⟧ Too many files were chosen. Choose fewer files.",
-      "invalid-ranges": "⟦ja⟧ Those page ranges don’t fit. Check the page numbers.",
-      "invalid-options": "⟦ja⟧ Those settings don’t fit. Check your choices.",
-      "empty-pages": "⟦ja⟧ No pages remain. Keep at least one page.",
-      "no-text-layer": "⟦ja⟧ This PDF has no text layer. Try OCR elsewhere.",
-      "raster-unavailable": "⟦ja⟧ This browser can’t render PDF pages. Try a newer browser.",
-      "codec-unavailable": "⟦ja⟧ This browser can’t open that image. Try JPG or PNG.",
-      "render-too-large": "⟦ja⟧ This page exceeds the image limit. Choose a smaller scale.",
-      "image-invalid": "⟦ja⟧ Couldn’t open this image. Choose another file.",
-      "cancelled": "⟦ja⟧ Work stopped. Start over when ready.",
-      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
-      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
-      "internal-error": "⟦ja⟧ Couldn’t finish this PDF. Try again.",
-      "unknown-operation": "⟦ja⟧ That action isn’t available. Start over.",
-      "export-failed": "⟦ja⟧ Couldn’t save the download. Try downloading again."
+      "wrong-password": "このパスワードではPDFを開けませんでした。確認してもう一度お試しください。",
+      "password-required": "閲覧パスワードはUTF-8で127バイト以内にしてください。別のパスワードをお試しください。",
+      "signature-required": "先に署名を追加してください。手書き、文字入力、または画像を選べます。",
+      "font-unavailable": "PDF用のフォントを利用できません。このツールを再読み込みしてください。",
+      "unsupported-text": "このフォントにない文字が含まれています。対応している文字を使ってください。",
+      "locked-pdf": "このPDFはロックされています。先にパスワードを解除してください。",
+      "invalid-pdf": "このPDFを読み込めませんでした。別のファイルを選んでください。",
+      "file-too-large": "このファイルは200 MBを超えています。もっと小さいファイルを選んでください。",
+      "page-limit": "これらのファイルは2000ページを超えています。ページを減らしてください。",
+      "too-many-files": "選んだファイルが多すぎます。数を減らしてください。",
+      "invalid-ranges": "ページ範囲が合っていません。ページ番号を確認してください。",
+      "invalid-options": "設定が合っていません。選んだ内容を確認してください。",
+      "empty-pages": "ページが残っていません。ページを最低ひとつは残してください。",
+      "no-text-layer": "このPDFにはテキストレイヤーがありません。OCRは別のツールでお試しください。",
+      "raster-unavailable": "このブラウザではPDFのページを描画できません。新しいブラウザでお試しください。",
+      "codec-unavailable": "このブラウザではその画像を開けません。JPGかPNGをお試しください。",
+      "render-too-large": "このページは画像の上限を超えています。倍率を小さくしてください。",
+      "image-invalid": "この画像を開けませんでした。別のファイルを選んでください。",
+      "cancelled": "処理を中止しました。準備ができたら最初からやり直してください。",
+      "file-unavailable": "端末上のファイルを利用できません。もう一度選んでください。",
+      "file-not-found": "端末上のファイルが削除されました。もう一度選んでください。",
+      "internal-error": "このPDFの処理を完了できませんでした。もう一度お試しください。",
+      "unknown-operation": "その操作は利用できません。最初からやり直してください。",
+      "export-failed": "ダウンロードを保存できませんでした。もう一度ダウンロードしてください。"
     }
   },
   "presets": {
     "protect-pdf": {
-      "title": "⟦ja⟧ Protect PDF",
-      "h1": "⟦ja⟧ Protect your PDF.",
-      "tagline": "⟦ja⟧ Add a password to open it.",
-      "description": "⟦ja⟧ Set an open password on your PDFs using AES-256 encryption. Work on one file or a batch, with passwords kept out of links and storage.",
-      "answer": "⟦ja⟧ Protect PDF adds an open password with AES-256 revision 6 encryption on this device. Choose a password before saving each protected copy; it is never put in a link or browser storage. Page text and pictures are preserved. Already encrypted files need Unlock first, and forgotten passwords cannot be recovered here.",
+      "title": "PDFにパスワードを設定",
+      "h1": "PDFをパスワードで保護。",
+      "tagline": "開くときのパスワードを付けます。",
+      "description": "AES-256暗号化でPDFに閲覧パスワードを設定。単体でも一括でも。パスワードはリンクや保存領域に残しません。",
+      "answer": "「PDFにパスワードを設定」は、この端末上でAES-256（リビジョン6）暗号化による閲覧パスワードを付けます。保護したコピーを保存する前にパスワードを決めてください。パスワードがリンクやブラウザのストレージに入ることはありません。ページの文字と画像はそのまま保たれます。すでに暗号化されたファイルは先にパスワード解除が必要で、忘れたパスワードはここでは復元できません。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to protect.",
-        "⟦ja⟧ Enter the password that should open the copies.",
-        "⟦ja⟧ Protect the files, then download the copies."
+        "保護するPDFを選びます。",
+        "コピーを開くためのパスワードを入力します。",
+        "ファイルを保護して、コピーをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Which encryption is used?",
-          "a": "⟦ja⟧ Protected copies use AES-256 revision 6. Older PDF readers may need updating."
+          "q": "どの暗号化方式を使っていますか？",
+          "a": "保護したコピーにはAES-256（リビジョン6）を使います。古いPDF閲覧ソフトは更新が必要な場合があります。"
         },
         {
-          "q": "⟦ja⟧ Where is my password kept?",
-          "a": "⟦ja⟧ It is held in memory while the worker uses it, then cleared from the field. It is never saved in a link or browser storage."
+          "q": "パスワードはどこに保存されますか？",
+          "a": "処理で使われる間はメモリ内に保持され、その後入力欄から消去されます。リンクやブラウザのストレージに保存されることはありません。"
         },
         {
-          "q": "⟦ja⟧ Can you recover a forgotten password?",
-          "a": "⟦ja⟧ No. Keep your password somewhere you can find it."
+          "q": "忘れたパスワードを復元できますか？",
+          "a": "できません。パスワードは見つけられる場所に控えておいてください。"
         },
         {
-          "q": "⟦ja⟧ Can I protect a PDF/A file?",
-          "a": "⟦ja⟧ Yes, but the protected copy is no longer PDF/A. Encryption is forbidden by PDF/A, so its XMP conformance claim is removed."
+          "q": "PDF/Aファイルも保護できますか？",
+          "a": "できますが、保護したコピーはPDF/Aではなくなります。PDF/Aでは暗号化が禁止されているため、XMPの準拠宣言を削除します。"
         }
       ]
     },
     "unlock-pdf": {
-      "title": "⟦ja⟧ Unlock PDF",
-      "h1": "⟦ja⟧ Unlock your PDF.",
-      "tagline": "⟦ja⟧ Open it once. Save an unlocked copy.",
-      "description": "⟦ja⟧ Use the password for your own PDF to save an unencrypted copy. PDFs with owner restrictions and no open password can be unlocked with the field blank.",
-      "answer": "⟦ja⟧ Unlock PDF uses the password you provide to decrypt your own PDF and save an unencrypted copy on this device. A wrong password produces an error; this tool does not guess passwords. Files with owner restrictions but no open password can use an empty field. Existing page text, pictures and geometry are preserved.",
+      "title": "PDFのパスワード解除",
+      "h1": "PDFのパスワードを解除。",
+      "tagline": "一度開いて、解除したコピーを保存。",
+      "description": "ご自身のPDFのパスワードで、暗号化なしのコピーを保存。閲覧パスワードがなく権限の制限だけのPDFは空欄のまま解除できます。",
+      "answer": "「PDFのパスワード解除」は、入力したパスワードでご自身のPDFを復号し、暗号化なしのコピーをこの端末上に保存します。パスワードが違う場合はエラーになり、このツールがパスワードを推測することはありません。閲覧パスワードがなく権限の制限だけがあるファイルは、入力欄を空のままにできます。既存のページの文字、画像、寸法はそのまま保たれます。",
       "steps": [
-        "⟦ja⟧ Choose your locked PDFs.",
-        "⟦ja⟧ Enter the password, or leave blank for owner restrictions.",
-        "⟦ja⟧ Unlock the files, then download unencrypted copies."
+        "ロックされたPDFを選びます。",
+        "パスワードを入力します。権限の制限だけなら空欄のままにします。",
+        "解除して、暗号化なしのコピーをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Does this guess passwords?",
-          "a": "⟦ja⟧ No. Supply the password that opens your own file."
+          "q": "パスワードを推測する機能はありますか？",
+          "a": "ありません。ご自身のファイルを開くパスワードを入力してください。"
         },
         {
-          "q": "⟦ja⟧ What if my PDF opens without a password?",
-          "a": "⟦ja⟧ Leave the field blank. Owner restrictions are removed from the saved copy."
+          "q": "パスワードなしで開けるPDFの場合は？",
+          "a": "入力欄を空欄のままにしてください。保存したコピーからは権限の制限が外れます。"
         },
         {
-          "q": "⟦ja⟧ What happens with a wrong password?",
-          "a": "⟦ja⟧ The file stays unchanged and an error asks you to check the password. The field clears after the attempt."
+          "q": "パスワードを間違えるとどうなりますか？",
+          "a": "ファイルは変更されず、パスワードを確認するようエラーで案内します。入力欄は試行後に消去されます。"
         }
       ]
     },
     "add-page-numbers-to-pdf": {
-      "title": "⟦ja⟧ Add page numbers",
-      "h1": "⟦ja⟧ Number your PDF pages.",
-      "tagline": "⟦ja⟧ Choose where the count begins.",
-      "description": "⟦ja⟧ Add vector page numbers at six positions. Choose the first page, starting number, format and size, including documents with rotated or mixed size pages.",
-      "answer": "⟦ja⟧ Add page numbers writes selectable vector text on your PDF pages using the bundled Arimo font. Choose among six positions, set the first page and starting number, and select a plain number, count or Page label. Placement follows visible page rotation and size. Original page text and pictures remain intact; preview the first affected page.",
+      "title": "PDFにページ番号を追加",
+      "h1": "PDFにページ番号を付ける。",
+      "tagline": "番号を始める位置を選べます。",
+      "description": "六つの位置にベクターのページ番号を追加。開始ページ・開始番号・形式・サイズを選べ、回転やサイズ混在のページにも対応します。",
+      "answer": "「ページ番号を追加」は、同梱のArimoフォントを使い、選択できるベクターテキストとしてPDFのページに番号を書き込みます。六つの位置から選び、番号を付ける最初のページと開始番号を設定し、数字のみ・通し番号と総数・「Page」付きから形式を選べます。配置は見た目のページの回転とサイズに合わせます。元のページの文字と画像はそのまま残ります。最初の対象ページをプレビューで確認できます。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to number.",
-        "⟦ja⟧ Choose position, starting page, number, format and size.",
-        "⟦ja⟧ Check the preview, then save numbered copies."
+        "番号を付けるPDFを選びます。",
+        "位置、開始ページ、開始番号、形式、サイズを選びます。",
+        "プレビューを確認して、番号付きのコピーを保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Can I skip a cover page?",
-          "a": "⟦ja⟧ Set First page to number to the page after the cover. Start number controls the first printed number."
+          "q": "表紙にはページ番号を付けずにできますか？",
+          "a": "「番号を付ける最初のページ」を表紙の次のページにしてください。「開始番号」で最初に印字される番号を決められます。"
         },
         {
-          "q": "⟦ja⟧ Do rotated pages work?",
-          "a": "⟦ja⟧ Numbers follow the visible page orientation and crop area. Mixed page sizes keep their own geometry."
+          "q": "回転したページでも使えますか？",
+          "a": "番号は見た目のページの向きと表示範囲に合わせて配置されます。サイズが混在していても、各ページの寸法はそのままです。"
         },
         {
-          "q": "⟦ja⟧ What does the fraction show?",
-          "a": "⟦ja⟧ It shows the running number and the final number in that numbered sequence. Pages before the first numbered page are excluded."
+          "q": "分数の形式では何が表示されますか？",
+          "a": "その連番の中での現在の番号と最後の番号を表示します。番号を付ける最初のページより前のページは数えません。"
         }
       ]
     },
     "watermark-pdf": {
-      "title": "⟦ja⟧ Watermark PDF",
-      "h1": "⟦ja⟧ Watermark your PDF.",
-      "tagline": "⟦ja⟧ Your words, across the pages you choose.",
-      "description": "⟦ja⟧ Add a text watermark. Latin, Greek and Cyrillic text stays vector; Chinese and other scripts are placed as a picture drawn with your device font. Choose diagonal or centred placement, opacity, size and all pages or selected ranges, with a live page preview.",
-      "answer": "⟦ja⟧ Watermark PDF adds text to selected pages on this device without turning pages into pictures. Latin, Greek and Cyrillic text is vector; Chinese and other scripts are placed as a transparent picture drawn with a device font. Choose diagonal or centred placement, opacity, size and page ranges. A preview shows the first affected page; a watermark is not removal protection.",
+      "title": "PDFに透かしを追加",
+      "h1": "PDFに透かしを入れる。",
+      "tagline": "好きな文字を、選んだページに。",
+      "description": "文字の透かしを追加。ラテン・ギリシャ・キリル文字はベクター、日本語などは端末のフォントで描いた画像で配置。配置・濃さ・サイズ・範囲を選べます。",
+      "answer": "「PDFに透かしを追加」は、ページを画像化せずに、選んだページへこの端末上で文字を追加します。ラテン文字、ギリシャ文字、キリル文字はベクターで入り、中国語などその他の文字は端末のフォントで描いた透明な画像として配置されます。斜めか中央の配置、不透明度、サイズ、ページ範囲を選べます。プレビューで最初の対象ページを確認できます。透かしは削除を防ぐものではありません。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to watermark.",
-        "⟦ja⟧ Enter text and choose layout, opacity, size and pages.",
-        "⟦ja⟧ Check the preview, then save watermarked copies."
+        "透かしを入れるPDFを選びます。",
+        "文字を入力し、配置、不透明度、サイズ、ページを選びます。",
+        "プレビューを確認して、透かし入りのコピーを保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Is the watermark a picture?",
-          "a": "⟦ja⟧ Latin, Greek and Cyrillic text is vector text in the bundled Arimo font. Other scripts, such as Chinese, are placed as a transparent picture."
+          "q": "透かしは画像になりますか？",
+          "a": "ラテン文字、ギリシャ文字、キリル文字は、同梱のArimoフォントによるベクターテキストです。中国語などその他の文字は透明な画像として配置されます。"
         },
         {
-          "q": "⟦ja⟧ Can the watermark be in Chinese?",
-          "a": "⟦ja⟧ Yes. Chinese, Japanese, Korean and other scripts are drawn with a font on your device. The page content is not turned into pictures."
+          "q": "中国語や日本語の透かしは入れられますか？",
+          "a": "できます。中国語、日本語、韓国語などの文字は端末のフォントで描画し、ページの内容は画像化されません。"
         },
         {
-          "q": "⟦ja⟧ Can I mark only selected pages?",
-          "a": "⟦ja⟧ Enter ranges such as 1-3, 7. Leave ranges blank to mark all pages."
+          "q": "一部のページだけに入れられますか？",
+          "a": "「1-3, 7」のように範囲を入力してください。空欄にすると全ページに入ります。"
         },
         {
-          "q": "⟦ja⟧ Does this stop editing or copying?",
-          "a": "⟦ja⟧ No. A watermark is visible text, not a restriction on the PDF."
+          "q": "編集やコピーを防げますか？",
+          "a": "防げません。透かしは見える文字で、PDFへの制限ではありません。"
         }
       ]
     },
     "sign-pdf": {
-      "title": "⟦ja⟧ Sign PDF",
-      "h1": "⟦ja⟧ Add your signature.",
-      "tagline": "⟦ja⟧ Draw, type or choose a picture.",
-      "description": "⟦ja⟧ Draw, type or choose a signature picture, then drag it onto a PDF page preview. Resize it and choose pages. This is not a certificate based digital signature.",
-      "answer": "⟦ja⟧ Sign PDF places a transparent PNG picture of your signature on chosen pages. Draw with a mouse, touch or pen, type a name, or choose a PNG or JPG. Drag the picture on the preview and resize it before saving. This adds a picture of a signature, not a certificate based digital signature or identity verification.",
+      "title": "PDFに署名",
+      "h1": "署名を追加。",
+      "tagline": "手書き、文字入力、画像から選べます。",
+      "description": "署名を手書き・入力・画像で用意し、PDFのプレビュー上にドラッグ。サイズとページを選べます。証明書による電子署名ではありません。",
+      "answer": "「PDFに署名」は、署名の透明なPNG画像を選んだページに配置します。マウス、タッチ、ペンで手書きするか、名前を入力するか、PNGまたはJPGを選んでください。保存前にプレビュー上で画像をドラッグし、サイズを変えられます。追加されるのは署名の画像で、証明書による電子署名や本人確認ではありません。",
       "steps": [
-        "⟦ja⟧ Choose PDFs and draw, type or choose a signature picture.",
-        "⟦ja⟧ Drag it on the preview, resize it and choose pages.",
-        "⟦ja⟧ Save copies with the signature picture."
+        "PDFを選び、署名を手書き・入力するか画像を選びます。",
+        "プレビュー上でドラッグし、サイズを変えてページを選びます。",
+        "署名画像入りのコピーを保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Is this a digital signature?",
-          "a": "⟦ja⟧ This adds a picture of a signature. It is not a certificate based digital signature and does not verify identity."
+          "q": "これは電子署名ですか？",
+          "a": "署名の画像を追加するものです。証明書による電子署名ではなく、本人確認も行いません。"
         },
         {
-          "q": "⟦ja⟧ Is my drawing saved?",
-          "a": "⟦ja⟧ Only if you choose to keep it for this session, in page memory. Reloading the page clears it; it is never saved in browser storage."
+          "q": "手書きした署名は保存されますか？",
+          "a": "このセッション中保持することを選んだ場合のみ、ページのメモリ内に残ります。ページを再読み込みすると消え、ブラウザのストレージに保存されることはありません。"
         },
         {
-          "q": "⟦ja⟧ Which signature pictures work?",
-          "a": "⟦ja⟧ Choose PNG or JPG, up to 10 MB and 40 million pixels. White backgrounds become transparent; large pictures are resized before placement."
+          "q": "どんな署名画像が使えますか？",
+          "a": "PNGかJPGで、10 MB・40メガピクセルまでです。白い背景は透明になり、大きな画像は配置前に縮小されます。"
         }
       ]
     },
     "remove-pdf-metadata": {
-      "title": "⟦ja⟧ Clean PDF details",
-      "h1": "⟦ja⟧ Clean your PDF details.",
-      "tagline": "⟦ja⟧ Remove hidden details. Keep the pages.",
-      "description": "⟦ja⟧ Remove PDF Info fields, XMP metadata, document scripts, embedded attachments and page thumbnails. Optionally remove comments and see a list of what was removed.",
-      "answer": "⟦ja⟧ Clean PDF details removes the Info dictionary, XMP metadata, document JavaScript, embedded attachments and page thumbnails on this device. A result list names the categories found and removed without showing their values. Optionally remove page annotations with Remove comments. Text and images on the pages remain; this is not redaction or a complete sensitive data audit.",
+      "title": "PDFのメタデータを削除",
+      "h1": "PDFの情報を削除。",
+      "tagline": "隠れた情報を削除。ページはそのまま。",
+      "description": "PDFの文書情報、XMPメタデータ、スクリプト、埋め込み添付ファイル、サムネイルを削除。コメントの削除と削除内容の一覧表示もできます。",
+      "answer": "「PDFの情報を削除」は、この端末上でInfo辞書、XMPメタデータ、文書のJavaScript、埋め込み添付ファイル、ページのサムネイルを削除します。結果の一覧には、見つかって削除された項目の種類を、値を表示せずに示します。「コメントを削除」を選ぶとページの注釈も削除できます。ページ上の文字と画像は残ります。墨消しや、機密情報の完全な点検ではありません。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to clean.",
-        "⟦ja⟧ Choose whether to remove comments too.",
-        "⟦ja⟧ Clean the files, review the removal list and download copies."
+        "情報を削除するPDFを選びます。",
+        "コメントも削除するかを選びます。",
+        "削除を実行し、削除一覧を確認してコピーをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Which details are removed?",
-          "a": "⟦ja⟧ Info fields, XMP, document scripts, embedded attachments and page thumbnails are removed. The result lists what was found."
+          "q": "どの情報が削除されますか？",
+          "a": "文書情報（Info）、XMP、文書のスクリプト、埋め込み添付ファイル、ページのサムネイルを削除します。見つかったものは結果に一覧表示されます。"
         },
         {
-          "q": "⟦ja⟧ Does this hide text on the pages?",
-          "a": "⟦ja⟧ No. Page text and pictures remain, including any personal details visible there."
+          "q": "ページ上の文字も隠せますか？",
+          "a": "隠せません。ページ上の文字と画像は残り、そこに見えている個人情報もそのままです。"
         },
         {
-          "q": "⟦ja⟧ What does Remove comments cover?",
-          "a": "⟦ja⟧ It removes all page annotations, including links and form widgets. Leave it off to keep annotations other than embedded file attachments."
+          "q": "「コメントを削除」では何が消えますか？",
+          "a": "リンクやフォーム部品を含む、すべてのページ注釈を削除します。オフのままにすると、埋め込み添付ファイル以外の注釈は残ります。"
         }
       ]
     },
     "compress-pdf": {
-      "title": "⟦ja⟧ Compress PDF",
-      "h1": "⟦ja⟧ Make your PDF smaller.",
-      "tagline": "⟦ja⟧ Keep text sharp. Trim eligible pictures.",
-      "description": "⟦ja⟧ Compress eligible RGB and grayscale JPEG pictures while keeping text and vectors untouched. Compare actual sizes, with the original offered whenever saving makes no reduction.",
-      "answer": "⟦ja⟧ Compress PDF keeps text and vectors untouched while downscaling eligible embedded RGB and grayscale JPEG images above the chosen pixel density. Light, Balanced and Strong set density and JPEG quality. Only smaller image streams replace originals; the PDF uses object streams. Masked, CMYK, indexed, inline and other image codecs are skipped. Results show actual sizes without promising savings.",
+      "title": "PDF圧縮",
+      "h1": "PDFのサイズを小さく。",
+      "tagline": "文字はくっきり、対象の画像を軽く。",
+      "description": "対象のRGB・グレースケールJPEG画像を圧縮し、文字とベクターはそのまま。実際のサイズを比べ、小さくならなければ元のファイルを返します。",
+      "answer": "「PDF圧縮」は、文字とベクターに手を加えず、埋め込まれたRGB・グレースケールのJPEG画像のうち、選んだ画素密度を超える対象画像を縮小します。「軽め」「標準」「強め」で画素密度とJPEG画質が決まります。元より小さくなった画像ストリームだけを置き換え、PDFはオブジェクトストリームを使って保存します。マスク付き、CMYK、インデックスカラー、インライン画像、その他の形式の画像は対象外です。結果には実際のサイズを表示し、削減を約束するものではありません。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to compress.",
-        "⟦ja⟧ Choose Light, Balanced or Strong.",
-        "⟦ja⟧ Compare actual sizes and download the smaller copy or original."
+        "圧縮するPDFを選びます。",
+        "「軽め」「標準」「強め」から選びます。",
+        "実際のサイズを比べ、小さくしたコピーか元のファイルをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ What do the levels change?",
-          "a": "⟦ja⟧ Light targets 200 pixels per inch at JPEG quality 0.85; Balanced targets 144 at 0.72. Strong targets 96 at 0.55."
+          "q": "レベルによって何が変わりますか？",
+          "a": "「軽め」は200ピクセル/インチ・JPEG画質0.85、「標準」は144・0.72が目標です。「強め」は96・0.55が目標です。"
         },
         {
-          "q": "⟦ja⟧ Which pictures are skipped?",
-          "a": "⟦ja⟧ CMYK, masked, indexed, custom colour profiles and non-JPEG codecs are skipped. Pages with inline images keep all their image streams."
+          "q": "どの画像が対象外ですか？",
+          "a": "CMYK、マスク付き、インデックスカラー、独自のカラープロファイル、JPEG以外の形式は対象外です。インライン画像のあるページは、そのページの画像ストリームをすべてそのまま残します。"
         },
         {
-          "q": "⟦ja⟧ What if the result is not smaller?",
-          "a": "⟦ja⟧ The result says nothing got smaller and offers the original. Text and vector content are never rasterised."
+          "q": "小さくならなかった場合は？",
+          "a": "小さくならなかったことを表示し、元のファイルを用意します。文字とベクターの内容がラスター化されることはありません。"
         }
       ]
     },
     "merge-pdf-images": {
-      "title": "⟦ja⟧ Merge PDFs and images",
-      "h1": "⟦ja⟧ Merge PDFs and images.",
-      "tagline": "⟦ja⟧ Put documents and pictures in one PDF.",
-      "description": "⟦ja⟧ Combine PDFs, JPG, PNG, WebP, AVIF and GIF images into one PDF in your chosen order. Set page size and margins for pictures; PDF pages keep their original geometry.",
-      "answer": "⟦ja⟧ Merge PDFs and images combines documents and pictures into one PDF on this device. PDF pages keep their content, sizes and rotations; JPG and PNG pictures are embedded directly. Other supported images use the browser codec. Reorder files and choose picture page size and margins. Locked PDFs and HEIC images are not supported.",
+      "title": "PDFと画像を結合",
+      "h1": "PDFと画像を結合。",
+      "tagline": "文書と画像をひとつのPDFに。",
+      "description": "PDFとJPG・PNG・WebP・AVIF・GIF画像を好きな順でひとつのPDFに。画像のページサイズと余白を設定でき、PDFのページは元の寸法のままです。",
+      "answer": "「PDFと画像を結合」は、文書と画像をこの端末上でひとつのPDFにまとめます。PDFのページは内容、サイズ、回転を保ち、JPGとPNGの画像はそのまま埋め込まれます。その他の対応画像はブラウザのコーデックを使います。ファイルを並べ替え、画像のページサイズと余白を選べます。ロックされたPDFとHEIC画像には対応していません。",
       "steps": [
-        "⟦ja⟧ Choose PDFs and supported images together.",
-        "⟦ja⟧ Put files in order; choose page size and margins for pictures.",
-        "⟦ja⟧ Merge the files, then download one PDF."
+        "PDFと対応する画像を一緒に選びます。",
+        "ファイルを並べ、画像のページサイズと余白を選びます。",
+        "結合して、ひとつのPDFをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Do picture settings resize PDF pages?",
-          "a": "⟦ja⟧ No. Page size and margins apply to pictures; existing PDF pages keep their geometry."
+          "q": "画像の設定でPDFのページサイズも変わりますか？",
+          "a": "変わりません。ページサイズと余白は画像に適用され、既存のPDFページは元の寸法を保ちます。"
         },
         {
-          "q": "⟦ja⟧ Are JPG and PNG pictures re-encoded?",
-          "a": "⟦ja⟧ JPG and PNG pictures are embedded directly. WebP, AVIF and GIF use the browser codec; animated images contribute one still frame."
+          "q": "JPGやPNGは再圧縮されますか？",
+          "a": "JPGとPNGの画像はそのまま埋め込まれます。WebP、AVIF、GIFはブラウザのコーデックを使い、アニメーション画像は静止したひとコマになります。"
         },
         {
-          "q": "⟦ja⟧ What order will the pages use?",
-          "a": "⟦ja⟧ Files follow the listed order. All pages from each PDF stay together; each picture adds one page."
+          "q": "ページはどの順番になりますか？",
+          "a": "ファイルは一覧の順に並びます。各PDFのページはまとまったままで、画像はそれぞれひとつのページになります。"
         },
         {
-          "q": "⟦ja⟧ How many files can I merge?",
-          "a": "⟦ja⟧ Choose 2 to 50 files, up to 200 MB each and 2000 pages total. Available browser memory may limit large jobs sooner."
+          "q": "何ファイルまで結合できますか？",
+          "a": "2〜50ファイル、各200 MBまで、合計2000ページまで選べます。大きな処理では、ブラウザで使えるメモリによってそれより早く限界に達することがあります。"
         }
       ]
     },
     "merge-pdf": {
-      "title": "⟦ja⟧ Merge PDFs",
-      "h1": "⟦ja⟧ Merge PDFs.",
-      "tagline": "⟦ja⟧ Put your PDFs in order.",
-      "description": "⟦ja⟧ Combine PDFs into one file on your device. Reorder files before merging; page sizes, rotations and selectable text stay with their pages.",
-      "answer": "⟦ja⟧ Merge PDFs joins the pages of your chosen PDFs into one document on this device. Drag files into order or use the movement buttons before merging. Each page keeps its original size, rotation and selectable text. Use Unlock first for locked PDFs before merging them.",
+      "title": "PDF結合",
+      "h1": "PDFを結合。",
+      "tagline": "PDFを好きな順番に。",
+      "description": "複数のPDFを端末上でひとつに結合。結合前にファイルを並べ替えられ、ページサイズ・回転・選択できるテキストはそのまま残ります。",
+      "answer": "「PDF結合」は、選んだPDFのページをこの端末上でひとつの文書にまとめます。結合する前に、ファイルをドラッグするか移動ボタンで並べ替えてください。各ページは元のサイズ、回転、選択できるテキストを保ちます。ロックされたPDFは、結合する前に「パスワード解除」を使ってください。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to join.",
-        "⟦ja⟧ Put the files in order, then merge.",
-        "⟦ja⟧ Download one PDF with all their pages."
+        "結合するPDFを選びます。",
+        "ファイルを並べてから結合します。",
+        "すべてのページを含むひとつのPDFをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Which order will the pages use?",
-          "a": "⟦ja⟧ Files follow the order shown in the workspace. Pages within each file keep their original order."
+          "q": "ページはどの順番になりますか？",
+          "a": "ファイルは作業画面に表示された順に並びます。各ファイル内のページは元の順番のままです。"
         },
         {
-          "q": "⟦ja⟧ Will the text stay selectable?",
-          "a": "⟦ja⟧ Merging copies the PDF pages without making pictures. Existing text stays with its page."
+          "q": "結合してもテキストは選択できますか？",
+          "a": "結合ではPDFのページを画像化せずにコピーします。既存のテキストはそのページに残ります。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "split-pdf": {
-      "title": "⟦ja⟧ Split PDF",
-      "h1": "⟦ja⟧ Split PDF.",
-      "tagline": "⟦ja⟧ Choose the pages. Save the pieces.",
-      "description": "⟦ja⟧ Split a PDF by page ranges or every N pages. Download one PDF or a ZIP of separate pieces, with the original page sizes.",
-      "answer": "⟦ja⟧ Split PDF saves pieces of one PDF on this device. Enter comma separated page ranges to make one file per range, or split after each chosen number of pages. Several pieces arrive in a ZIP. The pages retain their sizes, rotation flags and existing text layers.",
+      "title": "PDF分割",
+      "h1": "PDFを分割。",
+      "tagline": "ページを選んで、分けて保存。",
+      "description": "PDFをページ範囲ごと、またはNページごとに分割。PDFひとつか、分けたファイルのZIPでダウンロードでき、元のページサイズを保ちます。",
+      "answer": "「PDF分割」は、ひとつのPDFを分けてこの端末上に保存します。カンマ区切りのページ範囲を入力すると範囲ごとにファイルができ、指定したページ数ごとに分割することもできます。複数のファイルはZIPにまとめて届きます。ページはサイズ、回転の設定、既存のテキストレイヤーを保ちます。",
       "steps": [
-        "⟦ja⟧ Choose one PDF to split.",
-        "⟦ja⟧ Enter page ranges or choose pages per file.",
-        "⟦ja⟧ Download the PDF or ZIP of pieces."
+        "分割するPDFをひとつ選びます。",
+        "ページ範囲を入力するか、ファイルあたりのページ数を選びます。",
+        "PDF、または分けたファイルのZIPをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ How do ranges work?",
-          "a": "⟦ja⟧ Each comma separated range becomes a separate PDF. An open range such as 10- continues to the final page."
+          "q": "範囲はどう指定しますか？",
+          "a": "カンマで区切った範囲ごとに別々のPDFになります。「10-」のように終わりを省くと、最後のページまで続きます。"
         },
         {
-          "q": "⟦ja⟧ What happens to overlapping ranges?",
-          "a": "⟦ja⟧ Overlapping, reversed and out of range page numbers are rejected. Change the ranges before splitting."
+          "q": "範囲が重なるとどうなりますか？",
+          "a": "重なり、逆順、範囲外のページ番号は受け付けません。範囲を直してから分割してください。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "organize-pdf": {
-      "title": "⟦ja⟧ Organise PDF",
-      "h1": "⟦ja⟧ Organise PDF.",
-      "tagline": "⟦ja⟧ Put every page in place.",
-      "description": "⟦ja⟧ Reorder, rotate, delete or duplicate PDF pages. Lazy page previews help you choose; saving keeps the original vector page contents and text.",
-      "answer": "⟦ja⟧ Organise PDF lets you arrange the pages of one PDF on this device. Use page previews to reorder, rotate, duplicate or remove pages before saving a copy. Only the previews are rendered as pictures. The saved PDF keeps the source page contents, sizes and existing selectable text.",
+      "title": "PDFのページ整理",
+      "h1": "PDFのページを整理。",
+      "tagline": "すべてのページを、あるべき位置に。",
+      "description": "PDFのページを並べ替え・回転・削除・複製。必要に応じて読み込むプレビューで選べ、保存時は元のベクター内容とテキストを保ちます。",
+      "answer": "「PDFのページ整理」では、ひとつのPDFのページをこの端末上で並べ替えられます。ページのプレビューを見ながら並べ替え、回転、複製、削除をしてからコピーを保存します。画像として描画されるのはプレビューだけです。保存したPDFは、元のページの内容、サイズ、既存の選択できるテキストを保ちます。",
       "steps": [
-        "⟦ja⟧ Choose a PDF and open its page previews.",
-        "⟦ja⟧ Move, rotate, duplicate or remove pages.",
-        "⟦ja⟧ Save the arrangement as a new PDF."
+        "PDFを選び、ページのプレビューを開きます。",
+        "ページを移動、回転、複製、削除します。",
+        "並べ替えた内容を新しいPDFとして保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Can I move pages with a keyboard?",
-          "a": "⟦ja⟧ Use Move before and Move after on each page. Alt with Left or Right also moves the focused page."
+          "q": "キーボードでページを移動できますか？",
+          "a": "各ページの「前へ移動」「後ろへ移動」を使ってください。Altキーと左右の矢印キーでも、選択中のページを移動できます。"
         },
         {
-          "q": "⟦ja⟧ Does removing a page change my original?",
-          "a": "⟦ja⟧ Edits are saved into a new PDF. Your original file is kept."
+          "q": "ページを削除すると元のファイルも変わりますか？",
+          "a": "編集内容は新しいPDFに保存されます。元のファイルはそのまま残ります。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "rotate-pdf": {
-      "title": "⟦ja⟧ Rotate PDF",
-      "h1": "⟦ja⟧ Rotate PDF.",
-      "tagline": "⟦ja⟧ Turn your pages the right way.",
-      "description": "⟦ja⟧ Rotate selected PDF pages in quarter turns and save a copy. Existing rotation flags and mixed page sizes are preserved while applying your changes.",
-      "answer": "⟦ja⟧ Rotate PDF turns individual pages in quarter turns before saving a new PDF on this device. Each turn is added to the page’s existing rotation. Page dimensions and contents are copied without rendering them into pictures. Review the previews, then save the pages with their text still selectable.",
+      "title": "PDFを回転",
+      "h1": "PDFを回転。",
+      "tagline": "ページを正しい向きに。",
+      "description": "選んだPDFのページを直角単位で回転し、コピーを保存。既存の回転設定やサイズの異なるページも保ったまま変更を反映します。",
+      "answer": "「PDFを回転」は、ページごとに直角単位で回転させ、この端末上で新しいPDFとして保存します。回転はそのページの既存の回転に加算されます。ページの寸法と内容は画像化せずにコピーされます。プレビューを確認してから、テキストを選択できる状態のままページを保存してください。",
       "steps": [
-        "⟦ja⟧ Choose the PDF with turned pages.",
-        "⟦ja⟧ Rotate each page until it faces the right way.",
-        "⟦ja⟧ Save a copy with those rotations."
+        "向きがずれたページのあるPDFを選びます。",
+        "各ページを正しい向きになるまで回転します。",
+        "回転を反映したコピーを保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ How much does each turn rotate?",
-          "a": "⟦ja⟧ Rotate page adds a quarter turn clockwise. Use it again to turn the page further."
+          "q": "回転ボタンを押すとどれだけ回りますか？",
+          "a": "「ページを回転」で時計回りに直角（四分の一回転）回ります。さらに回すにはもう一度押してください。"
         },
         {
-          "q": "⟦ja⟧ Will the page size change?",
-          "a": "⟦ja⟧ Rotating changes its rotation flag. Its page dimensions and contents stay with the page."
+          "q": "ページのサイズは変わりますか？",
+          "a": "回転で変わるのは回転の設定です。ページの寸法と内容はそのページに残ります。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "delete-pdf-pages": {
-      "title": "⟦ja⟧ Delete PDF pages",
-      "h1": "⟦ja⟧ Delete PDF pages.",
-      "tagline": "⟦ja⟧ Remove the pages you don’t need.",
-      "description": "⟦ja⟧ Remove pages from a PDF using page previews. Review the remaining pages before saving a copy, keeping text selectable and page sizes unchanged.",
-      "answer": "⟦ja⟧ Delete PDF pages removes the pages you choose from one PDF on this device. Review the page previews and remove unwanted pages before saving a copy. The remaining pages retain their original sizes, rotations and selectable text. At least one page must remain in the saved document.",
+      "title": "PDFのページ削除",
+      "h1": "PDFのページを削除。",
+      "tagline": "不要なページを取り除きます。",
+      "description": "ページのプレビューを見ながらPDFのページを削除。残ったページを確認してコピーを保存でき、テキストは選択可能、ページサイズも変わりません。",
+      "answer": "「PDFのページ削除」は、選んだページをひとつのPDFからこの端末上で削除します。ページのプレビューを確認し、不要なページを削除してからコピーを保存してください。残ったページは元のサイズ、回転、選択できるテキストを保ちます。保存する文書には、ページを最低ひとつ残す必要があります。",
       "steps": [
-        "⟦ja⟧ Open the PDF and find the unwanted pages.",
-        "⟦ja⟧ Remove them and check what remains.",
-        "⟦ja⟧ Save the remaining pages into a new PDF."
+        "PDFを開き、不要なページを探します。",
+        "削除して、残ったページを確認します。",
+        "残ったページを新しいPDFとして保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Can I remove every page?",
-          "a": "⟦ja⟧ A saved PDF must keep at least one page. Start over to discard an empty arrangement."
+          "q": "すべてのページを削除できますか？",
+          "a": "保存するPDFにはページを最低ひとつ残す必要があります。空になった並びは「最初からやり直す」で破棄してください。"
         },
         {
-          "q": "⟦ja⟧ Can I check which pages remain?",
-          "a": "⟦ja⟧ The workspace shows the remaining page previews and removal count. Review these before saving."
+          "q": "残るページを確認できますか？",
+          "a": "作業画面に、残ったページのプレビューと削除した数が表示されます。保存する前に確認してください。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "extract-pdf-pages": {
-      "title": "⟦ja⟧ Extract PDF pages",
-      "h1": "⟦ja⟧ Extract PDF pages.",
-      "tagline": "⟦ja⟧ Keep the pages you need.",
-      "description": "⟦ja⟧ Extract selected PDF page ranges into one PDF. Enter ranges such as 1-3, 7, 10- and keep those pages in the order you choose.",
-      "answer": "⟦ja⟧ Extract PDF pages copies selected ranges from one PDF into a new document on this device. Enter the ranges in the order you want them to appear. All selected ranges are combined into one PDF. Each copied page retains its original size, rotation flag and existing selectable text.",
+      "title": "PDFのページ抽出",
+      "h1": "PDFのページを抽出。",
+      "tagline": "必要なページだけを残します。",
+      "description": "PDFの選んだページ範囲をひとつのPDFに抽出。「1-3, 7, 10-」のように範囲を入力し、指定した順番でページを残せます。",
+      "answer": "「PDFのページ抽出」は、ひとつのPDFから選んだ範囲をこの端末上で新しい文書にコピーします。並べたい順番に範囲を入力してください。選んだ範囲はすべてひとつのPDFにまとめられます。コピーした各ページは、元のサイズ、回転の設定、既存の選択できるテキストを保ちます。",
       "steps": [
-        "⟦ja⟧ Open the PDF containing the pages you need.",
-        "⟦ja⟧ Enter the ranges to keep, in your chosen order.",
-        "⟦ja⟧ Extract and download one PDF."
+        "必要なページを含むPDFを開きます。",
+        "残す範囲を、好きな順番で入力します。",
+        "抽出して、ひとつのPDFをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Do separate ranges become separate files?",
-          "a": "⟦ja⟧ Extract combines your selected ranges into one PDF. Use Split PDF to make separate pieces instead."
+          "q": "範囲ごとに別のファイルになりますか？",
+          "a": "抽出では、選んだ範囲をひとつのPDFにまとめます。別々のファイルにするには「PDF分割」を使ってください。"
         },
         {
-          "q": "⟦ja⟧ Can I change the order with ranges?",
-          "a": "⟦ja⟧ Ranges follow the order you enter. Repeated or overlapping page numbers are rejected."
+          "q": "範囲の指定でページの順番を変えられますか？",
+          "a": "範囲は入力した順に並びます。重複や重なりのあるページ番号は受け付けません。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "pdf-to-jpg": {
-      "title": "⟦ja⟧ PDF to JPG",
-      "h1": "⟦ja⟧ PDF to JPG.",
-      "tagline": "⟦ja⟧ Get a JPG for each page.",
-      "description": "⟦ja⟧ Render PDF pages as JPG images on your device. Choose a scale before creating a ZIP; JPG fills transparent areas with white.",
-      "answer": "⟦ja⟧ PDF to JPG renders each page of your PDFs into a JPEG image on this device. Choose a scale before making the images. Page rotation is included, and the background is white. JPEG can lose detail and cannot retain selectable text. Images arrive together in a ZIP with separate page names.",
+      "title": "PDFをJPGに変換",
+      "h1": "PDFをJPGに。",
+      "tagline": "ページごとにJPGを作成。",
+      "description": "PDFのページを端末上でJPG画像に変換。ZIPを作る前に倍率を選べます。JPGでは透明な部分が白で塗りつぶされます。",
+      "answer": "「PDFをJPGに変換」は、PDFの各ページをこの端末上でJPEG画像に描画します。画像を作る前に倍率を選んでください。ページの回転は反映され、背景は白になります。JPEGは細部が失われることがあり、選択できるテキストは残せません。画像はページごとに別の名前で、ZIPにまとめて届きます。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to turn into JPGs.",
-        "⟦ja⟧ Choose an image scale and make the images.",
-        "⟦ja⟧ Download the ZIP and open its page images."
+        "JPGにするPDFを選びます。",
+        "画像の倍率を選んで、画像を作成します。",
+        "ZIPをダウンロードして、ページ画像を開きます。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Will JPG keep selectable text?",
-          "a": "⟦ja⟧ JPG is a picture of the page. Keep the PDF if you need selectable text."
+          "q": "JPGでもテキストを選択できますか？",
+          "a": "JPGはページの画像です。選択できるテキストが必要な場合は、PDFを残しておいてください。"
         },
         {
-          "q": "⟦ja⟧ How are the pictures named?",
-          "a": "⟦ja⟧ Each name includes the file’s position and page number. This keeps page names separate across multiple PDFs."
+          "q": "画像のファイル名はどうなりますか？",
+          "a": "名前にはファイルの順番とページ番号が入ります。複数のPDFを変換してもページの名前が重なりません。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "pdf-to-png": {
-      "title": "⟦ja⟧ PDF to PNG",
-      "h1": "⟦ja⟧ PDF to PNG.",
-      "tagline": "⟦ja⟧ Get a PNG for each page.",
-      "description": "⟦ja⟧ Save each PDF page as a PNG image in a ZIP. Choose the rendering scale; pages are rendered one at a time on your device.",
-      "answer": "⟦ja⟧ PDF to PNG renders your PDF pages into PNG images on this device. Choose the rendering scale before making the images. Each picture includes the page’s rotation and uses a white background. Pages are processed individually, and the encoded images arrive together in a ZIP. Selectable text remains in the original PDF.",
+      "title": "PDFをPNGに変換",
+      "h1": "PDFをPNGに。",
+      "tagline": "ページごとにPNGを作成。",
+      "description": "PDFの各ページをPNG画像にしてZIPで保存。描画の倍率を選べ、ページは端末上で順番に描画します。",
+      "answer": "「PDFをPNGに変換」は、PDFのページをこの端末上でPNG画像に描画します。画像を作る前に描画の倍率を選んでください。各画像にはページの回転が反映され、背景は白になります。ページは個別に処理され、できた画像はZIPにまとめて届きます。選択できるテキストは元のPDFに残ります。",
       "steps": [
-        "⟦ja⟧ Choose the PDFs to turn into PNGs.",
-        "⟦ja⟧ Choose a scale for the page images.",
-        "⟦ja⟧ Download the ZIP containing the PNG pages."
+        "PNGにするPDFを選びます。",
+        "ページ画像の倍率を選びます。",
+        "PNG画像が入ったZIPをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Does the scale change the PDF?",
-          "a": "⟦ja⟧ Scale changes the dimensions of the rendered images. The original PDF is kept."
+          "q": "倍率を変えるとPDFも変わりますか？",
+          "a": "倍率で変わるのは、描画する画像の寸法です。元のPDFはそのまま残ります。"
         },
         {
-          "q": "⟦ja⟧ Why might a page exceed the image limit?",
-          "a": "⟦ja⟧ Larger pages and scales use more pixels. Choose a smaller scale when the limit is reached."
+          "q": "ページが画像の上限を超えるのはなぜですか？",
+          "a": "ページや倍率が大きいほど、多くのピクセルを使います。上限に達したら倍率を小さくしてください。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "jpg-to-pdf": {
-      "title": "⟦ja⟧ JPG to PDF",
-      "h1": "⟦ja⟧ JPG to PDF.",
-      "tagline": "⟦ja⟧ Put your photos into one PDF.",
-      "description": "⟦ja⟧ Combine JPG photos into a PDF in your chosen order. Use each image’s size or choose A4 or Letter paper with margins.",
-      "answer": "⟦ja⟧ JPG to PDF places your photos into one PDF on this device. Arrange the images before saving, with one image on each page. Fit to image uses each picture’s dimensions; A4 and Letter fit it onto paper. Margins leave space around the image, and proportions are kept while fitting.",
+      "title": "JPGをPDFに変換",
+      "h1": "JPGをPDFに。",
+      "tagline": "写真をひとつのPDFにまとめます。",
+      "description": "JPG写真を好きな順にひとつのPDFへ。画像ごとのサイズを使うか、A4またはLetterの用紙と余白を選べます。",
+      "answer": "「JPGをPDFに変換」は、写真をこの端末上でひとつのPDFにまとめます。保存前に画像を並べ替えられ、各ページに画像がひとつずつ入ります。「画像に合わせる」は各画像の寸法を使い、A4とLetterは用紙に収まるように配置します。余白は画像の周りに空きを作り、収める際も縦横比は保たれます。",
       "steps": [
-        "⟦ja⟧ Choose the JPG photos to bring together.",
-        "⟦ja⟧ Put them in order and choose a page size.",
-        "⟦ja⟧ Make and download one PDF."
+        "まとめるJPG写真を選びます。",
+        "順番を決めて、ページサイズを選びます。",
+        "PDFを作成して、ダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Will each photo get its own page?",
-          "a": "⟦ja⟧ Each image becomes a separate page in the displayed order. Use the movement buttons or drag files to rearrange them."
+          "q": "写真はそれぞれ別のページになりますか？",
+          "a": "各画像は、表示された順に別々のページになります。移動ボタンかドラッグで並べ替えられます。"
         },
         {
-          "q": "⟦ja⟧ What do the paper sizes do?",
-          "a": "⟦ja⟧ A4 and Letter centre each image within the selected margins. Fit to image uses the picture’s dimensions plus margins."
+          "q": "用紙サイズを選ぶとどうなりますか？",
+          "a": "A4とLetterでは、各画像を指定した余白の内側で中央に配置します。「画像に合わせる」は、画像の寸法に余白を加えたサイズになります。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "png-to-pdf": {
-      "title": "⟦ja⟧ PNG to PDF",
-      "h1": "⟦ja⟧ PNG to PDF.",
-      "tagline": "⟦ja⟧ Put your pictures into one PDF.",
-      "description": "⟦ja⟧ Create a PDF from PNG images on your device. Reorder pictures, choose paper size and margins, and keep PNG transparency in the resulting pages.",
-      "answer": "⟦ja⟧ PNG to PDF puts your pictures into one PDF on this device, with one image per page. Rearrange the images and choose fit to image, A4 or Letter before saving. PNG transparency is retained in the PDF image. Margins add space around the picture, and fitting keeps its proportions.",
+      "title": "PNGをPDFに変換",
+      "h1": "PNGをPDFに。",
+      "tagline": "画像をひとつのPDFにまとめます。",
+      "description": "PNG画像から端末上でPDFを作成。画像の並べ替えや用紙サイズ・余白の選択ができ、PNGの透明部分もそのまま保ちます。",
+      "answer": "「PNGをPDFに変換」は、画像をこの端末上でひとつのPDFにまとめ、各ページに画像をひとつずつ入れます。保存前に画像を並べ替え、「画像に合わせる」、A4、Letterから選んでください。PNGの透明部分は、PDF内の画像でも保たれます。余白は画像の周りに空きを作り、収める際も縦横比は保たれます。",
       "steps": [
-        "⟦ja⟧ Choose the PNG pictures for your PDF.",
-        "⟦ja⟧ Arrange them, then choose paper and margins.",
-        "⟦ja⟧ Make the PDF and download a copy."
+        "PDFにするPNG画像を選びます。",
+        "並べ替えて、用紙と余白を選びます。",
+        "PDFを作成して、コピーをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Can PNG transparency stay in the PDF?",
-          "a": "⟦ja⟧ PNG images keep their transparency when embedded. A PDF viewer may show a white page behind them."
+          "q": "PNGの透明部分はPDFでも残りますか？",
+          "a": "PNG画像は透明部分を保ったまま埋め込まれます。PDF閲覧ソフトによっては、背後に白いページが表示されます。"
         },
         {
-          "q": "⟦ja⟧ Can I mix image sizes?",
-          "a": "⟦ja⟧ Fit to image gives each picture its own page dimensions. A4 or Letter uses the same paper size throughout."
+          "q": "サイズの違う画像を混ぜられますか？",
+          "a": "「画像に合わせる」なら、画像ごとにページの寸法が決まります。A4やLetterでは、全ページが同じ用紙サイズになります。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "pdf-to-text": {
-      "title": "⟦ja⟧ PDF to text",
-      "h1": "⟦ja⟧ PDF to text.",
-      "tagline": "⟦ja⟧ Get the words from your PDF.",
-      "description": "⟦ja⟧ Extract an existing PDF text layer into a text file with page markers. Scanned text and OCR are not supported. Choose one file or several; get separate results and a ZIP.",
-      "answer": "⟦ja⟧ PDF to text reads existing text layers on this device, one PDF at a time. Each result contains page markers and page breaks; reading order may need review. Choose several files for separate downloads and one ZIP. Failed files do not stop the others. Scanned text and OCR are not supported.",
+      "title": "PDFをテキストに変換",
+      "h1": "PDFをテキストに。",
+      "tagline": "PDFから文字を取り出します。",
+      "description": "PDFの既存のテキストレイヤーを、ページ区切り付きのテキストファイルに抽出。スキャンやOCRは非対応。複数ファイルは個別の結果とZIPで。",
+      "answer": "「PDFをテキストに変換」は、この端末上でPDFの既存のテキストレイヤーを、PDFひとつずつ読み取ります。各結果にはページを示す区切り行と改ページが入り、読む順番は確認が必要な場合があります。複数のファイルを選ぶと、個別のダウンロードとひとつのZIPができます。読み取れないファイルがあっても、他のファイルは止まりません。スキャンした文字やOCRには対応していません。",
       "steps": [
-        "⟦ja⟧ Choose a PDF with an existing text layer.",
-        "⟦ja⟧ Get the text and download the text file.",
-        "⟦ja⟧ Check its reading order against the original pages."
+        "既存のテキストレイヤーがあるPDFを選びます。",
+        "テキストを抽出して、テキストファイルをダウンロードします。",
+        "読む順番を元のページと見比べて確認します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Can I choose several files?",
-          "a": "⟦ja⟧ Each file is processed separately in order. Download individual results or one ZIP."
+          "q": "複数のファイルを選べますか？",
+          "a": "各ファイルは順番に個別に処理されます。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         },
         {
-          "q": "⟦ja⟧ What if one file cannot be read?",
-          "a": "⟦ja⟧ That file gets its own error. The other files continue."
+          "q": "読み取れないファイルがあった場合は？",
+          "a": "そのファイルだけにエラーが表示されます。他のファイルの処理は続きます。"
         },
         {
-          "q": "⟦ja⟧ What words can I get?",
-          "a": "⟦ja⟧ An existing text layer can be extracted. Scanned text and OCR are not supported."
+          "q": "どんな文字を取り出せますか？",
+          "a": "既存のテキストレイヤーを抽出できます。スキャンした文字やOCRには対応していません。"
         },
         {
-          "q": "⟦ja⟧ Will columns stay in the same layout?",
-          "a": "⟦ja⟧ Text is saved as plain text with page breaks. Check the reading order against the original PDF."
+          "q": "段組みのレイアウトは保たれますか？",
+          "a": "テキストは改ページ付きのプレーンテキストとして保存されます。読む順番を元のPDFと見比べて確認してください。"
         },
         {
-          "q": "⟦ja⟧ What are the limits?",
-          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+          "q": "ファイルサイズやページ数に上限はありますか？",
+          "a": "各ファイル200 MBまで、合計2000ページまでです。ブラウザのメモリが先に足りなくなることもあります。"
         },
         {
-          "q": "⟦ja⟧ Can I work offline?",
-          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+          "q": "オフラインでも使えますか？",
+          "a": "ツールの準備ができたら、処理に通信は不要です。ページは開いたままにしてください。"
         }
       ]
     },
     "pdf-to-markdown": {
-      "title": "⟦ja⟧ PDF to Markdown",
-      "h1": "⟦ja⟧ PDF to Markdown.",
-      "tagline": "⟦ja⟧ Headings, lists and tables from your PDF.",
-      "description": "⟦ja⟧ Convert the text of a PDF to Markdown on your device. Headings are found from type size, lists from their markers and tables from aligned columns. Pictures are left out. Scanned pages are not supported.",
-      "answer": "⟦ja⟧ PDF to Markdown reads the text layer of a PDF on this device, without uploading it, and rebuilds structure from layout. Larger type becomes headings, bullets and numbers become lists, and aligned columns become tables. Repeating page headers and page numbers are dropped. Scanned PDFs are not supported. Several files give separate results and one ZIP.",
+      "title": "PDFをMarkdownに変換",
+      "h1": "PDFをMarkdownに。",
+      "tagline": "PDFから見出し、箇条書き、表を。",
+      "description": "PDFのテキストを端末上でMarkdownに変換。見出しは文字サイズ、箇条書きは記号、表は揃った列から判断。画像は含まず、スキャンは非対応。",
+      "answer": "「PDFをMarkdownに変換」は、PDFのテキストレイヤーをアップロードせずにこの端末上で読み取り、レイアウトから構造を組み立て直します。大きな文字は見出しに、箇条書きの記号や番号はリストに、揃った列は表になります。繰り返し出てくるページのヘッダーとページ番号は省きます。スキャンしたPDFには対応していません。複数のファイルは、個別の結果とひとつのZIPになります。",
       "steps": [
-        "⟦ja⟧ Choose PDFs that contain selectable text.",
-        "⟦ja⟧ Wait for the Markdown to be prepared.",
-        "⟦ja⟧ Download the Markdown file."
+        "選択できるテキストを含むPDFを選びます。",
+        "Markdownの準備ができるまで待ちます。",
+        "Markdownファイルをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ How are headings and tables found?",
-          "a": "⟦ja⟧ A PDF stores positioned text, not structure. Larger type becomes a heading, and lines whose columns line up become a table."
+          "q": "見出しや表はどうやって判断していますか？",
+          "a": "PDFが持っているのは配置された文字で、構造ではありません。大きな文字は見出しに、列が揃った行は表になります。"
         },
         {
-          "q": "⟦ja⟧ Why does my result need tidying?",
-          "a": "⟦ja⟧ Layout is inferred, so multi-column pages, complex tables and unusual fonts can come out imperfect. Check the result before relying on it."
+          "q": "結果に手直しが必要になるのはなぜですか？",
+          "a": "レイアウトから推測するため、段組みのページ、複雑な表、特殊なフォントはうまく変換されないことがあります。使う前に結果を確認してください。"
         },
         {
-          "q": "⟦ja⟧ Does it work on scanned PDFs?",
-          "a": "⟦ja⟧ No. Scanned pages are not supported, because this tool reads the text layer only."
+          "q": "スキャンしたPDFでも使えますか？",
+          "a": "使えません。このツールはテキストレイヤーだけを読み取るため、スキャンしたページには対応していません。"
         },
         {
-          "q": "⟦ja⟧ Can I convert several PDFs?",
-          "a": "⟦ja⟧ Each PDF is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+          "q": "複数のPDFを変換できますか？",
+          "a": "各PDFは順番に個別に変換されます。Markdownファイルは、ひとつずつでも、まとめてZIPでもダウンロードできます。"
         }
       ]
     }

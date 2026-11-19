@@ -7,11 +7,13 @@ const countToken=/\{(?:n|rows|columns|bytes|exportedRows|totalRows|done|total|re
 const pluralAfterOne=/\b1 (?:empty )?(?:pages|files|rows|columns|sheets|images|tables|duplicates|bytes|PDFs|PNGs|icons)\b/;
 const singularAfterTwo=/\b2 (?:empty )?(?:page|file|row|column|sheet|image|table|duplicate|byte|PDF|PNG|icon)\b/;
 const catalogs=toolCatalog.flatMap(({manifest})=>(Object.keys(manifest.content) as Locale[]).flatMap(locale=>[
-  {id:`${manifest.id}/${locale}`,content:resolveContent(manifest,locale)},
-  ...manifest.presets.filter(p=>p.content[locale]).map(preset=>({id:`${preset.slug}/${locale}`,content:resolveContent(manifest,locale,preset)})),
+  {id:`${manifest.id}/${locale}`,locale,content:resolveContent(manifest,locale)},
+  ...manifest.presets.filter(p=>p.content[locale]).map(preset=>({id:`${preset.slug}/${locale}`,locale,content:resolveContent(manifest,locale,preset)})),
 ]));
 
-it.each(catalogs)('renders every count template in $id with singular 1 and plural 2',({id,content})=>{
+it.each(catalogs)('renders every count template in $id with singular 1 and plural 2',({id,locale,content})=>{
+  // The word lists below are English; other locales are checked for unfilled counts only (planner, 2026-11-19).
+  const english=locale==='en';
   // Walk the whole content catalog, so a future count outside ui is audited too.
   function visit(value:unknown,path:string[]=[]){
     if(typeof value==='object'&&value!==null){for(const [key,child] of Object.entries(value))visit(child,[...path,key]);return;}
@@ -24,10 +26,10 @@ it.each(catalogs)('renders every count template in $id with singular 1 and plura
       const selectedKey=rawKey.startsWith('status')?n===1?'statusOneRowOneColumn':'status':key;
       const rendered=formatCount(content.ui,selectedKey,n,values);
       expect(rendered,`${id}.${rawKey}(${n})`).not.toMatch(countToken);
-      expect(rendered,`${id}.${rawKey}(${n})`).not.toMatch(pluralAfterOne);
-      expect(rendered,`${id}.${rawKey}(${n})`).not.toMatch(singularAfterTwo);
+      if(english)expect(rendered,`${id}.${rawKey}(${n})`).not.toMatch(pluralAfterOne);
+      if(english)expect(rendered,`${id}.${rawKey}(${n})`).not.toMatch(singularAfterTwo);
       // Plural-sensitive templates must supply an explicit singular catalog entry.
-      if(/\{\w+\} (?:empty )?(?:pages|files|rows|columns|sheets|images|tables|duplicates|bytes|PDFs|PNGs|icons)\b/.test(value)&&!rawKey.startsWith('status'))expect(content.ui[`${key}One`],`${id}.${key}One`).toBeTruthy();
+      if(english&&/\{\w+\} (?:empty )?(?:pages|files|rows|columns|sheets|images|tables|duplicates|bytes|PDFs|PNGs|icons)\b/.test(value)&&!rawKey.startsWith('status'))expect(content.ui[`${key}One`],`${id}.${key}One`).toBeTruthy();
     }
   }
   visit(content);

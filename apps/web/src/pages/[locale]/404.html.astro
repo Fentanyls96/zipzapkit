@@ -1,0 +1,6 @@
+---
+import Page from '../../views/NotFoundPage.astro';
+import { locales } from '../../i18n';
+export function getStaticPaths() { return locales.filter(locale=>locale!=='en').map(locale=>({params:{locale},props:{locale}})); }
+---
+<Page locale={Astro.props.locale} />

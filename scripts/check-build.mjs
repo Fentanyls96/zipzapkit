@@ -1,5 +1,6 @@
 import { readFile, access, readdir } from 'node:fs/promises';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, relative, sep } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { loadEnv } from 'vite';
@@ -22,6 +23,16 @@ const { sizes: mascotSizes } = JSON.parse(await readFile('apps/web/src/brand/mas
 const { partSrcSet } = await tsImport('../apps/web/src/brand/part-media.ts', import.meta.url);
 const { create: createFont } = await import('fontkitten');
 const { legalPages } = await tsImport('../apps/web/src/messages/legal/en.ts', import.meta.url);
+// Pages under dist/<locale>/ are checked against that locale's copy from i18n/<locale>/ (planner, 2026-11-19).
+const pageLocales = ['es', 'ja', 'zh-CN'].filter(locale => existsSync(resolve('dist', locale, 'index.html')));
+const shellCopy = { en: { messages, discovery, legalPages } };
+for (const locale of pageLocales) {
+  const read = name => JSON.parse(readFileSync(`i18n/${locale}/shell/${name}.json`, 'utf8'));
+  shellCopy[locale] = { messages: read('messages'), discovery: read('discovery'), legalPages: read('legal') };
+}
+const pageLocale = path => { const first = relative(resolve('dist'), path).split(sep)[0]; return pageLocales.includes(first) ? first : 'en'; };
+const localeHref = (locale, path) => locale === 'en' ? path : `/${locale}${path}`;
+const spaced = locale => !['ja', 'zh-CN', 'zh-TW', 'ko'].includes(locale);
 for (const [label, copy] of Object.entries({ messages, discovery, legalPages })) assert.deepEqual(voiceProblems(copy, label), []);
 for (const { manifest } of toolCatalog) {
   for (const [locale, content] of Object.entries(manifest.content)) {
@@ -46,13 +57,14 @@ const startupScripts = externalScripts(home);
 assert.equal(startupScripts.length, 1, 'Home must run the shared menu and session cleanup script');
 const legalRoutes = ['terms', 'privacy', 'refund'];
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-function checkFooter(html, label) {
+function checkFooter(html, label, locale = 'en') {
+  const messages = shellCopy[locale].messages;
   const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i)?.[1];
   assert.ok(footer, `Missing footer: ${label}`);
-  assert.ok(footer.includes(`href="/about/"`), `Missing About footer link: ${label}`);
+  assert.ok(footer.includes(`href="${localeHref(locale, '/about/')}"`), `Missing About footer link: ${label}`);
   const footerDom = new JSDOM(footer);
   try { assert.ok(footerDom.window.document.body.textContent.includes(messages.footer), `Missing footer line: ${label}`); } finally { footerDom.window.close(); }
-  for (const route of legalRoutes) assert.ok(footer.includes(`href="/${route}/"`), `Missing ${route} footer link: ${label}`);
+  for (const route of legalRoutes) assert.ok(footer.includes(`href="${localeHref(locale, `/${route}/`)}"`), `Missing ${route} footer link: ${label}`);
   const support = footer.match(/href="mailto:([^"\s]+@[^"\s]+)"[^>]*>([^<]+)<\/a>/);
   assert.ok(support, `Missing support email: ${label}`);
   assert.equal(support[1], support[2], `Support email label differs from destination: ${label}`);
@@ -145,6 +157,7 @@ async function checkDiscovery(directory) {
     if (entry.isDirectory()) { await checkDiscovery(path); continue; }
     if (!entry.name.endsWith('.html')) continue;
     const html = await readFile(path, 'utf8');
+    const locale = pageLocale(path), messages = shellCopy[locale].messages, isHome = path === resolve('dist', locale === 'en' ? '' : locale, 'index.html');
     if (!paymentConfigured) {
       const header = html.match(/<header\b[^>]*class="site-header"[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? '';
       assert.doesNotMatch(header, /\bpass\b|\blicen[cs]e\b|ManageLicense|astro-island/i, `Licence control in unconfigured header: ${path}`);
@@ -155,12 +168,14 @@ async function checkDiscovery(directory) {
     const dom = new JSDOM(html), doc = dom.window.document;
     try {
       assert.equal(doc.querySelectorAll('h1').length, 1, `One H1: ${path}`);
-      assert.ok(doc.querySelector('h1').textContent.trim().split(/\s+/).length <= 6, `H1 over six words: ${path}`);
+      if (spaced(locale)) assert.ok(doc.querySelector('h1').textContent.trim().split(/\s+/).length <= (locale === 'en' ? 6 : 8), `H1 over six words: ${path}`);
       assert.doesNotMatch(doc.querySelector('h1').textContent, firstScreenWords, `Technical H1: ${path}`);
       const fonts = doc.querySelectorAll('link[rel=preload][as=font]');
-      assert.equal(fonts.length, 1, `Preload only one heading font: ${path}`);
-      assert.match(fonts[0].href, path === resolve('dist/index.html') ? /bricolage-grotesque-home\.woff2$/ : /bricolage-grotesque-latin-wght-normal.*\.woff2$/);
-      if (route || path === resolve('dist/index.html')) {
+      if (locale === 'en') {
+        assert.equal(fonts.length, 1, `Preload only one heading font: ${path}`);
+        assert.match(fonts[0].href, isHome ? /bricolage-grotesque-home\.woff2$/ : /bricolage-grotesque-latin-wght-normal.*\.woff2$/);
+      } else assert.ok(fonts.length <= 1, `Preload at most one heading font: ${path}`);
+      if (route || isHome) {
         const first = doc.querySelector('.first-screen');
         assert.ok(first, `Missing first screen: ${path}`);
         assert.deepEqual([...first.children].map(node => node.className), [route ? 'hero tool-hero' : 'hero index-hero', 'workspace-wrap']);
@@ -174,7 +189,7 @@ async function checkDiscovery(directory) {
         assert.ok(first.querySelector('.box-privacy')?.textContent.includes(messages.privacyTag));
         assert.equal(first.querySelector('.dropzone'), null);
         assert.doesNotMatch(first.querySelector('.tagline').textContent, firstScreenWords, `Technical first line: ${path}`);
-        assert.ok(first.querySelector('.tagline').textContent.trim().split(/\s+/).length <= 12, `First line over twelve words: ${path}`);
+        if (spaced(locale)) assert.ok(first.querySelector('.tagline').textContent.trim().split(/\s+/).length <= (locale === 'en' ? 12 : 16), `First line over twelve words: ${path}`);
         assert.doesNotMatch(first.querySelector('.box-target').textContent, firstScreenWords, `Technical box: ${path}`);
         assert.equal(first.querySelectorAll('[data-answer],.badges,.processing-table').length, 0);
       }
@@ -186,28 +201,29 @@ async function checkDiscovery(directory) {
       assert.equal(trigger.getAttribute('aria-expanded'), 'false');
       assert.equal(trigger.getAttribute('aria-controls'), menu.querySelector('.tools-panel').id);
       for (const tool of manifests) {
-        assert.equal(menu.querySelectorAll(`a[href="/${tool.id}/"]`).length, 1, `Menu tool: ${path} ${tool.id}`);
-        const line = menu.querySelector(`a[href="/${tool.id}/"]`).nextElementSibling.textContent;
-        assert.equal(line, tool.content.en.ui.menuLine);
-        assert.ok(line.trim().split(/\s+/).length <= 5, `Long menu line: ${tool.id}`);
+        const toolHref = localeHref(locale, `/${tool.id}/`), toolCopy = resolveContent(tool, locale);
+        assert.equal(menu.querySelectorAll(`a[href="${toolHref}"]`).length, 1, `Menu tool: ${path} ${tool.id}`);
+        const line = menu.querySelector(`a[href="${toolHref}"]`).nextElementSibling.textContent;
+        assert.equal(line, toolCopy.ui.menuLine);
+        if (spaced(locale)) assert.ok(line.trim().split(/\s+/).length <= (locale === 'en' ? 5 : 7), `Long menu line: ${tool.id}`);
         const toolItem=menu.querySelector(`[data-testid="tool-${tool.id}"]`).closest('li');
         const children=tool.actions.length ? tool.actions : tool.presets;
         assert.equal(toolItem.querySelectorAll('.directory-presets a').length,children.length);
-        for(const action of tool.actions)assert.ok(toolItem.textContent.includes(tool.content.en.ui[`action.${action.id}`]),`Missing action: ${action.id}`);
+        for(const action of tool.actions)assert.ok(toolItem.textContent.includes(toolCopy.ui[`action.${action.id}`]),`Missing action: ${action.id}`);
       }
       assert.deepEqual([...menu.querySelectorAll('[data-category]')].map(node => node.dataset.category), [...new Set(manifests.map(tool => tool.category))]);
       assert.equal(menu.querySelectorAll('a').length, manifests.reduce((count, tool) => count + 1 + (tool.actions.length || tool.presets.length), 1));
       assert.equal(menu.querySelector('.menu-home').textContent, messages.menuHome);
-      assert.equal(menu.querySelector('.menu-home').getAttribute('href'), '/');
-      if (path === resolve('dist/index.html')) assert.equal(doc.querySelector('main .directory-columns').innerHTML, menu.querySelector('.directory-columns').innerHTML, 'Home and header must use the same directory');
+      assert.equal(menu.querySelector('.menu-home').getAttribute('href'), localeHref(locale, '/'));
+      if (isHome) assert.equal(doc.querySelector('main .directory-columns').innerHTML, menu.querySelector('.directory-columns').innerHTML, 'Home and header must use the same directory');
       const metadata = [doc.title, doc.querySelector('meta[name="description"]').content, doc.querySelector('link[rel="canonical"]').href];
       for (const [index, seen] of [allTitles, allDescriptions, allCanonicals].entries()) { assert.ok(metadata[index] && !seen.has(metadata[index]), `Duplicate or empty page metadata: ${path}`); seen.add(metadata[index]); }
       assert.ok(doc.querySelector('a.skip[href="#main"]') && doc.querySelector('main#main'), `Skip link: ${path}`);
       const fontStyles = [...doc.querySelectorAll('style')].map(style => style.textContent).join('');
       assert.match(fontStyles, /font-display:\s*swap/, `Font swap: ${path}`);
       for (const property of ['size-adjust', 'ascent-override', 'descent-override', 'line-gap-override']) assert.ok(fontStyles.includes(property), `Font metric fallback: ${path} ${property}`);
-      checkFooter(html, path);
-      if (path.endsWith('/404.html')) assert.ok(doc.querySelector('main a[href="/"]'), '404 must offer a link home');
+      checkFooter(html, path, locale);
+      if (path.endsWith('/404.html')) assert.ok(doc.querySelector(`main a[href="${localeHref(locale, '/')}"]`), '404 must offer a link home');
       assert.equal(doc.querySelector('.privacy-chip'), null);
       assert.equal(doc.querySelector('.site-header .header-nav').textContent.trim().startsWith(messages.tools), true);
       assert.equal(doc.querySelector('meta[property="og:image"]')?.getAttribute('content'), `${site.url}/assets/social-card.jpg`);
@@ -241,7 +257,7 @@ async function checkDiscovery(directory) {
         const islandProps = JSON.parse(doc.querySelector('astro-island').getAttribute('props'));
         const presetParams = Object.fromEntries(Object.entries(islandProps.presetParams[1]).map(([key, value]) => [key, value[1]]));
         assert.deepEqual(presetParams, route.preset?.params ?? {}, `Preset params in generated page: ${path}`);
-        assert.deepEqual(voiceProblems([content.ui,content.faq]), [], `Preset voice: ${path}`);
+        if (locale === 'en') assert.deepEqual(voiceProblems([content.ui,content.faq]), [], `Preset voice: ${path}`);
         assert.equal(doc.querySelector('.box-title')?.textContent, content.ui.bubbleIdle, `Tool title: ${path}`);
         const presetAccepts = route.manifest.actions.find(action => action.presetId === route.preset?.id)?.accepts;
         // The hint is the file kind plus the limit read from the manifest, so the words cannot drift from what the page takes.
@@ -250,16 +266,17 @@ async function checkDiscovery(directory) {
         assert.equal(doc.querySelector('.box-label .label-hint')?.textContent, [typeHint?.replace(/\.$/, ''), fileLimit > 1 ? messages.dropLimitMany.replace('{n}', String(fileLimit)) : messages.dropLimitOne].filter(Boolean).join('. '), `Tool label: ${path}`);
         assert.deepEqual([...doc.querySelectorAll('.box-label button')].map(node => node.textContent), [fileLimit > 1 ? messages.chooseMany : messages.choose, ...route.manifest.samples.map(sample => content.sampleLabels[sample.id])], `Tool controls: ${path}`);
         assert.equal(doc.querySelector('.details > [data-answer]')?.textContent, content.answer, `Answer must be under The details after FAQ: ${path}`);
-        assert.deepEqual(graph, toolGraph(route, content, site, { configured: paymentConfigured, skus }), `Graph differs from manifest: ${path}`);
+        assert.deepEqual(graph, toolGraph(route, content, site, { configured: paymentConfigured, skus }, shellCopy[locale]), `Graph differs from manifest: ${path}`);
         assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), `${site.url}/${route.slug}/`, `Wrong canonical: ${path}`);
         assert.deepEqual([...doc.querySelectorAll('link[hreflang]')].map(node => ({ locale: node.getAttribute('hreflang'), href: node.getAttribute('href') })), alternateLinks(route, toolRoutes, site), `Wrong locale alternates: ${path}`);
-        assert.deepEqual([...doc.querySelectorAll('.processing-table tbody tr')].map(row => [...row.children].map(cell => cell.textContent)), processingRows(route.manifest).map(row => [row.label, row.local, row.remote]), `Processing facts differ from manifest: ${path}`);
+        assert.deepEqual([...doc.querySelectorAll('.processing-table tbody tr')].map(row => [...row.children].map(cell => cell.textContent)), processingRows(route.manifest, locale, shellCopy[locale].discovery).map(row => [row.label, row.local, row.remote]), `Processing facts differ from manifest: ${path}`);
         assert.equal(!!doc.querySelector('.next-tools'), route.manifest.related.length > 0, `Only populated related navigation: ${path}`);
         const sections = [...doc.querySelectorAll('main > section')];
         assert.ok(sections.indexOf(doc.querySelector('.faq')) < sections.indexOf(doc.querySelector('.details')), `Details must follow FAQ: ${path}`);
         assert.equal(doc.querySelector('.details h2')?.textContent, messages.details);
         const answerWords = content.answer.trim().split(/\s+/).length;
-        assert.ok(answerWords >= 45 && answerWords <= 60, `Answer length: ${path}`);
+        if (locale === 'en') assert.ok(answerWords >= 45 && answerWords <= 60, `Answer length: ${path}`);
+        else if (spaced(locale)) assert.ok(answerWords >= 35 && answerWords <= 90, `Answer length: ${path}`);
       }
     } finally { dom.window.close(); }
   }

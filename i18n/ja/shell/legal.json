@@ -1,200 +1,200 @@
 {
   "terms": {
     "slug": "terms",
-    "title": "⟦ja⟧ Terms of Service",
-    "description": "⟦ja⟧ Terms for using ZipZapKit's browser based statement tool, including its limits, result review and future purchases.",
+    "title": "利用規約",
+    "description": "ブラウザで動くZipZapKitの明細ツールの利用規約です。制限、結果の確認、今後の購入について定めています。",
     "lastUpdated": "2026-11-16",
-    "introduction": "⟦ja⟧ These terms apply when you use ZipZapKit. By using the site, you agree to these terms.",
+    "introduction": "本規約は、ZipZapKitを利用する際に適用されます。本サイトを利用することで、本規約に同意したものとします。",
     "sections": [
       {
         "id": "operator",
-        "title": "⟦ja⟧ Who operates the site",
+        "title": "本サイトの運営者",
         "paragraphs": [
-          "⟦ja⟧ ZipZapKit, operated by an independent developer. Contact: support@zipzapkit.com."
+          "ZipZapKitは、個人の開発者が運営しています。連絡先は support@zipzapkit.com です。"
         ]
       },
       {
         "id": "service",
-        "title": "⟦ja⟧ What the tool does today",
+        "title": "現在のツールでできること",
         "paragraphs": [
-          "⟦ja⟧ ZipZapKit currently offers a bank statement PDF tool. It reads PDFs with selectable text, lets you review and edit extracted transactions and columns, and exports Excel or CSV files. Scans without a text layer are not supported; OCR is not included.",
-          "⟦ja⟧ Files are processed in your browser. The application does not upload your files, file names or values extracted from them to our servers or anyone else. No account or login is required.",
-          "⟦ja⟧ All currently available features are free. Free exports include the first statement page. Paid features, including exporting every page and masking account and contact details, are not available yet.",
-          "⟦ja⟧ The sample statement is fictional. Its identities, account details and transactions are synthetic."
+          "ZipZapKitは現在、銀行の取引明細PDF用のツールを提供しています。テキストを選択できるPDFを読み取り、抽出した取引と列を確認・編集でき、ExcelまたはCSVファイルに書き出せます。テキスト層のないスキャンには対応しておらず、OCRも含まれていません。",
+          "ファイルはお使いのブラウザ内で処理されます。本アプリケーションは、ファイル、ファイル名、ファイルから抽出した値を、当方のサーバーにも第三者にもアップロードしません。アカウントやログインは不要です。",
+          "現在利用できる機能はすべて無料です。無料の書き出しには、明細の最初のページが含まれます。全ページの書き出しや、口座情報・連絡先を伏せる機能などの有料機能は、まだ利用できません。",
+          "サンプルの明細は架空のものです。その名義、口座情報、取引は作られたものです。"
         ]
       },
       {
         "id": "review",
-        "title": "⟦ja⟧ Review every result",
+        "title": "すべての結果を確認してください",
         "paragraphs": [
-          "⟦ja⟧ The parser can be wrong. Dates, descriptions, amounts, transaction directions and column detection may contain errors or omissions. A balance match checks arithmetic; it does not prove that the statement was read correctly.",
-          "⟦ja⟧ Review the preview and every export against the original statement before using or sharing the results. You are responsible for deciding whether the output is suitable for your purpose.",
-          "⟦ja⟧ The tool is provided as is, without a warranty of accuracy, completeness or suitability. It is not accounting, tax or legal advice."
+          "読み取り処理は誤ることがあります。日付、摘要、金額、入出金の向き、列の検出には、誤りや漏れが含まれる可能性があります。残高の一致は計算を確認するものであり、明細が正しく読み取られたことを証明するものではありません。",
+          "結果を使用または共有する前に、プレビューとすべての書き出しを元の明細と照合してください。出力が目的に適しているかどうかの判断は、利用者の責任となります。",
+          "本ツールは現状のまま提供され、正確性、完全性、適合性の保証はありません。会計、税務、法律上の助言ではありません。"
         ]
       },
       {
         "id": "use",
-        "title": "⟦ja⟧ Use files you have permission to process",
+        "title": "処理する権利のあるファイルを使ってください",
         "paragraphs": [
-          "⟦ja⟧ Only process files you are entitled to use. Do not use the site for unlawful activity or to interfere with the site or other visitors."
+          "使用する権利のあるファイルだけを処理してください。違法な行為や、本サイトまたは他の訪問者を妨害する目的で本サイトを利用しないでください。"
         ]
       },
       {
         "id": "privacy",
-        "title": "⟦ja⟧ Local data and privacy",
+        "title": "端末内のデータとプライバシー",
         "paragraphs": [
-          "⟦ja⟧ Reset clears the workspace and attempts to remove its temporary file copies. The next time you open this site in the same browser, it tries to remove temporary files left by a crash, reload or closed tab; some browsers or storage problems can delay this until a later visit. Closing a tab does not guarantee immediate deletion. The Privacy Policy explains manual clearing, hosting request data and support messages."
+          "リセットすると作業スペースが消去され、一時的なファイルのコピーの削除が試みられます。次に同じブラウザで本サイトを開いたとき、クラッシュ、再読み込み、タブを閉じたことによって残った一時ファイルの削除を試みます。ブラウザや保存領域の問題によっては、これがさらに後の訪問まで遅れることがあります。タブを閉じても、すぐに削除されるとは限りません。手動での消去、ホスティングのリクエストデータ、サポートへのメッセージについては、プライバシーポリシーで説明しています。"
         ],
         "links": [
           {
-            "label": "⟦ja⟧ Read the Privacy Policy",
+            "label": "プライバシーポリシーを読む",
             "href": "/privacy/"
           }
         ]
       },
       {
         "id": "purchases",
-        "title": "⟦ja⟧ Future purchases and refunds",
+        "title": "今後の購入と返金",
         "paragraphs": [
-          "⟦ja⟧ There is no checkout today. When paid features launch, a third party merchant of record will handle purchases, payments and tax. ZipZapKit will not receive or store card details.",
-          "⟦ja⟧ Refunds can be requested within 14 days of purchase. The Refund Policy explains how to request one. Until paid features launch, there is nothing to refund."
+          "現在、購入手続きはありません。有料機能の開始時には、第三者の販売事業者（Merchant of Record）が購入、支払い、税金を取り扱います。ZipZapKitがカード情報を受け取ったり保存したりすることはありません。",
+          "返金は購入から14日以内に申請できます。申請方法は返金ポリシーで説明しています。有料機能の開始までは、返金の対象となるものはありません。"
         ],
         "links": [
           {
-            "label": "⟦ja⟧ Read the Refund Policy",
+            "label": "返金ポリシーを読む",
             "href": "/refund/"
           }
         ]
       },
       {
         "id": "changes",
-        "title": "⟦ja⟧ Changes and questions",
+        "title": "変更とお問い合わせ",
         "paragraphs": [
-          "⟦ja⟧ We may change the tool or these terms as the product develops. Changes will appear on this page with an updated date. For questions, email support@zipzapkit.com."
+          "製品の開発に伴い、ツールや本規約を変更することがあります。変更は、更新日とともにこのページに掲載します。ご質問は support@zipzapkit.com までメールでお寄せください。"
         ]
       }
     ]
   },
   "privacy": {
     "slug": "privacy",
-    "title": "⟦ja⟧ Privacy Policy",
-    "description": "⟦ja⟧ How ZipZapKit processes files locally, uses browser storage and handles hosting request data and support email.",
+    "title": "プライバシーポリシー",
+    "description": "ZipZapKitでのファイルの端末内処理、ブラウザの保存領域の使い方、ホスティングのリクエストデータとサポートメールの扱い。",
     "lastUpdated": "2026-11-16",
-    "introduction": "⟦ja⟧ ZipZapKit, operated by an independent developer. This policy explains what happens to your data when you use the site. Contact: support@zipzapkit.com.",
+    "introduction": "ZipZapKitは、個人の開発者が運営しています。本ポリシーでは、本サイトを利用したときに利用者のデータがどう扱われるかを説明します。連絡先は support@zipzapkit.com です。",
     "sections": [
       {
         "id": "files",
-        "title": "⟦ja⟧ Your files stay on your device",
+        "title": "ファイルは端末の外に出ません",
         "paragraphs": [
-          "⟦ja⟧ Your selected PDF is read and processed in your browser. Processing runs in a worker, separate from the page. The application does not send file bytes, file names, extracted statement values or edited results to our servers or anyone else. Exports are generated locally and downloaded to your device.",
-          "⟦ja⟧ The site downloads its program resources and the fictional sample statement to prepare the workspace. After the first successful statement read, it downloads the Excel export module before showing the ready preview. These downloads do not upload your own files. No account or login is required."
+          "選択したPDFは、ブラウザ内で読み取られ、処理されます。処理はページとは別のワーカーで実行されます。本アプリケーションは、ファイルのバイトデータ、ファイル名、抽出した明細の値、編集した結果を、当方のサーバーにも第三者にも送信しません。書き出したファイルは端末内で生成され、端末にダウンロードされます。",
+          "本サイトは、作業スペースを準備するために、プログラムのリソースと架空のサンプル明細をダウンロードします。最初に明細の読み取りに成功した後、準備済みのプレビューを表示する前に、Excel書き出し用のモジュールをダウンロードします。これらのダウンロードによって、利用者自身のファイルがアップロードされることはありません。アカウントやログインは不要です。"
         ]
       },
       {
         "id": "storage",
-        "title": "⟦ja⟧ What your browser stores and why",
+        "title": "ブラウザに保存されるものとその理由",
         "paragraphs": [
-          "⟦ja⟧ To make the workspace work, the tool temporarily stores your selected PDF, extracted statement data, column settings and generated exports on your device. Where supported, temporary file bytes use the browser's origin private file system (OPFS), in a separate directory for each page session, under random identifiers rather than original file names. Each session also stores a timestamp that is refreshed while the page is active. If that storage is unavailable, startup cleanup fails or a write fails, the tool uses page memory instead.",
-          "⟦ja⟧ File name references, the displayed preview, editing options and undo history are kept in page memory. There is no saved account or workspace history to restore on a later visit.",
-          "⟦ja⟧ The application sets no cookies and uses no IndexedDB. When paid access is configured, localStorage holds a randomly generated install ID and a signed licence token. The install ID binds the licence to this browser without fingerprinting. The token contains a licence ID, permitted features, this install ID, issuance time, token expiry and pass expiry. It lets the browser verify paid access offline until token expiry. These values persist across visits until you remove the licence, clear site data or the browser removes them; expired or rejected tokens are removed when checked. No licence storage is read or created while paid access is unconfigured.",
-          "⟦ja⟧ After you start checkout, sessionStorage in the original workspace tab and a copy in the checkout tab hold only the checkout ID, its creation time and the initiating install ID. This receipt lets either tab check payment on return without reading a code from the URL. A receipt for a different install is discarded. Each copy is removed after successful redemption or an observed licence removal; expired receipts are discarded when checked, and the browser normally clears sessionStorage when the tab session ends. Browser session restoration can retain it until the next check. Licence codes and human check tokens are kept only in page memory during entry and submission. Files, file names, statement values, editing options and pending file action details are never stored in licence storage. While an unlock is pending, sessionStorage holds only a yes or no marker so a reloaded page can explain that the action was lost. The marker is cleared when you close the panel or complete the action.",
-          "⟦ja⟧ The current tool does not register a service worker or write to the browser Cache Storage API. Your browser may keep ordinary cached copies of site resources such as pages, scripts, fonts and the sample PDF so it can reuse downloads."
+          "作業スペースを動作させるため、本ツールは選択したPDF、抽出した明細データ、列の設定、生成した書き出しファイルを、端末に一時的に保存します。対応している環境では、一時ファイルのデータはブラウザのオリジンプライベートファイルシステム（OPFS）に、ページのセッションごとに別のディレクトリで、元のファイル名ではなくランダムな識別子で保存されます。各セッションには、ページが動作している間に更新されるタイムスタンプも保存されます。この保存領域が使えない場合、起動時の整理に失敗した場合、または書き込みに失敗した場合は、代わりにページのメモリを使います。",
+          "ファイル名の参照、表示中のプレビュー、編集の設定、元に戻す履歴は、ページのメモリに保持されます。後の訪問で復元するための、保存されたアカウントや作業スペースの履歴はありません。",
+          "本アプリケーションはCookieを設定せず、IndexedDBも使用しません。有料利用が設定されている場合、localStorageには、ランダムに生成されたインストールIDと、署名付きのライセンストークンが保存されます。インストールIDは、フィンガープリンティングを使わずに、ライセンスをこのブラウザに結び付けます。トークンには、ライセンスID、許可された機能、このインストールID、発行日時、トークンの有効期限、パスの有効期限が含まれます。これにより、ブラウザはトークンの有効期限まで、オフラインで有料利用を確認できます。これらの値は、ライセンスを削除するか、サイトデータを消去するか、ブラウザが削除するまで、訪問をまたいで保持されます。期限切れまたは拒否されたトークンは、確認時に削除されます。有料利用が設定されていない間は、ライセンス用の保存領域の読み取りも作成も行いません。",
+          "購入手続きを始めると、元の作業スペースのタブのsessionStorageと、購入手続きのタブにあるその複製には、購入手続きID、その作成日時、手続きを始めたインストールIDだけが保存されます。この控えにより、どちらのタブでも、URLからコードを読み取ることなく、戻ったときに支払いを確認できます。別のインストールの控えは破棄されます。各複製は、引き換えに成功した後、またはライセンスの削除が検知された後に削除されます。期限切れの控えは確認時に破棄され、通常、タブのセッションが終わるとブラウザがsessionStorageを消去します。ブラウザのセッション復元機能により、次の確認まで残る場合があります。ライセンスコードとロボット確認用のトークンは、入力と送信の間、ページのメモリにのみ保持されます。ファイル、ファイル名、明細の値、編集の設定、保留中のファイル操作の詳細が、ライセンス用の保存領域に保存されることはありません。機能の解放が保留されている間、sessionStorageには、再読み込みしたページで操作が失われたことを説明するための「はい／いいえ」の目印だけが保存されます。この目印は、パネルを閉じるか操作を完了すると消去されます。",
+          "現在のツールは、Service Workerを登録せず、ブラウザのCache Storage APIにも書き込みません。ブラウザは、ダウンロードを再利用するために、ページ、スクリプト、フォント、サンプルPDFなどのサイトのリソースを、通常のキャッシュとして保持することがあります。"
         ]
       },
       {
         "id": "clearing",
-        "title": "⟦ja⟧ How to clear local data",
+        "title": "端末内のデータを消去する方法",
         "paragraphs": [
-          "⟦ja⟧ Use Choose another PDF, or Cancel reading while parsing, to clear the preview, edits and undo history and remove temporary file copies where browser storage allows.",
-          "⟦ja⟧ When you next open this site in the same browser, it tries to remove temporary files left by a crash, reload or closed tab; some browsers or storage problems can delay this until a later visit.",
-          "⟦ja⟧ To clear everything stored by the site, close all ZipZapKit tabs and use your browser's privacy or site settings to clear site data for zipzapkit.com and cached site files, which also removes your saved licence access.",
-          "⟦ja⟧ Downloaded exports remain separate files on your device, so delete those yourself if you no longer need them."
+          "「別のPDFを選ぶ」、または読み取り中の「読み取りを中止」を使うと、プレビュー、編集内容、元に戻す履歴が消去され、ブラウザの保存領域が許す範囲で一時的なファイルのコピーが削除されます。",
+          "次に同じブラウザで本サイトを開いたとき、クラッシュ、再読み込み、タブを閉じたことによって残った一時ファイルの削除を試みます。ブラウザや保存領域の問題によっては、これがさらに後の訪問まで遅れることがあります。",
+          "本サイトが保存したものをすべて消去するには、ZipZapKitのタブをすべて閉じ、ブラウザのプライバシー設定またはサイト設定で、zipzapkit.comのサイトデータとキャッシュされたサイトのファイルを消去してください。これにより、保存されたライセンスによる利用権も削除されます。",
+          "ダウンロードした書き出しファイルは端末上の別のファイルとして残るため、不要になったらご自身で削除してください。"
         ]
       },
       {
         "id": "removing-licence",
-        "title": "⟦ja⟧ Remove saved licence access",
+        "title": "保存されたライセンスによる利用権の削除",
         "paragraphs": [
-          "⟦ja⟧ Manage licence in the header offers Remove from this browser. This removes the locally stored licence token, install ID and checkout receipt, and disables paid access here. It does not refund a purchase, revoke the licence on the server or delete workspace files. Other open tabs clear access when they receive the browser storage update. Clearing site data also removes the stored licence; you will need your code to activate it again."
+          "ヘッダーの「ライセンスを管理」に「このブラウザから削除」があります。これにより、端末に保存されたライセンストークン、インストールID、購入手続きの控えが削除され、このブラウザでの有料利用が無効になります。購入の返金、サーバー上のライセンスの取り消し、作業スペースのファイルの削除は行われません。開いている他のタブは、ブラウザの保存領域の更新を受け取った時点で利用権を消去します。サイトデータを消去した場合も、保存されたライセンスは削除されます。再び有効にするにはコードが必要です。"
         ]
       },
       {
         "id": "analytics",
-        "title": "⟦ja⟧ Usage counts",
+        "title": "利用状況の集計",
         "paragraphs": [
-          "⟦ja⟧ We count how the site is used, without identifying you. When a page opens, and when a tool takes in files, finishes, fails or hands you a download, your browser sends one short message. It holds the name of the event, the tool and action, the page path, the site that linked you here, and whether the device is a phone or a computer. Our host adds the country the request came from.",
-          "⟦ja⟧ The message never includes file names, file contents, file sizes or anything read from your files. We set no cookie and keep no identifier, so the counts cannot be joined into a record of what you did.",
-          "⟦ja⟧ If your browser sends Global Privacy Control or Do Not Track, nothing is sent. The counts are stored with Cloudflare."
+          "利用者を特定することなく、本サイトの使われ方を集計しています。ページが開いたとき、およびツールがファイルを受け取ったとき、処理を終えたとき、失敗したとき、ダウンロードを渡したときに、ブラウザから短いメッセージが一つ送信されます。その内容は、イベント名、ツールと操作、ページのパス、本サイトへのリンク元のサイト、端末がスマートフォンかコンピューターかです。ホスティング事業者が、リクエスト元の国を付け加えます。",
+          "メッセージには、ファイル名、ファイルの内容、ファイルサイズ、ファイルから読み取ったものは一切含まれません。Cookieを設定せず、識別子も保持しないため、集計を結び付けて利用者の行動の記録にすることはできません。",
+          "ブラウザがGlobal Privacy ControlまたはDo Not Trackを送信している場合、何も送信されません。集計はCloudflareに保存されます。"
         ]
       },
       {
         "id": "hosting",
-        "title": "⟦ja⟧ Hosting and standard request data",
+        "title": "ホスティングと標準的なリクエストデータ",
         "paragraphs": [
-          "⟦ja⟧ The site is served through Cloudflare. Cloudflare processes standard request data, including your IP address and user agent, to deliver and protect the site. Local file processing does not prevent this normal request handling when your browser loads the site and its resources."
+          "本サイトはCloudflareを通じて配信されています。Cloudflareは、サイトの配信と保護のため、IPアドレスやユーザーエージェントを含む標準的なリクエストデータを処理します。ファイルを端末内で処理していても、ブラウザがサイトとそのリソースを読み込む際の、こうした通常のリクエスト処理はなくなりません。"
         ]
       },
       {
         "id": "support",
-        "title": "⟦ja⟧ When you email support",
+        "title": "サポートにメールを送る場合",
         "paragraphs": [
-          "⟦ja⟧ Email sent to support@zipzapkit.com is received by the operator and used only to answer it. Your message and the return email address are available to the operator for that reply. Avoid attaching a real bank statement or other sensitive files."
+          "support@zipzapkit.com に送られたメールは運営者が受け取り、その返信のためだけに使います。返信のために、メッセージと返信先のメールアドレスは運営者が参照できます。実際の銀行明細やその他の機密性の高いファイルは添付しないでください。"
         ]
       },
       {
         "id": "payments",
-        "title": "⟦ja⟧ Licences and future payments",
+        "title": "ライセンスと今後の支払い",
         "paragraphs": [
-          "⟦ja⟧ Paid features and purchases are not available in the current unconfigured preview. With paid access unconfigured, the application makes no licence, checkout or human check requests. When enabled, checkout sends only the selected pass SKU, random install ID and human check token to the licence gateway. Redemption sends your entered code or the tab's checkout receipt with the install ID. Renewal sends the signed licence token and install ID. No file information is included. Licence requests wait while files are being processed.",
-          "⟦ja⟧ The human check loads Cloudflare Turnstile only after you choose to pay. Cloudflare receives the browser and request information needed to operate that check. The gateway verifies the result with Cloudflare. The hosted checkout opens in a separate tab so your original workspace and pending action stay in memory. When checkout returns to the site, that tab can redeem its receipt and the original workspace receives the verified access through a browser storage update; you can also return directly to the original workspace to check payment. Closing or reloading the workspace loses that action and its editing history. An authorised checkout receipt can restore access, but never automatically opens files or restarts file processing after a reload.",
-          "⟦ja⟧ The gateway stores pending checkout IDs, SKUs, initiating install IDs and timestamps; provider event, order and customer references; licence IDs, code digests, permitted features and validity; bound install IDs, binding times and device replacement history. Raw codes, file information, email and raw IP addresses are not stored by the gateway. Its transient rate limits use a daily rotating keyed digest of the trusted request IP. Removing a licence from this browser does not erase gateway records. Server retention and purchase handling must be reviewed before paid launch.",
-          "⟦ja⟧ When paid features launch, a third party merchant of record will process payment and tax. ZipZapKit will not receive or store card details. A real payment provider and owner approved pricing are not configured today. This policy will be reviewed before paid launch."
+          "現在の未設定のプレビュー版では、有料機能と購入は利用できません。有料利用が未設定の間、本アプリケーションはライセンス、購入手続き、ロボット確認のリクエストを行いません。有効化された場合、購入手続きでは、選択したパスのSKU、ランダムなインストールID、ロボット確認のトークンだけをライセンスゲートウェイに送信します。引き換えでは、入力したコードまたはそのタブの購入手続きの控えを、インストールIDとともに送信します。更新では、署名付きのライセンストークンとインストールIDを送信します。ファイルの情報は含まれません。ファイルの処理中は、ライセンスのリクエストは待機します。",
+          "ロボット確認は、支払いを選んだ後にのみCloudflare Turnstileを読み込みます。Cloudflareは、その確認の運用に必要なブラウザとリクエストの情報を受け取ります。ゲートウェイは、その結果をCloudflareで検証します。外部の購入手続きページは別のタブで開くため、元の作業スペースと保留中の操作はメモリに残ります。購入手続きを終えて本サイトに戻ると、そのタブで控えを引き換えられ、元の作業スペースはブラウザの保存領域の更新を通じて検証済みの利用権を受け取ります。元の作業スペースに直接戻って支払いを確認することもできます。作業スペースを閉じるか再読み込みすると、その操作と編集履歴は失われます。承認された購入手続きの控えで利用権を復元できますが、再読み込み後にファイルを自動で開いたり、ファイルの処理を自動で再開したりすることはありません。",
+          "ゲートウェイは、保留中の購入手続きID、SKU、手続きを始めたインストールID、タイムスタンプ、決済事業者のイベント・注文・顧客の参照情報、ライセンスID、コードのダイジェスト、許可された機能と有効性、結び付けられたインストールID、結び付けた日時、端末の入れ替え履歴を保存します。コードそのもの、ファイルの情報、メールアドレス、IPアドレスそのものは、ゲートウェイに保存されません。一時的なレート制限には、信頼できるリクエスト元IPから作った、毎日切り替わる鍵付きダイジェストを使います。このブラウザからライセンスを削除しても、ゲートウェイの記録は消去されません。サーバーでの保存期間と購入の扱いは、有料機能の開始前に見直す必要があります。",
+          "有料機能の開始時には、第三者の販売事業者（Merchant of Record）が支払いと税金を処理します。ZipZapKitがカード情報を受け取ったり保存したりすることはありません。現時点では、実際の決済事業者と、運営者が承認した価格は設定されていません。本ポリシーは、有料機能の開始前に見直します。"
         ]
       },
       {
         "id": "updates",
-        "title": "⟦ja⟧ Policy updates and contact",
+        "title": "ポリシーの更新とお問い合わせ",
         "paragraphs": [
-          "⟦ja⟧ Changes will appear here with an updated date. For privacy questions, email support@zipzapkit.com."
+          "変更は、更新日とともにこのページに掲載します。プライバシーに関するご質問は、support@zipzapkit.com までメールでお寄せください。"
         ]
       }
     ]
   },
   "refund": {
     "slug": "refund",
-    "title": "⟦ja⟧ Refund Policy",
-    "description": "⟦ja⟧ ZipZapKit's refund policy for the current preview. Paid checkout is unavailable; refund terms will be published before purchases become available.",
+    "title": "返金ポリシー",
+    "description": "現在のプレビュー版でのZipZapKitの返金ポリシー。有料の購入手続きはまだなく、返金条件は購入開始前に公開します。",
     "lastUpdated": "2026-11-16",
-    "introduction": "⟦ja⟧ ZipZapKit, operated by an independent developer. For refund questions, contact support@zipzapkit.com.",
+    "introduction": "ZipZapKitは、個人の開発者が運営しています。返金に関するご質問は、support@zipzapkit.com までご連絡ください。",
     "sections": [
       {
         "id": "today",
-        "title": "⟦ja⟧ Nothing to refund today",
+        "title": "現在、返金の対象はありません",
         "paragraphs": [
-          "⟦ja⟧ All currently available features are free. Paid features and checkout are not available yet, so there are no purchases to refund today."
+          "現在利用できる機能はすべて無料です。有料機能と購入手続きはまだ提供していないため、現時点で返金の対象となる購入はありません。"
         ]
       },
       {
         "id": "request",
-        "title": "⟦ja⟧ Refunds when paid features launch",
+        "title": "有料機能の開始後の返金",
         "paragraphs": [
-          "⟦ja⟧ Refunds can be requested within 14 days of purchase.",
-          "⟦ja⟧ Email support@zipzapkit.com with the email address used for the order or your licence code so the purchase can be identified. Do not send card details.",
-          "⟦ja⟧ Refunds go back to the original payment method through the payment provider. We do not promise a fixed processing time; timing depends on the payment provider and your bank."
+          "返金は購入から14日以内に申請できます。",
+          "購入を特定できるよう、注文に使ったメールアドレスまたはライセンスコードを添えて、support@zipzapkit.com までメールしてください。カード情報は送らないでください。",
+          "返金は決済事業者を通じて、元の支払い方法に戻されます。決まった処理期間はお約束していません。時期は決済事業者とお使いの銀行によって異なります。"
         ]
       },
       {
         "id": "provider",
-        "title": "⟦ja⟧ Who handles payment",
+        "title": "支払いを扱う事業者",
         "paragraphs": [
-          "⟦ja⟧ A third party merchant of record will handle purchases, payment and tax when paid features launch. ZipZapKit will not receive or store card details."
+          "有料機能の開始時には、第三者の販売事業者（Merchant of Record）が購入、支払い、税金を取り扱います。ZipZapKitがカード情報を受け取ったり保存したりすることはありません。"
         ]
       },
       {
         "id": "rights",
-        "title": "⟦ja⟧ Your rights and policy updates",
+        "title": "利用者の権利とポリシーの更新",
         "paragraphs": [
-          "⟦ja⟧ This policy does not limit any refund rights you have under applicable consumer law. Changes to this policy will be published here with an updated date."
+          "本ポリシーは、適用される消費者保護法に基づいて利用者が持つ返金の権利を制限するものではありません。本ポリシーの変更は、更新日とともにこのページに掲載します。"
         ]
       }
     ]

@@ -1,0 +1,757 @@
+{
+  "content": {
+    "title": "数据工具箱",
+    "h1": "给你的数据腾个地方。",
+    "tagline": "转换、合并、清理你的表格。",
+    "description": "Excel、CSV、JSON 互转，合并列相同的表格，清理行或拆分文件。在你的设备上核对数据。",
+    "answer": "数据工具箱在你的设备上对 CSV、TSV 和 Excel 表格进行转换、排序、筛选、对比和匹配。还支持 JSON 转换、行清理、合并与拆分。分隔符文本分块读取；Excel 输入有工作簿大小限制。默认按文本保留内容。输出会为 CSV 中以公式符号开头的内容加保护，且从不执行源文件中的公式。",
+    "featureList": [
+      "所有操作免费",
+      "不上传文件",
+      "默认按文本保留"
+    ],
+    "steps": [
+      "选择表格和操作。",
+      "检查数据行和设置。",
+      "保存一份副本，原文件保持不变。"
+    ],
+    "faq": [
+      {
+        "q": "编号会保持为文本吗？",
+        "a": "默认情况下，CSV 的值在 Excel 中保持为文本。开启识别后，会把普通数字和 ISO 日期按数字和日期读取。"
+      },
+      {
+        "q": "嵌套的 JSON 怎么处理？",
+        "a": "对象展开为带点号的列名；数组保留 JSON 文本。点号列名重叠时会提示。"
+      },
+      {
+        "q": "各表格的列不一样怎么办？",
+        "a": "合并时按列标题匹配，列顺序不同也没关系。只在部分表格中出现的列，在其他表格的行里留空。"
+      },
+      {
+        "q": "可以指定编码吗？",
+        "a": "转换前，工作区会显示识别出的格式。如果预览不对，可以手动指定编码。"
+      },
+      {
+        "q": "公式怎么处理？",
+        "a": "CSV 中以公式符号开头的内容会在前面加单引号；带正负号的普通数字保持原样。XLSX 单元格使用已保存的值，不执行公式。"
+      },
+      {
+        "q": "有哪些限制？",
+        "a": "文件最大 400 MB；打开 Excel 工作簿限 50 MB。拆分最多生成 500 个文件，去重最多追踪 250000 个不同的行。"
+      },
+      {
+        "q": "可以离线使用吗？",
+        "a": "工具就绪后，处理过程无需联网。大型任务需要有可用的本地存储空间。"
+      }
+    ],
+    "paramLabels": {
+      "previewOnly": "预览前几行",
+      "mode": "操作",
+      "encoding": "编码",
+      "delimiter": "分隔符",
+      "quote": "引号",
+      "detectTypes": "识别数字和日期",
+      "sheets": "工作表",
+      "trim": "去除首尾空格",
+      "empty": "删除空行",
+      "duplicates": "删除重复行",
+      "columns": "列",
+      "splitMode": "拆分方式",
+      "every": "每个文件的行数",
+      "column": "分组列",
+      "auto": "自动识别",
+      ",": "逗号",
+      "\t": "制表符",
+      ";": "分号",
+      "|": "竖线",
+      "\"": "双引号",
+      "'": "单引号",
+      "rows": "按行数",
+      "value": "按列值",
+      "utf-8": "UTF-8",
+      "utf-16le": "UTF-16 LE",
+      "utf-16be": "UTF-16 BE",
+      "windows-1252": "Windows 1252",
+      "windows-1251": "Windows 1251",
+      "iso-8859-2": "ISO 8859-2",
+      "xlsx-csv": "Excel 转 CSV",
+      "csv-xlsx": "CSV 转 Excel",
+      "csv-json": "CSV 转 JSON",
+      "json-csv": "JSON 转 CSV",
+      "table-csv": "TSV 转 CSV",
+      "combine": "CSV 合并",
+      "split": "CSV 拆分",
+      "clean": "删除重复行",
+      "inspect": "查看内容",
+      "sortKeys": "排序列",
+      "filters": "行筛选",
+      "header": "首行",
+      "yes": "是表头",
+      "no": "是数据",
+      "columnMode": "选择列",
+      "keep": "保留所选",
+      "drop": "删除所选",
+      "replaceColumn": "在列中替换",
+      "find": "查找文本",
+      "replacement": "替换为",
+      "matchBy": "行匹配方式",
+      "key": "关键列",
+      "position": "行位置",
+      "rightKey": "另一表的关键列",
+      "leftTable": "第一个表格",
+      "rightTable": "第二个表格",
+      "joinColumns": "带入的列",
+      "reportFormat": "报告格式",
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "sort": "表格排序",
+      "filter": "表格筛选",
+      "compare": "表格对比",
+      "join": "表格匹配"
+    },
+    "ui": {
+      "question.split-value": "按哪一列给行分组？",
+      "help.split-value": "值相同的行会放进同一个文件。",
+      "done.split-value": "文件已准备好。",
+      "fileBadgeOther": "FILE",
+      "retry": "重试",
+      "question.xlsx-csv": "需要哪些工作表？",
+      "help.xlsx-csv": "选择要转成 CSV 文件的工作表。",
+      "buttonPlain.xlsx-csv": "生成 CSV 文件",
+      "outcomePlain.xlsx-csv": "你将得到所选工作表的 **CSV 文件**。",
+      "done.xlsx-csv": "文件已准备好。",
+      "question.csv-xlsx": "看起来对吗？",
+      "help.csv-xlsx": "生成 Excel 文件前，请检查识别出的设置和预览。",
+      "buttonPlain.csv-xlsx": "转为 Excel",
+      "outcomePlain.csv-xlsx": "你将得到 **一个 Excel 文件**。",
+      "done.csv-xlsx": "Excel 文件已准备好。",
+      "question.csv-json": "看起来对吗？",
+      "help.csv-json": "请检查预览。每一行会变成一个对象。",
+      "buttonPlain.csv-json": "转为 JSON",
+      "outcomePlain.csv-json": "你将得到 **一个 JSON 文件**。",
+      "done.csv-json": "文件已准备好。",
+      "question.json-csv": "看起来对吗？",
+      "help.json-csv": "请检查预览。对象会变成行和列。",
+      "buttonPlain.json-csv": "转为 CSV",
+      "outcomePlain.json-csv": "你将得到 **一个 CSV 文件**。",
+      "done.json-csv": "文件已准备好。",
+      "question.table-csv": "看起来对吗？",
+      "help.table-csv": "请检查预览。保存的文件中，制表符会换成逗号。",
+      "buttonPlain.table-csv": "转为 CSV",
+      "outcomePlain.table-csv": "你将得到 **一个 CSV 文件**。",
+      "done.table-csv": "文件已准备好。",
+      "question.combine": "表格按什么顺序排列？",
+      "help.combine": "调整文件顺序。相同的列会上下拼接成一个表格。",
+      "buttonPlain.combine": "合并表格",
+      "outcomePlain.combine": "你将得到 **一个 CSV 文件**，相同的列已合并。",
+      "done.combine": "文件已准备好。",
+      "question.combine-sheets": "哪些工作表要合在一起？",
+      "help.combine-sheets": "选择列相同的工作表，上下拼接成一个表格。",
+      "buttonPlain.combine-sheets": "合并工作表",
+      "outcomePlain.combine-sheets": "你将得到 **一个 CSV 文件**，所选工作表已合并。",
+      "done.combine-sheets": "文件已准备好。",
+      "question.split": "每个文件放多少行？",
+      "help.split": "选择每个文件的行数。每个文件都保留列标题。",
+      "buttonPlain.split": "拆分 CSV",
+      "outcomePlain.split": "你将得到打包在一个 ZIP 中的 **CSV 文件**。",
+      "done.split": "文件已准备好。",
+      "question.clean": "需要整理什么？",
+      "help.clean": "选择清理选项和要保留的列。",
+      "buttonPlain.clean": "清理 CSV",
+      "outcomePlain.clean": "你将得到 **一个 CSV 文件**，已按所选方式清理。",
+      "done.clean": "文件已准备好。",
+      "question.inspect": "想查看什么？",
+      "help.inspect": "浏览工作表，预览其中的行和列。",
+      "buttonPlain.inspect": "刷新预览",
+      "outcomePlain.inspect": "你将看到 **表格预览**。",
+      "done.inspect": "预览已准备好。",
+      "button.xlsx-csv": "生成 {n} 个 CSV 文件",
+      "button.xlsx-csvOne": "生成 {n} 个 CSV 文件",
+      "button.combine": "合并 {n} 个表格",
+      "button.combineOne": "合并 {n} 个表格",
+      "button.combine-sheets": "合并 {n} 个工作表",
+      "button.combine-sheetsOne": "合并 {n} 个工作表",
+      "button.split": "拆分为 {n} 个文件",
+      "button.splitOne": "拆分为 {n} 个文件",
+      "outcome.xlsx-csv": "你将得到打包在一个 ZIP 中的 **{n} 个 CSV 文件**。",
+      "outcome.xlsx-csvOne": "你将得到 **{n} 个 CSV 文件**。",
+      "outcome.csv-xlsx": "你将得到 **一个 Excel 文件**，含 {n} 个工作表。",
+      "outcome.csv-xlsxOne": "你将得到 **一个 Excel 文件**，含 {n} 个工作表。",
+      "outcome.split": "你将得到打包在一个 ZIP 中的 **{n} 个 CSV 文件**。",
+      "outcome.splitOne": "你将得到打包在一个 ZIP 中的 **{n} 个 CSV 文件**。",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "application/json": "JSON",
+      "application/x-ndjson": "NDJSON",
+      "application/zip": "ZIP",
+      "workspace": "你的数据",
+      "bubbleIdle": "把表格拖进来。",
+      "dropHint": "Excel、CSV、TSV 或 JSON",
+      "menuLine": "转换、合并、清理表格。",
+      "openGroup": "打开数据",
+      "unsupportedNext": "请选择表格或工作簿。",
+      "accountRequirement": "无需注册。",
+      "browserStorage": "临时文件保存在浏览器存储或页面内存中。点击“重新开始”会清空这个工作区。",
+      "loading": "正在读取数据行…",
+      "working": "处理中…",
+      "ready": "选择你的表格",
+      "inBox": "已放入 {n} 个表格",
+      "inBoxOne": "已放入 {n} 个表格",
+      "counting": "正在统计行数…",
+      "partial": "已显示 {rows} 行",
+      "partialOne": "已显示 {rows} 行",
+      "previewColumns": "第 {first} 至 {last} 列",
+      "refresh": "刷新",
+      "noSelection": "请至少保留一项。",
+      "status": "{rows} 行，{columns} 列",
+      "statusOneRow": "{rows} 行，{columns} 列",
+      "statusOneColumn": "{rows} 行，{columns} 列",
+      "statusOneRowOneColumn": "{rows} 行，{columns} 列",
+      "removedOne": "已删除 {n} 个重复项",
+      "trimmedOne": "{n} 行已去除首尾空格",
+      "emptyRemovedOne": "已删除 {n} 个空行",
+      "duplicatesRemovedOne": "已删除 {n} 个重复行",
+      "keptOne": "保留 {n} 行",
+      "removed": "已删除 {n} 个重复项",
+      "trimmed": "{n} 行已去除首尾空格",
+      "emptyRemoved": "已删除 {n} 个空行",
+      "duplicatesRemoved": "已删除 {n} 个重复行",
+      "kept": "保留 {n} 行",
+      "convert": "转换",
+      "combine": "合并",
+      "clean": "清理",
+      "split": "拆分",
+      "inspect": "查看内容",
+      "download": "下载",
+      "reset": "重新开始",
+      "cancel": "取消",
+      "done": "用时 {time}",
+      "help": "打开表格帮助",
+      "helpSymbol": "?",
+      "helpText": "除非开启数字和日期识别，文本始终保持为文本。",
+      "flattenHelp": "嵌套 JSON 使用带点号的键名。数组保留其 JSON 文本。",
+      "formulaHelp": "CSV 中以公式符号开头的内容会加单引号。Excel 单元格使用文本值。",
+      "typesHelp": "识别会读取普通数字和 ISO 日期。有歧义的日期保持为文本。",
+      "orderHelp": "表格按显示的顺序合并。",
+      "detected": "识别结果：{encoding}，{delimiter}，{quote}，{lineEnding}",
+      "encodingGuess": "编码仅为推测。请确认，或手动指定编码。",
+      "encodingOverride": "已使用手动指定的编码。",
+      "delimiterGuess": "分隔符仅为推测。请检查预览，或手动指定。",
+      "noQuotes": "没有带引号的单元格",
+      "LF": "LF",
+      "CRLF": "CRLF",
+      "CR": "CR",
+      "mixed": "混合换行符",
+      "none": "无换行符",
+      "bom": "UTF-8 BOM",
+      "quoteDouble": "双引号",
+      "quoteSingle": "单引号",
+      "text": "文本",
+      "number": "数字",
+      "date": "日期",
+      "boolean": "布尔值",
+      "emptyType": "空",
+      "mixedType": "混合",
+      "columnFallback": "第 {n} 列",
+      "columnType": "{name}：{type}",
+      "previewCells": "预览中较长的单元格会被截短。",
+      "preview": "前几行",
+      "previewNote": "预览显示前 {n} 行。",
+      "previewNoteOne": "预览显示前 {n} 行。",
+      "previewOne": "预览显示第一行。",
+      "sheetsLabel": "选择工作表",
+      "columnsLabel": "保留的列",
+      "allSheets": "全部工作表",
+      "progress": "正在读取 {done} / {total}",
+      "rowDetail": "第 {row} 行",
+      "mismatchDetail": "{table} 中的列不一致。",
+      "expected": "应为：{columns}",
+      "found": "实际：{columns}",
+      "fileOrder": "文件顺序",
+      "moveUp": "前移",
+      "moveDown": "后移",
+      "sheetFallback": "表格",
+      "sheetName": "sheet",
+      "zipName": "tables.zip",
+      "csvName": "table.csv",
+      "jsonName": "table.json",
+      "xlsxName": "tables.xlsx",
+      "partName": "part",
+      "splitValue": "分组 {n}",
+      "selection": "{file} / {sheet}",
+      "sheetsReady": "{n} 个工作表已就绪",
+      "sheetsReadyOne": "{n} 个工作表已就绪",
+      "format": "{n} 个表格已就绪",
+      "formatOne": "{n} 个表格已就绪",
+      "menuBadge": "XLS",
+      "actionHint.xlsx-csv": "每个文件一个结果，另附 ZIP",
+      "action.xlsx-csv": "Excel 转 CSV",
+      "actionHint.csv-xlsx": "编号和长数字保持原样",
+      "action.csv-xlsx": "CSV 转 Excel",
+      "actionHint.csv-json": "每个文件一个结果，另附 ZIP",
+      "action.csv-json": "CSV 转 JSON",
+      "actionHint.json-csv": "每个文件一个结果，另附 ZIP",
+      "action.json-csv": "JSON 转 CSV",
+      "actionHint.table-csv": "每个文件一个结果，另附 ZIP",
+      "action.table-csv": "TSV 转 CSV",
+      "actionHint.combine": "上下拼接列相同的表格",
+      "action.combine": "CSV 合并",
+      "actionHint.split": "按行数或按某一列拆分",
+      "action.split": "CSV 拆分",
+      "actionHint.clean": "去除首尾空格，删除空行和重复行",
+      "action.clean": "清理",
+      "actionHint.inspect": "预览行和列",
+      "action.inspect": "查看内容",
+      "actionHint.combine-sheets": "把工作表拼成一个表格",
+      "action.combine-sheets": "合并工作表",
+      "sortType": "识别为",
+      "sortDirection": "方向",
+      "textSort": "文本",
+      "numberSort": "数字",
+      "dateSort": "ISO 日期",
+      "autoSort": "自动识别",
+      "asc": "升序",
+      "desc": "降序",
+      "addSort": "添加列",
+      "removeRule": "移除",
+      "addFilter": "添加筛选",
+      "filterOperation": "保留满足条件的行",
+      "filterValue": "值",
+      "contains": "包含",
+      "equals": "等于",
+      "empty": "为空",
+      "not-empty": "不为空",
+      "gt": "大于",
+      "gte": "大于等于",
+      "lt": "小于",
+      "lte": "小于等于",
+      "columnOrder": "列顺序",
+      "moveColumnUp": "前移",
+      "moveColumnDown": "后移",
+      "previewTable": "预览表格",
+      "batchTransform": "所有表格使用相同的设置。多个结果打包为 ZIP 下载。",
+      "pairHelp": "第一个文件是原表；第二个是更新后的表格。",
+      "joinHelp": "保留第一个表格的所有行。查找键重复时，使用其在源表中的第一行。",
+      "headerHelp": "表头识别仅为推测。如果预览不对，请选择“是表头”或“是数据”。",
+      "reportStatus": "变化",
+      "reportKey": "键值",
+      "reportColumn": "列",
+      "reportBefore": "修改前",
+      "reportAfter": "修改后",
+      "reportSide": "表格",
+      "reportCount": "数量",
+      "addedStatus": "新增",
+      "removedStatus": "删除",
+      "changedStatus": "修改",
+      "duplicateStatus": "重复键",
+      "unmatchedStatus": "未匹配的键",
+      "leftSide": "第一个",
+      "rightSide": "第二个",
+      "compareName": "变更",
+      "compareCsv": "changes.csv",
+      "joinName": "匹配结果",
+      "joinCsv": "joined.csv",
+      "joinAudit": "keys.csv",
+      "joinZip": "joined-tables.zip",
+      "comparisonCounts": "新增：{added}。删除：{removedCount}。修改：{changed}。",
+      "joinCounts": "第一个表未匹配：{left}。第二个表未匹配：{right}。第一个表重复：{duplicateLeft}。第二个表重复：{duplicateRight}。",
+      "downloadReport": "下载报告",
+      "action.sort": "表格排序",
+      "actionHint.sort": "按多列排序，相同值保持原有顺序",
+      "question.sort": "按哪些列排序？",
+      "help.sort": "按优先级依次添加列。结果中文本仍保持为文本。",
+      "done.sort": "表格已准备好。",
+      "buttonPlain.sort": "保存排序后的 CSV",
+      "outcomePlain.sort": "你将得到 **排序后的 CSV 文件**，多个表格会打包在一个 ZIP 中。",
+      "action.filter": "表格筛选",
+      "actionHint.filter": "选择列，保留匹配的行，替换文本",
+      "question.filter": "表格里要保留什么？",
+      "help.filter": "必须满足所有筛选条件。选择列并调整顺序，然后设置替换。",
+      "done.filter": "表格已准备好。",
+      "buttonPlain.filter": "保存筛选后的 CSV",
+      "outcomePlain.filter": "你将得到 **筛选后的 CSV 文件**，多个表格会打包在一个 ZIP 中。",
+      "action.compare": "表格对比",
+      "actionHint.compare": "找出新增、删除和修改的单元格",
+      "question.compare": "行按什么方式匹配？",
+      "help.compare": "选择关键列或行位置。报告会写明每个有变化的列。",
+      "done.compare": "表格已准备好。",
+      "buttonPlain.compare": "生成变更报告",
+      "outcomePlain.compare": "你将得到 **一份变更报告**，含修改前后的值。",
+      "action.join": "表格匹配",
+      "actionHint.join": "查找匹配的键，把列带过来",
+      "question.join": "用哪些列连接两个表格？",
+      "help.join": "选择各表的关键列，以及要从第二个表格带入的列。",
+      "done.join": "表格已准备好。",
+      "buttonPlain.join": "生成匹配表格",
+      "outcomePlain.join": "你将得到 **一个 ZIP**，内含匹配后的表格和键值报告。"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "workbookBytes": "打开前会检查工作簿是否超出读取上限。",
+      "rowChars": "过长的行需要先拆分才能打开。",
+      "columns": "受 Excel 列数上限限制。",
+      "splitFiles": "拆分生成的文件数量有上限。",
+      "duplicateRows": "去重追踪的行数有上限。"
+    },
+    "errorMessages": {
+      "invalid-table": "无法读取这个表格。请检查文件和设置。",
+      "ragged-rows": "部分行的列数不一致。请检查显示的那一行。",
+      "column-mismatch": "这些列无法匹配。请检查是否有重复或不同的列标题。",
+      "invalid-columns": "列名为空或重复。请先修正表头。",
+      "flatten-collision": "部分带点号的键名重叠。请先重命名这些 JSON 键。",
+      "invalid-json": "无法读取这些 JSON 对象。请检查文件。",
+      "invalid-options": "这些选项不适用。请检查设置。",
+      "invalid-encoding": "这个编码不适用。请选择其他编码。",
+      "workbook-limit": "这个工作簿超出读取上限。请先导出较小的工作表。",
+      "formula-result-missing": "有公式没有已保存的结果。请先重新计算并保存工作簿。",
+      "cell-limit": "有单元格超出 Excel 的文本长度上限。请改存为 CSV。",
+      "row-limit": "这一行超出读取上限。请先拆分过长的单元格。",
+      "column-limit": "这个表格的列太多。请选择列较少的表格。",
+      "group-limit": "这样拆分会生成太多文件。请选择更大的分组。",
+      "duplicate-limit": "去重追踪已达上限。请先拆分表格。",
+      "storage-required": "本地存储不可用或已满。请释放空间后重试。",
+      "too-many-files": "选择的文件太多。请少选一些。",
+      "file-too-large": "这个文件超出大小上限。请选择较小的文件。",
+      "cancelled": "已停止处理。准备好后可重新开始。",
+      "file-not-found": "本地文件已被移除。请重新选择。",
+      "file-unavailable": "本地文件不可用。请重新选择。",
+      "internal-error": "这个表格未能处理完成。请检查文件后重试。",
+      "unknown-operation": "该操作不可用。请重新开始。",
+      "export-failed": "无法保存下载文件。请再次下载。",
+      "duplicate-key": "有键值出现了不止一次。请修正重复项，或改为按行位置对比。"
+    }
+  },
+  "presets": {
+    "xlsx-to-csv": {
+      "title": "Excel 转 CSV",
+      "h1": "Excel 转 CSV。",
+      "tagline": "把工作表转成 CSV 文件。",
+      "description": "选择需要的工作表，每个转为一个 CSV，多个打包成 ZIP。使用已保存的值，公式不重新计算，请核对日期和公式结果。在本设备上处理，原工作簿不变。",
+      "answer": "Excel 转 CSV 在本设备上读取 XLSX 工作簿，并把工作表导出为 CSV。多个工作簿分别处理，各有单独的结果，另附一个 ZIP；同一工作簿中的多个工作表会打包在一起。单元格使用已保存的值，公式不会重新计算。请核对日期和公式结果。某个工作簿失败不影响其他工作簿。",
+      "steps": [
+        "把工作表转成 CSV 文件。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "可以一次选多个文件吗？",
+          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+        },
+        {
+          "q": "某个文件读取失败怎么办？",
+          "a": "该文件会单独显示错误，其他文件继续处理。"
+        },
+        {
+          "q": "我会得到什么？",
+          "a": "选择工作簿中需要的工作表。每个选中的工作表转为一个 CSV，多个会打包成 ZIP。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "csv-to-xlsx": {
+      "title": "CSV 转 Excel",
+      "h1": "CSV 转 Excel。",
+      "tagline": "把多个表格放进一个工作簿。",
+      "description": "CSV、TSV 转为一个 Excel 工作簿，每个文件一个工作表。默认按文本保留，邮编、电话和长编号不变；超出行数上限会接续到新工作表。",
+      "answer": "把 CSV 或 TSV 文件放进一个 Excel 工作簿，每个文件一个工作表。除非你选择识别数字和日期，否则文本保持为文本。邮编、电话号码和长编号保留原有字符。超出工作表行数上限的表格会接续到另一个工作表，不会丢行。",
+      "steps": [
+        "把多个表格放进一个工作簿。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "我会得到什么？",
+          "a": "CSV 或 TSV 文件会放进一个 Excel 工作簿，每个文件一个工作表。除非你选择识别数字和日期，否则文本保持为文本。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        },
+        {
+          "q": "邮编和长数字会保持原样吗？",
+          "a": "会。除非开启数字和日期识别，单元格都保持为文本，所以邮编、电话号码和长编号的每个字符都会保留。"
+        }
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV 转 JSON",
+      "h1": "CSV 转 JSON。",
+      "tagline": "把表格行转成 JSON 对象。",
+      "description": "在本设备上把 CSV 行转为 JSON 对象数组。首行作为键名，单元格值保持为字符串。列名重复或为空时需先修正。",
+      "answer": "CSV 转 JSON 在本设备上读取表格，输出对象数组。首行提供键名，单元格值保持为字符串；列名重复或为空会被拒绝。多个文件分别处理，可单独下载，另附一个 ZIP。编码和分隔符识别使用默认设置；没有把握的文件请单独检查。失败的文件不影响其他文件。",
+      "steps": [
+        "把表格行转成 JSON 对象。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "可以一次选多个文件吗？",
+          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+        },
+        {
+          "q": "某个文件读取失败怎么办？",
+          "a": "该文件会单独显示错误，其他文件继续处理。"
+        },
+        {
+          "q": "我会得到什么？",
+          "a": "在本设备上把 CSV 行转为 JSON 对象数组。首行提供键名，单元格值保持为字符串。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON 转 CSV",
+      "h1": "JSON 转 CSV。",
+      "tagline": "把 JSON 变成表格。",
+      "description": "把对象数组或换行分隔的 JSON 转为 CSV。嵌套字段变成点号列名，数组保留 JSON 文本，缺失值留空，公式开头字符会受保护。",
+      "answer": "JSON 转 CSV 在本设备上读取对象数组或换行分隔的 JSON。嵌套字段变成带点号的列名；数组保留 JSON 文本，缺失值变成空单元格。点号列名冲突会被拒绝，公式开头字符会受保护。多个文件各自生成结果，另附一个 ZIP。某个文件失败不影响其他文件。",
+      "steps": [
+        "把 JSON 变成表格。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "可以一次选多个文件吗？",
+          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+        },
+        {
+          "q": "某个文件读取失败怎么办？",
+          "a": "该文件会单独显示错误，其他文件继续处理。"
+        },
+        {
+          "q": "我会得到什么？",
+          "a": "把对象数组或换行分隔的 JSON 对象转为 CSV。嵌套字段变成带点号的列名，数组保留 JSON 文本。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "tsv-to-csv": {
+      "title": "TSV 转 CSV",
+      "h1": "TSV 转 CSV。",
+      "tagline": "制表符换成逗号，文本不变。",
+      "description": "在本设备上把制表符分隔的表格转为逗号分隔的 CSV。引号内的制表符和换行留在单元格内，文本字符不变，列数不一致的行会提示。",
+      "answer": "TSV 转 CSV 在本设备上读取制表符分隔的表格。引号内的制表符和换行留在单元格内；文本值保留原有字符，公式开头字符会受保护。列数不一致的行会被拒绝。多个文件分别处理，可单独下载，另附一个 ZIP。没有把握的编码请单独检查；某个文件失败不影响其他文件。",
+      "steps": [
+        "制表符换成逗号，文本不变。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "可以一次选多个文件吗？",
+          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+        },
+        {
+          "q": "某个文件读取失败怎么办？",
+          "a": "该文件会单独显示错误，其他文件继续处理。"
+        },
+        {
+          "q": "我会得到什么？",
+          "a": "在本设备上把制表符分隔的表格转为逗号分隔的 CSV。引号内的制表符和换行留在单元格内。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "merge-csv": {
+      "title": "CSV 合并",
+      "h1": "合并 CSV 文件。",
+      "tagline": "把列相同的表格合成一个文件。",
+      "description": "在本设备上把 CSV、TSV 或工作表合并成一个 CSV。按列标题匹配，列顺序不同也能对齐；某表缺少的列留空。",
+      "answer": "在本设备上把 CSV、TSV 或工作簿中的工作表合并成一个 CSV 表格。列按标题匹配，所以列顺序不同的表格也能对齐。只在部分表格中出现的列，在其他表格的行里留空。结果中表头只出现一次，行按所选的文件顺序排列。",
+      "steps": [
+        "把列相同的表格合成一个文件。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "我会得到什么？",
+          "a": "在本设备上把 CSV、TSV 或工作簿中的工作表合并成一个 CSV 表格。列按标题匹配，所以列顺序不同也没关系。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        },
+        {
+          "q": "文件的列顺序不一样怎么办？",
+          "a": "列按标题匹配，所以顺序无关紧要。某个文件缺少的列，在该文件的行里留空。"
+        }
+      ]
+    },
+    "split-csv": {
+      "title": "CSV 拆分",
+      "h1": "拆分 CSV。",
+      "tagline": "每一部分各成一个 CSV。",
+      "description": "把一个 CSV、TSV 或工作表拆成多个 CSV 文件，打包为 ZIP。可按行数拆分，也可按某列的值分组。每个文件都保留表头。",
+      "answer": "把一个 CSV、TSV 或工作簿中的工作表拆分成多个 CSV 文件，打包在一个 ZIP 中。可以设定每部分的行数，也可以按某一列的值给行分组。每个文件都保留表头。分组值保留在数据中，文件名使用安全的编号，避免重名和路径字符。",
+      "steps": [
+        "每一部分各成一个 CSV。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "我会得到什么？",
+          "a": "把一个 CSV、TSV 或工作簿中的工作表拆分成多个 CSV 文件，打包在一个 ZIP 中。可以设定每部分的行数，也可以按某一列的值给行分组。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        },
+        {
+          "q": "拆分后每个文件都有表头吗？",
+          "a": "有。ZIP 中的每个文件开头都是与原表相同的表头。"
+        }
+      ]
+    },
+    "remove-duplicate-rows": {
+      "title": "删除重复行",
+      "h1": "删除重复行。",
+      "tagline": "每一行只留一份。",
+      "description": "在本设备上删除 CSV、TSV 或工作表中完全相同的重复行。可先去除首尾空格和空行，再选择要保留的列。",
+      "answer": "在本设备上删除一个 CSV、TSV 或工作簿工作表中完全相同的重复行。可以选择先去除首尾空格、删除空行，再选择要保留的列。工作区会显示每一步删除了多少行。查重比较的是完整的行，之后才保存所选的列。",
+      "steps": [
+        "每一行只留一份。",
+        "检查预览和你的选择。",
+        "下载一份副本保存。"
+      ],
+      "faq": [
+        {
+          "q": "我会得到什么？",
+          "a": "在本设备上删除一个 CSV、TSV 或工作簿工作表中完全相同的重复行。可以选择先去除首尾空格、删除空行，再选择要保留的列。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具就绪后，处理过程无需联网。请保持页面打开。"
+        },
+        {
+          "q": "什么样的行算重复？",
+          "a": "所有单元格都完全相同的行。如果不想让多余的空格算作差异，请先开启去除首尾空格。"
+        }
+      ]
+    },
+    "sort-csv": {
+      "title": "CSV 排序",
+      "h1": "给行排好顺序。",
+      "tagline": "选择列，相同的行排在一起。",
+      "description": "在你的设备上为 CSV、TSV 或 Excel 表格排序，输出 CSV。按优先级添加列，结果中文本仍是文本。",
+      "answer": "CSV 排序在你的设备上按一列或多列为 CSV、TSV 和 Excel 表格排序。每一列可选择按文本、数字、ISO 日期或自动识别的值排序，升序降序均可。值相同的行保持原有顺序。表头识别可以手动更改。CSV 输出中的值保持为文本，公式开头字符受保护。多个表格打包为 ZIP 下载。",
+      "steps": [
+        "选择你的表格。",
+        "按优先级依次添加列。结果中文本仍保持为文本。",
+        "检查结果并下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "排序是稳定的吗？",
+          "a": "排序值相同的行保持原有顺序，跨临时排序分段时也一样。"
+        },
+        {
+          "q": "日期怎么排序？",
+          "a": "ISO 日历日期和带时区的时间戳请选择“ISO 日期”。升序时，无法识别的值排在有效日期之后。"
+        },
+        {
+          "q": "可以给大表格排序吗？",
+          "a": "分隔符文本采用分块读取和临时排序分段。打开 Excel 时仍受现有的工作簿大小限制。"
+        }
+      ]
+    },
+    "filter-csv": {
+      "title": "CSV 筛选",
+      "h1": "只留下你需要的行。",
+      "tagline": "选列，筛行，替换文本。",
+      "description": "在你的设备上筛选 CSV、TSV 或 Excel 表格，输出 CSV。必须满足所有筛选条件。选择列并调整顺序，然后设置替换。",
+      "answer": "CSV 筛选在你的设备上从 CSV、TSV 和 Excel 表格中保留匹配的行和所选的列。可以保留或删除列、调整输出顺序，并组合使用包含、等于、为空和数值比较。筛选之后，可在一个选定的列内按字面查找替换。值保持为文本，CSV 公式开头字符受保护。多个表格打包为 ZIP 下载。",
+      "steps": [
+        "选择你的表格。",
+        "必须满足所有筛选条件。选择列并调整顺序，然后设置替换。",
+        "检查结果并下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "行筛选条件都要满足吗？",
+          "a": "是的，筛选条件之间是“且”（AND）关系。“包含”和“等于”按字面比较，区分大小写。"
+        },
+        {
+          "q": "可以调整列的顺序吗？",
+          "a": "选择“保留所选”，再把选中的列移到想要的位置。“删除所选”会按原表顺序保留其余的列。"
+        },
+        {
+          "q": "查找替换会按模式匹配吗？",
+          "a": "它会替换一列中所有完全相同的文本。不会执行正则表达式。"
+        }
+      ]
+    },
+    "compare-csv": {
+      "title": "表格对比",
+      "h1": "看看哪里变了。",
+      "tagline": "两个表格，一份清晰的变更报告。",
+      "description": "在你的设备上对比 CSV、TSV 或 Excel 表格。按关键列或行位置匹配，报告会写明每个有变化的列。",
+      "answer": "表格对比在你的设备上按关键列或行位置检查两个 CSV、TSV 或 Excel 表格。两表的列标题必须一致。预览和可下载的 CSV 或 Excel 报告会标出新增的行、删除的行和修改的单元格，并附列名及修改前后的值。关键值重复时，需要先修正或改为按位置对比。",
+      "steps": [
+        "选择两个表格。",
+        "选择关键列或行位置。报告会写明每个有变化的列。",
+        "检查结果并下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "关键值重复怎么办？",
+          "a": "按关键列对比会停止，不会去猜测匹配。请修正重复的关键值，或改为按行位置对比。"
+        },
+        {
+          "q": "哪些会标记为修改？",
+          "a": "每个修改过的单元格都会在报告中占一行，写明所在列、旧值和新值。新增和删除的行也会列出其单元格。"
+        },
+        {
+          "q": "行顺序不同也能对比吗？",
+          "a": "按关键列匹配时不考虑行顺序。按位置匹配时，第一行与第一行比较，依次往下。"
+        }
+      ]
+    },
+    "merge-csv-by-column": {
+      "title": "表格匹配（按列合并）",
+      "h1": "把两个表格合到一起。",
+      "tagline": "匹配一列，把详细信息带过来。",
+      "description": "在你的设备上按关键列匹配 CSV、TSV 或 Excel 表格。选择各表的关键列，以及要从第二个表格带入的列。",
+      "answer": "表格匹配在你的设备上按所选的关键列匹配两个 CSV、TSV 或 Excel 表格。保留第一个表格的每一行，并从第二个表格带入所选的列。匹配要求文本完全一致，包括空格和大小写。查找键重复时，使用其在源表中的第一行。ZIP 中包含匹配后的 CSV，以及未匹配键和重复键的报告。",
+      "steps": [
+        "选择两个表格。",
+        "选择各表的关键列，以及要从第二个表格带入的列。",
+        "检查结果并下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "匹配后保留哪些行？",
+          "a": "第一个表格的每一行都会保留，按关键值排序。查不到的值留空。"
+        },
+        {
+          "q": "查找键出现两次怎么办？",
+          "a": "取源表中第一行的值。键值报告会列出两个表格中的重复键及其出现次数。"
+        },
+        {
+          "q": "关键值会被转成数字吗？",
+          "a": "关键值按文本完全一致匹配。带前导零的编号、空格和大小写都会区分。"
+        }
+      ]
+    }
+  }
+}

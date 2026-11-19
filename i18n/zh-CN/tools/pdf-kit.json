@@ -1,0 +1,1024 @@
+{
+  "content": {
+    "title": "PDF 工具箱",
+    "h1": "合并、拆分、整理 PDF。",
+    "tagline": "合并、拆分、排序。留下你需要的页面。",
+    "description": "PDF 合并、拆分、整理页面，PDF 转图片、提取文字，也能把图片合成 PDF。文件留在你的设备上。",
+    "answer": "PDF 工具箱在设备上合并、拆分和整理 PDF，不上传文件。结构类编辑会保留页面内容、尺寸和旋转方向。它还能把页面渲染成图片、用图片生成 PDF，并提取已有的文字。加密的文件请先用“PDF 解密”并输入你的密码；不支持扫描件文字和 OCR。每个文件最大 200 MB，总共最多 2000 页。",
+    "featureList": [
+      "所有操作免费",
+      "不上传文件",
+      "结构类编辑保留可选中的文字"
+    ],
+    "steps": [
+      "为你的 PDF 或图片选择一个操作。",
+      "排列页面，或选择输出方式。",
+      "保存一份副本，原文件保持不变。"
+    ],
+    "faq": [
+      {
+        "q": "处理后文字还能选中吗？",
+        "a": "合并、拆分和页面编辑会直接复制 PDF 页面，不会把页面渲染成图片。“PDF 转图片”则会生成图片。"
+      },
+      {
+        "q": "能打开加密的 PDF 吗？",
+        "a": "先选择“PDF 解密”并输入你的密码。本工具不会猜测密码。"
+      },
+      {
+        "q": "有哪些限制？",
+        "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+      },
+      {
+        "q": "能提取哪些文字？",
+        "a": "不支持扫描件文字和 OCR。“提取文字”只读取 PDF 中已有的文字层。"
+      },
+      {
+        "q": "可以离线使用吗？",
+        "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+      }
+    ],
+    "paramLabels": {
+      "protect": "PDF 加密",
+      "unlock": "PDF 解密",
+      "numbers": "添加页码",
+      "watermark": "PDF 加水印",
+      "sign": "PDF 签名",
+      "clean": "清除 PDF 信息",
+      "compress": "PDF 压缩",
+      "password": "打开密码",
+      "position": "位置",
+      "top-left": "左上",
+      "top-centre": "上方居中",
+      "top-right": "右上",
+      "bottom-left": "左下",
+      "bottom-centre": "下方居中",
+      "bottom-right": "右下",
+      "startNumber": "起始数字",
+      "firstPage": "编号起始页",
+      "numberFormat": "页码格式",
+      "number": "1",
+      "fraction": "1 / 7",
+      "page-label": "Page 1",
+      "fontSize": "页码字号",
+      "watermarkText": "水印文字",
+      "watermarkStyle": "水印布局",
+      "diagonal": "斜向",
+      "centred": "居中",
+      "opacity": "不透明度",
+      "watermarkSize": "水印大小",
+      "signatureKind": "签名",
+      "keepDrawing": "本次会话内保留手写签名",
+      "draw": "手写",
+      "type": "输入文字",
+      "upload": "选择图片",
+      "signatureText": "你的名字",
+      "signatureStrokes": "签名笔画",
+      "signatureUpload": "签名图片",
+      "signatureUploadType": "图片类型",
+      "signatureData": "签名图像",
+      "signatureX": "水平位置",
+      "signatureY": "垂直位置",
+      "signatureWidth": "签名宽度",
+      "removeComments": "删除注释",
+      "compression": "压缩程度",
+      "light": "轻度",
+      "balanced": "均衡",
+      "strong": "高强度",
+      "mode": "操作",
+      "intent": "页面选择",
+      "ranges": "页码范围",
+      "splitMode": "拆分方式",
+      "every": "每个文件的页数",
+      "format": "图片格式",
+      "scale": "图片缩放比例",
+      "pageSize": "页面尺寸",
+      "margin": "页边距（磅）",
+      "pages": "页面排列",
+      "page": "页码",
+      "merge": "PDF 合并",
+      "split": "PDF 拆分",
+      "organise": "整理页面",
+      "images": "PDF 转图片",
+      "from-images": "图片转 PDF",
+      "text": "提取文字",
+      "all": "全部页面",
+      "remove": "删除页面",
+      "extract": "提取页面",
+      "rotate": "旋转页面",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "fit": "适应图片",
+      "a4": "A4",
+      "letter": "Letter",
+      "textFormat": "文本格式",
+      "plain": "纯文本",
+      "md": "Markdown"
+    },
+    "ui": {
+      "action.protect": "PDF 加密",
+      "actionHint.protect": "设置打开密码，使用 AES-256 加密",
+      "question.protect": "要给这个 PDF 设置什么打开密码？",
+      "help.protect": "请另行保存好密码。密码使用后即被清除。",
+      "buttonPlain.protect": "加密 PDF",
+      "outcomePlain.protect": "每个文件都会得到**一份带密码保护的 PDF**。",
+      "done.protect": "你的 PDF 准备好了。",
+      "action.unlock": "PDF 解密",
+      "actionHint.unlock": "用你的密码保存一份解密副本",
+      "question.unlock": "你的 PDF 用什么密码打开？",
+      "help.unlock": "请输入你自己文件的密码。只有权限限制时请留空。",
+      "buttonPlain.unlock": "解密 PDF",
+      "outcomePlain.unlock": "每个文件都会得到**一份已解密的 PDF**。",
+      "done.unlock": "你的 PDF 准备好了。",
+      "action.numbers": "添加页码",
+      "actionHint.numbers": "六个位置可选，自定起始页和起始数字",
+      "question.numbers": "页码放在哪里？",
+      "help.numbers": "选择位置、编号起始页、起始数字、格式和字号。",
+      "buttonPlain.numbers": "添加页码",
+      "outcomePlain.numbers": "每个文件都会得到**一份带页码的 PDF**。",
+      "done.numbers": "你的 PDF 准备好了。",
+      "action.watermark": "PDF 加水印",
+      "actionHint.watermark": "自定文字，斜向或居中",
+      "question.watermark": "水印写什么？",
+      "help.watermark": "设置文字、布局、不透明度、大小和页码范围。范围留空即为全部页面。",
+      "buttonPlain.watermark": "加水印",
+      "outcomePlain.watermark": "每个文件都会得到**一份带水印的 PDF**。",
+      "done.watermark": "你的 PDF 准备好了。",
+      "action.sign": "PDF 签名",
+      "actionHint.sign": "签名图片，不是数字证书",
+      "question.sign": "签名放在哪里？",
+      "help.sign": "手写、输入文字，或选择 PNG 或 JPG 图片。在预览上拖动签名，再选择大小和页面。",
+      "buttonPlain.sign": "添加签名",
+      "outcomePlain.sign": "每个文件都会得到**一份带签名图片的 PDF**。",
+      "done.sign": "你的 PDF 准备好了。",
+      "action.clean": "清除 PDF 信息",
+      "actionHint.clean": "文档信息、脚本、附件和缩略图",
+      "question.clean": "也删除注释吗？",
+      "help.clean": "会删除文档信息、XMP、脚本、附件和缩略图。页面上的文字和图片保留。",
+      "buttonPlain.clean": "清除信息",
+      "outcomePlain.clean": "每个文件都会得到**一份已清除信息的 PDF**。",
+      "done.clean": "你的 PDF 准备好了。",
+      "action.compress": "PDF 压缩",
+      "actionHint.compress": "缩小 JPEG 图片，文字和矢量图形不变",
+      "question.compress": "要保留多少图片细节？",
+      "help.compress": "“轻度”保留更多图片细节。“均衡”和“高强度”使用更少的像素和更低的 JPEG 质量。",
+      "buttonPlain.compress": "压缩 PDF",
+      "outcomePlain.compress": "你会得到**一份更小的 PDF**；如果没能变小，则提供原文件。",
+      "done.compress": "你的 PDF 准备好了。",
+      "unlockFirst": "先解密",
+      "unlockContinue": "继续编辑",
+      "unlockedHelp": "下载解密后的副本，或继续之前的操作。",
+      "signatureCanvas": "手写你的签名",
+      "clearSignature": "清除签名",
+      "keepSignature": "本次会话内保留手写签名",
+      "signatureNotice": "这里添加的是签名图片，不是基于证书的数字签名。",
+      "signaturePicture": "签名图片",
+      "signatureMove": "签名位置",
+      "signatureMoveHelp": "拖动来放置。方向键可移动签名；按住 Shift 移动得更远。",
+      "signatureUploadHelp": "PNG 或 JPG。白色背景会变成透明。",
+      "previewLive": "首个受影响的页面",
+      "previewPending": "正在更新预览…",
+      "previewRetry": "刷新预览",
+      "batchTextOutcome": "你会得到**多个单独的文本文件**，另附一个 ZIP。",
+      "batchNotice": "每个 PDF 使用相同的设置。页码范围必须适用于每个文件。",
+      "batchOutcome": "你会得到 **{n} 个单独的 PDF**，另附一个 ZIP。",
+      "batchReady": "{n} 个 PDF 已就绪",
+      "batchReadyOne": "{n} 个 PDF 已就绪",
+      "batchZip": "下载 ZIP",
+      "batchDownload": "下载 {name}",
+      "batchFailed": "{name}：{error}",
+      "sizeBeforeAfter": "{name}：{before} → {after}",
+      "smallerBy": "缩小了 {percent}%",
+      "compressionHelp.light": "保留最多的图片细节。节省的空间最少。",
+      "compressionHelp.balanced": "适合分享和发邮件。",
+      "compressionHelp.strong": "文件最小。图片细节会明显损失。",
+      "nothingSmaller": "文件没有变小。原文件已备好。",
+      "smallerReady": "更小的副本已备好。",
+      "bytes": "{n} 字节",
+      "bytesOne": "{n} 字节",
+      "removalList": "已找到并删除",
+      "noDetails": "没有找到相关信息。",
+      "infoFields": "Info 字段",
+      "xmp": "XMP 数据流",
+      "javascript": "JavaScript 动作",
+      "attachments": "嵌入的附件",
+      "thumbnails": "页面缩略图",
+      "comments": "页面注释",
+      "cleanNotice": "页面上的文字和图片仍然保留。这不是涂黑脱敏处理。",
+      "numberPreviewHelp": "预览显示第一个 PDF 中第一个编号的页面。",
+      "rangesAll": "全部页面",
+      "signatureDefaultPages": "范围留空则在全部页面签名。",
+      "privacyLine": "不上传，无需注册。",
+      "fileCount": "{n} 个文件",
+      "fileCountOne": "{n} 个文件",
+      "reorderHint": "拖动调整顺序",
+      "addFiles": "添加文件",
+      "sortByName": "按名称排序",
+      "removeFile": "移除 {name}",
+      "removeSymbol": "×",
+      "optionHelp.pageSize.fit": "每张图片各成一页，页面与图片同尺寸。",
+      "optionHelp.pageSize.a4": "图片居中放在 A4 页面上。",
+      "optionHelp.pageSize.letter": "图片居中放在美式 Letter 页面上。",
+      "optionHelp.compression.light": "保留最多的图片细节。节省的空间最少。",
+      "optionHelp.compression.balanced": "适合分享和发邮件。",
+      "optionHelp.compression.strong": "文件最小。图片细节会明显损失。",
+      "optionHelp.format.image/png": "文字清晰，适合纯色画面。文件较大。",
+      "optionHelp.format.image/jpeg": "文件较小。适合照片。",
+      "optionLabel.splitMode.ranges": "按输入的范围",
+      "optionLabel.splitMode.every": "每隔几页",
+      "optionHelp.splitMode.ranges": "你输入的每个范围生成一个 PDF。",
+      "optionHelp.splitMode.every": "每隔几页生成一个新 PDF。",
+      "optionHelp.textFormat.plain": "只有文字，按阅读顺序排列。",
+      "optionHelp.textFormat.md": "标题、列表和表格转为 Markdown。",
+      "optionHelp.watermarkStyle.diagonal": "从页面一角斜穿到对角。",
+      "optionHelp.watermarkStyle.centred": "水平放在页面正中。",
+      "question.split-every": "每个文件放几页？",
+      "help.split-every": "选择每个文件的页数。最后一个文件的页数可能更少。",
+      "done.split-every": "你的文件准备好了。",
+      "fileBadgeOther": "FILE",
+      "question.merge": "按什么顺序排列？",
+      "help.merge": "调整文件顺序。为图片选择页面尺寸和页边距。",
+      "buttonPlain.merge": "合并 PDF",
+      "outcomePlain.merge": "你会得到**一个 PDF**。",
+      "done.merge": "你的 PDF 准备好了。",
+      "question.split": "每个新文件包含哪些页？",
+      "help.split": "输入页码范围，用逗号分隔。每个范围生成一个 PDF。",
+      "buttonPlain.split": "拆分 PDF",
+      "outcomePlain.split": "你会按页码范围得到 **PDF 文件**。",
+      "done.split": "你的文件准备好了。",
+      "question.organise": "按你想要的方式排列页面。",
+      "help.organise": "保存前可以移动、旋转、复制或删除页面。",
+      "buttonPlain.organise": "保存 PDF",
+      "outcomePlain.organise": "你会得到**一个 PDF**，包含你选中的页面。",
+      "done.organise": "你的 PDF 准备好了。",
+      "question.remove": "要删掉哪些页？",
+      "help.remove": "删除不需要的页面，然后保存副本。",
+      "buttonPlain.remove": "保存 PDF",
+      "outcomePlain.remove": "你会得到**一个 PDF**，包含你保留的页面。",
+      "done.remove": "你的 PDF 准备好了。",
+      "question.extract": "要保留哪些页？",
+      "help.extract": "输入页码范围，用逗号分隔。它们会合成一个 PDF。",
+      "buttonPlain.extract": "提取页面",
+      "outcomePlain.extract": "你会得到**一个 PDF**，包含你选中的页面。",
+      "done.extract": "你的 PDF 准备好了。",
+      "question.images": "要哪种图片格式？",
+      "help.images": "选择 PNG 或 JPG。每一页生成一张图片。",
+      "buttonPlain.images": "生成图片",
+      "outcomePlain.images": "你会在一个 ZIP 中得到**各页图片**。",
+      "done.images": "你的文件准备好了。",
+      "question.from-images": "图片按什么顺序排列？",
+      "help.from-images": "调整图片顺序，然后选择页面尺寸和页边距。",
+      "buttonPlain.from-images": "生成 PDF",
+      "outcomePlain.from-images": "你会得到**一个 PDF**。",
+      "done.from-images": "你的 PDF 准备好了。",
+      "question.text": "要提取这个 PDF 里的文字吗？",
+      "help.text": "正在准备文字。准备好后即可下载。",
+      "buttonPlain.text": "提取文字",
+      "outcomePlain.text": "你会得到**一个文本文件**。",
+      "done.text": "你的文字准备好了。",
+      "button.merge": "合并 {n} 个文件",
+      "button.mergeOne": "合并 {n} 个文件",
+      "button.split": "拆成 {n} 个文件",
+      "button.splitOne": "拆成 {n} 个文件",
+      "button.organise": "保存 {n} 页",
+      "button.organiseOne": "保存 {n} 页",
+      "button.remove": "保存 {n} 页",
+      "button.removeOne": "保存 {n} 页",
+      "button.extract": "提取 {n} 页",
+      "button.extractOne": "提取 {n} 页",
+      "button.images": "生成 {n} 张图片",
+      "button.imagesOne": "生成 {n} 张图片",
+      "outcome.pages": "你会得到**一个 PDF**，共 {n} 页。",
+      "outcome.pagesOne": "你会得到**一个 PDF**，共 {n} 页。",
+      "outcome.split": "你会在一个 ZIP 中得到 **{n} 个 PDF**：{ranges}。",
+      "outcome.splitOne": "你会得到 **{n} 个 PDF**：{ranges}。",
+      "rangeSingle": "第 {n} 页",
+      "rangeMany": "第 {first}–{last} 页",
+      "rangeJoin": "、",
+      "rangeLast": "和",
+      "outcome.images": "你会在一个 ZIP 中得到 **{n} 张图片**。",
+      "outcome.imagesOne": "你会在一个 ZIP 中得到 **{n} 张图片**。",
+      "menuBadge": "PDF",
+      "actionHint.merge": "把 PDF 和图片按你的顺序合成一个 PDF",
+      "action.merge": "PDF 合并",
+      "actionHint.split": "按页码范围或每隔几页拆分",
+      "action.split": "PDF 拆分",
+      "actionHint.organise": "重新排序、旋转、复制或删除",
+      "action.organise": "整理页面",
+      "actionHint.images": "每页生成一张 PNG 或 JPG",
+      "action.images": "导出图片",
+      "actionHint.from-images": "每张图片一页",
+      "action.from-images": "图片转 PDF",
+      "actionHint.text": "每个文件一个结果，另附 ZIP",
+      "action.text": "提取文字",
+      "actionHint.remove": "删掉不需要的页面",
+      "action.remove": "删除页面",
+      "actionHint.extract": "只保留你选中的页面",
+      "action.extract": "提取页面",
+      "bubbleIdle": "把你的文件拖进来。",
+      "dropHint": "PDF、JPG 或 PNG",
+      "dropHint.application/pdf": "PDF 文件",
+      "menuLine": "合并、拆分、整理 PDF 页面。",
+      "openGroup": "打开 PDF",
+      "unsupportedNext": "请选择 PDF 或图片。",
+      "accountRequirement": "无需注册。",
+      "browserStorage": "临时文件保存在浏览器存储或页面内存中。点“重新开始”会清空这个工作区。",
+      "workspace": "你的 PDF",
+      "ready": "已放入 {n} 个文件",
+      "readyOne": "已放入 {n} 个文件",
+      "extractRun": "提取",
+      "removeHelp": "删除页面，然后保存副本。",
+      "extractHelp": "选择要保留的页码范围。",
+      "pageCount": "{n} 页",
+      "pageCountOne": "{n} 页",
+      "organised": "{n} 页，已删除 {removed} 页",
+      "organisedOne": "{n} 页，已删除 {removed} 页",
+      "merged": "已合并 {n} 个文件",
+      "mergedOne": "已合并 {n} 个文件",
+      "split": "{n} 个 PDF 已就绪",
+      "splitOne": "{n} 个 PDF 已就绪",
+      "imagesDone": "{n} 张图片已就绪",
+      "imagesDoneOne": "{n} 张图片已就绪",
+      "pdfDone": "已保存 {n} 页",
+      "pdfDoneOne": "已保存 {n} 页",
+      "textDone": "文字已就绪",
+      "working": "处理中…",
+      "progress": "第 {done} / {total} 页",
+      "merge": "合并",
+      "splitRun": "拆分",
+      "save": "保存 PDF",
+      "imagesRun": "生成图片",
+      "fromImagesRun": "生成 PDF",
+      "textRun": "提取文字",
+      "download": "下载",
+      "reset": "重新开始",
+      "cancel": "取消",
+      "loading": "正在打开页面…",
+      "preview": "第 {n} 页",
+      "previewError": "无法预览。换一页试试。",
+      "files": "文件顺序",
+      "pagesLabel": "页面顺序",
+      "moveBefore": "前移",
+      "moveAfter": "后移",
+      "rotate": "旋转页面",
+      "delete": "删除页面",
+      "duplicate": "复制页面",
+      "select": "选择第 {n} 页",
+      "help": "打开 PDF 帮助",
+      "helpSymbol": "?",
+      "helpText": "拖动调整顺序，或使用“前移”和“后移”。",
+      "rangeHint": "可输入如 1-3, 7, 10- 这样的范围。",
+      "downloadFailed": "无法保存下载文件。请重试。",
+      "done": "用时 {time}",
+      "application/pdf": "PDF",
+      "application/zip": "ZIP",
+      "image/jpeg": "JPG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "image/avif": "AVIF",
+      "image/gif": "GIF",
+      "text/plain": "文本",
+      "pageMarker": "--- 第 {n} 页 ---",
+      "rangeExample": "1-3, 7, 10-",
+      "rangesHelp": "页码范围",
+      "clearResult": "修改选择",
+      "selected": "第 {n} 页，旋转 {rotation}°",
+      "text/markdown": "Markdown",
+      "action.markdown": "PDF 转 Markdown",
+      "actionHint.markdown": "标题、列表和表格，另附 ZIP",
+      "question.markdown": "要把这个 PDF 转成 Markdown 吗？",
+      "help.markdown": "标题、列表和表格根据版面推断得出。准备好后即可下载。",
+      "buttonPlain.markdown": "生成 Markdown",
+      "outcomePlain.markdown": "你会得到**一个 Markdown 文件**。",
+      "done.markdown": "你的 Markdown 准备好了。"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "totalPages": "每次任务最多 2000 页。",
+      "maxRenderedPixels": "每个渲染页面最多 40 百万像素。",
+      "signatureBytes": "签名图片最大 10 MB。",
+      "lightPixelsPerInch": "“轻度”的目标是每英寸 200 像素。",
+      "balancedPixelsPerInch": "“均衡”的目标是每英寸 144 像素。",
+      "strongPixelsPerInch": "“高强度”的目标是每英寸 96 像素。",
+      "lightQuality": "“轻度”使用 JPEG 质量 0.85。",
+      "balancedQuality": "“均衡”使用 JPEG 质量 0.72。",
+      "strongQuality": "“高强度”使用 JPEG 质量 0.55。"
+    },
+    "errorMessages": {
+      "wrong-password": "这个密码打不开此 PDF。请检查后重试。",
+      "password-required": "请设置不超过 127 个 UTF-8 字节的打开密码。换一个密码试试。",
+      "signature-required": "请先添加签名。手写、输入文字或选择图片。",
+      "font-unavailable": "PDF 字体不可用。请重新加载此工具。",
+      "unsupported-text": "这个字体不包含部分字符。请使用受支持的字符。",
+      "locked-pdf": "这个 PDF 已加密。请先解密。",
+      "invalid-pdf": "无法读取这个 PDF。请换一个文件。",
+      "file-too-large": "这个文件超过 200 MB。请选择更小的文件。",
+      "page-limit": "这些文件超过 2000 页。请减少页数。",
+      "too-many-files": "选择的文件太多。请少选一些。",
+      "invalid-ranges": "这些页码范围与文件不符。请检查页码。",
+      "invalid-options": "这些设置无法使用。请检查你的选择。",
+      "empty-pages": "没有剩下任何页面。请至少保留一页。",
+      "no-text-layer": "这个 PDF 没有文字层。请用其他工具做 OCR。",
+      "raster-unavailable": "此浏览器无法渲染 PDF 页面。请换用更新的浏览器。",
+      "codec-unavailable": "此浏览器打不开这张图片。试试 JPG 或 PNG。",
+      "render-too-large": "这一页超出图片大小上限。请选择更小的缩放比例。",
+      "image-invalid": "无法打开这张图片。请换一个文件。",
+      "cancelled": "已停止处理。准备好后可重新开始。",
+      "file-unavailable": "本地文件不可用。请重新选择。",
+      "file-not-found": "本地文件已被移除。请重新选择。",
+      "internal-error": "这个 PDF 没能处理完成。请重试。",
+      "unknown-operation": "该操作不可用。请重新开始。",
+      "export-failed": "无法保存下载文件。请重新下载。"
+    }
+  },
+  "presets": {
+    "protect-pdf": {
+      "title": "PDF 加密",
+      "h1": "给你的 PDF 加密。",
+      "tagline": "设置打开密码。",
+      "description": "用 AES-256 加密为 PDF 设置打开密码，单个或批量均可。密码不会写入链接或浏览器存储。",
+      "answer": "PDF 加密在本设备上为 PDF 添加打开密码，使用 AES-256（修订版 6）加密。保存每份加密副本前先设定密码；密码绝不会写入链接或浏览器存储。页面文字和图片保持不变。已加密的文件需先解密；忘记的密码无法在这里找回。",
+      "steps": [
+        "选择要加密的 PDF。",
+        "输入用来打开副本的密码。",
+        "加密文件，然后下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "使用哪种加密方式？",
+          "a": "加密副本使用 AES-256（修订版 6）。较旧的 PDF 阅读器可能需要更新。"
+        },
+        {
+          "q": "我的密码保存在哪里？",
+          "a": "后台处理程序使用密码期间，密码保存在内存中，随后会从输入框中清除。密码绝不会保存到链接或浏览器存储中。"
+        },
+        {
+          "q": "忘记的密码能找回吗？",
+          "a": "不能。请把密码保存在你找得到的地方。"
+        },
+        {
+          "q": "PDF/A 文件可以加密吗？",
+          "a": "可以，但加密后的副本不再是 PDF/A。PDF/A 禁止加密，所以会删除其 XMP 中的合规声明。"
+        }
+      ]
+    },
+    "unlock-pdf": {
+      "title": "PDF 解密",
+      "h1": "解除 PDF 密码。",
+      "tagline": "打开一次，保存一份无密码副本。",
+      "description": "输入你自己 PDF 的密码，保存未加密副本。只有权限限制、没有打开密码的 PDF，密码留空即可解除。",
+      "answer": "PDF 解密用你提供的密码，在本设备上解密你自己的 PDF，并保存一份未加密的副本。密码错误会报错；本工具不会猜测密码。只有权限限制、没有打开密码的文件，密码栏可以留空。原有的页面文字、图片和页面几何尺寸保持不变。",
+      "steps": [
+        "选择你的加密 PDF。",
+        "输入密码；只有权限限制时留空。",
+        "解密文件，然后下载未加密的副本。"
+      ],
+      "faq": [
+        {
+          "q": "这个工具会猜测密码吗？",
+          "a": "不会。请输入能打开你自己文件的密码。"
+        },
+        {
+          "q": "PDF 不用密码就能打开，该怎么办？",
+          "a": "密码栏留空即可。保存的副本会去除权限限制。"
+        },
+        {
+          "q": "密码输错会怎样？",
+          "a": "文件保持不变，并提示你检查密码。每次尝试后输入框都会清空。"
+        }
+      ]
+    },
+    "add-page-numbers-to-pdf": {
+      "title": "PDF 添加页码",
+      "h1": "给 PDF 加页码。",
+      "tagline": "自己决定从哪里开始计数。",
+      "description": "在六个位置之一添加矢量页码，可设起始页、起始数字、格式和字号，旋转页和混合尺寸页面也适用。",
+      "answer": "PDF 添加页码使用内置的 Arimo 字体，在 PDF 页面上写入可选中的矢量文字。可从六个位置中选择，设定编号起始页和起始数字，格式可选纯数字、“当前/总数”计数或“Page”标签。位置会随页面的显示方向和尺寸调整。原有页面文字和图片保持不变；可预览首个受影响的页面。",
+      "steps": [
+        "选择要加页码的 PDF。",
+        "选择位置、起始页、起始数字、格式和字号。",
+        "检查预览，然后保存带页码的副本。"
+      ],
+      "faq": [
+        {
+          "q": "能跳过封面吗？",
+          "a": "把“编号起始页”设为封面后的那一页。“起始数字”决定印出的第一个数字。"
+        },
+        {
+          "q": "旋转过的页面也能用吗？",
+          "a": "页码会跟随页面的显示方向和裁剪区域。尺寸不同的页面各自保持原有的几何尺寸。"
+        },
+        {
+          "q": "分数格式显示什么？",
+          "a": "它显示当前编号，以及这段编号序列的最后一个编号。编号起始页之前的页面不计入。"
+        }
+      ]
+    },
+    "watermark-pdf": {
+      "title": "PDF 加水印",
+      "h1": "给 PDF 加水印。",
+      "tagline": "你的文字，印在你选的页面上。",
+      "description": "添加文字水印：拉丁、希腊、西里尔字母为矢量，中文等文字用设备字体绘成图片。可调方向、不透明度、大小和页面，实时预览。",
+      "answer": "PDF 加水印在本设备上为选定页面添加文字，不会把页面变成图片。拉丁、希腊和西里尔字母是矢量文字；中文等其他文字会用设备字体绘制成透明图片放上去。可选择斜向或居中、不透明度、大小和页码范围。预览显示首个受影响的页面；水印无法防止被去除。",
+      "steps": [
+        "选择要加水印的 PDF。",
+        "输入文字，选择布局、不透明度、大小和页面。",
+        "检查预览，然后保存带水印的副本。"
+      ],
+      "faq": [
+        {
+          "q": "水印是图片吗？",
+          "a": "拉丁、希腊和西里尔字母使用内置的 Arimo 字体，是矢量文字。中文等其他文字会以透明图片放置。"
+        },
+        {
+          "q": "水印可以用中文吗？",
+          "a": "可以。中文、日文、韩文等文字用你设备上的字体绘制。页面内容不会被转成图片。"
+        },
+        {
+          "q": "能只给部分页面加水印吗？",
+          "a": "输入范围，如 1-3, 7。范围留空则给全部页面加水印。"
+        },
+        {
+          "q": "水印能防止编辑或复制吗？",
+          "a": "不能。水印是可见的文字，不是对 PDF 的限制。"
+        }
+      ]
+    },
+    "sign-pdf": {
+      "title": "PDF 签名",
+      "h1": "添加你的签名。",
+      "tagline": "手写、输入，或选一张图片。",
+      "description": "手写、输入或选择签名图片，拖到 PDF 页面预览上，调整大小并选择页面。这不是基于证书的数字签名。",
+      "answer": "PDF 签名把你的签名作为透明 PNG 图片放到选定页面上。可用鼠标、手指或触控笔手写，输入名字，或选择 PNG 或 JPG 图片。保存前在预览上拖动图片并调整大小。这里添加的是签名图片，不是基于证书的数字签名，也不做身份验证。",
+      "steps": [
+        "选择 PDF，然后手写、输入或选择签名图片。",
+        "在预览上拖动签名，调整大小并选择页面。",
+        "保存带签名图片的副本。"
+      ],
+      "faq": [
+        {
+          "q": "这是数字签名吗？",
+          "a": "这里添加的是签名图片。它不是基于证书的数字签名，也不验证身份。"
+        },
+        {
+          "q": "我手写的签名会被保存吗？",
+          "a": "只有你选择在本次会话内保留时，才会保存在页面内存中。重新加载页面就会清除；它绝不会保存到浏览器存储中。"
+        },
+        {
+          "q": "支持哪些签名图片？",
+          "a": "选择 PNG 或 JPG，最大 10 MB、40 百万像素。白色背景会变成透明；大图片会先缩小再放置。"
+        }
+      ]
+    },
+    "remove-pdf-metadata": {
+      "title": "清除 PDF 元数据",
+      "h1": "清除 PDF 隐藏信息。",
+      "tagline": "去掉隐藏信息，保留页面。",
+      "description": "删除 PDF 的 Info 字段、XMP 元数据、文档脚本、嵌入附件和页面缩略图，可选删除注释，并列出已删除的内容。",
+      "answer": "清除 PDF 信息会在本设备上删除 Info 字典、XMP 元数据、文档 JavaScript、嵌入附件和页面缩略图。结果列表会列出找到并删除的类别，但不显示具体内容。勾选“删除注释”还可删除页面注释。页面上的文字和图片仍然保留；这不是涂黑脱敏，也不是完整的敏感数据检查。",
+      "steps": [
+        "选择要清理的 PDF。",
+        "选择是否同时删除注释。",
+        "清理文件，查看删除列表，然后下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "会删除哪些信息？",
+          "a": "会删除 Info 字段、XMP、文档脚本、嵌入附件和页面缩略图。结果会列出找到的内容。"
+        },
+        {
+          "q": "页面上的文字会被隐藏吗？",
+          "a": "不会。页面文字和图片仍然保留，包括其中可见的个人信息。"
+        },
+        {
+          "q": "“删除注释”包括哪些内容？",
+          "a": "它会删除所有页面注释，包括链接和表单控件。不勾选时，除嵌入的文件附件外，其他注释都会保留。"
+        }
+      ]
+    },
+    "compress-pdf": {
+      "title": "PDF 压缩",
+      "h1": "把 PDF 变小。",
+      "tagline": "文字保持清晰，压缩符合条件的图片。",
+      "description": "压缩符合条件的 RGB 和灰度 JPEG 图片，文字和矢量保持不动。可对比实际大小，没有变小时提供原文件。",
+      "answer": "PDF 压缩不改动文字和矢量图形，只把高于所选像素密度、符合条件的内嵌 RGB 和灰度 JPEG 图片缩小。“轻度”“均衡”“高强度”分别设定像素密度和 JPEG 质量。只有变小的图像流才会替换原图；PDF 使用对象流保存。带蒙版、CMYK、索引色、内联图片和其他编码的图片会被跳过。结果显示实际大小，不承诺一定变小。",
+      "steps": [
+        "选择要压缩的 PDF。",
+        "选择“轻度”“均衡”或“高强度”。",
+        "对比实际大小，下载更小的副本或原文件。"
+      ],
+      "faq": [
+        {
+          "q": "各压缩级别有什么区别？",
+          "a": "“轻度”目标为每英寸 200 像素、JPEG 质量 0.85；“均衡”为 144 像素、0.72。“高强度”为 96 像素、0.55。"
+        },
+        {
+          "q": "哪些图片会被跳过？",
+          "a": "CMYK、带蒙版、索引色、自定义颜色配置文件和非 JPEG 编码的图片会被跳过。含内联图片的页面会保留其全部图像流。"
+        },
+        {
+          "q": "结果没有变小怎么办？",
+          "a": "结果会提示文件没有变小，并提供原文件。文字和矢量内容绝不会被栅格化。"
+        }
+      ]
+    },
+    "merge-pdf-images": {
+      "title": "PDF 和图片合并",
+      "h1": "合并 PDF 和图片。",
+      "tagline": "把文档和图片放进一个 PDF。",
+      "description": "把 PDF 与 JPG、PNG、WebP、AVIF、GIF 图片按你的顺序合成一个 PDF。图片可设页面尺寸和边距，PDF 页面保持原样。",
+      "answer": "PDF 和图片合并在本设备上把文档和图片合成一个 PDF。PDF 页面保留原有内容、尺寸和旋转方向；JPG 和 PNG 图片直接嵌入。其他受支持的图片由浏览器解码。可调整文件顺序，并为图片选择页面尺寸和页边距。不支持加密的 PDF 和 HEIC 图片。",
+      "steps": [
+        "同时选择 PDF 和受支持的图片。",
+        "排好文件顺序；为图片选择页面尺寸和页边距。",
+        "合并文件，然后下载一个 PDF。"
+      ],
+      "faq": [
+        {
+          "q": "图片设置会改变 PDF 页面尺寸吗？",
+          "a": "不会。页面尺寸和页边距只作用于图片；原有 PDF 页面保持原来的几何尺寸。"
+        },
+        {
+          "q": "JPG 和 PNG 图片会被重新编码吗？",
+          "a": "JPG 和 PNG 图片直接嵌入。WebP、AVIF 和 GIF 由浏览器解码；动图只取一帧静止画面。"
+        },
+        {
+          "q": "页面按什么顺序排列？",
+          "a": "按列表中的文件顺序。每个 PDF 的所有页面保持在一起；每张图片占一页。"
+        },
+        {
+          "q": "最多能合并多少个文件？",
+          "a": "可选 2 到 50 个文件，每个最大 200 MB，总共最多 2000 页。大任务可能会更早受到浏览器可用内存的限制。"
+        }
+      ]
+    },
+    "merge-pdf": {
+      "title": "PDF 合并",
+      "h1": "合并 PDF。",
+      "tagline": "把你的 PDF 排好顺序。",
+      "description": "在你的设备上把多个 PDF 合成一个文件。合并前可调整顺序，页面尺寸、旋转方向和可选中的文字都会保留。",
+      "answer": "PDF 合并在本设备上把你选择的 PDF 的页面合成一个文档。合并前可拖动文件排序，或使用移动按钮。每一页都保留原有尺寸、旋转方向和可选中的文字。加密的 PDF 请先用“PDF 解密”解锁再合并。",
+      "steps": [
+        "选择要合并的 PDF。",
+        "排好文件顺序，然后合并。",
+        "下载包含所有页面的一个 PDF。"
+      ],
+      "faq": [
+        {
+          "q": "页面按什么顺序排列？",
+          "a": "文件按工作区中显示的顺序排列。每个文件内部的页面保持原有顺序。"
+        },
+        {
+          "q": "合并后文字还能选中吗？",
+          "a": "合并会直接复制 PDF 页面，不会把页面转成图片。原有文字随页面保留。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "split-pdf": {
+      "title": "PDF 拆分",
+      "h1": "拆分 PDF。",
+      "tagline": "选好页面，保存拆分出的文件。",
+      "description": "按页码范围或每 N 页拆分 PDF。可下载单个 PDF，或包含各部分的 ZIP，页面保持原尺寸。",
+      "answer": "PDF 拆分在本设备上把一个 PDF 拆成多个部分。输入用逗号分隔的页码范围，每个范围生成一个文件；或按你选的页数逐段拆分。多个部分会打包成一个 ZIP。页面保留原有尺寸、旋转标记和已有的文字层。",
+      "steps": [
+        "选择一个要拆分的 PDF。",
+        "输入页码范围，或选择每个文件的页数。",
+        "下载 PDF 或包含各部分的 ZIP。"
+      ],
+      "faq": [
+        {
+          "q": "页码范围怎么写？",
+          "a": "每个用逗号分隔的范围生成一个单独的 PDF。像 10- 这样的开放范围会一直到最后一页。"
+        },
+        {
+          "q": "范围重叠会怎样？",
+          "a": "重叠、倒序和超出范围的页码都不被接受。请在拆分前修改范围。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "organize-pdf": {
+      "title": "PDF 页面整理",
+      "h1": "整理 PDF 页面。",
+      "tagline": "让每一页各归其位。",
+      "description": "重新排序、旋转、删除或复制 PDF 页面。按需加载的页面预览方便挑选，保存后保留原有矢量内容和文字。",
+      "answer": "PDF 页面整理让你在本设备上排列一个 PDF 的页面。保存副本前，可借助页面预览重新排序、旋转、复制或删除页面。只有预览会渲染成图片。保存的 PDF 保留原页面内容、尺寸和已有的可选中文字。",
+      "steps": [
+        "选择一个 PDF，打开它的页面预览。",
+        "移动、旋转、复制或删除页面。",
+        "把排好的页面保存为新 PDF。"
+      ],
+      "faq": [
+        {
+          "q": "能用键盘移动页面吗？",
+          "a": "使用每页上的“前移”和“后移”。按住 Alt 再按左或右方向键，也能移动当前聚焦的页面。"
+        },
+        {
+          "q": "删除页面会改动原文件吗？",
+          "a": "编辑结果会保存到一个新 PDF 中。原文件保持不变。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "rotate-pdf": {
+      "title": "PDF 旋转",
+      "h1": "旋转 PDF。",
+      "tagline": "把页面转到正确方向。",
+      "description": "按四分之一圈旋转选中的 PDF 页面并保存副本。应用更改时，保留原有的旋转标记和不同的页面尺寸。",
+      "answer": "PDF 旋转在本设备上按四分之一圈逐页旋转，然后保存为新 PDF。每次旋转都叠加在页面原有的旋转上。页面尺寸和内容直接复制，不会渲染成图片。检查预览后保存，文字仍可选中。",
+      "steps": [
+        "选择有页面方向不对的 PDF。",
+        "逐页旋转，直到方向正确。",
+        "保存一份应用了这些旋转的副本。"
+      ],
+      "faq": [
+        {
+          "q": "每次旋转多少？",
+          "a": "“旋转页面”每次顺时针转四分之一圈。再用一次可继续旋转。"
+        },
+        {
+          "q": "页面尺寸会改变吗？",
+          "a": "旋转只改变页面的旋转标记。页面尺寸和内容保持不变。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "delete-pdf-pages": {
+      "title": "PDF 删除页面",
+      "h1": "删除 PDF 页面。",
+      "tagline": "删掉你不需要的页面。",
+      "description": "通过页面预览删除 PDF 中的页面。保存副本前可检查剩余页面，文字仍可选中，页面尺寸不变。",
+      "answer": "PDF 删除页面在本设备上从一个 PDF 中删除你选择的页面。保存副本前，查看页面预览并删掉不需要的页面。剩下的页面保留原有尺寸、旋转方向和可选中的文字。保存的文档至少要保留一页。",
+      "steps": [
+        "打开 PDF，找到不需要的页面。",
+        "删除它们，检查剩下的页面。",
+        "把剩余页面保存为新 PDF。"
+      ],
+      "faq": [
+        {
+          "q": "能删除所有页面吗？",
+          "a": "保存的 PDF 至少要保留一页。点“重新开始”可放弃空的排列。"
+        },
+        {
+          "q": "能查看还剩哪些页吗？",
+          "a": "工作区会显示剩余页面的预览和已删除的数量。保存前请检查。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "extract-pdf-pages": {
+      "title": "PDF 提取页面",
+      "h1": "提取 PDF 页面。",
+      "tagline": "保留你需要的页面。",
+      "description": "把选定的 PDF 页码范围提取成一个 PDF。输入如 1-3, 7, 10- 的范围，页面按你定的顺序保留。",
+      "answer": "PDF 提取页面在本设备上把一个 PDF 中选定的范围复制到新文档。按你希望的出现顺序输入范围。所有选定范围会合成一个 PDF。每个复制的页面都保留原有尺寸、旋转标记和已有的可选中文字。",
+      "steps": [
+        "打开包含所需页面的 PDF。",
+        "按你想要的顺序输入要保留的范围。",
+        "提取并下载一个 PDF。"
+      ],
+      "faq": [
+        {
+          "q": "不同的范围会生成不同的文件吗？",
+          "a": "“提取页面”会把选定范围合成一个 PDF。如需拆成多个文件，请用“PDF 拆分”。"
+        },
+        {
+          "q": "能用范围调整页面顺序吗？",
+          "a": "范围按你输入的顺序排列。重复或重叠的页码不被接受。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "PDF 转 JPG",
+      "h1": "PDF 转 JPG。",
+      "tagline": "每一页生成一张 JPG。",
+      "description": "在你的设备上把 PDF 页面渲染成 JPG 图片。生成 ZIP 前可选缩放比例；透明区域会填成白色。",
+      "answer": "PDF 转 JPG 在本设备上把 PDF 的每一页渲染成 JPEG 图片。生成图片前先选择缩放比例。页面旋转会保留，背景为白色。JPEG 可能损失细节，也无法保留可选中的文字。图片会一起打包成 ZIP，每页单独命名。",
+      "steps": [
+        "选择要转成 JPG 的 PDF。",
+        "选择图片缩放比例并生成图片。",
+        "下载 ZIP，打开其中的页面图片。"
+      ],
+      "faq": [
+        {
+          "q": "JPG 能保留可选中的文字吗？",
+          "a": "JPG 是页面的图片。如需可选中的文字，请保留 PDF。"
+        },
+        {
+          "q": "图片怎么命名？",
+          "a": "每个文件名都包含文件的排列位置和页码。这样多个 PDF 的页面名称不会混在一起。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "pdf-to-png": {
+      "title": "PDF 转 PNG",
+      "h1": "PDF 转 PNG。",
+      "tagline": "每一页生成一张 PNG。",
+      "description": "把 PDF 每一页存为 PNG 图片，打包成 ZIP。可选渲染比例，页面在你的设备上逐页渲染。",
+      "answer": "PDF 转 PNG 在本设备上把 PDF 页面渲染成 PNG 图片。生成图片前先选择渲染比例。每张图片都包含页面的旋转方向，并使用白色背景。页面逐页处理，编码后的图片一起打包成 ZIP。可选中的文字仍留在原 PDF 中。",
+      "steps": [
+        "选择要转成 PNG 的 PDF。",
+        "为页面图片选择缩放比例。",
+        "下载包含 PNG 页面的 ZIP。"
+      ],
+      "faq": [
+        {
+          "q": "缩放比例会改变 PDF 吗？",
+          "a": "缩放比例只改变渲染出的图片尺寸。原 PDF 保持不变。"
+        },
+        {
+          "q": "为什么页面会超出图片上限？",
+          "a": "页面越大、缩放比例越高，用到的像素越多。达到上限时请选择更小的缩放比例。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "jpg-to-pdf": {
+      "title": "JPG 转 PDF",
+      "h1": "JPG 转 PDF。",
+      "tagline": "把你的照片放进一个 PDF。",
+      "description": "把 JPG 照片按你的顺序合成一个 PDF。可沿用每张图片的尺寸，或选择带页边距的 A4、Letter 纸张。",
+      "answer": "JPG 转 PDF 在本设备上把你的照片放进一个 PDF。保存前排好图片顺序，每页一张。“适应图片”使用每张图片自身的尺寸；A4 和 Letter 会把图片放进纸张。页边距在图片四周留出空白，缩放时保持比例。",
+      "steps": [
+        "选择要放在一起的 JPG 照片。",
+        "排好顺序并选择页面尺寸。",
+        "生成并下载一个 PDF。"
+      ],
+      "faq": [
+        {
+          "q": "每张照片单独占一页吗？",
+          "a": "每张图片按显示的顺序各占一页。可用移动按钮或拖动文件调整顺序。"
+        },
+        {
+          "q": "纸张尺寸有什么作用？",
+          "a": "A4 和 Letter 会把每张图片居中放在所选页边距内。“适应图片”使用图片尺寸加上页边距。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "png-to-pdf": {
+      "title": "PNG 转 PDF",
+      "h1": "PNG 转 PDF。",
+      "tagline": "把你的图片放进一个 PDF。",
+      "description": "在你的设备上用 PNG 图片生成 PDF。可调整顺序、选择纸张尺寸和页边距，生成的页面保留 PNG 透明效果。",
+      "answer": "PNG 转 PDF 在本设备上把你的图片放进一个 PDF，每页一张。保存前可调整图片顺序，并选择“适应图片”、A4 或 Letter。PDF 中的图片保留 PNG 透明效果。页边距在图片四周留出空白，缩放时保持比例。",
+      "steps": [
+        "选择要放进 PDF 的 PNG 图片。",
+        "排好顺序，然后选择纸张和页边距。",
+        "生成 PDF 并下载副本。"
+      ],
+      "faq": [
+        {
+          "q": "PNG 的透明效果能保留到 PDF 里吗？",
+          "a": "PNG 图片嵌入时保留透明效果。PDF 阅读器可能会在图片后面显示白色页面。"
+        },
+        {
+          "q": "能混用不同尺寸的图片吗？",
+          "a": "“适应图片”让每张图片各有自己的页面尺寸。A4 或 Letter 则全部使用同一纸张尺寸。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "pdf-to-text": {
+      "title": "PDF 转文字",
+      "h1": "PDF 转文字。",
+      "tagline": "提取 PDF 里的文字。",
+      "description": "把 PDF 已有的文字层提取成带分页标记的文本文件。不支持扫描件文字和 OCR。可选多个文件，分别输出并附 ZIP。",
+      "answer": "PDF 转文字在本设备上读取已有的文字层，一次处理一个 PDF。每个结果都带分页标记和分页符；阅读顺序可能需要核对。选择多个文件可分别下载，也可下载一个 ZIP。某个文件失败不会影响其他文件。不支持扫描件文字和 OCR。",
+      "steps": [
+        "选择带有文字层的 PDF。",
+        "提取文字并下载文本文件。",
+        "对照原页面检查阅读顺序。"
+      ],
+      "faq": [
+        {
+          "q": "能一次选多个文件吗？",
+          "a": "每个文件按顺序单独处理。可分别下载结果，或下载一个 ZIP。"
+        },
+        {
+          "q": "某个文件读不出来怎么办？",
+          "a": "该文件会单独显示错误。其他文件继续处理。"
+        },
+        {
+          "q": "能提取出哪些文字？",
+          "a": "可以提取已有的文字层。不支持扫描件文字和 OCR。"
+        },
+        {
+          "q": "分栏排版会保留吗？",
+          "a": "文字会保存为带分页符的纯文本。请对照原 PDF 检查阅读顺序。"
+        },
+        {
+          "q": "有哪些限制？",
+          "a": "每个文件最大 200 MB，总共最多 2000 页。浏览器内存可能会更早用尽。"
+        },
+        {
+          "q": "可以离线使用吗？",
+          "a": "工具加载完成后，处理过程无需联网。请保持页面打开。"
+        }
+      ]
+    },
+    "pdf-to-markdown": {
+      "title": "PDF 转 Markdown",
+      "h1": "PDF 转 Markdown。",
+      "tagline": "从 PDF 中得到标题、列表和表格。",
+      "description": "在你的设备上把 PDF 文字转成 Markdown，按字号识别标题、按符号识别列表、按对齐的列识别表格。不含图片，不支持扫描页。",
+      "answer": "PDF 转 Markdown 在本设备上读取 PDF 的文字层，不会上传，并根据版面重建结构。较大的字号变成标题，项目符号和编号变成列表，对齐的列变成表格。重复出现的页眉和页码会被去掉。不支持扫描版 PDF。多个文件会分别输出结果，并附一个 ZIP。",
+      "steps": [
+        "选择含有可选中文字的 PDF。",
+        "等待 Markdown 准备好。",
+        "下载 Markdown 文件。"
+      ],
+      "faq": [
+        {
+          "q": "标题和表格是怎么识别的？",
+          "a": "PDF 存储的是带位置的文字，而不是结构。较大的字号会变成标题，列对齐的行会变成表格。"
+        },
+        {
+          "q": "为什么结果还需要整理？",
+          "a": "版面结构是推断出来的，多栏页面、复杂表格和特殊字体可能转换得不完美。使用前请检查结果。"
+        },
+        {
+          "q": "扫描版 PDF 能转吗？",
+          "a": "不能。本工具只读取文字层，所以不支持扫描页面。"
+        },
+        {
+          "q": "能一次转换多个 PDF 吗？",
+          "a": "每个 PDF 按顺序单独转换。可逐个下载 Markdown 文件，或打包成 ZIP 一起下载。"
+        }
+      ]
+    }
+  }
+}

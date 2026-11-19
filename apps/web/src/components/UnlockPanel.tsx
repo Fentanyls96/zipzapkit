@@ -2,13 +2,14 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { skus } from '@repo/gateway/skus';
 import type { WebLicense } from '../license';
 import { mountHumanCheck } from '../license-browser';
-import { messages as m } from '../messages/en';
+import { useCopy } from '../locale-copy';
 
-export function passDate(seconds: number): string { return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(seconds * 1000)); }
+export function passDate(seconds: number, locale = 'en'): string { return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(seconds * 1000)); }
 export default function UnlockPanel({ license, feature, onUnlocked, onClose, onSimulate, humanCheck = mountHumanCheck }: {
   license: WebLicense; feature?: string; onUnlocked(): void; onClose(): void; onSimulate?: () => void;
   humanCheck?: typeof mountHumanCheck;
 }) {
+  const {messages:m, locale} = useCopy();
   const snapshot = useSyncExternalStore(license.subscribe, license.getSnapshot, license.getServerSnapshot);
   const [code, setCode] = useState('');
   const [checking, setChecking] = useState(false);
@@ -34,12 +35,12 @@ export default function UnlockPanel({ license, feature, onUnlocked, onClose, onS
     return () => { disposed = true; cleanup?.(); };
   }, [checking, humanCheck]);
   const stateError = !['idle', 'pending', 'awaiting-payment', 'success'].includes(snapshot.state);
-  const price = sku && new Intl.NumberFormat('en', { style: 'currency', currency: sku.currency });
+  const price = sku && new Intl.NumberFormat(locale, { style: 'currency', currency: sku.currency });
   return <div className="unlock-content" aria-busy={pending}>
     <h2>{license.configured ? m.passTitle : m.unlockTitle}</h2>
     {snapshot.actionLost && <p role="status" data-testid="pending-action-lost">{m.pendingActionLost}</p>}
     {!license.configured ? <p>{m.unlockBody}</p> : <>
-      {snapshot.passExpiresAt && <p>{m.passActive.replace('{date}', passDate(snapshot.passExpiresAt))}</p>}
+      {snapshot.passExpiresAt && <p>{m.passActive.replace('{date}', passDate(snapshot.passExpiresAt, locale))}</p>}
       {sku && price ? <section className="pass-offer">
         <h3>{m.skuNames[sku.nameKey]}</h3>
         <p className="pass-price">{price.format(sku.priceMinor / 10 ** (price.resolvedOptions().maximumFractionDigits ?? 2))}</p>

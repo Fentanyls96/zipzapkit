@@ -1,3 +1,4 @@
+import {formatNumber} from '@repo/core';
 import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { decimalString, parseMoney, type StatementRow, type StatementTable } from '../engine/statement/public';
 
@@ -6,11 +7,11 @@ const editable = new Set(['date','secondaryDate','reference','description','debi
 const symbols = {ok:'✓',mismatch:'!',inferred:'≈',unchecked:'?'};
 const rowHeight = 64;
 interface Props {
-  table: StatementTable; edited: ReadonlySet<string>; problemsFirst: boolean; ui: Record<string,string>;
+  table: StatementTable; edited: ReadonlySet<string>; problemsFirst: boolean; locale?:string; ui: Record<string,string>;
   onEdit(id: string, field: Field, value: string | number | null): void;
   onAction(id: string, action: 'delete' | 'insert' | 'merge'): void;
 }
-export default function StatementGrid({table,edited,problemsFirst,ui,onEdit,onAction}: Props) {
+export default function StatementGrid({table,edited,problemsFirst,ui,onEdit,onAction,locale='en'}: Props) {
   const errorId=useId();
   const columns = ['check','date',...table.columnRoles.includes('secondaryDate') ? ['secondaryDate'] : [],...table.columnRoles.includes('reference') ? ['reference'] : [],'description','debit','credit','balance','page','actions'];
   const lastField=columns.indexOf('balance'),actionsColumn=columns.indexOf('actions');
@@ -101,12 +102,12 @@ export default function StatementGrid({table,edited,problemsFirst,ui,onEdit,onAc
       <div role="row" className="grid-line grid-header" style={gridStyle} aria-rowindex={1}>{columns.map((key,i)=><div role="columnheader" aria-colindex={i+1} key={key}>{heading(key)}</div>)}</div>
       <div role="rowgroup" className="grid-body" style={{height:layout.height,minWidth:gridStyle.minWidth}}>
         {layout.headings.map(heading=><div role="presentation" key={heading.id} style={{position:'absolute',top:heading.top,height:48,padding:12}}><h3 data-testid="account-title" style={{margin:0,fontSize:'1rem'}}>{heading.title}</h3></div>)}
-        {visible.map((row,index)=>{const position=start+index;const original=table.rows.indexOf(row);const number=String(original+1);
+        {visible.map((row,index)=>{const position=start+index;const original=table.rows.indexOf(row);const number=formatNumber(original+1,locale);
           return <div role="row" className="grid-line grid-data" style={{...gridStyle,top:layout.tops[position],height:rowHeight}} aria-rowindex={position+2} key={row.id} data-testid={`row-${row.id}`}>
             {columns.map((key,col)=>{const field=key as Field;const isEditing=editing?.id===row.id && editing.field===field;const marked=edited.has(`${row.id}:${key}`);
-              return <div role="gridcell" aria-colindex={col+1} key={key} tabIndex={row.id===activeId && col===focus.col ? 0 : -1} className={marked ? 'edited-cell' : ''} data-testid={`cell-${row.id}-${key}`} data-row-id={row.id} data-col={col} aria-label={`${label('cellLabel',number,heading(key))}${key==='check' ? ': '+ui[`row${row.check[0]!.toUpperCase()+row.check.slice(1)}`] : editable.has(columns[col]!) ? ': '+(value(row,field)||ui.emptyCell)+(marked ? ', '+ui.edited : '') : key==='page' ? ': '+row.page : ''}`} onFocus={event=>{if(event.target===event.currentTarget)setFocus({id:row.id,col});}} onKeyDown={event=>navigate(event,position,col)} onDoubleClick={()=>{if(editable.has(columns[col]!))begin(row,field);}}>
+              return <div role="gridcell" aria-colindex={col+1} key={key} tabIndex={row.id===activeId && col===focus.col ? 0 : -1} className={marked ? 'edited-cell' : ''} data-testid={`cell-${row.id}-${key}`} data-row-id={row.id} data-col={col} aria-label={`${label('cellLabel',number,heading(key))}${key==='check' ? ': '+ui[`row${row.check[0]!.toUpperCase()+row.check.slice(1)}`] : editable.has(columns[col]!) ? ': '+(value(row,field)||ui.emptyCell)+(marked ? ', '+ui.edited : '') : key==='page' ? ': '+formatNumber(row.page,locale) : ''}`} onFocus={event=>{if(event.target===event.currentTarget)setFocus({id:row.id,col});}} onKeyDown={event=>navigate(event,position,col)} onDoubleClick={()=>{if(editable.has(columns[col]!))begin(row,field);}}>
                 {key==='check' ? <span className={`row-status status-${row.check}`} data-testid={`status-${row.id}`}><span aria-hidden="true">{symbols[row.check]}</span> {ui[`row${row.check[0]!.toUpperCase()+row.check.slice(1)}`]}</span>
-                  : key==='page' ? row.page : key==='actions' ? <div className="row-actions">{(['delete','insert','merge'] as const).map(action=><button type="button" key={action} className="secondary" tabIndex={row.id===activeId && focus.col===actionsColumn ? 0 : -1} data-testid={`${action}-${row.id}`} aria-label={label(`${action}Row`,number)} title={label(`${action}Row`,number)} disabled={action==='merge' && original===0} onClick={()=>{resolvedEditor.current=true;setEditing(undefined);setError('');onAction(row.id,action);}}>{action==='delete' ? '×' : action==='insert' ? '+' : '↰'}</button>)}</div>
+                  : key==='page' ? formatNumber(row.page,locale) : key==='actions' ? <div className="row-actions">{(['delete','insert','merge'] as const).map(action=><button type="button" key={action} className="secondary" tabIndex={row.id===activeId && focus.col===actionsColumn ? 0 : -1} data-testid={`${action}-${row.id}`} aria-label={label(`${action}Row`,number)} title={label(`${action}Row`,number)} disabled={action==='merge' && original===0} onClick={()=>{resolvedEditor.current=true;setEditing(undefined);setError('');onAction(row.id,action);}}>{action==='delete' ? '×' : action==='insert' ? '+' : '↰'}</button>)}</div>
                   : isEditing ? <input data-cell-editor data-testid="cell-editor" aria-label={label('editLabel',number,heading(key))} aria-invalid={!!error} aria-describedby={error ? errorId : undefined} value={editing.draft} onBlur={()=>{if(!commit(false)) {resolvedEditor.current=true;setEditing(undefined);setError('');}}} onChange={event=>{setEditing({...editing,draft:event.target.value});setError('');}} onKeyDown={event=>{
                     if(event.key==='Escape') {event.preventDefault();resolvedEditor.current=true;pendingFocus.current=true;setEditing(undefined);setError('');}
                     if(event.key==='Enter') {event.preventDefault();commit();}

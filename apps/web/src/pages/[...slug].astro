@@ -1,40 +1,28 @@
 ---
-import { resolveContent } from '@repo/core';
-import Layout from '../layouts/Layout.astro';
-import ToolIsland from '../components/ToolIsland';
-import { toolRoutes, toolCatalog } from '../catalog';
-import { messages as m } from '../messages/en';
-import { discovery as d } from '../messages/discovery/en';
-import { site } from '../site.config';
-import { alternateLinks, localizedToolPath, processingRows, relatedTools, toolGraph } from '../discovery';
-import { paymentConfig } from '../license-browser';
-import { skus } from '@repo/gateway/skus';
-import { guides } from '../guides/en';
-import { guidePath } from '../guides/discovery';
-export function getStaticPaths() { return toolRoutes.map(route => ({ params: { slug: route.slug }, props: route })); }
-type Props = (typeof toolRoutes)[number];
-const { manifest, locale, preset } = Astro.props;
-const content = resolveContent(manifest, locale, preset);
-const jsonld = toolGraph(Astro.props, content, site, { configured: paymentConfig !== null, skus });
-const next = relatedTools(manifest, toolCatalog.map(entry => entry.manifest));
-const reading = guides.filter(guide => guide.tool === Astro.props.slug || guide.related.includes(Astro.props.slug));
-// A tool may show what goes in and what comes out before any file is dropped. The text lives in its manifest.
-const example = content.ui['example.before'] && content.ui['example.after'] ? { before: content.ui['example.before'], rows: content.ui['example.after'].split('\n').map(line => line.split('|')), note: content.ui['example.note'] } : undefined;
+import { toolRoutes } from '../catalog';
+import { locales, translations } from '../i18n';
+import Home from '../views/HomePage.astro';
+import About from '../views/AboutPage.astro';
+import Guides from '../views/GuideIndexPage.astro';
+import Guide from '../views/GuidePage.astro';
+import Tool from '../views/ToolPage.astro';
+import Legal from '../layouts/LegalLayout.astro';
+export function getStaticPaths() {
+  return [
+    ...toolRoutes.map(route => ({params:{slug:route.slug},props:{kind:'tool' as const, ...route}})),
+    ...locales.filter(locale => locale !== 'en').flatMap(locale => [
+      {params:{slug:locale},props:{kind:'home' as const,locale}},
+      ...(['about','guides'] as const).map(kind=>({params:{slug:`${locale}/${kind}`},props:{kind,locale}})),
+      ...Object.values(translations(locale).legal).map(page=>({params:{slug:`${locale}/${page.slug}`},props:{kind:'legal' as const,locale,page}})),
+      ...translations(locale).guides.map(guide=>({params:{slug:`${locale}/guides/${guide.slug}`},props:{kind:'guide' as const,locale,guide}})),
+    ]),
+  ];
+}
+const props = Astro.props;
 ---
-<Layout preloadMascot title={content.title} description={content.description} locale={locale} alternates={alternateLinks(Astro.props, toolRoutes, site)} structuredData={jsonld}>
-  <section class="first-screen" aria-labelledby="tool-title">
-    <div class="hero tool-hero"><h1 id="tool-title">{content.h1}</h1><p class="tagline">{content.tagline}</p></div>
-    <div class="workspace-wrap"><ToolIsland client:load manifest={manifest} locale={locale} presetParams={preset?.params ?? {}} preset={preset} /></div>
-  </section>
-    {example && <section class="below-section tool-example" aria-labelledby="tool-example-title"><h2 id="tool-example-title">{m.exampleTitle}</h2><div class="example-pair">
-      <figure><figcaption>{m.exampleBefore}</figcaption><pre class="example-before">{example.before}</pre></figure>
-      <span class="example-arrow" aria-hidden="true">→</span>
-      <figure><figcaption>{m.exampleAfter}</figcaption><div class="example-after"><table><thead><tr>{example.rows[0]!.map(cell => <th scope="col">{cell}</th>)}</tr></thead><tbody>{example.rows.slice(1).map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div>{example.note && <p class="example-note">{example.note}</p>}</figure>
-    </div></section>}
-  <section class="below-section"><h2>{m.steps}</h2><ol class="steps">{content.steps.map(step => <li>{step}</li>)}</ol></section>
-  <section class="below-section faq"><h2>{m.faq}</h2>{content.faq.map((item,index) => <details><summary data-testid={`faq-${index}`}>{item.q}</summary><p>{item.a}</p></details>)}</section>
-  {reading.length > 0 && <section class="below-section"><h2>{m.guides}</h2><ul>{reading.map(guide => <li><a href={`/${guidePath(guide)}/`}>{guide.title}</a></li>)}</ul></section>}
-  <section class="below-section details"><h2>{m.details}</h2><p class="answer" data-answer>{content.answer}</p><div class="table-wrap"><table class="processing-table"><thead><tr><th scope="col">{d.fact}</th><th scope="col">{d.thisTool}</th><th scope="col">{d.uploadConverters}</th></tr></thead><tbody>{processingRows(manifest).map(row => <tr><th scope="row">{row.label}</th><td>{row.local}</td><td>{row.remote}</td></tr>)}</tbody></table></div></section>
-  {manifest.benchmarks.length > 0 && <section class="below-section"><h2>{m.benchmarks}</h2><div class="table-wrap"><table><thead><tr>{m.benchmarkHeaders.map(label => <th scope="col">{label}</th>)}</tr></thead><tbody>{manifest.benchmarks.map(row => <tr><td>{row.label}</td><td>{row.inputBytes}</td><td>{row.medianMs}</td><td>{row.runs}</td><td>{row.device}</td><td>{row.measuredAt}</td></tr>)}</tbody></table></div></section>}
-  {next.length > 0 && <section class="below-section next-tools"><h2>{d.next}</h2><ul>{next.map(tool => <li><a class="tool-card" href={localizedToolPath(tool, locale)}><h3>{resolveContent(tool, locale).title}</h3><p>{resolveContent(tool, locale).description}</p></a></li>)}</ul></section>}
-</Layout>
+{props.kind === 'tool' && <Tool {...props} />}
+{props.kind === 'home' && <Home {...props} />}
+{props.kind === 'about' && <About {...props} />}
+{props.kind === 'guides' && <Guides {...props} />}
+{props.kind === 'guide' && <Guide {...props} />}
+{props.kind === 'legal' && <Legal {...props} />}

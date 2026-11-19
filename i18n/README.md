@@ -11,7 +11,8 @@ Locales in use: `es` (Spanish), `ja` (Japanese), `zh-CN` (Simplified Chinese, pe
 1. **Same shape.** Same keys, same nesting, same array lengths and order as the English file. Translate string values
    only. Never add, drop or rename a key.
 2. **Fixed fields stay English.** In `shell/legal.json`: `slug`, `lastUpdated`, `id`, `href`. In `shell/guides.json`:
-   `slug`, `tool`, `related`. Copy these exactly.
+   `slug`, `tool`, `related`. In every file: the type badges `menuBadge`, `fileBadgeOther` and `selectionBadges`
+   (PDF, IMG, XLS, DOC, ZIP, FILE), which pick icons and fit a fixed-width box. Copy these exactly.
 3. **Placeholders and markup stay.** `{n}`, `{time}`, `{name}`, `{names}`, `{format}`, `{limit}`, `{excess}` and any other
    `{word}` are copied exactly (you may move them within the sentence). `**bold**` markers, Markdown, line breaks and
    `\n` stay. HTML-like tags stay.

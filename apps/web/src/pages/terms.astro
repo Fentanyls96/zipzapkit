@@ -1,5 +1,6 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { legalPages } from '../messages/legal/en';
+import { translations } from '../i18n';
+const {legal: legalPages} = translations('en');
 ---
 <LegalLayout page={legalPages.terms} />

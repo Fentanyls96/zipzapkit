@@ -1,3 +1,4 @@
+import {formatNumber} from '@repo/core';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ArtifactRef, JsonValue, WorkspaceHost } from '@repo/core/contract';
 import { formatCount, matchingActions, resolveContent } from '@repo/core';
@@ -26,7 +27,7 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
     mounted.current=true;
     if(host.inputs.some(ref=>ref.type==='application/pdf')){
       setLoading(true);setError('');
-      void host.run('inspect',{inputs:host.inputs,params:{}},p=>{if(mounted.current)setProgress(u.progress!.replace('{done}',String(p.done ?? 0)).replace('{total}',String(p.total ?? 0)));}).then(result=>{
+      void host.run('inspect',{inputs:host.inputs,params:{}},p=>{if(mounted.current)setProgress(u.progress!.replace('{done}',formatNumber(p.done ?? 0,host.locale)).replace('{total}',formatNumber(p.total ?? 0,host.locale)));}).then(result=>{
         if(!mounted.current)return;
         const data=result.summary as unknown as Inspection;setTotal(data.total);setPageCounts(Object.fromEntries(data.documents.map(doc=>[doc.id,doc.pages.length])));
         setPages((data.documents[0]?.pages ?? []).map(page=>({key:nextKey.current++,page:page.page,rotation:0,originalRotation:page.rotation})));
@@ -51,7 +52,7 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
   async function run(){
     if(runLock.current || loading)return;runLock.current=true;setBusy(true);setError('');onStateChange?.('working');
     try{
-      const result=await host.run(mode,{inputs:files,params:{...params,mode,...(mode==='organise'?{pages:JSON.stringify(pages.map(({page,rotation})=>({page,rotation})))}:{})}},p=>{if(mounted.current)setProgress(u.progress!.replace('{done}',String(p.done ?? 0)).replace('{total}',String(p.total ?? 0)));});
+      const result=await host.run(mode,{inputs:files,params:{...params,mode,...(mode==='organise'?{pages:JSON.stringify(pages.map(({page,rotation})=>({page,rotation})))}:{})}},p=>{if(mounted.current)setProgress(u.progress!.replace('{done}',formatNumber(p.done ?? 0,host.locale)).replace('{total}',formatNumber(p.total ?? 0,host.locale)));});
       if(!mounted.current){for(const ref of result.outputs)await host.files.remove(ref.id);return;}
       outputRef.current=result.outputs[0];setOutput(result.outputs[0]);setSummary(result.summary as Record<string,JsonValue> ?? {});onStateChange?.('done');
     }catch(error){if(mounted.current){setError(errorText(error));setLocked((error as {code?:string})?.code==='locked-pdf');onStateChange?.('error');}}
@@ -60,7 +61,7 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
   async function download(){if(!output || runLock.current)return;runLock.current=true;try{await host.download(output);}catch(error){setError(errorText(error));}finally{runLock.current=false;}}
   const setModeValue=(value:string)=>{invalidate();onModeChange(value,params,files);};
   const operations=[...new Set([mode,...matchingActions(files,[host.manifest]).map(choice=>choice.action.operation)])];
-  const heading=output ? mode==='merge'?formatCount(u,'merged',Number(summary.files)):mode==='split'?formatCount(u,'split',Number(summary.files)):mode==='organise'?formatCount(u,'organised',Number(summary.pages),{removed:Number(summary.removed)}):mode==='images'?formatCount(u,'imagesDone',Number(summary.pages)):mode==='text'?(params.textFormat==='md'?u['done.markdown']!:u.textDone!):formatCount(u,'pdfDone',Number(summary.pages)) : mode==='organise' && !loading ? formatCount(u,'organised',pages.length,{removed:total-new Set(pages.map(page=>page.page)).size}) : total ? formatCount(u,'pageCount',total) : formatCount(u,'ready',files.length);
+  const heading=output ? mode==='merge'?formatCount(u,'merged',Number(summary.files), undefined, host.locale):mode==='split'?formatCount(u,'split',Number(summary.files), undefined, host.locale):mode==='organise'?formatCount(u,'organised',Number(summary.pages),{removed:Number(summary.removed)}, host.locale):mode==='images'?formatCount(u,'imagesDone',Number(summary.pages), undefined, host.locale):mode==='text'?(params.textFormat==='md'?u['done.markdown']!:u.textDone!):formatCount(u,'pdfDone',Number(summary.pages), undefined, host.locale) : mode==='organise' && !loading ? formatCount(u,'organised',pages.length,{removed:total-new Set(pages.map(page=>page.page)).size}, host.locale) : total ? formatCount(u,'pageCount',total, undefined, host.locale) : formatCount(u,'ready',files.length, undefined, host.locale);
   const action=params.intent==='extract'?'extract':params.intent==='remove'?'remove':mode==='text'&&params.textFormat==='md'?'markdown':mode;
   let groups:number[][]|undefined,valid=true;
   if(mode==='split'&&!loading){
@@ -76,15 +77,15 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
   if(mode==='images'){const scale=Number(params.scale??1.5);valid=Number.isFinite(scale)&&scale>=0.25&&scale<=4;}
   if(mode==='from-images'||mode==='merge'){const margin=Number(params.margin??0);valid=Number.isInteger(margin)&&margin>=0&&margin<=144;}
   const count=mode==='merge'?files.length:mode==='organise'?pages.length:mode==='images'?total:action==='extract'?groups?.[0]?.length:mode==='split'?groups?.length:undefined;
-  const primary=output?u.download:count!==undefined&&count>0&&valid?formatCount(u,`button.${action}`,count):u[`buttonPlain.${action}`];
+  const primary=output?u.download:count!==undefined&&count>0&&valid?formatCount(u,`button.${action}`,count, undefined, host.locale):u[`buttonPlain.${action}`];
   let outcome=u[`outcomePlain.${action}`]!;
   if(!loading&&valid&&(total>0||mode==='from-images')){
-    if(mode==='merge'||mode==='organise'||mode==='from-images'||action==='extract')outcome=formatCount(u,'outcome.pages',mode==='organise'?pages.length:mode==='from-images'?files.length:action==='extract'?groups?.[0]?.length??0:total);
-    else if(mode==='images')outcome=formatCount(u,'outcome.images',total);
+    if(mode==='merge'||mode==='organise'||mode==='from-images'||action==='extract')outcome=formatCount(u,'outcome.pages',mode==='organise'?pages.length:mode==='from-images'?files.length:action==='extract'?groups?.[0]?.length??0:total, undefined, host.locale);
+    else if(mode==='images')outcome=formatCount(u,'outcome.images',total, undefined, host.locale);
     else if(groups){
-      const ranges=groups.map(group=>group.length===1?u.rangeSingle!.replace('{n}',String(group[0]!+1)):u.rangeMany!.replace('{first}',String(group[0]!+1)).replace('{last}',String(group.at(-1)!+1)));
+      const ranges=groups.map(group=>group.length===1?u.rangeSingle!.replace('{n}',formatNumber(group[0]!+1,host.locale)):u.rangeMany!.replace('{first}',formatNumber(group[0]!+1,host.locale)).replace('{last}',formatNumber(group.at(-1)!+1,host.locale)));
       const description=ranges.length>1?ranges.slice(0,-1).join(u.rangeJoin)+u.rangeLast+ranges.at(-1):ranges[0]!;
-      outcome=formatCount(u,'outcome.split',groups.length,{ranges:description});
+      outcome=formatCount(u,'outcome.split',groups.length,{ranges:description}, host.locale);
     }
   }
   useEffect(()=>{
@@ -96,10 +97,10 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
   function number(name:string,fallback:number,min:number,max:number,step=1){return <label>{l[name]}<input type="number" aria-label={l[name]} value={Number(params[name] ?? fallback)} min={min} max={max} step={step} disabled={busy} onChange={event=>change(name,event.target.valueAsNumber)} /></label>;}
   return <section className="workspace-result pdf-workspace tool-layout" aria-label={u.workspace}>
     <div className="tool-files">
-      <div className="tool-files-heading"><h2>{formatCount(u,'fileCount',files.length)}</h2>{(mode==='merge'||mode==='from-images')&&<p>{u.reorderHint}</p>}</div>
+      <div className="tool-files-heading"><h2>{formatCount(u,'fileCount',files.length, undefined, host.locale)}</h2>{(mode==='merge'||mode==='from-images')&&<p>{u.reorderHint}</p>}</div>
       {mode!=='organise'&&<FileCards host={host} files={files} pageCounts={pageCounts} queue={queue} active={!loading&&!busy} busy={busy} reorder={mode==='merge'||mode==='from-images'} onMove={moveFile} onRemove={removeFile} onSort={()=>{invalidate();setFiles(current=>[...current].sort((a,b)=>a.name.localeCompare(b.name,host.locale,{numeric:true})));}} {...(onAddFiles?{onAdd:onAddFiles}:{})} mode={mode}/>}
-    {mode==='organise' && <ol className="pdf-pages" aria-label={u.pagesLabel}>{pages.map((page,index)=><li key={page.key} draggable={!busy} tabIndex={0} aria-label={u.selected!.replace('{n}',String(page.page)).replace('{rotation}',String((page.originalRotation+page.rotation)%360))} onKeyDown={event=>{if(event.altKey && ['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();movePage(index,index+(event.key==='ArrowLeft'?-1:1));}}} onDragStart={event=>{event.dataTransfer.setData('application/x-pdf-page',String(index));}} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const from=event.dataTransfer.getData('application/x-pdf-page');if(from!==''&&!busy)movePage(Number(from),index);}}>
-      <Thumbnail host={host} page={page} queue={queue} active={!loading&&!busy} /><p>{u.preview!.replace('{n}',String(page.page))}</p><div className="pdf-page-controls">
+    {mode==='organise' && <ol className="pdf-pages" aria-label={u.pagesLabel}>{pages.map((page,index)=><li key={page.key} draggable={!busy} tabIndex={0} aria-label={u.selected!.replace('{n}',formatNumber(page.page,host.locale)).replace('{rotation}',formatNumber((page.originalRotation+page.rotation)%360,host.locale))} onKeyDown={event=>{if(event.altKey && ['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();movePage(index,index+(event.key==='ArrowLeft'?-1:1));}}} onDragStart={event=>{event.dataTransfer.setData('application/x-pdf-page',String(index));}} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const from=event.dataTransfer.getData('application/x-pdf-page');if(from!==''&&!busy)movePage(Number(from),index);}}>
+      <Thumbnail host={host} page={page} queue={queue} active={!loading&&!busy} /><p>{u.preview!.replace('{n}',formatNumber(page.page,host.locale))}</p><div className="pdf-page-controls">
         <button className="secondary" disabled={busy||index===0} onClick={()=>movePage(index,index-1)}>{u.moveBefore}</button><button className="secondary" disabled={busy||index===pages.length-1} onClick={()=>movePage(index,index+1)}>{u.moveAfter}</button>
         <button className="secondary" disabled={busy} onClick={()=>editPage(index,'rotate')}>{u.rotate}</button><button className="secondary" disabled={busy||pages.length>=2000} onClick={()=>editPage(index,'duplicate')}>{u.duplicate}</button><button className="secondary" disabled={busy} onClick={()=>editPage(index,'delete')}>{u.delete}</button>
       </div>

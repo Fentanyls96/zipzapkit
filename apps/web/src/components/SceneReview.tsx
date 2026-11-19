@@ -6,7 +6,7 @@ import WorkspaceStrip from '../../../../packages/tools/image-convert/src/ui/Work
 import FileBox from './FileBox';
 import BoxScene, { type KitState } from './BoxScene';
 import { sceneGeometry, type SceneGeometry } from '../scene-geometry';
-import { messages as m } from '../messages/en';
+import { useCopy } from '../locale-copy';
 
 export const reviewStates: KitState[] = ['idle', 'over', 'working', 'done', 'error'];
 export function reviewTransition(state: KitState): KitState[] {
@@ -14,13 +14,14 @@ export function reviewTransition(state: KitState): KitState[] {
     : ['idle', 'over', 'working', state, state, 'idle'];
 }
 function Scene({ state, g, frame, motion }: { state: KitState; g: SceneGeometry; frame: number; motion: boolean }) {
-  const input = useRef<HTMLInputElement>(null), content = resolveContent(bank, 'en');
+  const input = useRef<HTMLInputElement>(null), content = resolveContent(bank, useCopy().locale);
   const frames = reviewTransition(state), current = motion ? frames[frame % frames.length]! : state;
   return <FileBox state={current} idle={content.ui.bubbleIdle!} hint={content.ui.dropHint} disabled={current === 'working'} inputRef={input} accept="application/pdf" geometry={g} frozen={!motion} onFiles={()=>{}} onOver={()=>{}}>
     <button className="secondary" disabled={current === 'working'}>{content.sampleLabels[bank.samples[0]!.id]}</button>
   </FileBox>;
 }
 export default function SceneReview() {
+  const {messages:m, locale} = useCopy();
   const [motion, setMotion] = useState(false), [frame, setFrame] = useState(0);
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,7 +34,7 @@ export default function SceneReview() {
     const timer = window.setInterval(() => { if (!document.hidden) setFrame(previous => previous + 1); }, 1200);
     return () => window.clearInterval(timer);
   }, [motion]);
-  const ui = resolveContent(images, 'en').ui;
+  const ui = resolveContent(images, locale).ui;
   return <div className="scene-review" data-motion={motion}>
     <a className="button secondary" href={motion ? '?' : '?motion=1'}>{motion ? m.sceneReview.pause : m.sceneReview.play}</a>
     <p className="muted" hidden={motion}>{m.sceneReview.frozen}</p>

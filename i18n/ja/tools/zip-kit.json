@@ -1,191 +1,191 @@
 {
   "content": {
-    "title": "⟦ja⟧ ZIP files",
-    "h1": "⟦ja⟧ Zip your files.",
-    "tagline": "⟦ja⟧ Pack files together. Look inside a ZIP.",
-    "description": "⟦ja⟧ Create ZIP archives or inspect and extract their files on your device. Choose compression, keep folder paths and download selected entries.",
-    "answer": "⟦ja⟧ Create ZIP archives or extract selected files on your device without uploads. Choose compression and keep folders when packing. Unzipping skips unsafe paths, symbolic links and later duplicate names, and shows the skipped count. Expanded size and compression limits reject the whole archive. Locked archives, ZIP64 and other formats are not supported.",
+    "title": "ZIPの作成・解凍",
+    "h1": "ファイルをZIPに。",
+    "tagline": "ファイルをまとめる。ZIPの中を見る。",
+    "description": "端末上でZIPを作成、または中身を確認して解凍。圧縮方法の選択、フォルダ構成の保持、選んだファイルのダウンロードができます。",
+    "answer": "アップロードせずに、端末上でZIPを作成したり、選んだファイルを取り出したりできます。まとめるときは、圧縮方法を選び、フォルダ構成を保てます。解凍では、安全でないパス、シンボリックリンク、後から出てくる重複した名前を飛ばし、飛ばした数を表示します。展開後のサイズや圧縮率が上限を超えると、圧縮ファイル全体を受け付けません。パスワード付きの圧縮ファイル、ZIP64、その他の形式には対応していません。",
     "featureList": [
-      "⟦ja⟧ All features free",
-      "⟦ja⟧ No file uploads"
+      "すべての機能が無料",
+      "ファイルのアップロードなし"
     ],
     "steps": [
-      "⟦ja⟧ Choose files to pack, or open a ZIP.",
-      "⟦ja⟧ Choose compression or select files inside.",
-      "⟦ja⟧ Download the archive or the files you need."
+      "まとめるファイルを選ぶか、ZIPを開きます。",
+      "圧縮方法を選ぶか、中のファイルを選びます。",
+      "圧縮ファイルか、必要なファイルをダウンロードします。"
     ],
     "faq": [
       {
-        "q": "⟦ja⟧ Which archives can I open?",
-        "a": "⟦ja⟧ Standard ZIP archives with stored or deflated files are supported. Locked ZIPs, ZIP64 and other archive formats need another app."
+        "q": "どの圧縮ファイルを開けますか？",
+        "a": "無圧縮またはDeflateで圧縮されたファイルを含む、標準的なZIPに対応しています。パスワード付きのZIP、ZIP64、その他の圧縮形式には別のアプリが必要です。"
       },
       {
-        "q": "⟦ja⟧ Why was my ZIP stopped?",
-        "a": "⟦ja⟧ More than 2 GB expanded data or an entry over 200:1 stops the whole archive; recreate or split it in another app. Unsafe entries are skipped and counted so you can download the safe files."
+        "q": "ZIPの処理が止まったのはなぜですか？",
+        "a": "展開後のデータが2 GBを超えるか、圧縮率が200:1を超える項目があると圧縮ファイル全体を止めるので、別のアプリで作り直すか分割してください。安全でない項目は飛ばして数えるため、安全なファイルはダウンロードできます。"
       },
       {
-        "q": "⟦ja⟧ Can I keep folders?",
-        "a": "⟦ja⟧ Drop a folder and leave Keep folders on. Empty folders are not included."
+        "q": "フォルダ構成を保てますか？",
+        "a": "フォルダをドロップし、「フォルダを保持」をオンのままにしてください。空のフォルダは含まれません。"
       }
     ],
     "paramLabels": {
-      "0": "⟦ja⟧ No compression",
-      "1": "⟦ja⟧ Light compression",
-      "6": "⟦ja⟧ Standard compression",
-      "9": "⟦ja⟧ More compression",
-      "mode": "⟦ja⟧ Action",
-      "zip": "⟦ja⟧ Zip files",
-      "unzip": "⟦ja⟧ Look inside",
-      "level": "⟦ja⟧ Compression",
-      "keepFolders": "⟦ja⟧ Keep folders",
-      "selected": "⟦ja⟧ Selected entries",
-      "page": "⟦ja⟧ File page"
+      "0": "圧縮なし",
+      "1": "軽い圧縮",
+      "6": "標準の圧縮",
+      "9": "強い圧縮",
+      "mode": "操作",
+      "zip": "ZIPにまとめる",
+      "unzip": "中身を見る",
+      "level": "圧縮",
+      "keepFolders": "フォルダを保持",
+      "selected": "選んだ項目",
+      "page": "ファイル一覧のページ"
     },
     "ui": {
-      "fileBadgeOther": "⟦ja⟧ FILE",
-      "retry": "⟦ja⟧ Try again",
-      "question.zip": "⟦ja⟧ How should the files be packed?",
-      "help.zip": "⟦ja⟧ Choose compression and whether to keep folders.",
-      "buttonPlain.zip": "⟦ja⟧ Zip files",
-      "outcomePlain.zip": "⟦ja⟧ You'll get **one ZIP**.",
-      "done.zip": "⟦ja⟧ Your file is ready.",
-      "question.unzip": "⟦ja⟧ Which files do you want?",
-      "help.unzip": "⟦ja⟧ Select files to download, or take them all.",
-      "buttonPlain.unzip": "⟦ja⟧ Download selected",
-      "outcomePlain.unzip": "⟦ja⟧ You'll get **the selected files**.",
-      "done.unzip": "⟦ja⟧ Your files are ready.",
-      "button.zip": "⟦ja⟧ Zip {n} files",
-      "button.zipOne": "⟦ja⟧ Zip {n} file",
-      "button.unzip": "⟦ja⟧ Download {n} files",
-      "button.unzipOne": "⟦ja⟧ Download {n} file",
-      "outcome.zip": "⟦ja⟧ You'll get **one ZIP** with {n} files.",
-      "outcome.zipOne": "⟦ja⟧ You'll get **one ZIP** with {n} file.",
-      "outcome.unzip": "⟦ja⟧ You'll get **{n} files** from this ZIP.",
-      "outcome.unzipOne": "⟦ja⟧ You'll get **{n} file** from this ZIP.",
-      "workspace": "⟦ja⟧ ZIP files",
-      "controls": "⟦ja⟧ File controls",
-      "help": "⟦ja⟧ Open help",
-      "helpSymbol": "⟦ja⟧ ?",
-      "reset": "⟦ja⟧ Start over",
-      "working": "⟦ja⟧ Zapping…",
-      "download": "⟦ja⟧ Download",
-      "done": "⟦ja⟧ Done in {time}",
-      "ready": "⟦ja⟧ Ready",
-      "complete": "⟦ja⟧ All yours.",
-      "cancel": "⟦ja⟧ Cancel",
-      "accountRequirement": "⟦ja⟧ No account needed.",
-      "browserStorage": "⟦ja⟧ Temporary files use browser storage. Start over clears this session.",
-      "menuLine": "⟦ja⟧ Pack files, open ZIP archives.",
-      "bubbleIdle": "⟦ja⟧ Drop your files.",
-      "dropHint": "⟦ja⟧ Files or a ZIP archive",
-      "openGroup": "⟦ja⟧ ZIP files",
-      "unsupportedNext": "⟦ja⟧ Choose another file.",
-      "menuBadge": "⟦ja⟧ ZIP",
-      "actionHint.zip": "⟦ja⟧ Pack files into one archive",
-      "action.zip": "⟦ja⟧ Zip it",
-      "actionHint.unzip": "⟦ja⟧ See what's inside, take what you need",
-      "action.unzip": "⟦ja⟧ Look inside",
-      "zip": "⟦ja⟧ Zip files",
-      "unzip": "⟦ja⟧ Look inside",
-      "selectAll": "⟦ja⟧ Select all",
-      "selectNone": "⟦ja⟧ Clear selection",
-      "downloadSelected": "⟦ja⟧ Download selected",
-      "downloadAll": "⟦ja⟧ Download all",
-      "downloadOne": "⟦ja⟧ Download file",
-      "name": "⟦ja⟧ File",
-      "size": "⟦ja⟧ Expanded size",
-      "compressed": "⟦ja⟧ Packed size",
-      "entries": "⟦ja⟧ Files inside",
-      "select": "⟦ja⟧ Select {name}",
-      "folder": "⟦ja⟧ Folder",
-      "empty": "⟦ja⟧ This ZIP has no safe files.",
-      "skippedEntries": "⟦ja⟧ Skipped {n} unsafe entries. Only safe files are available to download.",
-      "skippedEntriesOne": "⟦ja⟧ Skipped {n} unsafe entry. Only safe files are available to download.",
-      "helpText": "⟦ja⟧ Only ZIP is supported. Unsafe paths, symbolic links and later duplicate names are skipped and counted. Locked entries, more than 2 GB expanded data or an entry over 200:1 stop the archive.",
-      "*": "⟦ja⟧ Any file",
-      "application/zip": "⟦ja⟧ ZIP",
-      "application/octet-stream": "⟦ja⟧ File",
-      "previous": "⟦ja⟧ Previous files",
-      "next": "⟦ja⟧ Next files",
-      "page": "⟦ja⟧ Files {start}–{end} of {total}",
-      "legacyDoc": "⟦ja⟧ Legacy .doc is not supported. Save it as .docx first."
+      "fileBadgeOther": "FILE",
+      "retry": "もう一度試す",
+      "question.zip": "ファイルをどうまとめますか？",
+      "help.zip": "圧縮方法と、フォルダ構成を保つかどうかを選んでください。",
+      "buttonPlain.zip": "ZIPにまとめる",
+      "outcomePlain.zip": "**ZIPファイルが一つ**できます。",
+      "done.zip": "ファイルの準備ができました。",
+      "question.unzip": "どのファイルを取り出しますか？",
+      "help.unzip": "ダウンロードするファイルを選ぶか、すべて取り出してください。",
+      "buttonPlain.unzip": "選択分をダウンロード",
+      "outcomePlain.unzip": "**選んだファイル**を受け取れます。",
+      "done.unzip": "ファイルの準備ができました。",
+      "button.zip": "{n}件をZIPにまとめる",
+      "button.zipOne": "{n}件をZIPにまとめる",
+      "button.unzip": "{n}件をダウンロード",
+      "button.unzipOne": "{n}件をダウンロード",
+      "outcome.zip": "{n}件のファイルを含む**ZIPファイルが一つ**できます。",
+      "outcome.zipOne": "{n}件のファイルを含む**ZIPファイルが一つ**できます。",
+      "outcome.unzip": "このZIPから**{n}件のファイル**を受け取れます。",
+      "outcome.unzipOne": "このZIPから**{n}件のファイル**を受け取れます。",
+      "workspace": "ZIPファイル",
+      "controls": "ファイルの操作",
+      "help": "ヘルプを開く",
+      "helpSymbol": "?",
+      "reset": "最初からやり直す",
+      "working": "処理中…",
+      "download": "ダウンロード",
+      "done": "{time}で完了",
+      "ready": "準備完了",
+      "complete": "できあがり。",
+      "cancel": "中止",
+      "accountRequirement": "アカウントは不要です。",
+      "browserStorage": "一時ファイルには、ブラウザの保存領域を使います。「最初からやり直す」で今回の作業分を消去します。",
+      "menuLine": "ファイルをまとめる、ZIPを開く。",
+      "bubbleIdle": "ファイルをどうぞ。",
+      "dropHint": "ファイルまたはZIP",
+      "openGroup": "ZIPファイル",
+      "unsupportedNext": "別のファイルを選んでください。",
+      "menuBadge": "ZIP",
+      "actionHint.zip": "ファイルを一つの圧縮ファイルにまとめる",
+      "action.zip": "ZIPにまとめる",
+      "actionHint.unzip": "中身を見て、必要なものを取り出す",
+      "action.unzip": "中身を見る",
+      "zip": "ZIPにまとめる",
+      "unzip": "中身を見る",
+      "selectAll": "すべて選択",
+      "selectNone": "選択を解除",
+      "downloadSelected": "選択分をダウンロード",
+      "downloadAll": "すべてダウンロード",
+      "downloadOne": "ファイルをダウンロード",
+      "name": "ファイル",
+      "size": "展開後のサイズ",
+      "compressed": "圧縮後のサイズ",
+      "entries": "中のファイル",
+      "select": "{name}を選択",
+      "folder": "フォルダ",
+      "empty": "このZIPには安全なファイルがありません。",
+      "skippedEntries": "安全でない項目を{n}件飛ばしました。ダウンロードできるのは安全なファイルだけです。",
+      "skippedEntriesOne": "安全でない項目を{n}件飛ばしました。ダウンロードできるのは安全なファイルだけです。",
+      "helpText": "対応しているのはZIPだけです。安全でないパス、シンボリックリンク、後から出てくる重複した名前は、飛ばして数えます。パスワード付きの項目、2 GBを超える展開後のデータ、圧縮率が200:1を超える項目があると、圧縮ファイルの処理を止めます。",
+      "*": "すべてのファイル",
+      "application/zip": "ZIP",
+      "application/octet-stream": "ファイル",
+      "previous": "前のファイル",
+      "next": "次のファイル",
+      "page": "{total}件中 {start}–{end}件目",
+      "legacyDoc": "旧形式の.docには対応していません。先に.docxとして保存してください。"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "cancelled": "⟦ja⟧ Processing stopped. Start over when ready.",
-      "intake-invalid": "⟦ja⟧ Can’t open these files. Choose fewer or smaller files.",
-      "file-too-large": "⟦ja⟧ This file exceeds the size limit. Choose a smaller file.",
-      "too-many-files": "⟦ja⟧ Too many files were chosen. Choose fewer files.",
-      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
-      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
-      "internal-error": "⟦ja⟧ Couldn’t process the file. Try another file.",
-      "unknown-operation": "⟦ja⟧ That action is unavailable. Start over.",
-      "export-failed": "⟦ja⟧ Couldn’t save the download. Try downloading again.",
-      "invalid-options": "⟦ja⟧ Those settings are invalid. Check your choices.",
-      "storage-required": "⟦ja⟧ This result needs browser storage. Use a browser with local storage enabled.",
-      "archive-invalid": "⟦ja⟧ Couldn’t read this ZIP. Choose another archive.",
-      "archive-locked": "⟦ja⟧ This ZIP is locked. Unlock it in another app first.",
-      "archive-unsupported": "⟦ja⟧ This ZIP uses an unsupported format. Save a standard ZIP first.",
-      "unsafe-path": "⟦ja⟧ This ZIP has unsafe file paths. Recreate it with relative paths.",
-      "archive-size": "⟦ja⟧ Expanded files exceed 2 GB. Split the archive first.",
-      "archive-ratio": "⟦ja⟧ A file exceeds the 200:1 expansion limit. Recreate the ZIP without compression.",
-      "archive-limit": "⟦ja⟧ This ZIP has too many entries. Split the archive first."
+      "cancelled": "処理を中止しました。準備ができたら最初からやり直してください。",
+      "intake-invalid": "これらのファイルは開けません。数を減らすか、小さいファイルを選んでください。",
+      "file-too-large": "ファイルがサイズの上限を超えています。小さいファイルを選んでください。",
+      "too-many-files": "選んだファイルが多すぎます。数を減らしてください。",
+      "file-unavailable": "端末上のファイルを利用できません。もう一度選んでください。",
+      "file-not-found": "端末上のファイルが削除されました。もう一度選んでください。",
+      "internal-error": "ファイルを処理できませんでした。別のファイルでお試しください。",
+      "unknown-operation": "その操作は使えません。最初からやり直してください。",
+      "export-failed": "ダウンロードを保存できませんでした。もう一度ダウンロードしてください。",
+      "invalid-options": "設定が無効です。選択内容を確認してください。",
+      "storage-required": "この結果にはブラウザの保存領域が必要です。ローカル保存を有効にしたブラウザを使ってください。",
+      "archive-invalid": "このZIPを読み取れませんでした。別の圧縮ファイルを選んでください。",
+      "archive-locked": "このZIPにはパスワードがかかっています。先に別のアプリで解除してください。",
+      "archive-unsupported": "このZIPは対応していない形式です。先に標準的なZIPとして保存してください。",
+      "unsafe-path": "このZIPには安全でないファイルパスがあります。相対パスで作り直してください。",
+      "archive-size": "展開後のファイルが2 GBを超えています。先に圧縮ファイルを分割してください。",
+      "archive-ratio": "展開率の上限200:1を超えるファイルがあります。圧縮なしでZIPを作り直してください。",
+      "archive-limit": "このZIPは項目が多すぎます。先に圧縮ファイルを分割してください。"
     }
   },
   "presets": {
     "zip-files": {
-      "title": "⟦ja⟧ Zip files",
-      "h1": "⟦ja⟧ Zip files.",
-      "tagline": "⟦ja⟧ Put your files in one ZIP.",
-      "description": "⟦ja⟧ Pack up to 500 files into a standard ZIP. Choose compression and keep dropped folder names, or flatten them into one folder.",
+      "title": "ファイルをZIPに圧縮",
+      "h1": "ファイルをZIPに圧縮。",
+      "tagline": "ファイルを一つのZIPに。",
+      "description": "最大500件のファイルを標準的なZIPにまとめます。圧縮方法を選び、ドロップしたフォルダ名を保つか、一つのフォルダにまとめられます。",
       "steps": [
-        "⟦ja⟧ Choose the files to pack.",
-        "⟦ja⟧ Set compression and folder names.",
-        "⟦ja⟧ Create and download your ZIP."
+        "まとめるファイルを選びます。",
+        "圧縮方法とフォルダ名の扱いを設定します。",
+        "ZIPを作成してダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ What if names repeat?",
-          "a": "⟦ja⟧ Both files are kept with numbered names. Leave Keep folders on to retain their paths."
+          "q": "同じ名前のファイルがある場合は？",
+          "a": "両方のファイルが、番号付きの名前で残ります。パスを保つには「フォルダを保持」をオンのままにしてください。"
         },
         {
-          "q": "⟦ja⟧ Can I zip a whole folder?",
-          "a": "⟦ja⟧ Drop the folder onto the page. Leave Keep folders on to store the same paths inside the ZIP."
+          "q": "フォルダごとZIPにできますか？",
+          "a": "フォルダをページにドロップしてください。「フォルダを保持」をオンのままにすると、ZIPの中に同じパスで保存されます。"
         },
         {
-          "q": "⟦ja⟧ Which compression should I choose?",
-          "a": "⟦ja⟧ Stronger compression takes longer and helps most with text and documents. Photos, video and existing archives barely shrink at any level."
+          "q": "どの圧縮を選べばよいですか？",
+          "a": "強い圧縮ほど時間がかかり、効果が大きいのはテキストや文書です。写真、動画、既存の圧縮ファイルは、どの段階でもほとんど小さくなりません。"
         }
       ],
-      "answer": "⟦ja⟧ ZIP files packs the files you choose into one standard ZIP archive on this device, without uploading them. Choose a compression level, and keep folder names from a dropped folder or flatten everything into one level. Repeated names are kept with numbers added. The archive opens with the built-in tools on Windows, macOS and Linux."
+      "answer": "選んだファイルを、アップロードせずにこの端末上で一つの標準的なZIPにまとめます。圧縮の段階を選び、ドロップしたフォルダの名前を保つか、すべてを一つの階層にまとめられます。同じ名前のファイルは、番号を付けて残します。作成したZIPは、Windows、macOS、Linuxの標準機能で開けます。"
     },
     "unzip-files": {
-      "title": "⟦ja⟧ Unzip files",
-      "h1": "⟦ja⟧ Unzip files.",
-      "tagline": "⟦ja⟧ Look inside. Take what you need.",
-      "description": "⟦ja⟧ List ZIP entries and their packed and expanded sizes. Download one file, a selection or every safe file. Unsafe entries are skipped and counted; size and compression limits still stop the archive.",
+      "title": "ZIPファイルを解凍",
+      "h1": "ZIPファイルを解凍。",
+      "tagline": "中身を見て、必要なものを取り出す。",
+      "description": "ZIPの中身と圧縮前後のサイズを表示し、安全なファイルを一つ、選んだ分、またはすべて解凍。安全でない項目は飛ばして数え、サイズや圧縮率が上限を超えると停止。",
       "steps": [
-        "⟦ja⟧ Open a standard ZIP archive.",
-        "⟦ja⟧ Review safe file names, sizes and any skipped entry count.",
-        "⟦ja⟧ Download one, some or all files."
+        "標準的なZIPを開きます。",
+        "安全なファイルの名前、サイズ、飛ばした項目の数を確認します。",
+        "ファイルを一つ、いくつか、またはすべてダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Can I open a locked ZIP?",
-          "a": "⟦ja⟧ Locked ZIPs are not supported. Unlock the archive in another app first."
+          "q": "パスワード付きのZIPを開けますか？",
+          "a": "パスワード付きのZIPには対応していません。先に別のアプリで解除してください。"
         },
         {
-          "q": "⟦ja⟧ Can I take out only one file?",
-          "a": "⟦ja⟧ Yes. Tick the entries you want and download those; the rest of the archive is left alone."
+          "q": "一つのファイルだけ取り出せますか？",
+          "a": "はい。必要な項目にチェックを入れてダウンロードすれば、圧縮ファイルの残りには手を加えません。"
         },
         {
-          "q": "⟦ja⟧ Why are archives checked before extraction?",
-          "a": "⟦ja⟧ Unsafe paths, symbolic links and later duplicate names are skipped and counted, leaving safe files available to download. More than 2 GB expanded data or an entry over 200:1 rejects the whole archive before extraction."
+          "q": "解凍の前に圧縮ファイルを確認するのはなぜですか？",
+          "a": "安全でないパス、シンボリックリンク、後から出てくる重複した名前を飛ばして数え、安全なファイルをダウンロードできるようにするためです。展開後のデータが2 GBを超えるか、圧縮率が200:1を超える項目がある場合は、解凍の前に圧縮ファイル全体を受け付けません。"
         }
       ],
-      "answer": "⟦ja⟧ Unzip files lists ZIP contents and extracts selected files on this device without uploads. Review packed and expanded sizes, then download safe files. Unsafe paths, symbolic links and later duplicate names are skipped and counted. Expanded size and compression limits still reject the whole archive before extraction. Locked archives and ZIP64 are not supported."
+      "answer": "ZIPの中身を一覧表示し、選んだファイルを、アップロードせずにこの端末上で取り出します。圧縮後と展開後のサイズを確認してから、安全なファイルをダウンロードしてください。安全でないパス、シンボリックリンク、後から出てくる重複した名前は、飛ばして数えます。展開後のサイズや圧縮率が上限を超える場合は、解凍の前に圧縮ファイル全体を受け付けません。パスワード付きの圧縮ファイルとZIP64には対応していません。"
     }
   }
 }

@@ -1,0 +1,229 @@
+{
+  "content": {
+    "title": "银行流水转 Excel",
+    "h1": "银行流水转 Excel。",
+    "tagline": "拖入 PDF。核对数字。导出。",
+    "description": "把银行流水 PDF 转成 Excel 或 CSV。下载前可核对余额、编辑行、修正列。",
+    "answer": "把文字可选中的银行流水 PDF 转成 Excel 或 CSV，包括有密码保护的流水。可识别点或逗号小数点、千位分隔符、带正负号的金额，以及英文、荷兰文或法文月份名。缺少年份时，按流水上印的日期补全。导出前请核对行和余额。文件留在你的设备上。扫描件需要有文字层；余额核对不能验证每一个值。",
+    "featureList": [
+      "在你的设备上处理",
+      "不上传文件",
+      "无需登录"
+    ],
+    "steps": [
+      "使用文字可选中的 PDF。如有提示，输入它的密码。",
+      "对照你的流水核对各行。",
+      "下载 Excel 或 CSV。第一页免费。"
+    ],
+    "faq": [
+      {
+        "q": "有密码的银行流水能转换吗？",
+        "a": "可以，在本设备上输入 PDF 密码，密码不会被存储或上传。本工具不会猜测密码，也不会去除原文件的密码。"
+      },
+      {
+        "q": "支持哪些数字格式？",
+        "a": "金额可以用点或逗号作小数点，用逗号、句点或空格作千位分隔符，货币符号可在数字前或后。可识别分开的借方和贷方列、带正负号的金额以及 CR 或 DR 标记；请对照你的流水核对收支方向。"
+      },
+      {
+        "q": "支持哪些日期格式？",
+        "a": "日期可以用斜杠、句点、年份在前的 ISO 格式，或英文、荷兰文和法文月份名，包括缩写和两位数年份。缺少年份时，按流水上印的账单期间或日期补全；数字日期有歧义时，请选择“日期顺序”。"
+      },
+      {
+        "q": "能读取换行的行和多个账户吗？",
+        "a": "一个 PDF 中换行的摘要和多个交易表格都能读取。请对照原件核对每个账户；没有期初余额时，第一个余额会保持未核对。"
+      },
+      {
+        "q": "能修改交易记录吗？",
+        "a": "可以编辑日期、摘要、借方、贷方和余额，然后查看更新后的合计。你可以添加、删除或合并行，也可以撤销修改。"
+      },
+      {
+        "q": "列看起来不对怎么办？",
+        "a": "选择“修正列”，移动分界线并为每一列选择用途。应用后会重新读取所有页面，并替换你的修改。"
+      },
+      {
+        "q": "我的流水会离开这台设备吗？",
+        "a": "你的 PDF 在浏览器中读取。文件内容不会上传。"
+      },
+      {
+        "q": "能下载 Excel 吗？",
+        "a": "选择 Excel 或 CSV，第一页可以免费下载。导出全部页面需要“导出全部页面”选项。"
+      },
+      {
+        "q": "余额核对能告诉我什么？",
+        "a": "它把交易金额之和与印出的余额进行比较。一致说明算术没问题；日期、摘要和推断出的金额仍需核对。"
+      },
+      {
+        "q": "遮盖会覆盖哪些内容？",
+        "a": "遮盖会隐藏摘要中的长串数字、IBAN、电子邮件地址和电话号码，适用时保留最后四位数字。姓名不会被遮盖，所以分享前请检查导出文件。"
+      },
+      {
+        "q": "扫描版 PDF 能用吗？",
+        "a": "不支持没有可选中文字的扫描件，也不支持 OCR。请选择带文字层的 PDF。"
+      },
+      {
+        "q": "需要注册账号吗？",
+        "a": "不需要账号也能读取流水并导出第一页。"
+      },
+      {
+        "q": "示例里是什么？",
+        "a": "一份由 Willow Vale Bank 为 Alex Sample 出具的虚构流水。其中的交易和账户信息都是虚构的。"
+      },
+      {
+        "q": "能离线使用吗？",
+        "a": "首次读取流水时请保持联网，以便加载 Excel 模块。预览就绪后，保持此页面打开，即可离线读取和导出。"
+      }
+    ],
+    "paramLabels": {
+      "password": "PDF 密码",
+      "dateOrder": "日期顺序",
+      "auto": "自动",
+      "mdy": "月 / 日 / 年",
+      "dmy": "日 / 月 / 年",
+      "ymd": "年 / 月 / 日",
+      "format": "导出格式",
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "redact": "遮盖隐私信息"
+    },
+    "ui": {
+      "menuBadge": "PDF",
+      "actionHint.statement": "核对行和余额，然后导出",
+      "action.statement": "流水转 Excel",
+      "accountRequirement": "无需账号。",
+      "browserStorage": "临时文件使用浏览器存储或页面内存。“重新开始”会尝试清除它们；已关闭的标签页可能会把文件留到之后的某次访问。付费访问还会存储许可证和结账数据。",
+      "application/pdf": "PDF",
+      "text/csv": "CSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel（XLSX）",
+      "workspace": "你的流水",
+      "extract": "读取流水",
+      "openPassword": "打开流水",
+      "passwordPrivacy": "你的密码只在本设备上使用，既不存储也不发送。",
+      "working": "处理中…",
+      "reset": "重新开始",
+      "progress": "正在读取页面",
+      "previewNote": "请对照你的 PDF 核对各行。余额一致并不能确认每一个值。",
+      "dateNote": "更改日期顺序会重新读取 PDF，并替换你的修改。",
+      "passed": "余额核对一致",
+      "totals-verified": "合计核对一致",
+      "failed": "{n} 行需要核对",
+      "failedOne": "{n} 行需要核对",
+      "unavailable": "没有可核对的余额",
+      "ok": "已核对",
+      "mismatch": "不一致",
+      "mismatchOne": "不一致",
+      "inferred": "推断",
+      "unchecked": "未核对",
+      "export": "下载 Excel",
+      "exporting": "处理中…",
+      "exportSummary": "已导出 {exportedRows} 行，共 {totalRows} 行。",
+      "exportSummaryOne": "已导出 {exportedRows} 行，共 {totalRows} 行。",
+      "truncated": "免费导出仅包含第一页。",
+      "summary": "流水概览",
+      "accountKind": "账户",
+      "accountcard": "信用卡账户",
+      "accountdeposit": "存款账户",
+      "accountunknown": "未知",
+      "swapDirections": "对调借贷",
+      "rowOk": "通过",
+      "rowMismatch": "请核对",
+      "rowInferred": "推断",
+      "rowUnchecked": "未核对",
+      "opening": "期初余额",
+      "closing": "期末余额",
+      "problemsFirst": "标记行置顶",
+      "grid": "流水交易记录",
+      "gridHelp": "用方向键移动。按 Enter 编辑，按 Tab 保存，按 Escape 取消；圆点表示已编辑。",
+      "status": "状态",
+      "page": "页码",
+      "actions": "行操作",
+      "edited": "已编辑",
+      "emptyCell": "空",
+      "cellLabel": "{column}，第 {row} 行",
+      "editLabel": "编辑 {column}，第 {row} 行",
+      "deleteRow": "删除第 {row} 行",
+      "insertRow": "在第 {row} 行下方插入一行",
+      "mergeRow": "将第 {row} 行合并到上一行",
+      "undo": "撤销",
+      "redo": "重做",
+      "emptyRows": "没有剩余的行。请撤销或添加一行。",
+      "addRow": "添加一行",
+      "invalidAmount": "这个金额无效。请使用流水的数字格式，或留空。",
+      "invalidDate": "这个日期无效。请使用 YYYY-MM-DD 格式，或留空。",
+      "fixColumns": "修正列",
+      "columnsHelp": "移动分界线，并为每一列选择用途。应用此布局会重新读取所有页面，并替换你的修改。",
+      "applyColumns": "应用列设置",
+      "closeColumns": "关闭编辑器",
+      "addColumn": "拆分列",
+      "removeColumn": "删除列",
+      "columnRole": "第 {column} 列的用途",
+      "boundary": "分界线 {column}",
+      "ignore": "忽略",
+      "amount": "金额",
+      "pageLabel": "流水页",
+      "pageOption": "第 {page} 页",
+      "geometry": "流水文字和列分界线",
+      "exportAll": "导出全部页面",
+      "aggregateFailed": "印出的合计不一致。请核对各行。",
+      "closingFailed": "期末余额不一致。请核对各行。",
+      "exportDate": "日期",
+      "exportAccount": "账户",
+      "exportSecondaryDate": "记账日 / 起息日",
+      "exportReference": "参考号",
+      "secondaryDate": "记账日 / 起息日",
+      "reference": "参考号",
+      "exportDescription": "摘要",
+      "exportDebit": "借方",
+      "exportCredit": "贷方",
+      "exportBalance": "余额",
+      "exportPage": "来源页",
+      "exportCheck": "核对",
+      "exportSheet": "交易记录",
+      "menuLine": "核对各行，然后下载 Excel。",
+      "bubbleIdle": "把流水放进来。",
+      "dropHint": "PDF · 文字可选中",
+      "example.before": "01/02  Cedar market 1      98.02   1,729.33\n01/03  Salary deposit 2   311.53   2,040.86\n01/04  Metro pass 3        88.73   1,952.13",
+      "example.after": "日期|摘要|借方|贷方|余额\n2026-01-02|Cedar market 1|98.02||1,729.33\n2026-01-03|Salary deposit 2||311.53|2,040.86\n2026-01-04|Metro pass 3|88.73||1,952.13",
+      "example.note": "余额核对一致",
+      "help": "打开流水帮助",
+      "openGroup": "打开流水",
+      "unsupportedNext": "请选择文字可选中的 PDF。",
+      "helpSymbol": "?",
+      "controls": "文件操作",
+      "exportControls": "导出选项",
+      "reviewControls": "核对操作",
+      "done": "用时 {time}",
+      "exportCsv": "下载 CSV"
+    },
+    "sampleLabels": {
+      "statement": "用示例试试"
+    },
+    "limitLabels": {
+      "exportPages": "免费导出仅包含流水的第一页。"
+    },
+    "featureLabels": {
+      "export-all-pages": "导出全部页面",
+      "redact": "遮盖隐私信息"
+    },
+    "errorMessages": {
+      "file-too-large": "这个文件超出了大小限制。请选择更小的文件。",
+      "too-many-files": "选择了不止一个文件。请只选一个 PDF。",
+      "export-failed": "下载没能保存。请重新下载。",
+      "no-text-layer": "没有找到可选中的文字。请选择带文字层的 PDF。",
+      "no-table-found": "没有找到表格。请用“修正列”标出一个。",
+      "invalid-columns": "列有重叠或缺少用途。请选择一个日期列和若干金额列，并让它们的分界线各自分开。",
+      "invalid-table": "无法读取交易表格。请重新读取 PDF。",
+      "invalid-format": "这个格式不可用。请选择 Excel 或 CSV。",
+      "feature-required": "付费选项尚未开放。请选择免费选项。",
+      "password-required": "这个 PDF 需要密码。输入密码以读取你的流水。",
+      "wrong-password": "这个密码打不开 PDF。请重试。",
+      "invalid-pdf": "无法读取这个 PDF。请选择有效的 PDF。",
+      "cancelled": "已取消读取。你可以再试一次。",
+      "internal-error": "文件无法处理。请重试，或选择其他 PDF。",
+      "unknown-operation": "这个操作不可用。请重新开始。",
+      "file-unavailable": "无法读取本地文件。请重新选择。",
+      "file-not-found": "本地文件已被移除。请重新选择。",
+      "asset-unavailable": "Excel 模块没能加载。请恢复联网后重新读取流水。"
+    }
+  },
+  "presets": {}
+}

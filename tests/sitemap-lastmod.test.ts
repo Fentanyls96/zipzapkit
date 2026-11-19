@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { gitLastModified, assertLastModifiedDates } from '../apps/web/src/build/git-lastmod';
 import { GET } from '../apps/web/src/pages/sitemap.xml';
+import { locales, localePath } from '../apps/web/src/i18n';
+import { unlocalizedPath } from '../apps/web/src/locale-path';
 import { toolRoutes } from '../apps/web/src/catalog';
 import { legalPages } from '../apps/web/src/messages/legal/en';
 import { site } from '../apps/web/src/site.config';
@@ -77,14 +79,15 @@ describe('sitemap generation', () => {
       ['about/', history['apps/web/src/pages/about.astro']],
       ['guides/', history['apps/web/src/guides/en.ts']],
       ...guides.map(guide => [`guides/${guide.slug}/`, history['apps/web/src/guides/en.ts']]),
-      ...toolRoutes.map(route => [`${route.slug}/`, history[`packages/tools/${route.manifest.id}/`]]),
+      ...toolRoutes.filter(route=>route.locale==='en').map(route => [`${route.slug}/`, history[`packages/tools/${route.manifest.id}/`]]),
       ...Object.values(legalPages).map(page => [`${page.slug}/`, history[`apps/web/src/pages/${page.slug}.astro`]]),
-    ];
+    ].flatMap(([path,date])=>locales.map(locale=>[localePath(locale,`/${path}`).slice(1),date]));
     expect(xml.match(/<url>/g)).toHaveLength(expected.length);
     expect(xml.match(/<lastmod>/g)).toHaveLength(expected.length);
     for (const [path, date] of expected) {
       expect(date).toBeDefined();
-      expect(xml).toContain(`<url><loc>${site.url}/${path}</loc><lastmod>${date}</lastmod></url>`);
+      const siblings=[...locales.map(locale=>({locale,href:localePath(locale,unlocalizedPath(`/${path}`))})),{locale:'x-default',href:unlocalizedPath(`/${path}`)}];
+      expect(xml).toContain(`<url><loc>${site.url}/${path}</loc><lastmod>${date}</lastmod>${siblings.map(link=>`<xhtml:link rel="alternate" hreflang="${link.locale}" href="${site.url}${link.href}"/>`).join('')}</url>`);
     }
     expect(git).toHaveBeenCalledTimes(Object.keys(history).length + 1);
   });
@@ -105,7 +108,7 @@ describe('sitemap generation', () => {
     git.mockImplementation(() => { throw new Error('spawnSync git ENOENT'); });
     const xml = await GET().text();
     expect(xml).not.toContain('<lastmod>');
-    expect(xml.match(/<url>/g)).toHaveLength(toolRoutes.length + Object.keys(legalPages).length + 3 + guides.length);
+    expect(xml.match(/<url>/g)).toHaveLength(toolRoutes.length + locales.length * (Object.keys(legalPages).length + 3 + guides.length));
   });
 
   it('fails sitemap construction if any page date is later than HEAD', () => {

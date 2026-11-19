@@ -1,136 +1,136 @@
 {
   "content": {
-    "title": "⟦ja⟧ File checksum",
-    "h1": "⟦ja⟧ Check your file.",
-    "tagline": "⟦ja⟧ Make a checksum. Compare it with the original.",
-    "description": "⟦ja⟧ Calculate SHA-256, SHA-1 or SHA-512 file checksums on your device. Compare an expected value and download a checksum list for several files.",
-    "answer": "⟦ja⟧ File checksum calculates SHA-256, SHA-1 or SHA-512 for any file on your device. Files are read in chunks inside a worker, without uploading their contents. Paste an expected hexadecimal value to check for a match. Several files appear in a results table and a downloadable checksum list. A matching checksum does not prove a file is safe.",
+    "title": "ファイルのチェックサム（ハッシュ値）",
+    "h1": "ファイルを確認。",
+    "tagline": "チェックサムを計算し、元の値と照合。",
+    "description": "SHA-256・SHA-1・SHA-512のチェックサムを端末上で計算。期待値と照合し、複数ファイルのチェックサム一覧をダウンロードできます。",
+    "answer": "「ファイルのチェックサム」は、あらゆるファイルのSHA-256、SHA-1、SHA-512を端末上で計算します。ファイルはワーカー内で分割して読み込まれ、内容はアップロードされません。十六進数の期待値を貼り付けると、一致するかどうかを確認できます。複数のファイルは、結果の表とダウンロードできるチェックサム一覧に表示されます。チェックサムが一致しても、ファイルが安全だという証明にはなりません。",
     "featureList": [
-      "⟦ja⟧ Any file type",
-      "⟦ja⟧ Chunked file reading",
-      "⟦ja⟧ No file uploads"
+      "あらゆるファイル形式",
+      "ファイルを分割して読み込み",
+      "ファイルのアップロードなし"
     ],
     "steps": [
-      "⟦ja⟧ Choose files to check.",
-      "⟦ja⟧ Choose a checksum and compare an expected value.",
-      "⟦ja⟧ Download the checksum list."
+      "確認するファイルを選びます。",
+      "チェックサムの種類を選び、期待値と照合します。",
+      "チェックサム一覧をダウンロードします。"
     ],
     "faq": [
       {
-        "q": "⟦ja⟧ Which checksum should I choose?",
-        "a": "⟦ja⟧ SHA-256 is the default. Choose SHA-1 or SHA-512 to match the value supplied with your file."
+        "q": "どのチェックサムを選べばよいですか？",
+        "a": "標準はSHA-256です。ファイルと一緒に提供された値に合わせて、SHA-1かSHA-512を選んでください。"
       },
       {
-        "q": "⟦ja⟧ Does a match mean the file is safe?",
-        "a": "⟦ja⟧ A match confirms agreement with the supplied checksum. Trust depends on where that expected value came from."
+        "q": "一致すればファイルは安全ですか？",
+        "a": "一致は、提供されたチェックサムと同じであることを確かめるものです。信頼できるかどうかは、その期待値の入手元によります。"
       },
       {
-        "q": "⟦ja⟧ Can I check several files?",
-        "a": "⟦ja⟧ Each file gets its own checksum in a table. Download them together as one checksum list."
+        "q": "複数のファイルを確認できますか？",
+        "a": "ファイルごとのチェックサムが表に表示されます。まとめて一つのチェックサム一覧としてダウンロードできます。"
       }
     ],
     "paramLabels": {
-      "algorithm": "⟦ja⟧ Checksum",
-      "sha256": "⟦ja⟧ SHA-256",
-      "sha1": "⟦ja⟧ SHA-1",
-      "sha512": "⟦ja⟧ SHA-512",
-      "expected": "⟦ja⟧ Expected checksum"
+      "algorithm": "チェックサム",
+      "sha256": "SHA-256",
+      "sha1": "SHA-1",
+      "sha512": "SHA-512",
+      "expected": "照合用のチェックサム"
     },
     "ui": {
-      "action.checksum": "⟦ja⟧ File checksum",
-      "actionHint.checksum": "⟦ja⟧ Compare the file with an expected checksum",
-      "menuBadge": "⟦ja⟧ FILE",
-      "menuLine": "⟦ja⟧ Make and compare file checksums.",
-      "openGroup": "⟦ja⟧ Open checksums",
-      "bubbleIdle": "⟦ja⟧ Drop your files.",
-      "dropHint": "⟦ja⟧ Any file type",
-      "unsupportedNext": "⟦ja⟧ Choose a file to check.",
-      "workspace": "⟦ja⟧ File checksums",
-      "working": "⟦ja⟧ Checking…",
-      "ready": "⟦ja⟧ Your checksums are ready.",
-      "reset": "⟦ja⟧ Start over",
-      "download": "⟦ja⟧ Download checksums",
-      "retry": "⟦ja⟧ Try again",
-      "file": "⟦ja⟧ File",
-      "value": "⟦ja⟧ Checksum",
-      "match": "⟦ja⟧ Matches",
-      "mismatch": "⟦ja⟧ Does not match",
-      "none": "⟦ja⟧ No value to compare",
-      "invalidExpected": "⟦ja⟧ Enter a hexadecimal checksum of the chosen length.",
-      "listName": "⟦ja⟧ checksums.txt",
-      "question.checksum": "⟦ja⟧ Does your file match the original?",
-      "help.checksum": "⟦ja⟧ Paste an expected checksum to compare. Each file gets its own result.",
-      "done.checksum": "⟦ja⟧ Your checksums are ready.",
-      "button.checksum": "⟦ja⟧ Make checksums",
-      "outcome.checksum": "⟦ja⟧ You’ll get **a checksum for each file** and one downloadable list.",
-      "*": "⟦ja⟧ Any file",
-      "text/plain": "⟦ja⟧ Checksum list"
+      "action.checksum": "ファイルのチェックサム",
+      "actionHint.checksum": "ファイルを期待されるチェックサムと照合",
+      "menuBadge": "FILE",
+      "menuLine": "ファイルのチェックサムを計算して照合。",
+      "openGroup": "チェックサムを開く",
+      "bubbleIdle": "ファイルをどうぞ。",
+      "dropHint": "あらゆるファイル形式",
+      "unsupportedNext": "確認するファイルを選んでください。",
+      "workspace": "ファイルのチェックサム",
+      "working": "確認中…",
+      "ready": "チェックサムができました。",
+      "reset": "最初からやり直す",
+      "download": "チェックサムをダウンロード",
+      "retry": "もう一度試す",
+      "file": "ファイル",
+      "value": "チェックサム",
+      "match": "一致",
+      "mismatch": "不一致",
+      "none": "照合する値なし",
+      "invalidExpected": "選んだ種類の長さに合う、十六進数のチェックサムを入力してください。",
+      "listName": "checksums.txt",
+      "question.checksum": "ファイルは元のものと一致しますか？",
+      "help.checksum": "照合するチェックサムを貼り付けてください。結果はファイルごとに表示されます。",
+      "done.checksum": "チェックサムができました。",
+      "button.checksum": "チェックサムを計算",
+      "outcome.checksum": "**ファイルごとのチェックサム**と、ダウンロードできる一覧を一つ受け取れます。",
+      "*": "すべてのファイル",
+      "text/plain": "チェックサム一覧"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "invalid-options": "⟦ja⟧ That checksum choice is invalid. Choose SHA-256, SHA-1 or SHA-512.",
-      "intake-invalid": "⟦ja⟧ These files cannot be checked. Choose fewer files.",
-      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
-      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
-      "cancelled": "⟦ja⟧ Checking stopped. Start over when ready.",
-      "storage-required": "⟦ja⟧ Local storage is unavailable. Choose the file again.",
-      "internal-error": "⟦ja⟧ Couldn’t check the files. Choose them again.",
-      "export-failed": "⟦ja⟧ Couldn’t save the list. Try downloading again.",
-      "unknown-operation": "⟦ja⟧ That action is unavailable. Start over."
+      "invalid-options": "チェックサムの選択が無効です。SHA-256、SHA-1、SHA-512のいずれかを選んでください。",
+      "intake-invalid": "これらのファイルは確認できません。ファイルの数を減らしてください。",
+      "file-unavailable": "端末上のファイルを利用できません。もう一度選んでください。",
+      "file-not-found": "端末上のファイルが削除されました。もう一度選んでください。",
+      "cancelled": "確認を中止しました。準備ができたら最初からやり直してください。",
+      "storage-required": "端末の保存領域を利用できません。もう一度ファイルを選んでください。",
+      "internal-error": "ファイルを確認できませんでした。もう一度選んでください。",
+      "export-failed": "一覧を保存できませんでした。もう一度ダウンロードしてください。",
+      "unknown-operation": "その操作は使えません。最初からやり直してください。"
     }
   },
   "presets": {
     "file-checksum": {
-      "title": "⟦ja⟧ Make a file checksum",
-      "h1": "⟦ja⟧ Make a file checksum.",
-      "tagline": "⟦ja⟧ Check files before you use them.",
-      "description": "⟦ja⟧ Make a file checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
-      "answer": "⟦ja⟧ Make a file checksum reads any file in chunks and calculates SHA-256, SHA-1 or SHA-512 on your device. Each file receives a hexadecimal checksum in a table. Paste an expected value to compare it with every result, then download a checksum list. No file is uploaded. A checksum match alone does not establish trust or safety.",
+      "title": "ファイルのチェックサム（ハッシュ値）を計算",
+      "h1": "ファイルのチェックサムを計算。",
+      "tagline": "使う前に、ファイルを確認。",
+      "description": "ファイルのチェックサムを計算。あらゆるファイルを端末上で分割して読み込み、期待値と照合して一覧を保存できます。",
+      "answer": "「ファイルのチェックサムを計算」は、あらゆるファイルを分割して読み込み、SHA-256、SHA-1、SHA-512を端末上で計算します。各ファイルの十六進数のチェックサムが表に表示されます。期待値を貼り付けるとすべての結果と照合でき、その後チェックサム一覧をダウンロードできます。ファイルはアップロードされません。チェックサムが一致しただけでは、信頼性や安全性は確かめられません。",
       "steps": [
-        "⟦ja⟧ Choose one file or a batch.",
-        "⟦ja⟧ Paste the expected hexadecimal checksum.",
-        "⟦ja⟧ Check the match and save your list."
+        "ファイルを一つ、またはまとめて選びます。",
+        "十六進数の期待値（チェックサム）を貼り付けます。",
+        "一致を確認し、一覧を保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Does the filename affect the checksum?",
-          "a": "⟦ja⟧ Only file contents affect the checksum. Renaming a file leaves its value unchanged."
+          "q": "ファイル名はチェックサムに影響しますか？",
+          "a": "チェックサムに影響するのはファイルの内容だけです。ファイル名を変えても値は変わりません。"
         },
         {
-          "q": "⟦ja⟧ What happens with an empty file?",
-          "a": "⟦ja⟧ An empty file has a valid checksum. It is included in the results and list."
+          "q": "空のファイルはどうなりますか？",
+          "a": "空のファイルにも有効なチェックサムがあります。結果と一覧に含まれます。"
         },
         {
-          "q": "⟦ja⟧ Can filenames break the checksum list?",
-          "a": "⟦ja⟧ Control characters and path separators are replaced in list filenames. Original names remain visible in the table."
+          "q": "ファイル名のせいでチェックサム一覧が壊れることはありますか？",
+          "a": "一覧のファイル名では、制御文字とパス区切り文字が置き換えられます。元の名前は表で確認できます。"
         }
       ]
     },
     "sha256-checksum": {
-      "title": "⟦ja⟧ SHA-256 checksum",
-      "h1": "⟦ja⟧ Check a SHA-256 checksum.",
-      "tagline": "⟦ja⟧ Compare your copy with the expected value.",
-      "description": "⟦ja⟧ SHA-256 checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
-      "answer": "⟦ja⟧ SHA-256 checksum calculates a SHA-256 digest for any file using incremental reading in a worker on your device. Paste a hexadecimal expected value to see whether it matches. Multiple files are checked separately and share a downloadable checksum list. SHA-1 and SHA-512 are also available. Matching checksums confirm agreement with the expected value, not the safety of its source.",
+      "title": "SHA-256のチェックサム（ハッシュ値）",
+      "h1": "SHA-256のチェックサムを確認。",
+      "tagline": "手元のファイルを期待値と照合。",
+      "description": "SHA-256のチェックサム。あらゆるファイルを端末上で分割して読み込み、期待値と照合して一覧を保存できます。",
+      "answer": "「SHA-256のチェックサム」は、端末上のワーカー内でファイルを少しずつ読み込み、あらゆるファイルのSHA-256ダイジェストを計算します。十六進数の期待値を貼り付けると、一致するかどうかがわかります。複数のファイルは個別に確認され、ダウンロードできる一つのチェックサム一覧にまとめられます。SHA-1とSHA-512も使えます。チェックサムの一致が示すのは期待値と同じであることで、その入手元の安全性ではありません。",
       "steps": [
-        "⟦ja⟧ Choose one file or a batch.",
-        "⟦ja⟧ Paste the expected hexadecimal checksum.",
-        "⟦ja⟧ Check the match and save your list."
+        "ファイルを一つ、またはまとめて選びます。",
+        "十六進数の期待値（チェックサム）を貼り付けます。",
+        "一致を確認し、一覧を保存します。"
       ],
       "faq": [
         {
-          "q": "⟦ja⟧ Does SHA-256 need the full file in memory?",
-          "a": "⟦ja⟧ The worker hashes bounded chunks incrementally. It does not load a second complete copy for Web Crypto."
+          "q": "SHA-256の計算には、ファイル全体をメモリに読み込む必要がありますか？",
+          "a": "ワーカーは、大きさに上限のある塊ごとに順番にハッシュを計算します。Web Cryptoのために、ファイル全体の複製をもう一つ読み込むことはありません。"
         },
         {
-          "q": "⟦ja⟧ Can I paste uppercase hexadecimal?",
-          "a": "⟦ja⟧ Uppercase and lowercase hexadecimal compare equally. Leading and trailing spaces are ignored."
+          "q": "大文字の十六進数を貼り付けてもよいですか？",
+          "a": "十六進数の大文字と小文字は同じものとして照合されます。前後の空白は無視されます。"
         },
         {
-          "q": "⟦ja⟧ Will this find a virus?",
-          "a": "⟦ja⟧ No virus scan is performed. Verify the expected checksum through a source you trust."
+          "q": "ウイルスは検出できますか？",
+          "a": "ウイルススキャンは行いません。期待値のチェックサムは、信頼できる入手元で確認してください。"
         }
       ]
     }

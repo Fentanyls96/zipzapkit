@@ -1,6 +1,7 @@
 // One entry per user journey: open the page, give it files, let it run, download, check the real output.
 // Add a case for every new action, and for every defect that reached a reviewer or a user (see harness/escapes.json).
 import assert from 'node:assert/strict';
+import { i18nCases } from './i18n-checks.mjs';
 import { unzipSync, strFromU8 } from 'fflate';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -147,6 +148,7 @@ export const cases = [
     until:async page=>(await page.getByRole('button',{name:/^Download/}).count())===3,
     check:({downloads,text})=>{assert.equal(downloads.filter(file=>/\.json$/.test(file.name)).length,2);assert.match(text,/cedar-bad-m23\.json/);assert.match(text,/JSON syntax could not be read/);const zip=named(downloads,/\.zip$/);assert.deepEqual(entries(zip).sort(),['cedar-first-l62.json','cedar-last-n84.json']);assert.match(textOf(named(downloads,/cedar-first-l62\.json$/)),/12345678901234567890/);assert.match(textOf(named(downloads,/cedar-last-n84\.json$/)),/1\.10/);},
   },
+  ...i18nCases,
   ...[false, true].map(phone => ({
     id: `pdf-layout-merge${phone ? '-phone' : ''}`, slug: 'merge-pdf-and-images',
     ...(phone ? { viewport: { width: 375, height: 812 } } : {}), files: layoutMergeFiles,

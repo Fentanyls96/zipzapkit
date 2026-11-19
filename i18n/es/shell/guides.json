@@ -1,42 +1,42 @@
 [
   {
     "slug": "bank-statement-pdf-to-excel",
-    "title": "⟦es⟧ Bank statement PDF to Excel",
-    "description": "⟦es⟧ Convert a bank statement PDF to Excel or CSV on your own device, then confirm the rows against the balances printed on the statement.",
-    "answer": "⟦es⟧ Drop the statement PDF into the box below. The transactions are read on your device into a table with dates, descriptions, money out, money in and balance. Each row is checked against the running balance printed on the statement, so a misread amount is flagged before you export to Excel or CSV.",
+    "title": "Convertir un extracto bancario PDF a Excel",
+    "description": "Convierte un extracto bancario en PDF a Excel o CSV en tu propio dispositivo y comprueba las filas con los saldos impresos en el extracto.",
+    "answer": "Suelta el PDF del extracto en la caja de abajo. Los movimientos se leen en tu dispositivo y pasan a una tabla con fechas, descripciones, cargos, abonos y saldo. Cada fila se comprueba con el saldo acumulado impreso en el extracto, así que un importe mal leído queda marcado antes de que exportes a Excel o CSV.",
     "tool": "bank-pdf-to-excel",
     "steps": [
-      "⟦es⟧ Drop a statement PDF that has selectable text.",
-      "⟦es⟧ Look at the status line: it says whether the balances add up.",
-      "⟦es⟧ Open any flagged row and correct it against your PDF.",
-      "⟦es⟧ Download Excel or CSV."
+      "Suelta un PDF de extracto con texto seleccionable.",
+      "Mira la línea de estado: indica si los saldos cuadran.",
+      "Abre cualquier fila marcada y corrígela según tu PDF.",
+      "Descarga en Excel o CSV."
     ],
     "sections": [
       {
-        "heading": "⟦es⟧ How you know the result is right",
-        "body": "⟦es⟧ A statement prints a balance after each transaction, or totals for the period. The tool recomputes those from the rows it read and compares them with what is printed. When they agree, a wrong amount or a missing row would have broken the chain. When they do not, the rows that fail are marked."
+        "heading": "Cómo saber que el resultado es correcto",
+        "body": "Un extracto imprime un saldo después de cada movimiento, o los totales del periodo. La herramienta los vuelve a calcular a partir de las filas que leyó y los compara con lo impreso. Si coinciden, un importe erróneo o una fila que faltara habría roto la cadena. Si no coinciden, se marcan las filas que fallan."
       },
       {
-        "heading": "⟦es⟧ What the check cannot tell you",
-        "body": "⟦es⟧ Matching balances confirm the amounts and their direction. They do not confirm that a date or a description was read correctly, so glance over those columns before you rely on the file."
+        "heading": "Lo que la comprobación no puede decirte",
+        "body": "Que los saldos coincidan confirma los importes y su sentido. No confirma que una fecha o una descripción se hayan leído bien, así que repasa esas columnas antes de fiarte del archivo."
       },
       {
-        "heading": "⟦es⟧ When a statement will not convert",
-        "body": "⟦es⟧ A scanned statement is a picture of a page with no text inside it, and scanned PDFs are not supported. If you cannot select the text in your PDF viewer, download the statement again from your bank as a PDF rather than printing and scanning it."
+        "heading": "Cuando un extracto no se convierte",
+        "body": "Un extracto escaneado es una imagen de una página sin texto dentro, y los PDF escaneados no son compatibles. Si no puedes seleccionar el texto en tu visor de PDF, vuelve a descargar el extracto de tu banco como PDF en lugar de imprimirlo y escanearlo."
       }
     ],
     "faq": [
       {
-        "q": "⟦es⟧ Is my statement uploaded anywhere?",
-        "a": "⟦es⟧ No. The PDF is read in your browser and nothing is sent to a server."
+        "q": "¿Se sube mi extracto a algún sitio?",
+        "a": "No. El PDF se lee en tu navegador y no se envía nada a ningún servidor."
       },
       {
-        "q": "⟦es⟧ Which number and date formats are read?",
-        "a": "⟦es⟧ Dot or comma decimals, the usual thousands separators, signed amounts, and dates written with numbers or with English, Dutch or French month names."
+        "q": "¿Qué formatos de número y fecha se leen?",
+        "a": "Decimales con punto o coma, los separadores de miles habituales, importes con signo y fechas escritas con números o con nombres de mes en inglés, neerlandés o francés."
       },
       {
-        "q": "⟦es⟧ What if my statement has several accounts?",
-        "a": "⟦es⟧ The rows of each account table are read in order. Check the balance column to see where one account ends and the next begins."
+        "q": "¿Y si mi extracto tiene varias cuentas?",
+        "a": "Las filas de la tabla de cada cuenta se leen en orden. Revisa la columna de saldo para ver dónde termina una cuenta y empieza la siguiente."
       }
     ],
     "related": [
@@ -46,37 +46,37 @@
   },
   {
     "slug": "merge-pdf-without-uploading",
-    "title": "⟦es⟧ Merge PDF files without uploading them",
-    "description": "⟦es⟧ Combine PDFs and pictures into one PDF in your browser. The files stay on your device; you can check that by turning your connection off.",
-    "answer": "⟦es⟧ Drop your PDFs into the box below, put them in the order you want, and download one combined PDF. The work is done by your browser on your own device, so the files are never sent to a server. JPG and PNG pictures can go in the same pile and become pages.",
+    "title": "Unir archivos PDF sin subirlos",
+    "description": "Combina PDF e imágenes en un solo PDF en tu navegador. Los archivos se quedan en tu dispositivo; puedes comprobarlo si te desconectas de internet.",
+    "answer": "Suelta tus PDF en la caja de abajo, ponlos en el orden que quieras y descarga un único PDF combinado. El trabajo lo hace tu navegador en tu propio dispositivo, así que los archivos nunca se envían a un servidor. Las imágenes JPG y PNG pueden ir en el mismo montón y se convierten en páginas.",
     "tool": "merge-pdf",
     "steps": [
-      "⟦es⟧ Drop the PDFs, and any JPG or PNG pictures, into the box.",
-      "⟦es⟧ Use Move before and Move after to set the order.",
-      "⟦es⟧ Run the merge, then download the combined PDF."
+      "Suelta los PDF, y cualquier imagen JPG o PNG, en la caja.",
+      "Usa «Mover antes» y «Mover después» para fijar el orden.",
+      "Une los archivos y descarga el PDF combinado."
     ],
     "sections": [
       {
-        "heading": "⟦es⟧ Why uploading matters",
-        "body": "⟦es⟧ Most online PDF tools send your file to their server, process it there, and send the result back. For a contract, a payslip or an identity document, that means a copy has left your hands. Here the page loads once and the merging happens inside your browser."
+        "heading": "Por qué importa no subir tus archivos",
+        "body": "La mayoría de las herramientas PDF en línea envían tu archivo a su servidor, lo procesan allí y te devuelven el resultado. Con un contrato, una nómina o un documento de identidad, eso significa que una copia ha salido de tus manos. Aquí la página se carga una vez y la unión se hace dentro de tu navegador."
       },
       {
-        "heading": "⟦es⟧ How to check it yourself",
-        "body": "⟦es⟧ Load this page, then turn off your Wi-Fi or unplug the network cable. Drop your files and merge them. It still works, because nothing needs to be sent anywhere."
+        "heading": "Cómo comprobarlo por tu cuenta",
+        "body": "Carga esta página y luego apaga el Wi-Fi o desconecta el cable de red. Suelta tus archivos y únelos. Sigue funcionando, porque no hace falta enviar nada a ninguna parte."
       }
     ],
     "faq": [
       {
-        "q": "⟦es⟧ How many files can I merge at once?",
-        "a": "⟦es⟧ The box says how many it takes at a time. Very large files are limited by the memory of your device, not by an account or a daily quota."
+        "q": "¿Cuántos archivos PDF puedo unir a la vez?",
+        "a": "La caja indica cuántos admite a la vez. Los archivos muy grandes están limitados por la memoria de tu dispositivo, no por una cuenta ni por una cuota diaria."
       },
       {
-        "q": "⟦es⟧ Can I merge a password-protected PDF?",
-        "a": "⟦es⟧ Unlock it first with Unlock PDF, using the password you already have. Then merge the unlocked file."
+        "q": "¿Puedo unir un PDF protegido con contraseña?",
+        "a": "Desbloquéalo primero con Desbloquear PDF, usando la contraseña que ya tienes. Después une el archivo desbloqueado."
       },
       {
-        "q": "⟦es⟧ Does merging reduce quality?",
-        "a": "⟦es⟧ No. Pages are copied as they are; text stays text and pictures keep their resolution."
+        "q": "¿Unir PDF reduce la calidad?",
+        "a": "No. Las páginas se copian tal cual; el texto sigue siendo texto y las imágenes conservan su resolución."
       }
     ],
     "related": [
@@ -87,37 +87,37 @@
   },
   {
     "slug": "merge-csv-files-different-columns",
-    "title": "⟦es⟧ Merge CSV files by column heading",
-    "description": "⟦es⟧ Combine several CSV tables into one, matching columns by their headings so that reordered or missing columns line up correctly.",
-    "answer": "⟦es⟧ Drop the files into the box below and choose to combine them. Columns are matched by heading, not by position, so a file with the same columns in another order lines up correctly. A column that one file lacks is left blank for its rows, and the result is one table.",
+    "title": "Combinar archivos CSV por encabezado de columna",
+    "description": "Combina varias tablas CSV en una y empareja las columnas por su encabezado, para que las columnas en otro orden o que faltan queden bien alineadas.",
+    "answer": "Suelta los archivos en la caja de abajo y elige combinarlos. Las columnas se emparejan por encabezado, no por posición, así que un archivo con las mismas columnas en otro orden queda bien alineado. Una columna que le falte a un archivo queda en blanco en sus filas, y el resultado es una sola tabla.",
     "tool": "merge-csv",
     "steps": [
-      "⟦es⟧ Drop two or more CSV files.",
-      "⟦es⟧ Check the preview: each heading appears once.",
-      "⟦es⟧ Combine, then download the single table."
+      "Suelta dos o más archivos CSV.",
+      "Revisa la vista previa: cada encabezado aparece una vez.",
+      "Combínalos y descarga la tabla única."
     ],
     "sections": [
       {
-        "heading": "⟦es⟧ Why pasting files together goes wrong",
-        "body": "⟦es⟧ Copying one file under another assumes both have the same columns in the same order. When an export changes, amounts slide under the wrong heading and nothing warns you. Matching by heading avoids that."
+        "heading": "Por qué falla pegar un archivo debajo de otro",
+        "body": "Copiar un archivo debajo de otro da por hecho que ambos tienen las mismas columnas en el mismo orden. Cuando cambia una exportación, los importes se desplazan bajo el encabezado equivocado y nada te avisa. Emparejar por encabezado lo evita."
       },
       {
-        "heading": "⟦es⟧ What happens to columns that differ",
-        "body": "⟦es⟧ A heading found in only some files becomes a column in the result, blank where a file did not have it. If one file repeats the same heading twice, the tool stops and tells you, because it cannot know which of the two you mean."
+        "heading": "Qué pasa con las columnas que no coinciden",
+        "body": "Un encabezado que solo está en algunos archivos se convierte en una columna del resultado, en blanco donde un archivo no lo tenía. Si un archivo repite el mismo encabezado dos veces, la herramienta se detiene y te avisa, porque no puede saber a cuál de los dos te refieres."
       }
     ],
     "faq": [
       {
-        "q": "⟦es⟧ Do the files need the same delimiter?",
-        "a": "⟦es⟧ No. Commas, semicolons and tabs are detected for each file."
+        "q": "¿Los archivos CSV deben usar el mismo separador?",
+        "a": "No. Las comas, los puntos y comas y los tabuladores se detectan en cada archivo."
       },
       {
-        "q": "⟦es⟧ Are numbers or dates changed?",
-        "a": "⟦es⟧ No. Values are kept as written; a cell that looks like a formula is marked so a spreadsheet will not run it."
+        "q": "¿Se cambian los números o las fechas?",
+        "a": "No. Los valores se conservan tal como están escritos; una celda que parece una fórmula se marca para que la hoja de cálculo no la ejecute."
       },
       {
-        "q": "⟦es⟧ Are my files uploaded?",
-        "a": "⟦es⟧ No. They are read and combined in your browser."
+        "q": "¿Se suben mis archivos?",
+        "a": "No. Se leen y se combinan en tu navegador."
       }
     ],
     "related": [

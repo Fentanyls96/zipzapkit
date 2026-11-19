@@ -110,7 +110,7 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
   const summary=table?.checkSummary;
   useEffect(()=>{if(passwordProblem && !running)onStateChange?.('idle');else if(error)onStateChange?.('error');else if(!running && !exporting && summary)onStateChange?.(summary.status==='failed' ? 'error' : 'done');},[passwordProblem,error,summary?.status,running,exporting,onStateChange]);
   const reviewCount=summary?.mismatch || table?.rows.length || 0;
-  const status=running || exporting ? ui.working : table && summary ? formatCount(ui,summary.status,reviewCount) : ui.extract;
+  const status=running || exporting ? ui.working : table && summary ? formatCount(ui,summary.status,reviewCount, undefined, host.locale) : ui.extract;
   return <section className="workspace-result statement-workspace" aria-label={ui.workspace} data-testid="workspace" onKeyDown={event=>{
     if(exportLock.current)return;
     if((event.ctrlKey||event.metaKey) && !['INPUT','TEXTAREA','SELECT'].includes((event.target as HTMLElement).tagName) && ['z','y'].includes(event.key.toLowerCase())) {event.preventDefault();change({type:event.key.toLowerCase()==='y'||event.shiftKey ? 'redo' : 'undo'});}
@@ -156,12 +156,12 @@ export default function Workspace({ host, duration, scene, onStateChange }: { ho
             <p data-testid="account-kind">{ui.accountKind}: <strong>{ui[`account${table?.accountKind ?? 'unknown'}`]}</strong></p><dl className="printed-balances">{(['openingBalance','closingBalance'] as const).map(key=>table![key]!==null && <div key={key}><dt>{ui[key==='openingBalance'?'opening':'closing']}</dt><dd>{decimalString(table![key],table!.minorUnitDigits)}</dd></div>)}</dl></>}
         </section>
       </div>
-      {fixing && pages[0] && <ColumnEditor pages={pages} initial={manual ?? initialColumns(pages[0])} ui={ui} onApply={columns=>{setManual(columns);void parse(dateOrder,columns);}} onClose={()=>setFixing(false)} />}
+      {fixing && pages[0] && <ColumnEditor locale={host.locale} pages={pages} initial={manual ?? initialColumns(pages[0])} ui={ui} onApply={columns=>{setManual(columns);void parse(dateOrder,columns);}} onClose={()=>setFixing(false)} />}
       {table && <>
-        <div className="grid-section" inert={exporting} aria-busy={exporting}>{table.rows.length ? <StatementGrid table={table} edited={history!.present.edited} problemsFirst={problemsFirst} ui={ui} onEdit={edit} onAction={rowAction} /> : <div data-testid="empty-rows"><p>{ui.emptyRows}</p><button data-testid="add-row" onClick={()=>{const fresh:StatementRow={id:`inserted-${++insertId.current}`,page:1,date:null,dateRaw:'',description:'',debit:null,credit:null,balance:null,amount:null,amountRaw:null,check:'unchecked',signSource:'separate'};change({type:'change',rows:[fresh],marks:[]});}}>{ui.addRow}</button></div>}</div>
+        <div className="grid-section" inert={exporting} aria-busy={exporting}>{table.rows.length ? <StatementGrid locale={host.locale} table={table} edited={history!.present.edited} problemsFirst={problemsFirst} ui={ui} onEdit={edit} onAction={rowAction} /> : <div data-testid="empty-rows"><p>{ui.emptyRows}</p><button data-testid="add-row" onClick={()=>{const fresh:StatementRow={id:`inserted-${++insertId.current}`,page:1,date:null,dateRaw:'',description:'',debit:null,credit:null,balance:null,amount:null,amountRaw:null,check:'unchecked',signSource:'separate'};change({type:'change',rows:[fresh],marks:[]});}}>{ui.addRow}</button></div>}</div>
 
       </>}
-      {exportResult && <div role="status" data-testid="export-notice"><p>{formatCount(ui,'exportSummary',exportResult.totalRows,{exportedRows:exportResult.exportedRows,totalRows:exportResult.totalRows})} {exportResult.truncated ? ui.truncated : ''}</p>{exportResult.truncated && <button className="secondary" data-testid="unlock-export-all" disabled={exporting||fixing} onClick={()=>void download(true)}>{ui.exportAll}</button>}</div>}
+      {exportResult && <div role="status" data-testid="export-notice"><p>{formatCount(ui,'exportSummary',exportResult.totalRows,{exportedRows:exportResult.exportedRows,totalRows:exportResult.totalRows}, host.locale)} {exportResult.truncated ? ui.truncated : ''}</p>{exportResult.truncated && <button className="secondary" data-testid="unlock-export-all" disabled={exporting||fixing} onClick={()=>void download(true)}>{ui.exportAll}</button>}</div>}
     </>}
     </div>
   </section>;

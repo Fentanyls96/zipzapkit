@@ -1,11 +1,12 @@
 import { resolveContent } from '@repo/core';
 import type { Locale, ToolManifest } from '@repo/core/contract';
-import { messages as m } from './messages/en';
+import { translations } from './i18n';
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const path = (slug: string, locale: Locale) => `/${locale === 'en' ? '' : `${locale}/`}${slug}/`;
 
 /** The header and home inventory use the same build-time data and renderer. */
 export function renderToolDirectory(manifests: readonly ToolManifest[], locale: Locale = 'en', currentPath = ''): string {
+  const {messages:m} = translations(locale);
   const link = (href: string, title: string, attributes = '') =>
     `<a href="${escape(href)}"${href === currentPath ? ' aria-current="page"' : ''}${attributes}>${escape(title)}</a>`;
   return Object.entries(m.categories).flatMap(([category, label]) => {
@@ -13,7 +14,7 @@ export function renderToolDirectory(manifests: readonly ToolManifest[], locale: 
     if (!tools.length) return [];
     const entries = tools.map(tool => {
       const content = resolveContent(tool, locale), line = content.ui.menuLine;
-      if (!line || line.trim().split(/\s+/).length > 5) throw new Error(`Invalid menuLine: ${tool.id}`);
+      if (!line || locale === 'en' && line.trim().split(/\s+/).length > 5) throw new Error(`Invalid menuLine: ${tool.id}`);
       const children = tool.actions.length ? [...tool.actions].sort((a,b) => a.rank-b.rank).map(action => {
         const preset = tool.presets.find(preset => preset.id === action.presetId);
         const query = new URLSearchParams({ ...Object.fromEntries(Object.entries(action.params).map(([key,value]) => [key,String(value)])), action: action.id });

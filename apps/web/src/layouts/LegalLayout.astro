@@ -1,12 +1,15 @@
 ---
 import Layout from './Layout.astro';
-import { messages as m } from '../messages/en';
-import type { LegalPage } from '../messages/legal/en';
-interface Props { page: LegalPage }
-const { page } = Astro.props;
+import { translations, localePath } from '../i18n';
+import type { Locale } from '@repo/core/contract';
+import type { LegalPage } from '../i18n';
+interface Props { page: LegalPage; locale?: Locale }
+const { page, locale = 'en' } = Astro.props;
+const {messages:m} = translations(locale);
 ---
-<Layout staticPage title={page.title} description={page.description}>
+<Layout locale={locale} staticPage title={page.title} description={page.description}>
   <article class="legal-page" aria-labelledby="legal-title">
+    {locale !== 'en' && <p class="translation-note"><a href={`/${page.slug}/`}>{m.legalTranslationNote}</a></p>}
     <header>
       <h1 id="legal-title">{page.title}</h1>
       <p class="muted">{m.lastUpdated}: <time datetime={page.lastUpdated}>{page.lastUpdated}</time></p>
@@ -15,7 +18,7 @@ const { page } = Astro.props;
     {page.sections.map(section => <section aria-labelledby={section.id}>
       <h2 id={section.id}>{section.title}</h2>
       {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
-      {section.links?.map(link => <p><a href={link.href}>{link.label}</a></p>)}
+      {section.links?.map(link => <p><a href={link.href.startsWith('/') ? localePath(locale, link.href) : link.href}>{link.label}</a></p>)}
     </section>)}
   </article>
 </Layout>

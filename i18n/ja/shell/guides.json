@@ -1,42 +1,42 @@
 [
   {
     "slug": "bank-statement-pdf-to-excel",
-    "title": "⟦ja⟧ Bank statement PDF to Excel",
-    "description": "⟦ja⟧ Convert a bank statement PDF to Excel or CSV on your own device, then confirm the rows against the balances printed on the statement.",
-    "answer": "⟦ja⟧ Drop the statement PDF into the box below. The transactions are read on your device into a table with dates, descriptions, money out, money in and balance. Each row is checked against the running balance printed on the statement, so a misread amount is flagged before you export to Excel or CSV.",
+    "title": "銀行明細のPDFをExcelに変換",
+    "description": "銀行明細のPDFを端末上でExcelやCSVに変換し、明細に印字された残高と各行を照合します。",
+    "answer": "下の箱に明細のPDFをドロップしてください。取引はお使いの端末上で読み取られ、日付、摘要、出金、入金、残高の表になります。各行は明細に印字された残高の推移と照合されるため、金額の読み取りミスには、ExcelやCSVに書き出す前に印が付きます。",
     "tool": "bank-pdf-to-excel",
     "steps": [
-      "⟦ja⟧ Drop a statement PDF that has selectable text.",
-      "⟦ja⟧ Look at the status line: it says whether the balances add up.",
-      "⟦ja⟧ Open any flagged row and correct it against your PDF.",
-      "⟦ja⟧ Download Excel or CSV."
+      "テキストを選択できる明細のPDFをドロップします。",
+      "状態表示を見ます。残高が一致しているかどうかが表示されます。",
+      "印の付いた行を開き、PDFと見比べて修正します。",
+      "ExcelまたはCSVをダウンロードします。"
     ],
     "sections": [
       {
-        "heading": "⟦ja⟧ How you know the result is right",
-        "body": "⟦ja⟧ A statement prints a balance after each transaction, or totals for the period. The tool recomputes those from the rows it read and compares them with what is printed. When they agree, a wrong amount or a missing row would have broken the chain. When they do not, the rows that fail are marked."
+        "heading": "結果が正しいとわかる理由",
+        "body": "明細には、取引ごとの残高か、期間の合計が印字されています。このツールは読み取った行からそれらを計算し直し、印字された値と比べます。一致する場合、金額の誤りや行の抜けがあれば残高のつながりが崩れていたはずです。一致しない場合は、合わない行に印が付きます。"
       },
       {
-        "heading": "⟦ja⟧ What the check cannot tell you",
-        "body": "⟦ja⟧ Matching balances confirm the amounts and their direction. They do not confirm that a date or a description was read correctly, so glance over those columns before you rely on the file."
+        "heading": "照合でわからないこと",
+        "body": "残高が一致すれば、金額と入出金の向きは確認できます。日付や摘要が正しく読み取れたかどうかは確認できないため、ファイルを使う前にそれらの列に目を通してください。"
       },
       {
-        "heading": "⟦ja⟧ When a statement will not convert",
-        "body": "⟦ja⟧ A scanned statement is a picture of a page with no text inside it, and scanned PDFs are not supported. If you cannot select the text in your PDF viewer, download the statement again from your bank as a PDF rather than printing and scanning it."
+        "heading": "明細を変換できないとき",
+        "body": "スキャンした明細はページの画像で、中にテキストがありません。スキャンしたPDFには対応していません。PDFビューアでテキストを選択できない場合は、印刷してスキャンするのではなく、銀行から明細をPDFでもう一度ダウンロードしてください。"
       }
     ],
     "faq": [
       {
-        "q": "⟦ja⟧ Is my statement uploaded anywhere?",
-        "a": "⟦ja⟧ No. The PDF is read in your browser and nothing is sent to a server."
+        "q": "明細はどこかにアップロードされますか？",
+        "a": "いいえ。PDFはブラウザ内で読み取られ、サーバーには何も送信されません。"
       },
       {
-        "q": "⟦ja⟧ Which number and date formats are read?",
-        "a": "⟦ja⟧ Dot or comma decimals, the usual thousands separators, signed amounts, and dates written with numbers or with English, Dutch or French month names."
+        "q": "どの数値と日付の形式を読み取れますか？",
+        "a": "小数点がピリオドかカンマの数値、一般的な桁区切り、符号付きの金額に対応しています。日付は、数字のほか、英語・オランダ語・フランス語の月名で書かれたものを読み取れます。"
       },
       {
-        "q": "⟦ja⟧ What if my statement has several accounts?",
-        "a": "⟦ja⟧ The rows of each account table are read in order. Check the balance column to see where one account ends and the next begins."
+        "q": "明細に複数の口座がある場合は？",
+        "a": "各口座の表の行は順番に読み取られます。残高の列を見て、口座の切れ目を確認してください。"
       }
     ],
     "related": [
@@ -46,37 +46,37 @@
   },
   {
     "slug": "merge-pdf-without-uploading",
-    "title": "⟦ja⟧ Merge PDF files without uploading them",
-    "description": "⟦ja⟧ Combine PDFs and pictures into one PDF in your browser. The files stay on your device; you can check that by turning your connection off.",
-    "answer": "⟦ja⟧ Drop your PDFs into the box below, put them in the order you want, and download one combined PDF. The work is done by your browser on your own device, so the files are never sent to a server. JPG and PNG pictures can go in the same pile and become pages.",
+    "title": "PDFをアップロードせずに結合",
+    "description": "PDFや画像をブラウザで一つのPDFに結合。ファイルは端末の外に出ません。通信を切って確かめられます。",
+    "answer": "下の箱にPDFをドロップし、好きな順に並べて、結合した一つのPDFをダウンロードします。処理はお使いの端末上のブラウザが行うため、ファイルがサーバーに送られることはありません。JPGやPNGの画像も一緒に入れると、ページになります。",
     "tool": "merge-pdf",
     "steps": [
-      "⟦ja⟧ Drop the PDFs, and any JPG or PNG pictures, into the box.",
-      "⟦ja⟧ Use Move before and Move after to set the order.",
-      "⟦ja⟧ Run the merge, then download the combined PDF."
+      "PDFと、必要ならJPGやPNGの画像を箱にドロップします。",
+      "「前へ移動」と「後ろへ移動」で順番を決めます。",
+      "結合を実行し、結合したPDFをダウンロードします。"
     ],
     "sections": [
       {
-        "heading": "⟦ja⟧ Why uploading matters",
-        "body": "⟦ja⟧ Most online PDF tools send your file to their server, process it there, and send the result back. For a contract, a payslip or an identity document, that means a copy has left your hands. Here the page loads once and the merging happens inside your browser."
+        "heading": "アップロードが問題になる理由",
+        "body": "多くのオンラインPDFツールは、ファイルを自社のサーバーに送り、そこで処理して結果を返します。契約書、給与明細、身分証明書の場合、それはコピーが手元を離れたということです。ここではページを一度読み込めば、結合はブラウザの中で行われます。"
       },
       {
-        "heading": "⟦ja⟧ How to check it yourself",
-        "body": "⟦ja⟧ Load this page, then turn off your Wi-Fi or unplug the network cable. Drop your files and merge them. It still works, because nothing needs to be sent anywhere."
+        "heading": "自分で確かめる方法",
+        "body": "このページを読み込んでから、Wi-Fiをオフにするか、ネットワークケーブルを抜きます。ファイルをドロップして結合してください。どこにも送信する必要がないため、そのまま動作します。"
       }
     ],
     "faq": [
       {
-        "q": "⟦ja⟧ How many files can I merge at once?",
-        "a": "⟦ja⟧ The box says how many it takes at a time. Very large files are limited by the memory of your device, not by an account or a daily quota."
+        "q": "一度にいくつのファイルを結合できますか？",
+        "a": "一度に扱える数は箱に表示されます。非常に大きなファイルは、アカウントや一日の上限ではなく、端末のメモリによって制限されます。"
       },
       {
-        "q": "⟦ja⟧ Can I merge a password-protected PDF?",
-        "a": "⟦ja⟧ Unlock it first with Unlock PDF, using the password you already have. Then merge the unlocked file."
+        "q": "パスワード付きのPDFを結合できますか？",
+        "a": "まず、お持ちのパスワードを使って「PDFのパスワード解除」で解除してください。その後、解除したファイルを結合します。"
       },
       {
-        "q": "⟦ja⟧ Does merging reduce quality?",
-        "a": "⟦ja⟧ No. Pages are copied as they are; text stays text and pictures keep their resolution."
+        "q": "結合すると画質は落ちますか？",
+        "a": "いいえ。ページはそのままコピーされ、テキストはテキストのまま、画像は解像度を保ちます。"
       }
     ],
     "related": [
@@ -87,37 +87,37 @@
   },
   {
     "slug": "merge-csv-files-different-columns",
-    "title": "⟦ja⟧ Merge CSV files by column heading",
-    "description": "⟦ja⟧ Combine several CSV tables into one, matching columns by their headings so that reordered or missing columns line up correctly.",
-    "answer": "⟦ja⟧ Drop the files into the box below and choose to combine them. Columns are matched by heading, not by position, so a file with the same columns in another order lines up correctly. A column that one file lacks is left blank for its rows, and the result is one table.",
+    "title": "CSVファイルを列見出しで結合",
+    "description": "複数のCSVを一つの表に結合。列は見出しで照合するため、順番が違う列や欠けた列も正しくそろいます。",
+    "answer": "下の箱にファイルをドロップし、結合を選びます。列は位置ではなく見出しで照合されるため、同じ列が別の順番で並んだファイルも正しくそろいます。あるファイルにない列は、そのファイルの行では空欄になり、結果は一つの表になります。",
     "tool": "merge-csv",
     "steps": [
-      "⟦ja⟧ Drop two or more CSV files.",
-      "⟦ja⟧ Check the preview: each heading appears once.",
-      "⟦ja⟧ Combine, then download the single table."
+      "CSVファイルを二つ以上ドロップします。",
+      "プレビューを確認します。各見出しは一度だけ表示されます。",
+      "結合して、一つにまとめた表をダウンロードします。"
     ],
     "sections": [
       {
-        "heading": "⟦ja⟧ Why pasting files together goes wrong",
-        "body": "⟦ja⟧ Copying one file under another assumes both have the same columns in the same order. When an export changes, amounts slide under the wrong heading and nothing warns you. Matching by heading avoids that."
+        "heading": "ファイルを貼り合わせるとずれる理由",
+        "body": "あるファイルを別のファイルの下にコピーするやり方は、両方が同じ列を同じ順番で持っていることが前提です。書き出しの形式が変わると、金額が違う見出しの下にずれても、何の警告も出ません。見出しで照合すれば、これを防げます。"
       },
       {
-        "heading": "⟦ja⟧ What happens to columns that differ",
-        "body": "⟦ja⟧ A heading found in only some files becomes a column in the result, blank where a file did not have it. If one file repeats the same heading twice, the tool stops and tells you, because it cannot know which of the two you mean."
+        "heading": "列が異なる場合",
+        "body": "一部のファイルにしかない見出しは結果の列になり、その列がないファイルの行は空欄になります。一つのファイルに同じ見出しが二回ある場合、どちらを指すのか判断できないため、ツールは処理を止めてお知らせします。"
       }
     ],
     "faq": [
       {
-        "q": "⟦ja⟧ Do the files need the same delimiter?",
-        "a": "⟦ja⟧ No. Commas, semicolons and tabs are detected for each file."
+        "q": "ファイルの区切り文字はそろえる必要がありますか？",
+        "a": "いいえ。カンマ、セミコロン、タブはファイルごとに検出されます。"
       },
       {
-        "q": "⟦ja⟧ Are numbers or dates changed?",
-        "a": "⟦ja⟧ No. Values are kept as written; a cell that looks like a formula is marked so a spreadsheet will not run it."
+        "q": "数値や日付は変わりますか？",
+        "a": "いいえ。値は書かれたまま保たれ、数式に見えるセルには印を付けて、表計算ソフトで実行されないようにします。"
       },
       {
-        "q": "⟦ja⟧ Are my files uploaded?",
-        "a": "⟦ja⟧ No. They are read and combined in your browser."
+        "q": "ファイルはアップロードされますか？",
+        "a": "いいえ。ブラウザ内で読み取り、結合します。"
       }
     ],
     "related": [

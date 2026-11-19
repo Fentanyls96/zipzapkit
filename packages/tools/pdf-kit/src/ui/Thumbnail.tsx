@@ -1,3 +1,4 @@
+import {formatNumber} from '@repo/core';
 import { useEffect, useRef, useState } from 'react';
 import type { ArtifactRef, WorkspaceHost } from '@repo/core/contract';
 import { resolveContent } from '@repo/core';
@@ -43,5 +44,5 @@ export function Thumbnail({host,page,queue,active,input,compact}:{host:Workspace
     }
     return()=>{disposed=true;observer.disconnect();};
   },[host,page.page,active,input?.id]);
-  return <div className={compact?'pdf-thumbnail pdf-thumbnail-small':'pdf-thumbnail'} ref={root}>{data ? <img ref={preview} alt={c.ui.preview!.replace('{n}',String(page.page))} style={{transform:`rotate(${page.rotation}deg)`}} /> : <span>{failed ? c.ui.previewError : c.ui.preview!.replace('{n}',String(page.page))}</span>}</div>;
+  return <div className={compact?'pdf-thumbnail pdf-thumbnail-small':'pdf-thumbnail'} ref={root}>{data ? <img ref={preview} alt={c.ui.preview!.replace('{n}',formatNumber(page.page,host.locale))} style={{transform:`rotate(${page.rotation}deg)`}} /> : <span>{failed ? c.ui.previewError : c.ui.preview!.replace('{n}',formatNumber(page.page,host.locale))}</span>}</div>;
 }

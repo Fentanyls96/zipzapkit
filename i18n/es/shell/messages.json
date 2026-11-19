@@ -226,5 +226,8 @@
   "licenseUnavailable": "Ningún pase cubre esta opción todavía. Prueba una opción gratuita.",
   "notFoundTitle": "Esa página no está aquí.",
   "notFoundBody": "Abre la caja y elige un archivo.",
-  "goHome": "Ir al inicio"
+  "goHome": "Ir al inicio",
+  "offlineTitle": "⟦todo⟧ You're offline.",
+  "offlineBody": "⟦todo⟧ Tools you've opened on this device still work. This one hasn't been opened here yet.",
+  "offlineHome": "⟦todo⟧ Go to the home page"
 }

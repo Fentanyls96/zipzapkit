@@ -123,6 +123,116 @@ const layoutMergeFiles = [
 // saving possible without assuming any percentage or image recompression ratio.
 const layoutCompressFile = { name: 'padded.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([await readFile(pdf('blank.pdf')), Buffer.alloc(4096, 32)]) };
 
+const offlineFailures = new WeakMap();
+async function offlineReload(page, inspectCache) {
+  await page.waitForSelector('html[data-offline=ready]', { timeout: 30000 });
+  if (inspectCache) await inspectCache(page);
+  const context = page.context();
+  const probe = await context.newPage();
+  await probe.goto(new URL('/', page.url()).href);
+  try {
+    await context.route('**/*', route => route.abort());
+    await context.setOffline(true);
+    assert.equal(await probe.evaluate(async () => {
+      try { await fetch('/__offline-network-probe__/', { cache: 'no-store' }); return false; }
+      catch { return true; }
+    }), true, 'an uncached fetch must reject');
+  } finally {
+    await probe.close();
+  }
+  const failed = [];
+  offlineFailures.set(page, failed);
+  page.on('requestfailed', request => failed.push(request.url()));
+  const response = await page.reload();
+  assert.ok(response?.ok() && response.fromServiceWorker(), 'the worker served the reload');
+  await page.waitForSelector('html[data-offline=ready]');
+  await page.waitForSelector('[data-testid=file-input]:not([disabled])', { state: 'attached', timeout: 20000 });
+}
+
+function offlineDrop(fixtures, inspectCache) {
+  return async page => {
+    await offlineReload(page, inspectCache);
+    const files = await Promise.all(fixtures.map(async ([path, type]) => ({
+      name: path.split('/').at(-1), type, bytes: [...await readFile(path)],
+    })));
+    await page.getByTestId('box-drop-target').evaluate((target, files) => {
+      const transfer = new DataTransfer();
+      for (const file of files) transfer.items.add(new File([Uint8Array.from(file.bytes)], file.name, { type: file.type }));
+      target.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    }, files);
+  };
+}
+
+async function bankCacheOnly(page) {
+  const paths = await page.evaluate(async () => {
+    const names = await caches.keys();
+    if (names.length !== 1 || !/^zipzap-offline-[a-f\d]{64}$/.test(names[0])) throw new Error('expected one version cache');
+    return (await (await caches.open(names[0])).keys()).map(key => new URL(key.url).pathname);
+  });
+  assert.deepEqual(paths.filter(path => path.endsWith('/')).sort(),
+    ['/', '/bank-pdf-to-excel/', '/es/', '/es/offline/', '/ja/', '/ja/offline/', '/offline/'].sort());
+  assert.deepEqual(paths.filter(path => path.startsWith('/.offline/groups/')), ['/.offline/groups/bank-pdf-to-excel']);
+  assert.ok(paths.includes('/site.webmanifest') && paths.includes('/samples/statement.pdf'));
+  assert.equal(paths.filter(path => /\/_astro\/Workspace\./.test(path)).length, 1);
+  assert.ok(paths.some(path => /\/_astro\/bank-.*\.js$/.test(path)));
+  assert.ok(!paths.some(path => /\/_astro\/(?:archives|checksums|documents|images|pdf|sheets|text)-[^/]+\.js$/.test(path)));
+}
+
+const offlineCases = [
+  {
+    id: 'offline-statement', slug: 'bank-pdf-to-excel', before: offlineDrop([[statement, 'application/pdf']], bankCacheOnly),
+    check: async ({ downloads, text, page }) => {
+      assert.match(text, /Balances add up/);
+      const workbook = archive(named(downloads, /\.xlsx$/));
+      assert.match(workbook['xl/worksheets/sheet1.xml'].toString(), /<row\b/);
+      assert.deepEqual(offlineFailures.get(page), []);
+      const response = await page.goto(new URL('/merge-pdf/?action=merge', page.url()).href);
+      assert.ok(response?.ok() && response.fromServiceWorker());
+      assert.equal(await page.locator('h1').innerText(), "You're offline.");
+      assert.equal(await page.getByRole('link', { name: 'Go to the home page' }).getAttribute('href'), '/');
+      assert.deepEqual(offlineFailures.get(page), []);
+    },
+  },
+  {
+    id: 'offline-pdf-merge', slug: 'merge-pdf',
+    before: offlineDrop([[pdf('mixed.pdf'), 'application/pdf'], [pdf('blank.pdf'), 'application/pdf']]),
+    check: async ({ downloads, page }) => {
+      const count = async bytes => readPdf(bytes, doc => doc.numPages);
+      const [mixed, blank] = await Promise.all([readFile(pdf('mixed.pdf')), readFile(pdf('blank.pdf'))]);
+      assert.equal(await count(named(downloads, /\.pdf$/).bytes), await count(mixed) + await count(blank));
+      assert.deepEqual(offlineFailures.get(page), []);
+    },
+  },
+  {
+    id: 'offline-csv-to-excel', slug: 'csv-to-xlsx', before: offlineDrop([[sheet('bom.csv'), 'text/csv']]),
+    check: ({ downloads, page }) => {
+      const workbook = archive(named(downloads, /\.xlsx$/));
+      assert.match(workbook['xl/worksheets/sheet1.xml'].toString(), /<row\b/);
+      assert.match(Object.values(workbook).map(bytes => bytes.toString()).join(''), /Café/);
+      assert.deepEqual(offlineFailures.get(page), []);
+    },
+  },
+  {
+    id: 'installable-home', slug: '', path: '/', downloads: false,
+    until: page => page.evaluate(() => !!navigator.serviceWorker.controller),
+    check: async ({ page }) => {
+      const client = await page.context().newCDPSession(page);
+      try {
+        const { installabilityErrors } = await client.send('Page.getInstallabilityErrors');
+        // Test contexts are incognito-like; Chrome reports that as an installability error. Every other error still fails.
+        assert.deepEqual(installabilityErrors.filter(error => error.errorId !== 'in-incognito'), []);
+      } finally {
+        await client.detach();
+      }
+      const manifest = await page.evaluate(async () => (await fetch('/site.webmanifest')).json());
+      assert.equal(manifest.id, '/');
+      assert.equal(manifest.scope, '/');
+      assert.equal(manifest.start_url, '/');
+      assert.equal(manifest.display, 'standalone');
+      for (const size of [192, 512]) assert.ok(manifest.icons.some(icon => icon.sizes === `${size}x${size}`));
+    },
+  },
+];
 const subtitleText = '\ufeff1\r\n00:00:01,000 --> 00:00:02,500\r\nFirst cue\r\n\r\n'
   + '2\r\n00:00:03.000 --> 00:00:04.000\r\nSecond cue\r\n\r\n'
   + '00:00:05,000 --> 00:00:06,000\r\nThird cue\r\n\r\n'
@@ -143,6 +253,7 @@ const originalText = 'old line\n';
 const revisedText = '<script>globalThis.reportRan = true</script><img src="https://example.invalid/report.png">\n';
 
 export const cases = [
+  ...offlineCases,
   {
     id: 'srt-to-vtt', slug: 'srt-to-vtt', files: [subtitleFile],
     before: async page => { await page.waitForSelector('.tool-layout'); await page.context().setOffline(true); },

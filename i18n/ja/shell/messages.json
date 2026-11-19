@@ -49,6 +49,8 @@
     "text/html": "HTML",
     "text/csv": "CSV",
     "application/json": "JSON",
+    "application/yaml": "YAML",
+    "application/xml": "XML",
     "image/png": "PNG"
   },
   "batchQuestion": "各ファイルから{format}を作りますか？",

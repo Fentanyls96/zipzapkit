@@ -6,7 +6,8 @@
 // translated.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { toolCatalog } from '../../apps/web/src/catalog';
+// English-only catalog: the snapshot must not depend on the translations it feeds.
+import { toolCatalog } from '../../apps/web/src/catalog-base';
 import { messages } from '../../apps/web/src/messages/en';
 import { discovery } from '../../apps/web/src/messages/discovery/en';
 import { legalPages } from '../../apps/web/src/messages/legal/en';

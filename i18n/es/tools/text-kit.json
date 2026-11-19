@@ -1,0 +1,445 @@
+{
+  "content": {
+    "title": "Herramientas de texto",
+    "h1": "Haz legibles tus datos.",
+    "tagline": "Mantén tus datos cerca.",
+    "description": "Formatea, valida y convierte JSON, YAML y XML. Los archivos se quedan en este dispositivo.",
+    "answer": "Las herramientas de texto formatean, validan y convierten JSON, YAML y XML en este dispositivo. Al formatear JSON, los literales numéricos y las secuencias de escape se quedan como se escribieron. La conversión de YAML permite elegir la versión y admite enteros grandes. La conversión de XML ofrece objetos simples o JsonML. Elige uno o varios archivos; los que fallan se omiten, con resultados individuales y un ZIP de los archivos procesados correctamente.",
+    "featureList": [
+      "Los archivos se quedan en este dispositivo",
+      "Validación estricta de JSON",
+      "Elección de versión de YAML",
+      "Conversión entre XML y JSON"
+    ],
+    "steps": [
+      "Elige archivos JSON, YAML o XML.",
+      "Elige una acción y sus opciones.",
+      "Lee el resultado o descarga los archivos."
+    ],
+    "faq": [
+      {
+        "q": "¿Mis archivos salen de mi dispositivo?",
+        "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+      },
+      {
+        "q": "¿Puedo elegir varios archivos?",
+        "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+      },
+      {
+        "q": "¿Qué límites tienen los archivos?",
+        "a": "Los archivos JSON y XML pueden tener hasta 20 MB cada uno. La entrada YAML tiene un límite de 2 MB."
+      }
+    ],
+    "paramLabels": {
+      "2": "Dos espacios",
+      "4": "Cuatro espacios",
+      "mode": "Acción",
+      "json": "JSON",
+      "yaml-json": "YAML a JSON",
+      "json-yaml": "JSON a YAML",
+      "xml": "XML",
+      "xml-json": "XML a JSON",
+      "json-xml": "JSON a XML",
+      "jsonMode": "Acción para JSON",
+      "xmlMode": "Acción para XML",
+      "format": "Formatear",
+      "minify": "Minificar",
+      "validate": "Validar",
+      "indent": "Sangría",
+      "tab": "Tabulaciones",
+      "yamlVersion": "Versión de YAML",
+      "1.2": "YAML 1.2",
+      "1.1": "YAML 1.1",
+      "xmlStyle": "Estilo de XML",
+      "simple": "Simple",
+      "jsonml": "JsonML",
+      "arrays": "Hijos en arrays",
+      "auto": "Automático",
+      "always": "Siempre",
+      "keepComments": "Comentarios"
+    },
+    "ui": {
+      "application/json": "JSON",
+      "application/yaml": "YAML",
+      "application/xml": "XML",
+      "bubbleIdle": "Suéltalo aquí.",
+      "menuLine": "Formatea y convierte datos",
+      "menuBadge": "TXT",
+      "openGroup": "Abrir herramientas de texto",
+      "workspace": "Herramientas de texto",
+      "working": "Procesando…",
+      "ready": "Listo cuando quieras.",
+      "complete": "Listo, es tuyo.",
+      "reset": "Empezar de nuevo",
+      "download": "Descargar",
+      "retry": "Reintentar",
+      "done": "Listo en {time}.",
+      "files": "Archivos",
+      "fileBadgeOther": "File",
+      "fileCountOne": "1 archivo",
+      "fileCount": "{n} archivos",
+      "removeFile": "Quitar {name}",
+      "removeSymbol": "×",
+      "addFiles": "Añadir archivos",
+      "privacyLine": "Sin subidas. Sin cuenta.",
+      "dropLabel": "Suelta JSON, YAML o XML",
+      "dropHint": "Archivos JSON, YAML o XML",
+      "dropHint.application/json": "Archivos JSON",
+      "dropHint.application/yaml": "Archivos YAML",
+      "dropHint.application/xml": "Archivos XML",
+      "unsupportedNext": "Elige un archivo JSON, YAML o XML.",
+      "valid": "Válido.",
+      "invalid": "Necesita una revisión.",
+      "errorLocation": "Línea {line}, columna {col}.",
+      "errorPath": "Ruta JSON: {path}.",
+      "validationResult": "Resultado de la validación",
+      "validationHelp": "La comprobación no crea ninguna descarga.",
+      "validationReady": "Comprueba si el archivo tiene errores de sintaxis.",
+      "warning.duplicate-keys": "Claves duplicadas encontradas: {count}. Revisa las claves repetidas antes de usar estos datos.",
+      "warning.multiple-documents": "Varios documentos YAML pasaron a ser un único array JSON.",
+      "warning.unknown-tags": "Las etiquetas YAML desconocidas pasaron a ser valores simples. Revísalas antes de usar estos datos.",
+      "optionHelp.indent.2": "Usa dos espacios por nivel.",
+      "optionHelp.indent.4": "Usa cuatro espacios por nivel.",
+      "optionHelp.indent.tab": "Usa tabulaciones; YAML usa dos espacios.",
+      "optionHelp.jsonMode.format": "Añade sangría sin cambiar los tokens.",
+      "optionHelp.jsonMode.minify": "Quita los espacios en blanco entre tokens.",
+      "optionHelp.jsonMode.validate": "Comprueba la sintaxis y muestra el resultado.",
+      "optionHelp.xmlMode.format": "Aplica sangría a los elementos y conserva los espacios del texto.",
+      "optionHelp.xmlMode.minify": "Quita los espacios en blanco entre elementos.",
+      "optionHelp.xmlMode.validate": "Comprueba la sintaxis sin crear un archivo.",
+      "optionHelp.yamlVersion.1.2": "Conserva NO, yes y on como cadenas.",
+      "optionHelp.yamlVersion.1.1": "Lee NO, yes y on como booleanos.",
+      "optionHelp.xmlStyle.simple": "Usa objetos con nombre y atributos con @.",
+      "optionHelp.xmlStyle.jsonml": "Conserva en arrays el orden de elementos y texto.",
+      "optionHelp.arrays.auto": "Usa arrays para los nombres de hijo repetidos.",
+      "optionHelp.arrays.always": "Coloca cada elemento hijo en un array.",
+      "optionHelp.keepComments.true": "Conserva los comentarios en el archivo XML.",
+      "optionHelp.keepComments.false": "Quita los comentarios del archivo XML.",
+      "optionLabel.keepComments.true": "Conservar comentarios",
+      "optionLabel.keepComments.false": "Quitar comentarios",
+      "yamlIndentNote": "YAML usa espacios para la sangría, aunque elijas tabulaciones.",
+      "action.json-formatter": "Formatear JSON",
+      "actionHint.json-formatter": "Resultados separados y un ZIP para varios archivos.",
+      "button.json-formatter": "Formatear JSON",
+      "outcome.json-formatter": "Obtendrás un archivo JSON.",
+      "action.json-validator": "Validar JSON",
+      "actionHint.json-validator": "Comprueba cada archivo; sin descarga ni ZIP.",
+      "button.json-validator": "Validar JSON",
+      "outcome.json-validator": "La comprobación no crea ninguna descarga.",
+      "action.minify-json": "Minificar JSON",
+      "actionHint.minify-json": "Resultados separados y un ZIP para varios archivos.",
+      "button.minify-json": "Minificar JSON",
+      "outcome.minify-json": "Obtendrás un archivo JSON.",
+      "action.yaml-to-json": "YAML a JSON",
+      "actionHint.yaml-to-json": "Resultados separados y un ZIP para varios archivos.",
+      "button.yaml-to-json": "YAML a JSON",
+      "outcome.yaml-to-json": "Obtendrás un archivo JSON.",
+      "action.json-to-yaml": "JSON a YAML",
+      "actionHint.json-to-yaml": "Resultados separados y un ZIP para varios archivos.",
+      "button.json-to-yaml": "JSON a YAML",
+      "outcome.json-to-yaml": "Obtendrás un archivo YAML.",
+      "action.xml-formatter": "Formatear XML",
+      "actionHint.xml-formatter": "Resultados separados y un ZIP para varios archivos.",
+      "button.xml-formatter": "Formatear XML",
+      "outcome.xml-formatter": "Obtendrás un archivo XML.",
+      "action.xml-to-json": "XML a JSON",
+      "actionHint.xml-to-json": "Resultados separados y un ZIP para varios archivos.",
+      "button.xml-to-json": "XML a JSON",
+      "outcome.xml-to-json": "Obtendrás un archivo JSON.",
+      "action.json-to-xml": "JSON a XML",
+      "actionHint.json-to-xml": "Resultados separados y un ZIP para varios archivos.",
+      "button.json-to-xml": "JSON a XML",
+      "outcome.json-to-xml": "Obtendrás un archivo XML."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "jsonBytes": "Entrada JSON: hasta 20 MB por archivo",
+      "xmlBytes": "Entrada XML: hasta 20 MB por archivo",
+      "yamlBytes": "Entrada YAML: hasta 2 MB"
+    },
+    "errorMessages": {
+      "invalid-json": "No se pudo leer la sintaxis del JSON. Corrige la línea y la columna indicadas y vuelve a intentarlo.",
+      "invalid-yaml": "El YAML tiene una sintaxis no válida o claves duplicadas. Corrige la línea y la columna indicadas y vuelve a intentarlo.",
+      "invalid-xml": "El XML está mal formado. Corrige la línea y la columna indicadas y vuelve a intentarlo.",
+      "xml-entities": "El XML contiene una declaración de entidad o una entidad sin definir. Quita las declaraciones y sustituye las entidades personalizadas por texto.",
+      "xml-name": "Una clave JSON no es un nombre XML válido. Cambia el nombre de la clave en la ruta indicada y vuelve a intentarlo.",
+      "xml-shape": "La estructura del JSON no puede representar XML. Elige el estilo que corresponda y usa texto y atributos válidos.",
+      "yaml-limit": "El YAML tiene demasiadas expansiones de alias o un ciclo. Sustituye los alias por valores simples y vuelve a intentarlo.",
+      "too-deep": "Los datos superan el límite de anidamiento de YAML. Reduce el anidamiento a 200 niveles como máximo y vuelve a intentarlo.",
+      "file-too-large": "El archivo supera el límite de tamaño. Elige YAML de hasta 2 MB, o JSON y XML de hasta 20 MB.",
+      "intake-invalid": "Esta acción necesita un archivo del tipo correspondiente. Elige un archivo compatible y vuelve a intentarlo.",
+      "invalid-options": "Estas opciones no son compatibles con esta acción. Vuelve a elegir las opciones e inténtalo de nuevo.",
+      "invalid-encoding": "No se pudo leer la codificación del archivo. Guárdalo como UTF-8 o corrige la declaración de codificación del XML.",
+      "cancelled": "Se canceló el proceso. Vuelve a elegir el archivo cuando quieras.",
+      "internal-error": "No se pudo procesar el archivo. Vuelve a intentarlo con un archivo más pequeño.",
+      "export-failed": "No se pudo guardar la descarga. Intenta descargar el resultado de nuevo."
+    }
+  },
+  "presets": {
+    "json-formatter": {
+      "title": "Formatear JSON",
+      "h1": "Formatear JSON.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Formatea archivos JSON en tu dispositivo. Los literales numéricos y las secuencias de escape se quedan como se escribieron.",
+      "answer": "El formateador de JSON añade una sangría legible al JSON estricto. Los literales numéricos, incluidos los enteros grandes y la forma original de escribir los decimales, y las secuencias de escape de las cadenas se quedan como se escribieron. Elige espacios o tabulaciones y descarga un archivo JSON. Las claves duplicadas generan un aviso. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo JSON.",
+        "Elige la sangría y formatea el JSON.",
+        "Descarga el JSON formateado."
+      ],
+      "faq": [
+        {
+          "q": "¿Cambiarán los números grandes?",
+          "a": "Los literales numéricos y las secuencias de escape se quedan como se escribieron. Al formatear solo cambian los espacios en blanco entre tokens."
+        },
+        {
+          "q": "¿Acepta comentarios?",
+          "a": "Se rechazan los comentarios y las comas finales. Corrige la línea y la columna indicadas y vuelve a intentarlo."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "json-validator": {
+      "title": "Validar JSON",
+      "h1": "Validar JSON.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Valida JSON estricto en tu dispositivo. Ve los errores de sintaxis con su línea y columna, sin descargar ningún archivo.",
+      "answer": "El validador de JSON comprueba JSON estricto en este dispositivo y muestra si es válido. Indica el primer token incorrecto con su línea y su columna, contando desde uno. Las claves duplicadas se cuentan aparte, como aviso. La validación no crea ningún archivo ni ZIP, no repara la entrada y admite un valor escalar suelto.",
+      "steps": [
+        "Elige tu archivo JSON.",
+        "Ejecuta la comprobación del JSON.",
+        "Lee el resultado y la ubicación del error."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué devuelve la validación?",
+          "a": "El panel muestra si el JSON es válido o el primer error de sintaxis con su línea y su columna. No se crea ningún archivo."
+        },
+        {
+          "q": "¿Las claves duplicadas son válidas?",
+          "a": "Esta comprobación de sintaxis las permite, pero las cuenta en un aviso. Revisa las claves repetidas antes de usar los datos."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "minify-json": {
+      "title": "Minificar JSON",
+      "h1": "Minificar JSON.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Quita los espacios en blanco entre tokens JSON en tu dispositivo. Conserva los literales numéricos y los espacios dentro de las cadenas.",
+      "answer": "Minificar JSON quita los espacios en blanco entre tokens en este dispositivo y te da un JSON compacto para descargar. Los espacios dentro de las cadenas, las secuencias de escape, los enteros grandes y la forma de escribir los decimales se quedan como se escribieron. La entrada debe ser JSON estricto, sin comentarios ni comas finales. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo JSON.",
+        "Minifica el JSON.",
+        "Descarga el JSON compacto."
+      ],
+      "faq": [
+        {
+          "q": "¿Minificar cambia las cadenas?",
+          "a": "Los espacios y las secuencias de escape dentro de las cadenas se quedan como se escribieron. Solo se quitan los espacios en blanco entre tokens."
+        },
+        {
+          "q": "¿Arregla un JSON dañado?",
+          "a": "No se intenta ninguna reparación. Corrige la línea y la columna indicadas y vuelve a intentarlo."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "yaml-to-json": {
+      "title": "Convertir YAML a JSON",
+      "h1": "YAML a JSON.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Convierte YAML a JSON en tu dispositivo. Elige YAML 1.2 o 1.1 y conserva los enteros grandes.",
+      "answer": "YAML a JSON convierte archivos de configuración con YAML 1.2 por defecto. Palabras como NO siguen siendo cadenas salvo que elijas YAML 1.1. Los enteros grandes se conservan. Varios documentos pasan a ser un array JSON, y las etiquetas desconocidas pasan a ser valores simples, con avisos. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo YAML.",
+        "Elige la versión de YAML.",
+        "Convierte y descarga el JSON."
+      ],
+      "faq": [
+        {
+          "q": "¿El valor NO se convertirá en booleano?",
+          "a": "YAML 1.2 conserva NO, yes y on como cadenas. Elige YAML 1.1 para leerlos como booleanos."
+        },
+        {
+          "q": "¿Qué pasa con las etiquetas personalizadas?",
+          "a": "Las etiquetas desconocidas pasan a ser valores simples, con un aviso. No se ejecuta ningún código etiquetado."
+        },
+        {
+          "q": "¿Qué límites tiene YAML?",
+          "a": "La entrada YAML tiene un límite de 2 MB y 200 niveles. Se rechazan los alias excesivos y las claves duplicadas."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "json-to-yaml": {
+      "title": "JSON a YAML",
+      "h1": "JSON a YAML.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Convierte JSON estricto a YAML legible en tu dispositivo. Conserva los enteros grandes y pone entre comillas las cadenas ambiguas.",
+      "answer": "JSON a YAML convierte JSON estricto y conserva los enteros que superan el rango seguro de los números de JavaScript. Las cadenas que podrían leerse como booleanos, números o null van entre comillas para que sean compatibles con YAML. Las líneas largas no se pliegan. Elige la sangría y descarga el YAML. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo JSON.",
+        "Elige la sangría del YAML.",
+        "Convierte y descarga el YAML."
+      ],
+      "faq": [
+        {
+          "q": "¿El valor yes seguirá siendo una cadena?",
+          "a": "Las cadenas que parecen de otro tipo van entre comillas. Esto incluye yes, no, on, null y las cadenas numéricas."
+        },
+        {
+          "q": "¿Puedo usar tabulaciones para la sangría de YAML?",
+          "a": "YAML no permite tabulaciones para la sangría. La opción de tabulaciones usa dos espacios en la salida YAML."
+        },
+        {
+          "q": "¿Se conserva la forma de escribir los decimales?",
+          "a": "Los enteros grandes se conservan exactamente. Los valores decimales usan el formato numérico de YAML, así que su escritura puede cambiar."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "xml-formatter": {
+      "title": "Formatear XML",
+      "h1": "Formatear XML.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Formatea, minifica o valida XML en tu dispositivo. Conserva el contenido mixto y los espacios preservados.",
+      "answer": "El formateador de XML comprueba los documentos antes de añadir sangría o quitar los espacios en blanco entre elementos. El contenido mixto, las secciones CDATA, las instrucciones de procesamiento y los espacios preservados mantienen su disposición. Los atributos usan comillas dobles, y las referencias de caracteres pasan a ser caracteres, con escape XML donde haga falta. Se rechazan las declaraciones de entidades y las entidades sin definir. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo XML.",
+        "Elige formatear, minificar o validar.",
+        "Descarga el XML o lee la comprobación."
+      ],
+      "faq": [
+        {
+          "q": "¿Formatear cambia el contenido mixto?",
+          "a": "El texto junto a los elementos conserva sus espacios y su orden. Las secciones CDATA, las instrucciones de procesamiento y los espacios preservados mantienen su contenido."
+        },
+        {
+          "q": "¿Puede leer codificaciones antiguas?",
+          "a": "Se usa la codificación declarada en el XML si este navegador la admite. La salida es UTF-8, con la declaración actualizada."
+        },
+        {
+          "q": "¿Se cargan entidades externas?",
+          "a": "No se carga ningún dato externo. Se rechazan las declaraciones de entidades y las entidades sin definir."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "xml-to-json": {
+      "title": "XML a JSON",
+      "h1": "XML a JSON.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Convierte XML a JSON en tu dispositivo. Elige objetos simples o JsonML para conservar el orden del contenido.",
+      "answer": "XML a JSON convierte documentos sin adivinar tipos de datos. El estilo simple conserva el nombre de la raíz, añade el prefijo @ a los atributos y agrupa en arrays los hijos repetidos. El texto sigue siendo una cadena, incluidos los identificadores numéricos. JsonML conserva los elementos, los atributos, el texto y su orden. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo XML.",
+        "Elige objetos simples o JsonML.",
+        "Convierte y descarga el JSON."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se representan los atributos?",
+          "a": "El estilo simple añade @ delante de los nombres de atributo. El texto junto a atributos o elementos usa #text."
+        },
+        {
+          "q": "¿Qué se pierde con el estilo simple?",
+          "a": "Se pierden los comentarios y el orden del contenido mixto. Elige JsonML para conservar el orden de los elementos y el texto."
+        },
+        {
+          "q": "¿Puede cada hijo ser un array?",
+          "a": "Elige «Siempre» en «Hijos en arrays». Si no, solo los nombres de hijo repetidos se convierten en arrays."
+        },
+        {
+          "q": "¿JsonML lo conserva todo?",
+          "a": "JsonML conserva los elementos, los atributos, el texto y su orden. No se conservan los comentarios, las instrucciones de procesamiento ni los marcadores CDATA."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    },
+    "json-to-xml": {
+      "title": "JSON a XML",
+      "h1": "JSON a XML.",
+      "tagline": "Mantén tus datos cerca.",
+      "description": "Convierte JSON a XML en tu dispositivo. Lee objetos simples con atributos @ o arrays JsonML.",
+      "answer": "JSON a XML convierte objetos simples o arrays JsonML. El estilo simple lee como atributos las claves con prefijo @, como hijos repetidos los arrays y #text como contenido de texto. Si hay varias claves de primer nivel, se añade un elemento raíz que las envuelve. JsonML conserva el orden de los elementos y el texto. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "steps": [
+        "Elige tu archivo JSON.",
+        "Elige objetos simples o JsonML.",
+        "Convierte y descarga el XML."
+      ],
+      "faq": [
+        {
+          "q": "¿Cuándo se añade un elemento raíz envolvente?",
+          "a": "Un objeto simple con varias claves exteriores se envuelve en un elemento raíz. Si solo hay una clave, esta pasa a ser el nombre de la raíz."
+        },
+        {
+          "q": "¿Qué pasa con los nombres no válidos?",
+          "a": "Las claves deben ser nombres XML válidos. El error indica la ruta JSON que debes renombrar antes de volver a intentarlo."
+        },
+        {
+          "q": "¿Cómo incluyo atributos?",
+          "a": "En el estilo simple, añade @ delante de las claves de atributo y usa #text para el texto. JsonML coloca un objeto de atributos después del nombre del elemento."
+        },
+        {
+          "q": "¿Mis archivos salen de mi dispositivo?",
+          "a": "Los archivos se procesan en este dispositivo. No hace falta subirlos ni tener cuenta."
+        },
+        {
+          "q": "¿Puedo elegir varios archivos?",
+          "a": "Cada archivo se procesa por separado; si uno falla, se omite y se muestra su mensaje. Descarga cada resultado o un solo ZIP."
+        }
+      ]
+    }
+  }
+}

@@ -375,8 +375,9 @@ export const cases = [
     // Keep the upload name distinct from the public "statement" action ID.
     files: [{ name: 'cedar-private-9c6e1.pdf', mimeType: 'application/pdf', buffer: await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/cn-signed-bilingual/statement.pdf') }],
     before: page => page.getByTestId('export-format').selectOption('csv'),
-    check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', async ({ downloads, text, page }) => {
-      assert.match(text, /Balances add up/);
+    check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', async ({ downloads, page }) => {
+      await page.getByRole('button', { name: 'Download CSV', exact: true }).waitFor();
+      assert.match(await page.getByTestId('check-status').innerText(), /Balances add up/);
       const expected = JSON.parse(await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/cn-signed-bilingual/expected.json', 'utf8'));
       assert.equal(await page.getByTestId('statement-grid').getAttribute('aria-rowcount'), String(expected.rows.length + 1));
       const rows = csvDownload(downloads);

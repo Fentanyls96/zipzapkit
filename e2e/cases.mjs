@@ -126,7 +126,15 @@ export const cases = [
   {id:'text-xml-json-attributes',slug:'xml-to-json',files:[inline('cedar-attributes-i99.xml','<r id="1"><n>007</n><i>a</i><i>b</i></r>','application/xml')],check:({downloads})=>assert.deepEqual(JSON.parse(textOf(named(downloads,/\.json$/))),{r:{'@id':'1',n:'007',i:['a','b']}})},
   {id:'text-json-xml-wrapper',slug:'json-to-xml',files:[inline('cedar-wrapper-j50.json','{"a":{"@id":"1","#text":"x & y"},"b":"007"}','application/json')],check:({downloads})=>assert.equal(textOf(named(downloads,/\.xml$/)),'<root><a id="1">x &amp; y</a><b>007</b></root>')},
   {id:'text-kit-action-picker',slug:'text-kit',files:[inline('cedar-picker-k01.json','{"n":1.10}','application/json')],before:page=>pickAction(page,'Format JSON'),check:({downloads})=>assert.match(textOf(named(downloads,/\.json$/)),/1\.10/)},
-  {id:'text-json-phone-layout',slug:'json-formatter',viewport:{width:375,height:812},files:[inline('cedar-phone-p46.json','{"n":1.10}','application/json')],before:page=>toolLayout(page,true),check:async({downloads,page})=>{assert.match(textOf(named(downloads,/\.json$/)),/1\.10/);await toolLayout(page,true);}},
+  {
+    id:'text-json-phone-layout',slug:'json-formatter',viewport:{width:375,height:812},
+    files:[inline('cedar-phone-p46.json','{"n":1.10}','application/json')],
+    before:async page=>{
+      await page.waitForSelector('.workspace-result.tool-layout .tool-file-card');
+      await toolLayout(page,true);
+    },
+    check:async({downloads,page})=>{assert.match(textOf(named(downloads,/\.json$/)),/1\.10/);await toolLayout(page,true);},
+  },
   {
     id:'text-json-add-files',slug:'json-formatter',files:[inline('cedar-add-q07.json','{"a":1}','application/json')],
     before:async page=>{const [picker]=await Promise.all([page.waitForEvent('filechooser'),page.locator('.tool-file-add').click()]);await picker.setFiles(inline('cedar-added-r68.json','{"a":2}','application/json'));},

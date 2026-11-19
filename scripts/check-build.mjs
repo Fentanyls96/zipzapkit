@@ -329,7 +329,7 @@ for(const entry of entries) {
 }
 assert.deepEqual(repeatedLargeModules(entries),[],'Large dependency module emitted more than once');
 const excelFiles=[...(dependencies.get('exceljs') ?? new Map())].filter(([,bytes])=>bytes>=250_000).map(([file])=>file);
-assert.equal(excelFiles.length,1,'Expected exactly one ExcelJS lazy module');
+assert.ok(excelFiles.length<=1,'Expected at most one ExcelJS lazy module (zero once the in-house writer and reader replace it)');
 for(const file of excelFiles)assert.ok(!page.includes(file),`ExcelJS referenced by initial tool HTML: ${file}`);
 const initialVisited=new Set();
 async function inspectInitial(path) {

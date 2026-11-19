@@ -266,10 +266,10 @@ async function checkDiscovery(directory) {
         assert.equal(doc.querySelector('.box-label .label-hint')?.textContent, [typeHint?.replace(/\.$/, ''), fileLimit > 1 ? messages.dropLimitMany.replace('{n}', String(fileLimit)) : messages.dropLimitOne].filter(Boolean).join('. '), `Tool label: ${path}`);
         assert.deepEqual([...doc.querySelectorAll('.box-label button')].map(node => node.textContent), [fileLimit > 1 ? messages.chooseMany : messages.choose, ...route.manifest.samples.map(sample => content.sampleLabels[sample.id])], `Tool controls: ${path}`);
         assert.equal(doc.querySelector('.details > [data-answer]')?.textContent, content.answer, `Answer must be under The details after FAQ: ${path}`);
-        assert.deepEqual(graph, toolGraph(route, content, site, { configured: paymentConfigured, skus }), `Graph differs from manifest: ${path}`);
+        assert.deepEqual(graph, toolGraph(route, content, site, { configured: paymentConfigured, skus }, shellCopy[locale]), `Graph differs from manifest: ${path}`);
         assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), `${site.url}/${route.slug}/`, `Wrong canonical: ${path}`);
         assert.deepEqual([...doc.querySelectorAll('link[hreflang]')].map(node => ({ locale: node.getAttribute('hreflang'), href: node.getAttribute('href') })), alternateLinks(route, toolRoutes, site), `Wrong locale alternates: ${path}`);
-        assert.deepEqual([...doc.querySelectorAll('.processing-table tbody tr')].map(row => [...row.children].map(cell => cell.textContent)), processingRows(route.manifest).map(row => [row.label, row.local, row.remote]), `Processing facts differ from manifest: ${path}`);
+        assert.deepEqual([...doc.querySelectorAll('.processing-table tbody tr')].map(row => [...row.children].map(cell => cell.textContent)), processingRows(route.manifest, locale, shellCopy[locale].discovery).map(row => [row.label, row.local, row.remote]), `Processing facts differ from manifest: ${path}`);
         assert.equal(!!doc.querySelector('.next-tools'), route.manifest.related.length > 0, `Only populated related navigation: ${path}`);
         const sections = [...doc.querySelectorAll('main > section')];
         assert.ok(sections.indexOf(doc.querySelector('.faq')) < sections.indexOf(doc.querySelector('.details')), `Details must follow FAQ: ${path}`);

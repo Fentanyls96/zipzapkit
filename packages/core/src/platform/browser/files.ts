@@ -1,4 +1,5 @@
 import type { ArtifactRef, FileStore } from '../../contract.js';
+import type { ChunkedFileStore } from '../../runtime/chunks.js';
 import { MemoryFileStore } from '../memory.js';
 
 import { browserFileEnvironment, sweepBrowserFiles, sessionLockName, type BrowserFileEnvironment } from './cleanup.js';
@@ -10,7 +11,8 @@ export class OpfsFileStore implements FileStore {
   /** Always resolves, including when startup has selected the memory fallback. */
   readonly ready: Promise<void>;
   private memory = new MemoryFileStore();
-  private localInputs = new Map<string, File>();
+  private localBlobs = new Map<string, Blob>();
+  private transientWriters = new Map<string, Blob[]>();
   private directory: FileSystemDirectoryHandle | undefined;
   private sessions: FileSystemDirectoryHandle | undefined;
   private releaseLock: (() => void) | undefined;
@@ -73,10 +75,30 @@ export class OpfsFileStore implements FileStore {
     return task;
   }
   /** Keep private artifacts in page memory, while accepting refs from this page's store. */
-  readonly transient: FileStore = {
+  readonly transient: ChunkedFileStore = {
     read: ref => this.read(ref),
+    readRange: (ref, offset, length) => this.readRange(ref, offset, length),
     write: (bytes, meta) => this.writeTransient(bytes, meta),
     remove: id => this.remove(id),
+    begin: async meta => {
+      if (this.ended) throw { code: 'file-unavailable' };
+      const id = crypto.randomUUID();
+      this.transientWriters.set(id, []);
+      return { id, ...meta, bytes: 0 };
+    },
+    append: async (ref, data) => {
+      const parts = this.transientWriters.get(ref.id);
+      if (this.ended || !parts) throw { code: 'file-unavailable' };
+      parts.push(new Blob([new Uint8Array(data)]));
+    },
+    finish: async ref => {
+      const parts = this.transientWriters.get(ref.id);
+      if (this.ended || !parts) throw { code: 'file-unavailable' };
+      const blob = new Blob(parts, { type: ref.type });
+      this.localBlobs.set(ref.id, blob);
+      this.transientWriters.delete(ref.id);
+      return { ...ref, bytes: blob.size };
+    },
   };
   private async writeTransient(data: Uint8Array, meta: { type: string; name: string }) {
     if (this.ended) throw { code: 'file-unavailable' };
@@ -104,7 +126,7 @@ export class OpfsFileStore implements FileStore {
   async read(ref: ArtifactRef): Promise<Uint8Array> {
     await this.ready;
     if (this.ended) throw { code: 'file-unavailable' };
-    const local = this.localInputs.get(ref.id);
+    const local = this.localBlobs.get(ref.id);
     if (local) return new Uint8Array(await local.arrayBuffer());
     if (!ref.id.startsWith('opfs-')) return this.memory.read(ref);
     if (!ref.id.startsWith(this.prefix) || !this.directory) throw { code: 'file-unavailable' };
@@ -115,7 +137,7 @@ export class OpfsFileStore implements FileStore {
   async readRange(ref: ArtifactRef, offset: number, length: number): Promise<Uint8Array> {
     await this.ready;
     if(this.ended)throw {code:'file-unavailable'};
-    const local = this.localInputs.get(ref.id);
+    const local = this.localBlobs.get(ref.id);
     if (local) return new Uint8Array(await local.slice(offset, offset + length).arrayBuffer());
     if(!ref.id.startsWith('opfs-'))return this.memory.readRange(ref,offset,length);
     if(!ref.id.startsWith(this.prefix)||!this.directory)throw {code:'file-unavailable'};
@@ -150,7 +172,7 @@ export class OpfsFileStore implements FileStore {
       if (cancelled()) throw { code: 'cancelled' };
       if (this.ended) throw { code: 'file-unavailable' };
       const id = crypto.randomUUID();
-      this.localInputs.set(id, file);
+      this.localBlobs.set(id, file);
       return { id, type, name: file.webkitRelativePath || file.name, bytes: file.size };
     }
     // Preserve the existing small-file path for other tools and memory fallback.
@@ -166,14 +188,14 @@ export class OpfsFileStore implements FileStore {
   }
   async blob(ref: ArtifactRef): Promise<Blob> {
     await this.ready;
-    const local = this.localInputs.get(ref.id);
+    const local = this.localBlobs.get(ref.id);
     if (local) return local.slice(0, local.size, ref.type);
     if(ref.id.startsWith(this.prefix)&&this.directory){const file=await (await this.directory.getFileHandle(ref.id)).getFile();return file.slice(0,file.size,ref.type);}
     return new Blob([new Uint8Array(await this.read(ref))],{type:ref.type});
   }
   async remove(id: string): Promise<void> {
     await this.ready;
-    if (this.localInputs.delete(id)) return;
+    if (this.localBlobs.delete(id) || this.transientWriters.delete(id)) return;
     const target=this.writers.get(id);if(target){this.writers.delete(id);await target.writer.abort().catch(()=>{});}
     if (!id.startsWith('opfs-')) return this.memory.remove(id);
     if (id.startsWith(this.prefix)) await this.directory?.removeEntry(id).catch(() => {});
@@ -188,7 +210,8 @@ export class OpfsFileStore implements FileStore {
       await this.ready;
       await Promise.allSettled([...this.pending]);
       await Promise.allSettled([...this.writers.values()].map(target=>target.writer.abort()));this.writers.clear();
-      this.localInputs.clear();
+      this.localBlobs.clear();
+      this.transientWriters.clear();
       this.memory = new MemoryFileStore();
       try { await this.sessions?.removeEntry(this.sessionId, { recursive: true }); }
       catch { /* Retry on the next startup; never block navigation. */ }

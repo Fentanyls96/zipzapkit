@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { translations, localePath } from '../i18n';
+import { languageName } from '../locale-path';
+import type { Locale } from '@repo/core/contract';
+const { locale = 'en' } = Astro.props as { locale?: Locale };
+const { messages: m } = translations(locale);
+const language = locale === 'en' ? '' : ` · ${languageName(locale)}`;
+---
+<Layout locale={locale} staticPage title={m.offlineTitle + language} description={m.offlineBody + language}>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="hero below-section">
+    <h1>{m.offlineTitle}</h1>
+    <p class="tagline">{m.offlineBody}</p>
+    <a class="button" href={localePath(locale, '/')}>{m.offlineHome}</a>
+  </section>
+</Layout>

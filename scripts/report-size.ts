@@ -107,17 +107,22 @@ export function htmlMediaAssets(html: string, route: string, density: 1 | 2, for
   } finally { dom.window.close(); }
 }
 
-async function walk(directory: string): Promise<string[]> {
+export async function walk(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? walk(resolve(directory, entry.name)) : [resolve(directory, entry.name)]))).flat();
 }
 
-export async function reportSize(dist = resolve('dist')): Promise<string> {
-  const built = await walk(dist);
+export async function readAssetGraph(built: string[]): Promise<Map<string, AssetNode>> {
   const graphFiles = built.filter(file => /asset-graph-.*\.json$/.test(file));
   if (!graphFiles.length) throw new Error('Missing asset graph; run npm run build before npm run report:size.');
   const graph = new Map<string, AssetNode>();
   for (const file of graphFiles) for (const node of JSON.parse(await readFile(file, 'utf8')) as AssetNode[]) graph.set(node.file, node);
+  return graph;
+}
+
+export async function reportSize(dist = resolve('dist')): Promise<string> {
+  const built = await walk(dist);
+  const graph = await readAssetGraph(built);
   // Raw URL assets have no import edge. The bank tool prepares ExcelJS after parsing.
   // The data kit and PDF assets warm before enabling intake.
   const deferredAssets = new Set([...graph.values()].flatMap(node => node.assets.filter(file => /(?:^|\/)exceljs[.-]/i.test(file))));

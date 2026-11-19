@@ -22,6 +22,8 @@ export const discovery = {
   localExplanation: 'Choose a file, check the result, then download it.',
   yourFiles: 'Made to stay with you',
   yourFilesBody: 'Your device does the work, so your files never need uploading.',
+  offlineQuestion: 'Can I use the tools offline?',
+  offlineAnswer: ['We save site code, never your files, so opened tools work offline.', 'Clear site data to remove the saved code.'],
   contactBody: 'Found a problem or have an idea? Write to us.',
   aboutDescription: 'Meet {name}, the maker and the tools inside the box.',
 };

@@ -226,5 +226,8 @@
   "licenseUnavailable": "目前还没有通行证包含此选项。请试试免费选项。",
   "notFoundTitle": "这里没有这个页面。",
   "notFoundBody": "打开盒子，选择一个文件。",
-  "goHome": "返回首页"
+  "goHome": "返回首页",
+  "offlineTitle": "⟦todo⟧ You're offline.",
+  "offlineBody": "⟦todo⟧ Tools you've opened on this device still work. This one hasn't been opened here yet.",
+  "offlineHome": "⟦todo⟧ Go to the home page"
 }

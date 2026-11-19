@@ -54,6 +54,11 @@
   "localExplanation": "选择文件，检查结果，然后下载。",
   "yourFiles": "文件只在你手里",
   "yourFilesBody": "处理由你的设备完成，所以文件从来不需要上传。",
+  "offlineQuestion": "⟦todo⟧ Can I use the tools offline?",
+  "offlineAnswer": [
+    "⟦todo⟧ We save site code, never your files, so opened tools work offline.",
+    "⟦todo⟧ Clear site data to remove the saved code."
+  ],
   "contactBody": "发现问题或有想法？给我们写信。",
   "aboutDescription": "认识 {name}：制作者，以及盒子里的工具。"
 }

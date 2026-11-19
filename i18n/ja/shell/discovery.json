@@ -54,6 +54,11 @@
   "localExplanation": "ファイルを選び、結果を確認して、ダウンロードします。",
   "yourFiles": "手元から離れないように",
   "yourFilesBody": "処理はお使いの端末が行うため、ファイルをアップロードする必要はありません。",
+  "offlineQuestion": "⟦todo⟧ Can I use the tools offline?",
+  "offlineAnswer": [
+    "⟦todo⟧ We save site code, never your files, so opened tools work offline.",
+    "⟦todo⟧ Clear site data to remove the saved code."
+  ],
   "contactBody": "不具合を見つけたときや、アイデアがあるときは、ご連絡ください。",
   "aboutDescription": "{name}と、その制作者、箱の中のツールを紹介します。"
 }

@@ -75,6 +75,8 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
       import { createUsage, pageUsageContext } from '../usage';
       import { sweepBrowserFiles } from '@repo/core/browser-cleanup';
       import { attachToolsMenu } from '../tools-menu';
+      import { registerOffline } from '../offline/register';
+      if (import.meta.env.PROD) registerOffline();
       createUsage(pageUsageContext()).page();
       document.querySelectorAll<HTMLElement>('[data-tools-menu]').forEach(attachToolsMenu);
       // Every entry route removes abandoned sessions without creating a workspace.

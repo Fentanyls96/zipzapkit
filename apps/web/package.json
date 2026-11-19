@@ -23,7 +23,8 @@
     "@repo/text-kit": "0.1.0",
     "@repo/zip-kit": "0.1.0",
     "@repo/doc-text": "0.1.0",
-    "@repo/file-hash": "0.1.0"
+    "@repo/file-hash": "0.1.0",
+    "@repo/media-kit": "0.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

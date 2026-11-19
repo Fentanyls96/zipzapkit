@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryFileStore } from '@repo/core/memory';
 import type { WorkspaceHost } from '@repo/core/contract';
-import ToolIsland from '../apps/web/src/components/ToolIsland';
+import ToolIsland from './helpers/tool-island';
 import { manifest } from '../packages/tools/image-convert/src/manifest';
 
 const h=vi.hoisted(()=>({files:undefined as unknown as MemoryFileStore,host:undefined as WorkspaceHost|undefined,worker:undefined as unknown as EventTarget & {postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>},beginProcessing:vi.fn()}));

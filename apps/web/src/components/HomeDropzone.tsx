@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react';
 import { resolveContent, type RouteGroup } from '@repo/core';
-import type { ArtifactRef, IntakeSource, ToolManifest } from '@repo/core/contract';
+import type { ActionSpec, ArtifactRef, IntakeSource, ToolManifest } from '@repo/core/contract';
 import { importWorkspaceFile, workspaceFiles, type WorkspaceFiles } from '../workspace-files';
 import { CopyContext, useCopy, type ShellCopy } from '../locale-copy';
 import {localePath} from '../locale-path';
@@ -13,7 +13,7 @@ import SelectionChoice, { detectSelection, selectionMatch, type LocalSelection, 
 import {syncLanguageLinks} from '../navigation';
 import { site } from '../site.config';
 
-type Active = { files?:LocalFile[]; params?: Record<string, import('@repo/core/contract').JsonValue>; manifest: ToolManifest; refs: ArtifactRef[]; Island: ComponentType<Parameters<typeof HomeWorkspace>[0]>; source: IntakeSource };
+type Active = { action?: ActionSpec; files?:LocalFile[]; params?: Record<string, import('@repo/core/contract').JsonValue>; manifest: ToolManifest; refs: ArtifactRef[]; Island: ComponentType<Parameters<typeof HomeWorkspace>[0]>; source: IntakeSource };
 function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
   const {messages:m,locale} = useCopy();
   const [phase,setPhase]=useState<'idle'|'checking'|'choice'|'opening'>('idle');
@@ -75,7 +75,7 @@ function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
       if(token!==generation.current)return;
       owned.current={ refs, files };
       history.pushState({localTool:manifest.id},'',localePath(locale, `/${manifest.id}/`));
-      setActive({manifest:selected,refs,files:group.files.map((item,i)=>({...item,bytes:item.file.size,ref:refs[i]!})),Island:module.default,source:source.current,...(choice ? {params:choice.action.params} : {})});setSelection(undefined);
+      setActive({manifest:selected,refs,files:group.files.map((item,i)=>({...item,bytes:item.file.size,ref:refs[i]!})),Island:module.default,source:source.current,...(choice ? {params:choice.action.params,action:choice.action} : {})});setSelection(undefined);
     } catch {if(token===generation.current){setError(m.failedLoad);setPhase('choice');}}
     finally {if(token!==generation.current || owned.current?.refs !== refs)for(const ref of refs)await files.remove(ref.id);if(token===generation.current)busy.current=false;}
   }
@@ -97,7 +97,7 @@ function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
   }
   const over=(value:boolean,summary?:string)=>{setDragging(value);setDragNote(value?summary??'':'');};
   usePageDrop(!active, files => { void intake(files,'drop'); }, over);
-  if(active) return <active.Island manifest={active.manifest} initialInputs={active.refs} initialSource={active.source} initialSelection={active.files} presetParams={active.params ?? {}} onBack={()=>{history.replaceState(null,'',localePath(locale,'/'));clear();}} />;
+  if(active) return <active.Island manifest={active.manifest} initialInputs={active.refs} initialSource={active.source} initialSelection={active.files} presetParams={active.params ?? {}} {...(active.action ? { initialAction: active.action } : {})} onBack={()=>{history.replaceState(null,'',localePath(locale,'/'));clear();}} />;
   const kitState = error || (phase==='choice' && !match?.all.files.length) ? 'error' : phase==='checking'||phase==='opening' ? 'working' : dragging ? 'over' : 'idle';
   return <div className="tool-island home-intake" data-testid="home-dropzone" data-state={kitState}>
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{phase==='choice' ? match?.all.files.length ? m.actionChoice : m.homeUnsupported : bubbleText(kitState, undefined, m)}</p>

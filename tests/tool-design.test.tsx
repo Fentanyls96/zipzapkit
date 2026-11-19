@@ -7,7 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MemoryFileStore } from '@repo/core/memory';
 import type { OperationResult, WorkspaceHost } from '@repo/core/contract';
 import { manifest } from '../packages/tools/image-convert/src/manifest';
-import ToolIsland from '../apps/web/src/components/ToolIsland';
+import ToolIsland from './helpers/tool-island';
 import BoxScene from '../apps/web/src/components/BoxScene';
 import { phoneSizes as sizes } from '../apps/web/src/brand/kitten-head.json';
 import { manifest as bank } from '../packages/tools/bank-pdf-to-excel/src/manifest';

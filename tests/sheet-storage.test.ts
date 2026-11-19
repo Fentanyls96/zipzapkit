@@ -7,7 +7,28 @@ class FileHandle {
   kind='file';data=new Uint8Array();fail=false;
   constructor(readonly name:string){}
   async getFile(){return new File([new Uint8Array(this.data)],this.name);}
-  async createWritable(){let chunks:Uint8Array[]=[];return {write:async(data:string|Uint8Array)=>{if(this.fail)throw Error('quota');chunks.push(typeof data==='string'?new TextEncoder().encode(data):data.slice());},close:async()=>{const bytes=chunks.reduce((n,c)=>n+c.length,0);this.data=new Uint8Array(bytes);let offset=0;for(const c of chunks){this.data.set(c,offset);offset+=c.length;}},abort:async()=>{chunks=[];}};}
+  async createWritable() {
+    let chunks: Uint8Array[] = [];
+    let cursor = 0;
+    return {
+      write: async (chunk: string | Uint8Array | { type: 'write'; position: number; data: Uint8Array }) => {
+        if (this.fail) throw Error('quota');
+        if (typeof chunk === 'object' && 'position' in chunk) {
+          expect(chunk.position).toBe(cursor);
+        }
+        const data = typeof chunk === 'string' ? new TextEncoder().encode(chunk) :
+          chunk instanceof Uint8Array ? chunk : chunk.data;
+        chunks.push(data.slice());
+        cursor += data.length;
+      },
+      close: async () => {
+        this.data = new Uint8Array(cursor);
+        let offset = 0;
+        for (const chunk of chunks) { this.data.set(chunk, offset); offset += chunk.length; }
+      },
+      abort: async () => { chunks = []; },
+    };
+  }
 }
 class Directory {
   kind='directory';children=new Map<string,Directory|FileHandle>();

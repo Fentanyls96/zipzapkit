@@ -16,7 +16,7 @@ it('detects PDF, ZIP, empty ZIP and unknown data and falls back to extensions on
   expect(detectFileType(new Uint8Array([1,2,3]))).toBe('application/octet-stream');
   expect(detectFileType(new Uint8Array(),'photo.JPEG')).toBe('image/jpeg');
   expect(detectFileType(new Uint8Array(),'photo.heic')).toBe('image/heic');
-  expect(detectFileType(new TextEncoder().encode('RIFFjunkWAVE'))).toBe('application/octet-stream');
+  expect(detectFileType(new TextEncoder().encode('RIFFjunkNOPE'))).toBe('application/octet-stream');
   expect(detectFileType(new Uint8Array([137,80,78]))).toBe('application/octet-stream');
 });
 it('detects AVIF via a compatible brand, ignoring the minor version bytes',()=>{
@@ -24,7 +24,7 @@ it('detects AVIF via a compatible brand, ignoring the minor version bytes',()=>{
   expect(detectFileType(header)).toBe('image/avif');header.set(new TextEncoder().encode('avif'),12);header.fill(0,16);expect(detectFileType(header)).toBe('image/heif');
 });
 it('routes registered tools, groups mixed drops, and reports unsupported types',()=>{
-  const all=registry.map(entry=>entry.manifest);expect(all.map(m=>m.id)).toEqual(['bank-pdf-to-excel','image-convert','pdf-kit','sheet-kit','text-kit','zip-kit','doc-text','file-hash']);
+  const all=registry.map(entry=>entry.manifest);expect(all.map(m=>m.id)).toEqual(['bank-pdf-to-excel','image-convert','media-kit','pdf-kit','sheet-kit','text-kit','zip-kit','doc-text','file-hash']);
   const manifests=all.slice(0,2);
   const pdf={file:'pdf',type:'application/pdf'},png={file:'png',type:'image/png'},heic={file:'heic',type:'image/heic'};
   expect(routeFiles([png],manifests)).toMatchObject({groups:[{toolId:'image-convert',files:[png]}],unsupported:[],choice:false});
@@ -32,4 +32,9 @@ it('routes registered tools, groups mixed drops, and reports unsupported types',
   const extra:ToolManifest={...manifests[1]!,id:'other-image-tool'};
   expect(routeFiles([png],[...manifests,extra]).groups.map(g=>g.toolId)).toEqual(['image-convert','other-image-tool']);
   expect(routeFiles([heic],manifests).groups).toEqual([]);
+  const video = { file: 'video', type: 'video/mp4' };
+  const audio = { file: 'audio', type: 'audio/wav' };
+  expect(routeFiles([video, audio], all.slice(0, 3))).toEqual({
+    groups: [{ toolId: 'media-kit', files: [video, audio] }], unsupported: [], choice: false,
+  });
 });

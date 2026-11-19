@@ -10,7 +10,7 @@ import { manifest as allImages } from '../packages/tools/image-convert/src/manif
 import { manifest as bank } from '../packages/tools/bank-pdf-to-excel/src/manifest';
 import BankWorkspace from '../packages/tools/bank-pdf-to-excel/src/ui/Workspace';
 import { recompute, TABLE_TYPE, type StatementTable } from '../packages/tools/bank-pdf-to-excel/src/engine/statement/public';
-import ToolIsland from '../apps/web/src/components/ToolIsland';
+import ToolIsland from './helpers/tool-island';
 import { WebLicense } from '../apps/web/src/license';
 import { messages as m } from '../apps/web/src/messages/en';
 import { LicenseStorage } from './helpers/web-license';

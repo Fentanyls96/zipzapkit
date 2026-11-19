@@ -41,6 +41,9 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
     ...['zip-kit','doc-text','file-hash','text-kit'].flatMap(id=>[node(`_astro/${id}-ui.js`,{modules:[`packages/tools/${id}/src/ui/Workspace.tsx`]}),node(`_astro/${id}-worker.js`,{modules:[`packages/tools/${id}/src/engine/index.ts`,`apps/web/src/workers/${id}.ts`]})]),
     node('_astro/sheet-ui.js', { modules: ['packages/tools/sheet-kit/src/ui/Workspace.tsx'] }),
     node('_astro/sheets.js', { modules: ['packages/tools/sheet-kit/src/engine/index.ts', 'apps/web/src/workers/sheets.ts'], assets: ['_astro/exceljs.js'] }),
+    node('_astro/media-ui.js', { modules: ['packages/tools/media-kit/src/ui/Workspace.tsx'] }),
+    node('_astro/media.js', { modules: ['packages/tools/media-kit/src/engine/index.ts', 'apps/web/src/workers/media.ts'], dynamicImports: ['_astro/mediabunny-flac-encoder.js'] }),
+    node('_astro/mediabunny-flac-encoder.js'),
     node('_astro/pdf-kit-ui.js', { modules: ['packages/tools/pdf-kit/src/ui/Workspace.tsx'] }),
     node('_astro/pdf-kit.js', { modules: ['packages/tools/pdf-kit/src/engine/index.ts', 'apps/web/src/workers/pdf.ts'] }),
   ];
@@ -49,7 +52,7 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
   const files = new Map<string, string>([
     ...pdfManifest.assets.map(asset=>[asset.url.slice(1),'font fixture'] as [string,string]),
     ['es/bank-pdf-to-excel/index.html', tool], ['ja/png-to-jpg/index.html', tool],
-    ['index.html', home], ['sheet-kit/index.html', tool], ['bank-pdf-to-excel/index.html', tool], ['image-convert/index.html', tool], ['png-to-jpg/index.html', tool],
+    ['index.html', home], ['sheet-kit/index.html', tool], ['media-kit/index.html', tool], ['wav-to-flac/index.html', tool], ['bank-pdf-to-excel/index.html', tool], ['image-convert/index.html', tool], ['png-to-jpg/index.html', tool],
     ['_astro/asset-graph-client.json', JSON.stringify(graph)], ['_astro/exceljs.js', 'ExcelJS bytes cached after parsing'], ['_astro/bank.css', '.bank {}'],
     ...graph.map(entry => [entry.file, `/* ${entry.file} */`] as [string, string]),
   ]);
@@ -68,6 +71,11 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
     const bankInventory = report.split('\n').find(line => line.startsWith('- **/bank-pdf-to-excel/**'))!;
     expect(bankInventory).not.toContain('_astro/exceljs.js'); expect(bankInventory).not.toContain('_astro/images.js'); expect(bankInventory).not.toContain('_astro/image-ui.js');
     expect(report.split('\n').find(line=>line.startsWith('- **/sheet-kit/**'))).toContain('_astro/exceljs.js');
+    const mediaInventory = report.split('\n').find(line => line.startsWith('- **/media-kit/**'))!;
+    expect(mediaInventory).toContain('_astro/media.js');
+    expect(mediaInventory).not.toContain('_astro/mediabunny-flac-encoder.js');
+    expect(bankInventory).not.toContain('_astro/media.js');
+    expect(report.split('\n').find(line => line.startsWith('- **/wav-to-flac/**'))).toContain('_astro/mediabunny-flac-encoder.js');
     expect(report).toContain('### bank-pdf-to-excel'); expect(report).toContain('### image-convert');
     expect(report).toContain('After successful parse; before ready preview');
     expect(report).toContain('_astro/exceljs.js');

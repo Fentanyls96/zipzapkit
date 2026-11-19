@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryFileStore } from '@repo/core/memory';
 import type { WorkspaceHost } from '@repo/core/contract';
-import ToolIsland from '../apps/web/src/components/ToolIsland';
+import ToolIsland from './helpers/tool-island';
 import { manifest } from '../packages/tools/pdf-kit/src/manifest';
 import { messages as m } from '../apps/web/src/messages/en';
 import { toolCatalog } from '../apps/web/src/catalog';
@@ -25,7 +25,7 @@ afterEach(()=>{cleanup();vi.unstubAllEnvs();vi.unstubAllGlobals();vi.restoreAllM
 it('keeps a tool drop in the box until an action is selected, retaining refs and params',async()=>{
   history.replaceState(null,'','/pdf-kit/?scale=2');render(<ToolIsland manifest={manifest}/>);await screen.findByText(m.ready);
   const file=new NodeFile(['%PDF-1.7'],'test.pdf') as unknown as File,read=vi.spyOn(file,'arrayBuffer'),write=vi.spyOn(h.files,'write');fireEvent.drop(screen.getByTestId('box-drop-target'),{dataTransfer:{files:[file]}});
-  const button=await screen.findByRole('button',{name:'Split PDF'});expect(button.closest('.box-label')).toBeTruthy();expect(document.activeElement).toBe(document.querySelector('.action-picker button'));expect(screen.getByTestId('file-strip').textContent).toContain('test.pdf');expect(h.host).toBeUndefined();expect(h.worker.postMessage).toHaveBeenCalledTimes(1);
+  const button=await screen.findByRole('button',{name:'Split PDF'});expect(button.closest('.box-label')).toBeTruthy();await waitFor(() => expect(document.activeElement).toBe(document.querySelector('.action-picker button')));expect(screen.getByTestId('file-strip').textContent).toContain('test.pdf');expect(h.host).toBeUndefined();expect(h.worker.postMessage).toHaveBeenCalledTimes(1);
   fireEvent.click(button);await screen.findByTestId('pdf-host');expect(h.host!.initialParams).toMatchObject({mode:'split',scale:2});expect(h.host!.inputs).toHaveLength(1);expect(read).toHaveBeenCalledOnce();expect(write).toHaveBeenCalledOnce();
 });
 it('opens the only matching action for images and respects preset choices',async()=>{
@@ -40,7 +40,7 @@ it('keeps format choices from a PDF preset when selecting its image action',asyn
 const presets=toolCatalog.flatMap(({manifest})=>manifest.presets.map(preset=>({manifest,preset})));
 let timestamp=1;
 function acceptedFile(type:string) {
-  const names:Record<string,string>={'application/x-subrip':'test.srt','text/vtt':'test.vtt','text/plain':'test.txt','application/pdf':'test.pdf','application/rtf':'test.rtf','image/svg+xml':'test.svg','image/png':'test.png','image/jpeg':'test.jpg','text/csv':'test.csv','text/markdown':'test.md','application/zip':'test.zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'test.docx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'test.xlsx','application/json':'test.json','application/yaml':'test.yaml','application/xml':'test.xml','text/tab-separated-values':'test.tsv','text/html':'test.html','application/epub+zip':'test.epub','application/vnd.openxmlformats-officedocument.presentationml.presentation':'test.pptx','application/vnd.oasis.opendocument.text':'test.odt','application/x-ipynb+json':'test.ipynb'};
+  const names:Record<string,string>={'video/mp4':'test.mp4','audio/wav':'test.wav','application/x-subrip':'test.srt','text/vtt':'test.vtt','text/plain':'test.txt','application/pdf':'test.pdf','application/rtf':'test.rtf','image/svg+xml':'test.svg','image/png':'test.png','image/jpeg':'test.jpg','text/csv':'test.csv','text/markdown':'test.md','application/zip':'test.zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'test.docx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'test.xlsx','application/json':'test.json','application/yaml':'test.yaml','application/xml':'test.xml','text/tab-separated-values':'test.tsv','text/html':'test.html','application/epub+zip':'test.epub','application/vnd.openxmlformats-officedocument.presentationml.presentation':'test.pptx','application/vnd.oasis.opendocument.text':'test.odt','application/x-ipynb+json':'test.ipynb'};
   return new NodeFile(['test'],names[type]??'test.bin',{lastModified:timestamp++}) as unknown as File;
 }
 it.each([

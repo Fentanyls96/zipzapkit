@@ -1,6 +1,6 @@
 import type { ArtifactRef, FileStore } from '../contract.js';
 import { listen, type MessagePortLike } from './port.js';
-import { hasChunks, type ChunkedFileStore } from './chunks.js';
+import { hasChunks, hasPositionedWrites, type PositionedFileStore } from './chunks.js';
 
 /** A single authoritative store makes memory fallback work across thread boundaries too. */
 export function exposeFileStore(files: FileStore, port: MessagePortLike): () => void {
@@ -15,6 +15,8 @@ export function exposeFileStore(files: FileStore, port: MessagePortLike): () => 
         else if (hasChunks(files) && message.method === 'readRange') result = await files.readRange(message.ref, message.offset, message.length);
         else if (hasChunks(files) && message.method === 'begin') result = await files.begin(message.meta);
         else if (hasChunks(files) && message.method === 'append') result = await files.append(message.ref, message.data);
+        else if (hasPositionedWrites(files) && message.method === 'writeAt') result = await files.writeAt(message.ref, message.position, message.data);
+        else if (message.method === 'writeAt') throw { code: 'storage-required' };
         else if (hasChunks(files) && message.method === 'finish') result = await files.finish(message.ref);
         else throw { code: 'unknown-operation' };
         port.postMessage({ channel: 'files', kind: 'response', id: message.id, result });
@@ -22,7 +24,7 @@ export function exposeFileStore(files: FileStore, port: MessagePortLike): () => 
     })();
   });
 }
-export function createRemoteFileStore(port: MessagePortLike): ChunkedFileStore & { dispose(): void } {
+export function createRemoteFileStore(port: MessagePortLike): PositionedFileStore & { dispose(): void } {
   const pending = new Map<string, { resolve(value: any): void; reject(error: unknown): void }>();
   const unlisten = listen(port, message => {
     if (message?.channel !== 'files' || message.kind !== 'response') return;
@@ -42,6 +44,7 @@ export function createRemoteFileStore(port: MessagePortLike): ChunkedFileStore &
     readRange: (ref, offset, length) => call<Uint8Array>({ method: 'readRange', ref, offset, length }),
     begin: meta => call<ArtifactRef>({ method: 'begin', meta }),
     append: (ref, data) => call<void>({ method: 'append', ref, data }),
+    writeAt: (ref, position, data) => call<void>({ method: 'writeAt', ref, position, data }),
     finish: ref => call<ArtifactRef>({ method: 'finish', ref }),
     read: (ref: ArtifactRef) => call<Uint8Array>({ method: 'read', ref }),
     write: (data: Uint8Array, meta: { name: string; type: string }) => call<ArtifactRef>({ method: 'write', data, meta }),

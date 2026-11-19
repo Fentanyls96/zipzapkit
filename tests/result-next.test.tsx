@@ -6,7 +6,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { MemoryFileStore } from '@repo/core/memory';
 import type { ArtifactRef, ToolManifest, WorkspaceHost } from '@repo/core/contract';
 import { manifest } from '../packages/tools/image-convert/src/manifest';
-import ToolIsland from '../apps/web/src/components/ToolIsland';
+import ToolIsland from './helpers/tool-island';
 
 const state = vi.hoisted(() => ({
   files: undefined as unknown as MemoryFileStore,

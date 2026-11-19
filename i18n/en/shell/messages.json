@@ -23,6 +23,7 @@
     "tables": "CSV",
     "text": "DOC",
     "archives": "ZIP",
+    "media": "AV",
     "other": "FILE"
   },
   "selectionLabels": {
@@ -36,6 +37,8 @@
     "textOne": "{n} document",
     "archives": "{n} archives",
     "archivesOne": "{n} archive",
+    "media": "{n} audio and video files",
+    "mediaOne": "{n} audio or video file",
     "other": "{n} files",
     "otherOne": "{n} file"
   },
@@ -82,7 +85,8 @@
     "images": "image",
     "tables": "table",
     "text": "document",
-    "archives": "ZIP"
+    "archives": "ZIP",
+    "media": "audio or video"
   },
   "dragSeparator": " · ",
   "searchTools": "Find a tool",

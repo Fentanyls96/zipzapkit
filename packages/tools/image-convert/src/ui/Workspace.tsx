@@ -1,3 +1,4 @@
+import {formatNumber} from '@repo/core';
 import Editor from './Editor';
 import PhotoWorkspace from './PhotoDetails';
 import { Guide, Outcome } from './Guide';
@@ -31,10 +32,10 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
   const message = (problem:unknown, fallback='internal-error') => content.errorMessages[(problem as {code?:string})?.code ?? fallback] ?? content.errorMessages[fallback]!;
   const change = (key:string,value:JsonValue) => {setParams(previous=>({...previous,[key]:value}));setResultsCurrent(false);};
   const byteSize = (ref:ArtifactRef) => {
-    const exact = formatCount(ui,'byteSize',ref.bytes,{bytes:new Intl.NumberFormat(host.locale).format(ref.bytes)});
+    const exact = formatCount(ui,'byteSize',ref.bytes,{bytes:new Intl.NumberFormat(host.locale).format(ref.bytes)}, host.locale);
     return <span title={exact} aria-label={exact}>{formatFileSize(ref.bytes,host.locale)}</span>;
   };
-  const dimensions = (width:number,height:number) => ui.dimensions!.replace('{width}',String(width)).replace('{height}',String(height));
+  const dimensions = (width:number,height:number) => ui.dimensions!.replace('{width}',formatNumber(width,host.locale)).replace('{height}',formatNumber(height,host.locale));
   useEffect(()=>{
     let ended=false;
     void host.run('capabilities',{inputs:[],params:{}}).then(result=>{if(!ended)setSupport(result.summary as unknown as {decodes:string[];encodes:string[]});},problem=>{if(!ended)setError(message(problem));});
@@ -71,8 +72,8 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
   }
   const busy=running||bundling;
   const skipped=Object.keys(failures).length;
-  const completed=ui[skipped ? 'batchSummary' : 'complete']!.replace('{converted}',String(outputs.length)).replace('{skipped}',String(skipped));
-  const headline=busy ? ui.working : finished ? outputs.length ? completed : ui.failed : formatCount(ui,'inBox',host.inputs.length);
+  const completed=ui[skipped ? 'batchSummary' : 'complete']!.replace('{converted}',formatNumber(outputs.length,host.locale)).replace('{skipped}',formatNumber(skipped,host.locale));
+  const headline=busy ? ui.working : finished ? outputs.length ? completed : ui.failed : formatCount(ui,'inBox',host.inputs.length, undefined, host.locale);
   const downloadPrimary=outputs.length>0 && resultsCurrent;
   const valid=Number.isFinite(Number(params.quality))&&Number(params.quality)>=0&&Number(params.quality)<=1&&(params.resize!==true||['maxWidth','maxHeight'].every(key=>Number.isInteger(params[key])&&Number(params[key])>=1&&Number(params[key])<=20000));
   const downloadOne=()=>{const ref=outputs[0];if(ref)void host.download(ref).catch(problem=>setError(message(problem,'export-failed')));};
@@ -89,12 +90,12 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
         {params.resize===true && <><label>{labels.maxWidth}<input type="number" aria-label={labels.maxWidth} min="1" max="20000" step="1" value={Number(params.maxWidth)} onChange={event=>change('maxWidth',event.target.valueAsNumber)} /></label><label>{labels.maxHeight}<input type="number" aria-label={labels.maxHeight} min="1" max="20000" step="1" value={Number(params.maxHeight)} onChange={event=>change('maxHeight',event.target.valueAsNumber)} /></label><label className="toggle"><input type="checkbox" checked={params.keepAspect===true} onChange={event=>change('keepAspect',event.target.checked)} />{labels.keepAspect}</label></>}
         {params.format==='image/jpeg' && <label>{labels.background}<input type="color" aria-label={labels.background} value={String(params.background)} onChange={event=>change('background',event.target.value)} /></label>}
       </fieldset>
-      <button className={downloadPrimary ? 'secondary' : 'primary'} disabled={busy||!valid||!support||!support.encodes.includes(String(params.format))} onClick={()=>void convert()}>{formatCount(ui,'button.convert',host.inputs.length)}</button>
+      <button className={downloadPrimary ? 'secondary' : 'primary'} disabled={busy||!valid||!support||!support.encodes.includes(String(params.format))} onClick={()=>void convert()}>{formatCount(ui,'button.convert',host.inputs.length, undefined, host.locale)}</button>
       {outputs.length>1 && <button className="secondary" disabled={!output||busy} onClick={()=>{if(output)void host.download(output).catch(problem=>setError(message(problem,'export-failed')));}}>{ui.downloadSelected}</button>}
       <button className={downloadPrimary ? 'primary' : 'secondary'} disabled={!outputs.length||busy} onClick={()=>outputs.length===1 ? downloadOne() : void downloadAll()}>{outputs.length>1 ? ui.downloadAll : ui.download}</button>
       <button className="secondary help-button" aria-label={ui.help} aria-expanded={helpOpen} aria-controls="image-help" onClick={()=>setHelpOpen(value=>!value)}>{ui.helpSymbol}</button>
     </div>
-    <Outcome text={formatCount(ui,downloadPrimary?'outcomeReady.convert':'outcome.convert',downloadPrimary?outputs.length:host.inputs.length,{format:labels[String(params.format)]!})}/>
+    <Outcome text={formatCount(ui,downloadPrimary?'outcomeReady.convert':'outcome.convert',downloadPrimary?outputs.length:host.inputs.length,{format:labels[String(params.format)]!}, host.locale)}/>
     <div id="image-help" className="workspace-help" hidden={!helpOpen}><div className="image-support">{support ? <><p>{ui.decodes}: {support.decodes.map(type=>ui[type]).join(', ')||ui.none}</p><p>{ui.encodes}: {support.encodes.map(type=>ui[type]).join(', ')||ui.none}</p></> : <p>{ui.detecting}</p>}</div><p>{ui.formatNote}</p><p>{ui.qualityNote}</p></div>
 
       <div className="image-results"><div className="table-wrap"><table aria-label={ui.files}><thead><tr><th scope="col">{ui.name}</th><th scope="col">{ui.original}</th><th scope="col">{ui.result}</th></tr></thead><tbody>{host.inputs.map((ref,index)=>{
@@ -105,7 +106,7 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
       <div className="image-comparison" aria-busy={!preview && !previewError}>{[false,true].map(after=><figure key={String(after)}><figcaption>{after ? ui.after : ui.before}</figcaption>{(after ? preview?.after : preview?.before) ? <img src={after ? preview!.after : preview!.before} alt={`${after ? ui.after : ui.before}: ${source.name}`} onError={()=>setPreviewError(true)} /> : <p className="muted">{after ? ui.previewEmpty : ui.previewLoading}</p>}</figure>)}</div>
       {previewError && <p role="status">{ui.previewError}</p>}
       </div>
-    {running && <div role="status"><p>{ui.progress!.replace('{done}',String(Math.min((progress?.done??0)+1,host.inputs.length))).replace('{total}',String(host.inputs.length))}</p></div>}
+    {running && <div role="status"><p>{ui.progress!.replace('{done}',formatNumber(Math.min((progress?.done??0)+1,host.inputs.length),host.locale)).replace('{total}',formatNumber(host.inputs.length,host.locale))}</p></div>}
     {error && <p role="alert">{error}</p>}
     </div>
   </section>;

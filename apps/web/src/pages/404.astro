@@ -1,5 +1,4 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { messages as m } from '../messages/en';
+import Page from '../views/NotFoundPage.astro';
 ---
-<Layout staticPage title={m.notFoundTitle} description={m.notFoundBody}><section class="hero below-section"><h1>{m.notFoundTitle}</h1><p>{m.notFoundBody}</p><a class="button" href="/">{m.goHome}</a></section></Layout>
+<Page />

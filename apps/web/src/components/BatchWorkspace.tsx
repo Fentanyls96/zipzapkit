@@ -1,30 +1,35 @@
+import { formatNumber } from '@repo/core';
+import { resolveContent } from '@repo/core';
 import { useEffect, useState, type ReactNode } from 'react';
 import { formatCount, independentFormat } from '@repo/core';
 import type { ActionSpec, ArtifactRef, WorkspaceHost } from '@repo/core/contract';
 import type { EachSummary } from '@repo/core/runtime';
-import { messages as m } from '../messages/en';
-const countMessages=Object.fromEntries(Object.entries(m).filter((entry):entry is [string,string]=>typeof entry[1]==='string'));
+import { useCopy, stringMessages } from '../locale-copy';
+
 export default function BatchWorkspace({host,action,scene,onUnlockFirst}:{host:WorkspaceHost;action:ActionSpec;scene?:ReactNode;onUnlockFirst?:()=>void}) {
+  const {messages:m, locale} = useCopy();
+  const countMessages = stringMessages(m);
+  const content=resolveContent(host.manifest,host.locale);
   const format=m.batchFormats[independentFormat(host.manifest.id,action.id)! as keyof typeof m.batchFormats];
   const [result,setResult]=useState<{outputs:ArtifactRef[];summary:EachSummary}>(),[progress,setProgress]=useState(''),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[downloadError,setDownloadError]=useState('');
   useEffect(()=>{
     let ended=false;setResult(undefined);setError('');setDownloadError('');
     void host.run('__for-each',{inputs:host.inputs,params:{operation:action.operation,options:host.initialParams}},p=>{
-      if(!ended)setProgress(m.batchProgress.replace('{done}',String(Math.min((p.done??0)+1,host.inputs.length))).replace('{total}',String(host.inputs.length)).replace('{name}',host.inputs[Math.min(p.done??0,host.inputs.length-1)]!.name));
+      if(!ended)setProgress(m.batchProgress.replace('{done}',formatNumber(Math.min((p.done??0)+1,host.inputs.length), locale)).replace('{total}',formatNumber(host.inputs.length,locale)).replace('{name}',host.inputs[Math.min(p.done??0,host.inputs.length-1)]!.name));
     }).then(value=>{if(!ended)setResult({outputs:value.outputs,summary:value.summary as unknown as EachSummary});},()=>{if(!ended)setError(m.batchError);});
     return()=>{ended=true;};
   },[host,action,attempt]);
   const archive=result?.outputs.find(ref=>ref.id===result.summary.archive);
   const download=(ref:ArtifactRef)=>{setDownloadError('');void host.download(ref).catch(()=>setDownloadError(m.batchDownloadError));};
-  return <section className="workspace-result" aria-label={host.manifest.content.en.ui[`action.${action.id}`]}>
-    <div className="workspace-heading">{scene}<h2 role="status">{result?formatCount(countMessages,'batchReady',result.summary.completed):error?m.error:progress||m.working}</h2><button className="text-button" onClick={()=>host.reset()}>{host.manifest.content.en.ui.reset||m.homeBack}</button></div>
+  return <section className="workspace-result" aria-label={content.ui[`action.${action.id}`]}>
+    <div className="workspace-heading">{scene}<h2 role="status">{result?formatCount(countMessages,'batchReady',result.summary.completed, undefined, locale):error?m.error:progress||m.working}</h2><button className="text-button" onClick={()=>host.reset()}>{content.ui.reset||m.homeBack}</button></div>
     <div className="step-guide"><h2 className="step-question">{m.batchQuestion.replace('{format}',format)}</h2><p className="step-help">{m.batchHelp}</p></div>
-    <p className="step-outcome">{formatCount(countMessages,result?.summary.archiveError?'batchOutcomeFiles':'batchOutcome',result?.summary.completed??host.inputs.length,{format}).split('**').map((part,i)=>i%2?<strong key={i}>{part}</strong>:part)}</p>
-    {onUnlockFirst&&result?.summary.files.some(file=>file.error==='locked-pdf')&&<button className="secondary" onClick={onUnlockFirst}>{host.manifest.content.en.ui.unlockFirst}</button>}
+    <p className="step-outcome">{formatCount(countMessages,result?.summary.archiveError?'batchOutcomeFiles':'batchOutcome',result?.summary.completed??host.inputs.length,{format}, locale).split('**').map((part,i)=>i%2?<strong key={i}>{part}</strong>:part)}</p>
+    {onUnlockFirst&&result?.summary.files.some(file=>file.error==='locked-pdf')&&<button className="secondary" onClick={onUnlockFirst}>{content.ui.unlockFirst}</button>}
     {downloadError&&<p role="alert">{downloadError}</p>}
     {result?.summary.archiveError&&<p role="alert">{m.batchArchiveError}</p>}
     {archive&&<button className="primary" onClick={()=>download(archive)}>{m.batchZip}</button>}
     {(error||result&&!result.summary.completed)&&<><p role="alert">{error||m.batchEmpty}</p><button className="primary" onClick={()=>setAttempt(n=>n+1)}>{m.batchRetry}</button></>}
-    {result&&<ul>{result.summary.files.map(file=>{const input=host.inputs.find(ref=>ref.id===file.input)!;return <li key={file.input}>{file.error?<p role="status">{input.name}{m.selectionSeparator}{host.manifest.content.en.errorMessages[file.error]||m.batchError}</p>:file.outputs.map(id=>{const ref=result.outputs.find(ref=>ref.id===id)!;return <button className={!archive&&id===result.outputs[0]?.id?'primary':'secondary'} key={id} onClick={()=>download(ref)}>{m.batchDownload.replace('{name}',ref.name)}</button>;})}</li>;})}</ul>}
+    {result&&<ul>{result.summary.files.map(file=>{const input=host.inputs.find(ref=>ref.id===file.input)!;return <li key={file.input}>{file.error?<p role="status">{input.name}{m.selectionSeparator}{content.errorMessages[file.error]||m.batchError}</p>:file.outputs.map(id=>{const ref=result.outputs.find(ref=>ref.id===id)!;return <button className={!archive&&id===result.outputs[0]?.id?'primary':'secondary'} key={id} onClick={()=>download(ref)}>{m.batchDownload.replace('{name}',ref.name)}</button>;})}</li>;})}</ul>}
   </section>;
 }

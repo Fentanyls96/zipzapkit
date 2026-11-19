@@ -37,7 +37,8 @@ export function validateManifest(manifest: ToolManifest, errorCodes: readonly st
       for (const [key, child] of Object.entries(value)) {
         if (key === 'answer') {
           const words = typeof child === 'string' ? child.trim().split(/\s+/).filter(Boolean).length : 0;
-          if (words < 45 || words > 60) problems.push(`Answer must contain 45–60 words: ${path}.${key} (${words})`);
+          // Word counts are an English editorial rule, not Japanese grammar.
+          if (/\.en$/.test(path) && (words < 45 || words > 60)) problems.push(`Answer must contain 45–60 words: ${path}.${key} (${words})`);
         }
         checkCopy(child, `${path}.${key}`);
       }

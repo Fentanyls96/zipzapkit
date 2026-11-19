@@ -9,6 +9,7 @@ import type { ArtifactRef, ToolManifest } from '@repo/core/contract';
 import { manifest as bank } from '../packages/tools/bank-pdf-to-excel/src/manifest';
 import { manifest as allImages } from '../packages/tools/image-convert/src/manifest';
 import { messages as m } from '../apps/web/src/messages/en';
+import { translations } from '../apps/web/src/i18n';
 import { homeTool } from '../apps/web/src/home-tools';
 import HomeDropzone from '../apps/web/src/components/HomeDropzone';
 
@@ -34,6 +35,11 @@ it('keeps idle Ready announcements available only to assistive technology',()=>{
   expect(statuses[1]!.textContent).toBe(m.bubbles.over);expect(statuses[1]!.className).toBe('sr-only');
   fireEvent.dragLeave(screen.getByTestId('home-dropzone').querySelector('section')!);
   expect(statuses[0]!.textContent).toBe(m.bubbleIdle);expect(statuses[1]!.textContent).toBe(m.ready);
+});
+it.each(['es', 'ja'] as const)('announces the idle home status in %s', locale => {
+  const { messages, discovery } = translations(locale);
+  render(<HomeDropzone manifests={[]} locale={locale} copy={{ messages, discovery }} />);
+  expect(screen.getAllByRole('status').map(status => status.textContent)).toEqual([messages.bubbleIdle, messages.ready]);
 });
 it('accepts any file, detects magic bytes first, and hands local refs to the tool without a second drop',async()=>{
   const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);setup();const file=png();drop([file]);

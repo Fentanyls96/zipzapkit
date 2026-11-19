@@ -1,6 +1,7 @@
 // One entry per user journey: open the page, give it files, let it run, download, check the real output.
 // Add a case for every new action, and for every defect that reached a reviewer or a user (see harness/escapes.json).
 import assert from 'node:assert/strict';
+import { i18nCases } from './i18n-checks.mjs';
 import { unzipSync, strFromU8 } from 'fflate';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -106,6 +107,7 @@ const layoutMergeFiles = [
 const layoutCompressFile = { name: 'padded.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([await readFile(pdf('blank.pdf')), Buffer.alloc(4096, 32)]) };
 
 export const cases = [
+  ...i18nCases,
   ...[false, true].map(phone => ({
     id: `pdf-layout-merge${phone ? '-phone' : ''}`, slug: 'merge-pdf-and-images',
     ...(phone ? { viewport: { width: 375, height: 812 } } : {}), files: layoutMergeFiles,

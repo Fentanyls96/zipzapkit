@@ -1,42 +1,44 @@
 import { resolveContent } from '@repo/core';
 import type { ToolRoute } from '../catalog';
 import { identityGraph, pageUrl, type SiteIdentity } from '../discovery';
-import { messages as m } from '../messages/en';
+import { englishCopy } from '../locale-copy';
+import { localePath } from '../locale-path';
+import type { Locale } from '@repo/core/contract';
 import type { Guide } from './en';
 
 export const guideSource = 'apps/web/src/guides/en.ts';
 export const guidePath = (guide: Guide) => `guides/${guide.slug}`;
 
 /** Resolve page slugs, including presets, without importing a tool runtime. */
-export function guideTool(slug: string, routes: readonly ToolRoute[]): ToolRoute {
-  const route = routes.find(route => route.slug === slug && route.locale === 'en');
+export function guideTool(slug: string, routes: readonly ToolRoute[], locale: Locale = 'en'): ToolRoute {
+  const route = routes.find(route => route.slug === localePath(locale, `/${slug}/`).replace(/^\/|\/$/g, '') && route.locale === locale);
   if (!route) throw new Error(`Unknown guide tool page: ${slug}`);
   return route;
 }
 
-export function guideLinks(slugs: readonly string[], routes: readonly ToolRoute[]) {
+export function guideLinks(slugs: readonly string[], routes: readonly ToolRoute[], locale: Locale = 'en') {
   return slugs.map(slug => {
-    const route = guideTool(slug, routes);
+    const route = guideTool(slug, routes, locale);
     const content = resolveContent(route.manifest, route.locale, route.preset);
     return { slug, title: content.title, description: content.description };
   });
 }
 
-export function guideGraph(guide: Guide, site: SiteIdentity, dateModified?: string) {
-  const url = pageUrl(guidePath(guide), site);
+export function guideGraph(guide: Guide, site: SiteIdentity, dateModified?: string, locale: Locale = 'en', m = englishCopy.messages) {
+  const url = new URL(localePath(locale, `/${guidePath(guide)}/`), site.url).href;
   return { '@context': 'https://schema.org', '@graph': [
-    ...identityGraph(site),
-    { '@type': 'Article', '@id': `${url}#article`, url, headline: guide.title, description: guide.description,
+    ...identityGraph(site, locale),
+    { '@type': 'Article', inLanguage: locale, '@id': `${url}#article`, url, headline: guide.title, description: guide.description,
       ...(dateModified ? { dateModified } : {}),
       publisher: { '@id': `${site.url}/#organization` }, isPartOf: { '@id': `${site.url}/#website` },
       mainEntityOfPage: { '@id': `${url}#page` } },
-    { '@type': 'FAQPage', '@id': `${url}#page`, url, name: guide.title,
+    { '@type': 'FAQPage', inLanguage: locale, '@id': `${url}#page`, url, name: guide.title,
       isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${url}#article` },
       breadcrumb: { '@id': `${url}#breadcrumbs` },
       mainEntity: guide.faq.map((faq, index) => ({ '@type': 'Question', '@id': `${url}#question-${index + 1}`, name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) },
     { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`, itemListElement: [
-      { name: m.home, item: pageUrl('', site) },
-      { name: m.guides, item: pageUrl('guides', site) },
+      { name: m.home, item: new URL(localePath(locale, '/'), site.url).href },
+      { name: m.guides, item: new URL(localePath(locale, '/guides/'), site.url).href },
       { name: guide.title, item: url },
     ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })) },
   ] };

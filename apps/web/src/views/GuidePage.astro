@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolIsland from '../components/ToolIsland';
+import {homeTool} from '../home-tools';
+import { toolRoutes, toolCatalog } from '../catalog';
+import type { Guide } from '../i18n';
+import { guideGraph, guideLinks, guideSource, guideTool } from '../guides/discovery';
+import { gitLastModified } from '../build/git-lastmod';
+import { site } from '../site.config';
+import { translations, localePath, pageManifest, pagePreset } from '../i18n';
+interface Props { guide: Guide; locale?: import('@repo/core/contract').Locale }
+const { guide, locale = 'en' } = Astro.props;
+const { messages: m, discovery: d } = translations(locale);
+const { manifest, preset } = guideTool(guide.tool, toolRoutes, locale);
+const related = guideLinks(guide.related, toolRoutes, locale);
+const jsonld = guideGraph(guide, site, gitLastModified(guideSource), locale, m);
+---
+<Layout locale={locale} title={guide.title} description={guide.description} structuredData={jsonld}>
+  <section class="first-screen" aria-labelledby="guide-title">
+    <div class="hero tool-hero"><h1 id="guide-title">{guide.title}</h1><p class="answer" data-answer>{guide.answer}</p></div>
+    <div class="workspace-wrap"><ToolIsland client:load routingTools={toolCatalog.map(entry=>homeTool(entry.manifest,locale))} manifest={pageManifest(manifest, locale)} copy={{messages:m,discovery:d}} locale={locale} presetParams={preset?.params ?? {}} preset={pagePreset(manifest, locale, preset)} /></div>
+  </section>
+  <section class="below-section"><h2>{m.steps}</h2><ol class="steps">{guide.steps.map(step => <li>{step}</li>)}</ol></section>
+  {guide.sections.map(section => <section class="below-section"><h2>{section.heading}</h2><p>{section.body}</p></section>)}
+  <section class="below-section faq"><h2>{m.faq}</h2>{guide.faq.map(item => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}</section>
+  <section class="below-section next-tools"><h2>{m.relatedTools}</h2><ul>{related.map(link => <li><a class="tool-card" href={localePath(locale, `/${link.slug}/`)}><h3>{link.title}</h3><p>{link.description}</p></a></li>)}</ul></section>
+</Layout>

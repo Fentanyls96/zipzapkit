@@ -1,3 +1,4 @@
+import { formatNumber } from '@repo/core';
 import { useEffect, useId, useRef } from 'react';
 import type { ArtifactRef, WorkspaceHost } from '@repo/core/contract';
 import { fileBadge, formatCount, formatFileSize, resolveContent } from '@repo/core';
@@ -38,11 +39,11 @@ export function FileCards({host,files,pageCounts={},queue,active,busy,reorder=fa
         onDragOver={event=>{if(reorder)event.preventDefault();}}
         onDrop={event=>{event.preventDefault();const from=event.dataTransfer.getData('application/x-pdf-file');if(reorder&&!busy&&/^\d+$/.test(from)&&Number(from)<files.length)onMove?.(Number(from),index);}}
         onKeyDown={event=>{if(reorder&&!busy&&event.altKey&&['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();onMove?.(index,index+(event.key==='ArrowUp'?-1:1));}}}>
-        {reorder&&<span className="tool-num">{index+1}</span>}
+        {reorder&&<span className="tool-num">{formatNumber(index+1,host.locale)}</span>}
         <button className="tool-remove secondary" aria-label={u.removeFile!.replace('{name}',file.name)} disabled={busy} onClick={()=>onRemove(index)}>{u.removeSymbol}</button>
         {file.type==='application/pdf'?<Thumbnail host={host} page={{key:index,page:1,rotation:0,originalRotation:0}} queue={queue} active={active} input={file} compact/>:['image/png','image/jpeg'].includes(file.type)?<Picture host={host} file={file}/>:<div className="tool-thumb"><span className={`type-badge type-${badge.kind}`} aria-hidden="true">{badge.label}</span></div>}
         <p className="tool-file-name pdf-file-name" title={file.name}>{file.name}</p>
-        <p className="tool-file-meta">{file.type==='application/pdf'&&pages!==undefined?`${formatCount(u,'pageCount',pages)} · `:''}{formatFileSize(file.bytes,host.locale)}</p>
+        <p className="tool-file-meta">{file.type==='application/pdf'&&pages!==undefined?`${formatCount(u,'pageCount',pages, undefined, host.locale)} · `:''}{formatFileSize(file.bytes,host.locale)}</p>
         {reorder&&<div className="tool-file-moves"><button className="secondary" disabled={busy||index===0} onClick={()=>onMove?.(index,index-1)}>{u.moveBefore}</button><button className="secondary" disabled={busy||index===files.length-1} onClick={()=>onMove?.(index,index+1)}>{u.moveAfter}</button></div>}
       </li>;
     })}{canAdd&&<li className="tool-add-cell"><button className="tool-file-add secondary" disabled={busy} onClick={onAdd}><span aria-hidden="true">+</span>{u.addFiles}</button></li>}</ol>

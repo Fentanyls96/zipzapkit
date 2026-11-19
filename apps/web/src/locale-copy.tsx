@@ -1,0 +1,10 @@
+import { createContext, useContext } from 'react';
+import type { HomeTool } from './home-tools';
+import type { Locale } from '@repo/core/contract';
+import { messages } from './messages/en';
+import { discovery } from './messages/discovery/en';
+export type ShellCopy = { messages: typeof messages; discovery: typeof discovery };
+export const englishCopy: ShellCopy = { messages, discovery };
+export const CopyContext = createContext<ShellCopy & { locale: Locale; tools?:HomeTool[] | undefined }>({ ...englishCopy, locale: 'en' });
+export const useCopy = () => useContext(CopyContext);
+export const stringMessages = (copy: typeof messages) => Object.fromEntries(Object.entries(copy).filter((entry): entry is [string, string] => typeof entry[1] === 'string'));

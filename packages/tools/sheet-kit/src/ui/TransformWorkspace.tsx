@@ -1,3 +1,4 @@
+import { formatNumber } from '@repo/core';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {resolveContent, formatCount } from '@repo/core';
 import type {ArtifactRef,JsonValue,WorkspaceHost} from '@repo/core/contract';
@@ -28,7 +29,7 @@ export default function TransformWorkspace({host,scene,onStateChange,onOptionsCh
   useEffect(()=>{if(!pair||!left||!right)return;const pick=(t:Inspection)=>{const n=t.columns.findIndex(name=>/^(?:id|key|code|no\.?|number|sku|e-?mail)$|[ _-]id$/i.test(name.trim()));return n<0?0:n;};
     setParams(p=>{if(p.key&&p.rightKey)return p;const leftAt=p.key?Number(String(p.key).slice(1)):pick(left),same=right.columns.indexOf(left.columns[leftAt]??'');return {...p,key:p.key||`#${leftAt}`,rightKey:p.rightKey||`#${same<0?pick(right):same}`};});
   },[pair,left?.id,right?.id]);
-  const colSelect=(label:string,value:string,source:Inspection|undefined,onChange:(value:string)=>void)=><label>{label}<select value={value} disabled={busy||loading} onChange={e=>onChange(e.target.value)}><option value="">{u.columnFallback!.replace('{n}','')}</option>{source?.columns.map((name,i)=><option key={i} value={`#${i}`}>{name||u.columnFallback!.replace('{n}',String(i+1))}</option>)}</select></label>;
+  const colSelect=(label:string,value:string,source:Inspection|undefined,onChange:(value:string)=>void)=><label>{label}<select value={value} disabled={busy||loading} onChange={e=>onChange(e.target.value)}><option value="">{u.columnFallback!.replace('{n}','')}</option>{source?.columns.map((name,i)=><option key={i} value={`#${i}`}>{name||u.columnFallback!.replace('{n}',formatNumber(i+1,host.locale))}</option>)}</select></label>;
   const select=(key:string,values:string[],fallback:string)=><label>{l[key]}<select value={String(params[key]??fallback)} disabled={busy||loading} onChange={e=>change(key,e.target.value)}>{values.map(v=><option key={v} value={v}>{l[v]??u[v]}</option>)}</select></label>;
   const position=mode==='compare'&&params.matchBy==='position';
   const valid=!!table&&(mode!=='sort'||keys.length>0&&keys.every(k=>!!k.column))&&(!pair||!!left&&!!right&&(position||!!params.key&&!!params.rightKey))&&filters.every(f=>!!f.column&&(!['gt','gte','lt','lte'].includes(f.op)||/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(f.value)))&&(!params.find||!!params.replaceColumn);
@@ -42,7 +43,7 @@ export default function TransformWorkspace({host,scene,onStateChange,onOptionsCh
   }
   const order=columns.length?columns:params.columnMode==='drop'?[]:table?.columns.map((_,i)=>`#${i}`)??[];
   function toggle(value:string){const next=order.includes(value)?order.filter(c=>c!==value):[...order,value];if(!next.length&&params.columnMode!=='drop'){setError(u.noSelection!);return;}invalidate();setColumns(next);}
-  return <section className="workspace-result sheet-workspace" aria-label={u.workspace}><div className="workspace-heading">{scene}<h2 role="status">{busy?u.working:loading?u.loading:output?u[`done.${mode}`]:tables.length?formatCount(u,'inBox',tables.length):u.ready}</h2><button className="text-button" onClick={()=>host.reset()}>{u.reset}</button></div>
+  return <section className="workspace-result sheet-workspace" aria-label={u.workspace}><div className="workspace-heading">{scene}<h2 role="status">{busy?u.working:loading?u.loading:output?u[`done.${mode}`]:tables.length?formatCount(u,'inBox',tables.length, undefined, host.locale):u.ready}</h2><button className="text-button" onClick={()=>host.reset()}>{u.reset}</button></div>
     <Guide ui={u} action={mode} done={!!output}/>
     {pair&&<><p className="step-help">{mode==='join'?u.joinHelp:u.pairHelp}</p><div className="sheet-controls">{(['leftTable','rightTable'] as const).map((key,n)=><label key={key}>{l[key]}<select disabled={busy||loading} value={String(params[key]??(n?right?.id:left?.id)??'')} onChange={e=>change(key,e.target.value)}>{tables.filter(t=>inFile(t,n)).map(t=><option key={t.id} value={t.id}>{t.file} / {t.name}</option>)}</select></label>)}{!position&&<>{colSelect(l.key!,String(params.key??''),left,v=>change('key',v))}{colSelect(l.rightKey!,String(params.rightKey??''),right,v=>change('rightKey',v))}</>}</div></>}
     <div className="sheet-controls">{select('header',['auto','yes','no'],'auto')}{select('encoding',['auto','utf-8','utf-16le','utf-16be','windows-1252','windows-1251','iso-8859-2'],'auto')}{select('delimiter',['auto',',','\t',';','|'],'auto')}{select('quote',['auto','"',"'"],'auto')}
@@ -56,9 +57,9 @@ export default function TransformWorkspace({host,scene,onStateChange,onOptionsCh
     {mode==='join'&&right&&<fieldset disabled={busy}><legend>{l.joinColumns}</legend>{right.columns.map((col,index)=>{const picked=parse<string[]>(params.joinColumns,[]);return <label className="sheet-check" key={index}><input type="checkbox" checked={!picked.length||picked.includes(`#${index}`)} onChange={()=>{const current=picked.length?picked:right.columns.map((_,i)=>`#${i}`),next=current.includes(`#${index}`)?current.filter(v=>v!==`#${index}`):[...current,`#${index}`];if(next.length)change('joinColumns',JSON.stringify(next));}}/>{col}</label>;})}</fieldset>}
     {tables.length>1&&!pair&&<label>{u.previewTable}<select disabled={busy} value={table?.id??''} onChange={e=>setActive(e.target.value)}>{tables.map(t=><option key={t.id} value={t.id}>{t.file} / {t.name}</option>)}</select></label>}
     {error&&<p role="alert">{error}</p>}
-    {output&&mode==='compare'&&<p role="status">{u.comparisonCounts!.replace('{added}',String(summary.added??0)).replace('{removedCount}',String(summary.removed??0)).replace('{changed}',String(summary.changed??0))}</p>}
-    {output&&mode==='join'&&<p role="status">{u.joinCounts!.replace('{left}',String(summary.unmatchedLeft??0)).replace('{right}',String(summary.unmatchedRight??0)).replace('{duplicateLeft}',String(summary.duplicateLeft??0)).replace('{duplicateRight}',String(summary.duplicateRight??0))}</p>}
-    {(preview??table)&&<Preview key={(preview??table)!.id} table={(preview??table)!} u={u} markChanges={mode==='compare'&&!!preview}/>}
+    {output&&mode==='compare'&&<p role="status">{u.comparisonCounts!.replace('{added}',formatNumber(Number(summary.added??0),host.locale)).replace('{removedCount}',formatNumber(Number(summary.removed??0),host.locale)).replace('{changed}',formatNumber(Number(summary.changed??0),host.locale))}</p>}
+    {output&&mode==='join'&&<p role="status">{u.joinCounts!.replace('{left}',formatNumber(Number(summary.unmatchedLeft??0),host.locale)).replace('{right}',formatNumber(Number(summary.unmatchedRight??0),host.locale)).replace('{duplicateLeft}',formatNumber(Number(summary.duplicateLeft??0),host.locale)).replace('{duplicateRight}',formatNumber(Number(summary.duplicateRight??0),host.locale))}</p>}
+    {(preview??table)&&<Preview locale={host.locale} key={(preview??table)!.id} table={(preview??table)!} u={u} markChanges={mode==='compare'&&!!preview}/>}
     <Outcome text={u[`outcomePlain.${mode}`]!}/>
   </section>;
 }

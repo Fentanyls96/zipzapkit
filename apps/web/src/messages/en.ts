@@ -1,4 +1,7 @@
+import { site } from '../site.config';
 export const messages = {
+  languageNav: 'Languages', legalTranslationNote: 'This page is a translation. If it differs from the English version, the English version applies.',
+  brandTagline: site.tagline, operatorIdentity: site.operator, webBrowser: 'Web browser',
   guides: 'Guides', guidesDescription: 'Answers to file questions, with the tool ready to use.', relatedTools: 'Related tools',
   selectionGroups: 'Choose files', selectionAdd: 'Add files', selectionSeparator: ' · ',
   selectionAll: 'All {n} files', selectionAllOne: 'All {n} file',

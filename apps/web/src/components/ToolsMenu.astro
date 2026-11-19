@@ -1,13 +1,16 @@
 ---
 import { toolCatalog } from '../catalog';
-import { messages as m } from '../messages/en';
+import { translations, localePath } from '../i18n';
+import type { Locale } from '@repo/core/contract';
+const {locale = 'en'} = Astro.props as {locale?:Locale};
+const {messages:m} = translations(locale);
 import ToolDirectory from './ToolDirectory.astro';
 ---
 <div class="tools-menu" data-tools-menu>
   <button class="tools-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-panel">{m.tools}</button>
   <div class="tools-panel" id="tools-panel" aria-label={m.inTheBox}>
     <div class="menu-heading"><span>{m.inTheBox}</span></div>
-    <ToolDirectory manifests={toolCatalog.map(entry => entry.manifest)} />
-    <a class="menu-home" href="/">{m.menuHome}</a>
+    <ToolDirectory locale={locale} manifests={toolCatalog.map(entry => entry.manifest)} />
+    <a class="menu-home" href={localePath(locale, "/")}>{m.menuHome}</a>
   </div>
 </div>

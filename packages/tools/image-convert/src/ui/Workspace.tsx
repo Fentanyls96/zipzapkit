@@ -1,3 +1,5 @@
+import ExtraWorkspace from './ExtraWorkspace';
+import { isExtraMode } from '../extra-options.js';
 import {formatNumber} from '@repo/core';
 import Editor from './Editor';
 import PhotoWorkspace from './PhotoDetails';
@@ -112,7 +114,9 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
   </section>;
 }
 
-export default function Workspace(props: Parameters<typeof ConverterWorkspace>[0]) {
+export default function Workspace(props: Parameters<typeof ConverterWorkspace>[0] & { onAddFiles?: () => void }) {
+  const mode = props.host.initialParams.mode;
+  if (isExtraMode(mode)) return <ExtraWorkspace key={props.host.inputs.map(file => file.id).join(',')} {...props} mode={mode} />;
   if(props.host.initialParams.mode==='remove-details')return <PhotoWorkspace {...props}/>;
   return props.host.initialParams.mode && props.host.initialParams.mode !== 'convert' ? <Editor {...props} /> : <ConverterWorkspace {...props} />;
 }

@@ -1,8 +1,12 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { MessageChannel } from 'node:worker_threads';
+import { readFile } from 'node:fs/promises';
+import { unzipSync } from 'fflate';
 import { OpfsFileStore, getBrowserFileStore, type SessionLocks, type BrowserFileEnvironment } from '../packages/core/src/platform/browser/index';
-import { exposeFileStore, createRemoteFileStore } from '../packages/core/src/runtime/index';
+import { exposeFileStore, createRemoteFileStore, ownedFiles } from '../packages/core/src/runtime/index';
+import { RejectingAssetLoader, StaticEntitlements } from '../packages/core/src/platform/memory';
 import { sweepBrowserFiles } from '../packages/core/src/platform/browser/cleanup';
+import { engine as imageEngine } from '../packages/tools/image-convert/src/engine';
 
 class FakeFile {
   readonly kind = 'file';
@@ -100,6 +104,63 @@ afterEach(async () => {
   await Promise.all(stores.splice(0).map(store => store.dispose()));
   vi.unstubAllGlobals();
   vi.useRealTimers();
+});
+
+it('keeps private image imports and derived artifacts out of OPFS', async () => {
+  const root = new FakeDirectory();
+  const store = open(root, new FakeLocks());
+  await store.ready;
+  const input = await store.importFile(new File([bytes], 'private.png', { type: 'image/png' }), 'image/png', () => false, true);
+  const output = await store.transient.write(bytes, { name: 'marked.png', type: 'image/png' });
+  expect(await store.transient.read(input)).toEqual(bytes);
+  expect(await store.readRange(input, 1, 1)).toEqual(bytes.slice(1, 2));
+  expect(await store.read(output)).toEqual(bytes);
+  const sessions = await root.getDirectoryHandle('sessions');
+  const directory = await sessions.getDirectoryHandle(store.sessionId);
+  expect([...directory.children.keys()]).toEqual(['heartbeat']);
+  await store.remove(input.id);
+  await store.transient.remove(output.id);
+  await expect(store.read(input)).rejects.toMatchObject({ code: 'file-not-found' });
+  await expect(store.read(output)).rejects.toMatchObject({ code: 'file-not-found' });
+});
+
+it('inspects and cleans photos through the transient worker file port', async () => {
+  vi.useRealTimers();
+  const root = new FakeDirectory();
+  const store = open(root, new FakeLocks());
+  const jpeg = await readFile('packages/tools/pdf-kit/fixtures/pixel.jpg');
+  const xmp = Buffer.from('http://ns.adobe.com/xap/1.0/\0<rdf:Description exif:GPSLatitude="1,0N"/>');
+  const marker = Buffer.from([0xff, 0xe1, 0, xmp.length + 2]);
+  const located = Buffer.concat([jpeg.subarray(0, 2), marker, xmp, jpeg.subarray(2)]);
+  const type = 'image/jpeg';
+  const original = await store.importFile(new File([jpeg], 'original.jpg', { type }), type, undefined, true);
+  const photo = await store.importFile(new File([located], 'located.jpg', { type }), type, undefined, true);
+  const { port1, port2 } = new MessageChannel();
+  const owned = new Set<string>();
+  const stop = exposeFileStore(ownedFiles(store.transient, ref => owned.add(ref.id), id => owned.delete(id)), port1);
+  const files = createRemoteFileStore(port2);
+  const ctx = {
+    files, assets: new RejectingAssetLoader(), entitlements: new StaticEntitlements(),
+    capabilities: { tier: 'minimal' as const, supported: [], hardwareConcurrency: 1 },
+    signal: { aborted: false }, report: () => {},
+  };
+  try {
+    const inspection = await imageEngine.operations['photo-details']!({ inputs: [photo], params: {} }, ctx);
+    expect(inspection.summary).toMatchObject({ photos: [{ id: photo.id, location: true }] });
+
+    const single = await imageEngine.operations['remove-details']!({ inputs: [photo], params: {} }, ctx);
+    const cleaned = single.outputs[0]!;
+    expect(cleaned).toMatchObject({ name: 'located.jpg', type, bytes: jpeg.length });
+    expect(Buffer.from(await (await store.blob(cleaned)).arrayBuffer())).toEqual(jpeg);
+    const batch = await imageEngine.operations['remove-details']!({ inputs: [original, photo], params: {} }, ctx);
+    const zip = batch.outputs[0]!;
+    expect(unzipSync(await store.read(zip))).toEqual({ '1-original.jpg': new Uint8Array(jpeg), '2-located.jpg': new Uint8Array(jpeg) });
+    expect(owned).toEqual(new Set([cleaned.id, zip.id]));
+
+    const sessions = await root.getDirectoryHandle('sessions');
+    const directory = await sessions.getDirectoryHandle(store.sessionId);
+    expect([...directory.children.keys()]).toEqual(['heartbeat']);
+  } finally { files.dispose(); stop(); port1.close(); port2.close(); }
 });
 
 it('sweeps a dead session but preserves a live session in another tab', async () => {

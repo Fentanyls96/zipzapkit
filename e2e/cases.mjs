@@ -56,6 +56,22 @@ const app1 = Buffer.alloc(4); app1[0] = 255; app1[1] = 225; app1.writeUInt16BE(x
 const jpeg = await readFile(pdf('pixel.jpg'));
 const locatedPhoto = { name: 'cedar-private-8f2d4.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([jpeg.subarray(0, 2), app1, xmp, jpeg.subarray(2)]) };
 
+async function solidPng(name, width, height, background) {
+  return { name, mimeType: 'image/png', buffer: await sharp({ create: { width, height, channels: 4, background } }).png().toBuffer() };
+}
+const markPicture = await solidPng('cedar-mark-41.png', 360, 240, '#000000');
+const redPicture = await solidPng('cedar-first-20.png', 200, 100, '#ff0000');
+const bluePicture = await solidPng('cedar-second-15.png', 100, 150, '#0000ff');
+
+async function markedRegions(downloads) {
+  const data = await pixels(named(downloads, /\.png$/).bytes, 'png', 360, 240);
+  const quadrants = [0, 0, 0, 0];
+  for (let y = 0; y < 240; y++) for (let x = 0; x < 360; x++) {
+    if (data[(y * 360 + x) * 4] > 0) quadrants[Number(x >= 180) + 2 * Number(y >= 120)]++;
+  }
+  return quadrants;
+}
+
 async function picturePdf({ downloads }) {
   await readPdf(named(downloads, /\.pdf$/).bytes, async document => {
     assert.equal(document.numPages, 1);
@@ -594,6 +610,58 @@ export const cases = [
     await page.getByLabel('Maximum width in pixels').fill('2');
     await page.getByLabel('Maximum height in pixels').fill('2');
   }, check: imageCheck('png', 2, 1, [40, 80, 120, 128]) },
+  // The runner checks outside requests, console errors and CSP on every journey.
+  { id: 'watermark-corner', slug: 'add-watermark-to-image', files: [markPicture], before: async page => {
+    await page.getByLabel('Watermark text').fill('Cedar draft 51Z');
+    await page.waitForFunction(() => document.querySelector('img[alt="Live preview"]')?.naturalWidth > 0);
+  }, check: async ({ downloads, events, page }) => {
+    const quadrants = await markedRegions(downloads);
+    assert.deepEqual(quadrants.slice(0, 3), [0, 0, 0]);
+    assert.ok(quadrants[3] > 0, 'the mark changes the bottom right');
+    const state = await page.evaluate(() => JSON.stringify([location.href, history.state, { ...localStorage }, { ...sessionStorage }]));
+    for (const value of ['Cedar draft 51Z', markPicture.name]) {
+      assert.ok(!state.includes(value));
+      assert.ok(!JSON.stringify(events).includes(value));
+    }
+  } },
+  { id: 'watermark-cjk-tiled', slug: 'watermark-id-copy', files: [markPicture], before: async page => {
+    const field = page.getByLabel('Watermark text');
+    assert.equal(await field.inputValue(), '');
+    assert.equal(await page.locator('input[name="markPosition"]:checked').inputValue(), 'tiled');
+    await field.fill('机密');
+    await page.waitForFunction(() => document.querySelector('img[alt="Live preview"]')?.naturalWidth > 0);
+  }, check: async ({ downloads }) => {
+    assert.ok((await markedRegions(downloads)).every(count => count > 0), 'the repeated mark changes all four quadrants');
+  } },
+  { id: 'black-and-white', slug: 'black-and-white-image', files: [redPicture], check: imageCheck('png', 200, 100, [54, 54, 54, 255]) },
+  { id: 'pad-square', slug: 'pad-image-to-square', files: [redPicture], check: async ({ downloads }) => {
+    const data = await pixels(named(downloads, /\.png$/).bytes, 'png', 200, 200);
+    near([...data.subarray(0, 4)], [255, 255, 255, 255]);
+    near([...data.subarray(50 * 200 * 4, 50 * 200 * 4 + 4)], [255, 0, 0, 255]);
+  } },
+  { id: 'add-image-border', slug: 'add-border-to-image', files: [redPicture], check: async ({ downloads }) => {
+    const data = await pixels(named(downloads, /\.png$/).bytes, 'png', 210, 110);
+    near([...data.subarray(0, 4)], [255, 255, 255, 255]);
+    near([...data.subarray((5 * 210 + 5) * 4, (5 * 210 + 5) * 4 + 4)], [255, 0, 0, 255]);
+  } },
+  { id: 'combine-vertical', slug: 'combine-images-vertically', files: [redPicture, bluePicture], before: async page => {
+    await page.getByRole('button', { name: 'Move down' }).first().click();
+    assert.equal(await page.locator('.tool-file-card').first().locator('.tool-file-name').textContent(), bluePicture.name);
+  }, check: async ({ downloads }) => {
+    const data = await pixels(named(downloads, /^combined\.png$/).bytes, 'png', 100, 200);
+    near([...data.subarray(0, 4)], [0, 0, 255, 255]);
+    const end = (199 * 100 + 99) * 4;
+    near([...data.subarray(end, end + 4)], [255, 0, 0, 255]);
+  } },
+  { id: 'split-grid-zip', slug: 'split-image-grid', files: [markPicture], maxDownloads: 10, check: async ({ downloads, page }) => {
+    assert.equal(await page.locator('.tool-side-foot button').textContent(), 'Download ZIP');
+    const files = archive(named(downloads, /^cedar-mark-41-tiles\.zip$/));
+    assert.deepEqual(Object.keys(files), Array.from({ length: 9 }, (_, i) => `cedar-mark-41-0${i + 1}.png`));
+    for (const [name, bytes] of Object.entries(files)) {
+      await pixels(bytes, 'png', 120, 80);
+      assert.deepEqual(named(downloads, new RegExp(`^${name.replace('.', '\\.')}$`)).bytes, bytes);
+    }
+  } },
   { id: 'favicon-generated-icons', slug: 'favicon-generator', files: [pdf('pixel.png')], check: async ({ downloads }) => {
     const files = archive(named(downloads, /\.zip$/));
     assert.deepEqual(Object.keys(files).sort(), ['favicon.html', 'favicon.ico', ...[16, 32, 48, 180, 192, 512].map(size => `icon-${size}.png`)].sort());

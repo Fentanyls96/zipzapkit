@@ -76,5 +76,11 @@
     "what": "Protected checks (check-build.mjs, truth-gate.ts, count-catalog test) assumed every page was English, so the i18n task was blocked three rounds on checks the executor may not edit.",
     "foundBy": "loop: i18n-foundation blocked",
     "nowCaughtBy": "planner made the checks locale-aware; lesson for briefs: when a task changes what a protected check assumes, update the check before the run"
+  },
+  {
+    "date": "2026-11-19",
+    "what": "offline-tools was blocked three rounds on a protected build check that pinned the icon list; same root cause as the i18n escape: a task changed something a protected check hard-codes.",
+    "foundBy": "loop: offline-tools blocked",
+    "nowCaughtBy": "planner reads the protected checks for every assumption a task changes before starting the run (added to the planner's routine, not a gate)"
   }
 ]

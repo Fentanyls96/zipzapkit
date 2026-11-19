@@ -20,6 +20,16 @@ const starts = (bytes, text) => assert.equal(bytes.subarray(0, text.length).toSt
 const textOf = download => download.bytes.toString('utf8');
 const named = (downloads, pattern) => { const found = downloads.find(item => pattern.test(item.name)); assert.ok(found, `no download matching ${pattern}; got ${downloads.map(item => item.name).join(', ')}`); return found; };
 const entries = download => Object.keys(unzipSync(new Uint8Array(download.bytes)));
+const checkXlsxStyles = download => {
+  const files = archive(download);
+  const styles = files['xl/styles.xml'].toString('utf8');
+  assert.match(styles, /<b\s*\/>/);
+  assert.match(styles, /<fgColor rgb="FFFFD6D6"/);
+  assert.match(styles, /<color rgb="FF9C0006"/);
+  const worksheet = files['xl/worksheets/sheet1.xml'].toString('utf8');
+  assert.match(worksheet, /<pane\b[^>]*ySplit="1"[^>]*state="frozen"/);
+  assert.match(worksheet, /<autoFilter ref="A1:[A-Z]+1"/);
+};
 
 const fixturePages = [1, 2, 3, 4].map(n => `Fixture page ${n}`);
 const csv = (name, text) => inline(name, text, 'text/csv');
@@ -175,6 +185,7 @@ async function bankCacheOnly(page) {
   assert.ok(paths.includes('/site.webmanifest') && paths.includes('/samples/statement.pdf'));
   assert.equal(paths.filter(path => /\/_astro\/Workspace\./.test(path)).length, 1);
   assert.ok(paths.some(path => /\/_astro\/bank-.*\.js$/.test(path)));
+  assert.ok(!paths.some(path => /\/_astro\/exceljs[.-]/i.test(path)));
   assert.ok(!paths.some(path => /\/_astro\/(?:archives|checksums|documents|images|pdf|sheets|text)-[^/]+\.js$/.test(path)));
 }
 
@@ -516,7 +527,7 @@ export const cases = [
     assert.equal(await page.getByRole('button', { name: '1 PDF', exact: true }).count(), 1);
   } },
 
-  { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [usageStatement], check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); }) },
+  { id: 'statement-excel', slug: 'bank-pdf-to-excel', files: [usageStatement], check: withUsage('bank-pdf-to-excel', 'statement', 'bank-pdf-to-excel', ({ downloads, text }) => { assert.match(text, /Balances add up/); const workbook = named(downloads, /\.xlsx$/); starts(workbook.bytes, 'PK'); assert.ok(entries(workbook).includes('xl/worksheets/sheet1.xml'), 'complete workbook contains its worksheet'); checkXlsxStyles(workbook); }) },
   { id: 'statement-password', slug: 'bank-pdf-to-excel',
     files: [{ name: 'cedar-private-locked-4c8a.pdf', mimeType: 'application/pdf', buffer: await readFile('packages/tools/bank-pdf-to-excel/fixtures/layouts/locked/aes256.pdf') }],
     before: async page => {
@@ -582,14 +593,10 @@ export const cases = [
       assert.deepEqual(await page.getByTestId('account-title').allTextContents(),titles);
       for(const title of titles)assert.ok(await page.getByRole('heading',{name:title,exact:true}).isVisible());
       const files=archive(named(downloads,/\.xlsx$/));
-      const strings=files['xl/sharedStrings.xml'].toString('utf8');
-      assert.match(strings,/<t>Account<\/t>/);
-      for(const title of titles)assert.ok(strings.includes(`<t>${title}</t>`),'workbook retains the full printed account heading');
-      const shared=[...strings.matchAll(/<si><t>(.*?)<\/t><\/si>/g)].map(match=>match[1]);
       const xml=files['xl/worksheets/sheet1.xml'].toString('utf8');
       for(const [cell,value] of [['A1','Account'],['A2',titles[0]],['A3',titles[0]],['A4',titles[1]],['A5',titles[1]]]) {
-        const index=Number(new RegExp(`<c r="${cell}"[^>]*><v>(\\d+)</v></c>`).exec(xml)?.[1]);
-        assert.equal(shared[index],value,`${cell} holds the matching account`);
+        const text=new RegExp(`<c r="${cell}"[^>]* t="inlineStr"><is><t[^>]*>(.*?)</t></is></c>`).exec(xml)?.[1];
+        assert.equal(text,value,`${cell} holds the full printed account heading`);
       }
     },
   },
@@ -618,7 +625,11 @@ export const cases = [
       }
     }),
   },
-  { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => starts(named(downloads, /\.xlsx$/).bytes, 'PK') },
+  { id: 'csv-to-excel', slug: 'csv-to-xlsx', files: [sheet('bom.csv')], check: ({ downloads }) => {
+    const workbook = named(downloads, /\.xlsx$/);
+    starts(workbook.bytes, 'PK');
+    checkXlsxStyles(workbook);
+  } },
   { id: 'excel-to-csv', slug: 'xlsx-to-csv', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.ok(downloads.length >= 1) },
   { id: 'excel-to-markdown', slug: 'excel-to-markdown', files: [sheet('sheets.xlsx')], check: ({ downloads }) => assert.match(textOf(named(downloads, /\.md$/)), /\| --- /) },
   { id: 'merge-csv', slug: 'merge-csv', files: [inline('a.csv', 'name,amount\nTea,-3.50\n', 'text/csv'), inline('b.csv', 'amount,name\n12,Rent\n', 'text/csv')], check: ({ downloads }) => { const text = textOf(named(downloads, /\.csv$/)); assert.match(text, /Tea,-3\.50/); assert.match(text, /Rent,12/); } },

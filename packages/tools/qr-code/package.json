@@ -1,0 +1,23 @@
+{
+  "name": "@repo/qr-code",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./manifest": "./src/manifest.ts",
+    "./engine": "./src/engine/index.ts",
+    "./ui": "./src/ui/Workspace.tsx"
+  },
+  "dependencies": {
+    "@repo/core": "0.1.0",
+    "qr": "0.7.2",
+    "zxing-wasm": "3.1.7"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}

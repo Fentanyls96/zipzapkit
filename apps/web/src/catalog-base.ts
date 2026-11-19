@@ -1,3 +1,4 @@
+import { manifest as codeManifest, engineErrorCodes as codeErrorCodes } from '@repo/qr-code/manifest';
 import { manifest as mediaManifest, engineErrorCodes as mediaErrorCodes } from '@repo/media-kit/manifest';
 import { manifest as zipManifest, engineErrorCodes as zipErrorCodes } from '@repo/zip-kit/manifest';
 import { manifest as docManifest, engineErrorCodes as docErrorCodes } from '@repo/doc-text/manifest';
@@ -21,6 +22,7 @@ export const toolCatalog = [
   { manifest: zipManifest, errorCodes: zipErrorCodes },
   { manifest: docManifest, errorCodes: docErrorCodes },
   {manifest:hashManifest,errorCodes:hashErrorCodes},
+  { manifest: codeManifest, errorCodes: codeErrorCodes },
 ];
 const ids: string[] = [];
 for (const entry of toolCatalog) {

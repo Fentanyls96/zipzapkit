@@ -29,6 +29,7 @@ const history: Record<string, string> = {
   'packages/tools/file-hash/': '2026-11-07T12:00:00Z',
   'packages/tools/text-kit/': '2026-11-08T12:00:00Z',
   'packages/tools/media-kit/': '2026-11-09T12:00:00Z',
+  'packages/tools/qr-code/': '2026-11-11T12:00:00Z',
 };
 
 beforeEach(() => {

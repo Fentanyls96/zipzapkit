@@ -1,12 +1,11 @@
+import { safeCsv } from '@repo/core/text-formats';
+export { safeCsv } from '@repo/core/text-formats';
 import type { EngineContext } from '@repo/core/contract';
 import Papa from 'papaparse';
 import { writeXlsx, XLSX_DATA_ROWS, type CellValue, type XlsxSheet } from '@repo/core/xlsx';
 import { check, CHUNK, Sink } from './io.js';
 import type { Params, Table } from './tables.js';
 import { manifest } from '../manifest.js';
-/** A signed plain number (-3, +1.5, -1,200.50, -1e3, -4%) is data, not a formula: leave it as typed. */
-const plainNumber=/^[+-]?(?=\.?\d)(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?:[eE][+-]?\d+)?%?$/;
-export function safeCsv(value:string){return /^[=+\-@\t\r]/.test(value)&&!(/\d/.test(value)&&plainNumber.test(value))?"'"+value:value;}
 export function csvLine(row:string[]){return Papa.unparse([row.map(safeCsv)],{delimiter:',',newline:'\r\n'})+'\r\n';}
 export class TextWriter {
   private buffer='';

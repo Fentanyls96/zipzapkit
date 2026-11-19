@@ -1,0 +1,13 @@
+.qr-workspace .qr-results { display: grid; align-content: start; gap: 16px; }
+.qr-workspace .qr-preview { display: grid; place-items: center; min-height: 240px; text-align: center; }
+.qr-preview img { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1; image-rendering: pixelated; }
+.qr-workspace textarea { width: 100%; min-height: 96px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; resize: vertical; }
+.qr-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.qr-colors label { display: grid; gap: 4px; font-size: .875rem; }
+.qr-workspace input[type="color"] { padding: 4px; }
+.qr-inputs, .qr-readout ul { list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.qr-inputs { font-size: .875rem; }
+.qr-readout ul { display: grid; gap: 8px; margin-top: 8px; }
+.qr-readout li { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.qr-readout .qr-decoded { margin: 0; white-space: pre-wrap; }
+.qr-workspace .secondary { min-height: 40px; align-self: start; }

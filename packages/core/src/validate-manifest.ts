@@ -70,8 +70,8 @@ export function validateManifest(manifest: ToolManifest, errorCodes: readonly st
     const op = manifest.operations.find(op => op.id === action.operation);
     if (!op) problems.push(`Unknown action operation: ${action.id}`);
     if (!Number.isFinite(action.rank)) problems.push(`Invalid action rank: ${action.id}`);
-    if (!Number.isInteger(action.minFiles) || !Number.isInteger(action.maxFiles) || action.minFiles < 1 || action.maxFiles < action.minFiles || action.maxFiles > manifest.accepts.maxFiles) problems.push(`Invalid action file range: ${action.id}`);
-    if (!action.accepts.length || action.accepts.some(type => !manifest.accepts.types.includes(type) || !op?.input.includes(type))) problems.push(`Invalid action accepts: ${action.id}`);
+    if (!Number.isInteger(action.minFiles) || !Number.isInteger(action.maxFiles) || action.minFiles < (action.maxFiles === 0 ? 0 : 1) || action.maxFiles < action.minFiles || action.maxFiles > manifest.accepts.maxFiles) problems.push(`Invalid action file range: ${action.id}`);
+    if ((action.maxFiles === 0 ? action.accepts.length !== 0 || op?.input.length !== 0 : !action.accepts.length) || action.accepts.some(type => !manifest.accepts.types.includes(type) || !op?.input.includes(type))) problems.push(`Invalid action accepts: ${action.id}`);
     if (action.presetId && !manifest.presets.some(preset => preset.id === action.presetId)) problems.push(`Unknown action preset: ${action.id}`);
     for (const [key,value] of Object.entries(action.params)) {
       const spec=manifest.operations.flatMap(op=>Object.entries(op.params)).find(([id])=>id===key)?.[1];

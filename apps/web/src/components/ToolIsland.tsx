@@ -45,9 +45,11 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     : [homeTool(manifest, locale)]);
   const [workspaceAction,setWorkspaceAction]=useState<ActionSpec>();
   // A page for one action names only what that action takes.
-  const presetAccepts=manifest.actions.find(action=>action.presetId===preset?.id)?.accepts,typeHint=presetAccepts?.length===1?content.ui[`dropHint.${presetAccepts[0]}`]??content.ui.dropHint:content.ui.dropHint;
+  const presetAction = manifest.actions.find(action => action.presetId === preset?.id);
+  const startsWithoutFiles = presetAction?.minFiles === 0;
+  const presetAccepts=presetAction?.accepts,typeHint=presetAccepts?.length===1?content.ui[`dropHint.${presetAccepts[0]}`]??content.ui.dropHint:content.ui.dropHint;
   // The hint states how many files this page takes, read from the manifest so the words always match the limit.
-  const fileLimit=manifest.actions.find(action=>action.presetId===preset?.id)?.maxFiles??Math.max(1,...manifest.actions.map(action=>action.maxFiles)),limitHint=fileLimit>1?m.dropLimitMany.replace('{n}',new Intl.NumberFormat(locale).format(fileLimit)):m.dropLimitOne;
+  const fileLimit=presetAction?.maxFiles??Math.max(1,...manifest.actions.map(action=>action.maxFiles)),limitHint=fileLimit>1?m.dropLimitMany.replace('{n}',new Intl.NumberFormat(locale).format(fileLimit)):m.dropLimitOne;
   const dropHint=[typeHint?.replace(/\.$/,''),limitHint].filter(Boolean).join('. ');
   const [forward,setForward]=useState<{manifest:ToolManifest;refs:ArtifactRef[];source:IntakeSource;params:Record<string,JsonValue>;files:LocalFile[];action:ActionSpec}>();
   const [skippedNames,setSkippedNames]=useState<string[]>([]);
@@ -90,7 +92,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   useEffect(() => {
     let disposed = false;
     const entry = registrations?.find(entry => entry.manifest.id === manifest.id) ?? runtimes[manifest.id]!;
-    const files = workspaceFiles(manifest.id);
+    const files = workspaceFiles(manifest.id, startsWithoutFiles);
     const owned = new Set<string>(initialInputs.map(ref => ref.id));
     let worker: Worker;
     try { worker = entry.createWorker(); }
@@ -139,18 +141,18 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
       } catch { failed(); }
     })();
     return () => { disposed = true; generation.current++; stop(); };
-  }, [manifest, pageSession]);
+  }, [manifest, pageSession, startsWithoutFiles]);
   useEffect(() => { if (unlock) panel.current?.showModal(); else panel.current?.close(); }, [unlock]);
   useEffect(() => {
     const paste = (event: ClipboardEvent) => {
-      if (runtime && event.clipboardData?.files.length) {
+      if (!startsWithoutFiles && runtime && event.clipboardData?.files.length) {
         event.preventDefault();
         void intake([...event.clipboardData.files], 'paste');
       }
     };
     document.addEventListener('paste', paste);
     return () => document.removeEventListener('paste', paste);
-  }, [runtime, host, pending,kitState]);
+  }, [runtime, host, pending,kitState,startsWithoutFiles]);
   useEffect(()=>{if(replacement)replacePanel.current?.querySelector('button')?.focus();},[replacement]);
   const telemetry = createUsage({ manifest, action: () => currentAction.current });
   function closeUnlock(value = false) { runtime?.license.endPendingAction(); unlock?.resolve(value); setUnlock(undefined); }
@@ -201,6 +203,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   }
   async function intake(files: File[], source: IntakeSource, replacing=false) {
     // Files dropped while the tool is still starting wait here and are taken in once it is ready.
+    if (startsWithoutFiles) return;
     if (!runtime && !forward && files.length) { early.current={files,source}; return; }
     if (!runtime || lock.current || forward) return;
     if(host && !replacing) {
@@ -259,7 +262,8 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     setWorkspaceAction(selected);currentOperation.current=selected?.operation??String(actionParams.mode??'');currentOptions.current=actionParams;currentInputs.current=refs;
     setPending(undefined);
     let activeRuns = 0;
-    telemetry.track('intake'); setKitState('idle');
+    if (refs.length) telemetry.track('intake');
+    setKitState('idle');
       const schema = Object.assign({}, ...manifest.operations.map(operation => operation.params));
       setHost({
         manifest: { ...manifest, content: { ...manifest.content, [locale]: content } }, locale, initialParams: { ...resolveParams(schema, {...preset?.params,...presetParams}, new URLSearchParams(location.search)), ...actionParams }, inputs: refs, intakeSource: source,
@@ -329,8 +333,11 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     if(!selectionFiles.current.length)selectionFiles.current=initialSelection??initialInputs.map(ref=>({ref,type:ref.type,bytes:ref.bytes,file:{name:ref.name,size:ref.bytes,lastModified:-1} as File}));
     openRefs(runtime, initialInputs, initialSource, presetParams, initialAction);
   }, [runtime]);
+  useEffect(() => {
+    if (runtime && startsWithoutFiles && !initialInputs.length) openRefs(runtime, [], initialSource, presetAction.params, presetAction);
+  }, [runtime]);
   useEffect(() => { if (error) setKitState('error'); }, [error]);
-  usePageDrop(!forward, files => { void intake(files, 'drop'); }, (over, summary) => { if (!host && !lock.current) { setKitState(over ? 'over' : error ? 'error' : 'idle'); setDragNote(over ? summary ?? '' : ''); } });
+  usePageDrop(!forward && !startsWithoutFiles, files => { void intake(files, 'drop'); }, (over, summary) => { if (!host && !lock.current) { setKitState(over ? 'over' : error ? 'error' : 'idle'); setDragNote(over ? summary ?? '' : ''); } });
   const next = acceptingTools(manifest.id, outputs, tools);
   // The closest next steps are this tool's other actions that take the result (compress, protect, number pages…); other tools follow.
   const nextCards = [
@@ -346,6 +353,8 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   return <div className="tool-island" data-state={kitState} data-testid="tool-island">
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="kit-status">{pending ? m.actionChoice : bubbleText(kitState, content.ui.bubbleIdle, m)}{kitState === 'done' && duration ? ` ${m.done.replace('{time}',duration)}` : ''}</p>
     {host&&<SkippedSelection names={skippedNames}/>}
+    {/* Keep the file input present when the preset swaps the static box for its workspace. */}
+    {host && startsWithoutFiles && <input data-testid="file-input" type="file" hidden />}
     {host&&canAddFiles&&<input ref={input} data-testid="file-input" type="file" hidden multiple accept={manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')} disabled={busy||kitState==='working'} onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';if(files.length)void intake(files,'picker');}}/>}
     {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(workspaceAction ? { action: workspaceAction } : {})} {...(canAddFiles?{onAddFiles:addWorkspaceFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentAction.current=usageAction(manifest,operation,params,currentAction.current);currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
       <FileBox state={kitState} idle={content.ui.bubbleIdle ?? m.bubbleIdle} bubble={pending ? '' : error ? error.startsWith(m.unsupportedFile) ? m.unsupportedFile : undefined : undefined} label={pending ? <SelectionChoice selection={pending} tools={tools} onGroup={id=>setPending({...pending,active:id})} onClear={()=>{generation.current++;for(const item of selectionFiles.current)if(item.ref){void runtime?.files.remove(item.ref.id);runtime?.owned.delete(item.ref.id);}selectionFiles.current=[];currentInputs.current=[];currentOptions.current={};setPending(undefined);setError('');setKitState('idle');if(input.current)input.current.value='';}} onAdd={()=>input.current?.click()} onPick={(choice,files)=>void choose(choice,files,pending.source)}/> : undefined} hint={pending ? undefined : kitState==='over' && dragNote ? dragNote : dropHint} disabled={!runtime || busy} inputRef={input} multiple many={fileLimit>1} accept={tools.some(tool=>tool.id==='file-hash')?undefined:tools.flatMap(tool=>[...tool.accepts.types.filter(type=>type!=='*'),...tool.accepts.extensions]).join(',')} onFiles={(files,source)=>void intake(files,source)} onOver={(over,summary)=>{if(!lock.current){setKitState(over ? 'over' : error ? 'error' : 'idle');setDragNote(over ? summary ?? '' : '');}}}>

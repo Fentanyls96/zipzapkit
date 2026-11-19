@@ -6,6 +6,8 @@ import { unzipSync, strFromU8 } from 'fflate';
 import { applyPatch } from 'diff';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import encodeQR from 'qr';
+import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
 import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction, movieInfo, waveInfo, flacInfo, playableMedia } from './output-checks.mjs';
 
 const fx = tool => name => `packages/tools/${tool}/fixtures/${name}`;
@@ -271,7 +273,67 @@ const checkMovie = async (page, bytes, tracks, duration) => {
   await playableMedia(page, bytes, 'video', duration);
 };
 
+const codeFixtures = fx('qr-code');
+const codeText = '二维码测试，文件留在设备上';
+const codeLink = 'https://example.invalid/detail?from=qr&next=full';
+const codeImage = async (name, text) => ({
+  name, mimeType: 'image/png',
+  buffer: await sharp(Buffer.from(encodeQR(text, 'svg', { border: 4 })), { density: 384 }).flatten({ background: '#fff' }).png().toBuffer(),
+});
+const cjkCode = await codeImage('chinese-picture-92b3.png', codeText);
+const linkCode = await codeImage('address-picture-5dfc.png', codeLink);
+const privateText = 'Cedar private QR example 42ba 中文';
+let qrReader;
+async function decodeCode(bytes) {
+  qrReader ??= readFile(new URL(import.meta.resolve('zxing-wasm/reader/zxing_reader.wasm')))
+    .then(wasmBinary => prepareZXingModule({ overrides: { wasmBinary, locateFile: () => '' }, fireImmediately: true }));
+  await qrReader;
+  const { data, info } = await sharp(bytes).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  return (await readBarcodes({ data, width: info.width, height: info.height }, { formats: ['QRCode'], textMode: 'Plain' })).map(code => code.text);
+}
+const qrWorkspace = page => page.locator('.qr-workspace').waitFor();
+
 export const cases = [
+  { id: 'read-qr-cjk', slug: 'qr-code-reader', files: [cjkCode, linkCode], before: qrWorkspace,
+    check: async ({ downloads, text, page }) => {
+      assert.ok(text.includes(codeText));
+      assert.ok(text.includes(codeLink));
+      assert.ok(text.includes('Check the address before you open it.'));
+      assert.equal(await page.locator('.qr-readout a').count(), 0);
+      assert.deepEqual(csvRows(named(downloads, /^codes\.csv$/).bytes), [
+        ['file', 'format', 'text'],
+        [cjkCode.name, 'QRCode', codeText],
+        [linkCode.name, 'QRCode', codeLink],
+      ]);
+    } },
+  { id: 'read-barcode-ean13', slug: 'barcode-reader', files: [codeFixtures('ean13.png')], before: qrWorkspace,
+    check: ({ downloads }) => assert.deepEqual(csvDownload(downloads)[1], ['ean13.png', 'EAN13', '4006381333931']) },
+  { id: 'make-qr-png', slug: 'qr-code-generator',
+    before: async page => {
+      const input = page.getByLabel('Text or link');
+      assert.equal(await input.inputValue(), '');
+      assert.equal(await page.getByRole('button', { name: 'Download', exact: true }).isDisabled(), true);
+      await input.fill(privateText);
+      await page.getByRole('img', { name: 'QR code preview' }).waitFor();
+    },
+    check: async ({ downloads, page, events }) => {
+      assert.equal(new URL(page.url()).search, '');
+      assert.equal(new URL(page.url()).hash, '');
+      assert.doesNotMatch(JSON.stringify(await page.evaluate(() => history.state)), /42ba/);
+      assert.doesNotMatch(JSON.stringify(events), /42ba/);
+      assert.deepEqual(await decodeCode(named(downloads, /^qr-code\.png$/).bytes), [privateText]);
+    } },
+  { id: 'make-bulk-qr', slug: 'bulk-qr-code-generator', files: [codeFixtures('list.txt')], before: qrWorkspace,
+    check: async ({ downloads, text }) => {
+      assert.match(text, /1 blank line skipped/);
+      const images = archive(named(downloads, /\.zip$/));
+      assert.deepEqual(Object.keys(images), ['qr-code-001.png', 'qr-code-002.png']);
+      assert.deepEqual(await decodeCode(images['qr-code-001.png']), ['First workshop']);
+      assert.deepEqual(await decodeCode(images['qr-code-002.png']), ['Second workshop']);
+    } },
+  { id: 'read-from-code-tool', slug: 'qr-code', files: [cjkCode],
+    before: async page => { await pickAction(page, 'Read QR codes'); await qrWorkspace(page); },
+    check: ({ downloads }) => assert.equal(csvDownload(downloads)[1][2], codeText) },
   { id: 'media:batch', slug: 'media-kit', files: [media('tone.wav'), media('gop-av.mov')],
     before: async page => { await pickAction(page, 'Extract audio'); },
     check: async ({ downloads }) => {

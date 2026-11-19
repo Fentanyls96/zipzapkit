@@ -412,8 +412,10 @@ export const cases = [
       await page.getByTestId('statement-grid').waitFor();
       assert.equal(downloads, 0, 'opening a statement does not export it');
     },
-    check: async ({ page, text, downloads, events }) => {
-      assert.match(text, /Balances add up/);
+    check: async ({ page, downloads, events }) => {
+      // The browser can finish downloading while the workspace is still cleaning up the export.
+      await page.locator('button[data-testid="download-result"]:enabled').waitFor();
+      assert.match(await page.getByTestId('check-status').innerText(), /Balances add up/);
       assert.equal(await page.getByTestId('statement-grid').getAttribute('aria-rowcount'), '13');
       const workbook = named(downloads, /\.xlsx$/);
       starts(workbook.bytes, 'PK');

@@ -108,69 +108,69 @@
       "svgWidth": "PNG 宽度",
       "svgHeight": "PNG 高度",
       "remove-details": "去除照片信息",
-      "watermark": "⟦todo⟧ Add watermark",
-      "grayscale": "⟦todo⟧ Black and white",
-      "pad": "⟦todo⟧ Fit to shape",
-      "stitch": "⟦todo⟧ Combine images",
-      "split": "⟦todo⟧ Split image",
-      "outputFormat": "⟦todo⟧ Output format",
-      "outputQuality": "⟦todo⟧ Quality",
-      "auto": "⟦todo⟧ Auto",
-      "markText": "⟦todo⟧ Watermark text",
-      "markPosition": "⟦todo⟧ Position",
-      "markSize": "⟦todo⟧ Size (%)",
-      "markOpacity": "⟦todo⟧ Opacity",
-      "markColor": "⟦todo⟧ Text colour",
-      "markOutline": "⟦todo⟧ Outline text",
-      "markAngle": "⟦todo⟧ Angle",
-      "markSpacing": "⟦todo⟧ Spacing",
-      "top-left": "⟦todo⟧ Top left",
-      "top": "⟦todo⟧ Top",
-      "top-right": "⟦todo⟧ Top right",
-      "left": "⟦todo⟧ Left",
-      "centre": "⟦todo⟧ Centre",
-      "right": "⟦todo⟧ Right",
-      "bottom-left": "⟦todo⟧ Bottom left",
-      "bottom": "⟦todo⟧ Bottom",
-      "bottom-right": "⟦todo⟧ Bottom right",
-      "tiled": "⟦todo⟧ Tiled",
-      "-30": "⟦todo⟧ 30° left",
-      "-45": "⟦todo⟧ 45° left",
-      "sparse": "⟦todo⟧ Sparse",
-      "normal": "⟦todo⟧ Normal",
-      "dense": "⟦todo⟧ Dense",
-      "padMode": "⟦todo⟧ Padding",
-      "padRatio": "⟦todo⟧ Shape",
-      "padFill": "⟦todo⟧ Fill",
-      "padColor": "⟦todo⟧ Fill colour",
-      "borderSize": "⟦todo⟧ Thickness (%)",
-      "ratio": "⟦todo⟧ Fit to shape",
-      "border": "⟦todo⟧ Even border",
-      "colour": "⟦todo⟧ Solid colour",
-      "transparent": "⟦todo⟧ Clear",
-      "4:5": "⟦todo⟧ 4:5",
-      "3:4": "⟦todo⟧ 3:4",
-      "2:3": "⟦todo⟧ 2:3",
-      "9:16": "⟦todo⟧ 9:16",
-      "3:2": "⟦todo⟧ 3:2",
-      "stitchDirection": "⟦todo⟧ Direction",
-      "stitchFit": "⟦todo⟧ Image fit",
-      "gap": "⟦todo⟧ Gap (px)",
-      "vertical": "⟦todo⟧ Vertical",
-      "horizontal": "⟦todo⟧ Side by side",
-      "smallest": "⟦todo⟧ Match smallest",
-      "largest": "⟦todo⟧ Match largest",
-      "none": "⟦todo⟧ Original sizes",
-      "grid": "⟦todo⟧ Grid",
-      "gridRows": "⟦todo⟧ Rows",
-      "gridCols": "⟦todo⟧ Columns",
-      "squareTiles": "⟦todo⟧ Make square tiles",
-      "1x2": "⟦todo⟧ 1 × 2",
-      "2x1": "⟦todo⟧ 2 × 1",
-      "1x3": "⟦todo⟧ 1 × 3",
-      "3x1": "⟦todo⟧ 3 × 1",
-      "2x2": "⟦todo⟧ 2 × 2",
-      "3x3": "⟦todo⟧ 3 × 3"
+      "watermark": "图片加水印",
+      "grayscale": "图片转黑白",
+      "pad": "按比例补白",
+      "stitch": "图片拼接",
+      "split": "图片分割",
+      "outputFormat": "输出格式",
+      "outputQuality": "质量",
+      "auto": "自动",
+      "markText": "水印文字",
+      "markPosition": "位置",
+      "markSize": "大小（%）",
+      "markOpacity": "不透明度",
+      "markColor": "文字颜色",
+      "markOutline": "文字描边",
+      "markAngle": "角度",
+      "markSpacing": "间距",
+      "top-left": "左上",
+      "top": "上方居中",
+      "top-right": "右上",
+      "left": "左侧居中",
+      "centre": "正中",
+      "right": "右侧居中",
+      "bottom-left": "左下",
+      "bottom": "下方居中",
+      "bottom-right": "右下",
+      "tiled": "平铺",
+      "-30": "逆时针 30°",
+      "-45": "逆时针 45°",
+      "sparse": "稀疏",
+      "normal": "适中",
+      "dense": "密集",
+      "padMode": "补白方式",
+      "padRatio": "形状",
+      "padFill": "填充",
+      "padColor": "填充颜色",
+      "borderSize": "边框粗细（%）",
+      "ratio": "按比例补白",
+      "border": "等宽边框",
+      "colour": "纯色",
+      "transparent": "透明",
+      "4:5": "4:5",
+      "3:4": "3:4",
+      "2:3": "2:3",
+      "9:16": "9:16",
+      "3:2": "3:2",
+      "stitchDirection": "方向",
+      "stitchFit": "图片尺寸",
+      "gap": "间隔（px）",
+      "vertical": "上下拼接",
+      "horizontal": "左右拼接",
+      "smallest": "统一为最小",
+      "largest": "统一为最大",
+      "none": "保持原尺寸",
+      "grid": "网格",
+      "gridRows": "行数",
+      "gridCols": "列数",
+      "squareTiles": "切成正方形",
+      "1x2": "1 × 2",
+      "2x1": "2 × 1",
+      "1x3": "1 × 3",
+      "3x1": "3 × 1",
+      "2x2": "2 × 2",
+      "3x3": "3 × 3"
     },
     "ui": {
       "outcomeReady.convert": "你会得到 **{n} 张图片**，格式为 {format}。",
@@ -307,95 +307,95 @@
       "photoUnknown": "未找到",
       "photoOrientation": "保留显示方向。其他 Exif 信息全部删除。",
       "retry": "重试",
-      "action.watermark": "⟦todo⟧ Add watermark",
-      "actionHint.watermark": "⟦todo⟧ Put text on your pictures",
-      "action.grayscale": "⟦todo⟧ Black and white",
-      "actionHint.grayscale": "⟦todo⟧ Turn colours into shades of grey",
-      "action.pad": "⟦todo⟧ Fit to shape",
-      "actionHint.pad": "⟦todo⟧ Add space to fit a shape",
-      "action.border": "⟦todo⟧ Add border",
-      "actionHint.border": "⟦todo⟧ Frame the whole picture",
-      "action.stitch": "⟦todo⟧ Combine images",
-      "actionHint.stitch": "⟦todo⟧ Join pictures into one",
-      "action.split": "⟦todo⟧ Split image",
-      "actionHint.split": "⟦todo⟧ Cut a picture into numbered tiles",
-      "buttonPlain.watermark": "⟦todo⟧ Apply watermark",
-      "outcomePlain.watermark": "⟦todo⟧ Get a marked copy of each picture.",
-      "buttonPlain.grayscale": "⟦todo⟧ Make grey copies",
-      "outcomePlain.grayscale": "⟦todo⟧ Get a grey copy of each picture.",
-      "buttonPlain.pad": "⟦todo⟧ Apply padding",
-      "outcomePlain.pad": "⟦todo⟧ Get copies with space to fit the shape.",
-      "buttonPlain.border": "⟦todo⟧ Apply border",
-      "outcomePlain.border": "⟦todo⟧ Get a framed copy of each picture.",
-      "buttonPlain.stitch": "⟦todo⟧ Combine images",
-      "outcomePlain.stitch": "⟦todo⟧ Get one picture in the order shown.",
-      "buttonPlain.split": "⟦todo⟧ Split image",
-      "outcomePlain.split": "⟦todo⟧ Get numbered tiles and one ZIP.",
-      "extra.lock": "⟦todo⟧ No upload. No account.",
-      "extra.placeholder": "⟦todo⟧ For verification only",
-      "extra.hex": "⟦todo⟧ Hex colour",
-      "extra.background": "⟦todo⟧ Background colour",
-      "extra.gridCustom": "⟦todo⟧ Custom grid",
-      "extra.downloadZip": "⟦todo⟧ Download ZIP",
-      "extra.add": "⟦todo⟧ Add files",
-      "extra.removeSymbol": "⟦todo⟧ ×",
-      "extra.remove": "⟦todo⟧ Remove {name}",
-      "extra.earlier": "⟦todo⟧ Move up",
-      "extra.later": "⟦todo⟧ Move down",
-      "extra.reorder": "⟦todo⟧ Drag to reorder",
-      "extra.sort": "⟦todo⟧ Sort by name",
-      "extra.needTwo": "⟦todo⟧ Add another image to combine.",
-      "extra.tiles": "⟦todo⟧ Tiles",
-      "extra.edited": "⟦todo⟧ Your edited images are ready.",
-      "extra.batchSummary": "⟦todo⟧ {converted} ready, {skipped} skipped.",
-      "extra.previewFailed": "⟦todo⟧ Couldn’t show the preview. Check the image and settings.",
-      "extra.scaled": "⟦todo⟧ The combined image was scaled down to fit.",
-      "extra.jpegClear": "⟦todo⟧ Choose Auto, PNG or WebP for clear padding.",
-      "option.outputFormat.auto": "⟦todo⟧ Keep the source format when possible.",
-      "option.outputFormat.image/jpeg": "⟦todo⟧ Save JPEG with a white background.",
-      "option.outputFormat.image/png": "⟦todo⟧ Keep clear areas and save without quality loss.",
-      "option.outputFormat.image/webp": "⟦todo⟧ Keep clear areas and set the quality.",
-      "option.markPosition.top-left": "⟦todo⟧ Place the text in the upper left corner.",
-      "option.markPosition.top": "⟦todo⟧ Centre the text along the top.",
-      "option.markPosition.top-right": "⟦todo⟧ Place the text in the upper right corner.",
-      "option.markPosition.left": "⟦todo⟧ Centre the text along the left edge.",
-      "option.markPosition.centre": "⟦todo⟧ Put the text in the middle.",
-      "option.markPosition.right": "⟦todo⟧ Centre the text along the right edge.",
-      "option.markPosition.bottom-left": "⟦todo⟧ Place the text in the lower left corner.",
-      "option.markPosition.bottom": "⟦todo⟧ Centre the text along the bottom.",
-      "option.markPosition.bottom-right": "⟦todo⟧ Place the text in the lower right corner.",
-      "option.markPosition.tiled": "⟦todo⟧ Repeat the text across the picture.",
-      "option.markAngle.0": "⟦todo⟧ Keep the repeated text level.",
-      "option.markAngle.-30": "⟦todo⟧ Tilt the repeated text slightly.",
-      "option.markAngle.-45": "⟦todo⟧ Tilt the repeated text further.",
-      "option.markSpacing.sparse": "⟦todo⟧ Leave more space between marks.",
-      "option.markSpacing.normal": "⟦todo⟧ Leave a moderate gap between marks.",
-      "option.markSpacing.dense": "⟦todo⟧ Put the marks closer together.",
-      "option.padMode.ratio": "⟦todo⟧ Add space to reach the chosen shape.",
-      "option.padMode.border": "⟦todo⟧ Add the same thickness to each edge.",
-      "option.padRatio.1:1": "⟦todo⟧ Make the width and height equal.",
-      "option.padRatio.4:5": "⟦todo⟧ Make a slightly tall picture.",
-      "option.padRatio.3:4": "⟦todo⟧ Use a classic portrait shape.",
-      "option.padRatio.2:3": "⟦todo⟧ Use a tall photo shape.",
-      "option.padRatio.9:16": "⟦todo⟧ Use a tall phone screen shape.",
-      "option.padRatio.16:9": "⟦todo⟧ Use a widescreen shape.",
-      "option.padRatio.4:3": "⟦todo⟧ Use a classic landscape shape.",
-      "option.padRatio.3:2": "⟦todo⟧ Use a wide photo shape.",
-      "option.padRatio.custom": "⟦todo⟧ Enter your own width and height ratio.",
-      "option.padFill.colour": "⟦todo⟧ Fill the new space with a colour.",
-      "option.padFill.transparent": "⟦todo⟧ Leave the new space clear.",
-      "option.stitchDirection.vertical": "⟦todo⟧ Stack the pictures from top to bottom.",
-      "option.stitchDirection.horizontal": "⟦todo⟧ Lay the pictures from left to right.",
-      "option.stitchFit.smallest": "⟦todo⟧ Match the narrowest width or shortest height.",
-      "option.stitchFit.largest": "⟦todo⟧ Match the widest width or tallest height.",
-      "option.stitchFit.none": "⟦todo⟧ Centre each picture at its own size.",
-      "option.grid.1x2": "⟦todo⟧ Cut one row of two tiles.",
-      "option.grid.2x1": "⟦todo⟧ Cut two rows of one tile.",
-      "option.grid.1x3": "⟦todo⟧ Cut one row of three tiles.",
-      "option.grid.3x1": "⟦todo⟧ Cut three rows of one tile.",
-      "option.grid.2x2": "⟦todo⟧ Cut four tiles in two rows.",
-      "option.grid.3x3": "⟦todo⟧ Cut nine tiles in three rows.",
-      "option.grid.custom": "⟦todo⟧ Enter your own row and column counts."
+      "action.watermark": "图片加水印",
+      "actionHint.watermark": "在图片上加上你的文字",
+      "action.grayscale": "图片转黑白",
+      "actionHint.grayscale": "把彩色变成深浅不同的灰色",
+      "action.pad": "按比例补白",
+      "actionHint.pad": "加留白，补成所选形状",
+      "action.border": "图片加边框",
+      "actionHint.border": "给整张图片加上边框",
+      "action.stitch": "图片拼接",
+      "actionHint.stitch": "把多张图片拼成一张",
+      "action.split": "图片分割",
+      "actionHint.split": "把一张图片切成带编号的小图",
+      "buttonPlain.watermark": "加水印",
+      "outcomePlain.watermark": "你会得到每张图片带水印的副本。",
+      "buttonPlain.grayscale": "转成黑白",
+      "outcomePlain.grayscale": "你会得到每张图片的黑白副本。",
+      "buttonPlain.pad": "补白",
+      "outcomePlain.pad": "你会得到补白成所选形状的副本。",
+      "buttonPlain.border": "加边框",
+      "outcomePlain.border": "你会得到每张图片加了边框的副本。",
+      "buttonPlain.stitch": "拼接图片",
+      "outcomePlain.stitch": "你会得到按显示顺序拼成的一张图片。",
+      "buttonPlain.split": "分割图片",
+      "outcomePlain.split": "你会得到带编号的小图和一个 ZIP。",
+      "extra.lock": "不上传，无需注册。",
+      "extra.placeholder": "仅供核验使用",
+      "extra.hex": "十六进制颜色",
+      "extra.background": "背景色",
+      "extra.gridCustom": "自定义网格",
+      "extra.downloadZip": "下载 ZIP",
+      "extra.add": "添加文件",
+      "extra.removeSymbol": "×",
+      "extra.remove": "移除 {name}",
+      "extra.earlier": "上移",
+      "extra.later": "下移",
+      "extra.reorder": "拖动调整顺序",
+      "extra.sort": "按名称排序",
+      "extra.needTwo": "再添加一张图片才能拼接。",
+      "extra.tiles": "小图",
+      "extra.edited": "你编辑的图片准备好了。",
+      "extra.batchSummary": "{converted} 张已就绪，跳过 {skipped} 张。",
+      "extra.previewFailed": "无法显示预览。请检查图片和设置。",
+      "extra.scaled": "拼接后的图片已缩小，以符合尺寸上限。",
+      "extra.jpegClear": "透明补白请选择“自动”、PNG 或 WebP。",
+      "option.outputFormat.auto": "尽量保持原格式。",
+      "option.outputFormat.image/jpeg": "保存为白色背景的 JPEG。",
+      "option.outputFormat.image/png": "保留透明区域，无损保存。",
+      "option.outputFormat.image/webp": "保留透明区域，可调质量。",
+      "option.markPosition.top-left": "把文字放在左上角。",
+      "option.markPosition.top": "把文字放在上边缘的正中。",
+      "option.markPosition.top-right": "把文字放在右上角。",
+      "option.markPosition.left": "把文字放在左边缘的正中。",
+      "option.markPosition.centre": "把文字放在图片正中。",
+      "option.markPosition.right": "把文字放在右边缘的正中。",
+      "option.markPosition.bottom-left": "把文字放在左下角。",
+      "option.markPosition.bottom": "把文字放在下边缘的正中。",
+      "option.markPosition.bottom-right": "把文字放在右下角。",
+      "option.markPosition.tiled": "在整张图片上重复排列文字。",
+      "option.markAngle.0": "重复的文字保持水平。",
+      "option.markAngle.-30": "重复的文字稍微倾斜。",
+      "option.markAngle.-45": "重复的文字倾斜得更多。",
+      "option.markSpacing.sparse": "水印之间留出更多空间。",
+      "option.markSpacing.normal": "水印之间留出适中的间距。",
+      "option.markSpacing.dense": "水印排得更紧密。",
+      "option.padMode.ratio": "加留白，补成所选形状。",
+      "option.padMode.border": "每条边加上相同的粗细。",
+      "option.padRatio.1:1": "让宽和高相等。",
+      "option.padRatio.4:5": "做成稍高一点的竖图。",
+      "option.padRatio.3:4": "经典的竖版比例。",
+      "option.padRatio.2:3": "竖版照片比例。",
+      "option.padRatio.9:16": "竖屏手机的比例。",
+      "option.padRatio.16:9": "宽屏比例。",
+      "option.padRatio.4:3": "经典的横版比例。",
+      "option.padRatio.3:2": "横版照片比例。",
+      "option.padRatio.custom": "输入你自己的宽高比。",
+      "option.padFill.colour": "用一种颜色填充新增的空间。",
+      "option.padFill.transparent": "新增的空间保持透明。",
+      "option.stitchDirection.vertical": "从上到下依次排列图片。",
+      "option.stitchDirection.horizontal": "从左到右依次排列图片。",
+      "option.stitchFit.smallest": "统一为最窄的宽度或最矮的高度。",
+      "option.stitchFit.largest": "统一为最宽的宽度或最高的高度。",
+      "option.stitchFit.none": "每张图片保持原尺寸并居中。",
+      "option.grid.1x2": "切成一行，共两张。",
+      "option.grid.2x1": "切成两行，每行一张。",
+      "option.grid.1x3": "切成一行，共三张。",
+      "option.grid.3x1": "切成三行，每行一张。",
+      "option.grid.2x2": "切成两行，共四张。",
+      "option.grid.3x3": "切成三行，共九张。",
+      "option.grid.custom": "输入你自己的行数和列数。"
     },
     "sampleLabels": {},
     "featureLabels": {},
@@ -771,192 +771,192 @@
       ]
     },
     "add-watermark-to-image": {
-      "title": "⟦todo⟧ Add a watermark to an image",
-      "h1": "⟦todo⟧ Add a watermark.",
-      "tagline": "⟦todo⟧ Put your text on a picture.",
-      "description": "⟦todo⟧ Add a text watermark to an image. Pick a corner or repeat the mark across the picture, then check the preview and download.",
-      "answer": "⟦todo⟧ Put a name, date or note on a picture with a text watermark. Pick the size, colour and position, or repeat the mark across the picture. Preview the text before saving each picture or a ZIP. A visible watermark marks a copy that someone can still edit or share.",
+      "title": "图片加水印",
+      "h1": "给图片加水印。",
+      "tagline": "把你的文字放到图片上。",
+      "description": "给图片加文字水印。可放在角落，也可平铺整张图片，检查预览后下载。",
+      "answer": "用文字水印在图片上写上名字、日期或备注。可选择大小、颜色和位置，也可让水印平铺整张图片。保存单张图片或 ZIP 前，先预览文字效果。可见水印会标记副本，但别人仍然可以编辑或分享它。",
       "steps": [
-        "⟦todo⟧ Choose the images to mark.",
-        "⟦todo⟧ Enter your text and check its placement in the preview.",
-        "⟦todo⟧ Apply the watermark and download the images."
+        "选择要加水印的图片。",
+        "输入文字，在预览中检查位置。",
+        "加水印并下载图片。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Can I use Chinese or Japanese text?",
-          "a": "⟦todo⟧ Watermarks use your device’s fonts. Some devices lack Chinese or Japanese fonts, so check the preview."
+          "q": "水印可以用中文或日文吗？",
+          "a": "水印使用你设备上的字体。有些设备缺少中文或日文字体，请检查预览。"
         },
         {
-          "q": "⟦todo⟧ Does a watermark protect the copy?",
-          "a": "⟦todo⟧ A visible watermark marks the copy. Someone can still edit or share it."
+          "q": "水印能保护副本吗？",
+          "a": "可见水印会标记这份副本。别人仍然可以编辑或分享它。"
         },
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "能一次处理多张图片吗？",
+          "a": "每张图片都使用相同的设置。结果可分别下载，也可打包成 ZIP 下载。"
         }
       ]
     },
     "watermark-id-copy": {
-      "title": "⟦todo⟧ Watermark an ID copy",
-      "h1": "⟦todo⟧ Watermark an ID copy.",
-      "tagline": "⟦todo⟧ Mark your copy with its purpose.",
-      "description": "⟦todo⟧ Add your own note across an ID copy. Check that the document stays readable before you download it.",
-      "answer": "⟦todo⟧ Put a note on an ID copy to show who it is for or why it was made. The tool starts with a light, angled mark across the picture. You supply the text and can check the document’s readability in the preview before you download the marked copy.",
+      "title": "身份证复印件加水印",
+      "h1": "给证件复印件加水印。",
+      "tagline": "在复印件上注明用途。",
+      "description": "在身份证等证件复印件上铺满你自己的备注。下载前确认证件内容仍然清晰可读。",
+      "answer": "在证件复印件上加一段备注，注明给谁用或为什么复印。工具默认使用一组横跨整张图片的浅色斜向水印。文字由你填写；下载带水印的副本前，可在预览中检查证件是否清晰可读。",
       "steps": [
-        "⟦todo⟧ Choose a picture of your ID copy.",
-        "⟦todo⟧ Enter its purpose and check that the copy stays readable.",
-        "⟦todo⟧ Apply the watermark and download the marked copy."
+        "选择证件复印件的图片。",
+        "输入用途，确认复印件仍然清晰可读。",
+        "加水印并下载带水印的副本。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Does a watermark protect the copy?",
-          "a": "⟦todo⟧ A visible watermark marks the copy. Someone can still edit or share it."
+          "q": "水印能保护副本吗？",
+          "a": "可见水印会标记这份副本。别人仍然可以编辑或分享它。"
         },
         {
-          "q": "⟦todo⟧ Can I use Chinese or Japanese text?",
-          "a": "⟦todo⟧ Watermarks use your device’s fonts. Some devices lack Chinese or Japanese fonts, so check the preview."
+          "q": "水印可以用中文或日文吗？",
+          "a": "水印使用你设备上的字体。有些设备缺少中文或日文字体，请检查预览。"
         },
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ What could the note say?",
-          "a": "⟦todo⟧ Use the name of the recipient, the date or what the copy is for. Leave personal numbers out of the note."
+          "q": "备注可以写什么？",
+          "a": "可以写接收方名称、日期或复印件的用途。不要把个人号码写进备注。"
         }
       ]
     },
     "black-and-white-image": {
-      "title": "⟦todo⟧ Make an image black and white",
-      "h1": "⟦todo⟧ Make images black and white.",
-      "tagline": "⟦todo⟧ Turn colours into shades of grey.",
-      "description": "⟦todo⟧ Make a photo or screenshot black and white. Check the grey tones in the preview and save as JPG, PNG or WebP.",
-      "answer": "⟦todo⟧ Black and white converts the colours in a picture to shades of grey. The picture keeps its dimensions, and PNG and WebP can keep clear areas. Use it on a single picture or on a batch, then download each image or collect them in a ZIP.",
+      "title": "图片转黑白",
+      "h1": "把图片转成黑白。",
+      "tagline": "把彩色变成深浅不同的灰色。",
+      "description": "把照片或截图转成黑白。在预览中检查灰度效果，保存为 JPG、PNG 或 WebP。",
+      "answer": "图片转黑白把图片中的颜色转成深浅不同的灰色。图片尺寸保持不变，PNG 和 WebP 可以保留透明区域。可处理单张图片或一批图片，然后逐张下载，或打包成一个 ZIP。",
       "steps": [
-        "⟦todo⟧ Choose the pictures to turn black and white.",
-        "⟦todo⟧ Check the preview and choose an output format.",
-        "⟦todo⟧ Make the grey copies and download them."
+        "选择要转成黑白的图片。",
+        "检查预览并选择输出格式。",
+        "生成黑白副本并下载。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "能一次处理多张图片吗？",
+          "a": "每张图片都使用相同的设置。结果可分别下载，也可打包成 ZIP 下载。"
         },
         {
-          "q": "⟦todo⟧ Will clear areas stay clear?",
-          "a": "⟦todo⟧ PNG and WebP keep clear areas. JPEG fills them with white."
+          "q": "透明区域会保持透明吗？",
+          "a": "PNG 和 WebP 会保留透明区域。JPEG 会用白色填充。"
         }
       ]
     },
     "pad-image-to-square": {
-      "title": "⟦todo⟧ Pad an image to a square",
-      "h1": "⟦todo⟧ Fit images to a square.",
-      "tagline": "⟦todo⟧ Keep the whole picture inside a square.",
-      "description": "⟦todo⟧ Make an image square by adding space around it. Choose a colour or clear padding and preview the whole picture.",
-      "answer": "⟦todo⟧ Make an image square by adding space to its shorter side. The picture is centred and keeps its original size and pixels before encoding. You can pick another ratio or enter your own. Fill the extra space with any colour or leave it clear for use on another background.",
+      "title": "图片补白成正方形",
+      "h1": "把图片补成正方形。",
+      "tagline": "整张图片完整放进正方形里。",
+      "description": "在图片周围补上留白，把它变成正方形。可选颜色或透明补白，并预览完整画面。",
+      "answer": "在图片较短的一边补上留白，把它变成正方形。图片居中放置，编码前保持原有尺寸和像素。也可以选择其他比例，或输入你自己的比例。新增的空间可以填充任意颜色，也可以保持透明，方便放到其他背景上。",
       "steps": [
-        "⟦todo⟧ Choose the images to fit.",
-        "⟦todo⟧ Pick a shape and choose what fills the extra space.",
-        "⟦todo⟧ Apply the padding and download."
+        "选择要补白的图片。",
+        "选择形状，再选择新增空间的填充方式。",
+        "补白并下载。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "能一次处理多张图片吗？",
+          "a": "每张图片都使用相同的设置。结果可分别下载，也可打包成 ZIP 下载。"
         },
         {
-          "q": "⟦todo⟧ Can the added space be transparent?",
-          "a": "⟦todo⟧ Choose Clear with PNG, WebP or Auto. Auto uses PNG for a JPEG source when the padding is clear."
+          "q": "补上的空间可以是透明的吗？",
+          "a": "选择“透明”，并搭配 PNG、WebP 或“自动”。补白透明时，“自动”会把 JPEG 原图保存为 PNG。"
         }
       ]
     },
     "add-border-to-image": {
-      "title": "⟦todo⟧ Add a border to an image",
-      "h1": "⟦todo⟧ Add an image border.",
-      "tagline": "⟦todo⟧ Put the same border on every side.",
-      "description": "⟦todo⟧ Add an even border around a photo or screenshot. Choose its thickness and colour, then preview and download.",
-      "answer": "⟦todo⟧ Add an even border outside every edge of a picture. The thickness is a percentage of the shorter side. The picture inside the border keeps its original dimensions. Set the colour and preview the result, then download one picture or a ZIP of the batch.",
+      "title": "图片加边框",
+      "h1": "给图片加边框。",
+      "tagline": "四条边加上同样的边框。",
+      "description": "给照片或截图四周加上等宽边框。选择粗细和颜色，预览后下载。",
+      "answer": "在图片每条边的外侧加上等宽边框。边框粗细按较短边的百分比计算。边框内的图片保持原有尺寸。设置颜色并预览效果，然后下载单张图片，或把整批图片打包成 ZIP 下载。",
       "steps": [
-        "⟦todo⟧ Choose the images to frame.",
-        "⟦todo⟧ Set the border thickness and fill.",
-        "⟦todo⟧ Preview and download the framed images."
+        "选择要加边框的图片。",
+        "设置边框粗细和填充。",
+        "预览并下载加了边框的图片。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "能一次处理多张图片吗？",
+          "a": "每张图片都使用相同的设置。结果可分别下载，也可打包成 ZIP 下载。"
         },
         {
-          "q": "⟦todo⟧ Does the border cover the picture?",
-          "a": "⟦todo⟧ The border adds space outside your picture. Each side gets the same thickness."
+          "q": "边框会盖住图片吗？",
+          "a": "边框是加在图片外侧的新空间。每条边的粗细相同。"
         }
       ]
     },
     "combine-images-vertically": {
-      "title": "⟦todo⟧ Combine images vertically",
-      "h1": "⟦todo⟧ Combine images vertically.",
-      "tagline": "⟦todo⟧ Stack your pictures into one long image.",
-      "description": "⟦todo⟧ Stack photos or screenshots into one long picture. Reorder them, set a gap and choose how to fit their widths.",
-      "answer": "⟦todo⟧ Combine two or more images in the order you set. Stack them vertically for a long screenshot, or lay them side by side. You can match their widths or heights, or keep each image at its own size. Add a gap to give each picture room.",
+      "title": "长图拼接",
+      "h1": "把图片拼成长图。",
+      "tagline": "把多张图片上下拼成一张长图。",
+      "description": "把照片或截图上下拼成一张长图。可调整顺序、设置间隔，并选择宽度的统一方式。",
+      "answer": "按你设定的顺序拼接两张或更多图片。可以上下拼成长截图，也可以左右并排。可以统一宽度或高度，也可以让每张图片保持原尺寸。加上间隔，给每张图片留出空间。",
       "steps": [
-        "⟦todo⟧ Choose the pictures to combine.",
-        "⟦todo⟧ Put them in order and set the fit and spacing.",
-        "⟦todo⟧ Combine and download one image."
+        "选择要拼接的图片。",
+        "排好顺序，设置图片尺寸和间隔。",
+        "拼接并下载一张图片。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ Can I keep each picture at its own size?",
-          "a": "⟦todo⟧ Choose Original sizes to centre each picture on the background. A combined picture beyond the size limit is scaled down."
+          "q": "能让每张图片保持原尺寸吗？",
+          "a": "选择“保持原尺寸”，每张图片会在背景上居中。拼接后超出尺寸上限的图片会被缩小。"
         },
         {
-          "q": "⟦todo⟧ Can I join screenshots side by side?",
-          "a": "⟦todo⟧ Choose Side by side. The fit options then match heights instead of widths."
+          "q": "能把截图左右拼接吗？",
+          "a": "选择“左右拼接”。这时尺寸选项统一的是高度，而不是宽度。"
         }
       ]
     },
     "split-image-grid": {
-      "title": "⟦todo⟧ Split an image into a grid",
-      "h1": "⟦todo⟧ Split an image into tiles.",
-      "tagline": "⟦todo⟧ Get numbered tiles and one ZIP.",
-      "description": "⟦todo⟧ Cut an image into a grid of numbered tiles. Choose rows and columns or make square tiles, then download a ZIP.",
-      "answer": "⟦todo⟧ Split one picture into a grid and get numbered files in reading order. Download the tiles individually or together in a ZIP. Square tiles crop the picture around its centre before splitting. For a social grid, start with the last tile and post the rest in reverse order.",
+      "title": "九宫格切图",
+      "h1": "把图片切成小图。",
+      "tagline": "得到带编号的小图和一个 ZIP。",
+      "description": "把图片按网格切成带编号的小图。可选行数和列数，或切成正方形，然后下载 ZIP。",
+      "answer": "把一张图片按网格分割，得到按阅读顺序编号的文件。小图可以逐张下载，也可以打包成一个 ZIP 下载。选择正方形小图时，会先以中心为准裁剪图片，再进行分割。要在社交主页上拼出宫格，先发最后一张，再按倒序发布其余小图。",
       "steps": [
-        "⟦todo⟧ Choose the picture to split.",
-        "⟦todo⟧ Pick the grid or enter rows and columns.",
-        "⟦todo⟧ Split the picture and download the ZIP."
+        "选择要分割的图片。",
+        "选择网格，或输入行数和列数。",
+        "分割图片并下载 ZIP。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEG 文件会怎样？",
+          "a": "输出 JPEG 时会重新编码。选择 PNG 可保存编辑后的像素，不再经过一轮 JPEG 压缩。"
         },
         {
-          "q": "⟦todo⟧ Which tile should I post first?",
-          "a": "⟦todo⟧ Social grids show the newest post first. Post the last numbered tile first and work backwards."
+          "q": "应该先发哪一张？",
+          "a": "社交主页的宫格会把最新发布的内容排在最前面。先发编号最大的小图，再依次往前发。"
         },
         {
-          "q": "⟦todo⟧ Where do uneven pixels go?",
-          "a": "⟦todo⟧ Any extra pixels go to the first rows and columns. Choose Square tiles for equal squares cut from the centre."
+          "q": "无法均分的像素会放在哪里？",
+          "a": "多出的像素会分给最前面的行和列。选择“切成正方形”，可从中心切出大小相同的正方形。"
         }
       ]
     }

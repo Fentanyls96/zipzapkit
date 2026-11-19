@@ -108,69 +108,69 @@
       "svgWidth": "PNGの幅",
       "svgHeight": "PNGの高さ",
       "remove-details": "写真の情報を削除",
-      "watermark": "⟦todo⟧ Add watermark",
-      "grayscale": "⟦todo⟧ Black and white",
-      "pad": "⟦todo⟧ Fit to shape",
-      "stitch": "⟦todo⟧ Combine images",
-      "split": "⟦todo⟧ Split image",
-      "outputFormat": "⟦todo⟧ Output format",
-      "outputQuality": "⟦todo⟧ Quality",
-      "auto": "⟦todo⟧ Auto",
-      "markText": "⟦todo⟧ Watermark text",
-      "markPosition": "⟦todo⟧ Position",
-      "markSize": "⟦todo⟧ Size (%)",
-      "markOpacity": "⟦todo⟧ Opacity",
-      "markColor": "⟦todo⟧ Text colour",
-      "markOutline": "⟦todo⟧ Outline text",
-      "markAngle": "⟦todo⟧ Angle",
-      "markSpacing": "⟦todo⟧ Spacing",
-      "top-left": "⟦todo⟧ Top left",
-      "top": "⟦todo⟧ Top",
-      "top-right": "⟦todo⟧ Top right",
-      "left": "⟦todo⟧ Left",
-      "centre": "⟦todo⟧ Centre",
-      "right": "⟦todo⟧ Right",
-      "bottom-left": "⟦todo⟧ Bottom left",
-      "bottom": "⟦todo⟧ Bottom",
-      "bottom-right": "⟦todo⟧ Bottom right",
-      "tiled": "⟦todo⟧ Tiled",
-      "-30": "⟦todo⟧ 30° left",
-      "-45": "⟦todo⟧ 45° left",
-      "sparse": "⟦todo⟧ Sparse",
-      "normal": "⟦todo⟧ Normal",
-      "dense": "⟦todo⟧ Dense",
-      "padMode": "⟦todo⟧ Padding",
-      "padRatio": "⟦todo⟧ Shape",
-      "padFill": "⟦todo⟧ Fill",
-      "padColor": "⟦todo⟧ Fill colour",
-      "borderSize": "⟦todo⟧ Thickness (%)",
-      "ratio": "⟦todo⟧ Fit to shape",
-      "border": "⟦todo⟧ Even border",
-      "colour": "⟦todo⟧ Solid colour",
-      "transparent": "⟦todo⟧ Clear",
-      "4:5": "⟦todo⟧ 4:5",
-      "3:4": "⟦todo⟧ 3:4",
-      "2:3": "⟦todo⟧ 2:3",
-      "9:16": "⟦todo⟧ 9:16",
-      "3:2": "⟦todo⟧ 3:2",
-      "stitchDirection": "⟦todo⟧ Direction",
-      "stitchFit": "⟦todo⟧ Image fit",
-      "gap": "⟦todo⟧ Gap (px)",
-      "vertical": "⟦todo⟧ Vertical",
-      "horizontal": "⟦todo⟧ Side by side",
-      "smallest": "⟦todo⟧ Match smallest",
-      "largest": "⟦todo⟧ Match largest",
-      "none": "⟦todo⟧ Original sizes",
-      "grid": "⟦todo⟧ Grid",
-      "gridRows": "⟦todo⟧ Rows",
-      "gridCols": "⟦todo⟧ Columns",
-      "squareTiles": "⟦todo⟧ Make square tiles",
-      "1x2": "⟦todo⟧ 1 × 2",
-      "2x1": "⟦todo⟧ 2 × 1",
-      "1x3": "⟦todo⟧ 1 × 3",
-      "3x1": "⟦todo⟧ 3 × 1",
-      "2x2": "⟦todo⟧ 2 × 2",
-      "3x3": "⟦todo⟧ 3 × 3"
+      "watermark": "透かしを追加",
+      "grayscale": "白黒に変換",
+      "pad": "余白で形を整える",
+      "stitch": "画像を結合",
+      "split": "画像を分割",
+      "outputFormat": "出力形式",
+      "outputQuality": "画質",
+      "auto": "自動",
+      "markText": "透かしの文字",
+      "markPosition": "位置",
+      "markSize": "サイズ（%）",
+      "markOpacity": "不透明度",
+      "markColor": "文字の色",
+      "markOutline": "文字を縁取る",
+      "markAngle": "角度",
+      "markSpacing": "間隔",
+      "top-left": "左上",
+      "top": "上",
+      "top-right": "右上",
+      "left": "左",
+      "centre": "中央",
+      "right": "右",
+      "bottom-left": "左下",
+      "bottom": "下",
+      "bottom-right": "右下",
+      "tiled": "敷き詰め",
+      "-30": "左に30°",
+      "-45": "左に45°",
+      "sparse": "広め",
+      "normal": "標準",
+      "dense": "狭め",
+      "padMode": "余白",
+      "padRatio": "形",
+      "padFill": "余白の塗り",
+      "padColor": "塗りの色",
+      "borderSize": "太さ（%）",
+      "ratio": "形に合わせる",
+      "border": "均等な枠",
+      "colour": "単色",
+      "transparent": "透明",
+      "4:5": "4:5",
+      "3:4": "3:4",
+      "2:3": "2:3",
+      "9:16": "9:16",
+      "3:2": "3:2",
+      "stitchDirection": "並べる向き",
+      "stitchFit": "サイズの合わせ方",
+      "gap": "画像の間隔（px）",
+      "vertical": "縦に並べる",
+      "horizontal": "横に並べる",
+      "smallest": "最小に合わせる",
+      "largest": "最大に合わせる",
+      "none": "元のサイズのまま",
+      "grid": "分割数",
+      "gridRows": "行数",
+      "gridCols": "列数",
+      "squareTiles": "正方形に分割",
+      "1x2": "1 × 2",
+      "2x1": "2 × 1",
+      "1x3": "1 × 3",
+      "3x1": "3 × 1",
+      "2x2": "2 × 2",
+      "3x3": "3 × 3"
     },
     "ui": {
       "outcomeReady.convert": "{format}形式で**{n}枚の画像**ができます。",
@@ -307,95 +307,95 @@
       "photoUnknown": "記録なし",
       "photoOrientation": "表示の向きは保持されます。その他のExif情報はすべて削除されます。",
       "retry": "もう一度試す",
-      "action.watermark": "⟦todo⟧ Add watermark",
-      "actionHint.watermark": "⟦todo⟧ Put text on your pictures",
-      "action.grayscale": "⟦todo⟧ Black and white",
-      "actionHint.grayscale": "⟦todo⟧ Turn colours into shades of grey",
-      "action.pad": "⟦todo⟧ Fit to shape",
-      "actionHint.pad": "⟦todo⟧ Add space to fit a shape",
-      "action.border": "⟦todo⟧ Add border",
-      "actionHint.border": "⟦todo⟧ Frame the whole picture",
-      "action.stitch": "⟦todo⟧ Combine images",
-      "actionHint.stitch": "⟦todo⟧ Join pictures into one",
-      "action.split": "⟦todo⟧ Split image",
-      "actionHint.split": "⟦todo⟧ Cut a picture into numbered tiles",
-      "buttonPlain.watermark": "⟦todo⟧ Apply watermark",
-      "outcomePlain.watermark": "⟦todo⟧ Get a marked copy of each picture.",
-      "buttonPlain.grayscale": "⟦todo⟧ Make grey copies",
-      "outcomePlain.grayscale": "⟦todo⟧ Get a grey copy of each picture.",
-      "buttonPlain.pad": "⟦todo⟧ Apply padding",
-      "outcomePlain.pad": "⟦todo⟧ Get copies with space to fit the shape.",
-      "buttonPlain.border": "⟦todo⟧ Apply border",
-      "outcomePlain.border": "⟦todo⟧ Get a framed copy of each picture.",
-      "buttonPlain.stitch": "⟦todo⟧ Combine images",
-      "outcomePlain.stitch": "⟦todo⟧ Get one picture in the order shown.",
-      "buttonPlain.split": "⟦todo⟧ Split image",
-      "outcomePlain.split": "⟦todo⟧ Get numbered tiles and one ZIP.",
-      "extra.lock": "⟦todo⟧ No upload. No account.",
-      "extra.placeholder": "⟦todo⟧ For verification only",
-      "extra.hex": "⟦todo⟧ Hex colour",
-      "extra.background": "⟦todo⟧ Background colour",
-      "extra.gridCustom": "⟦todo⟧ Custom grid",
-      "extra.downloadZip": "⟦todo⟧ Download ZIP",
-      "extra.add": "⟦todo⟧ Add files",
-      "extra.removeSymbol": "⟦todo⟧ ×",
-      "extra.remove": "⟦todo⟧ Remove {name}",
-      "extra.earlier": "⟦todo⟧ Move up",
-      "extra.later": "⟦todo⟧ Move down",
-      "extra.reorder": "⟦todo⟧ Drag to reorder",
-      "extra.sort": "⟦todo⟧ Sort by name",
-      "extra.needTwo": "⟦todo⟧ Add another image to combine.",
-      "extra.tiles": "⟦todo⟧ Tiles",
-      "extra.edited": "⟦todo⟧ Your edited images are ready.",
-      "extra.batchSummary": "⟦todo⟧ {converted} ready, {skipped} skipped.",
-      "extra.previewFailed": "⟦todo⟧ Couldn’t show the preview. Check the image and settings.",
-      "extra.scaled": "⟦todo⟧ The combined image was scaled down to fit.",
-      "extra.jpegClear": "⟦todo⟧ Choose Auto, PNG or WebP for clear padding.",
-      "option.outputFormat.auto": "⟦todo⟧ Keep the source format when possible.",
-      "option.outputFormat.image/jpeg": "⟦todo⟧ Save JPEG with a white background.",
-      "option.outputFormat.image/png": "⟦todo⟧ Keep clear areas and save without quality loss.",
-      "option.outputFormat.image/webp": "⟦todo⟧ Keep clear areas and set the quality.",
-      "option.markPosition.top-left": "⟦todo⟧ Place the text in the upper left corner.",
-      "option.markPosition.top": "⟦todo⟧ Centre the text along the top.",
-      "option.markPosition.top-right": "⟦todo⟧ Place the text in the upper right corner.",
-      "option.markPosition.left": "⟦todo⟧ Centre the text along the left edge.",
-      "option.markPosition.centre": "⟦todo⟧ Put the text in the middle.",
-      "option.markPosition.right": "⟦todo⟧ Centre the text along the right edge.",
-      "option.markPosition.bottom-left": "⟦todo⟧ Place the text in the lower left corner.",
-      "option.markPosition.bottom": "⟦todo⟧ Centre the text along the bottom.",
-      "option.markPosition.bottom-right": "⟦todo⟧ Place the text in the lower right corner.",
-      "option.markPosition.tiled": "⟦todo⟧ Repeat the text across the picture.",
-      "option.markAngle.0": "⟦todo⟧ Keep the repeated text level.",
-      "option.markAngle.-30": "⟦todo⟧ Tilt the repeated text slightly.",
-      "option.markAngle.-45": "⟦todo⟧ Tilt the repeated text further.",
-      "option.markSpacing.sparse": "⟦todo⟧ Leave more space between marks.",
-      "option.markSpacing.normal": "⟦todo⟧ Leave a moderate gap between marks.",
-      "option.markSpacing.dense": "⟦todo⟧ Put the marks closer together.",
-      "option.padMode.ratio": "⟦todo⟧ Add space to reach the chosen shape.",
-      "option.padMode.border": "⟦todo⟧ Add the same thickness to each edge.",
-      "option.padRatio.1:1": "⟦todo⟧ Make the width and height equal.",
-      "option.padRatio.4:5": "⟦todo⟧ Make a slightly tall picture.",
-      "option.padRatio.3:4": "⟦todo⟧ Use a classic portrait shape.",
-      "option.padRatio.2:3": "⟦todo⟧ Use a tall photo shape.",
-      "option.padRatio.9:16": "⟦todo⟧ Use a tall phone screen shape.",
-      "option.padRatio.16:9": "⟦todo⟧ Use a widescreen shape.",
-      "option.padRatio.4:3": "⟦todo⟧ Use a classic landscape shape.",
-      "option.padRatio.3:2": "⟦todo⟧ Use a wide photo shape.",
-      "option.padRatio.custom": "⟦todo⟧ Enter your own width and height ratio.",
-      "option.padFill.colour": "⟦todo⟧ Fill the new space with a colour.",
-      "option.padFill.transparent": "⟦todo⟧ Leave the new space clear.",
-      "option.stitchDirection.vertical": "⟦todo⟧ Stack the pictures from top to bottom.",
-      "option.stitchDirection.horizontal": "⟦todo⟧ Lay the pictures from left to right.",
-      "option.stitchFit.smallest": "⟦todo⟧ Match the narrowest width or shortest height.",
-      "option.stitchFit.largest": "⟦todo⟧ Match the widest width or tallest height.",
-      "option.stitchFit.none": "⟦todo⟧ Centre each picture at its own size.",
-      "option.grid.1x2": "⟦todo⟧ Cut one row of two tiles.",
-      "option.grid.2x1": "⟦todo⟧ Cut two rows of one tile.",
-      "option.grid.1x3": "⟦todo⟧ Cut one row of three tiles.",
-      "option.grid.3x1": "⟦todo⟧ Cut three rows of one tile.",
-      "option.grid.2x2": "⟦todo⟧ Cut four tiles in two rows.",
-      "option.grid.3x3": "⟦todo⟧ Cut nine tiles in three rows.",
-      "option.grid.custom": "⟦todo⟧ Enter your own row and column counts."
+      "action.watermark": "透かしを追加",
+      "actionHint.watermark": "画像に文字を入れる",
+      "action.grayscale": "白黒に変換",
+      "actionHint.grayscale": "色を灰色の濃淡に",
+      "action.pad": "余白で形を整える",
+      "actionHint.pad": "余白を足して形に合わせる",
+      "action.border": "枠を追加",
+      "actionHint.border": "画像全体を枠で囲む",
+      "action.stitch": "画像を結合",
+      "actionHint.stitch": "複数の画像をひとつに",
+      "action.split": "画像を分割",
+      "actionHint.split": "番号付きの画像に切り分ける",
+      "buttonPlain.watermark": "透かしを入れる",
+      "outcomePlain.watermark": "画像ごとに透かし入りのコピーができます。",
+      "buttonPlain.grayscale": "白黒にする",
+      "outcomePlain.grayscale": "画像ごとに白黒のコピーができます。",
+      "buttonPlain.pad": "余白を追加",
+      "outcomePlain.pad": "形に合わせて余白を足したコピーができます。",
+      "buttonPlain.border": "枠を追加",
+      "outcomePlain.border": "画像ごとに枠付きのコピーができます。",
+      "buttonPlain.stitch": "画像を結合",
+      "outcomePlain.stitch": "表示された順に並んだ画像がひとつできます。",
+      "buttonPlain.split": "画像を分割",
+      "outcomePlain.split": "番号付きの分割画像と、まとめたZIPができます。",
+      "extra.lock": "アップロードなし。登録不要。",
+      "extra.placeholder": "確認専用",
+      "extra.hex": "カラーコード",
+      "extra.background": "背景色",
+      "extra.gridCustom": "分割数を指定",
+      "extra.downloadZip": "ZIPをダウンロード",
+      "extra.add": "ファイルを追加",
+      "extra.removeSymbol": "×",
+      "extra.remove": "{name}を取り除く",
+      "extra.earlier": "上へ移動",
+      "extra.later": "下へ移動",
+      "extra.reorder": "ドラッグで並べ替え",
+      "extra.sort": "名前順に並べる",
+      "extra.needTwo": "結合するには、画像をもうひとつ追加してください。",
+      "extra.tiles": "分割した画像",
+      "extra.edited": "編集した画像の準備ができました。",
+      "extra.batchSummary": "{converted}件が完了、{skipped}件を除外しました。",
+      "extra.previewFailed": "プレビューを表示できませんでした。画像と設定を確認してください。",
+      "extra.scaled": "結合した画像は、サイズの上限に収まるよう縮小しました。",
+      "extra.jpegClear": "余白を透明にするには、「自動」、PNG、WebPのいずれかを選んでください。",
+      "option.outputFormat.auto": "できる限り元の形式で保存します。",
+      "option.outputFormat.image/jpeg": "背景を白にしてJPEGで保存します。",
+      "option.outputFormat.image/png": "透明な部分を保ち、画質を落とさずに保存します。",
+      "option.outputFormat.image/webp": "透明な部分を保ち、画質を設定できます。",
+      "option.markPosition.top-left": "文字を左上の隅に配置します。",
+      "option.markPosition.top": "文字を上端の中央に配置します。",
+      "option.markPosition.top-right": "文字を右上の隅に配置します。",
+      "option.markPosition.left": "文字を左端の中央に配置します。",
+      "option.markPosition.centre": "文字を真ん中に配置します。",
+      "option.markPosition.right": "文字を右端の中央に配置します。",
+      "option.markPosition.bottom-left": "文字を左下の隅に配置します。",
+      "option.markPosition.bottom": "文字を下端の中央に配置します。",
+      "option.markPosition.bottom-right": "文字を右下の隅に配置します。",
+      "option.markPosition.tiled": "画像全体に文字を繰り返します。",
+      "option.markAngle.0": "繰り返す文字を水平のままにします。",
+      "option.markAngle.-30": "繰り返す文字を少し傾けます。",
+      "option.markAngle.-45": "繰り返す文字をさらに傾けます。",
+      "option.markSpacing.sparse": "透かしどうしの間隔を広くします。",
+      "option.markSpacing.normal": "透かしどうしに、ほどよい間隔を空けます。",
+      "option.markSpacing.dense": "透かしどうしの間隔を狭くします。",
+      "option.padMode.ratio": "選んだ形になるよう余白を追加します。",
+      "option.padMode.border": "各辺に同じ太さの余白を追加します。",
+      "option.padRatio.1:1": "幅と高さを同じにします。",
+      "option.padRatio.4:5": "少し縦長の画像にします。",
+      "option.padRatio.3:4": "定番の縦長の形にします。",
+      "option.padRatio.2:3": "縦長の写真の形にします。",
+      "option.padRatio.9:16": "縦長のスマートフォン画面の形にします。",
+      "option.padRatio.16:9": "ワイド画面の形にします。",
+      "option.padRatio.4:3": "定番の横長の形にします。",
+      "option.padRatio.3:2": "横長の写真の形にします。",
+      "option.padRatio.custom": "幅と高さの比率を入力します。",
+      "option.padFill.colour": "追加した余白を色で塗りつぶします。",
+      "option.padFill.transparent": "追加した余白を透明のままにします。",
+      "option.stitchDirection.vertical": "画像を上から下へ並べます。",
+      "option.stitchDirection.horizontal": "画像を左から右へ並べます。",
+      "option.stitchFit.smallest": "いちばん狭い幅か、いちばん低い高さにそろえます。",
+      "option.stitchFit.largest": "いちばん広い幅か、いちばん高い高さにそろえます。",
+      "option.stitchFit.none": "各画像を元のサイズのまま中央に配置します。",
+      "option.grid.1x2": "横に二分割します。",
+      "option.grid.2x1": "縦に二分割します。",
+      "option.grid.1x3": "横に三分割します。",
+      "option.grid.3x1": "縦に三分割します。",
+      "option.grid.2x2": "縦横二つずつ、四枚に分割します。",
+      "option.grid.3x3": "縦横三つずつ、九枚に分割します。",
+      "option.grid.custom": "行数と列数を入力します。"
     },
     "sampleLabels": {},
     "featureLabels": {},
@@ -771,192 +771,192 @@
       ]
     },
     "add-watermark-to-image": {
-      "title": "⟦todo⟧ Add a watermark to an image",
-      "h1": "⟦todo⟧ Add a watermark.",
-      "tagline": "⟦todo⟧ Put your text on a picture.",
-      "description": "⟦todo⟧ Add a text watermark to an image. Pick a corner or repeat the mark across the picture, then check the preview and download.",
-      "answer": "⟦todo⟧ Put a name, date or note on a picture with a text watermark. Pick the size, colour and position, or repeat the mark across the picture. Preview the text before saving each picture or a ZIP. A visible watermark marks a copy that someone can still edit or share.",
+      "title": "画像に透かしを入れる",
+      "h1": "画像に透かしを入れる。",
+      "tagline": "好きな文字を画像に。",
+      "description": "画像に文字の透かしを追加。隅に配置するか全体に繰り返し、プレビューで確認してダウンロードできます。",
+      "answer": "文字の透かしで、画像に名前、日付、メモを入れられます。サイズ、色、位置を選ぶか、画像全体に繰り返して配置します。画像ごと、またはZIPで保存する前に、プレビューで文字を確認できます。見える透かしはコピーに目印を付けるものですが、他の人がそのコピーを編集したり共有したりすることはできます。",
       "steps": [
-        "⟦todo⟧ Choose the images to mark.",
-        "⟦todo⟧ Enter your text and check its placement in the preview.",
-        "⟦todo⟧ Apply the watermark and download the images."
+        "透かしを入れる画像を選びます。",
+        "文字を入力し、プレビューで配置を確認します。",
+        "透かしを入れて、画像をダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Can I use Chinese or Japanese text?",
-          "a": "⟦todo⟧ Watermarks use your device’s fonts. Some devices lack Chinese or Japanese fonts, so check the preview."
+          "q": "中国語や日本語の透かしは入れられますか？",
+          "a": "透かしには端末のフォントを使います。中国語や日本語のフォントがない端末もあるため、プレビューで確認してください。"
         },
         {
-          "q": "⟦todo⟧ Does a watermark protect the copy?",
-          "a": "⟦todo⟧ A visible watermark marks the copy. Someone can still edit or share it."
+          "q": "透かしでコピーを守れますか？",
+          "a": "見える透かしは、コピーに目印を付けるものです。それでも、他の人がそのコピーを編集したり共有したりすることはできます。"
         },
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "複数の画像をまとめて編集できますか？",
+          "a": "各画像に同じ設定が適用されます。結果は個別にも、まとめてZIPでもダウンロードできます。"
         }
       ]
     },
     "watermark-id-copy": {
-      "title": "⟦todo⟧ Watermark an ID copy",
-      "h1": "⟦todo⟧ Watermark an ID copy.",
-      "tagline": "⟦todo⟧ Mark your copy with its purpose.",
-      "description": "⟦todo⟧ Add your own note across an ID copy. Check that the document stays readable before you download it.",
-      "answer": "⟦todo⟧ Put a note on an ID copy to show who it is for or why it was made. The tool starts with a light, angled mark across the picture. You supply the text and can check the document’s readability in the preview before you download the marked copy.",
+      "title": "身分証のコピーに透かしを入れる",
+      "h1": "身分証のコピーに透かしを入れる。",
+      "tagline": "コピーに用途を書き入れる。",
+      "description": "身分証のコピー全体に好きな文言を入れる。ダウンロード前に、書類が読めるかを確認できます。",
+      "answer": "身分証のコピーに、提出先や作成した目的を示す文言を入れます。最初は、薄く斜めの透かしを画像全体に入れる設定です。文言は自分で入力し、透かし入りのコピーをダウンロードする前に、書類が読めるかをプレビューで確認できます。",
       "steps": [
-        "⟦todo⟧ Choose a picture of your ID copy.",
-        "⟦todo⟧ Enter its purpose and check that the copy stays readable.",
-        "⟦todo⟧ Apply the watermark and download the marked copy."
+        "身分証のコピーの画像を選びます。",
+        "用途を入力し、コピーが読めるままか確認します。",
+        "透かしを入れて、透かし入りのコピーをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Does a watermark protect the copy?",
-          "a": "⟦todo⟧ A visible watermark marks the copy. Someone can still edit or share it."
+          "q": "透かしでコピーを守れますか？",
+          "a": "見える透かしは、コピーに目印を付けるものです。それでも、他の人がそのコピーを編集したり共有したりすることはできます。"
         },
         {
-          "q": "⟦todo⟧ Can I use Chinese or Japanese text?",
-          "a": "⟦todo⟧ Watermarks use your device’s fonts. Some devices lack Chinese or Japanese fonts, so check the preview."
+          "q": "中国語や日本語の透かしは入れられますか？",
+          "a": "透かしには端末のフォントを使います。中国語や日本語のフォントがない端末もあるため、プレビューで確認してください。"
         },
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ What could the note say?",
-          "a": "⟦todo⟧ Use the name of the recipient, the date or what the copy is for. Leave personal numbers out of the note."
+          "q": "どんな文言を入れればよいですか？",
+          "a": "提出先の名前、日付、コピーの用途などを入れてください。個人に関わる番号は、文言に入れないでください。"
         }
       ]
     },
     "black-and-white-image": {
-      "title": "⟦todo⟧ Make an image black and white",
-      "h1": "⟦todo⟧ Make images black and white.",
-      "tagline": "⟦todo⟧ Turn colours into shades of grey.",
-      "description": "⟦todo⟧ Make a photo or screenshot black and white. Check the grey tones in the preview and save as JPG, PNG or WebP.",
-      "answer": "⟦todo⟧ Black and white converts the colours in a picture to shades of grey. The picture keeps its dimensions, and PNG and WebP can keep clear areas. Use it on a single picture or on a batch, then download each image or collect them in a ZIP.",
+      "title": "画像を白黒に変換",
+      "h1": "画像を白黒に。",
+      "tagline": "色を灰色の濃淡に。",
+      "description": "写真やスクリーンショットを白黒に。灰色の濃淡をプレビューで確認し、JPG・PNG・WebPで保存できます。",
+      "answer": "「白黒に変換」は、画像の色を灰色の濃淡に変えます。画像の寸法は変わらず、PNGとWebPなら透明な部分を残せます。画像ひとつにも、複数の画像にもまとめて使え、画像ごとにダウンロードするか、ZIPにまとめられます。",
       "steps": [
-        "⟦todo⟧ Choose the pictures to turn black and white.",
-        "⟦todo⟧ Check the preview and choose an output format.",
-        "⟦todo⟧ Make the grey copies and download them."
+        "白黒にする画像を選びます。",
+        "プレビューを確認し、出力形式を選びます。",
+        "白黒のコピーを作成して、ダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "複数の画像をまとめて編集できますか？",
+          "a": "各画像に同じ設定が適用されます。結果は個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
-          "q": "⟦todo⟧ Will clear areas stay clear?",
-          "a": "⟦todo⟧ PNG and WebP keep clear areas. JPEG fills them with white."
+          "q": "透明な部分は透明のままですか？",
+          "a": "PNGとWebPでは透明のまま残ります。JPEGでは白で塗りつぶされます。"
         }
       ]
     },
     "pad-image-to-square": {
-      "title": "⟦todo⟧ Pad an image to a square",
-      "h1": "⟦todo⟧ Fit images to a square.",
-      "tagline": "⟦todo⟧ Keep the whole picture inside a square.",
-      "description": "⟦todo⟧ Make an image square by adding space around it. Choose a colour or clear padding and preview the whole picture.",
-      "answer": "⟦todo⟧ Make an image square by adding space to its shorter side. The picture is centred and keeps its original size and pixels before encoding. You can pick another ratio or enter your own. Fill the extra space with any colour or leave it clear for use on another background.",
+      "title": "画像に余白を追加して正方形に",
+      "h1": "画像を正方形に。",
+      "tagline": "画像全体を、正方形の中に。",
+      "description": "画像の周りに余白を足して正方形に。余白は好きな色か透明を選べ、画像全体をプレビューで確認できます。",
+      "answer": "短い辺の側に余白を足して、画像を正方形にします。画像は中央に配置され、エンコード前の時点では元のサイズとピクセルが保たれます。ほかの比率を選ぶことも、比率を入力することもできます。足した余白は好きな色で塗りつぶすか、別の背景に重ねて使えるよう透明のままにできます。",
       "steps": [
-        "⟦todo⟧ Choose the images to fit.",
-        "⟦todo⟧ Pick a shape and choose what fills the extra space.",
-        "⟦todo⟧ Apply the padding and download."
+        "余白を足す画像を選びます。",
+        "形を選び、足した余白の塗りを選びます。",
+        "余白を追加して、ダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "複数の画像をまとめて編集できますか？",
+          "a": "各画像に同じ設定が適用されます。結果は個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
-          "q": "⟦todo⟧ Can the added space be transparent?",
-          "a": "⟦todo⟧ Choose Clear with PNG, WebP or Auto. Auto uses PNG for a JPEG source when the padding is clear."
+          "q": "足した余白を透明にできますか？",
+          "a": "「透明」を選び、出力形式をPNG、WebP、「自動」のいずれかにしてください。「自動」では、元がJPEGで余白が透明の場合はPNGで保存します。"
         }
       ]
     },
     "add-border-to-image": {
-      "title": "⟦todo⟧ Add a border to an image",
-      "h1": "⟦todo⟧ Add an image border.",
-      "tagline": "⟦todo⟧ Put the same border on every side.",
-      "description": "⟦todo⟧ Add an even border around a photo or screenshot. Choose its thickness and colour, then preview and download.",
-      "answer": "⟦todo⟧ Add an even border outside every edge of a picture. The thickness is a percentage of the shorter side. The picture inside the border keeps its original dimensions. Set the colour and preview the result, then download one picture or a ZIP of the batch.",
+      "title": "画像に枠を追加",
+      "h1": "画像に枠を追加。",
+      "tagline": "すべての辺に、同じ太さの枠を。",
+      "description": "写真やスクリーンショットの周りに均等な枠を追加。太さと色を選び、プレビューで確認してダウンロード。",
+      "answer": "画像のすべての辺の外側に、均等な枠を追加します。太さは、短い辺に対する割合（%）で決まります。枠の内側の画像は元の寸法のままです。色を設定して結果をプレビューで確認し、画像ひとつか、まとめたZIPをダウンロードします。",
       "steps": [
-        "⟦todo⟧ Choose the images to frame.",
-        "⟦todo⟧ Set the border thickness and fill.",
-        "⟦todo⟧ Preview and download the framed images."
+        "枠を付ける画像を選びます。",
+        "枠の太さと塗りを設定します。",
+        "プレビューを確認し、枠付きの画像をダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ Can I edit several images at once?",
-          "a": "⟦todo⟧ The same settings apply to each image. Download the results separately or in a ZIP."
+          "q": "複数の画像をまとめて編集できますか？",
+          "a": "各画像に同じ設定が適用されます。結果は個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
-          "q": "⟦todo⟧ Does the border cover the picture?",
-          "a": "⟦todo⟧ The border adds space outside your picture. Each side gets the same thickness."
+          "q": "枠で画像が隠れますか？",
+          "a": "枠は画像の外側に追加されます。どの辺も同じ太さです。"
         }
       ]
     },
     "combine-images-vertically": {
-      "title": "⟦todo⟧ Combine images vertically",
-      "h1": "⟦todo⟧ Combine images vertically.",
-      "tagline": "⟦todo⟧ Stack your pictures into one long image.",
-      "description": "⟦todo⟧ Stack photos or screenshots into one long picture. Reorder them, set a gap and choose how to fit their widths.",
-      "answer": "⟦todo⟧ Combine two or more images in the order you set. Stack them vertically for a long screenshot, or lay them side by side. You can match their widths or heights, or keep each image at its own size. Add a gap to give each picture room.",
+      "title": "画像を縦に結合",
+      "h1": "画像を縦に結合。",
+      "tagline": "画像を縦につなげて、一枚の長い画像に。",
+      "description": "写真やスクリーンショットを縦につなげて一枚の長い画像に。並べ替え、間隔、幅の合わせ方を選べます。",
+      "answer": "二枚以上の画像を、指定した順番でつなげます。縦に並べて長いスクリーンショットにするか、横に並べます。幅や高さをそろえることも、各画像を元のサイズのまま使うこともできます。間隔を空ければ、画像どうしの間にゆとりができます。",
       "steps": [
-        "⟦todo⟧ Choose the pictures to combine.",
-        "⟦todo⟧ Put them in order and set the fit and spacing.",
-        "⟦todo⟧ Combine and download one image."
+        "結合する画像を選びます。",
+        "順番を決め、サイズの合わせ方と間隔を設定します。",
+        "結合して、一枚の画像をダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ Can I keep each picture at its own size?",
-          "a": "⟦todo⟧ Choose Original sizes to centre each picture on the background. A combined picture beyond the size limit is scaled down."
+          "q": "各画像を元のサイズのままにできますか？",
+          "a": "「元のサイズのまま」を選ぶと、各画像は背景の中央に配置されます。結合した画像がサイズの上限を超える場合は縮小されます。"
         },
         {
-          "q": "⟦todo⟧ Can I join screenshots side by side?",
-          "a": "⟦todo⟧ Choose Side by side. The fit options then match heights instead of widths."
+          "q": "スクリーンショットを横に並べて結合できますか？",
+          "a": "「横に並べる」を選んでください。その場合、サイズの合わせ方は幅ではなく高さをそろえます。"
         }
       ]
     },
     "split-image-grid": {
-      "title": "⟦todo⟧ Split an image into a grid",
-      "h1": "⟦todo⟧ Split an image into tiles.",
-      "tagline": "⟦todo⟧ Get numbered tiles and one ZIP.",
-      "description": "⟦todo⟧ Cut an image into a grid of numbered tiles. Choose rows and columns or make square tiles, then download a ZIP.",
-      "answer": "⟦todo⟧ Split one picture into a grid and get numbered files in reading order. Download the tiles individually or together in a ZIP. Square tiles crop the picture around its centre before splitting. For a social grid, start with the last tile and post the rest in reverse order.",
+      "title": "画像をグリッド状に分割",
+      "h1": "画像をマス目に分割。",
+      "tagline": "番号付きの分割画像と、まとめたZIPを。",
+      "description": "画像をグリッド状に分割し、番号付きの画像に。行数と列数を選ぶか正方形に分割して、ZIPでダウンロード。",
+      "answer": "ひとつの画像をグリッド状に分割し、読む順に番号を付けたファイルにします。分割した画像は、個別にも、まとめてZIPでもダウンロードできます。「正方形に分割」では、分割する前に画像の中央を基準に切り抜きます。SNSのグリッド表示に使う場合は、最後の画像から投稿し、残りを逆の順番で投稿してください。",
       "steps": [
-        "⟦todo⟧ Choose the picture to split.",
-        "⟦todo⟧ Pick the grid or enter rows and columns.",
-        "⟦todo⟧ Split the picture and download the ZIP."
+        "分割する画像を選びます。",
+        "分割数を選ぶか、行数と列数を入力します。",
+        "画像を分割して、ZIPをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ What happens to JPEG files?",
-          "a": "⟦todo⟧ JPEG output is re-encoded. Choose PNG to save the edited pixels without another round of JPEG compression."
+          "q": "JPEGファイルはどうなりますか？",
+          "a": "JPEGで出力すると再エンコードされます。PNGを選べば、JPEG圧縮を重ねずに編集後のピクセルを保存できます。"
         },
         {
-          "q": "⟦todo⟧ Which tile should I post first?",
-          "a": "⟦todo⟧ Social grids show the newest post first. Post the last numbered tile first and work backwards."
+          "q": "どの画像から投稿すればよいですか？",
+          "a": "SNSのグリッド表示では、新しい投稿が先頭に表示されます。番号が最後の画像から投稿し、逆の順番に進めてください。"
         },
         {
-          "q": "⟦todo⟧ Where do uneven pixels go?",
-          "a": "⟦todo⟧ Any extra pixels go to the first rows and columns. Choose Square tiles for equal squares cut from the centre."
+          "q": "割り切れないピクセルはどうなりますか？",
+          "a": "余ったピクセルは、最初の行と列に割り当てられます。中央から同じ大きさの正方形に切り分けるには、「正方形に分割」を選んでください。"
         }
       ]
     }

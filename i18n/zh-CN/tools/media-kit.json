@@ -3,8 +3,8 @@
     "title": "音视频工具",
     "h1": "编辑音频和视频。",
     "tagline": "更换文件格式、剪出片段，或把声音单独存下来。",
-    "description": "⟦todo⟧ Convert, compress or trim video, make a GIF, or save audio on your device.",
-    "answer": "⟦todo⟧ Convert video to MP4 or WebM, compress it, trim a clip or make a GIF. You can also extract sound or convert it to WAV, FLAC, AAC or Opus. Available formats depend on the codecs your browser supports. The tool removes subtitles and descriptive tags.",
+    "description": "在你的设备上转换、压缩或剪切视频，制作 GIF，或保存音频。",
+    "answer": "可以把视频转成 MP4 或 WebM、压缩视频、剪切片段或制作 GIF。也可以提取声音，或把声音转成 WAV、FLAC、AAC 或 Opus。可用的格式取决于你的浏览器支持哪些编解码器。工具会删除字幕和描述性标签。",
     "featureList": [
       "在你的设备上处理",
       "直接复制轨道",
@@ -34,9 +34,9 @@
       }
     ],
     "paramLabels": {
-      "480": "⟦todo⟧ 480 px",
-      "720": "⟦todo⟧ 720 px",
-      "1080": "⟦todo⟧ 1080 px",
+      "480": "480 px",
+      "720": "720 px",
+      "1080": "1080 px",
       "16000": "16 kHz",
       "44100": "44.1 kHz",
       "48000": "48 kHz",
@@ -47,11 +47,11 @@
       "webm": "WebM",
       "mode": "剪切方式",
       "fast": "快速剪切",
-      "exact": "⟦todo⟧ Exact trim",
+      "exact": "精确剪切",
       "start": "开始时间",
       "end": "结束时间",
       "audioFormat": "音频格式",
-      "original": "⟦todo⟧ Original encoding",
+      "original": "原始编码",
       "wav": "WAV",
       "flac": "FLAC",
       "aac": "AAC",
@@ -61,17 +61,17 @@
       "channels": "声道",
       "mono": "单声道",
       "stereo": "立体声",
-      "videoFormat": "⟦todo⟧ Video format",
-      "maxHeight": "⟦todo⟧ Maximum height",
-      "quality": "⟦todo⟧ Quality",
-      "low": "⟦todo⟧ Low",
-      "medium": "⟦todo⟧ Medium",
-      "high": "⟦todo⟧ High",
-      "width": "⟦todo⟧ Width in pixels",
-      "fps": "⟦todo⟧ Frames per second"
+      "videoFormat": "视频格式",
+      "maxHeight": "最大高度",
+      "quality": "质量",
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "width": "宽度（像素）",
+      "fps": "每秒帧数"
     },
     "ui": {
-      "image/gif": "⟦todo⟧ GIF",
+      "image/gif": "GIF",
       "video/mp4": "MP4",
       "video/quicktime": "MOV",
       "video/x-matroska": "MKV",
@@ -93,38 +93,38 @@
       "action.remux": "更换视频封装格式",
       "actionHint.remux": "把相同的轨道存为另一种文件格式",
       "action.trim": "剪切视频",
-      "actionHint.trim": "⟦todo⟧ Keep the part of the video you want",
+      "actionHint.trim": "保留视频中你想要的部分",
       "action.remove-audio": "去除视频声音",
       "actionHint.remove-audio": "只保存画面，不要声音",
       "action.extract-audio": "提取音频",
-      "actionHint.extract-audio": "⟦todo⟧ Save the sound as a separate file",
+      "actionHint.extract-audio": "把声音存为单独的文件",
       "action.audio-convert": "转换音频格式",
       "actionHint.audio-convert": "更改音频格式或采样设置",
-      "action.convert": "⟦todo⟧ Convert video",
-      "actionHint.convert": "⟦todo⟧ Make an MP4 or WebM with compatible codecs",
-      "action.convert-video-to-mp4": "⟦todo⟧ Video to MP4",
-      "actionHint.convert-video-to-mp4": "⟦todo⟧ Make an MP4 with H.264 picture and AAC sound",
-      "action.convert-video-to-webm": "⟦todo⟧ Video to WebM",
-      "actionHint.convert-video-to-webm": "⟦todo⟧ Make a WebM with VP9 picture and Opus sound",
-      "action.compress": "⟦todo⟧ Compress video",
-      "actionHint.compress": "⟦todo⟧ Set a maximum height and compare the file sizes",
-      "action.gif": "⟦todo⟧ Make a GIF",
-      "actionHint.gif": "⟦todo⟧ Turn a short clip into a silent loop",
-      "button.convert": "⟦todo⟧ Convert video",
-      "button.compress": "⟦todo⟧ Compress video",
-      "button.gif": "⟦todo⟧ Make GIF",
-      "outcome.convert": "⟦todo⟧ A video in your chosen format.",
-      "outcome.compress": "⟦todo⟧ A video at your chosen height limit and quality.",
-      "outcome.gif": "⟦todo⟧ A silent GIF that loops.",
+      "action.convert": "转换视频格式",
+      "actionHint.convert": "用兼容的编码生成 MP4 或 WebM",
+      "action.convert-video-to-mp4": "视频转 MP4",
+      "actionHint.convert-video-to-mp4": "生成画面为 H.264、声音为 AAC 的 MP4",
+      "action.convert-video-to-webm": "视频转 WebM",
+      "actionHint.convert-video-to-webm": "生成画面为 VP9、声音为 Opus 的 WebM",
+      "action.compress": "压缩视频",
+      "actionHint.compress": "设置最大高度，并对比文件大小",
+      "action.gif": "制作 GIF",
+      "actionHint.gif": "把一小段视频做成无声的循环动画",
+      "button.convert": "转换视频",
+      "button.compress": "压缩视频",
+      "button.gif": "制作 GIF",
+      "outcome.convert": "你会得到一个所选格式的视频。",
+      "outcome.compress": "你会得到一个符合所选高度上限和质量的视频。",
+      "outcome.gif": "你会得到一个无声的循环 GIF。",
       "button.remux": "更换封装格式",
       "button.trim": "剪切视频",
       "button.remove-audio": "去除声音",
       "button.extract-audio": "提取音频",
       "button.audio-convert": "转换音频",
       "outcome.remux": "你会得到原有的轨道，存为你选择的文件格式。",
-      "outcome.trim": "⟦todo⟧ A clip with its actual start and end times.",
+      "outcome.trim": "你会得到一个片段，并看到它实际的开始和结束时间。",
       "outcome.remove-audio": "你会得到一个去除了声音的视频。",
-      "outcome.extract-audio": "⟦todo⟧ The main audio track as a separate file.",
+      "outcome.extract-audio": "你会得到主音轨，存为单独的文件。",
       "outcome.audio-convert": "你会得到转成所选格式的主音轨。",
       "option.mp4": "分享视频的常用格式。",
       "option.mov": "QuickTime 文件。",
@@ -133,24 +133,24 @@
       "option.wav": "未经压缩的音频。",
       "option.flac": "压缩音频，并保留所选设置下的采样数据。",
       "option.aac": "压缩音频，存为 M4A 文件。",
-      "option.opus": "⟦todo⟧ Compressed audio in an Ogg file.",
-      "option.original": "⟦todo⟧ Copy the track in its current encoding.",
-      "option.fast": "⟦todo⟧ Copy the clip from the nearest keyframe.",
-      "option.exact": "⟦todo⟧ Encode a new clip at the selected times.",
-      "option.low": "⟦todo⟧ Use less data for the picture.",
-      "option.medium": "⟦todo⟧ Balance picture detail and file size.",
-      "option.high": "⟦todo⟧ Keep more picture detail.",
-      "hint.maxHeight": "⟦todo⟧ Limit the picture height without stretching it.",
-      "videoOption.mp4": "⟦todo⟧ H.264 picture with AAC sound when present.",
-      "videoOption.webm": "⟦todo⟧ VP9 picture with Opus sound when present.",
-      "missing.mp4Audio": "⟦todo⟧ MP4 needs an AAC encoder for this audio track. Choose WebM if available.",
-      "missing.video": "⟦todo⟧ {format} is unavailable. {reason}",
-      "missing.heights": "⟦todo⟧ Some heights are unavailable at this quality setting.",
-      "missing.audioFormats": "⟦todo⟧ Some formats are unavailable for these audio tracks or browser settings.",
-      "missing.trim": "⟦todo⟧ Exact trim is unavailable for this video. You can still choose fast trim if available.",
-      "progress": "⟦todo⟧ Conversion progress",
-      "gifHint": "⟦todo⟧ Choose up to 15 seconds, a width from 120 to 640 pixels and 5 to 15 frames per second.",
-      "compressedSizes": "⟦todo⟧ Before {before} · After {after}",
+      "option.opus": "压缩音频，存为 Ogg 文件。",
+      "option.original": "按当前编码复制音轨。",
+      "option.fast": "从最近的关键帧开始复制片段。",
+      "option.exact": "按所选时间重新编码出新片段。",
+      "option.low": "画面使用较少的数据。",
+      "option.medium": "兼顾画面细节和文件大小。",
+      "option.high": "保留更多画面细节。",
+      "hint.maxHeight": "限制画面高度，不会拉伸画面。",
+      "videoOption.mp4": "H.264 画面；有声音时使用 AAC。",
+      "videoOption.webm": "VP9 画面；有声音时使用 Opus。",
+      "missing.mp4Audio": "这条音轨要存为 MP4，需要 AAC 编码器。如果 WebM 可用，请选择 WebM。",
+      "missing.video": "{format} 不可用。{reason}",
+      "missing.heights": "在这个质量设置下，部分高度不可用。",
+      "missing.audioFormats": "对于这些音轨或当前的浏览器设置，部分格式不可用。",
+      "missing.trim": "这个视频无法使用精确剪切。如果快速剪切可用，你仍可以选择它。",
+      "progress": "转换进度",
+      "gifHint": "请选择不超过 15 秒的片段、120 到 640 像素的宽度，以及每秒 5 到 15 帧。",
+      "compressedSizes": "压缩前 {before} · 压缩后 {after}",
       "hint.sampleRate": "选择音频的采样频率。",
       "hint.channels": "保留原有声道，或混合为单声道或立体声。",
       "missing.containers": "部分文件格式无法容纳这些轨道，已被隐藏。",
@@ -198,12 +198,12 @@
     "limitLabels": {},
     "errorMessages": {
       "input-unsupported": "无法打开这个文件或轨道。请换一个受支持的文件。",
-      "decode-unavailable": "⟦todo⟧ Your browser could not decode a track in this file.",
+      "decode-unavailable": "你的浏览器无法解码这个文件中的某条轨道。",
       "codec-not-allowed-in-container": "所选文件格式无法容纳这些轨道。请换一种文件格式。",
       "audio-encode-unavailable": "在这些设置下，你的浏览器无法生成这种音频格式。",
-      "video-encode-unavailable": "⟦todo⟧ Your browser cannot encode the video at these settings.",
-      "codec-unavailable": "⟦todo⟧ Your browser cannot process this file at these settings.",
-      "gif-limit": "⟦todo⟧ Choose a range within the video and keep the GIF within the listed limits.",
+      "video-encode-unavailable": "在这些设置下，你的浏览器无法编码这个视频。",
+      "codec-unavailable": "在这些设置下，你的浏览器无法处理这个文件。",
+      "gif-limit": "请在视频时长内选择范围，并让 GIF 符合列出的限制。",
       "storage-required": "本地存储不可用或已满。请腾出空间，或选择更小的文件。",
       "cancelled": "处理已停止。",
       "invalid-options": "请检查设置后重试。",
@@ -217,8 +217,8 @@
       "title": "MOV 转 MP4",
       "h1": "MOV 转 MP4。",
       "tagline": "保留原有的画面和声音。",
-      "description": "⟦todo⟧ Copy MOV video into MP4 on your device and save PCM sound as AAC when your browser supports it.",
-      "answer": "⟦todo⟧ MOV to MP4 copies the picture and compatible audio tracks into an MP4 on your device. If your browser can make AAC, it converts PCM sound to AAC. Otherwise it keeps the PCM track, which some players cannot play in MP4. Subtitles and descriptive tags are removed.",
+      "description": "在你的设备上把 MOV 视频复制到 MP4 中；浏览器支持时，PCM 声音会存为 AAC。",
+      "answer": "MOV 转 MP4 在你的设备上把画面和兼容的音轨复制到 MP4 中。如果你的浏览器能生成 AAC，PCM 声音会转成 AAC。否则会保留 PCM 音轨，而部分播放器无法播放 MP4 中的 PCM 音频。字幕和描述性标签会被删除。",
       "steps": [
         "选择一个 MOV 文件。",
         "确认文件格式为 MP4。",
@@ -227,7 +227,7 @@
       "faq": [
         {
           "q": "质量会变吗？",
-          "a": "⟦todo⟧ The picture stays the same. PCM sound can be re-encoded to AAC, which slightly lowers sound quality."
+          "a": "画面保持不变。PCM 声音可能会重新编码为 AAC，音质会略有下降。"
         },
         {
           "q": "文件信息会怎样？",
@@ -247,8 +247,8 @@
       "title": "视频剪切",
       "h1": "剪切视频。",
       "tagline": "保留你想要的部分。",
-      "description": "⟦todo⟧ Trim a video at a keyframe or choose exact trim and see where the saved clip starts and ends.",
-      "answer": "⟦todo⟧ Fast video trim saves a clip without re-encoding, so the original picture and sound quality stay the same. It starts at the nearest keyframe at or before your chosen start and shows the actual range. Choose exact trim to re-encode the clip at the times you enter. Subtitles and descriptive tags are removed.",
+      "description": "在关键帧处剪切视频，或选择精确剪切，并查看保存的片段实际从哪里开始、到哪里结束。",
+      "answer": "快速剪切不重新编码，保存的片段保持原有的画质和音质。片段从不晚于所选开始时间的最近关键帧开始，并显示实际范围。选择精确剪切，会按你输入的时间重新编码片段。字幕和描述性标签会被删除。",
       "steps": [
         "选择一个视频。",
         "输入开始和结束时间。",
@@ -307,11 +307,11 @@
       "title": "提取视频中的音频",
       "h1": "提取视频中的音频。",
       "tagline": "保存原有的声音。",
-      "description": "⟦todo⟧ Save the main audio track on your device in its original encoding, AAC or Opus.",
-      "answer": "⟦todo⟧ Extract audio saves the main audio track as a separate file on your device. Copy the original track to preserve its quality or choose AAC or Opus if your browser supports it. The output contains no picture, subtitles or descriptive tags. Check the format options before you extract.",
+      "description": "在你的设备上保存主音轨，可保持原始编码，也可存为 AAC 或 Opus。",
+      "answer": "提取音频会在你的设备上把主音轨存为单独的文件。复制原音轨可保留原有音质；如果浏览器支持，也可以选择 AAC 或 Opus。输出文件不含画面、字幕和描述性标签。提取前请查看格式选项。",
       "steps": [
         "选择一个有声音的文件。",
-        "⟦todo⟧ Pick the original encoding or an available format.",
+        "选择原始编码或可用的格式。",
         "提取并下载声音。"
       ],
       "faq": [
@@ -372,122 +372,122 @@
       ]
     },
     "convert-video-to-mp4": {
-      "title": "⟦todo⟧ Video to MP4",
-      "h1": "⟦todo⟧ Convert video to MP4.",
-      "tagline": "⟦todo⟧ Save an MP4 for sharing.",
-      "description": "⟦todo⟧ Convert video to MP4 with H.264 picture and AAC sound on your device.",
-      "answer": "⟦todo⟧ Convert video to MP4 on your device with H.264 picture and AAC sound. Compatible AAC tracks are copied. If your browser cannot make the AAC audio your file needs, choose WebM when available. Re-encoding lowers quality slightly, and the original file stays on your device. Keep this tab open until the download is ready.",
+      "title": "视频转 MP4",
+      "h1": "把视频转成 MP4。",
+      "tagline": "保存一份便于分享的 MP4。",
+      "description": "在你的设备上把视频转成 MP4，画面为 H.264，声音为 AAC。",
+      "answer": "在你的设备上把视频转成 MP4，画面为 H.264，声音为 AAC。兼容的 AAC 音轨会原样复制。如果你的浏览器无法生成文件所需的 AAC 音频，请在 WebM 可用时选择 WebM。重新编码会让质量略有下降，原文件留在你的设备上。请保持此标签页打开，直到可以下载。",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Select MP4 if the format is available.",
-        "⟦todo⟧ Convert and download the MP4."
+        "选择一个视频。",
+        "如果可以选择 MP4，请选中它。",
+        "转换并下载 MP4。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use Chrome, Edge or Safari 26 or later. Firefox desktop cannot make AAC audio, so choose WebM for videos that need new audio, and Firefox for Android can only copy tracks."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用 Chrome、Edge，或 Safari 26 及更高版本。桌面版 Firefox 无法生成 AAC 音频，需要新音频的视频请选择 WebM；Android 版 Firefox 只能复制轨道。"
         },
         {
-          "q": "⟦todo⟧ Will the quality change?",
-          "a": "⟦todo⟧ Re-encoding lowers quality slightly. The source file stays on your device."
+          "q": "质量会变吗？",
+          "a": "重新编码会让质量略有下降。原文件留在你的设备上。"
         },
         {
-          "q": "⟦todo⟧ Will the file be smaller?",
-          "a": "⟦todo⟧ The result size depends on the video and settings. The result may be larger than the original."
+          "q": "文件会变小吗？",
+          "a": "结果的大小取决于视频和设置。结果可能比原文件更大。"
         },
         {
-          "q": "⟦todo⟧ Can I close the tab?",
-          "a": "⟦todo⟧ Keep the tab open until processing finishes. The work happens in this tab on your device."
+          "q": "可以关闭标签页吗？",
+          "a": "请保持标签页打开，直到处理完成。处理在你设备上的这个标签页中进行。"
         }
       ]
     },
     "convert-video-to-webm": {
-      "title": "⟦todo⟧ Video to WebM",
-      "h1": "⟦todo⟧ Convert video to WebM.",
-      "tagline": "⟦todo⟧ Save a video for the web.",
-      "description": "⟦todo⟧ Convert video to WebM with VP9 picture and Opus sound on your device.",
-      "answer": "⟦todo⟧ Convert video to WebM on your device with VP9 picture and Opus sound. The tool copies compatible Opus tracks when the video has them. Re-encoding lowers quality slightly, and the result size depends on the video. Keep the tab open until processing finishes and the download is ready.",
+      "title": "视频转 WebM",
+      "h1": "把视频转成 WebM。",
+      "tagline": "保存一份适合网页的视频。",
+      "description": "在你的设备上把视频转成 WebM，画面为 VP9，声音为 Opus。",
+      "answer": "在你的设备上把视频转成 WebM，画面为 VP9，声音为 Opus。如果视频中有兼容的 Opus 音轨，工具会原样复制。重新编码会让质量略有下降，结果的大小取决于视频。请保持标签页打开，直到处理完成、可以下载。",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Select WebM if the format is available.",
-        "⟦todo⟧ Convert and download the WebM."
+        "选择一个视频。",
+        "如果可以选择 WebM，请选中它。",
+        "转换并下载 WebM。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use Chrome, Edge or Safari 26 or later. Firefox desktop cannot make AAC audio, so choose WebM for videos that need new audio, and Firefox for Android can only copy tracks."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用 Chrome、Edge，或 Safari 26 及更高版本。桌面版 Firefox 无法生成 AAC 音频，需要新音频的视频请选择 WebM；Android 版 Firefox 只能复制轨道。"
         },
         {
-          "q": "⟦todo⟧ Will the quality change?",
-          "a": "⟦todo⟧ Re-encoding lowers quality slightly. The source file stays on your device."
+          "q": "质量会变吗？",
+          "a": "重新编码会让质量略有下降。原文件留在你的设备上。"
         },
         {
-          "q": "⟦todo⟧ Will the file be smaller?",
-          "a": "⟦todo⟧ The result size depends on the video and settings. The result may be larger than the original."
+          "q": "文件会变小吗？",
+          "a": "结果的大小取决于视频和设置。结果可能比原文件更大。"
         },
         {
-          "q": "⟦todo⟧ Can I close the tab?",
-          "a": "⟦todo⟧ Keep the tab open until processing finishes. The work happens in this tab on your device."
+          "q": "可以关闭标签页吗？",
+          "a": "请保持标签页打开，直到处理完成。处理在你设备上的这个标签页中进行。"
         }
       ]
     },
     "compress-video": {
-      "title": "⟦todo⟧ Video compressor",
-      "h1": "⟦todo⟧ Compress a video.",
-      "tagline": "⟦todo⟧ Choose a height and quality.",
-      "description": "⟦todo⟧ Compress video on your device and see the actual file sizes before and after.",
-      "answer": "⟦todo⟧ Compress video on your device by choosing a maximum height and a quality setting. MP4 stays MP4, WebM stays WebM, and other supported videos become MP4. Re-encoding lowers quality slightly. The result size depends on the source video and your settings. It may exceed the original size.",
+      "title": "视频压缩",
+      "h1": "压缩视频。",
+      "tagline": "选择高度和质量。",
+      "description": "在你的设备上压缩视频，并查看压缩前后的实际文件大小。",
+      "answer": "视频压缩按你选择的最大高度和质量设置，在你的设备上压缩视频。MP4 仍是 MP4，WebM 仍是 WebM，其他受支持的视频会转成 MP4。重新编码会让质量略有下降。结果的大小取决于原视频和你的设置。它可能比原文件更大。",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Select a height limit and quality.",
-        "⟦todo⟧ Compress, compare the sizes and download."
+        "选择一个视频。",
+        "选择高度上限和质量。",
+        "压缩，对比大小，然后下载。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the file be smaller?",
-          "a": "⟦todo⟧ The result size depends on the video and settings. The result may be larger than the original."
+          "q": "文件会变小吗？",
+          "a": "结果的大小取决于视频和设置。结果可能比原文件更大。"
         },
         {
-          "q": "⟦todo⟧ Will the quality change?",
-          "a": "⟦todo⟧ Re-encoding lowers quality slightly. The source file stays on your device."
+          "q": "质量会变吗？",
+          "a": "重新编码会让质量略有下降。原文件留在你的设备上。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use Chrome, Edge or Safari 26 or later. Firefox desktop cannot make AAC audio, so choose WebM for videos that need new audio, and Firefox for Android can only copy tracks."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用 Chrome、Edge，或 Safari 26 及更高版本。桌面版 Firefox 无法生成 AAC 音频，需要新音频的视频请选择 WebM；Android 版 Firefox 只能复制轨道。"
         },
         {
-          "q": "⟦todo⟧ Can I close the tab?",
-          "a": "⟦todo⟧ Keep the tab open until processing finishes. The work happens in this tab on your device."
+          "q": "可以关闭标签页吗？",
+          "a": "请保持标签页打开，直到处理完成。处理在你设备上的这个标签页中进行。"
         }
       ]
     },
     "video-to-gif": {
-      "title": "⟦todo⟧ Video to GIF",
-      "h1": "⟦todo⟧ Turn video into a GIF.",
-      "tagline": "⟦todo⟧ Save a short clip that loops.",
-      "description": "⟦todo⟧ Make a silent looping GIF from a short video clip on your device.",
-      "answer": "⟦todo⟧ Video to GIF makes a silent loop from a short clip on your device. Choose the start, end, width and frame rate. GIFs use at most 256 colours per frame and are usually much larger than the video. Keep this tab open until the GIF is ready to download.",
+      "title": "视频转 GIF",
+      "h1": "把视频做成 GIF。",
+      "tagline": "保存一段循环播放的短片段。",
+      "description": "在你的设备上把一小段视频做成无声循环的 GIF。",
+      "answer": "视频转 GIF 在你的设备上把一小段视频做成无声的循环动画。选择开始时间、结束时间、宽度和帧率。GIF 每帧最多使用 256 种颜色，文件通常比视频大得多。请保持此标签页打开，直到 GIF 可以下载。",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Set the clip times, width and frame rate.",
-        "⟦todo⟧ Make and download the GIF."
+        "选择一个视频。",
+        "设置片段时间、宽度和帧率。",
+        "制作并下载 GIF。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the GIF have sound?",
-          "a": "⟦todo⟧ The GIF contains a loop of pictures without sound."
+          "q": "GIF 有声音吗？",
+          "a": "GIF 只包含循环播放的画面，没有声音。"
         },
         {
-          "q": "⟦todo⟧ Why did the colours change?",
-          "a": "⟦todo⟧ A GIF frame can use at most 256 colours, so some shades may change. GIFs are usually much larger than the original video."
+          "q": "颜色为什么变了？",
+          "a": "GIF 的每一帧最多只能使用 256 种颜色，所以部分色调可能会变化。GIF 通常比原视频大得多。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use Chrome, Edge or Safari 26 or later. Firefox desktop cannot make AAC audio, so choose WebM for videos that need new audio, and Firefox for Android can only copy tracks."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用 Chrome、Edge，或 Safari 26 及更高版本。桌面版 Firefox 无法生成 AAC 音频，需要新音频的视频请选择 WebM；Android 版 Firefox 只能复制轨道。"
         },
         {
-          "q": "⟦todo⟧ Can I close the tab?",
-          "a": "⟦todo⟧ Keep the tab open until processing finishes. The work happens in this tab on your device."
+          "q": "可以关闭标签页吗？",
+          "a": "请保持标签页打开，直到处理完成。处理在你设备上的这个标签页中进行。"
         }
       ]
     }

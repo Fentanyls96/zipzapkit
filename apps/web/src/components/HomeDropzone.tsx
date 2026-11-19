@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react';
 import { resolveContent, type RouteGroup } from '@repo/core';
 import type { ArtifactRef, IntakeSource, ToolManifest } from '@repo/core/contract';
-import { getBrowserFileStore } from '@repo/core/browser';
+import { importWorkspaceFile, workspaceFiles, type WorkspaceFiles } from '../workspace-files';
 import { CopyContext, useCopy, type ShellCopy } from '../locale-copy';
 import {localePath} from '../locale-path';
 import { homeTool, type HomeTool } from '../home-tools';
@@ -21,11 +21,11 @@ function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
   const tools=manifests.map(tool=>'content' in tool?homeTool(tool,locale):tool);
   const match=selection?selectionMatch(selection,tools):undefined;
   const [active,setActive]=useState<Active>(),[error,setError]=useState(''),[dragging,setDragging]=useState(false),[dragNote,setDragNote]=useState('');
-  const generation=useRef(0),busy=useRef(false),owned=useRef<ArtifactRef[]>([]),input=useRef<HTMLInputElement>(null);
+  const generation=useRef(0),busy=useRef(false),owned=useRef<{ refs: ArtifactRef[]; files: WorkspaceFiles }>(undefined),input=useRef<HTMLInputElement>(null);
   const source=useRef<IntakeSource>('drop');
   function clear() {
     generation.current++;busy.current=false;setActive(undefined);setSelection(undefined);setError('');setPhase('idle');
-    const refs=owned.current.splice(0);const files=getBrowserFileStore();for(const ref of refs)void files.remove(ref.id);
+    const session=owned.current;owned.current=undefined;if(session)for(const ref of session.refs)void session.files.remove(ref.id);
     if(input.current)input.current.value='';
   }
   useEffect(()=>{
@@ -36,7 +36,7 @@ function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
     };
     const restored=(event:PageTransitionEvent)=>{if(event.persisted)clear();};
     window.addEventListener('popstate',pop);window.addEventListener('pageshow',restored);
-    return ()=>{window.removeEventListener('popstate',pop);window.removeEventListener('pageshow',restored);generation.current++;const files=getBrowserFileStore();for(const ref of owned.current)void files.remove(ref.id);};
+    return ()=>{window.removeEventListener('popstate',pop);window.removeEventListener('pageshow',restored);generation.current++;const session=owned.current;if(session)for(const ref of session.refs)void session.files.remove(ref.id);};
   },[]);
   useEffect(()=>{if(phase==='choice'){const target=input.current?.closest('section')?.querySelector<HTMLButtonElement>('.action-picker button');if(target)target.focus();else input.current?.closest('section')?.querySelector<HTMLElement>('.step-question')?.focus();}},[phase]);
   // Document listeners must read the committed selection even before passive effects rerun.
@@ -63,21 +63,21 @@ function HomeIntake({ manifests }: { manifests: (ToolManifest | HomeTool)[] }) {
     const manifest=manifests.find(item=>item.id===group.toolId)!;
     if(group.files.length>manifest.accepts.maxFiles || group.files.some(({file})=>file.size>manifest.accepts.maxBytes)) {setError(m.homeLimit);setPhase('choice');busy.current=false;return;}
     busy.current=true;setPhase('opening');setError('');
-    const refs:ArtifactRef[]=[],files=getBrowserFileStore();
+    const refs:ArtifactRef[]=[],files=workspaceFiles(manifest.id);
     try {
       // Load code only after routing, and keep the same authoritative session store.
       const module=await import('./HomeWorkspace');
       const selected = 'content' in manifest ? manifest : await module.manifestFor(manifest.id,locale);
       for(const {file,type} of group.files) {
         if(token!==generation.current)return;
-        const ref=files.importFile ? await files.importFile(file,type,()=>token!==generation.current) : await files.write(new Uint8Array(await file.arrayBuffer()),{name:file.webkitRelativePath || file.name,type});refs.push(ref);
+        refs.push(await importWorkspaceFile(files, file, type, () => token !== generation.current));
       }
       if(token!==generation.current)return;
-      owned.current=refs;
+      owned.current={ refs, files };
       history.pushState({localTool:manifest.id},'',localePath(locale, `/${manifest.id}/`));
       setActive({manifest:selected,refs,files:group.files.map((item,i)=>({...item,bytes:item.file.size,ref:refs[i]!})),Island:module.default,source:source.current,...(choice ? {params:choice.action.params} : {})});setSelection(undefined);
     } catch {if(token===generation.current){setError(m.failedLoad);setPhase('choice');}}
-    finally {if(token!==generation.current || !owned.current.length)for(const ref of refs)await files.remove(ref.id);if(token===generation.current)busy.current=false;}
+    finally {if(token!==generation.current || owned.current?.refs !== refs)for(const ref of refs)await files.remove(ref.id);if(token===generation.current)busy.current=false;}
   }
   async function intake(files:File[],from:IntakeSource) {
     if(busy.current||active)return;busy.current=true;const token=++generation.current;source.current=from;

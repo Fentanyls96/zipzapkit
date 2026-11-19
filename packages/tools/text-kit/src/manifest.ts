@@ -1,6 +1,8 @@
 import type { ToolManifest } from '@repo/core/contract';
+import { offeredEncodings, unsupportedEncodings } from './encodings.js';
+import { modes, textActionCopy, textActions, textFormatLabels, textIntake, textOperations, textPresets } from './text-actions.js';
 
-export const engineErrorCodes = ["invalid-json", "invalid-yaml", "invalid-xml", "xml-entities", "xml-name", "xml-shape", "yaml-limit", "too-deep", "file-too-large", "intake-invalid", "invalid-options", "invalid-encoding", "cancelled", "internal-error", "export-failed"] as const;
+export const engineErrorCodes = ["invalid-json", "invalid-yaml", "invalid-xml", "xml-entities", "xml-name", "xml-shape", "yaml-limit", "too-deep", "file-too-large", "intake-invalid", "invalid-options", "invalid-encoding", "encoding-unsupported", "not-text", "invalid-subtitles", "too-different", "cancelled", "internal-error", "export-failed"] as const;
 
 export const manifest: ToolManifest = {
   "id": "text-kit",
@@ -10,22 +12,9 @@ export const manifest: ToolManifest = {
   "related": [
     "sheet-kit"
   ],
-  "accepts": {
-    "types": [
-      "application/json",
-      "application/yaml",
-      "application/xml"
-    ],
-    "extensions": [
-      ".json",
-      ".yaml",
-      ".yml",
-      ".xml"
-    ],
-    "maxFiles": 50,
-    "maxBytes": 20000000
-  },
+  "accepts": textIntake,
   "operations": [
+    ...textOperations,
     {
       "id": "json",
       "input": [
@@ -37,14 +26,7 @@ export const manifest: ToolManifest = {
       "params": {
         "mode": {
           "type": "enum",
-          "values": [
-            "json",
-            "yaml-json",
-            "json-yaml",
-            "xml",
-            "xml-json",
-            "json-xml"
-          ],
+          "values": modes,
           "default": "json"
         },
         "jsonMode": {
@@ -78,14 +60,7 @@ export const manifest: ToolManifest = {
       "params": {
         "mode": {
           "type": "enum",
-          "values": [
-            "json",
-            "yaml-json",
-            "json-yaml",
-            "xml",
-            "xml-json",
-            "json-xml"
-          ],
+          "values": modes,
           "default": "json"
         },
         "yamlVersion": {
@@ -118,14 +93,7 @@ export const manifest: ToolManifest = {
       "params": {
         "mode": {
           "type": "enum",
-          "values": [
-            "json",
-            "yaml-json",
-            "json-yaml",
-            "xml",
-            "xml-json",
-            "json-xml"
-          ],
+          "values": modes,
           "default": "json"
         },
         "indent": {
@@ -150,14 +118,7 @@ export const manifest: ToolManifest = {
       "params": {
         "mode": {
           "type": "enum",
-          "values": [
-            "json",
-            "yaml-json",
-            "json-yaml",
-            "xml",
-            "xml-json",
-            "json-xml"
-          ],
+          "values": modes,
           "default": "json"
         },
         "xmlMode": {
@@ -195,14 +156,7 @@ export const manifest: ToolManifest = {
       "params": {
         "mode": {
           "type": "enum",
-          "values": [
-            "json",
-            "yaml-json",
-            "json-yaml",
-            "xml",
-            "xml-json",
-            "json-xml"
-          ],
+          "values": modes,
           "default": "json"
         },
         "xmlStyle": {
@@ -234,14 +188,7 @@ export const manifest: ToolManifest = {
       "params": {
         "mode": {
           "type": "enum",
-          "values": [
-            "json",
-            "yaml-json",
-            "json-yaml",
-            "xml",
-            "xml-json",
-            "json-xml"
-          ],
+          "values": modes,
           "default": "json"
         },
         "xmlStyle": {
@@ -256,6 +203,7 @@ export const manifest: ToolManifest = {
     }
   ],
   "actions": [
+    ...textActions,
     {
       "id": "json-formatter",
       "operation": "json",
@@ -377,6 +325,9 @@ export const manifest: ToolManifest = {
   "freeLimits": {
     "jsonBytes": 20000000,
     "xmlBytes": 20000000,
+    "subtitleBytes": 10000000,
+    "encodingBytes": 50000000,
+    "compareBytes": 5000000,
     "yamlBytes": 2000000
   },
   "requires": [],
@@ -384,6 +335,7 @@ export const manifest: ToolManifest = {
   "network": "none",
   "samples": [],
   "presets": [
+    ...textPresets,
     {
       "id": "json-formatter",
       "slug": "json-formatter",
@@ -727,6 +679,8 @@ export const manifest: ToolManifest = {
   ],
   "benchmarks": [],
   "dependencies": [
+    { "name": "chardet", "spdx": "MIT", "url": "https://github.com/runk/node-chardet", "use": "runtime" },
+    { "name": "diff", "spdx": "BSD-3-Clause", "url": "https://github.com/kpdecker/jsdiff", "use": "runtime" },
     {
       "name": "jsonc-parser",
       "spdx": "MIT",
@@ -767,10 +721,10 @@ export const manifest: ToolManifest = {
   "content": {
     "en": {
       "title": "Text tools",
-      "h1": "Make data readable.",
+      "h1": "Edit text files.",
       "tagline": "Keep data close.",
-      "description": "Format, check and convert JSON, YAML and XML. Files stay on this device.",
-      "answer": "Text tools format, check and convert JSON, YAML and XML on this device. JSON formatting keeps number literals and string escapes as written. YAML conversion supports version choices and large integers. XML conversion offers simple objects or JsonML. Choose one file or several; failed files are skipped, with individual results and a ZIP for successful files.",
+      "description": "Convert subtitles, fix text encoding, compare files and format structured data.",
+      "answer": "Text tools convert subtitles, shift cue timing, convert text to UTF-8 and compare two files. They also format, check and convert JSON, YAML and XML. JSON formatting keeps number literals and string escapes as written. When you format several data files, download individual results or a ZIP.",
       "featureList": [
         "Files stay on this device",
         "Strict JSON checks",
@@ -778,7 +732,7 @@ export const manifest: ToolManifest = {
         "XML and JSON conversion"
       ],
       "steps": [
-        "Choose JSON, YAML or XML files.",
+        "Choose your text files.",
         "Choose an action and its options.",
         "Read the result or download files."
       ],
@@ -797,6 +751,26 @@ export const manifest: ToolManifest = {
         }
       ],
       "paramLabels": {
+        ...Object.fromEntries([...offeredEncodings, ...unsupportedEncodings].filter(label => label !== 'auto').map(label => [label, label])),
+        "subtitles": "Subtitles",
+        "encoding": "Text encoding",
+        "compare": "Compare files",
+        "subFormat": "Subtitle format",
+        "vtt": "WebVTT",
+        "srt": "SRT",
+        "same": "Keep format",
+        "shiftMs": "Shift in milliseconds",
+        "fromCue": "Start at cue",
+        "sourceEncoding": "Source encoding",
+        "bom": "UTF-8 BOM",
+        "lineEndings": "Line endings",
+        "keep": "Keep line endings",
+        "lf": "LF",
+        "crlf": "CRLF",
+        "ignoreWhitespace": "Ignore whitespace",
+        "ignoreCase": "Ignore case",
+        "ignoreLineEndings": "Ignore line endings",
+        "context": "Context lines",
         "mode": "Action",
         "json": "JSON",
         "yaml-json": "YAML to JSON",
@@ -825,11 +799,54 @@ export const manifest: ToolManifest = {
         "keepComments": "Comments"
       },
       "ui": {
-        "application/json": "JSON",
-        "application/yaml": "YAML",
-        "application/xml": "XML",
+        ...textActionCopy,
+        ...textFormatLabels,
+        "dropHint.application/x-subrip": "SRT subtitles",
+        "dropHint.text/vtt": "WebVTT subtitles",
+        "dropHint.text/csv": "CSV files",
+        "optionHelp.subFormat.vtt": "Save subtitles for a web video player.",
+        "optionHelp.subFormat.srt": "Save numbered SRT cues.",
+        "optionHelp.subFormat.same": "Keep the original subtitle format.",
+        "optionHelp.lineEndings.keep": "Keep the original line breaks.",
+        "optionHelp.lineEndings.lf": "Use LF line breaks.",
+        "optionHelp.lineEndings.crlf": "Use CRLF line breaks.",
+        "optionLabel.bom.true": "Add BOM",
+        "optionLabel.bom.false": "Leave BOM out",
+        "optionHelp.bom.true": "Mark this file as UTF-8 for Excel.",
+        "optionHelp.bom.false": "Save UTF-8 text without a marker.",
+        "optionLabel.ignoreWhitespace.true": "Ignore edge spaces",
+        "optionLabel.ignoreWhitespace.false": "Compare spaces",
+        "optionHelp.ignoreWhitespace.true": "Skip spaces at the start and end of lines.",
+        "optionHelp.ignoreWhitespace.false": "Show changes to spaces.",
+        "optionLabel.ignoreCase.true": "Ignore case",
+        "optionLabel.ignoreCase.false": "Compare case",
+        "optionHelp.ignoreCase.true": "Treat uppercase and lowercase letters alike.",
+        "optionHelp.ignoreCase.false": "Show changes in letter case.",
+        "optionLabel.ignoreLineEndings.true": "Ignore line endings",
+        "optionLabel.ignoreLineEndings.false": "Compare line endings",
+        "optionHelp.ignoreLineEndings.true": "Treat LF and CRLF alike.",
+        "optionHelp.ignoreLineEndings.false": "Show changes between LF and CRLF.",
+        "shiftHelp": "Use a negative number to move cues earlier.",
+        "detectedEncoding": "Source encoding: {label} ({confidence})",
+        "encodingAlternatives": "Other possible encodings: {labels}",
+        "encodingReplacements": "Replacement characters: {count}",
+        "encodingPreview": "Text preview",
+        "compareOriginal": "Original",
+        "compareRevised": "Revised",
+        "compareSwap": "Swap order",
+        "compareNeedsFiles": "Choose the original file and the revised file.",
+        "compareIdentical": "The files match with these settings.",
+        "downloadPatch": "Download patch",
+        "downloadReport": "Download HTML",
+        "warning.low-confidence": "The source encoding is uncertain. Check the text before you use it.",
+        "warning.removed-cues": "Cues removed before the start: {count}.",
+        "warning.dropped-tags": "Subtitle tags removed: {count}.",
+        "warning.dropped-style": "Style blocks removed: {count}.",
+        "warning.dropped-region": "Region blocks removed: {count}.",
+        "warning.dropped-note": "Note blocks removed: {count}.",
+        "warning.dropped-cue-settings": "Cues with settings removed: {count}.",
         "bubbleIdle": "Drop it in.",
-        "menuLine": "Format and convert data",
+        "menuLine": "Convert and compare text",
         "menuBadge": "TXT",
         "openGroup": "Open text tools",
         "workspace": "Text tools",
@@ -841,19 +858,19 @@ export const manifest: ToolManifest = {
         "retry": "Try again",
         "done": "Done in {time}.",
         "files": "Files",
-        "fileBadgeOther": "File",
+        "fileBadgeOther": "FILE",
         "fileCountOne": "1 file",
         "fileCount": "{n} files",
         "removeFile": "Remove {name}",
         "removeSymbol": "\u00d7",
         "addFiles": "Add files",
         "privacyLine": "No upload. No account.",
-        "dropLabel": "Drop JSON, YAML or XML",
-        "dropHint": "JSON, YAML or XML files",
+        "dropLabel": "Drop text files",
+        "dropHint": "Text, subtitles or data files",
         "dropHint.application/json": "JSON files",
         "dropHint.application/yaml": "YAML files",
         "dropHint.application/xml": "XML files",
-        "unsupportedNext": "Choose JSON, YAML or XML instead.",
+        "unsupportedNext": "Choose a supported text or subtitle file.",
         "valid": "Valid.",
         "invalid": "Needs a look.",
         "errorLocation": "Line {line}, column {col}.",
@@ -920,9 +937,12 @@ export const manifest: ToolManifest = {
       "sampleLabels": {},
       "featureLabels": {},
       "limitLabels": {
-        "jsonBytes": "JSON input: up to 20 MB per file",
-        "xmlBytes": "XML input: up to 20 MB per file",
-        "yamlBytes": "YAML input: up to 2 MB"
+        "jsonBytes": "Each JSON input: up to 20 MB",
+        "xmlBytes": "Each XML input: up to 20 MB",
+        "yamlBytes": "YAML input: up to 2 MB",
+        "subtitleBytes": "Subtitles: up to 10 MB",
+        "encodingBytes": "Text encoding: up to 50 MB",
+        "compareBytes": "Each comparison input: up to 5 MB"
       },
       "errorMessages": {
         "invalid-json": "The JSON syntax could not be read. Correct the reported line and column, then try again.",
@@ -933,10 +953,14 @@ export const manifest: ToolManifest = {
         "xml-shape": "The JSON structure cannot represent XML. Choose the matching style and use valid text and attributes.",
         "yaml-limit": "The YAML has too many alias expansions or a cycle. Replace aliases with plain values, then try again.",
         "too-deep": "The data is nested beyond the YAML limit. Reduce nesting to 200 levels, then try again.",
-        "file-too-large": "The file exceeds the size limit. Choose YAML up to 2 MB, or JSON and XML up to 20 MB.",
-        "intake-invalid": "This action needs one file of the matching type. Choose a supported file, then try again.",
+        "file-too-large": "The file exceeds this action’s size or line limit. Try a smaller file.",
+        "intake-invalid": "The selection does not match this action. Check the file types and count, then try again.",
         "invalid-options": "These options are not supported for this action. Choose the options again, then retry.",
         "invalid-encoding": "The file encoding could not be read. Save it as UTF-8 or correct the XML encoding declaration.",
+        "encoding-unsupported": "This encoding cannot be read here. Save the source as UTF-8 in a text editor.",
+        "not-text": "The file contains a null character. Choose a plain text file or check its encoding.",
+        "invalid-subtitles": "A subtitle cue could not be read. Correct the subtitle format and timestamps.",
+        "too-different": "The comparison took too long. Try comparing smaller sections.",
         "cancelled": "The work was cancelled. Choose the file again when you are ready.",
         "internal-error": "The file could not be processed. Try again with a smaller file.",
         "export-failed": "The download could not be saved. Try downloading the result again."

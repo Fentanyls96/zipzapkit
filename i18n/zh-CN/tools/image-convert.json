@@ -1,0 +1,622 @@
+{
+  "content": {
+    "title": "图片格式转换",
+    "h1": "转换图片格式。",
+    "tagline": "JPG、PNG 或 WebP，还可以改尺寸。",
+    "description": "图片格式转换、裁剪、旋转、翻转，SVG 转 PNG，生成 favicon。在你的设备上预览并下载结果。",
+    "answer": "在你的设备上转换位图格式，裁剪、旋转或翻转图片，把清理过的 SVG 渲染成 PNG，或生成 favicon 图标包。保存前，实时预览会显示裁剪和旋转效果。支持哪些位图格式取决于浏览器的解码器；动图只取第一帧。输出文件不含原文件的元数据。不支持 HEIC 和 HEIF。",
+    "featureList": [
+      "所有功能免费",
+      "不上传文件",
+      "去除 EXIF 和 GPS 元数据"
+    ],
+    "steps": [
+      "打开 JPG、PNG 或 WebP；其他格式取决于你的浏览器。",
+      "选择格式和尺寸，然后转换。",
+      "下载前对比预览。文件可能变大或损失细节。"
+    ],
+    "faq": [
+      {
+        "q": "能打开哪些图片？",
+        "a": "可以打开 JPG、PNG 和 WebP；浏览器支持时还能打开 AVIF 和 GIF。动图只取第一帧；不支持 HEIC 和 HEIF。"
+      },
+      {
+        "q": "我的图片会离开这台设备吗？",
+        "a": "图片在你的浏览器中处理。文件名和内容不会被上传或记录。"
+      },
+      {
+        "q": "EXIF 和 GPS 信息会怎样？",
+        "a": "输出文件只使用图片像素，不复制原文件的元数据。浏览器可能会加入基本的格式信息。"
+      },
+      {
+        "q": "JPG 能保留透明背景吗？",
+        "a": "JPG 会用你选择的背景色填充透明区域。PNG 和 WebP 可以保持透明。"
+      },
+      {
+        "q": "改尺寸会把图片放大吗？",
+        "a": "改尺寸绝不会让图片比原图更宽或更高。开启“保持比例”会同时满足宽高两个上限；关闭后图片可能被拉伸。"
+      },
+      {
+        "q": "文件会变小吗？",
+        "a": "大小取决于图片、格式、质量和浏览器，结果可能更大。JPG 和 WebP 可能损失细节，请对比预览。"
+      },
+      {
+        "q": "某张图片失败了怎么办？",
+        "a": "其他图片会继续处理。“重新开始”会取消这批任务并清除结果。"
+      },
+      {
+        "q": "图片最大能多大？",
+        "a": "上限为 40 百万像素，但浏览器内存可能会更早用尽。更大的图片请先用其他应用缩小。"
+      },
+      {
+        "q": "可以离线使用吗？",
+        "a": "工具加载完成后，转换和打包 ZIP 都无需联网。请保持此页面打开。"
+      },
+      {
+        "q": "能裁剪或旋转图片吗？",
+        "a": "放入一张图片后，选择“图片裁剪”或“图片旋转”。保存 PNG 前，实时预览会随你的设置更新。"
+      },
+      {
+        "q": "能把 SVG 渲染成图片吗？",
+        "a": "选择“SVG 转 PNG”并设置输出尺寸。渲染前会删除脚本、样式和外部引用；不支持的 SVG 特性可能会被略去。"
+      },
+      {
+        "q": "能生成 favicon 吗？",
+        "a": "放入一张位图后，选择“生成 favicon”。ZIP 中包含一个 ICO、多个尺寸的 PNG 和一段 HTML 代码。"
+      },
+      {
+        "q": "能不转换格式就去除照片信息吗？",
+        "a": "对 JPEG、PNG 或 WebP 选择“去除照片信息”。它会原样复制图像数据，并在删除前显示检测到的信息。"
+      }
+    ],
+    "paramLabels": {
+      "0": "不旋转",
+      "90": "顺时针 90°",
+      "180": "180°",
+      "270": "逆时针 90°",
+      "format": "输出格式",
+      "image/jpeg": "JPEG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "quality": "质量",
+      "resize": "改尺寸",
+      "maxWidth": "最大宽度（像素）",
+      "maxHeight": "最大高度（像素）",
+      "keepAspect": "保持比例",
+      "background": "JPEG 背景色",
+      "mode": "操作",
+      "convert": "图片格式转换",
+      "crop": "图片裁剪",
+      "rotate": "图片旋转",
+      "svg": "SVG 转 PNG",
+      "favicon": "生成 favicon",
+      "aspect": "裁剪形状",
+      "free": "自由裁剪",
+      "1:1": "正方形",
+      "4:3": "4:3",
+      "16:9": "16:9",
+      "custom": "自定义比例",
+      "cropX": "左侧（%）",
+      "cropY": "顶部（%）",
+      "cropWidth": "宽度（%）",
+      "cropHeight": "高度（%）",
+      "ratioWidth": "比例宽",
+      "ratioHeight": "比例高",
+      "angle": "旋转",
+      "flipX": "水平翻转",
+      "flipY": "垂直翻转",
+      "svgWidth": "PNG 宽度",
+      "svgHeight": "PNG 高度",
+      "remove-details": "去除照片信息"
+    },
+    "ui": {
+      "outcomeReady.convert": "你会得到 **{n} 张图片**，格式为 {format}。",
+      "outcomeReady.convertOne": "你会得到 **{n} 张图片**，格式为 {format}。",
+      "question.convert": "要转成哪种图片格式？",
+      "help.convert": "选择 JPG、PNG 或 WebP。需要的话还可以改尺寸。",
+      "buttonPlain.convert": "转换图片",
+      "outcomePlain.convert": "你会得到**转换后的图片**。",
+      "done.convert": "你的文件准备好了。",
+      "question.crop": "要保留哪一部分？",
+      "help.crop": "设置裁剪区域和形状。保存前检查预览。",
+      "buttonPlain.crop": "保存裁剪结果",
+      "outcomePlain.crop": "你会得到保留区域的**一张 PNG**。",
+      "done.crop": "你的文件准备好了。",
+      "question.rotate": "要朝哪个方向？",
+      "help.rotate": "旋转或翻转图片。保存前检查预览。",
+      "buttonPlain.rotate": "保存旋转结果",
+      "outcomePlain.rotate": "你会得到应用了更改的**一张 PNG**。",
+      "done.rotate": "你的文件准备好了。",
+      "question.svg": "PNG 要多大？",
+      "help.svg": "设置宽度和高度（像素）。",
+      "buttonPlain.svg": "生成 PNG",
+      "outcomePlain.svg": "你会得到所选尺寸的**一张 PNG**。",
+      "done.svg": "你的文件准备好了。",
+      "question.favicon": "准备生成网站图标了吗？",
+      "help.favicon": "正在准备图标。准备好后下载 ZIP。",
+      "buttonPlain.favicon": "生成图标",
+      "outcomePlain.favicon": "你会得到**一个 ZIP**，内含 ICO、PNG 图标和 HTML。",
+      "done.favicon": "你的文件准备好了。",
+      "button.convert": "生成 {n} 张图片",
+      "button.convertOne": "生成 {n} 张图片",
+      "outcome.convert": "你会得到**最多 {n} 张图片**，格式为 {format}。",
+      "outcome.convertOne": "如果支持，你会得到 **{n} 张图片**，格式为 {format}。",
+      "menuBadge": "IMG",
+      "actionHint.convert": "JPG、PNG 或 WebP，也能改尺寸和压缩",
+      "action.convert": "图片格式转换",
+      "accountRequirement": "无需注册。",
+      "browserStorage": "临时文件使用浏览器存储或页面内存。“重新开始”会尝试清除它们；关闭的标签页可能会留下文件，直到你下次访问。付费使用还会存储许可证和结账数据。",
+      "workspace": "你的图片",
+      "convert": "转换",
+      "working": "处理中…",
+      "reset": "重新开始",
+      "download": "下载",
+      "downloadSelected": "下载图片",
+      "downloadAll": "全部下载",
+      "settings": "图片设置",
+      "before": "原图",
+      "after": "转换后",
+      "files": "图片",
+      "name": "文件",
+      "original": "原始大小和尺寸",
+      "result": "新的大小和尺寸",
+      "pending": "就绪",
+      "inBoxOne": "已放入 {n} 张图片",
+      "inBox": "已放入 {n} 张图片",
+      "previewEmpty": "转换后即可查看结果。",
+      "previewLoading": "正在打开预览…",
+      "progress": "第 {done} / {total} 个文件",
+      "batchSummary": "已转换 {converted} 个，跳过 {skipped} 个",
+      "fileProgress": "{name} 的进度",
+      "decoding": "正在打开…",
+      "encoding": "正在转换…",
+      "checked": "已检查",
+      "waiting": "等待中",
+      "complete": "已转换 {converted} 个",
+      "failed": "以下文件无法转换",
+      "decodes": "可打开",
+      "encodes": "可保存",
+      "detecting": "正在检查格式…",
+      "none": "无",
+      "image/jpeg": "JPEG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "image/avif": "AVIF",
+      "image/gif": "GIF",
+      "application/zip": "ZIP",
+      "formatNote": "动图只取第一帧。不支持 HEIC 和 HEIF。",
+      "qualityNote": "质量设置作用于 JPG 和 WebP。请检查预览；文件可能变大。",
+      "byteSize": "{bytes} 字节",
+      "byteSizeOne": "{bytes} 字节",
+      "larger": "比原文件大",
+      "dimensions": "{width} × {height} px",
+      "select": "预览 {name}",
+      "previewError": "无法显示预览。你仍然可以下载结果。",
+      "menuLine": "转换格式、改尺寸、下载图片。",
+      "bubbleIdle": "把你的图片拖进来。",
+      "dropHint": "JPG、PNG、WebP、AVIF 或 GIF",
+      "help": "打开图片帮助",
+      "controls": "文件操作",
+      "done": "用时 {time}",
+      "openGroup": "打开图片",
+      "unsupportedNext": "请选择 JPG、PNG 或 WebP 图片。",
+      "helpSymbol": "?",
+      "image/svg+xml": "SVG",
+      "actionHint.crop": "裁掉边缘",
+      "action.crop": "图片裁剪",
+      "actionHint.rotate": "旋转或翻转",
+      "action.rotate": "图片旋转",
+      "actionHint.svg": "每个文件一张 PNG，另附 ZIP",
+      "action.svg": "SVG 转 PNG",
+      "actionHint.favicon": "网站需要的各种图标尺寸",
+      "action.favicon": "生成 favicon",
+      "ready": "就绪",
+      "editComplete": "好了，拿去吧。",
+      "apply": "保存图片",
+      "makeFavicon": "生成 favicon",
+      "livePreview": "实时预览",
+      "previewWorking": "正在更新预览…",
+      "cropHelp": "用百分比设置裁剪区域。选择形状或输入比例。",
+      "rotateHelp": "按四分之一圈旋转，再水平或垂直翻转。",
+      "svgHelp": "选择 PNG 尺寸。脚本、样式和外部引用会被删除。",
+      "faviconHelp": "ZIP 中包含一个 ICO、PNG 图标和一段 HTML 代码。",
+      "faviconSnippet": "<link rel=\"icon\" href=\"favicon.ico\" sizes=\"16x16 32x32 48x48\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"icon-32.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"icon-180.png\">\n",
+      "action.remove-details": "去除照片信息",
+      "actionHint.remove-details": "保留画面，去除隐藏信息",
+      "question.remove-details": "这些照片里有哪些信息？",
+      "help.remove-details": "查看找到的信息，然后删除。画面保持不变。",
+      "done.remove-details": "你的照片准备好了。",
+      "button.remove-details": "去除信息",
+      "outcome.remove-details": "你会在一个 ZIP 中得到**去除了隐藏信息的照片**。",
+      "outcome.remove-detailsOne": "你会得到**一张去除了隐藏信息的照片**。",
+      "photoWorkspace": "照片信息",
+      "photoFound": "找到的信息",
+      "photoRemoved": "保存的副本已不再包含这里列出的信息。",
+      "photoFallback": "photo",
+      "photoZip": "photos.zip",
+      "photo.camera": "相机",
+      "photo.date": "拍摄日期",
+      "photo.location": "含位置信息",
+      "photo.software": "软件",
+      "photo.comment": "注释",
+      "photoYes": "是",
+      "photoNo": "否",
+      "photoUnknown": "未找到",
+      "photoOrientation": "保留显示方向。其他 Exif 信息全部删除。",
+      "retry": "重试"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "maxPixels": "解码后的图片上限为 40 百万像素。"
+    },
+    "errorMessages": {
+      "file-too-large": "这个文件超出大小上限。请选择更小的文件。",
+      "too-many-files": "选择的文件太多。请少选一些。",
+      "export-failed": "无法保存下载文件。请重新下载。",
+      "codec-unavailable": "此浏览器无法转换图片。请换用更新的浏览器。",
+      "decode-unsupported": "此浏览器打不开这种格式。请换一张图片。",
+      "encode-unsupported": "此浏览器无法保存为这种格式。请选择 JPG 或 PNG。",
+      "image-invalid": "无法读取这张图片。请换一个文件。",
+      "image-too-large": "这张图片超出像素上限。请先用其他应用缩小。",
+      "invalid-options": "这些设置无效。请检查尺寸、质量和背景色。",
+      "intake-invalid": "打不开这些文件。请少选几张或选更小的图片。",
+      "cancelled": "转换已停止。准备好后可重新开始。",
+      "file-unavailable": "本地文件不可用。请重新选择。",
+      "file-not-found": "本地文件已被移除。请重新选择。",
+      "internal-error": "图片处理失败。请重试。",
+      "unknown-operation": "该操作不可用。请重新开始。",
+      "svg-invalid": "无法读取这个 SVG。请先另存为更小、更简单的 SVG。",
+      "photo-invalid": "无法安全读取这张照片。请选择完好的 JPEG、PNG 或 WebP。",
+      "storage-required": "本地存储不可用或已满。请腾出空间后重试。"
+    }
+  },
+  "presets": {
+    "png-to-jpg": {
+      "title": "PNG 转 JPG",
+      "h1": "PNG 转 JPG。",
+      "tagline": "放入 PNG，得到 JPG。",
+      "description": "在你的设备上把 PNG 图片转成 JPEG。下载前可为透明区域选择背景色，并调整 JPEG 质量。",
+      "answer": "PNG 转 JPG 在本设备上把 PNG 图片转成 JPEG，不会上传。JPEG 不支持透明，所以透明区域会填充你选择的背景色。设置 JPEG 质量，按需改尺寸，并对比预览。多个文件可一起转换，可分别下载，也可下载一个 ZIP。不会复制原文件的元数据。",
+      "steps": [
+        "选择要转换的 PNG 图片。",
+        "选择背景色和 JPEG 质量。",
+        "对比预览，然后下载 JPG。"
+      ],
+      "faq": [
+        {
+          "q": "透明区域会变成什么？",
+          "a": "JPEG 不支持透明，所以透明区域会使用你选择的背景色。默认是白色。"
+        },
+        {
+          "q": "JPG 会比 PNG 小吗？",
+          "a": "照片通常会变小，而纯色插图和截图可能变大或出现压缩瑕疵。下载前请对比大小和预览。"
+        },
+        {
+          "q": "能一次转换多个 PNG 吗？",
+          "a": "每个文件按顺序单独转换。可逐个下载，或打包成 ZIP 一起下载。"
+        }
+      ]
+    },
+    "jpg-to-png": {
+      "title": "JPG 转 PNG",
+      "h1": "JPG 转 PNG。",
+      "tagline": "放入 JPG，得到 PNG。",
+      "description": "在本地把 JPEG 转成 PNG。PNG 会保留解码后的像素，但无法找回 JPEG 压缩已丢失的细节。",
+      "answer": "JPG 转 PNG 在本设备上解码 JPEG 图片，把相同的像素保存为 PNG，不会上传。PNG 会原样保存这些像素，不会再损失细节，但 JPEG 压缩已丢失的细节不会恢复。文件通常会变大。多张图片可一起转换，可分别下载，也可下载一个 ZIP。不会复制原文件的元数据。",
+      "steps": [
+        "选择要转换的 JPG 图片。",
+        "如需更小的图片，可以改尺寸。",
+        "对比预览，然后下载 PNG。"
+      ],
+      "faq": [
+        {
+          "q": "转成 PNG 画质会变好吗？",
+          "a": "不会。PNG 会原样保留解码后的像素，但无法找回 JPEG 压缩丢掉的细节。"
+        },
+        {
+          "q": "为什么 PNG 更大？",
+          "a": "PNG 保存照片像素时不做有损压缩，所以照片通常比 JPG 占用更多空间。"
+        },
+        {
+          "q": "PNG 会有透明背景吗？",
+          "a": "不会。JPG 本身没有透明信息可保留，所以 PNG 完全不透明。"
+        }
+      ]
+    },
+    "webp-to-jpg": {
+      "title": "WebP 转 JPG",
+      "h1": "WebP 转 JPG。",
+      "tagline": "放入 WebP，得到 JPG。",
+      "description": "用浏览器解码器打开 WebP 图片，另存为 JPEG，供需要 JPEG 的应用使用。透明像素使用你选的背景色。",
+      "answer": "WebP 转 JPG 用浏览器的解码器打开 WebP 图片，在本设备上保存 JPEG 副本，不会上传。透明像素会填充你选择的背景色。设置 JPEG 质量，可选择改尺寸，然后对比预览。动态 WebP 只取第一帧。多张图片可一起转换，可分别下载，也可下载一个 ZIP。",
+      "steps": [
+        "选择要转换的 WebP 图片。",
+        "选择背景色和 JPEG 质量。",
+        "对比预览，然后下载 JPG。"
+      ],
+      "faq": [
+        {
+          "q": "为什么要把 WebP 转成 JPG？",
+          "a": "有些应用、打印机和旧软件打不开 WebP。JPG 几乎在哪里都能打开。"
+        },
+        {
+          "q": "动态 WebP 怎么处理？",
+          "a": "只转换第一帧。动画不会保留。"
+        },
+        {
+          "q": "透明部分会怎样？",
+          "a": "JPEG 不支持透明，所以透明区域会使用你选择的背景色。"
+        }
+      ]
+    },
+    "jpg-to-webp": {
+      "title": "JPG 转 WebP",
+      "h1": "JPG 转 WebP。",
+      "tagline": "放入 JPG，得到 WebP。",
+      "description": "把 JPEG 照片转成 WebP，可调质量、可选改尺寸。只有浏览器能编码 WebP 时才能输出 WebP。",
+      "answer": "JPG 转 WebP 在本设备上把 JPEG 照片重新编码为 WebP，不会上传。下载前选择质量，按需改尺寸，并对比大小和预览。能否输出 WebP 取决于浏览器的编码器，不可用时页面会提示。多张照片可一起转换，可分别下载，也可下载一个 ZIP。",
+      "steps": [
+        "选择要转换的 JPG 照片。",
+        "设置 WebP 质量，可选改尺寸。",
+        "对比大小和预览，然后下载。"
+      ],
+      "faq": [
+        {
+          "q": "WebP 会比 JPG 小吗？",
+          "a": "通常会，但不一定。这取决于照片、你设置的质量和浏览器的编码器，请对比显示的大小。"
+        },
+        {
+          "q": "所有浏览器都能生成 WebP 吗？",
+          "a": "不是。如果你的浏览器无法编码 WebP，页面会告诉你，并提供它能生成的格式。"
+        },
+        {
+          "q": "画质会损失吗？",
+          "a": "在这些设置下 WebP 是有损压缩，而原 JPG 本身也已压缩过。替换原图前请检查预览。"
+        }
+      ]
+    },
+    "png-to-webp": {
+      "title": "PNG 转 WebP",
+      "h1": "PNG 转 WebP。",
+      "tagline": "放入 PNG，得到 WebP。",
+      "description": "把 PNG 图像转成 WebP，保留透明效果。WebP 使用所选的质量设置，下载前请对比结果。",
+      "answer": "PNG 转 WebP 在本设备上把 PNG 插图和截图转成 WebP，不会上传，并保留透明效果。WebP 使用你选择的质量，细节可能会变化；下载前请对比预览和大小。能否输出取决于浏览器的 WebP 编码器。多张图片可一起转换，可分别下载，也可下载一个 ZIP。",
+      "steps": [
+        "选择要转换的 PNG 图片。",
+        "设置 WebP 质量，可选改尺寸。",
+        "对比大小和预览，然后下载。"
+      ],
+      "faq": [
+        {
+          "q": "透明效果会保留吗？",
+          "a": "会。WebP 支持透明，所以透明区域保持透明。"
+        },
+        {
+          "q": "WebP 会改变画面吗？",
+          "a": "可能会。WebP 使用你选择的质量，质量较低时锐利的边缘和小字可能变模糊。"
+        },
+        {
+          "q": "为什么我无法生成 WebP？",
+          "a": "你的浏览器没有 WebP 编码器。请选择 PNG 或 JPG，或在能生成 WebP 的浏览器中打开此页面。"
+        }
+      ]
+    },
+    "compress-jpg": {
+      "title": "JPG 压缩",
+      "h1": "压缩 JPG。",
+      "tagline": "放入 JPG，选择质量。",
+      "description": "按你选择的质量重新编码 JPEG 照片。可对比输出大小和预览；结果可能比原图更大。",
+      "answer": "JPG 压缩在本设备上按你选择的质量重新编码 JPEG 照片，不会上传。质量越低，文件越小，压缩瑕疵也越明显。页面会在预览旁显示新的大小；如果原图已经压缩过，结果可能比原图更大。改尺寸可以进一步减小体积。不会复制元数据。",
+      "steps": [
+        "选择要压缩的 JPG 照片。",
+        "降低质量或开启改尺寸。",
+        "对比大小和预览，然后下载。"
+      ],
+      "faq": [
+        {
+          "q": "怎样让 JPG 更小？",
+          "a": "降低质量，或开启改尺寸并设置更小的上限。两种改动都会在下载前显示在预览中。"
+        },
+        {
+          "q": "为什么文件反而变大了？",
+          "a": "原图的压缩程度已经高于你选择的质量。请降低质量，或保留原图。"
+        },
+        {
+          "q": "压缩会去除 EXIF 和 GPS 信息吗？",
+          "a": "会。新文件根据像素重新写出，不会复制原文件的元数据。"
+        }
+      ]
+    },
+    "resize-image": {
+      "title": "图片改尺寸",
+      "h1": "图片改尺寸。",
+      "tagline": "放入图片，选择尺寸。",
+      "description": "把图片缩小到你设定的尺寸以内，保持宽高比，绝不放大原图。转换前先设好上限。",
+      "answer": "图片改尺寸在本设备上把图片缩小到你设定的宽度和高度以内，不会上传。除非你关闭，否则会保持比例；图片绝不会被放大到超过原尺寸。可保存为 JPG、PNG 或 WebP。多张图片可一起改尺寸，可分别下载，也可下载一个 ZIP。",
+      "steps": [
+        "选择要改尺寸的图片。",
+        "设置最大宽度和高度。",
+        "对比预览，然后下载。"
+      ],
+      "faq": [
+        {
+          "q": "图片会被拉伸吗？",
+          "a": "开启“保持比例”时不会。图片会缩放到同时符合宽高两个上限。"
+        },
+        {
+          "q": "能把图片放大吗？",
+          "a": "不能。改尺寸只会缩小；已经在上限以内的图片保持原尺寸。"
+        },
+        {
+          "q": "能批量改一整个文件夹的图片吗？",
+          "a": "把图片一起拖进来。每张都按相同的上限改尺寸，可单独下载，也可打包成 ZIP 下载。"
+        }
+      ]
+    },
+    "crop-image": {
+      "title": "图片裁剪",
+      "h1": "裁剪图片。",
+      "tagline": "保留你想要的部分。",
+      "description": "按自由选区、正方形、4:3、16:9 或自定义比例裁剪图片。调整区域时，实时预览显示结果。",
+      "steps": [
+        "选择一张要裁剪的图片。",
+        "设置区域和裁剪形状。",
+        "把选中的区域保存为 PNG。"
+      ],
+      "faq": [
+        {
+          "q": "能移动裁剪框吗？",
+          "a": "用“左侧”和“顶部”定位。“宽度”和“高度”以百分比设定区域大小。"
+        },
+        {
+          "q": "可以裁成哪些形状？",
+          "a": "自由选区、正方形、4:3、16:9，或你输入的比例。拖动时选区保持该形状。"
+        },
+        {
+          "q": "裁剪会降低画质吗？",
+          "a": "保留的像素以 PNG 保存，不做有损压缩。图片变小只是因为裁掉的区域没了。"
+        }
+      ],
+      "answer": "图片裁剪在本设备上把一张图片裁成你选定的区域，不会上传。可拖出自由选区，或锁定为正方形、4:3、16:9 或自定义比例，调整时可看实时预览。结果保存为 PNG，保留区域不会被再次压缩。不会复制原文件的元数据。"
+    },
+    "rotate-image": {
+      "title": "图片旋转",
+      "h1": "旋转图片。",
+      "tagline": "转个方向，翻个面。",
+      "description": "按四分之一圈旋转图片，或水平、垂直镜像翻转。查看实时预览后，把结果保存为 PNG。",
+      "steps": [
+        "选择要旋转的图片。",
+        "设置旋转和翻转方向。",
+        "检查预览并保存 PNG。"
+      ],
+      "faq": [
+        {
+          "q": "图片会被拉伸吗？",
+          "a": "四分之一圈旋转和翻转都会保留图片原有的像素。输出为不含原元数据的 PNG。"
+        },
+        {
+          "q": "旋转的同时还能翻转吗？",
+          "a": "可以。可单独水平或垂直镜像，也可与四分之一圈旋转一起使用。"
+        },
+        {
+          "q": "为什么结果是 PNG？",
+          "a": "PNG 保存旋转后的像素时不做有损压缩。如需 JPG 或 WebP，之后再转换。"
+        }
+      ],
+      "answer": "图片旋转在本设备上把一张图片按四分之一圈旋转，或水平、垂直镜像，不会上传。保存前可通过实时预览查看结果。输出是根据旋转后像素写出的 PNG，不会再次压缩。原元数据（包括方向标记）不会被复制。"
+    },
+    "svg-to-png": {
+      "title": "SVG 转 PNG",
+      "h1": "SVG 转 PNG。",
+      "tagline": "给你的 SVG 定个像素尺寸。",
+      "description": "按你选的宽高把 SVG 渲染成 PNG，渲染前删除脚本、样式和外部引用。可多选 SVG，分别得到 PNG 并附 ZIP。",
+      "steps": [
+        "选择一个简单的 SVG 文件。",
+        "设置 PNG 的宽度和高度。",
+        "检查渲染预览并保存。"
+      ],
+      "faq": [
+        {
+          "q": "外部图片或字体会加载吗？",
+          "a": "外部引用、脚本和样式都会被删除。请保存一个自包含的 SVG，只用矢量图形和本地文字。"
+        },
+        {
+          "q": "能一次转换多个 SVG 吗？",
+          "a": "每个 SVG 按顺序单独处理。可逐个下载 PNG，或打包成一个 ZIP 一起下载。"
+        },
+        {
+          "q": "一个损坏的 SVG 会影响其他文件吗？",
+          "a": "该文件会显示错误，其余文件继续处理。"
+        }
+      ],
+      "answer": "SVG 转 PNG 在本设备上清理 SVG 内容，并按所选尺寸渲染成 PNG 图片。解码前会删除脚本、事件处理程序、外部图片和外部引用。多个 SVG 文件分别处理，生成单独的 PNG 下载和一个 ZIP。失败的文件不会影响其他文件。复杂图形可能受浏览器渲染能力和可用内存限制。"
+    },
+    "favicon-generator": {
+      "title": "favicon 图标生成",
+      "h1": "生成 favicon 图标。",
+      "tagline": "给你的网站一张小小的脸。",
+      "description": "用一张图片生成 favicon ZIP：含 16×16、32×32、48×48 图标的 favicon.ico，多种尺寸 PNG 和现成的 HTML 代码。",
+      "steps": [
+        "选择一张图片作为图标。",
+        "生成图标前先检查图片。",
+        "下载并解压 favicon ZIP。"
+      ],
+      "faq": [
+        {
+          "q": "ZIP 里有什么？",
+          "a": "其中有一个包含 16×16、32×32 和 48×48 图像的 ICO，以及多种尺寸的 PNG。HTML 代码会链接 favicon 和触屏图标。"
+        },
+        {
+          "q": "ZIP 里具体包含哪些文件？",
+          "a": "一个含三种尺寸的 favicon.ico、PNG 图标和一段 HTML 代码。把文件复制到你的网站，再把代码粘贴到页面的 head 中。"
+        },
+        {
+          "q": "该用什么样的图片？",
+          "a": "形状简单的方形图片在小尺寸下依然清晰可辨。带透明背景的 PNG 能让四角保持透明。"
+        }
+      ],
+      "answer": "favicon 图标生成在本设备上把一张图片做成 favicon 图标包，不会上传。ZIP 中有包含 16×16、32×32 和 48×48 图标的 favicon.ico，含触屏图标在内的多种尺寸 PNG，以及一段可粘贴到页面 head 中的 HTML 代码。请用方形图片；其他形状会被缩放放入正方形中。"
+    },
+    "remove-exif": {
+      "title": "去除照片信息",
+      "h1": "去除照片信息。",
+      "tagline": "保留画面，丢掉隐藏信息。",
+      "description": "去除 JPEG、PNG、WebP 照片中的 Exif、位置、注释等隐藏元数据，不重新编码。可先查看信息，批量下载为 ZIP。",
+      "answer": "去除照片信息在你的设备上重写 JPEG、PNG 和 WebP 文件容器，不会重新编码图像数据。它会删除 Exif、XMP、注释和其他受支持的元数据，同时保留颜色配置文件和动画。JPEG 的显示方向会保存在一条最小的 Exif 记录中。删除前可查看检测到的信息。多张照片会生成一个 ZIP；容器损坏的文件会被拒绝。",
+      "steps": [
+        "选择 JPEG、PNG 或 WebP 照片。",
+        "删除前查看找到的信息。",
+        "下载清理后的照片或 ZIP。"
+      ],
+      "faq": [
+        {
+          "q": "去除信息会改变画面吗？",
+          "a": "图像数据原样复制，不会重新编码。颜色配置文件和动画数据块会保留。"
+        },
+        {
+          "q": "为什么还会留下一些 Exif？",
+          "a": "必要时会保留一条最小的 JPEG Exif 记录，用来保存显示方向。相机、GPS、缩略图和 MakerNotes 都会删除。"
+        },
+        {
+          "q": "删除前会显示哪些信息？",
+          "a": "会显示识别出的相机、拍摄日期、软件和注释，以及是否含位置信息。未识别的元数据也可能被删除，但不会出现在这份摘要中。"
+        },
+        {
+          "q": "损坏的照片会被修复吗？",
+          "a": "格式异常的文件会在保存前被拒绝。请选择完好的原图再试。"
+        }
+      ]
+    },
+    "remove-photo-location": {
+      "title": "去除照片位置信息",
+      "h1": "去除照片位置信息。",
+      "tagline": "分享照片，不带位置。",
+      "description": "检查照片是否含位置元数据，并连同相机信息和注释一起删除。JPEG、PNG、WebP 图像数据保持不变。",
+      "answer": "去除照片位置信息在你的设备上检查 JPEG、PNG 和 WebP 的元数据，然后删除受支持的元数据块，不会重新编码图片。删除前会显示是否含 GPS，以及检测到的相机、日期、软件和注释。颜色配置文件、动画和 JPEG 显示方向都会保留。多张照片会打包成 ZIP 一起下载。画面中可见的地点仍然可见。",
+      "steps": [
+        "选择 JPEG、PNG 或 WebP 照片。",
+        "删除前查看找到的信息。",
+        "下载清理后的照片或 ZIP。"
+      ],
+      "faq": [
+        {
+          "q": "能隐藏画面里出现的地点吗？",
+          "a": "它删除的是隐藏的位置元数据，不会去掉画面中可见的地标或文字。"
+        },
+        {
+          "q": "竖拍的照片会变成横的吗？",
+          "a": "必要时会保留一条最小的 JPEG Exif 记录，用来保存显示方向。相机、GPS、缩略图和 MakerNotes 都会删除。"
+        },
+        {
+          "q": "能批量清理照片吗？",
+          "a": "选择多张 JPEG、PNG 或 WebP 照片，即可得到一个 ZIP。不支持的格式会留在各自的选择分组中。"
+        },
+        {
+          "q": "损坏的照片会被修复吗？",
+          "a": "格式异常的文件会在保存前被拒绝。请选择完好的原图再试。"
+        }
+      ]
+    }
+  }
+}

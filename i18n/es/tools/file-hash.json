@@ -1,136 +1,136 @@
 {
   "content": {
-    "title": "⟦es⟧ File checksum",
-    "h1": "⟦es⟧ Check your file.",
-    "tagline": "⟦es⟧ Make a checksum. Compare it with the original.",
-    "description": "⟦es⟧ Calculate SHA-256, SHA-1 or SHA-512 file checksums on your device. Compare an expected value and download a checksum list for several files.",
-    "answer": "⟦es⟧ File checksum calculates SHA-256, SHA-1 or SHA-512 for any file on your device. Files are read in chunks inside a worker, without uploading their contents. Paste an expected hexadecimal value to check for a match. Several files appear in a results table and a downloadable checksum list. A matching checksum does not prove a file is safe.",
+    "title": "Suma de verificación de archivos",
+    "h1": "Comprueba tu archivo.",
+    "tagline": "Crea una suma de verificación. Compárala con la original.",
+    "description": "Calcula sumas de verificación SHA-256, SHA-1 o SHA-512 en tu dispositivo. Compara con un valor esperado y descarga una lista para varios archivos.",
+    "answer": "«Suma de verificación de archivos» calcula SHA-256, SHA-1 o SHA-512 de cualquier archivo en tu dispositivo. Los archivos se leen por partes dentro de un worker, sin subir su contenido. Pega un valor hexadecimal esperado para comprobar si coincide. Si son varios archivos, aparecen en una tabla de resultados y en una lista de sumas de verificación descargable. Que la suma coincida no demuestra que un archivo sea seguro.",
     "featureList": [
-      "⟦es⟧ Any file type",
-      "⟦es⟧ Chunked file reading",
-      "⟦es⟧ No file uploads"
+      "Cualquier tipo de archivo",
+      "Lectura del archivo por partes",
+      "Sin subir archivos"
     ],
     "steps": [
-      "⟦es⟧ Choose files to check.",
-      "⟦es⟧ Choose a checksum and compare an expected value.",
-      "⟦es⟧ Download the checksum list."
+      "Elige los archivos que quieres comprobar.",
+      "Elige un tipo de suma y compara con un valor esperado.",
+      "Descarga la lista de sumas de verificación."
     ],
     "faq": [
       {
-        "q": "⟦es⟧ Which checksum should I choose?",
-        "a": "⟦es⟧ SHA-256 is the default. Choose SHA-1 or SHA-512 to match the value supplied with your file."
+        "q": "¿Qué suma de verificación debo elegir?",
+        "a": "SHA-256 es la opción predeterminada. Elige SHA-1 o SHA-512 para que coincida con el valor que acompaña a tu archivo."
       },
       {
-        "q": "⟦es⟧ Does a match mean the file is safe?",
-        "a": "⟦es⟧ A match confirms agreement with the supplied checksum. Trust depends on where that expected value came from."
+        "q": "Si la suma coincide, ¿el archivo es seguro?",
+        "a": "Una coincidencia confirma que concuerda con la suma de verificación proporcionada. La confianza depende de dónde salió ese valor esperado."
       },
       {
-        "q": "⟦es⟧ Can I check several files?",
-        "a": "⟦es⟧ Each file gets its own checksum in a table. Download them together as one checksum list."
+        "q": "¿Puedo comprobar varios archivos?",
+        "a": "Cada archivo obtiene su propia suma de verificación en una tabla. Descárgalas juntas en una sola lista."
       }
     ],
     "paramLabels": {
-      "algorithm": "⟦es⟧ Checksum",
-      "sha256": "⟦es⟧ SHA-256",
-      "sha1": "⟦es⟧ SHA-1",
-      "sha512": "⟦es⟧ SHA-512",
-      "expected": "⟦es⟧ Expected checksum"
+      "algorithm": "Suma de verificación",
+      "sha256": "SHA-256",
+      "sha1": "SHA-1",
+      "sha512": "SHA-512",
+      "expected": "Suma de verificación esperada"
     },
     "ui": {
-      "action.checksum": "⟦es⟧ File checksum",
-      "actionHint.checksum": "⟦es⟧ Compare the file with an expected checksum",
-      "menuBadge": "⟦es⟧ FILE",
-      "menuLine": "⟦es⟧ Make and compare file checksums.",
-      "openGroup": "⟦es⟧ Open checksums",
-      "bubbleIdle": "⟦es⟧ Drop your files.",
-      "dropHint": "⟦es⟧ Any file type",
-      "unsupportedNext": "⟦es⟧ Choose a file to check.",
-      "workspace": "⟦es⟧ File checksums",
-      "working": "⟦es⟧ Checking…",
-      "ready": "⟦es⟧ Your checksums are ready.",
-      "reset": "⟦es⟧ Start over",
-      "download": "⟦es⟧ Download checksums",
-      "retry": "⟦es⟧ Try again",
-      "file": "⟦es⟧ File",
-      "value": "⟦es⟧ Checksum",
-      "match": "⟦es⟧ Matches",
-      "mismatch": "⟦es⟧ Does not match",
-      "none": "⟦es⟧ No value to compare",
-      "invalidExpected": "⟦es⟧ Enter a hexadecimal checksum of the chosen length.",
-      "listName": "⟦es⟧ checksums.txt",
-      "question.checksum": "⟦es⟧ Does your file match the original?",
-      "help.checksum": "⟦es⟧ Paste an expected checksum to compare. Each file gets its own result.",
-      "done.checksum": "⟦es⟧ Your checksums are ready.",
-      "button.checksum": "⟦es⟧ Make checksums",
-      "outcome.checksum": "⟦es⟧ You’ll get **a checksum for each file** and one downloadable list.",
-      "*": "⟦es⟧ Any file",
-      "text/plain": "⟦es⟧ Checksum list"
+      "action.checksum": "Suma de verificación",
+      "actionHint.checksum": "Compara el archivo con una suma de verificación esperada",
+      "menuBadge": "FILE",
+      "menuLine": "Crea y compara sumas de verificación.",
+      "openGroup": "Abrir sumas de verificación",
+      "bubbleIdle": "Suelta tus archivos.",
+      "dropHint": "Cualquier tipo de archivo",
+      "unsupportedNext": "Elige un archivo para comprobar.",
+      "workspace": "Sumas de verificación",
+      "working": "Comprobando…",
+      "ready": "Tus sumas de verificación están listas.",
+      "reset": "Empezar de nuevo",
+      "download": "Descargar sumas",
+      "retry": "Reintentar",
+      "file": "Archivo",
+      "value": "Suma de verificación",
+      "match": "Coincide",
+      "mismatch": "No coincide",
+      "none": "Sin valor para comparar",
+      "invalidExpected": "Escribe una suma de verificación hexadecimal de la longitud elegida.",
+      "listName": "checksums.txt",
+      "question.checksum": "¿Tu archivo coincide con el original?",
+      "help.checksum": "Pega una suma de verificación esperada para comparar. Cada archivo tiene su propio resultado.",
+      "done.checksum": "Tus sumas de verificación están listas.",
+      "button.checksum": "Calcular sumas",
+      "outcome.checksum": "Obtendrás **una suma de verificación por archivo** y una lista descargable.",
+      "*": "Cualquier archivo",
+      "text/plain": "Lista de sumas de verificación"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "invalid-options": "⟦es⟧ That checksum choice is invalid. Choose SHA-256, SHA-1 or SHA-512.",
-      "intake-invalid": "⟦es⟧ These files cannot be checked. Choose fewer files.",
-      "file-unavailable": "⟦es⟧ The local file is unavailable. Choose it again.",
-      "file-not-found": "⟦es⟧ The local file was removed. Choose it again.",
-      "cancelled": "⟦es⟧ Checking stopped. Start over when ready.",
-      "storage-required": "⟦es⟧ Local storage is unavailable. Choose the file again.",
-      "internal-error": "⟦es⟧ Couldn’t check the files. Choose them again.",
-      "export-failed": "⟦es⟧ Couldn’t save the list. Try downloading again.",
-      "unknown-operation": "⟦es⟧ That action is unavailable. Start over."
+      "invalid-options": "Esa opción de suma de verificación no es válida. Elige SHA-256, SHA-1 o SHA-512.",
+      "intake-invalid": "No se pueden comprobar estos archivos. Elige menos archivos.",
+      "file-unavailable": "El archivo local no está disponible. Vuelve a elegirlo.",
+      "file-not-found": "Se eliminó el archivo local. Vuelve a elegirlo.",
+      "cancelled": "Comprobación detenida. Empieza de nuevo cuando quieras.",
+      "storage-required": "El almacenamiento local no está disponible. Vuelve a elegir el archivo.",
+      "internal-error": "No se pudieron comprobar los archivos. Vuelve a elegirlos.",
+      "export-failed": "No se pudo guardar la lista. Intenta descargarla de nuevo.",
+      "unknown-operation": "Esa acción no está disponible. Empieza de nuevo."
     }
   },
   "presets": {
     "file-checksum": {
-      "title": "⟦es⟧ Make a file checksum",
-      "h1": "⟦es⟧ Make a file checksum.",
-      "tagline": "⟦es⟧ Check files before you use them.",
-      "description": "⟦es⟧ Make a file checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
-      "answer": "⟦es⟧ Make a file checksum reads any file in chunks and calculates SHA-256, SHA-1 or SHA-512 on your device. Each file receives a hexadecimal checksum in a table. Paste an expected value to compare it with every result, then download a checksum list. No file is uploaded. A checksum match alone does not establish trust or safety.",
+      "title": "Calcular la suma de verificación de un archivo",
+      "h1": "Calcula la suma de verificación de un archivo.",
+      "tagline": "Comprueba los archivos antes de usarlos.",
+      "description": "Calcula la suma de verificación de un archivo. Lee cualquier archivo por partes en tu dispositivo, compara con un valor esperado y guarda una lista.",
+      "answer": "«Calcular la suma de verificación de un archivo» lee cualquier archivo por partes y calcula SHA-256, SHA-1 o SHA-512 en tu dispositivo. Cada archivo recibe una suma de verificación hexadecimal en una tabla. Pega un valor esperado para compararlo con cada resultado y luego descarga una lista de sumas de verificación. No se sube ningún archivo. Que la suma coincida no basta, por sí solo, para establecer confianza ni seguridad.",
       "steps": [
-        "⟦es⟧ Choose one file or a batch.",
-        "⟦es⟧ Paste the expected hexadecimal checksum.",
-        "⟦es⟧ Check the match and save your list."
+        "Elige un archivo o un lote.",
+        "Pega la suma de verificación hexadecimal esperada.",
+        "Comprueba si coincide y guarda tu lista."
       ],
       "faq": [
         {
-          "q": "⟦es⟧ Does the filename affect the checksum?",
-          "a": "⟦es⟧ Only file contents affect the checksum. Renaming a file leaves its value unchanged."
+          "q": "¿El nombre del archivo afecta a la suma de verificación?",
+          "a": "Solo el contenido del archivo afecta a la suma de verificación. Cambiar el nombre de un archivo no cambia su valor."
         },
         {
-          "q": "⟦es⟧ What happens with an empty file?",
-          "a": "⟦es⟧ An empty file has a valid checksum. It is included in the results and list."
+          "q": "¿Qué pasa con un archivo vacío?",
+          "a": "Un archivo vacío tiene una suma de verificación válida. Se incluye en los resultados y en la lista."
         },
         {
-          "q": "⟦es⟧ Can filenames break the checksum list?",
-          "a": "⟦es⟧ Control characters and path separators are replaced in list filenames. Original names remain visible in the table."
+          "q": "¿Los nombres de archivo pueden estropear la lista de sumas?",
+          "a": "En los nombres de archivo de la lista se reemplazan los caracteres de control y los separadores de ruta. Los nombres originales siguen visibles en la tabla."
         }
       ]
     },
     "sha256-checksum": {
-      "title": "⟦es⟧ SHA-256 checksum",
-      "h1": "⟦es⟧ Check a SHA-256 checksum.",
-      "tagline": "⟦es⟧ Compare your copy with the expected value.",
-      "description": "⟦es⟧ SHA-256 checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
-      "answer": "⟦es⟧ SHA-256 checksum calculates a SHA-256 digest for any file using incremental reading in a worker on your device. Paste a hexadecimal expected value to see whether it matches. Multiple files are checked separately and share a downloadable checksum list. SHA-1 and SHA-512 are also available. Matching checksums confirm agreement with the expected value, not the safety of its source.",
+      "title": "Suma de verificación SHA-256",
+      "h1": "Comprueba una suma de verificación SHA-256.",
+      "tagline": "Compara tu copia con el valor esperado.",
+      "description": "Suma de verificación SHA-256. Lee cualquier archivo por partes en tu dispositivo, compara con un valor esperado y guarda una lista de sumas.",
+      "answer": "«Suma de verificación SHA-256» calcula la suma SHA-256 de cualquier archivo con lectura incremental en un worker de tu dispositivo. Pega un valor esperado en hexadecimal para ver si coincide. Si hay varios archivos, se comprueban por separado y comparten una lista de sumas de verificación descargable. También están disponibles SHA-1 y SHA-512. Que las sumas coincidan confirma que concuerdan con el valor esperado, no que su origen sea seguro.",
       "steps": [
-        "⟦es⟧ Choose one file or a batch.",
-        "⟦es⟧ Paste the expected hexadecimal checksum.",
-        "⟦es⟧ Check the match and save your list."
+        "Elige un archivo o un lote.",
+        "Pega la suma de verificación hexadecimal esperada.",
+        "Comprueba si coincide y guarda tu lista."
       ],
       "faq": [
         {
-          "q": "⟦es⟧ Does SHA-256 need the full file in memory?",
-          "a": "⟦es⟧ The worker hashes bounded chunks incrementally. It does not load a second complete copy for Web Crypto."
+          "q": "¿SHA-256 necesita el archivo completo en memoria?",
+          "a": "El worker calcula el hash por bloques acotados, de forma incremental. No carga una segunda copia completa para Web Crypto."
         },
         {
-          "q": "⟦es⟧ Can I paste uppercase hexadecimal?",
-          "a": "⟦es⟧ Uppercase and lowercase hexadecimal compare equally. Leading and trailing spaces are ignored."
+          "q": "¿Puedo pegar hexadecimal en mayúsculas?",
+          "a": "El hexadecimal en mayúsculas y en minúsculas se compara igual. Se ignoran los espacios al principio y al final."
         },
         {
-          "q": "⟦es⟧ Will this find a virus?",
-          "a": "⟦es⟧ No virus scan is performed. Verify the expected checksum through a source you trust."
+          "q": "¿Esto detecta virus?",
+          "a": "No se hace ningún análisis de virus. Verifica la suma de verificación esperada a través de una fuente de confianza."
         }
       ]
     }

@@ -87,9 +87,16 @@ export function truthProblems(text: string, manifests: readonly ToolManifest[], 
   }
   for (const match of text.matchAll(/\b(?:scanned|OCR)\b/gi)) {
     const start = match.index!;
-    const sentenceStart = Math.max(text.lastIndexOf('.', start - 1), text.lastIndexOf('\n', start - 1)) + 1;
+    const sentenceStart = Math.max(text.lastIndexOf('.', start - 1), text.lastIndexOf('\n', start - 1), text.lastIndexOf('。', start - 1)) + 1;
     const context = text.slice(sentenceStart, start + 220);
-    if (!/(?:\b(?:scanned|scans|OCR)\b[^.!?]{0,130}\b(?:not supported|not included|not available)|\b(?:no|without)\s+OCR\b|\b(?:do|does) not support\s+(?:scanned|OCR)\b)/i.test(context)) problems.push(`Missing unsupported disclaimer near: ${match[0]}`);
+    // English, plus the Spanish, Japanese and Chinese wording used in i18n/ (planner, 2026-11-19).
+    const disclaimers = [
+      /\b(?:scanned|scans|OCR)\b[^.!?]{0,130}\b(?:not supported|not included|not available)|\b(?:no|without)\s+OCR\b|\b(?:do|does) not support\s+(?:scanned|OCR)\b/i,
+      /\bno se (?:admite|admiten|incluye|incluyen|ofrece|hace)\b[^.!?]{0,130}\bOCR\b|\bOCR\b[^.!?]{0,130}\bno (?:se )?(?:admite|admiten|incluye|está disponible|están disponibles)\b|\b(?:sin|ni)\s+OCR\b/i,
+      /OCR[^。]{0,60}(?:対応して(?:い)?ません|非対応|含まれ(?:てい)?ません|行いません|できません)|(?:対応しておらず|対応していない)[^。]{0,60}OCR/,
+      /(?:不支持|暂不支持|不提供|不包含|没有)[^。]{0,60}OCR|OCR[^。]{0,60}(?:不支持|暂不支持|不提供|不包含)/,
+    ];
+    if (!disclaimers.some(pattern => pattern.test(context))) problems.push(`Missing unsupported disclaimer near: ${match[0]}`);
   }
   return problems;
 }

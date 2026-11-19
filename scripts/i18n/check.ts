@@ -9,6 +9,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Type badges (PDF, IMG, XLS, DOC, ZIP, FILE) stay English everywhere: they pick icons and fit a fixed-width box.
+const badgeKeys = ['menuBadge', 'fileBadgeOther', 'selectionBadges'];
 const fixed: Record<string, string[]> = { 'shell/legal.json': ['slug', 'lastUpdated', 'id', 'href'], 'shell/guides.json': ['slug', 'tool', 'related'] };
 const root = join(import.meta.dirname, '../../i18n');
 
@@ -22,7 +24,7 @@ export function compare(name: string, en: unknown, tr: unknown, path: string[] =
   if (typeof en === 'string') {
     if (typeof tr !== 'string') { problems.push(`${at}: expected a string`); return problems; }
     const key = path.at(-1) ?? '';
-    if (fixed[name]?.includes(key) || (fixed[name] && path.some(part => fixed[name]!.includes(part)))) { if (tr !== en) problems.push(`${at}: fixed field changed`); return problems; }
+    if (fixed[name]?.includes(key) || (fixed[name] && path.some(part => fixed[name]!.includes(part))) || path.some(part => badgeKeys.includes(part))) { if (tr !== en) problems.push(`${at}: fixed field changed`); return problems; }
     if (en.trim() && !tr.trim()) problems.push(`${at}: empty`);
     if (placeholders(en).join() !== placeholders(tr).join()) problems.push(`${at}: placeholders ${placeholders(en).join(' ')} → ${placeholders(tr).join(' ')}`);
     const a = numbers(en), b = numbers(tr);

@@ -6,13 +6,14 @@ import About from '../views/AboutPage.astro';
 import Guides from '../views/GuideIndexPage.astro';
 import Guide from '../views/GuidePage.astro';
 import Tool from '../views/ToolPage.astro';
+import Offline from '../views/OfflinePage.astro';
 import Legal from '../layouts/LegalLayout.astro';
 export function getStaticPaths() {
   return [
     ...toolRoutes.map(route => ({params:{slug:route.slug},props:{kind:'tool' as const, ...route}})),
     ...locales.filter(locale => locale !== 'en').flatMap(locale => [
       {params:{slug:locale},props:{kind:'home' as const,locale}},
-      ...(['about','guides'] as const).map(kind=>({params:{slug:`${locale}/${kind}`},props:{kind,locale}})),
+      ...(['about','guides','offline'] as const).map(kind=>({params:{slug:`${locale}/${kind}`},props:{kind,locale}})),
       ...Object.values(translations(locale).legal).map(page=>({params:{slug:`${locale}/${page.slug}`},props:{kind:'legal' as const,locale,page}})),
       ...translations(locale).guides.map(guide=>({params:{slug:`${locale}/guides/${guide.slug}`},props:{kind:'guide' as const,locale,guide}})),
     ]),
@@ -25,4 +26,5 @@ const props = Astro.props;
 {props.kind === 'about' && <About {...props} />}
 {props.kind === 'guides' && <Guides {...props} />}
 {props.kind === 'guide' && <Guide {...props} />}
+{props.kind === 'offline' && <Offline {...props} />}
 {props.kind === 'legal' && <Legal {...props} />}

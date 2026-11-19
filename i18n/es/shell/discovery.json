@@ -54,6 +54,11 @@
   "localExplanation": "Elige un archivo, revisa el resultado y descárgalo.",
   "yourFiles": "Hecho para quedarse contigo",
   "yourFilesBody": "Tu dispositivo hace el trabajo, así que tus archivos nunca tienen que subirse.",
+  "offlineQuestion": "¿Puedo usar las herramientas sin conexión?",
+  "offlineAnswer": [
+    "Guardamos el código del sitio, nunca tus archivos, así que las herramientas que abriste funcionan sin conexión.",
+    "Borra los datos del sitio para quitar el código guardado."
+  ],
   "contactBody": "¿Ves un problema o tienes una idea? Escríbenos.",
   "aboutDescription": "Conoce {name}: quién lo hace y qué herramientas trae la caja."
 }

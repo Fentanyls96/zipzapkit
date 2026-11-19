@@ -1,5 +1,6 @@
 import type { Locale } from '@repo/core/contract';
 import { localePath, unlocalizedPath } from './locale-path';
+import { offlineRouteChanged } from './offline/register';
 export function reloadPage() { window.location.reload(); }
 /** Inline tool handoffs keep the footer on the page now shown. */
 export function syncLanguageLinks() {
@@ -9,4 +10,5 @@ export function syncLanguageLinks() {
     const locale=link.hreflang === 'x-default' ? 'en' : link.hreflang as Locale;
     link.href=new URL(localePath(locale,path),link.href).href;
   }
+  window.dispatchEvent(new Event(offlineRouteChanged));
 }

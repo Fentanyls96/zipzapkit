@@ -12,6 +12,7 @@ const { messages: m, discovery: d, legal: legalPages } = translations(locale);
     <header><Mascot className="about-mascot" /><h1>{d.aboutTitle}</h1><p>{d.aboutIntro}</p></header>
     <section><h2>{d.howLocal}</h2><p>{d.localExplanation}</p></section>
     <section><h2>{d.yourFiles}</h2><p>{d.yourFilesBody}</p></section>
+    <section><h2>{d.offlineQuestion}</h2>{d.offlineAnswer.map(line => <p>{line}</p>)}</section>
     <section><h2>{d.operator}</h2><p>{m.operatorIdentity}</p></section>
     <section><h2>{d.contact}</h2><p>{d.contactBody}</p><p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p></section>
     <section><h2>{d.legal}</h2><ul>{Object.values(legalPages).map(page => <li><a href={localePath(locale, `/${page.slug}/`)}>{page.title}</a></li>)}</ul></section>

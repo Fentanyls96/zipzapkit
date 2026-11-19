@@ -230,5 +230,8 @@
   "licenseUnavailable": "この機能を含むパスはまだありません。無料の機能をお試しください。",
   "notFoundTitle": "このページは見つかりません。",
   "notFoundBody": "箱を開けて、ファイルを選んでください。",
-  "goHome": "ホームへ"
+  "goHome": "ホームへ",
+  "offlineTitle": "オフラインです。",
+  "offlineBody": "この端末で開いたことのあるツールは、そのまま使えます。このツールはまだこの端末で開かれていません。",
+  "offlineHome": "ホームに戻る"
 }

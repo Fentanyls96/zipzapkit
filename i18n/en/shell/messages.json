@@ -230,5 +230,8 @@
   "licenseUnavailable": "No pass covers this option yet. Try a free option.",
   "notFoundTitle": "That page isn't here.",
   "notFoundBody": "Open the box and choose a file.",
-  "goHome": "Go home"
+  "goHome": "Go home",
+  "offlineTitle": "You're offline.",
+  "offlineBody": "Tools you've opened on this device still work. This one hasn't been opened here yet.",
+  "offlineHome": "Go to the home page"
 }

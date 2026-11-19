@@ -230,5 +230,8 @@
   "licenseUnavailable": "目前还没有通行证包含此选项。请试试免费选项。",
   "notFoundTitle": "这里没有这个页面。",
   "notFoundBody": "打开盒子，选择一个文件。",
-  "goHome": "返回首页"
+  "goHome": "返回首页",
+  "offlineTitle": "你已离线。",
+  "offlineBody": "在这台设备上打开过的工具仍然可用。这个工具还没有在这里打开过。",
+  "offlineHome": "返回首页"
 }

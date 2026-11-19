@@ -54,6 +54,11 @@
   "localExplanation": "选择文件，检查结果，然后下载。",
   "yourFiles": "文件只在你手里",
   "yourFilesBody": "处理由你的设备完成，所以文件从来不需要上传。",
+  "offlineQuestion": "工具能离线使用吗？",
+  "offlineAnswer": [
+    "我们只保存网站代码，从不保存你的文件，所以打开过的工具可以离线使用。",
+    "清除网站数据即可删除保存的代码。"
+  ],
   "contactBody": "发现问题或有想法？给我们写信。",
   "aboutDescription": "认识 {name}：制作者，以及盒子里的工具。"
 }

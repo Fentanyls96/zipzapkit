@@ -392,7 +392,7 @@ for (const [label, html] of [['home',home],['bank',page],['about',await readFile
 }
 const webmanifest = JSON.parse(await readFile('dist/site.webmanifest','utf8'));
 assert.equal(webmanifest.name,site.name);
-assert.deepEqual(webmanifest.icons.map(icon=>icon.sizes),['16x16','32x32','180x180','512x512']);
+assert.deepEqual(webmanifest.icons.map(icon=>icon.sizes),['16x16','32x32','180x180','192x192','512x512']); // 192 px makes the site installable (offline-tools)
 await access('dist/fonts/bricolage-grotesque-OFL.txt');
 for (const path of ['apps/web/src/components','packages/tools/bank-pdf-to-excel/src/ui','packages/tools/image-convert/src/ui','packages/tools/zip-kit/src/ui','packages/tools/doc-text/src/ui']) {
   for (const name of await readdir(path)) if (name.endsWith('.tsx')) assert.deepEqual(componentTruthProblems(await readFile(resolve(path,name),'utf8'),manifests),[],`Static component truth: ${path}/${name}`);

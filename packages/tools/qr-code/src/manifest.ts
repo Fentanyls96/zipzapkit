@@ -138,6 +138,8 @@ export const manifest: ToolManifest = {
   samples: [],
   benchmarks: [],
   dependencies: [
+    { name: 'saxes', spdx: 'ISC', url: 'https://www.npmjs.com/package/saxes', use: 'runtime' },
+    { name: 'xmlchars', spdx: 'MIT', url: 'https://www.npmjs.com/package/xmlchars', use: 'runtime' },
     { name: 'qr', spdx: '(MIT OR Apache-2.0)', url: 'https://github.com/paulmillr/qr', use: 'runtime' },
     { name: 'zxing-wasm', spdx: 'MIT', url: 'https://github.com/Sec-ant/zxing-wasm', use: 'runtime' },
     { name: 'type-fest', spdx: '(MIT OR CC0-1.0)', url: 'https://www.npmjs.com/package/type-fest', use: 'runtime' },

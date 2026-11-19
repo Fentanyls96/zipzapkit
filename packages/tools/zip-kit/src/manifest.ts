@@ -301,7 +301,7 @@ export const manifest: ToolManifest = {
 export const engineErrorCodes = Object.keys(manifest.content.en.errorMessages);
 
 // Installed production closure, checked by check:licenses.
-for (const dependency of [{"name":"fflate","spdx":"MIT","url":"https://www.npmjs.com/package/fflate","use":"runtime"},{"name":"react","spdx":"MIT","url":"https://www.npmjs.com/package/react","use":"runtime"}] as const) if (!manifest.dependencies.some(item => item.name === dependency.name)) manifest.dependencies.push(dependency);
+for (const dependency of [{"name":"saxes","spdx":"ISC","url":"https://www.npmjs.com/package/saxes","use":"runtime"},{"name":"xmlchars","spdx":"MIT","url":"https://www.npmjs.com/package/xmlchars","use":"runtime"},{"name":"fflate","spdx":"MIT","url":"https://www.npmjs.com/package/fflate","use":"runtime"},{"name":"react","spdx":"MIT","url":"https://www.npmjs.com/package/react","use":"runtime"}] as const) if (!manifest.dependencies.some(item => item.name === dependency.name)) manifest.dependencies.push(dependency);
 
 Object.assign(manifest.content.en.ui,{"*": "Any file", "application/zip": "ZIP", "application/octet-stream": "File"});
 

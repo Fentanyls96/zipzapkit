@@ -207,9 +207,13 @@ export async function reportSize(dist = resolve('dist')): Promise<string> {
   }
   lines.push('', ...mediaInventories);
   const island = findChunk('apps/web/src/components/ToolIsland.tsx');
+  const sheetFiles = tools.find(tool => tool.id === 'sheet-kit')?.files ?? [];
+  const sheetWarmsExcel = [...sheetFiles].some(file => /(?:^|\/)exceljs[.-]/i.test(file));
   lines.push('', '## Lazy chunks per tool', '',
     'These files are deferred on the home page until a tool is selected. On a dedicated tool or preset route they load before interaction and are already counted above. Shared dependencies already present on home are omitted; the shared ToolIsland loader is included for each tool because either selection needs it.', '',
-    'The data kit warms its ExcelJS reader before enabling intake. Its startup inventory includes that asset.',
+    sheetWarmsExcel
+      ? 'The data kit warms its ExcelJS reader before enabling intake. Its startup inventory includes that asset.'
+      : 'The data kit includes its XLSX reader in its startup worker.',
     deferredAssets.size ? 'This build loads ExcelJS after the first successful bank statement parse.' : 'The bank worker includes its XLSX writer in its startup bundle.', '');
   for (const tool of tools) {
     const files = new Set([...tool.files, ...staticAssets([island], graph)]);

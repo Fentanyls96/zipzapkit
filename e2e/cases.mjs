@@ -632,7 +632,7 @@ export const cases = [
     await page.waitForSelector('.workspace-result', { timeout: 20000 });
     assert.ok(await page.locator('.tool-example').isHidden(), 'the example leaves once the workspace is open');
   } },
-  { id: 'result-offers-next-tools', slug: 'merge-pdf', files: [pdf('mixed.pdf'), statement], check: async ({ page }) => {
+  { id: 'result-offers-next-tools', slug: 'merge-pdf', files: [pdf('mixed.pdf'), usageStatement], check: async ({ page }) => {
     const cards = page.locator('.result-next .next-card'); assert.ok(await cards.count() >= 1, 'next-step cards appear after a result');
     assert.match(await page.locator('.result-next h2').innerText(), /Do more with this file/);
     assert.match(await cards.first().getAttribute('href'), /^\/[a-z-]+\/$/);

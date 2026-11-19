@@ -257,6 +257,8 @@ export const manifest: ToolManifest = {
   features: [], freeLimits: {}, requires: [], assets: [], network: 'none', samples: [], presets, benchmarks: [],
   dependencies: [
     { name: 'gifenc', spdx: 'MIT AND MPL-2.0', url: 'https://github.com/mattdesl/gifenc/tree/15e2c3e65ed03c977b42fec48de59b05ee9b9f54', use: 'runtime' },
+    { name: 'saxes', spdx: 'ISC', url: 'https://www.npmjs.com/package/saxes', use: 'runtime' },
+    { name: 'xmlchars', spdx: 'MIT', url: 'https://www.npmjs.com/package/xmlchars', use: 'runtime' },
     { name: 'mediabunny', spdx: 'MPL-2.0', url: source, use: 'runtime' },
     { name: '@mediabunny/flac-encoder', spdx: 'MPL-2.0', url: source + '/packages/flac-encoder', use: 'runtime' },
     { name: '@types/dom-mediacapture-transform', spdx: 'MIT', url: 'https://www.npmjs.com/package/@types/dom-mediacapture-transform', use: 'runtime' },

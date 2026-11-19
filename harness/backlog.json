@@ -333,6 +333,19 @@
       ]
     },
     {
+      "id": "excel-reader",
+      "priority": 2,
+      "status": "done",
+      "title": "Read Excel files without ExcelJS: a shared in-house XLSX reader",
+      "why": "ExcelJS (unmaintained since 2023) is now used only for reading .xlsx in the spreadsheet tools. Removing it drops a 256 KB gzip chunk from every spreadsheet page and lets the planner remove blob: from the script CSP. doc-text already has a complete XLSX reader (workbook() in its markdown code) that handles shared strings, inline strings, booleans, the 1904 date system, date styles and hidden sheets.",
+      "scope": "Extract doc-text's XLSX reader into a shared module (packages/core or the internal xlsx module created by excel-writer) and switch `packages/tools/sheet-kit` reading to it; prefer a streaming pass with saxes over sheet XML so memory follows rows. Keep today's cell-to-text rules exactly: the reviewed corpus in `packages/tools/sheet-kit/fixtures/real-exports/` (protected; read its README) defines the expected CSV output byte for byte — dates as written today, formula cells use their cached value and throw `formula-result-missing` when none exists, error text kept (#DIV/0!), `_xHHHH_` escapes decoded once for inline strings, all sheets including hidden ones, sparse rows and columns beyond Z, rich text runs joined, phonetic runs skipped. Any intended difference must be listed in `real-exports/allowed-differences.json` with a reason of at least a full sentence; the planner reviews it. Reuse the existing archive limits for hostile zips; never resolve DTDs or entities. Remove the ExcelJS fetch→Blob loading from `apps/web/src/workers/sheets.ts` and the exceljs entry from the sheet-kit manifest; keep `exceljs@4.4.0` only as a devDependency for tests that read our output. doc-text keeps working (switch it to the shared module too). Existing tests must pass without edits except where they import ExcelJS only as a test reader (allowed).",
+      "acceptance": [
+        "tests/task-excel-reader.test.ts passes unchanged.",
+        "All existing tests, statement-eval and e2e pass (excel-to-csv, xlsx-to-markdown and every spreadsheet case); no case removed or weakened.",
+        "Build: no page loads an ExcelJS chunk (report:size shows the spreadsheet pages' JS before and after); check:licenses passes with exceljs no longer a production dependency of any tool."
+      ]
+    },
+    {
       "id": "media-transcode",
       "priority": 3,
       "status": "done",

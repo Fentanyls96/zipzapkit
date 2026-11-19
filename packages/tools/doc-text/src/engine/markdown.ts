@@ -7,6 +7,7 @@ import { manifest } from '../manifest.js';
 import { rtfToMarkdown } from './rtf.js';
 import { textFileTypes } from '@repo/core/text-formats';
 import { plainToMarkdown } from './plain.js';
+import { openXlsx } from '@repo/core/xlsx-reader';
 
 /** Sources this operation reads. Each one becomes Markdown text; nothing is rendered or executed. */
 export const HTML = 'text/html', EPUB = 'application/epub+zip', PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
@@ -269,44 +270,28 @@ export function delimited(text: string, delimiter?: string) {
   return rows;
 }
 
-const dateFormats = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 45, 46, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58]);
-function serialDate(serial: number, system1904: boolean, timeOnly: boolean) {
-  if (!Number.isFinite(serial) || serial < 0 || serial > 2_958_465) return String(serial);
-  const ms = Math.round((serial - (system1904 ? -1462 : 0) - 25569) * 86_400_000), iso = new Date(ms).toISOString();
-  if (timeOnly) return iso.slice(11, 19);
-  return iso.slice(11, 19) === '00:00:00' ? iso.slice(0, 10) : iso.slice(0, 10) + ' ' + iso.slice(11, 19);
-}
 async function workbook(ctx: EngineContext, ref: ArtifactRef) {
-  const pack = await container(ctx, ref), main = 'xl/workbook.xml'; if (!pack.has(main)) invalid();
-  const book = xml(await pack.read(main)), rels = await relations(pack, main), system1904 = ['1', 'true'].includes(find(book, 'workbookPr')?.attribs.date1904 ?? '');
-  const shared = pack.has('xl/sharedStrings.xml') ? all(xml(await pack.read('xl/sharedStrings.xml')), 'si').map(si => all(si, 't').filter(t => (t.parent as Element | null)?.name !== 'rPh').map(t => plain(t)).join('')) : [];
-  const dateStyle: ('date' | 'time' | '')[] = [];
-  if (pack.has('xl/styles.xml')) {
-    const styles = xml(await pack.read('xl/styles.xml')), custom = new Map(all(find(styles, 'numFmts'), 'numFmt').map(f => [Number(f.attribs.numFmtId), f.attribs.formatCode ?? '']));
-    for (const xf of kids(find(styles, 'cellXfs'), 'xf')) {
-      const id = Number(xf.attribs.numFmtId ?? 0), code = (custom.get(id) ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '');
-      const day = /[dy]/i.test(code) || (dateFormats.has(id) && ![18, 19, 20, 21, 45, 46, 47].includes(id)), time = /[hs]/i.test(code) || [18, 19, 20, 21, 45, 46, 47].includes(id);
-      dateStyle.push(custom.has(id) ? (day || /m/i.test(code) && !time && !/[0#]/.test(code) ? 'date' : time ? 'time' : '') : dateFormats.has(id) ? (day ? 'date' : 'time') : '');
-    }
-  }
-  const column = (reference: string) => { let n = 0; for (const char of reference) { const code = char.charCodeAt(0); if (code < 65 || code > 90) break; n = n * 26 + code - 64; } return n - 1; };
-  const parts: string[] = []; let size = 0;
-  for (const sheet of all(find(book, 'sheets'), 'sheet')) {
-    const path = rels.get(sheet.attribs['r:id'] ?? '')?.target; if (!path || !pack.has(path) || sheet.attribs.state === 'hidden' || sheet.attribs.state === 'veryHidden') continue;
-    await pause(ctx); const rows: string[][] = [];
-    for (const row of all(find(xml(await pack.read(path)), 'sheetData'), 'row')) {
-      const cells: string[] = []; let next = 0;
-      for (const c of kids(row, 'c')) {
-        const at = c.attribs.r ? column(c.attribs.r) : next; if (at < 0 || at > 16_383) invalid(); next = at + 1;
-        const kind = c.attribs.t ?? 'n', raw = plain(kids(c, 'v')[0]);
-        let value = kind === 's' ? shared[Number(raw)] ?? '' : kind === 'inlineStr' ? all(c, 't').map(t => plain(t)).join('') : kind === 'b' ? (raw === '1' ? 'TRUE' : 'FALSE') : raw;
-        if (kind === 'n' && raw) { const style = dateStyle[Number(c.attribs.s ?? -1)]; if (style) value = serialDate(Number(raw), system1904, style === 'time'); }
-        while (cells.length < at) cells.push(''); cells[at] = cell(value);
+  const parts: string[] = [];
+  let size = 0;
+  try {
+    for (const sheet of await openXlsx(ctx, ref)) {
+      if (sheet.state === 'hidden' || sheet.state === 'veryHidden') continue;
+      const rows: string[][] = [];
+      for await (const source of sheet.markdownRows()) {
+        const row = source.map(cell);
+        if (!row.some(Boolean)) continue;
+        rows.push(row);
+        if (rows.length > ROW_LIMIT) tooLarge();
       }
-      if (cells.some(Boolean)) { rows.push(cells); if (rows.length > ROW_LIMIT) tooLarge(); }
+      const text = table(rows);
+      if (!text) continue;
+      size += text.length;
+      if (size > LIMIT) tooLarge();
+      parts.push('## ' + mdEscape(sheet.name), text);
     }
-    const text = table(rows); if (!text) continue;
-    size += text.length; if (size > LIMIT) tooLarge(); parts.push('## ' + mdEscape(sheet.attribs.name ?? ''), text);
+  } catch (error) {
+    if ((error as { code?: string })?.code === 'xlsx-invalid') invalid();
+    throw error;
   }
   if (!parts.length) invalid();
   return parts.join('\n\n');

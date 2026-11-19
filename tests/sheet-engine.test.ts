@@ -1,10 +1,11 @@
 import { expect, it, vi } from 'vitest';
 import Papa from 'papaparse';
+import ExcelJS from 'exceljs';
 import { unzipSync } from 'fflate';
 import { MemoryFileStore, RejectingAssetLoader, StaticEntitlements } from '@repo/core/memory';
 import type { ArtifactRef, EngineContext, JsonValue } from '@repo/core/contract';
 import { engine } from '../packages/tools/sheet-kit/src/engine';
-import { csvRows, detect, excel, XLSX, CSV, TSV } from '../packages/tools/sheet-kit/src/engine/tables';
+import { csvRows, detect, XLSX, CSV, TSV } from '../packages/tools/sheet-kit/src/engine/tables';
 import { EXCEL_DATA_ROWS, sheetParts } from '../packages/tools/sheet-kit/src/engine/outputs';
 import { CHUNK } from '../packages/tools/sheet-kit/src/engine/io';
 import { manifest } from '../packages/tools/sheet-kit/src/manifest';
@@ -48,13 +49,13 @@ it('allows single quotes and delimiter overrides, reports ambiguity and malforme
 it('round trips ZIP codes, phones, long IDs, scientific-looking text and ambiguous dates through Excel',async()=>{
   const ctx=context(),rows=[['zip','phone','id','exponent','date','notes'],['00123','01234567890','1234567890123456','1E5','03/04/05',' leading and trailing '],['90210','555 0100','9999999999999999','2e3','2026-11-17','line\n"quote"']];
   const source=Papa.unparse(rows,{newline:'\r\n'})+'\r\n',ref=await input(ctx,source),result=await run(ctx,'csv-xlsx',[ref]);expect(result.summary).toMatchObject({rows:2,sheets:1});
-  const Excel=await excel(),book=new Excel.Workbook();await book.xlsx.load(await ctx.files.read(result.outputs[0]!));expect(book.worksheets[0]!.getRow(2).getCell(1).value).toBe('00123');
+  const book=new ExcelJS.Workbook();await book.xlsx.load(Buffer.from(await ctx.files.read(result.outputs[0]!)));expect(book.worksheets[0]!.getRow(2).getCell(1).value).toBe('00123');
   const back=await run(ctx,'xlsx-csv',result.outputs);expect(await csv(ctx,back.outputs[0]!)).toEqual(rows);expect(await read(ctx,back.outputs[0]!)).toBe(source);
 });
 it('detects only opted-in plain numbers and ISO dates, and preserves formulas as text',async()=>{
   const ctx=context(),ref=await input(ctx,'zip,date,ambiguous,long,formula\n00123,2026-11-17,03/04/05,1234567890123456,=2+2\n');
   for(const detectTypes of [false,true]){
-    const result=await run(ctx,'csv-xlsx',[ref],{detectTypes}),Excel=await excel(),book=new Excel.Workbook();await book.xlsx.load(await ctx.files.read(result.outputs[0]!));const row=book.worksheets[0]!.getRow(2);
+    const result=await run(ctx,'csv-xlsx',[ref],{detectTypes}),book=new ExcelJS.Workbook();await book.xlsx.load(Buffer.from(await ctx.files.read(result.outputs[0]!)));const row=book.worksheets[0]!.getRow(2);
     expect(row.getCell(1).value).toBe(detectTypes?123:'00123');expect(row.getCell(2).value).toEqual(detectTypes?new Date('2026-11-17T00:00:00Z'):'2026-11-17');expect(row.getCell(3).value).toBe('03/04/05');expect(row.getCell(4).value).toBe('1234567890123456');expect(row.getCell(5).value).toBe('=2+2');
   }
 });
@@ -118,21 +119,21 @@ it('preserves blank and repeated headers for CSV and Excel while rejecting ambig
 it('continues rows across sheets through the same writer at a smaller boundary',async()=>{
   const {writeWorkbook}=await import('../packages/tools/sheet-kit/src/engine/outputs');const {openTables}=await import('../packages/tools/sheet-kit/src/engine/tables');
   const ctx=context(),ref=await input(ctx,'id\n001\n002\n003\n004\n005\n');const result=await writeWorkbook(ctx,await openTables(ctx,[ref],{}),{},new Set(),2);
-  expect(result).toMatchObject({rows:5,sheets:3});const Excel=await excel(),book=new Excel.Workbook();await book.xlsx.load(await ctx.files.read(result.ref));expect(book.worksheets.map(sheet=>sheet.rowCount)).toEqual([3,3,2]);expect(book.worksheets.map(sheet=>sheet.getRow(1).getCell(1).value)).toEqual(['id','id','id']);expect(book.worksheets[2]!.getRow(2).getCell(1).value).toBe('005');
+  expect(result).toMatchObject({rows:5,sheets:3});const book=new ExcelJS.Workbook();await book.xlsx.load(Buffer.from(await ctx.files.read(result.ref)));expect(book.worksheets.map(sheet=>sheet.rowCount)).toEqual([3,3,2]);expect(book.worksheets.map(sheet=>sheet.getRow(1).getCell(1).value)).toEqual(['id','id','id']);expect(book.worksheets[2]!.getRow(2).getCell(1).value).toBe('005');
 });
 it('preserves XML escapes and text controls, reads stored formula results, and reports missing results',async()=>{
   const ctx=context(),values=['a&<>"\'b','_x0041_','null\u0000character','snow 雪',''];const ref=await input(ctx,Papa.unparse([['id','value'],...values.map((value,n)=>[String(n),value])],{newline:'\r\n'}));
   const workbook=await run(ctx,'csv-xlsx',[ref]),back=await run(ctx,'xlsx-csv',workbook.outputs);expect((await csv(ctx,back.outputs[0]!)).slice(1).map(row=>row[1])).toEqual(values);
-  const Excel=await excel(),book=new Excel.Workbook(),sheet=book.addWorksheet('Formulas');sheet.addRow(['id','value']);sheet.addRow(['001',{formula:'1+1',result:2}]);
+  const book=new ExcelJS.Workbook(),sheet=book.addWorksheet('Formulas');sheet.addRow(['id','value']);sheet.addRow(['001',{formula:'1+1',result:2}]);
   const stored=await input(ctx,new Uint8Array(await book.xlsx.writeBuffer()),XLSX);expect(await csv(ctx,(await run(ctx,'xlsx-csv',[stored])).outputs[0]!)).toEqual([['id','value'],['001','2']]);
   sheet.addRow(['002',{formula:'1+2'}]);await expect(run(ctx,'xlsx-csv',[await input(ctx,new Uint8Array(await book.xlsx.writeBuffer()),XLSX)])).rejects.toMatchObject({code:'formula-result-missing'});
 });
 it('opens empty workbook sheets and rejects unsupported option values explicitly',async()=>{
-  const ctx=context(),Excel=await excel(),book=new Excel.Workbook();book.addWorksheet('Empty');const ref=await input(ctx,new Uint8Array(await book.xlsx.writeBuffer()),XLSX);expect((await run(ctx,'inspect',[ref])).summary).toMatchObject({tables:[{rows:0,columns:[]}]});expect((await run(ctx,'xlsx-csv',[ref])).outputs).toHaveLength(1);
+  const ctx=context(),book=new ExcelJS.Workbook();book.addWorksheet('Empty');const ref=await input(ctx,new Uint8Array(await book.xlsx.writeBuffer()),XLSX);expect((await run(ctx,'inspect',[ref])).summary).toMatchObject({tables:[{rows:0,columns:[]}]});expect((await run(ctx,'xlsx-csv',[ref])).outputs).toHaveLength(1);
   const text=await input(ctx,'a\n1\n');await expect(run(ctx,'csv-json',[text],{encoding:'made-up'})).rejects.toMatchObject({code:'invalid-options'});
 });
 it('decodes OOXML escapes once for both shared and inline strings',async()=>{
-  const ctx=context(),Excel=await excel(),book=new Excel.Workbook(),sheet=book.addWorksheet('Shared');sheet.addRow(['id','value']);sheet.addRow(['001','_x005F_x0041_']);
+  const ctx=context(),book=new ExcelJS.Workbook(),sheet=book.addWorksheet('Shared');sheet.addRow(['id','value']);sheet.addRow(['001','_x005F_x0041_']);
   const ref=await input(ctx,new Uint8Array(await book.xlsx.writeBuffer()),XLSX),result=await run(ctx,'xlsx-csv',[ref]);expect(await csv(ctx,result.outputs[0]!)).toEqual([['id','value'],['001','_x0041_']]);
 });
 it('suggests UTF-16 without a BOM for short and multi-chunk files',async()=>{

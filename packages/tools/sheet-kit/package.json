@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@repo/core": "0.1.0",
-    "exceljs": "4.4.0",
     "papaparse": "5.7.1",
     "fflate": "0.8.3"
   },
@@ -19,6 +18,7 @@
     "react": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "19.3.0"
+    "@types/react": "19.3.0",
+    "exceljs": "4.4.0"
   }
 }

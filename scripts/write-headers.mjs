@@ -27,9 +27,9 @@ export async function writeHeaders(dist = 'dist') {
   const policy = [
     "default-src 'self'",
     // 'wasm-unsafe-eval' lets the PDF reader compile its bundled decoders; it does not allow eval of text.
-    // blob: is needed because the spreadsheet workers load the pinned Excel library as a Blob module, so export works offline.
+    // No blob: scripts since the in-house XLSX writer and reader replaced ExcelJS (2026-11-20).
     // When payments go live, add the gateway origin to connect-src and the challenge provider to script-src and frame-src.
-    `script-src 'self' blob: 'wasm-unsafe-eval' ${[...hashes].sort().map(hash => `'sha256-${hash}'`).join(' ')}`,
+    `script-src 'self' 'wasm-unsafe-eval' ${[...hashes].sort().map(hash => `'sha256-${hash}'`).join(' ')}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "media-src 'self' blob:",

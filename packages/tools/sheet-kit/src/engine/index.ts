@@ -4,7 +4,6 @@ import { Archive, artifactChunks, check, Sink } from './io.js';
 import { inspectTables, openTables, pickTables, selection, type Params, type Table, XLSX, validColumns } from './tables.js';
 import { csvWriter, tableCsv, TextWriter, writeWorkbook } from './outputs.js';
 import {transform,transformModes} from './transform.js';
-export { setExcelUrl } from './tables.js';
 const u=manifest.content.en.ui;
 function columnsFor(table:Table,params:Params){const selected=selection(params.columns);if(!selected.length)return table.columns.map((_,i)=>i);const indices=selected.map(name=>/^#\d+$/.test(name)?Number(name.slice(1)):table.columns.indexOf(name));if(indices.some(n=>n<0||n>=table.columns.length)||new Set(indices).size!==indices.length)throw {code:'invalid-options'};return indices;}
 function sameColumns(tables:Table[]){const expected=tables[0]!.columns;for(const table of tables.slice(1))if(JSON.stringify(table.columns)!==JSON.stringify(expected))throw {code:'column-mismatch',detail:{table:`${table.file} / ${table.name}`,expected,found:table.columns}};}

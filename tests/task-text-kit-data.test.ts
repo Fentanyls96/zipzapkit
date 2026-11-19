@@ -19,7 +19,7 @@ async function run(operation: string, input: string | Uint8Array, type: string, 
 const json = (input: string | Uint8Array, params: Record<string, JsonValue> = {}) => run('json', input, 'application/json', 'data.json', params);
 const yamlToJson = (input: string, params: Record<string, JsonValue> = {}) => run('yaml-json', input, 'application/yaml', 'config.yaml', params);
 const jsonToYaml = (input: string, params: Record<string, JsonValue> = {}) => run('json-yaml', input, 'application/json', 'data.json', params);
-const xml = (input: string, params: Record<string, JsonValue> = {}) => run('xml', input, 'application/xml', 'doc.xml', params);
+const xml = (input: string | Uint8Array, params: Record<string, JsonValue> = {}) => run('xml', input, 'application/xml', 'doc.xml', params);
 const xmlToJson = (input: string, params: Record<string, JsonValue> = {}) => run('xml-json', input, 'application/xml', 'doc.xml', params);
 const jsonToXml = (input: string, params: Record<string, JsonValue> = {}) => run('json-xml', input, 'application/json', 'data.json', params);
 

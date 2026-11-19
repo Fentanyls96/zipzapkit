@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import encodeQR from 'qr';
 import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
-import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction, movieInfo, waveInfo, flacInfo, playableMedia } from './output-checks.mjs';
+import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction, movieInfo, waveInfo, flacInfo, playableMedia, mp4SampleEntries, mp4VideoPackets, webmVideoInfo, gifInfo } from './output-checks.mjs';
 
 const fx = tool => name => `packages/tools/${tool}/fixtures/${name}`;
 const pdf = fx('pdf-kit'), doc = fx('doc-text'), sheet = fx('sheet-kit'), zip = fx('zip-kit'), image = fx('image-convert'), real = name => doc('real-exports/' + name);
@@ -273,6 +273,71 @@ const checkMovie = async (page, bytes, tracks, duration) => {
   await playableMedia(page, bytes, 'video', duration);
 };
 
+// Capture a new input with the browser recorder, independent of the media engine.
+async function recordWebm(page, { width, height, audio }) {
+  if (audio) await page.locator('main h1').click();
+  const data = await page.evaluate(async ({ width, height, audio }) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    const stream = canvas.captureStream(25);
+    const audioContext = audio ? new AudioContext({ sampleRate: 48000 }) : null;
+    const oscillator = audioContext?.createOscillator();
+    if (oscillator) {
+      const destination = audioContext.createMediaStreamDestination();
+      oscillator.connect(destination);
+      stream.addTrack(destination.stream.getAudioTracks()[0]);
+      await audioContext.resume();
+      oscillator.start();
+    }
+    const mimeType = audio ? 'video/webm;codecs=vp8,opus' : 'video/webm;codecs=vp8';
+    const recorder = new MediaRecorder(stream, { mimeType });
+    const chunks = [];
+    const recorded = new Promise((resolve, reject) => {
+      recorder.ondataavailable = event => chunks.push(event.data);
+      recorder.onerror = event => reject(event.error);
+      recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
+    });
+    let frame = 0;
+    const timer = setInterval(() => {
+      context.fillStyle = frame % 2 === 0 ? '#3355aa' : '#ea8855';
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = '#ffffff';
+      context.fillRect((frame++ * 13) % width, 20, 30, 30);
+    }, 40);
+    try {
+      recorder.start();
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      recorder.stop();
+      return Array.from(new Uint8Array(await (await recorded).arrayBuffer()));
+    } finally {
+      clearInterval(timer);
+      stream.getTracks().forEach(track => track.stop());
+      if (oscillator) oscillator.stop();
+      await audioContext?.close();
+    }
+  }, { width, height, audio });
+  const file = { name: 'cedar-private-recording.webm', mimeType: 'video/webm', buffer: Buffer.from(data) };
+  await page.getByTestId('file-input').setInputFiles(file);
+}
+
+async function refuseAacEncoding(page) {
+  const mediaWorker = worker => /\/media-[^/]+\.js$/.test(worker.url());
+  const worker = page.workers().find(mediaWorker) ?? await page.waitForEvent('worker', { predicate: mediaWorker });
+  await worker.evaluate(() => {
+    const support = AudioEncoder.isConfigSupported.bind(AudioEncoder);
+    AudioEncoder.isConfigSupported = config => config.codec.startsWith('mp4a.')
+      ? Promise.resolve({ supported: false, config }) : support(config);
+  });
+}
+
+const offlineMedia = async page => {
+  await page.waitForSelector('.tool-layout');
+  await page.context().setOffline(true);
+};
+
+
 const codeFixtures = fx('qr-code');
 const codeText = '二维码测试，文件留在设备上';
 const codeLink = 'https://example.invalid/detail?from=qr&next=full';
@@ -349,8 +414,14 @@ export const cases = [
     check: async ({ downloads, page }) => {
       await checkMovie(page, named(downloads, /\.mp4$/).bytes, ['vide'], 2);
     } },
-  { id: 'media:mov-to-mp4', slug: 'mov-to-mp4', files: [media('gop-av.mov')],
-    check: withUsage('media-kit', 'remux', 'mov-to-mp4', async ({ downloads, page, text }) => {
+  { id: 'media:mov-to-mp4', slug: 'mov-to-mp4',
+    before: async page => {
+      // Exercise the existing PCM fallback with the media worker's AAC probe disabled.
+      await refuseAacEncoding(page);
+      await page.getByTestId('file-input').setInputFiles(media('gop-av.mov'));
+    },
+    check: withUsage('media-kit', 'remux', 'mov-to-mp4', async ({ downloads, page, text, events }) => {
+      assert.doesNotMatch(JSON.stringify(events), /gop-av/);
       assert.match(text, /Some players cannot play the PCM audio/);
       const { bytes } = named(downloads, /\.mp4$/);
       await checkMovie(page, bytes, ['vide', 'soun'], 4);
@@ -396,6 +467,110 @@ export const cases = [
       assert.doesNotMatch(JSON.stringify(events), /tone\.wav/);
       const { bytes } = named(downloads, /\.flac$/);
       assert.deepEqual(flacInfo(bytes), { rate: 48000, channels: 2, bits: 16, samples: 96000 });
+      await playableMedia(page, bytes, 'audio', 2);
+    } },
+  { id: 'media:mov-to-mp4-aac', slug: 'mov-to-mp4', files: [media('gop-av.mov')],
+    check: async ({ downloads, page, text }) => {
+      assert.doesNotMatch(text, /Some players cannot play the PCM audio/);
+      const { bytes } = named(downloads, /\.mp4$/);
+      assert.deepEqual(mp4SampleEntries(bytes), [['avc1'], ['mp4a']]);
+      assert.deepEqual(mp4VideoPackets(bytes), mp4VideoPackets(await readFile(media('gop-av.mov'))));
+      await checkMovie(page, bytes, ['vide', 'soun'], 4);
+    } },
+  { id: 'media:convert-mp4', slug: 'convert-video-to-mp4',
+    before: async page => {
+      await recordWebm(page, { width: 160, height: 120, audio: true });
+      await offlineMedia(page);
+    },
+    check: async ({ downloads, page, events }) => {
+      const { bytes } = named(downloads, /\.mp4$/);
+      assert.deepEqual(mp4SampleEntries(bytes), [['avc1'], ['mp4a']]);
+      const { duration, tracks } = movieInfo(bytes);
+      assert.deepEqual(tracks, ['vide', 'soun']);
+      assert.ok(Math.abs(duration - 2) < 0.25, `Expected a two second recording, got ${duration} s`);
+      await playableMedia(page, bytes, 'video', duration);
+      assert.doesNotMatch(JSON.stringify(events), /cedar-private-recording/);
+    } },
+  { id: 'media:convert-mp4-copy-aac', slug: 'convert-video-to-mp4',
+    before: async page => {
+      await refuseAacEncoding(page);
+      // FFmpeg encoded the AAC in gop-av.mov independently of this tool.
+      await page.getByTestId('file-input').setInputFiles(media('gop-aac.mp4'));
+      await offlineMedia(page);
+    },
+    check: async ({ downloads, page, text }) => {
+      assert.doesNotMatch(text, /MP4 needs an AAC encoder/);
+      const { bytes } = named(downloads, /\.mp4$/);
+      assert.deepEqual(mp4SampleEntries(bytes), [['avc1'], ['mp4a']]);
+      await checkMovie(page, bytes, ['vide', 'soun'], 4);
+    } },
+  { id: 'media:convert-webm', slug: 'convert-video-to-webm', files: [media('gop.mp4')],
+    before: offlineMedia,
+    check: async ({ downloads, page }) => {
+      const { bytes } = named(downloads, /\.webm$/);
+      assert.deepEqual(webmVideoInfo(bytes), { codec: 'V_VP9', width: 64, height: 64 });
+      await playableMedia(page, bytes, 'video', 4);
+    } },
+  { id: 'media:compress', slug: 'compress-video',
+    before: async page => {
+      await recordWebm(page, { width: 640, height: 540, audio: false });
+      await page.getByRole('radio', { name: /^480 px/ }).check();
+      await offlineMedia(page);
+    },
+    check: ({ downloads, text }) => {
+      const { bytes } = named(downloads, /\.webm$/);
+      const info = webmVideoInfo(bytes);
+      assert.equal(info.codec, 'V_VP9');
+      assert.equal(info.height, 480);
+      assert.match(text, /Before [\d,]+ byte[s]? · After [\d,]+ byte[s]?/);
+      assert.ok(text.includes(new Intl.NumberFormat('en', { style: 'unit', unit: 'byte' }).format(bytes.length)));
+    } },
+  { id: 'media:trim-exact', slug: 'trim-video', files: [media('gop.mp4')],
+    before: async page => {
+      await page.getByRole('radio', { name: /^Exact trim/ }).check();
+      await page.getByLabel('Start time').fill('00:01.53');
+      await page.getByLabel('End time').fill('00:02.71');
+      await offlineMedia(page);
+    },
+    check: async ({ downloads, page, text }) => {
+      const actual = /Actual clip 00:([\d.]+) to 00:([\d.]+)/.exec(text);
+      assert.ok(actual);
+      assert.ok(Math.abs(Number(actual[1]) - 1.53) <= 0.04);
+      assert.ok(Math.abs(Number(actual[2]) - 2.71) <= 0.04);
+      await checkMovie(page, named(downloads, /\.mp4$/).bytes, ['vide'], 2.71 - 1.53);
+    } },
+  { id: 'media:video-to-gif', slug: 'video-to-gif', files: [media('gop.mp4')],
+    before: async page => {
+      await page.getByLabel('Start time').fill('00:00.4');
+      await page.getByLabel('End time').fill('00:02.4');
+      await page.getByLabel('Width in pixels').fill('160');
+      await page.getByLabel('Frames per second').fill('12');
+      await offlineMedia(page);
+    },
+    check: ({ downloads }) => {
+      assert.deepEqual(gifInfo(named(downloads, /\.gif$/).bytes), {
+        width: 160, height: 160, frames: 24, delayMs: 2000, loops: 0,
+      });
+    } },
+  { id: 'media:audio-convert-aac', slug: 'wav-to-flac', files: [media('tone.wav')],
+    before: async page => {
+      await page.getByRole('radio', { name: /^AAC/ }).check();
+      await offlineMedia(page);
+    },
+    check: async ({ downloads, page }) => {
+      const { bytes } = named(downloads, /\.m4a$/);
+      assert.deepEqual(mp4SampleEntries(bytes), [['mp4a']]);
+      await playableMedia(page, bytes, 'audio', 2);
+    } },
+  { id: 'media:extract-opus', slug: 'extract-audio', files: [media('gop-av.mov')],
+    before: async page => {
+      await page.getByRole('radio', { name: /^Opus/ }).check();
+      await offlineMedia(page);
+    },
+    check: async ({ downloads, page }) => {
+      const { bytes } = named(downloads, /\.ogg$/);
+      starts(bytes, 'OggS');
+      assert.ok(bytes.includes('OpusHead'));
       await playableMedia(page, bytes, 'audio', 2);
     } },
   ...offlineCases,

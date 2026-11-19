@@ -24,7 +24,7 @@ it('detects AVIF via a compatible brand, ignoring the minor version bytes',()=>{
   expect(detectFileType(header)).toBe('image/avif');header.set(new TextEncoder().encode('avif'),12);header.fill(0,16);expect(detectFileType(header)).toBe('image/heif');
 });
 it('routes registered tools, groups mixed drops, and reports unsupported types',()=>{
-  const all=registry.map(entry=>entry.manifest);expect(all.map(m=>m.id)).toEqual(['bank-pdf-to-excel','image-convert','media-kit','pdf-kit','sheet-kit','text-kit','zip-kit','doc-text','file-hash']);
+  const all=registry.map(entry=>entry.manifest);expect(all.map(m=>m.id)).toEqual(['bank-pdf-to-excel','image-convert','media-kit','pdf-kit','sheet-kit','text-kit','zip-kit','doc-text','file-hash','qr-code']);
   const manifests=all.slice(0,2);
   const pdf={file:'pdf',type:'application/pdf'},png={file:'png',type:'image/png'},heic={file:'heic',type:'image/heic'};
   expect(routeFiles([png],manifests)).toMatchObject({groups:[{toolId:'image-convert',files:[png]}],unsupported:[],choice:false});

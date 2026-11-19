@@ -73,7 +73,20 @@ it.each([
   expect(beacon.mock.calls.map(([,body])=>JSON.parse(body))).toEqual(['intake','operation_success','download'].map(e=>({e,t:tool,a:actionId,p:slug,r:'',m:'computer',b:'dev'})));
   expect(JSON.stringify(beacon.mock.calls)).not.toMatch(/confidential|test\.(?:pdf|jpg|csv)|bytes|size/);
 });
-it.each(presets)('opens $preset.slug directly after an accepted drop, with no operation before intake',async({manifest,preset})=>{
+const filePresets = presets.filter(({ manifest, preset }) => manifest.actions.find(action => action.presetId === preset.id)?.minFiles !== 0);
+const noFilePresets = presets.filter(preset => !filePresets.includes(preset));
+it.each(noFilePresets)('opens $preset.slug without files or a run before input', async ({manifest, preset}) => {
+  const action = preselectedAction(manifest, preset, preset.params, new URLSearchParams());
+  expect(action?.minFiles).toBe(0);
+  history.replaceState(null, '', `/${preset.slug}/?text=private-query&ecc=H`);
+  render(<ToolIsland manifest={manifest} preset={preset} presetParams={preset.params}/>);
+  await screen.findByTestId('pdf-host');
+  expect(h.host!.inputs).toEqual([]);
+  expect(h.host!.initialParams).toMatchObject({ text: '', ecc: 'H' });
+  expect(h.worker.postMessage).toHaveBeenCalledTimes(1);
+  expect(screen.queryByText(m.actionChoice)).toBeNull();
+});
+it.each(filePresets)('opens $preset.slug directly after an accepted drop, with no operation before intake',async({manifest,preset})=>{
   const action=preselectedAction(manifest,preset,preset.params,new URLSearchParams());expect(action).toBeDefined();
   render(<ToolIsland manifest={manifest} preset={preset} presetParams={preset.params}/>);await screen.findByText(m.ready);
   expect(h.host).toBeUndefined();expect(h.worker.postMessage).toHaveBeenCalledTimes(1);

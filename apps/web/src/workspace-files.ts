@@ -12,7 +12,8 @@ export type WorkspaceFiles = FileStore & {
 
 let textFiles: WorkspaceFiles | undefined;
 
-export function workspaceFiles(toolId: string): WorkspaceFiles {
+export function workspaceFiles(toolId: string, memoryOnly = false): WorkspaceFiles {
+  if (memoryOnly) return new MemoryFileStore();
   // Text batches can be larger than the emergency memory fallback for OPFS.
   // Keep those archives in memory along with the individual files.
   if (toolId === 'text-kit') return textFiles ??= new MemoryFileStore(Infinity);

@@ -9,6 +9,10 @@ export interface ToolRegistration {
   connectPlatform?(worker: Worker): () => void;
 }
 export const runtimes: Record<string, Pick<ToolRegistration, 'loadWorkspace' | 'createWorker' | 'connectPlatform'>> = {
+  'qr-code': {
+    loadWorkspace: () => import('@repo/qr-code/ui'),
+    createWorker: () => new Worker(new URL('./workers/codes.ts', import.meta.url), { type: 'module' }),
+  },
   'media-kit': {
     loadWorkspace: () => import('@repo/media-kit/ui'),
     createWorker: () => new Worker(new URL('./workers/media.ts', import.meta.url), { type: 'module' }),

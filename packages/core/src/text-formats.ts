@@ -50,3 +50,7 @@ export function textFileLanguage(type: string, name: string): string {
   if (['text/typescript', 'application/typescript'].includes(type) && extension === 'tsx') return 'tsx';
   return formats.find(format => format.type === type)?.language ?? '';
 }
+
+/** A signed plain number (-3, +1.5, -1,200.50, -1e3, -4%) is data, not a formula: leave it as typed. */
+const plainNumber=/^[+-]?(?=\.?\d)(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?:[eE][+-]?\d+)?%?$/;
+export function safeCsv(value:string){return /^[=+\-@\t\r]/.test(value)&&!(/\d/.test(value)&&plainNumber.test(value))?"'"+value:value;}

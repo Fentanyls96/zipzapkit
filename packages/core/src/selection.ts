@@ -55,7 +55,7 @@ export function matchSelection<T extends SelectionFile>(files: readonly T[], man
   const usable: T[] = [], skipped: T[] = [];
   for (const file of files) (manifests.some(tool => tool.actions.some(action => (!action.accepts.includes('*') || tool.id === 'file-hash') && acceptsType(action.accepts, file.type))) ? usable : skipped).push(file);
   function match<K extends SelectionKind | 'all'>(id: K, selection: T[]) {
-    const availability = actionAvailability(selection, manifests);
+    const availability = actionAvailability(selection, manifests).filter(({ action }) => action.maxFiles > 0);
     return {id,files:selection,offered:availability.filter(item=>!item.reasons.length),unavailable:availability.filter(item=>item.reasons.length)};
   }
   return {all:match('all',usable),groups:groupSelection(usable).map(group=>match(group.id,group.files)),skipped};

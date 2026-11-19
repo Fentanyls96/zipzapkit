@@ -38,7 +38,7 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
     node('_astro/bank.js', { modules: ['packages/tools/bank-pdf-to-excel/src/engine/index.ts', 'apps/web/src/workers/bank.ts'], assets: ['_astro/pdf-worker.js', '_astro/exceljs.js'] }),
     node('_astro/images.js', { modules: ['packages/tools/image-convert/src/engine/index.ts', 'apps/web/src/workers/images.ts'] }),
     node('_astro/pdf-worker.js'),
-    ...['zip-kit','doc-text','file-hash','text-kit'].flatMap(id=>[node(`_astro/${id}-ui.js`,{modules:[`packages/tools/${id}/src/ui/Workspace.tsx`]}),node(`_astro/${id}-worker.js`,{modules:[`packages/tools/${id}/src/engine/index.ts`,`apps/web/src/workers/${id}.ts`]})]),
+    ...['zip-kit','doc-text','file-hash','text-kit','qr-code'].flatMap(id=>[node(`_astro/${id}-ui.js`,{modules:[`packages/tools/${id}/src/ui/Workspace.tsx`]}),node(`_astro/${id}-worker.js`,{modules:[`packages/tools/${id}/src/engine/index.ts`,`apps/web/src/workers/${id}.ts`]})]),
     node('_astro/sheet-ui.js', { modules: ['packages/tools/sheet-kit/src/ui/Workspace.tsx'] }),
     node('_astro/sheets.js', { modules: ['packages/tools/sheet-kit/src/engine/index.ts', 'apps/web/src/workers/sheets.ts'], assets: ['_astro/exceljs.js'] }),
     node('_astro/media-ui.js', { modules: ['packages/tools/media-kit/src/ui/Workspace.tsx'] }),
@@ -49,7 +49,10 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
   ];
   const home = '<script src="/_astro/shell.js"></script><style>inline style</style>', tool = '<script src="/_astro/shell.js"></script><astro-island client="load" component-url="/_astro/island.js"></astro-island>';
   const {manifest:pdfManifest}=await import('../packages/tools/pdf-kit/src/manifest');
+  const {manifest:codeManifest}=await import('../packages/tools/qr-code/src/manifest');
+  const qrWasm=codeManifest.assets[0]!.url.slice(1);
   const files = new Map<string, string>([
+    [qrWasm, 'reader wasm fixture'], ['qr-code-reader/index.html', tool],
     ...pdfManifest.assets.map(asset=>[asset.url.slice(1),'font fixture'] as [string,string]),
     ['es/bank-pdf-to-excel/index.html', tool], ['ja/png-to-jpg/index.html', tool],
     ['index.html', home], ['sheet-kit/index.html', tool], ['media-kit/index.html', tool], ['wav-to-flac/index.html', tool], ['bank-pdf-to-excel/index.html', tool], ['image-convert/index.html', tool], ['png-to-jpg/index.html', tool],
@@ -76,6 +79,12 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
     expect(mediaInventory).not.toContain('_astro/mediabunny-flac-encoder.js');
     expect(bankInventory).not.toContain('_astro/media.js');
     expect(report.split('\n').find(line => line.startsWith('- **/wav-to-flac/**'))).toContain('_astro/mediabunny-flac-encoder.js');
+    const imageInventory = report.split('\n').find(line => line.startsWith('- **/image-convert/**'))!;
+    const qrInventory = report.split('\n').find(line => line.startsWith('- **/qr-code-reader/**'))!;
+    expect(qrInventory).toContain(qrWasm);
+    expect(qrInventory).toContain('_astro/qr-code-worker.js');
+    expect(imageInventory).not.toContain(qrWasm);
+    expect(imageInventory).not.toContain('_astro/qr-code-worker.js');
     expect(report).toContain('### bank-pdf-to-excel'); expect(report).toContain('### image-convert');
     expect(report).toContain('After successful parse; before ready preview');
     expect(report).toContain('_astro/exceljs.js');

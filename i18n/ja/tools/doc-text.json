@@ -1,0 +1,683 @@
+{
+  "content": {
+    "title": "⟦ja⟧ Document text",
+    "h1": "⟦ja⟧ Get the words.",
+    "tagline": "⟦ja⟧ Documents to Markdown, text or HTML.",
+    "description": "⟦ja⟧ Export DOCX as text, Markdown or HTML with extracted images. Turn Markdown into clean HTML, or let your browser print it to PDF.",
+    "answer": "⟦ja⟧ This tool reads DOCX documents into text, Markdown or HTML on your device. Headings, lists, tables, links and emphasis carry into structured exports, with images saved alongside in a ZIP. Page layout, headers, footers and fonts do not carry over. Markdown becomes HTML; your browser makes the PDF through printing.",
+    "featureList": [
+      "⟦ja⟧ All features free",
+      "⟦ja⟧ No file uploads"
+    ],
+    "steps": [
+      "⟦ja⟧ Choose a DOCX or Markdown file.",
+      "⟦ja⟧ Pick the text or HTML output you need.",
+      "⟦ja⟧ Download it, or print Markdown through your browser."
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Does Word page layout carry over?",
+        "a": "⟦ja⟧ Page layout, headers, footers and fonts do not carry over. This tool exports content, not a matching Word page."
+      },
+      {
+        "q": "⟦ja⟧ Can I use an older .doc file?",
+        "a": "⟦ja⟧ Legacy .doc files are not supported. Save it as .docx first."
+      },
+      {
+        "q": "⟦ja⟧ Who makes the Markdown PDF?",
+        "a": "⟦ja⟧ Your browser makes the PDF through its print dialog. Choose Save as PDF there."
+      },
+      {
+        "q": "⟦ja⟧ Where do document images go?",
+        "a": "⟦ja⟧ Images are extracted alongside the document in a ZIP. Plain text does not include image pixels."
+      }
+    ],
+    "paramLabels": {
+      "mode": "⟦ja⟧ Action",
+      "word": "⟦ja⟧ Word to text",
+      "markdown": "⟦ja⟧ Markdown to HTML",
+      "print": "⟦ja⟧ Markdown to PDF",
+      "format": "⟦ja⟧ Output format",
+      "text": "⟦ja⟧ Text",
+      "md": "⟦ja⟧ Markdown",
+      "html": "⟦ja⟧ HTML",
+      "tomd": "⟦ja⟧ To Markdown",
+      "source": "⟦ja⟧ Source",
+      "epub": "⟦ja⟧ EPUB",
+      "pptx": "⟦ja⟧ PowerPoint",
+      "odt": "⟦ja⟧ OpenDocument text",
+      "ipynb": "⟦ja⟧ Jupyter notebook",
+      "sheet": "⟦ja⟧ Table",
+      "mixed": "⟦ja⟧ Mixed documents",
+      "rtf": "⟦ja⟧ Rich Text Format"
+    },
+    "ui": {
+      "question.text": "⟦ja⟧ Want the words from this document?",
+      "help.text": "⟦ja⟧ The text is being prepared. Download it when ready.",
+      "buttonPlain.text": "⟦ja⟧ Make text",
+      "outcomePlain.text": "⟦ja⟧ You'll get **one text file**. Images, if present, come in a ZIP.",
+      "done.text": "⟦ja⟧ Your text is ready.",
+      "question.md": "⟦ja⟧ Want a Markdown copy?",
+      "help.md": "⟦ja⟧ Headings, lists and tables are being prepared for Markdown.",
+      "buttonPlain.md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.md": "⟦ja⟧ You'll get **one Markdown file**. Images, if present, come in a ZIP.",
+      "done.md": "⟦ja⟧ Your file is ready.",
+      "question.html": "⟦ja⟧ Want an HTML copy?",
+      "help.html": "⟦ja⟧ A web page is being prepared from your document.",
+      "buttonPlain.html": "⟦ja⟧ Make HTML",
+      "outcomePlain.html": "⟦ja⟧ You'll get **one HTML file**. Images, if present, come in a ZIP.",
+      "done.html": "⟦ja⟧ Your file is ready.",
+      "question.markdown": "⟦ja⟧ Want an HTML copy?",
+      "help.markdown": "⟦ja⟧ A web page is being prepared from your Markdown.",
+      "buttonPlain.markdown": "⟦ja⟧ Make HTML",
+      "outcomePlain.markdown": "⟦ja⟧ You'll get **one HTML file**.",
+      "done.markdown": "⟦ja⟧ Your file is ready.",
+      "question.print": "⟦ja⟧ Ready to make a PDF?",
+      "help.print": "⟦ja⟧ Prepare the page, then choose Save as PDF when printing.",
+      "buttonPlain.print": "⟦ja⟧ Prepare PDF",
+      "outcomePlain.print": "⟦ja⟧ You'll get **a printable page** to save as PDF.",
+      "done.print": "⟦ja⟧ Your file is ready.",
+      "workspace": "⟦ja⟧ Document text",
+      "controls": "⟦ja⟧ File controls",
+      "help": "⟦ja⟧ Open help",
+      "helpSymbol": "⟦ja⟧ ?",
+      "reset": "⟦ja⟧ Start over",
+      "working": "⟦ja⟧ Zapping…",
+      "download": "⟦ja⟧ Download",
+      "done": "⟦ja⟧ Done in {time}",
+      "ready": "⟦ja⟧ Ready",
+      "complete": "⟦ja⟧ All yours.",
+      "cancel": "⟦ja⟧ Cancel",
+      "accountRequirement": "⟦ja⟧ No account needed.",
+      "browserStorage": "⟦ja⟧ Temporary files use browser storage. Start over clears this session.",
+      "menuLine": "⟦ja⟧ Documents to Markdown or text.",
+      "bubbleIdle": "⟦ja⟧ Drop your document.",
+      "dropHint": "⟦ja⟧ DOCX or Markdown",
+      "openGroup": "⟦ja⟧ Document text",
+      "unsupportedNext": "⟦ja⟧ Choose another file.",
+      "menuBadge": "⟦ja⟧ DOC",
+      "actionHint.text": "⟦ja⟧ One result per file, plus a ZIP",
+      "action.text": "⟦ja⟧ Word to text",
+      "actionHint.md": "⟦ja⟧ One result per file, plus a ZIP",
+      "action.md": "⟦ja⟧ Word to Markdown",
+      "actionHint.html": "⟦ja⟧ One result per file, plus a ZIP",
+      "action.html": "⟦ja⟧ Word to HTML",
+      "actionHint.markdown": "⟦ja⟧ A clean web page",
+      "action.markdown": "⟦ja⟧ Markdown to HTML",
+      "actionHint.print": "⟦ja⟧ Print-ready pages",
+      "action.print": "⟦ja⟧ Markdown to PDF",
+      "run": "⟦ja⟧ Export document",
+      "print": "⟦ja⟧ Print PDF",
+      "printNote": "⟦ja⟧ Your browser makes the PDF. Choose Save as PDF.",
+      "helpText": "⟦ja⟧ Page layout, headers, footers and fonts do not carry over. Legacy .doc is not supported; save it as .docx first. Images come in a ZIP alongside the text. Linked images are left out.",
+      "preview": "⟦ja⟧ Document preview",
+      "previewEmpty": "⟦ja⟧ Export to see the text.",
+      "htmlNote": "⟦ja⟧ The downloaded file is HTML.",
+      "printFailed": "⟦ja⟧ The print window was blocked. Allow popups and try again.",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "⟦ja⟧ DOCX",
+      "application/msword": "⟦ja⟧ Legacy DOC (save as DOCX first)",
+      "text/markdown": "⟦ja⟧ Markdown",
+      "text/plain": "⟦ja⟧ Text",
+      "text/html": "⟦ja⟧ HTML",
+      "application/zip": "⟦ja⟧ ZIP",
+      "action.html-md": "⟦ja⟧ HTML to Markdown",
+      "actionHint.html-md": "⟦ja⟧ One Markdown file per page, plus a ZIP",
+      "question.html-md": "⟦ja⟧ Want this page as Markdown?",
+      "help.html-md": "⟦ja⟧ Text, links, lists, tables and code are kept. Check the preview, then download.",
+      "buttonPlain.html-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.html-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.html-md": "⟦ja⟧ Your Markdown is ready.",
+      "action.epub-md": "⟦ja⟧ EPUB to Markdown",
+      "actionHint.epub-md": "⟦ja⟧ One Markdown file per book, plus a ZIP",
+      "question.epub-md": "⟦ja⟧ Want this book as Markdown?",
+      "help.epub-md": "⟦ja⟧ Chapters follow the book's reading order. Check the preview, then download.",
+      "buttonPlain.epub-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.epub-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.epub-md": "⟦ja⟧ Your Markdown is ready.",
+      "action.pptx-md": "⟦ja⟧ PowerPoint to Markdown",
+      "actionHint.pptx-md": "⟦ja⟧ A section per slide with notes, plus a ZIP",
+      "question.pptx-md": "⟦ja⟧ Want these slides as Markdown?",
+      "help.pptx-md": "⟦ja⟧ Each slide becomes a section with its notes. Check the preview, then download.",
+      "buttonPlain.pptx-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.pptx-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.pptx-md": "⟦ja⟧ Your Markdown is ready.",
+      "action.odt-md": "⟦ja⟧ OpenDocument to Markdown",
+      "actionHint.odt-md": "⟦ja⟧ One Markdown file per document, plus a ZIP",
+      "question.odt-md": "⟦ja⟧ Want this document as Markdown?",
+      "help.odt-md": "⟦ja⟧ Headings, lists and tables are kept. Check the preview, then download.",
+      "buttonPlain.odt-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.odt-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.odt-md": "⟦ja⟧ Your Markdown is ready.",
+      "action.ipynb-md": "⟦ja⟧ Notebook to Markdown",
+      "actionHint.ipynb-md": "⟦ja⟧ Code and output in blocks, plus a ZIP",
+      "question.ipynb-md": "⟦ja⟧ Want this notebook as Markdown?",
+      "help.ipynb-md": "⟦ja⟧ Code and saved output go into code blocks. Check the preview, then download.",
+      "buttonPlain.ipynb-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.ipynb-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.ipynb-md": "⟦ja⟧ Your Markdown is ready.",
+      "action.sheet-md": "⟦ja⟧ Table to Markdown",
+      "actionHint.sheet-md": "⟦ja⟧ A Markdown table per sheet, plus a ZIP",
+      "question.sheet-md": "⟦ja⟧ Want this table as Markdown?",
+      "help.sheet-md": "⟦ja⟧ The first row becomes the table header. Check the preview, then download.",
+      "buttonPlain.sheet-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.sheet-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.sheet-md": "⟦ja⟧ Your Markdown is ready.",
+      "slideHeading": "⟦ja⟧ Slide {n}",
+      "notesHeading": "⟦ja⟧ Notes",
+      "application/epub+zip": "⟦ja⟧ EPUB",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": "⟦ja⟧ PowerPoint",
+      "application/vnd.oasis.opendocument.text": "⟦ja⟧ OpenDocument text",
+      "application/x-ipynb+json": "⟦ja⟧ Jupyter notebook",
+      "text/csv": "⟦ja⟧ CSV",
+      "text/tab-separated-values": "⟦ja⟧ TSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "⟦ja⟧ Excel",
+      "action.mixed-md": "⟦ja⟧ Convert to Markdown",
+      "actionHint.mixed-md": "⟦ja⟧ Any mix of documents, plus a ZIP",
+      "question.mixed-md": "⟦ja⟧ Want these documents as Markdown?",
+      "help.mixed-md": "⟦ja⟧ Each file is converted by the reader for its own kind. Check the preview, then download.",
+      "buttonPlain.mixed-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.mixed-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.mixed-md": "⟦ja⟧ Your Markdown is ready.",
+      "application/rtf": "⟦ja⟧ RTF",
+      "action.rtf-md": "⟦ja⟧ RTF to Markdown",
+      "actionHint.rtf-md": "⟦ja⟧ One Markdown file per document, plus a ZIP",
+      "question.rtf-md": "⟦ja⟧ Want this document as Markdown?",
+      "help.rtf-md": "⟦ja⟧ Headings, lists and tables are kept. Check the preview, then download.",
+      "buttonPlain.rtf-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.rtf-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.rtf-md": "⟦ja⟧ Your Markdown is ready.",
+      "action.text-md": "⟦ja⟧ Text to Markdown",
+      "actionHint.text-md": "⟦ja⟧ Keep paragraphs or wrap code, plus a ZIP",
+      "question.text-md": "⟦ja⟧ Want this text as Markdown?",
+      "help.text-md": "⟦ja⟧ Paragraphs stay as written. Code goes in labelled blocks. Check the preview, then download.",
+      "buttonPlain.text-md": "⟦ja⟧ Make Markdown",
+      "outcomePlain.text-md": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.text-md": "⟦ja⟧ Your Markdown is ready.",
+      "application/json": "⟦ja⟧ JSON",
+      "application/x-ndjson": "⟦ja⟧ JSONL",
+      "application/yaml": "⟦ja⟧ YAML",
+      "text/javascript": "⟦ja⟧ Source code",
+      "text/typescript": "⟦ja⟧ Source code",
+      "text/x-python": "⟦ja⟧ Source code",
+      "text/x-ruby": "⟦ja⟧ Source code",
+      "text/x-shellscript": "⟦ja⟧ Source code",
+      "text/x-c": "⟦ja⟧ Source code",
+      "text/x-c++": "⟦ja⟧ Source code",
+      "text/x-csharp": "⟦ja⟧ Source code",
+      "text/x-java-source": "⟦ja⟧ Source code",
+      "text/x-go": "⟦ja⟧ Source code",
+      "text/x-rust": "⟦ja⟧ Source code",
+      "text/x-php": "⟦ja⟧ Source code",
+      "text/x-swift": "⟦ja⟧ Source code",
+      "text/x-kotlin": "⟦ja⟧ Source code",
+      "text/x-r": "⟦ja⟧ Source code",
+      "application/sql": "⟦ja⟧ SQL",
+      "text/css": "⟦ja⟧ Source code",
+      "text/x-scss": "⟦ja⟧ Source code",
+      "application/xml": "⟦ja⟧ XML",
+      "application/toml": "⟦ja⟧ TOML",
+      "text/yaml": "⟦ja⟧ YAML",
+      "application/x-yaml": "⟦ja⟧ YAML",
+      "application/javascript": "⟦ja⟧ Source code",
+      "application/typescript": "⟦ja⟧ Source code",
+      "text/xml": "⟦ja⟧ XML"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "cancelled": "⟦ja⟧ Processing stopped. Start over when ready.",
+      "intake-invalid": "⟦ja⟧ Can’t open these files. Choose fewer or smaller files.",
+      "file-too-large": "⟦ja⟧ This file exceeds the size limit. Choose a smaller file.",
+      "too-many-files": "⟦ja⟧ Too many files were chosen. Choose fewer files.",
+      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
+      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
+      "internal-error": "⟦ja⟧ Couldn’t process the file. Try another file.",
+      "unknown-operation": "⟦ja⟧ That action is unavailable. Start over.",
+      "export-failed": "⟦ja⟧ Couldn’t save the download. Try downloading again.",
+      "invalid-options": "⟦ja⟧ Those settings are invalid. Check your choices.",
+      "storage-required": "⟦ja⟧ This result needs browser storage. Use a browser with local storage enabled.",
+      "archive-invalid": "⟦ja⟧ Couldn’t read this ZIP. Choose another archive.",
+      "archive-locked": "⟦ja⟧ This ZIP is locked. Unlock it in another app first.",
+      "archive-unsupported": "⟦ja⟧ This ZIP uses an unsupported format. Save a standard ZIP first.",
+      "unsafe-path": "⟦ja⟧ This ZIP has unsafe file paths. Recreate it with relative paths.",
+      "archive-size": "⟦ja⟧ Expanded files exceed the size limit. Split the archive first.",
+      "archive-ratio": "⟦ja⟧ A file exceeds the 200:1 expansion limit. Recreate the ZIP without compression.",
+      "archive-limit": "⟦ja⟧ This ZIP has too many entries. Split the archive first.",
+      "legacy-doc": "⟦ja⟧ Legacy .doc is not supported. Save it as .docx first.",
+      "document-invalid": "⟦ja⟧ Couldn’t read this document. Save a new DOCX and try again.",
+      "document-limit": "⟦ja⟧ This document exceeds the content limit. Split it first.",
+      "invalid-encoding": "⟦ja⟧ This text encoding cannot be read. Save it as UTF-8 or UTF-16 with a byte order mark first."
+    }
+  },
+  "presets": {
+    "docx-to-text": {
+      "answer": "⟦ja⟧ Word to text reads DOCX documents on this device and exports their words as plain text. Several documents run separately, with individual downloads and one results ZIP. Embedded pictures are packaged beside each document result. Formatting and page layout are not preserved. A failed document does not stop the others; legacy DOC files cannot be read.",
+      "title": "⟦ja⟧ Word to text",
+      "h1": "⟦ja⟧ Word to text.",
+      "tagline": "⟦ja⟧ Keep the words. Choose text.",
+      "description": "⟦ja⟧ Read the words from a DOCX as plain text. Document images are extracted into a ZIP; page layout and fonts are left behind. Choose one file or several; get separate results and a ZIP.",
+      "steps": [
+        "⟦ja⟧ Open your DOCX file.",
+        "⟦ja⟧ Export the document as plain text.",
+        "⟦ja⟧ Download text and any extracted images."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I choose several files?",
+          "a": "⟦ja⟧ Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "⟦ja⟧ What if one file cannot be read?",
+          "a": "⟦ja⟧ That file gets its own error. The other files continue."
+        },
+        {
+          "q": "⟦ja⟧ Will the text match each page?",
+          "a": "⟦ja⟧ Page breaks and layout do not carry over. Text follows the document content order."
+        }
+      ]
+    },
+    "docx-to-markdown": {
+      "answer": "⟦ja⟧ Word to Markdown reads DOCX documents on this device, preserving supported headings, lists, tables, links and emphasis as Markdown. Embedded pictures are packaged beside each result. Choose several documents for individual downloads and one results ZIP; failures are reported per file. Office page layout is not preserved, and legacy DOC files cannot be read.",
+      "title": "⟦ja⟧ Word to Markdown",
+      "h1": "⟦ja⟧ Word to Markdown.",
+      "tagline": "⟦ja⟧ Keep the words. Choose Markdown.",
+      "description": "⟦ja⟧ Convert DOCX content into Markdown with headings, emphasis, lists, links and tables. Extracted images sit beside the Markdown in a ZIP. Choose one file or several; get separate results and a ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose your DOCX document.",
+        "⟦ja⟧ Export content as Markdown.",
+        "⟦ja⟧ Unzip images beside the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I choose several files?",
+          "a": "⟦ja⟧ Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "⟦ja⟧ What if one file cannot be read?",
+          "a": "⟦ja⟧ That file gets its own error. The other files continue."
+        },
+        {
+          "q": "⟦ja⟧ Are tables included?",
+          "a": "⟦ja⟧ Tables become Markdown tables. Page layout and fonts do not carry over."
+        }
+      ]
+    },
+    "docx-to-html": {
+      "answer": "⟦ja⟧ Word to HTML converts supported DOCX content into sanitized HTML on this device. Headings, lists, tables, links and emphasis are retained; embedded pictures are packaged beside the HTML. Several documents run separately with individual downloads and one results ZIP. Failed files do not stop others. Office page layout and legacy DOC files are not supported.",
+      "title": "⟦ja⟧ Word to HTML",
+      "h1": "⟦ja⟧ Word to HTML.",
+      "tagline": "⟦ja⟧ Keep the words. Choose HTML.",
+      "description": "⟦ja⟧ Export DOCX as a clean HTML document. Headings, lists, tables, links and emphasis remain; extracted images are packaged beside it. Choose one file or several; get separate results and a ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose a DOCX file.",
+        "⟦ja⟧ Export it as HTML.",
+        "⟦ja⟧ Open the HTML with its images beside it."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I choose several files?",
+          "a": "⟦ja⟧ Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "⟦ja⟧ What if one file cannot be read?",
+          "a": "⟦ja⟧ That file gets its own error. The other files continue."
+        },
+        {
+          "q": "⟦ja⟧ Can the HTML run document scripts?",
+          "a": "⟦ja⟧ Scripts and external images are removed. Links remain available when you choose to open them."
+        }
+      ]
+    },
+    "markdown-to-pdf": {
+      "title": "⟦ja⟧ Markdown to PDF",
+      "h1": "⟦ja⟧ Markdown to PDF.",
+      "tagline": "⟦ja⟧ Print the words. Keep a PDF.",
+      "description": "⟦ja⟧ Turn Markdown into clean HTML with a print stylesheet. Open your browser’s print dialog and choose Save as PDF; the browser makes the PDF.",
+      "steps": [
+        "⟦ja⟧ Choose a Markdown file.",
+        "⟦ja⟧ Prepare the print view.",
+        "⟦ja⟧ Choose Save as PDF in your browser."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Does this tool write the PDF?",
+          "a": "⟦ja⟧ Your browser makes the PDF through printing. Paper size and margins are chosen in its print dialog."
+        },
+        {
+          "q": "⟦ja⟧ How do I set paper size and margins?",
+          "a": "⟦ja⟧ Choose them in your browser's print dialog before saving. The print stylesheet adapts the text to the paper you pick."
+        },
+        {
+          "q": "⟦ja⟧ Are links and code blocks kept?",
+          "a": "⟦ja⟧ Headings, lists, tables, links and code blocks are laid out for print. Raw HTML is sanitised before the page is shown."
+        }
+      ],
+      "answer": "⟦ja⟧ Markdown to PDF turns a Markdown file into clean HTML with a print stylesheet, on this device and without uploads. Open your browser's print dialog and choose Save as PDF; the browser writes the PDF, so paper size, margins and page numbers come from that dialog. Raw HTML in the Markdown is sanitised first."
+    },
+    "html-to-markdown": {
+      "title": "⟦ja⟧ HTML to Markdown",
+      "h1": "⟦ja⟧ HTML to Markdown.",
+      "tagline": "⟦ja⟧ Keep the article. Leave the markup.",
+      "description": "⟦ja⟧ Convert a saved web page or HTML file to Markdown on your device. Headings, links, lists, tables, quotes and code blocks are kept; scripts, styles, navigation, forms and pictures are left out.",
+      "answer": "⟦ja⟧ HTML to Markdown converts a saved web page or HTML file into Markdown on this device, without uploading it. Headings, emphasis, links, lists, tables, quotes and code blocks are kept. Scripts, styles, navigation, footers, forms and pictures are left out, and only web and mail links remain. Several files convert separately, with individual downloads and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose saved web pages or HTML files.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ What is left out of the page?",
+          "a": "⟦ja⟧ Scripts, styles, navigation, footers, forms and pictures are removed. The text, headings, links, lists, tables and code stay."
+        },
+        {
+          "q": "⟦ja⟧ Can I paste a web address?",
+          "a": "⟦ja⟧ No. This tool never fetches a page; save the page from your browser first, then choose the saved file."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "epub-to-markdown": {
+      "title": "⟦ja⟧ EPUB to Markdown",
+      "h1": "⟦ja⟧ EPUB to Markdown.",
+      "tagline": "⟦ja⟧ A whole book in one text file.",
+      "description": "⟦ja⟧ Convert an EPUB e-book to one Markdown file on your device. Chapters follow the reading order set by the book, with headings, emphasis, lists, tables and links kept. Pictures and styling are left out.",
+      "answer": "⟦ja⟧ EPUB to Markdown converts an e-book into one Markdown file on this device, without uploading it. Chapters follow its reading order, starting with the title. Headings, emphasis, lists, tables and web links are kept; pictures, styling and the contents page are left out. Books with copy protection cannot be read. Several books give separate files and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose EPUB files.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Does it work with protected e-books?",
+          "a": "⟦ja⟧ No. Books with copy protection store their chapters encrypted, so they cannot be read here."
+        },
+        {
+          "q": "⟦ja⟧ Are pictures included?",
+          "a": "⟦ja⟧ No. The Markdown holds the text only; cover and inline pictures are left out."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "pptx-to-markdown": {
+      "title": "⟦ja⟧ PowerPoint to Markdown",
+      "h1": "⟦ja⟧ PowerPoint to Markdown.",
+      "tagline": "⟦ja⟧ Slides as an outline you can edit.",
+      "description": "⟦ja⟧ Convert a PowerPoint PPTX to Markdown on your device. Each slide becomes a section headed by its title, with bullets by level, tables and speaker notes. Pictures, charts and layout are left out.",
+      "answer": "⟦ja⟧ PowerPoint to Markdown converts a PPTX presentation into one Markdown file on this device, without uploading it. Each slide becomes a section headed by its title, in presentation order. Bullet levels, bold and italic text, tables and speaker notes are kept. Pictures, charts and layout are left out. Several files give separate results and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose PPTX presentations.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Are speaker notes included?",
+          "a": "⟦ja⟧ Yes. Notes appear under their slide as a quoted block."
+        },
+        {
+          "q": "⟦ja⟧ Can I use an older .ppt file?",
+          "a": "⟦ja⟧ No. Save it as .pptx in your presentation app first, then choose that file."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "odt-to-markdown": {
+      "title": "⟦ja⟧ ODT to Markdown",
+      "h1": "⟦ja⟧ ODT to Markdown.",
+      "tagline": "⟦ja⟧ Your document as plain, tidy text.",
+      "description": "⟦ja⟧ Convert an OpenDocument Text file from LibreOffice or OpenOffice to Markdown on your device. Headings, bold and italic text, lists, tables and web links are kept. Pictures, comments and page layout are left out.",
+      "answer": "⟦ja⟧ ODT to Markdown converts an OpenDocument Text file, as saved by LibreOffice or OpenOffice, into Markdown on this device, without uploading it. Heading levels, bold and italic text, nested lists, tables and web links are kept. Pictures, comments, footnotes, tracked changes and page layout are left out. Numbered lists become bullet lists. Several documents give separate files and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose ODT documents.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Do numbered lists stay numbered?",
+          "a": "⟦ja⟧ No. Numbered and bulleted lists both become bullet lists, with nesting kept."
+        },
+        {
+          "q": "⟦ja⟧ What happens to footnotes and comments?",
+          "a": "⟦ja⟧ They are left out, along with tracked changes. The main text is kept as written."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "ipynb-to-markdown": {
+      "title": "⟦ja⟧ Jupyter notebook to Markdown",
+      "h1": "⟦ja⟧ Notebook to Markdown.",
+      "tagline": "⟦ja⟧ Prose, code and results in one file.",
+      "description": "⟦ja⟧ Convert a Jupyter notebook to Markdown on your device. Markdown cells stay as written, code cells become fenced code blocks in the notebook language, and text output follows each cell. Nothing is run.",
+      "answer": "⟦ja⟧ Notebook to Markdown converts a Jupyter .ipynb file into one Markdown file on this device, without uploading it. Markdown cells stay as written. Code cells become fenced code blocks labelled with the notebook language, followed by their saved text output and errors. Pictures are left out and nothing is run. Several notebooks give separate files and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose notebook files.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Is the code run?",
+          "a": "⟦ja⟧ No. The tool reads what the notebook already holds, including saved output, and runs nothing."
+        },
+        {
+          "q": "⟦ja⟧ Are charts and pictures kept?",
+          "a": "⟦ja⟧ No. Only text output and error messages follow each code cell."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "excel-to-markdown": {
+      "title": "⟦ja⟧ Excel to Markdown",
+      "h1": "⟦ja⟧ Excel to Markdown.",
+      "tagline": "⟦ja⟧ Sheets as tables you can paste anywhere.",
+      "description": "⟦ja⟧ Convert an Excel workbook to Markdown tables on your device. Each visible sheet becomes a section with its own table. Dates are written as dates, and stored formula results are used.",
+      "answer": "⟦ja⟧ Excel to Markdown converts an XLSX workbook into Markdown tables on this device, without uploading it. Each visible sheet becomes a section named after the sheet, with the first row as its header. Dates are written as dates and formulas show their stored results. Hidden sheets, formatting and charts are left out. Several workbooks give separate files and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose Excel workbooks.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ What happens to formulas?",
+          "a": "⟦ja⟧ The table shows the result saved in the workbook. Formulas are not recalculated."
+        },
+        {
+          "q": "⟦ja⟧ Are hidden sheets included?",
+          "a": "⟦ja⟧ No. Only visible sheets are converted, in workbook order."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "csv-to-markdown": {
+      "title": "⟦ja⟧ CSV to Markdown",
+      "h1": "⟦ja⟧ CSV to Markdown.",
+      "tagline": "⟦ja⟧ Rows and columns, ready to paste.",
+      "description": "⟦ja⟧ Convert a CSV or TSV file to a Markdown table on your device. The first row becomes the header. Quoted commas and line breaks stay inside their cells, and the delimiter is detected.",
+      "answer": "⟦ja⟧ CSV to Markdown converts a CSV or TSV file into a Markdown table on this device, without uploading it. The first row becomes the table header. Commas, quotes and line breaks inside quoted cells stay in their cells, and comma, semicolon, tab or pipe delimiters are detected. Values are kept as text, exactly as typed.",
+      "steps": [
+        "⟦ja⟧ Choose CSV or TSV files.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Which delimiters are read?",
+          "a": "⟦ja⟧ Comma, semicolon, tab and pipe are detected from the first row. TSV files are always read as tab separated."
+        },
+        {
+          "q": "⟦ja⟧ Are numbers or dates changed?",
+          "a": "⟦ja⟧ No. Every value is kept as text, exactly as it appears in the file."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "convert-to-markdown": {
+      "title": "⟦ja⟧ Convert to Markdown",
+      "h1": "⟦ja⟧ Convert to Markdown.",
+      "tagline": "⟦ja⟧ Mixed documents in. Markdown out.",
+      "description": "⟦ja⟧ Convert documents, plain text, JSON, YAML and source files to Markdown. Drop different kinds together and get one Markdown file for each, plus a ZIP.",
+      "answer": "⟦ja⟧ Convert to Markdown turns Word, RTF, spreadsheets, web pages, books, slides, notebooks, text, JSON, YAML and source files into Markdown on your device. Each file gets a Markdown result, plus a ZIP for the set. Text keeps paragraphs; code becomes labelled blocks. Nothing is uploaded or run, and pictures are left out. PDFs have their own PDF to Markdown page.",
+      "steps": [
+        "⟦ja⟧ Choose documents of any supported kind.",
+        "⟦ja⟧ Wait while each file is converted.",
+        "⟦ja⟧ Download the Markdown files or the ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Which files can I convert?",
+          "a": "⟦ja⟧ Word DOCX, PowerPoint PPTX, Excel XLSX, CSV, TSV, EPUB, ODT, RTF, HTML, Jupyter notebooks, plain text, JSON, YAML and common source files. PDFs have their own PDF to Markdown page."
+        },
+        {
+          "q": "⟦ja⟧ Can I mix different kinds of files?",
+          "a": "⟦ja⟧ Yes. Each file is read by the converter for its own kind and saved as a separate Markdown file."
+        },
+        {
+          "q": "⟦ja⟧ What if one file cannot be read?",
+          "a": "⟦ja⟧ That file gets its own error. The other files continue."
+        },
+        {
+          "q": "⟦ja⟧ Are my files uploaded?",
+          "a": "⟦ja⟧ No. Every file is read and converted in your browser, and nothing is sent to a server."
+        },
+        {
+          "q": "⟦ja⟧ Why convert documents to Markdown?",
+          "a": "⟦ja⟧ Markdown is plain text that note apps, wikis and AI assistants read well. It keeps headings, lists, tables and links without a heavy file format."
+        }
+      ]
+    },
+    "rtf-to-markdown": {
+      "title": "⟦ja⟧ RTF to Markdown",
+      "h1": "⟦ja⟧ RTF to Markdown.",
+      "tagline": "⟦ja⟧ Rich text in. Plain Markdown out.",
+      "description": "⟦ja⟧ Convert a Rich Text Format file from Word, WordPad or TextEdit to Markdown on your device. Headings, bold and italic text, lists, tables and web links are kept. Pictures, headers, footers and page layout are left out.",
+      "answer": "⟦ja⟧ RTF to Markdown converts a Rich Text Format file, as saved by Word, WordPad or TextEdit, into Markdown on this device, without uploading it. Heading styles, bold and italic text, lists, tables and web links are kept. Pictures, headers, footers, footnotes and page layout are left out. Several documents convert separately, with individual downloads and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose RTF documents.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ How are headings found?",
+          "a": "⟦ja⟧ Word heading styles and outline levels become headings. In files without them, short lines in clearly larger type become headings."
+        },
+        {
+          "q": "⟦ja⟧ Do numbered lists stay numbered?",
+          "a": "⟦ja⟧ Yes, when the file stores the number text for each item. Otherwise the items become a bullet list."
+        },
+        {
+          "q": "⟦ja⟧ Are non-English characters kept?",
+          "a": "⟦ja⟧ Yes. Unicode text and the common Western, Cyrillic, Greek, Chinese, Japanese and Korean code pages are read."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several files at once?",
+          "a": "⟦ja⟧ Each file is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Is my file uploaded?",
+          "a": "⟦ja⟧ No. The file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    },
+    "text-to-markdown": {
+      "title": "⟦ja⟧ Text to Markdown",
+      "h1": "⟦ja⟧ Text to Markdown.",
+      "tagline": "⟦ja⟧ Notes and code, ready to paste.",
+      "description": "⟦ja⟧ Convert plain text, JSON, YAML and source files to Markdown. Keep paragraphs in text and put code in labelled blocks, with a separate result for each file.",
+      "answer": "⟦ja⟧ Text to Markdown converts plain text, JSON, YAML and source files on your device. Plain text keeps paragraphs, blank lines and indentation. JSON, YAML and code become labelled blocks with fences longer than any backtick run inside. Nothing is run or uploaded. Choose one file or a mixed set for separate Markdown files and a ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose text, JSON, YAML or source files.",
+        "⟦ja⟧ Check the Markdown preview.",
+        "⟦ja⟧ Download the Markdown files or the ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Will my text keep its paragraphs?",
+          "a": "⟦ja⟧ Yes. Plain text passes through with blank lines, indentation and Markdown characters kept; line endings become LF."
+        },
+        {
+          "q": "⟦ja⟧ Which source files can I use?",
+          "a": "⟦ja⟧ JavaScript, TypeScript, Python, Ruby, shell scripts, C, C++, C#, Java, Go, Rust, PHP, Swift, Kotlin, R, SQL, CSS, SCSS, XML and TOML are supported. JSON, JSONL, YAML and plain text files work too."
+        },
+        {
+          "q": "⟦ja⟧ What if my code contains backticks?",
+          "a": "⟦ja⟧ The surrounding fence is longer than every run of backticks inside the file. Code stays together as one block."
+        },
+        {
+          "q": "⟦ja⟧ Is code run or JSON reformatted?",
+          "a": "⟦ja⟧ No. The file stays as written inside its code block, with line endings changed to LF."
+        },
+        {
+          "q": "⟦ja⟧ How large can a text file be?",
+          "a": "⟦ja⟧ Files beyond the text content limit are rejected. Split larger files into smaller parts before choosing them."
+        },
+        {
+          "q": "⟦ja⟧ Which text encodings can I use?",
+          "a": "⟦ja⟧ UTF-8 and UTF-16 with a byte order mark are supported. The Markdown result is saved as UTF-8."
+        },
+        {
+          "q": "⟦ja⟧ Can I mix text with other documents?",
+          "a": "⟦ja⟧ Yes. Use Convert to Markdown for a mix that also includes Word, spreadsheets, web pages or other supported documents."
+        },
+        {
+          "q": "⟦ja⟧ Are my files uploaded?",
+          "a": "⟦ja⟧ No. Every file is read and converted in your browser, and nothing is sent to a server."
+        }
+      ]
+    }
+  }
+}

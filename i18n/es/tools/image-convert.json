@@ -1,0 +1,622 @@
+{
+  "content": {
+    "title": "⟦es⟧ Image converter",
+    "h1": "⟦es⟧ Convert images.",
+    "tagline": "⟦es⟧ JPG, PNG or WebP. Resize if you like.",
+    "description": "⟦es⟧ Convert, crop, rotate or flip images, render SVGs to PNG and make favicons. Preview changes and download results on your device.",
+    "answer": "⟦es⟧ Convert raster images, crop, rotate or flip them, render sanitised SVGs to PNG, or make favicon bundles on your device. A live preview shows crop and rotation changes before saving. Browser decoders determine supported raster formats; animations use the first frame. Outputs omit source metadata. HEIC and HEIF are not supported.",
+    "featureList": [
+      "⟦es⟧ All features free",
+      "⟦es⟧ No file uploads",
+      "⟦es⟧ EXIF and GPS metadata removed"
+    ],
+    "steps": [
+      "⟦es⟧ Open JPG, PNG or WebP; other formats depend on your browser.",
+      "⟦es⟧ Choose a format and size, then convert.",
+      "⟦es⟧ Compare the preview before downloading. Files may grow or lose detail."
+    ],
+    "faq": [
+      {
+        "q": "⟦es⟧ Which images can I open?",
+        "a": "⟦es⟧ Open JPG, PNG and WebP, plus AVIF and GIF when your browser supports them. Animated images use the first frame; HEIC and HEIF are not supported."
+      },
+      {
+        "q": "⟦es⟧ Do my images leave this device?",
+        "a": "⟦es⟧ Images are processed in your browser. File names and contents are not uploaded or logged."
+      },
+      {
+        "q": "⟦es⟧ What happens to EXIF and GPS?",
+        "a": "⟦es⟧ Outputs use the image pixels without copying source metadata. Your browser may add basic format information."
+      },
+      {
+        "q": "⟦es⟧ Can JPG keep transparency?",
+        "a": "⟦es⟧ JPG fills transparent areas with your chosen background. PNG and WebP can keep them clear."
+      },
+      {
+        "q": "⟦es⟧ Will resizing enlarge my image?",
+        "a": "⟦es⟧ Resizing never makes an image wider or taller than the original. Keep proportions fits both limits; turning it off can stretch the image."
+      },
+      {
+        "q": "⟦es⟧ Will the file get smaller?",
+        "a": "⟦es⟧ Size depends on the image, format, quality and browser; a result may be larger. JPG and WebP can lose detail, so compare the preview."
+      },
+      {
+        "q": "⟦es⟧ What if one image fails?",
+        "a": "⟦es⟧ The other images keep going. Start over cancels the batch and clears its results."
+      },
+      {
+        "q": "⟦es⟧ How large can an image be?",
+        "a": "⟦es⟧ The limit is 40 million pixels, though browser memory may run out sooner. Resize larger images in another app first."
+      },
+      {
+        "q": "⟦es⟧ Can I work offline?",
+        "a": "⟦es⟧ Once the tool is ready, converting and making a ZIP need no connection. Keep this page open."
+      },
+      {
+        "q": "⟦es⟧ Can I crop or rotate images?",
+        "a": "⟦es⟧ Choose Crop image or Rotate image after dropping one image. The live preview follows your settings before you save a PNG."
+      },
+      {
+        "q": "⟦es⟧ Can I render SVGs?",
+        "a": "⟦es⟧ Choose SVG to PNG and set the output size. Scripts, styles and external references are removed before rendering; unsupported SVG features may be omitted."
+      },
+      {
+        "q": "⟦es⟧ Can I make a favicon?",
+        "a": "⟦es⟧ Choose Make favicon after dropping one raster image. The ZIP contains an ICO, PNG sizes and an HTML snippet."
+      },
+      {
+        "q": "⟦es⟧ Can I remove photo details without converting?",
+        "a": "⟦es⟧ Choose Remove photo details for JPEG, PNG or WebP. It copies image data unchanged and shows detected details before removal."
+      }
+    ],
+    "paramLabels": {
+      "0": "⟦es⟧ No rotation",
+      "90": "⟦es⟧ 90° clockwise",
+      "180": "⟦es⟧ 180°",
+      "270": "⟦es⟧ 90° counterclockwise",
+      "format": "⟦es⟧ Output format",
+      "image/jpeg": "⟦es⟧ JPEG",
+      "image/png": "⟦es⟧ PNG",
+      "image/webp": "⟦es⟧ WebP",
+      "quality": "⟦es⟧ Quality",
+      "resize": "⟦es⟧ Resize image",
+      "maxWidth": "⟦es⟧ Maximum width in pixels",
+      "maxHeight": "⟦es⟧ Maximum height in pixels",
+      "keepAspect": "⟦es⟧ Keep proportions",
+      "background": "⟦es⟧ JPEG background",
+      "mode": "⟦es⟧ Action",
+      "convert": "⟦es⟧ Convert images",
+      "crop": "⟦es⟧ Crop image",
+      "rotate": "⟦es⟧ Rotate image",
+      "svg": "⟦es⟧ SVG to PNG",
+      "favicon": "⟦es⟧ Make favicon",
+      "aspect": "⟦es⟧ Crop shape",
+      "free": "⟦es⟧ Free crop",
+      "1:1": "⟦es⟧ Square",
+      "4:3": "⟦es⟧ 4:3",
+      "16:9": "⟦es⟧ 16:9",
+      "custom": "⟦es⟧ Custom ratio",
+      "cropX": "⟦es⟧ Left (%)",
+      "cropY": "⟦es⟧ Top (%)",
+      "cropWidth": "⟦es⟧ Width (%)",
+      "cropHeight": "⟦es⟧ Height (%)",
+      "ratioWidth": "⟦es⟧ Ratio width",
+      "ratioHeight": "⟦es⟧ Ratio height",
+      "angle": "⟦es⟧ Rotation",
+      "flipX": "⟦es⟧ Flip horizontally",
+      "flipY": "⟦es⟧ Flip vertically",
+      "svgWidth": "⟦es⟧ PNG width",
+      "svgHeight": "⟦es⟧ PNG height",
+      "remove-details": "⟦es⟧ Remove photo details"
+    },
+    "ui": {
+      "outcomeReady.convert": "⟦es⟧ You’ll get **{n} images** as {format}.",
+      "outcomeReady.convertOne": "⟦es⟧ You’ll get **{n} image** as {format}.",
+      "question.convert": "⟦es⟧ Which image type do you want?",
+      "help.convert": "⟦es⟧ Choose JPG, PNG or WebP. Resize if you like.",
+      "buttonPlain.convert": "⟦es⟧ Convert images",
+      "outcomePlain.convert": "⟦es⟧ You'll get **converted images**.",
+      "done.convert": "⟦es⟧ Your files are ready.",
+      "question.crop": "⟦es⟧ Which part do you want to keep?",
+      "help.crop": "⟦es⟧ Set the crop area and shape. Check the preview before saving.",
+      "buttonPlain.crop": "⟦es⟧ Save cropped image",
+      "outcomePlain.crop": "⟦es⟧ You'll get **one PNG** of the area you keep.",
+      "done.crop": "⟦es⟧ Your file is ready.",
+      "question.rotate": "⟦es⟧ Which way should it face?",
+      "help.rotate": "⟦es⟧ Turn or flip the image. Check the preview before saving.",
+      "buttonPlain.rotate": "⟦es⟧ Save rotated image",
+      "outcomePlain.rotate": "⟦es⟧ You'll get **one PNG** with your changes.",
+      "done.rotate": "⟦es⟧ Your file is ready.",
+      "question.svg": "⟦es⟧ How big should the PNG be?",
+      "help.svg": "⟦es⟧ Set the width and height in pixels.",
+      "buttonPlain.svg": "⟦es⟧ Make PNG",
+      "outcomePlain.svg": "⟦es⟧ You'll get **one PNG** at your chosen size.",
+      "done.svg": "⟦es⟧ Your file is ready.",
+      "question.favicon": "⟦es⟧ Ready to make your site icons?",
+      "help.favicon": "⟦es⟧ Icons are being prepared. Download the ZIP when ready.",
+      "buttonPlain.favicon": "⟦es⟧ Make icons",
+      "outcomePlain.favicon": "⟦es⟧ You'll get **one ZIP** with ICO, PNG icons and HTML.",
+      "done.favicon": "⟦es⟧ Your files are ready.",
+      "button.convert": "⟦es⟧ Make {n} images",
+      "button.convertOne": "⟦es⟧ Make {n} image",
+      "outcome.convert": "⟦es⟧ You'll get **up to {n} images** as {format}.",
+      "outcome.convertOne": "⟦es⟧ You'll get **{n} image** as {format}, if supported.",
+      "menuBadge": "⟦es⟧ IMG",
+      "actionHint.convert": "⟦es⟧ JPG, PNG or WebP. Resize and compress too",
+      "action.convert": "⟦es⟧ Convert images",
+      "accountRequirement": "⟦es⟧ No account needed.",
+      "browserStorage": "⟦es⟧ Temporary files use browser storage or page memory. Start over tries to clear them; closed tabs may leave files until a later visit. Paid access also stores licence and checkout data.",
+      "workspace": "⟦es⟧ Your images",
+      "convert": "⟦es⟧ Convert",
+      "working": "⟦es⟧ Zapping…",
+      "reset": "⟦es⟧ Start over",
+      "download": "⟦es⟧ Download",
+      "downloadSelected": "⟦es⟧ Download image",
+      "downloadAll": "⟦es⟧ Download all",
+      "settings": "⟦es⟧ Image settings",
+      "before": "⟦es⟧ Original",
+      "after": "⟦es⟧ Converted",
+      "files": "⟦es⟧ Images",
+      "name": "⟦es⟧ File",
+      "original": "⟦es⟧ Original size and dimensions",
+      "result": "⟦es⟧ New size and dimensions",
+      "pending": "⟦es⟧ Ready",
+      "inBoxOne": "⟦es⟧ {n} image in the box",
+      "inBox": "⟦es⟧ {n} images in the box",
+      "previewEmpty": "⟦es⟧ Convert to see the result.",
+      "previewLoading": "⟦es⟧ Opening preview…",
+      "progress": "⟦es⟧ File {done} of {total}",
+      "batchSummary": "⟦es⟧ {converted} converted, {skipped} skipped",
+      "fileProgress": "⟦es⟧ Progress for {name}",
+      "decoding": "⟦es⟧ Opening…",
+      "encoding": "⟦es⟧ Converting…",
+      "checked": "⟦es⟧ Checked",
+      "waiting": "⟦es⟧ Waiting",
+      "complete": "⟦es⟧ {converted} converted",
+      "failed": "⟦es⟧ Couldn't convert these",
+      "decodes": "⟦es⟧ Can open",
+      "encodes": "⟦es⟧ Can save",
+      "detecting": "⟦es⟧ Checking formats…",
+      "none": "⟦es⟧ None",
+      "image/jpeg": "⟦es⟧ JPEG",
+      "image/png": "⟦es⟧ PNG",
+      "image/webp": "⟦es⟧ WebP",
+      "image/avif": "⟦es⟧ AVIF",
+      "image/gif": "⟦es⟧ GIF",
+      "application/zip": "⟦es⟧ ZIP",
+      "formatNote": "⟦es⟧ Animated images use the first frame. HEIC and HEIF are not supported.",
+      "qualityNote": "⟦es⟧ Quality changes JPG and WebP. Check the preview; files may grow.",
+      "byteSize": "⟦es⟧ {bytes} bytes",
+      "byteSizeOne": "⟦es⟧ {bytes} byte",
+      "larger": "⟦es⟧ Larger than the original",
+      "dimensions": "⟦es⟧ {width} × {height} px",
+      "select": "⟦es⟧ Preview {name}",
+      "previewError": "⟦es⟧ Couldn't show the preview. You can still download the result.",
+      "menuLine": "⟦es⟧ Change format, resize, download images.",
+      "bubbleIdle": "⟦es⟧ Drop your images.",
+      "dropHint": "⟦es⟧ JPG, PNG, WebP, AVIF or GIF",
+      "help": "⟦es⟧ Open image help",
+      "controls": "⟦es⟧ File controls",
+      "done": "⟦es⟧ Done in {time}",
+      "openGroup": "⟦es⟧ Open images",
+      "unsupportedNext": "⟦es⟧ Choose a JPG, PNG or WebP image.",
+      "helpSymbol": "⟦es⟧ ?",
+      "image/svg+xml": "⟦es⟧ SVG",
+      "actionHint.crop": "⟦es⟧ Trim the edges",
+      "action.crop": "⟦es⟧ Crop image",
+      "actionHint.rotate": "⟦es⟧ Turn it or flip it",
+      "action.rotate": "⟦es⟧ Rotate image",
+      "actionHint.svg": "⟦es⟧ One PNG per file, plus a ZIP",
+      "action.svg": "⟦es⟧ SVG to PNG",
+      "actionHint.favicon": "⟦es⟧ Every icon size a site needs",
+      "action.favicon": "⟦es⟧ Make favicon",
+      "ready": "⟦es⟧ Ready",
+      "editComplete": "⟦es⟧ All yours.",
+      "apply": "⟦es⟧ Save image",
+      "makeFavicon": "⟦es⟧ Make favicon",
+      "livePreview": "⟦es⟧ Live preview",
+      "previewWorking": "⟦es⟧ Updating preview…",
+      "cropHelp": "⟦es⟧ Set the crop area in percentages. Choose a shape or enter a ratio.",
+      "rotateHelp": "⟦es⟧ Rotate in quarter turns, then flip horizontally or vertically.",
+      "svgHelp": "⟦es⟧ Choose the PNG size. Scripts, styles and external references are removed.",
+      "faviconHelp": "⟦es⟧ The ZIP includes an ICO, PNG icons and an HTML snippet.",
+      "faviconSnippet": "⟦es⟧ <link rel=\"icon\" href=\"favicon.ico\" sizes=\"16x16 32x32 48x48\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"icon-32.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"icon-180.png\">\n",
+      "action.remove-details": "⟦es⟧ Remove photo details",
+      "actionHint.remove-details": "⟦es⟧ Keep the picture, remove hidden details",
+      "question.remove-details": "⟦es⟧ Which details are in these photos?",
+      "help.remove-details": "⟦es⟧ Review what was found, then remove it. The picture stays unchanged.",
+      "done.remove-details": "⟦es⟧ Your photos are ready.",
+      "button.remove-details": "⟦es⟧ Remove details",
+      "outcome.remove-details": "⟦es⟧ You’ll get **photos without hidden details** in one ZIP.",
+      "outcome.remove-detailsOne": "⟦es⟧ You’ll get **one photo without hidden details**.",
+      "photoWorkspace": "⟦es⟧ Photo details",
+      "photoFound": "⟦es⟧ Details found",
+      "photoRemoved": "⟦es⟧ The saved copy no longer carries the details listed here.",
+      "photoFallback": "⟦es⟧ photo",
+      "photoZip": "⟦es⟧ photos.zip",
+      "photo.camera": "⟦es⟧ Camera",
+      "photo.date": "⟦es⟧ Date taken",
+      "photo.location": "⟦es⟧ Location present",
+      "photo.software": "⟦es⟧ Software",
+      "photo.comment": "⟦es⟧ Comment",
+      "photoYes": "⟦es⟧ Yes",
+      "photoNo": "⟦es⟧ No",
+      "photoUnknown": "⟦es⟧ Not found",
+      "photoOrientation": "⟦es⟧ Display orientation is kept. All other Exif details are removed.",
+      "retry": "⟦es⟧ Try again"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "maxPixels": "⟦es⟧ Decoded images are limited to 40 million pixels."
+    },
+    "errorMessages": {
+      "file-too-large": "⟦es⟧ This file exceeds the size limit. Choose a smaller file.",
+      "too-many-files": "⟦es⟧ Too many files were chosen. Choose fewer files.",
+      "export-failed": "⟦es⟧ Couldn't save the download. Try downloading again.",
+      "codec-unavailable": "⟦es⟧ This browser can't convert images. Try a newer browser.",
+      "decode-unsupported": "⟦es⟧ This browser can't open that format. Choose another image.",
+      "encode-unsupported": "⟦es⟧ This browser can't save that format. Choose JPG or PNG.",
+      "image-invalid": "⟦es⟧ Couldn't read this image. Choose another file.",
+      "image-too-large": "⟦es⟧ This image exceeds the pixel limit. Resize it in another app first.",
+      "invalid-options": "⟦es⟧ Those settings are not valid. Check the size, quality and background.",
+      "intake-invalid": "⟦es⟧ Can't open these files. Choose fewer or smaller images.",
+      "cancelled": "⟦es⟧ Conversion stopped. Start over when ready.",
+      "file-unavailable": "⟦es⟧ The local file is unavailable. Choose it again.",
+      "file-not-found": "⟦es⟧ The local file was removed. Choose it again.",
+      "internal-error": "⟦es⟧ The images could not be processed. Try again.",
+      "unknown-operation": "⟦es⟧ That action is not available. Start over.",
+      "svg-invalid": "⟦es⟧ Couldn’t read this SVG. Save a smaller, plain SVG first.",
+      "photo-invalid": "⟦es⟧ Couldn’t read this photo safely. Choose an intact JPEG, PNG or WebP.",
+      "storage-required": "⟦es⟧ Local storage is unavailable or full. Free space and try again."
+    }
+  },
+  "presets": {
+    "png-to-jpg": {
+      "title": "⟦es⟧ PNG to JPG",
+      "h1": "⟦es⟧ PNG to JPG.",
+      "tagline": "⟦es⟧ Drop your PNGs. Get JPGs.",
+      "description": "⟦es⟧ Convert PNG images to JPEG on your device. Choose a background for transparent areas and adjust JPEG quality before downloading.",
+      "answer": "⟦es⟧ PNG to JPG converts PNG images to JPEG on this device without uploading them. Transparent areas are filled with the background colour you choose, because JPEG has no transparency. Set the JPEG quality, resize if needed and compare the preview. Several files convert together, with separate downloads and one ZIP. Source metadata is not copied.",
+      "steps": [
+        "⟦es⟧ Choose the PNG images to convert.",
+        "⟦es⟧ Pick a background colour and JPEG quality.",
+        "⟦es⟧ Compare the preview, then download the JPGs."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ What happens to transparent areas?",
+          "a": "⟦es⟧ JPEG has no transparency, so clear areas take the background colour you choose. White is the starting colour."
+        },
+        {
+          "q": "⟦es⟧ Will the JPG be smaller than the PNG?",
+          "a": "⟦es⟧ Photos usually shrink, while flat artwork and screenshots can grow or show artefacts. Compare the size and preview before downloading."
+        },
+        {
+          "q": "⟦es⟧ Can I convert several PNGs at once?",
+          "a": "⟦es⟧ Each file is converted separately, in order. Download them one by one or together in a ZIP."
+        }
+      ]
+    },
+    "jpg-to-png": {
+      "title": "⟦es⟧ JPG to PNG",
+      "h1": "⟦es⟧ JPG to PNG.",
+      "tagline": "⟦es⟧ Drop your JPGs. Get PNGs.",
+      "description": "⟦es⟧ Create a PNG from a JPEG locally. PNG preserves the decoded pixels, but cannot recover detail already removed by JPEG compression.",
+      "answer": "⟦es⟧ JPG to PNG decodes JPEG images on this device and saves the same pixels as PNG without uploading them. PNG stores those pixels exactly, so no further detail is lost, but detail already removed by JPEG compression does not return. Files often grow. Several images convert together, with separate downloads and one ZIP. Source metadata is not copied.",
+      "steps": [
+        "⟦es⟧ Choose the JPG images to convert.",
+        "⟦es⟧ Resize if you need smaller pictures.",
+        "⟦es⟧ Compare the preview, then download the PNGs."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Does PNG improve the picture?",
+          "a": "⟦es⟧ No. PNG keeps the decoded pixels exactly, but it cannot bring back detail that JPEG compression removed."
+        },
+        {
+          "q": "⟦es⟧ Why is the PNG larger?",
+          "a": "⟦es⟧ PNG stores photo pixels without lossy compression, so photos usually take more space than the JPG."
+        },
+        {
+          "q": "⟦es⟧ Does the PNG get a transparent background?",
+          "a": "⟦es⟧ No. A JPG has no transparency to keep, so the PNG is fully opaque."
+        }
+      ]
+    },
+    "webp-to-jpg": {
+      "title": "⟦es⟧ WebP to JPG",
+      "h1": "⟦es⟧ WebP to JPG.",
+      "tagline": "⟦es⟧ Drop your WebPs. Get JPGs.",
+      "description": "⟦es⟧ Open WebP images with your browser decoder and save JPEG copies for apps that need them. Transparent pixels use your chosen background.",
+      "answer": "⟦es⟧ WebP to JPG opens WebP images with your browser's decoder and saves JPEG copies on this device, without uploads. Transparent pixels are filled with the background colour you choose. Set JPEG quality and optional resizing, then compare the preview. Animated WebP files use the first frame. Several images convert together, with separate downloads and one ZIP.",
+      "steps": [
+        "⟦es⟧ Choose the WebP images to convert.",
+        "⟦es⟧ Pick a background colour and JPEG quality.",
+        "⟦es⟧ Compare the preview, then download the JPGs."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Why convert WebP to JPG?",
+          "a": "⟦es⟧ Some apps, printers and older software do not open WebP. JPG opens almost everywhere."
+        },
+        {
+          "q": "⟦es⟧ What about animated WebP?",
+          "a": "⟦es⟧ Only the first frame is converted. The animation is not kept."
+        },
+        {
+          "q": "⟦es⟧ What happens to transparency?",
+          "a": "⟦es⟧ Clear areas take the background colour you choose, because JPEG has no transparency."
+        }
+      ]
+    },
+    "jpg-to-webp": {
+      "title": "⟦es⟧ JPG to WebP",
+      "h1": "⟦es⟧ JPG to WebP.",
+      "tagline": "⟦es⟧ Drop your JPGs. Get WebPs.",
+      "description": "⟦es⟧ Convert JPEG photos to WebP with adjustable quality and optional resizing. WebP output is available only when your browser can encode it.",
+      "answer": "⟦es⟧ JPG to WebP re-encodes JPEG photos as WebP on this device, without uploading them. Choose the quality, resize if needed and compare the size and preview before downloading. WebP output depends on your browser's encoder, and the page says so when it is unavailable. Several photos convert together, with separate downloads and one ZIP.",
+      "steps": [
+        "⟦es⟧ Choose the JPG photos to convert.",
+        "⟦es⟧ Set WebP quality and optional resizing.",
+        "⟦es⟧ Compare size and preview, then download."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Will WebP be smaller than JPG?",
+          "a": "⟦es⟧ Often, but not always. It depends on the photo, the quality you set and your browser's encoder, so compare the sizes shown."
+        },
+        {
+          "q": "⟦es⟧ Does every browser make WebP?",
+          "a": "⟦es⟧ No. If your browser cannot encode WebP, the page tells you and offers the formats it can make."
+        },
+        {
+          "q": "⟦es⟧ Is quality lost?",
+          "a": "⟦es⟧ WebP at these settings is lossy, and the source JPG was already compressed. Check the preview before you replace originals."
+        }
+      ]
+    },
+    "png-to-webp": {
+      "title": "⟦es⟧ PNG to WebP",
+      "h1": "⟦es⟧ PNG to WebP.",
+      "tagline": "⟦es⟧ Drop your PNGs. Get WebPs.",
+      "description": "⟦es⟧ Convert PNG artwork to WebP while keeping transparency. WebP uses the selected quality setting; compare the result before downloading.",
+      "answer": "⟦es⟧ PNG to WebP converts PNG artwork and screenshots to WebP on this device, without uploads, and keeps transparency. WebP uses the quality you choose, so fine detail can change; compare the preview and size before downloading. Output depends on your browser's WebP encoder. Several images convert together, with separate downloads and one ZIP.",
+      "steps": [
+        "⟦es⟧ Choose the PNG images to convert.",
+        "⟦es⟧ Set WebP quality and optional resizing.",
+        "⟦es⟧ Compare size and preview, then download."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Is transparency kept?",
+          "a": "⟦es⟧ Yes. WebP supports transparency, so clear areas stay clear."
+        },
+        {
+          "q": "⟦es⟧ Does WebP change the picture?",
+          "a": "⟦es⟧ It can. WebP uses the quality you choose, so sharp edges and small text can soften at low quality."
+        },
+        {
+          "q": "⟦es⟧ Why is WebP unavailable for me?",
+          "a": "⟦es⟧ Your browser has no WebP encoder. Choose PNG or JPG, or open the page in a browser that can make WebP."
+        }
+      ]
+    },
+    "compress-jpg": {
+      "title": "⟦es⟧ Compress JPG",
+      "h1": "⟦es⟧ Compress JPG.",
+      "tagline": "⟦es⟧ Drop your JPGs. Choose their quality.",
+      "description": "⟦es⟧ Reencode JPEG photos at your chosen quality. Compare the output size and preview; the result may be larger than the original.",
+      "answer": "⟦es⟧ Compress JPG re-encodes JPEG photos at the quality you choose, on this device and without uploads. Lower quality gives smaller files and more visible artefacts. The page shows the new size beside a preview, and a result can be larger than the original when the source was already compressed. Resizing reduces size further. Metadata is not copied.",
+      "steps": [
+        "⟦es⟧ Choose the JPG photos to compress.",
+        "⟦es⟧ Lower the quality or turn on resizing.",
+        "⟦es⟧ Compare size and preview, then download."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ How do I get a smaller JPG?",
+          "a": "⟦es⟧ Lower the quality, or turn on resizing and set smaller limits. Both changes show in the preview before you download."
+        },
+        {
+          "q": "⟦es⟧ Why did my file get bigger?",
+          "a": "⟦es⟧ The original was already compressed more than your chosen quality. Lower the quality or keep the original."
+        },
+        {
+          "q": "⟦es⟧ Does compression remove EXIF and GPS?",
+          "a": "⟦es⟧ Yes. The new file is written from the pixels and source metadata is not copied."
+        }
+      ]
+    },
+    "resize-image": {
+      "title": "⟦es⟧ Resize image",
+      "h1": "⟦es⟧ Resize images.",
+      "tagline": "⟦es⟧ Drop your images. Choose their size.",
+      "description": "⟦es⟧ Resize images to fit within your chosen dimensions, preserving aspect ratio and never enlarging the original. Set your limits before converting.",
+      "answer": "⟦es⟧ Resize image scales pictures down to fit inside the width and height you set, on this device and without uploads. Proportions are kept unless you turn that off, and an image is never enlarged beyond its original size. Save as JPG, PNG or WebP. Several images resize together, with separate downloads and one ZIP.",
+      "steps": [
+        "⟦es⟧ Choose the images to resize.",
+        "⟦es⟧ Set the largest width and height.",
+        "⟦es⟧ Compare the preview, then download."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Will my picture be stretched?",
+          "a": "⟦es⟧ Not while Keep proportions is on. The picture is scaled to fit inside both limits."
+        },
+        {
+          "q": "⟦es⟧ Can I make an image bigger?",
+          "a": "⟦es⟧ No. Resizing only reduces; a picture already inside your limits keeps its size."
+        },
+        {
+          "q": "⟦es⟧ Can I resize a whole folder of pictures?",
+          "a": "⟦es⟧ Drop the images together. Each one is resized with the same limits and can be downloaded alone or in a ZIP."
+        }
+      ]
+    },
+    "crop-image": {
+      "title": "⟦es⟧ Crop image",
+      "h1": "⟦es⟧ Crop image.",
+      "tagline": "⟦es⟧ Keep the part you want.",
+      "description": "⟦es⟧ Crop an image with a free selection, square, 4:3, 16:9 or custom ratio. Adjust the area while a live preview shows the result.",
+      "steps": [
+        "⟦es⟧ Choose one image to crop.",
+        "⟦es⟧ Set the area and crop shape.",
+        "⟦es⟧ Save a PNG of the selected area."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Can I move the crop?",
+          "a": "⟦es⟧ Use Left and Top to position it. Width and Height set the area as percentages."
+        },
+        {
+          "q": "⟦es⟧ Which shapes can I crop to?",
+          "a": "⟦es⟧ Free selection, square, 4:3, 16:9 or a ratio you enter. The selection keeps that shape while you drag."
+        },
+        {
+          "q": "⟦es⟧ Does cropping lower the quality?",
+          "a": "⟦es⟧ The kept pixels are saved as PNG without lossy compression. The picture is smaller only because the trimmed area is gone."
+        }
+      ],
+      "answer": "⟦es⟧ Crop image trims one picture to the area you select, on this device and without uploads. Drag a free selection or lock it to square, 4:3, 16:9 or a custom ratio, and watch the live preview as you adjust. The result is saved as a PNG, so the kept area is not compressed again. Source metadata is not copied."
+    },
+    "rotate-image": {
+      "title": "⟦es⟧ Rotate image",
+      "h1": "⟦es⟧ Rotate image.",
+      "tagline": "⟦es⟧ Turn it around. Flip it over.",
+      "description": "⟦es⟧ Rotate an image in quarter turns or mirror it horizontally and vertically. Check the live preview, then save the transformed image as PNG.",
+      "steps": [
+        "⟦es⟧ Choose the image to turn.",
+        "⟦es⟧ Set rotation and flip directions.",
+        "⟦es⟧ Check the preview and save PNG."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Will the image be stretched?",
+          "a": "⟦es⟧ Quarter turns and flips retain the selected pixels. The output is a PNG without source metadata."
+        },
+        {
+          "q": "⟦es⟧ Can I flip a picture as well as turn it?",
+          "a": "⟦es⟧ Yes. Mirror it horizontally or vertically, alone or together with a quarter turn."
+        },
+        {
+          "q": "⟦es⟧ Why is the result a PNG?",
+          "a": "⟦es⟧ PNG saves the turned pixels without lossy compression. Convert it afterwards if you need JPG or WebP."
+        }
+      ],
+      "answer": "⟦es⟧ Rotate image turns one picture in quarter turns or mirrors it horizontally or vertically, on this device and without uploads. A live preview shows the result before you save. The output is a PNG written from the turned pixels, so nothing is compressed again. Source metadata, including any orientation tag, is not copied."
+    },
+    "svg-to-png": {
+      "title": "⟦es⟧ SVG to PNG",
+      "h1": "⟦es⟧ SVG to PNG.",
+      "tagline": "⟦es⟧ Give your SVG a pixel size.",
+      "description": "⟦es⟧ Render an SVG as PNG at the width and height you choose. Scripts, styles and external references are removed before the platform renders it. Choose several SVG files for separate PNG results and a ZIP.",
+      "steps": [
+        "⟦es⟧ Choose a plain SVG file.",
+        "⟦es⟧ Set the PNG width and height.",
+        "⟦es⟧ Review the rendered preview and save."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Will external pictures or fonts load?",
+          "a": "⟦es⟧ External references, scripts and styles are removed. Save a self contained SVG using vector shapes and local text."
+        },
+        {
+          "q": "⟦es⟧ Can I convert several SVG files?",
+          "a": "⟦es⟧ Each SVG is processed separately, in order. Download the PNGs individually or together in one ZIP."
+        },
+        {
+          "q": "⟦es⟧ Will a broken SVG stop the rest?",
+          "a": "⟦es⟧ That file gets an error and the remaining files continue."
+        }
+      ],
+      "answer": "⟦es⟧ SVG to PNG sanitizes SVG content on this device and renders PNG images using the selected dimensions. Scripts, event handlers, external images and external references are removed before decoding. Several SVG files run separately, producing individual PNG downloads and one ZIP. Failed files do not stop the others. Browser rendering and available memory can limit complex drawings."
+    },
+    "favicon-generator": {
+      "title": "⟦es⟧ Make a favicon",
+      "h1": "⟦es⟧ Make a favicon.",
+      "tagline": "⟦es⟧ Give your site its small face.",
+      "description": "⟦es⟧ Create a favicon ZIP from one image. Get favicon.ico with 16×16, 32×32 and 48×48 icons, PNG sizes and a ready HTML snippet.",
+      "steps": [
+        "⟦es⟧ Choose one image for your icon.",
+        "⟦es⟧ Review the image before making icons.",
+        "⟦es⟧ Download and unpack the favicon ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ What is in the ZIP?",
+          "a": "⟦es⟧ It contains an ICO with 16×16, 32×32 and 48×48 images plus PNG sizes. The HTML snippet links the favicon and touch icon."
+        },
+        {
+          "q": "⟦es⟧ What is inside the ZIP?",
+          "a": "⟦es⟧ A favicon.ico with three sizes, PNG icons and an HTML snippet. Copy the files to your site and paste the snippet into the page head."
+        },
+        {
+          "q": "⟦es⟧ Which image should I start from?",
+          "a": "⟦es⟧ A square picture with a simple shape stays readable at small sizes. PNG with transparency keeps the corners clear."
+        }
+      ],
+      "answer": "⟦es⟧ Make a favicon turns one image into a favicon bundle on this device, without uploads. The ZIP holds favicon.ico with 16×16, 32×32 and 48×48 icons, PNG sizes including a touch icon, and an HTML snippet to paste into your page head. Start from a square image; other shapes are fitted into the square."
+    },
+    "remove-exif": {
+      "title": "⟦es⟧ Remove photo details",
+      "h1": "⟦es⟧ Remove photo details.",
+      "tagline": "⟦es⟧ Keep the picture. Leave the details behind.",
+      "description": "⟦es⟧ Remove Exif, location, comments and other hidden metadata from JPEG, PNG and WebP photos without re-encoding. Review details first; batches download as ZIP.",
+      "answer": "⟦es⟧ Remove photo details rewrites JPEG, PNG and WebP containers on your device without re-encoding image data. It removes Exif, XMP, comments and other supported metadata while retaining colour profiles and animation. JPEG display orientation is kept in a minimal Exif record. Review detected details before removal. Several photos produce one ZIP; damaged containers are rejected.",
+      "steps": [
+        "⟦es⟧ Choose JPEG, PNG or WebP photos.",
+        "⟦es⟧ Review details found before removing them.",
+        "⟦es⟧ Download the cleaned photo or ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Does removal change the picture?",
+          "a": "⟦es⟧ Image data is copied without re-encoding. Colour profiles and animation chunks are retained."
+        },
+        {
+          "q": "⟦es⟧ Why can some Exif remain?",
+          "a": "⟦es⟧ A minimal JPEG Exif record preserves display orientation when needed. Camera, GPS, thumbnails and MakerNotes are removed."
+        },
+        {
+          "q": "⟦es⟧ Which details are shown first?",
+          "a": "⟦es⟧ Recognised camera, date taken, software and comments are shown, together with location presence. Unrecognised metadata may be removed without appearing in this summary."
+        },
+        {
+          "q": "⟦es⟧ Are broken photos repaired?",
+          "a": "⟦es⟧ Malformed containers are rejected before saving. Choose an intact original and try again."
+        }
+      ]
+    },
+    "remove-photo-location": {
+      "title": "⟦es⟧ Remove photo location",
+      "h1": "⟦es⟧ Remove photo location.",
+      "tagline": "⟦es⟧ Share the picture without its location.",
+      "description": "⟦es⟧ Check for photo location metadata, then remove it along with camera details and comments. JPEG, PNG and WebP image data stays unchanged.",
+      "answer": "⟦es⟧ Remove photo location checks JPEG, PNG and WebP metadata on your device, then removes supported metadata containers without re-encoding the picture. GPS presence is shown before removal, alongside detected camera, date, software and comments. Colour profiles, animation and JPEG display orientation are preserved. Several photos download together as ZIP. Locations visible in the picture remain visible.",
+      "steps": [
+        "⟦es⟧ Choose JPEG, PNG or WebP photos.",
+        "⟦es⟧ Review details found before removing them.",
+        "⟦es⟧ Download the cleaned photo or ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦es⟧ Does this hide a location in the picture?",
+          "a": "⟦es⟧ It removes hidden location metadata, not landmarks or text visible in the picture."
+        },
+        {
+          "q": "⟦es⟧ Will my portrait turn sideways?",
+          "a": "⟦es⟧ A minimal JPEG Exif record preserves display orientation when needed. Camera, GPS, thumbnails and MakerNotes are removed."
+        },
+        {
+          "q": "⟦es⟧ Can I clean a batch of photos?",
+          "a": "⟦es⟧ Choose several JPEG, PNG or WebP photos for one ZIP. Unsupported formats stay in their selection group."
+        },
+        {
+          "q": "⟦es⟧ Are broken photos repaired?",
+          "a": "⟦es⟧ Malformed containers are rejected before saving. Choose an intact original and try again."
+        }
+      ]
+    }
+  }
+}

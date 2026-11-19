@@ -1,0 +1,138 @@
+{
+  "content": {
+    "title": "⟦ja⟧ File checksum",
+    "h1": "⟦ja⟧ Check your file.",
+    "tagline": "⟦ja⟧ Make a checksum. Compare it with the original.",
+    "description": "⟦ja⟧ Calculate SHA-256, SHA-1 or SHA-512 file checksums on your device. Compare an expected value and download a checksum list for several files.",
+    "answer": "⟦ja⟧ File checksum calculates SHA-256, SHA-1 or SHA-512 for any file on your device. Files are read in chunks inside a worker, without uploading their contents. Paste an expected hexadecimal value to check for a match. Several files appear in a results table and a downloadable checksum list. A matching checksum does not prove a file is safe.",
+    "featureList": [
+      "⟦ja⟧ Any file type",
+      "⟦ja⟧ Chunked file reading",
+      "⟦ja⟧ No file uploads"
+    ],
+    "steps": [
+      "⟦ja⟧ Choose files to check.",
+      "⟦ja⟧ Choose a checksum and compare an expected value.",
+      "⟦ja⟧ Download the checksum list."
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Which checksum should I choose?",
+        "a": "⟦ja⟧ SHA-256 is the default. Choose SHA-1 or SHA-512 to match the value supplied with your file."
+      },
+      {
+        "q": "⟦ja⟧ Does a match mean the file is safe?",
+        "a": "⟦ja⟧ A match confirms agreement with the supplied checksum. Trust depends on where that expected value came from."
+      },
+      {
+        "q": "⟦ja⟧ Can I check several files?",
+        "a": "⟦ja⟧ Each file gets its own checksum in a table. Download them together as one checksum list."
+      }
+    ],
+    "paramLabels": {
+      "algorithm": "⟦ja⟧ Checksum",
+      "sha256": "⟦ja⟧ SHA-256",
+      "sha1": "⟦ja⟧ SHA-1",
+      "sha512": "⟦ja⟧ SHA-512",
+      "expected": "⟦ja⟧ Expected checksum"
+    },
+    "ui": {
+      "action.checksum": "⟦ja⟧ File checksum",
+      "actionHint.checksum": "⟦ja⟧ Compare the file with an expected checksum",
+      "menuBadge": "⟦ja⟧ FILE",
+      "menuLine": "⟦ja⟧ Make and compare file checksums.",
+      "openGroup": "⟦ja⟧ Open checksums",
+      "bubbleIdle": "⟦ja⟧ Drop your files.",
+      "dropHint": "⟦ja⟧ Any file type",
+      "unsupportedNext": "⟦ja⟧ Choose a file to check.",
+      "workspace": "⟦ja⟧ File checksums",
+      "working": "⟦ja⟧ Checking…",
+      "ready": "⟦ja⟧ Your checksums are ready.",
+      "reset": "⟦ja⟧ Start over",
+      "download": "⟦ja⟧ Download checksums",
+      "retry": "⟦ja⟧ Try again",
+      "file": "⟦ja⟧ File",
+      "value": "⟦ja⟧ Checksum",
+      "match": "⟦ja⟧ Matches",
+      "mismatch": "⟦ja⟧ Does not match",
+      "none": "⟦ja⟧ No value to compare",
+      "invalidExpected": "⟦ja⟧ Enter a hexadecimal checksum of the chosen length.",
+      "listName": "⟦ja⟧ checksums.txt",
+      "question.checksum": "⟦ja⟧ Does your file match the original?",
+      "help.checksum": "⟦ja⟧ Paste an expected checksum to compare. Each file gets its own result.",
+      "done.checksum": "⟦ja⟧ Your checksums are ready.",
+      "button.checksum": "⟦ja⟧ Make checksums",
+      "outcome.checksum": "⟦ja⟧ You’ll get **a checksum for each file** and one downloadable list.",
+      "*": "⟦ja⟧ Any file",
+      "text/plain": "⟦ja⟧ Checksum list"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "invalid-options": "⟦ja⟧ That checksum choice is invalid. Choose SHA-256, SHA-1 or SHA-512.",
+      "intake-invalid": "⟦ja⟧ These files cannot be checked. Choose fewer files.",
+      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
+      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
+      "cancelled": "⟦ja⟧ Checking stopped. Start over when ready.",
+      "storage-required": "⟦ja⟧ Local storage is unavailable. Choose the file again.",
+      "internal-error": "⟦ja⟧ Couldn’t check the files. Choose them again.",
+      "export-failed": "⟦ja⟧ Couldn’t save the list. Try downloading again.",
+      "unknown-operation": "⟦ja⟧ That action is unavailable. Start over."
+    }
+  },
+  "presets": {
+    "file-checksum": {
+      "title": "⟦ja⟧ Make a file checksum",
+      "h1": "⟦ja⟧ Make a file checksum.",
+      "tagline": "⟦ja⟧ Check files before you use them.",
+      "description": "⟦ja⟧ Make a file checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
+      "answer": "⟦ja⟧ Make a file checksum reads any file in chunks and calculates SHA-256, SHA-1 or SHA-512 on your device. Each file receives a hexadecimal checksum in a table. Paste an expected value to compare it with every result, then download a checksum list. No file is uploaded. A checksum match alone does not establish trust or safety.",
+      "steps": [
+        "⟦ja⟧ Choose one file or a batch.",
+        "⟦ja⟧ Paste the expected hexadecimal checksum.",
+        "⟦ja⟧ Check the match and save your list."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Does the filename affect the checksum?",
+          "a": "⟦ja⟧ Only file contents affect the checksum. Renaming a file leaves its value unchanged."
+        },
+        {
+          "q": "⟦ja⟧ What happens with an empty file?",
+          "a": "⟦ja⟧ An empty file has a valid checksum. It is included in the results and list."
+        },
+        {
+          "q": "⟦ja⟧ Can filenames break the checksum list?",
+          "a": "⟦ja⟧ Control characters and path separators are replaced in list filenames. Original names remain visible in the table."
+        }
+      ]
+    },
+    "sha256-checksum": {
+      "title": "⟦ja⟧ SHA-256 checksum",
+      "h1": "⟦ja⟧ Check a SHA-256 checksum.",
+      "tagline": "⟦ja⟧ Compare your copy with the expected value.",
+      "description": "⟦ja⟧ SHA-256 checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
+      "answer": "⟦ja⟧ SHA-256 checksum calculates a SHA-256 digest for any file using incremental reading in a worker on your device. Paste a hexadecimal expected value to see whether it matches. Multiple files are checked separately and share a downloadable checksum list. SHA-1 and SHA-512 are also available. Matching checksums confirm agreement with the expected value, not the safety of its source.",
+      "steps": [
+        "⟦ja⟧ Choose one file or a batch.",
+        "⟦ja⟧ Paste the expected hexadecimal checksum.",
+        "⟦ja⟧ Check the match and save your list."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Does SHA-256 need the full file in memory?",
+          "a": "⟦ja⟧ The worker hashes bounded chunks incrementally. It does not load a second complete copy for Web Crypto."
+        },
+        {
+          "q": "⟦ja⟧ Can I paste uppercase hexadecimal?",
+          "a": "⟦ja⟧ Uppercase and lowercase hexadecimal compare equally. Leading and trailing spaces are ignored."
+        },
+        {
+          "q": "⟦ja⟧ Will this find a virus?",
+          "a": "⟦ja⟧ No virus scan is performed. Verify the expected checksum through a source you trust."
+        }
+      ]
+    }
+  }
+}

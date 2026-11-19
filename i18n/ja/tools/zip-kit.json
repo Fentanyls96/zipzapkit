@@ -1,0 +1,191 @@
+{
+  "content": {
+    "title": "⟦ja⟧ ZIP files",
+    "h1": "⟦ja⟧ Zip your files.",
+    "tagline": "⟦ja⟧ Pack files together. Look inside a ZIP.",
+    "description": "⟦ja⟧ Create ZIP archives or inspect and extract their files on your device. Choose compression, keep folder paths and download selected entries.",
+    "answer": "⟦ja⟧ Create ZIP archives or extract selected files on your device without uploads. Choose compression and keep folders when packing. Unzipping skips unsafe paths, symbolic links and later duplicate names, and shows the skipped count. Expanded size and compression limits reject the whole archive. Locked archives, ZIP64 and other formats are not supported.",
+    "featureList": [
+      "⟦ja⟧ All features free",
+      "⟦ja⟧ No file uploads"
+    ],
+    "steps": [
+      "⟦ja⟧ Choose files to pack, or open a ZIP.",
+      "⟦ja⟧ Choose compression or select files inside.",
+      "⟦ja⟧ Download the archive or the files you need."
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Which archives can I open?",
+        "a": "⟦ja⟧ Standard ZIP archives with stored or deflated files are supported. Locked ZIPs, ZIP64 and other archive formats need another app."
+      },
+      {
+        "q": "⟦ja⟧ Why was my ZIP stopped?",
+        "a": "⟦ja⟧ More than 2 GB expanded data or an entry over 200:1 stops the whole archive; recreate or split it in another app. Unsafe entries are skipped and counted so you can download the safe files."
+      },
+      {
+        "q": "⟦ja⟧ Can I keep folders?",
+        "a": "⟦ja⟧ Drop a folder and leave Keep folders on. Empty folders are not included."
+      }
+    ],
+    "paramLabels": {
+      "0": "⟦ja⟧ No compression",
+      "1": "⟦ja⟧ Light compression",
+      "6": "⟦ja⟧ Standard compression",
+      "9": "⟦ja⟧ More compression",
+      "mode": "⟦ja⟧ Action",
+      "zip": "⟦ja⟧ Zip files",
+      "unzip": "⟦ja⟧ Look inside",
+      "level": "⟦ja⟧ Compression",
+      "keepFolders": "⟦ja⟧ Keep folders",
+      "selected": "⟦ja⟧ Selected entries",
+      "page": "⟦ja⟧ File page"
+    },
+    "ui": {
+      "fileBadgeOther": "⟦ja⟧ FILE",
+      "retry": "⟦ja⟧ Try again",
+      "question.zip": "⟦ja⟧ How should the files be packed?",
+      "help.zip": "⟦ja⟧ Choose compression and whether to keep folders.",
+      "buttonPlain.zip": "⟦ja⟧ Zip files",
+      "outcomePlain.zip": "⟦ja⟧ You'll get **one ZIP**.",
+      "done.zip": "⟦ja⟧ Your file is ready.",
+      "question.unzip": "⟦ja⟧ Which files do you want?",
+      "help.unzip": "⟦ja⟧ Select files to download, or take them all.",
+      "buttonPlain.unzip": "⟦ja⟧ Download selected",
+      "outcomePlain.unzip": "⟦ja⟧ You'll get **the selected files**.",
+      "done.unzip": "⟦ja⟧ Your files are ready.",
+      "button.zip": "⟦ja⟧ Zip {n} files",
+      "button.zipOne": "⟦ja⟧ Zip {n} file",
+      "button.unzip": "⟦ja⟧ Download {n} files",
+      "button.unzipOne": "⟦ja⟧ Download {n} file",
+      "outcome.zip": "⟦ja⟧ You'll get **one ZIP** with {n} files.",
+      "outcome.zipOne": "⟦ja⟧ You'll get **one ZIP** with {n} file.",
+      "outcome.unzip": "⟦ja⟧ You'll get **{n} files** from this ZIP.",
+      "outcome.unzipOne": "⟦ja⟧ You'll get **{n} file** from this ZIP.",
+      "workspace": "⟦ja⟧ ZIP files",
+      "controls": "⟦ja⟧ File controls",
+      "help": "⟦ja⟧ Open help",
+      "helpSymbol": "⟦ja⟧ ?",
+      "reset": "⟦ja⟧ Start over",
+      "working": "⟦ja⟧ Zapping…",
+      "download": "⟦ja⟧ Download",
+      "done": "⟦ja⟧ Done in {time}",
+      "ready": "⟦ja⟧ Ready",
+      "complete": "⟦ja⟧ All yours.",
+      "cancel": "⟦ja⟧ Cancel",
+      "accountRequirement": "⟦ja⟧ No account needed.",
+      "browserStorage": "⟦ja⟧ Temporary files use browser storage. Start over clears this session.",
+      "menuLine": "⟦ja⟧ Pack files, open ZIP archives.",
+      "bubbleIdle": "⟦ja⟧ Drop your files.",
+      "dropHint": "⟦ja⟧ Files or a ZIP archive",
+      "openGroup": "⟦ja⟧ ZIP files",
+      "unsupportedNext": "⟦ja⟧ Choose another file.",
+      "menuBadge": "⟦ja⟧ ZIP",
+      "actionHint.zip": "⟦ja⟧ Pack files into one archive",
+      "action.zip": "⟦ja⟧ Zip it",
+      "actionHint.unzip": "⟦ja⟧ See what's inside, take what you need",
+      "action.unzip": "⟦ja⟧ Look inside",
+      "zip": "⟦ja⟧ Zip files",
+      "unzip": "⟦ja⟧ Look inside",
+      "selectAll": "⟦ja⟧ Select all",
+      "selectNone": "⟦ja⟧ Clear selection",
+      "downloadSelected": "⟦ja⟧ Download selected",
+      "downloadAll": "⟦ja⟧ Download all",
+      "downloadOne": "⟦ja⟧ Download file",
+      "name": "⟦ja⟧ File",
+      "size": "⟦ja⟧ Expanded size",
+      "compressed": "⟦ja⟧ Packed size",
+      "entries": "⟦ja⟧ Files inside",
+      "select": "⟦ja⟧ Select {name}",
+      "folder": "⟦ja⟧ Folder",
+      "empty": "⟦ja⟧ This ZIP has no safe files.",
+      "skippedEntries": "⟦ja⟧ Skipped {n} unsafe entries. Only safe files are available to download.",
+      "skippedEntriesOne": "⟦ja⟧ Skipped {n} unsafe entry. Only safe files are available to download.",
+      "helpText": "⟦ja⟧ Only ZIP is supported. Unsafe paths, symbolic links and later duplicate names are skipped and counted. Locked entries, more than 2 GB expanded data or an entry over 200:1 stop the archive.",
+      "*": "⟦ja⟧ Any file",
+      "application/zip": "⟦ja⟧ ZIP",
+      "application/octet-stream": "⟦ja⟧ File",
+      "previous": "⟦ja⟧ Previous files",
+      "next": "⟦ja⟧ Next files",
+      "page": "⟦ja⟧ Files {start}–{end} of {total}",
+      "legacyDoc": "⟦ja⟧ Legacy .doc is not supported. Save it as .docx first."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "cancelled": "⟦ja⟧ Processing stopped. Start over when ready.",
+      "intake-invalid": "⟦ja⟧ Can’t open these files. Choose fewer or smaller files.",
+      "file-too-large": "⟦ja⟧ This file exceeds the size limit. Choose a smaller file.",
+      "too-many-files": "⟦ja⟧ Too many files were chosen. Choose fewer files.",
+      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
+      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
+      "internal-error": "⟦ja⟧ Couldn’t process the file. Try another file.",
+      "unknown-operation": "⟦ja⟧ That action is unavailable. Start over.",
+      "export-failed": "⟦ja⟧ Couldn’t save the download. Try downloading again.",
+      "invalid-options": "⟦ja⟧ Those settings are invalid. Check your choices.",
+      "storage-required": "⟦ja⟧ This result needs browser storage. Use a browser with local storage enabled.",
+      "archive-invalid": "⟦ja⟧ Couldn’t read this ZIP. Choose another archive.",
+      "archive-locked": "⟦ja⟧ This ZIP is locked. Unlock it in another app first.",
+      "archive-unsupported": "⟦ja⟧ This ZIP uses an unsupported format. Save a standard ZIP first.",
+      "unsafe-path": "⟦ja⟧ This ZIP has unsafe file paths. Recreate it with relative paths.",
+      "archive-size": "⟦ja⟧ Expanded files exceed 2 GB. Split the archive first.",
+      "archive-ratio": "⟦ja⟧ A file exceeds the 200:1 expansion limit. Recreate the ZIP without compression.",
+      "archive-limit": "⟦ja⟧ This ZIP has too many entries. Split the archive first."
+    }
+  },
+  "presets": {
+    "zip-files": {
+      "title": "⟦ja⟧ Zip files",
+      "h1": "⟦ja⟧ Zip files.",
+      "tagline": "⟦ja⟧ Put your files in one ZIP.",
+      "description": "⟦ja⟧ Pack up to 500 files into a standard ZIP. Choose compression and keep dropped folder names, or flatten them into one folder.",
+      "steps": [
+        "⟦ja⟧ Choose the files to pack.",
+        "⟦ja⟧ Set compression and folder names.",
+        "⟦ja⟧ Create and download your ZIP."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ What if names repeat?",
+          "a": "⟦ja⟧ Both files are kept with numbered names. Leave Keep folders on to retain their paths."
+        },
+        {
+          "q": "⟦ja⟧ Can I zip a whole folder?",
+          "a": "⟦ja⟧ Drop the folder onto the page. Leave Keep folders on to store the same paths inside the ZIP."
+        },
+        {
+          "q": "⟦ja⟧ Which compression should I choose?",
+          "a": "⟦ja⟧ Stronger compression takes longer and helps most with text and documents. Photos, video and existing archives barely shrink at any level."
+        }
+      ],
+      "answer": "⟦ja⟧ ZIP files packs the files you choose into one standard ZIP archive on this device, without uploading them. Choose a compression level, and keep folder names from a dropped folder or flatten everything into one level. Repeated names are kept with numbers added. The archive opens with the built-in tools on Windows, macOS and Linux."
+    },
+    "unzip-files": {
+      "title": "⟦ja⟧ Unzip files",
+      "h1": "⟦ja⟧ Unzip files.",
+      "tagline": "⟦ja⟧ Look inside. Take what you need.",
+      "description": "⟦ja⟧ List ZIP entries and their packed and expanded sizes. Download one file, a selection or every safe file. Unsafe entries are skipped and counted; size and compression limits still stop the archive.",
+      "steps": [
+        "⟦ja⟧ Open a standard ZIP archive.",
+        "⟦ja⟧ Review safe file names, sizes and any skipped entry count.",
+        "⟦ja⟧ Download one, some or all files."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I open a locked ZIP?",
+          "a": "⟦ja⟧ Locked ZIPs are not supported. Unlock the archive in another app first."
+        },
+        {
+          "q": "⟦ja⟧ Can I take out only one file?",
+          "a": "⟦ja⟧ Yes. Tick the entries you want and download those; the rest of the archive is left alone."
+        },
+        {
+          "q": "⟦ja⟧ Why are archives checked before extraction?",
+          "a": "⟦ja⟧ Unsafe paths, symbolic links and later duplicate names are skipped and counted, leaving safe files available to download. More than 2 GB expanded data or an entry over 200:1 rejects the whole archive before extraction."
+        }
+      ],
+      "answer": "⟦ja⟧ Unzip files lists ZIP contents and extracts selected files on this device without uploads. Review packed and expanded sizes, then download safe files. Unsafe paths, symbolic links and later duplicate names are skipped and counted. Expanded size and compression limits still reject the whole archive before extraction. Locked archives and ZIP64 are not supported."
+    }
+  }
+}

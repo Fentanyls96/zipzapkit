@@ -1,0 +1,757 @@
+{
+  "content": {
+    "title": "Data kit",
+    "h1": "Make room for your data.",
+    "tagline": "Convert, combine and clean your tables.",
+    "description": "Convert Excel, CSV and JSON, combine matching tables, clean rows or split files. Check your data on your device.",
+    "answer": "The data kit converts, sorts, filters, compares and joins CSV, TSV and Excel tables on your device. JSON conversion, row cleanup, combining and splitting are also available. Delimited data is read in chunks; Excel input has a workbook size limit. Text stays text by default. Outputs protect CSV formula starters and never execute source formulas.",
+    "featureList": [
+      "All actions free",
+      "No file uploads",
+      "Text stays text by default"
+    ],
+    "steps": [
+      "Choose a table and an action.",
+      "Check the rows and your settings.",
+      "Save a copy. Keep your originals."
+    ],
+    "faq": [
+      {
+        "q": "Will my IDs stay text?",
+        "a": "CSV values stay text in Excel by default. Turn on detection to read plain numbers and ISO dates."
+      },
+      {
+        "q": "What happens to nested JSON?",
+        "a": "Objects use dotted column names; arrays keep JSON text. Overlapping dotted names are reported."
+      },
+      {
+        "q": "What if columns differ?",
+        "a": "Combine matches columns by heading, so a different order is fine. A heading found in only some tables gets blank cells in the others."
+      },
+      {
+        "q": "Can I choose the encoding?",
+        "a": "The workspace shows detected formatting before conversion. Choose an encoding override if the preview looks wrong."
+      },
+      {
+        "q": "How are formulas handled?",
+        "a": "CSV formula starters get an apostrophe; plain signed numbers stay as typed. XLSX cells use stored values without executing formulas."
+      },
+      {
+        "q": "What are the limits?",
+        "a": "Files can be up to 400 MB; opening Excel workbooks is limited to 50 MB. Splits allow up to 500 files, and duplicate removal tracks up to 250000 distinct rows."
+      },
+      {
+        "q": "Can I work offline?",
+        "a": "After this tool is ready, processing needs no connection. Large jobs need available local storage."
+      }
+    ],
+    "paramLabels": {
+      "previewOnly": "Preview first rows",
+      "mode": "Action",
+      "encoding": "Encoding",
+      "delimiter": "Delimiter",
+      "quote": "Quotes",
+      "detectTypes": "Detect numbers and dates",
+      "sheets": "Sheets",
+      "trim": "Trim spaces",
+      "empty": "Remove empty rows",
+      "duplicates": "Remove duplicate rows",
+      "columns": "Columns",
+      "splitMode": "Split by",
+      "every": "Rows per file",
+      "column": "Group column",
+      "auto": "Detect",
+      ",": "Comma",
+      "\t": "Tab",
+      ";": "Semicolon",
+      "|": "Pipe",
+      "\"": "Double quotes",
+      "'": "Single quotes",
+      "rows": "Row count",
+      "value": "Column value",
+      "utf-8": "UTF-8",
+      "utf-16le": "UTF-16 LE",
+      "utf-16be": "UTF-16 BE",
+      "windows-1252": "Windows 1252",
+      "windows-1251": "Windows 1251",
+      "iso-8859-2": "ISO 8859-2",
+      "xlsx-csv": "Excel to CSV",
+      "csv-xlsx": "CSV to Excel",
+      "csv-json": "CSV to JSON",
+      "json-csv": "JSON to CSV",
+      "table-csv": "TSV to CSV",
+      "combine": "Combine CSV files",
+      "split": "Split CSV",
+      "clean": "Remove duplicate rows",
+      "inspect": "Look inside",
+      "sortKeys": "Sort columns",
+      "filters": "Row filters",
+      "header": "First row",
+      "yes": "Has headings",
+      "no": "Has data",
+      "columnMode": "Choose columns",
+      "keep": "Keep chosen",
+      "drop": "Drop chosen",
+      "replaceColumn": "Replace in column",
+      "find": "Find text",
+      "replacement": "Replace with",
+      "matchBy": "Match rows by",
+      "key": "Key column",
+      "position": "Row position",
+      "rightKey": "Other key column",
+      "leftTable": "First table",
+      "rightTable": "Second table",
+      "joinColumns": "Bring over columns",
+      "reportFormat": "Report format",
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "sort": "Sort table",
+      "filter": "Filter table",
+      "compare": "Compare tables",
+      "join": "Join tables"
+    },
+    "ui": {
+      "question.split-value": "Which column should group the rows?",
+      "help.split-value": "Rows with the same value go into one file.",
+      "done.split-value": "Your files are ready.",
+      "fileBadgeOther": "FILE",
+      "retry": "Try again",
+      "question.xlsx-csv": "Which sheets do you want?",
+      "help.xlsx-csv": "Choose sheets to turn into CSV files.",
+      "buttonPlain.xlsx-csv": "Make CSV files",
+      "outcomePlain.xlsx-csv": "You'll get **CSV files** for your chosen sheets.",
+      "done.xlsx-csv": "Your files are ready.",
+      "question.csv-xlsx": "Does this look right?",
+      "help.csv-xlsx": "Check the detected settings and preview before making your Excel file.",
+      "buttonPlain.csv-xlsx": "Convert to Excel",
+      "outcomePlain.csv-xlsx": "You'll get **one Excel file**.",
+      "done.csv-xlsx": "Your Excel file is ready.",
+      "question.csv-json": "Does this look right?",
+      "help.csv-json": "Check the preview. Each row becomes an object.",
+      "buttonPlain.csv-json": "Convert to JSON",
+      "outcomePlain.csv-json": "You'll get **one JSON file**.",
+      "done.csv-json": "Your file is ready.",
+      "question.json-csv": "Does this look right?",
+      "help.json-csv": "Check the preview. Objects become rows and columns.",
+      "buttonPlain.json-csv": "Convert to CSV",
+      "outcomePlain.json-csv": "You'll get **one CSV file**.",
+      "done.json-csv": "Your file is ready.",
+      "question.table-csv": "Does this look right?",
+      "help.table-csv": "Check the preview. Tabs become commas in the saved file.",
+      "buttonPlain.table-csv": "Convert to CSV",
+      "outcomePlain.table-csv": "You'll get **one CSV file**.",
+      "done.table-csv": "Your file is ready.",
+      "question.combine": "What order should the tables go in?",
+      "help.combine": "Move files into order. Matching columns stack into one table.",
+      "buttonPlain.combine": "Combine tables",
+      "outcomePlain.combine": "You'll get **one CSV file** with matching columns combined.",
+      "done.combine": "Your file is ready.",
+      "question.combine-sheets": "Which sheets should go together?",
+      "help.combine-sheets": "Choose sheets with matching columns to stack into one table.",
+      "buttonPlain.combine-sheets": "Combine sheets",
+      "outcomePlain.combine-sheets": "You'll get **one CSV file** with your chosen sheets combined.",
+      "done.combine-sheets": "Your file is ready.",
+      "question.split": "How many rows belong in each file?",
+      "help.split": "Choose rows per file. Each file keeps the column headings.",
+      "buttonPlain.split": "Split CSV",
+      "outcomePlain.split": "You'll get **CSV files** in one ZIP.",
+      "done.split": "Your files are ready.",
+      "question.clean": "What needs tidying up?",
+      "help.clean": "Choose cleanup options and the columns to keep.",
+      "buttonPlain.clean": "Clean up CSV",
+      "outcomePlain.clean": "You'll get **one CSV file** with your chosen cleanup applied.",
+      "done.clean": "Your file is ready.",
+      "question.inspect": "What would you like to check?",
+      "help.inspect": "Browse sheets and preview their rows and columns.",
+      "buttonPlain.inspect": "Refresh preview",
+      "outcomePlain.inspect": "You'll see **a table preview**.",
+      "done.inspect": "Your preview is ready.",
+      "button.xlsx-csv": "Make {n} CSV files",
+      "button.xlsx-csvOne": "Make {n} CSV file",
+      "button.combine": "Combine {n} tables",
+      "button.combineOne": "Combine {n} table",
+      "button.combine-sheets": "Combine {n} sheets",
+      "button.combine-sheetsOne": "Combine {n} sheet",
+      "button.split": "Split into {n} files",
+      "button.splitOne": "Split into {n} file",
+      "outcome.xlsx-csv": "You'll get **{n} CSV files** in one ZIP.",
+      "outcome.xlsx-csvOne": "You'll get **{n} CSV file**.",
+      "outcome.csv-xlsx": "You'll get **one Excel file** with {n} sheets.",
+      "outcome.csv-xlsxOne": "You'll get **one Excel file** with {n} sheet.",
+      "outcome.split": "You'll get **{n} CSV files** in one ZIP.",
+      "outcome.splitOne": "You'll get **{n} CSV file** in one ZIP.",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "application/json": "JSON",
+      "application/x-ndjson": "NDJSON",
+      "application/zip": "ZIP",
+      "workspace": "Your data",
+      "bubbleIdle": "Drop your tables.",
+      "dropHint": "Excel, CSV, TSV or JSON",
+      "menuLine": "Convert, combine and clean tables.",
+      "openGroup": "Open data",
+      "unsupportedNext": "Choose a table or workbook.",
+      "accountRequirement": "No account needed.",
+      "browserStorage": "Temporary files stay in browser storage or page memory. Start over clears this workspace.",
+      "loading": "Opening rows…",
+      "working": "Zapping…",
+      "ready": "Choose your table",
+      "inBox": "{n} tables in the box",
+      "inBoxOne": "{n} table in the box",
+      "counting": "Counting rows…",
+      "partial": "{rows} rows shown",
+      "partialOne": "{rows} row shown",
+      "previewColumns": "Columns {first} to {last}",
+      "refresh": "Refresh",
+      "noSelection": "Keep at least one choice.",
+      "status": "{rows} rows, {columns} columns",
+      "statusOneRow": "{rows} row, {columns} columns",
+      "statusOneColumn": "{rows} rows, {columns} column",
+      "statusOneRowOneColumn": "{rows} row, {columns} column",
+      "removedOne": "{n} duplicate removed",
+      "trimmedOne": "{n} row trimmed",
+      "emptyRemovedOne": "{n} empty row removed",
+      "duplicatesRemovedOne": "{n} duplicate removed",
+      "keptOne": "{n} row kept",
+      "removed": "{n} duplicates removed",
+      "trimmed": "{n} rows trimmed",
+      "emptyRemoved": "{n} empty rows removed",
+      "duplicatesRemoved": "{n} duplicates removed",
+      "kept": "{n} rows kept",
+      "convert": "Convert",
+      "combine": "Combine",
+      "clean": "Clean up",
+      "split": "Split",
+      "inspect": "Look inside",
+      "download": "Download",
+      "reset": "Start over",
+      "cancel": "Cancel",
+      "done": "Done in {time}",
+      "help": "Open table help",
+      "helpSymbol": "?",
+      "helpText": "Text stays text unless you turn on number and date detection.",
+      "flattenHelp": "Nested JSON uses dotted keys. Arrays keep their JSON text.",
+      "formulaHelp": "CSV formula starters get an apostrophe. Excel cells use text values.",
+      "typesHelp": "Detection reads plain numbers and ISO dates. Ambiguous dates stay text.",
+      "orderHelp": "Tables combine in the order shown.",
+      "detected": "Detected: {encoding}, {delimiter}, {quote}, {lineEnding}",
+      "encodingGuess": "Encoding is a suggestion. Confirm it or choose an override.",
+      "encodingOverride": "Encoding override applied.",
+      "delimiterGuess": "Delimiter is a suggestion. Check the preview or choose an override.",
+      "noQuotes": "No quoted cells",
+      "LF": "LF",
+      "CRLF": "CRLF",
+      "CR": "CR",
+      "mixed": "Mixed line endings",
+      "none": "No line endings",
+      "bom": "UTF-8 BOM",
+      "quoteDouble": "Double quotes",
+      "quoteSingle": "Single quotes",
+      "text": "Text",
+      "number": "Number",
+      "date": "Date",
+      "boolean": "Boolean",
+      "emptyType": "Empty",
+      "mixedType": "Mixed",
+      "columnFallback": "Column {n}",
+      "columnType": "{name}: {type}",
+      "previewCells": "Long cells are shortened in this preview.",
+      "preview": "First rows",
+      "previewNote": "Preview shows the first {n} rows.",
+      "previewNoteOne": "Preview shows the first {n} row.",
+      "previewOne": "Preview shows the first row.",
+      "sheetsLabel": "Choose sheets",
+      "columnsLabel": "Keep columns",
+      "allSheets": "All sheets",
+      "progress": "Reading {done} of {total}",
+      "rowDetail": "Row {row}",
+      "mismatchDetail": "Columns differ in {table}.",
+      "expected": "Expected: {columns}",
+      "found": "Found: {columns}",
+      "fileOrder": "File order",
+      "moveUp": "Move before",
+      "moveDown": "Move after",
+      "sheetFallback": "Table",
+      "sheetName": "sheet",
+      "zipName": "tables.zip",
+      "csvName": "table.csv",
+      "jsonName": "table.json",
+      "xlsxName": "tables.xlsx",
+      "partName": "part",
+      "splitValue": "Group {n}",
+      "selection": "{file} / {sheet}",
+      "sheetsReady": "{n} sheets ready",
+      "sheetsReadyOne": "{n} sheet ready",
+      "format": "{n} tables ready",
+      "formatOne": "{n} table ready",
+      "menuBadge": "XLS",
+      "actionHint.xlsx-csv": "One result per file, plus a ZIP",
+      "action.xlsx-csv": "Excel to CSV",
+      "actionHint.csv-xlsx": "Codes and long numbers stay as typed",
+      "action.csv-xlsx": "CSV to Excel",
+      "actionHint.csv-json": "One result per file, plus a ZIP",
+      "action.csv-json": "CSV to JSON",
+      "actionHint.json-csv": "One result per file, plus a ZIP",
+      "action.json-csv": "JSON to CSV",
+      "actionHint.table-csv": "One result per file, plus a ZIP",
+      "action.table-csv": "TSV to CSV",
+      "actionHint.combine": "Stack tables with matching columns",
+      "action.combine": "Combine CSV files",
+      "actionHint.split": "By row count or by a column",
+      "action.split": "Split CSV",
+      "actionHint.clean": "Trim spaces, drop empty and duplicate rows",
+      "action.clean": "Clean up",
+      "actionHint.inspect": "Preview rows and columns",
+      "action.inspect": "Look inside",
+      "actionHint.combine-sheets": "Stack the sheets into one table",
+      "action.combine-sheets": "Combine sheets",
+      "sortType": "Read as",
+      "sortDirection": "Direction",
+      "textSort": "Text",
+      "numberSort": "Number",
+      "dateSort": "ISO date",
+      "autoSort": "Detect values",
+      "asc": "First to last",
+      "desc": "Last to first",
+      "addSort": "Add column",
+      "removeRule": "Remove",
+      "addFilter": "Add filter",
+      "filterOperation": "Keep rows where",
+      "filterValue": "Value",
+      "contains": "Contains",
+      "equals": "Equals",
+      "empty": "Is empty",
+      "not-empty": "Is not empty",
+      "gt": "Greater than",
+      "gte": "At least",
+      "lt": "Less than",
+      "lte": "At most",
+      "columnOrder": "Column order",
+      "moveColumnUp": "Move before",
+      "moveColumnDown": "Move after",
+      "previewTable": "Preview table",
+      "batchTransform": "The same settings apply to every table. Several results download as ZIP.",
+      "pairHelp": "The first file is the original; the second is the updated table.",
+      "joinHelp": "Keep all rows from the first table. Duplicate lookup keys use their first source row.",
+      "headerHelp": "Heading detection is a suggestion. Choose Has headings or Has data if the preview is wrong.",
+      "reportStatus": "Change",
+      "reportKey": "Key",
+      "reportColumn": "Column",
+      "reportBefore": "Before",
+      "reportAfter": "After",
+      "reportSide": "Table",
+      "reportCount": "Count",
+      "addedStatus": "Added",
+      "removedStatus": "Removed",
+      "changedStatus": "Changed",
+      "duplicateStatus": "Duplicate key",
+      "unmatchedStatus": "Unmatched key",
+      "leftSide": "First",
+      "rightSide": "Second",
+      "compareName": "Changes",
+      "compareCsv": "changes.csv",
+      "joinName": "Joined",
+      "joinCsv": "joined.csv",
+      "joinAudit": "keys.csv",
+      "joinZip": "joined-tables.zip",
+      "comparisonCounts": "Added: {added}. Removed: {removedCount}. Changed: {changed}.",
+      "joinCounts": "Unmatched first: {left}. Unmatched second: {right}. Duplicate first: {duplicateLeft}. Duplicate second: {duplicateRight}.",
+      "downloadReport": "Download report",
+      "action.sort": "Sort table",
+      "actionHint.sort": "Sort by several columns, keeping ties in order",
+      "question.sort": "Which columns set the order?",
+      "help.sort": "Add columns in priority order. Text stays text in the result.",
+      "done.sort": "Your table is ready.",
+      "buttonPlain.sort": "Save sorted CSV",
+      "outcomePlain.sort": "You’ll get **sorted CSV files**, with several tables in one ZIP.",
+      "action.filter": "Filter table",
+      "actionHint.filter": "Pick columns, keep matching rows, replace text",
+      "question.filter": "What should stay in the table?",
+      "help.filter": "Filters must all match. Pick and reorder columns, then choose replacements.",
+      "done.filter": "Your table is ready.",
+      "buttonPlain.filter": "Save filtered CSV",
+      "outcomePlain.filter": "You’ll get **filtered CSV files**, with several tables in one ZIP.",
+      "action.compare": "Compare tables",
+      "actionHint.compare": "Find added, removed and changed cells",
+      "question.compare": "How should the rows match?",
+      "help.compare": "Choose keys or row position. The report names every changed column.",
+      "done.compare": "Your table is ready.",
+      "buttonPlain.compare": "Make change report",
+      "outcomePlain.compare": "You’ll get **a change report** with before and after values.",
+      "action.join": "Join tables",
+      "actionHint.join": "Look up matching keys and bring columns over",
+      "question.join": "Which columns should connect the tables?",
+      "help.join": "Choose each key and the columns to bring from the second table.",
+      "done.join": "Your table is ready.",
+      "buttonPlain.join": "Make joined tables",
+      "outcomePlain.join": "You’ll get **one ZIP** with the joined table and key report."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "workbookBytes": "Workbook reading limit applies before opening.",
+      "rowChars": "Long rows need splitting before opening.",
+      "columns": "Excel column limit applies.",
+      "splitFiles": "Split file count is limited.",
+      "duplicateRows": "Duplicate tracking is limited."
+    },
+    "errorMessages": {
+      "invalid-table": "Couldn’t read this table. Check the file and settings.",
+      "ragged-rows": "Some rows have different columns. Check the row shown.",
+      "column-mismatch": "These columns can’t be matched. Check for repeated or different headings.",
+      "invalid-columns": "Column names are blank or repeated. Fix the header first.",
+      "flatten-collision": "Some dotted keys overlap. Rename those JSON keys first.",
+      "invalid-json": "Couldn’t read these JSON objects. Check the file.",
+      "invalid-options": "Those choices don’t fit. Check your settings.",
+      "invalid-encoding": "This encoding doesn’t fit. Choose another encoding.",
+      "workbook-limit": "This workbook exceeds the reading limit. Export smaller sheets first.",
+      "formula-result-missing": "A formula has no saved result. Recalculate and save the workbook first.",
+      "cell-limit": "A cell exceeds Excel’s text limit. Save as CSV instead.",
+      "row-limit": "This row exceeds the reading limit. Split long cells first.",
+      "column-limit": "This table has too many columns. Choose a narrower table.",
+      "group-limit": "This split makes too many files. Choose larger groups.",
+      "duplicate-limit": "Duplicate tracking reached its limit. Split the table first.",
+      "storage-required": "Local storage is unavailable or full. Free space and try again.",
+      "too-many-files": "Too many files were chosen. Choose fewer files.",
+      "file-too-large": "This file exceeds the size limit. Choose a smaller file.",
+      "cancelled": "Work stopped. Start over when ready.",
+      "file-not-found": "The local file was removed. Choose it again.",
+      "file-unavailable": "The local file is unavailable. Choose it again.",
+      "internal-error": "Couldn’t finish this table. Check the file and try again.",
+      "unknown-operation": "That action isn’t available. Start over.",
+      "export-failed": "Couldn’t save the download. Try downloading again.",
+      "duplicate-key": "A key appears more than once. Fix duplicates or compare by row position."
+    }
+  },
+  "presets": {
+    "xlsx-to-csv": {
+      "title": "Excel to CSV",
+      "h1": "Excel to CSV.",
+      "tagline": "Turn workbook sheets into CSV files.",
+      "description": "Choose the sheets you need from your workbook. Each selected sheet becomes a CSV, and several arrive in a ZIP. Cells use stored values; formulas are not recalculated. Check the preview before saving, especially dates and formula results. Your original workbook stays as it was, on this device. Choose one file or several; get separate results and a ZIP.",
+      "answer": "Excel to CSV reads XLSX workbooks on this device and exports worksheets as CSV. Several workbooks run separately, with individual results and one ZIP; multiple sheets within a workbook are packaged together. Cells use stored values and formulas are not recalculated. Review dates and formula results. A failed workbook does not stop the others.",
+      "steps": [
+        "Turn workbook sheets into CSV files.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "Can I choose several files?",
+          "a": "Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "What if one file cannot be read?",
+          "a": "That file gets its own error. The other files continue."
+        },
+        {
+          "q": "What will I get?",
+          "a": "Choose the sheets you need from your workbook. Each selected sheet becomes a CSV, and several arrive in a ZIP."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "csv-to-xlsx": {
+      "title": "CSV to Excel",
+      "h1": "CSV to Excel.",
+      "tagline": "Put your tables into one workbook.",
+      "description": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection. ZIP codes, phone numbers and long IDs keep their characters. Tables that exceed a sheet’s row limit continue on another sheet without dropping rows.",
+      "answer": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection. ZIP codes, phone numbers and long IDs keep their characters. Tables that exceed a sheet’s row limit continue on another sheet without dropping rows.",
+      "steps": [
+        "Put your tables into one workbook.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "What will I get?",
+          "a": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        },
+        {
+          "q": "Will ZIP codes and long numbers stay as typed?",
+          "a": "Yes. Cells stay text unless you turn on number and date detection, so ZIP codes, phone numbers and long IDs keep every character."
+        }
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV to JSON",
+      "h1": "CSV to JSON.",
+      "tagline": "Turn table rows into JSON objects.",
+      "description": "Convert CSV rows into a JSON array of objects on this device. The first row supplies the keys, and cell values remain strings. Check the detected delimiter and encoding before converting. Repeated or blank column names need fixing first, so one field cannot silently replace another in the result. Choose one file or several; get separate results and a ZIP.",
+      "answer": "CSV to JSON reads tables on this device and writes arrays of objects. The first row supplies keys and cell values remain strings; repeated or blank column names are rejected. Several files run separately with individual downloads and one ZIP. Detection uses encoding and delimiter defaults; review uncertain input separately. Failed files do not stop others.",
+      "steps": [
+        "Turn table rows into JSON objects.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "Can I choose several files?",
+          "a": "Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "What if one file cannot be read?",
+          "a": "That file gets its own error. The other files continue."
+        },
+        {
+          "q": "What will I get?",
+          "a": "Convert CSV rows into a JSON array of objects on this device. The first row supplies the keys, and cell values remain strings."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON to CSV",
+      "h1": "JSON to CSV.",
+      "tagline": "Give your JSON a table shape.",
+      "description": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected. Choose one file or several; get separate results and a ZIP.",
+      "answer": "JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected. Several files produce independent results and one ZIP. A failed file does not stop the others.",
+      "steps": [
+        "Give your JSON a table shape.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "Can I choose several files?",
+          "a": "Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "What if one file cannot be read?",
+          "a": "That file gets its own error. The other files continue."
+        },
+        {
+          "q": "What will I get?",
+          "a": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "tsv-to-csv": {
+      "title": "TSV to CSV",
+      "h1": "TSV to CSV.",
+      "tagline": "Swap tabs for commas. Keep text.",
+      "description": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
+      "answer": "TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
+      "steps": [
+        "Swap tabs for commas. Keep text.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "Can I choose several files?",
+          "a": "Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "What if one file cannot be read?",
+          "a": "That file gets its own error. The other files continue."
+        },
+        {
+          "q": "What will I get?",
+          "a": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "merge-csv": {
+      "title": "Combine CSV files",
+      "h1": "Combine CSV files.",
+      "tagline": "Bring matching tables into one file.",
+      "description": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so tables with a different column order still line up. A heading found in only some tables gets blank cells in the others. Headers appear once in the result, and rows keep the chosen file order.",
+      "answer": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so tables with a different column order still line up. A heading found in only some tables gets blank cells in the others. Headers appear once in the result, and rows keep the chosen file order.",
+      "steps": [
+        "Bring matching tables into one file.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "What will I get?",
+          "a": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so a different column order is fine."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        },
+        {
+          "q": "What if the files have columns in a different order?",
+          "a": "Columns are matched by heading, so the order does not matter. A heading missing from one file leaves blank cells for its rows."
+        }
+      ]
+    },
+    "split-csv": {
+      "title": "Split CSV",
+      "h1": "Split CSV.",
+      "tagline": "Give each part its own CSV.",
+      "description": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value. Each file keeps the header. Group values remain in the data, while safe numbered file names avoid collisions and path characters.",
+      "answer": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value. Each file keeps the header. Group values remain in the data, while safe numbered file names avoid collisions and path characters.",
+      "steps": [
+        "Give each part its own CSV.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "What will I get?",
+          "a": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        },
+        {
+          "q": "Does each part keep the header row?",
+          "a": "Yes. Every file in the ZIP starts with the same header as the original table."
+        }
+      ]
+    },
+    "remove-duplicate-rows": {
+      "title": "Remove duplicate rows",
+      "h1": "Remove duplicate rows.",
+      "tagline": "Keep one copy of each row.",
+      "description": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep. The workspace shows how many rows each step removed. Duplicate checks compare complete rows before the chosen columns are saved.",
+      "answer": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep. The workspace shows how many rows each step removed. Duplicate checks compare complete rows before the chosen columns are saved.",
+      "steps": [
+        "Keep one copy of each row.",
+        "Check the preview and your choices.",
+        "Download a copy to keep."
+      ],
+      "faq": [
+        {
+          "q": "What will I get?",
+          "a": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep."
+        },
+        {
+          "q": "Can I work offline?",
+          "a": "After this tool is ready, processing needs no connection. Keep the page open."
+        },
+        {
+          "q": "What counts as a duplicate?",
+          "a": "Rows whose cells all match exactly. Turn on trimming first if stray spaces should not count as differences."
+        }
+      ]
+    },
+    "sort-csv": {
+      "title": "Sort CSV",
+      "h1": "Put rows in order.",
+      "tagline": "Choose columns. Keep equal rows together.",
+      "description": "Sort CSV from CSV, TSV or Excel on your device. Add columns in priority order. Text stays text in the result.",
+      "answer": "Sort CSV orders CSV, TSV and Excel tables on your device by one or more columns. Choose text, number, ISO date or detected value ordering for each column, in either direction. Equal values keep their original order. Heading detection can be overridden. Values remain text in CSV output, with formula starters protected. Several tables download as ZIP.",
+      "steps": [
+        "Choose your tables.",
+        "Add columns in priority order. Text stays text in the result.",
+        "Review the result and download a copy."
+      ],
+      "faq": [
+        {
+          "q": "Is sorting stable?",
+          "a": "Rows with equal sort values keep their original order, including across temporary runs."
+        },
+        {
+          "q": "How are dates sorted?",
+          "a": "Choose ISO date for ISO calendar dates and timestamps with a timezone. Unrecognised values follow valid dates in ascending order."
+        },
+        {
+          "q": "Can I sort large tables?",
+          "a": "Delimited inputs use chunked reading and temporary sorted runs. Excel opening keeps its existing workbook size limit."
+        }
+      ]
+    },
+    "filter-csv": {
+      "title": "Filter CSV",
+      "h1": "Keep the rows you need.",
+      "tagline": "Pick columns. Filter rows. Replace text.",
+      "description": "Filter CSV from CSV, TSV or Excel on your device. Filters must all match. Pick and reorder columns, then choose replacements.",
+      "answer": "Filter CSV keeps matching rows and selected columns from CSV, TSV and Excel tables on your device. Keep or drop columns, reorder the output, and combine contains, equals, empty and numeric comparisons. Literal find and replace applies within one chosen column after filtering. Values remain text, and CSV formula starters are protected. Several tables download as ZIP.",
+      "steps": [
+        "Choose your tables.",
+        "Filters must all match. Pick and reorder columns, then choose replacements.",
+        "Review the result and download a copy."
+      ],
+      "faq": [
+        {
+          "q": "Do all row filters need to match?",
+          "a": "Yes, filters are combined with AND. Contains and equals are case sensitive literal comparisons."
+        },
+        {
+          "q": "Can I reorder the columns?",
+          "a": "Choose Keep chosen, then move selected columns into order. Drop chosen keeps the remaining columns in source order."
+        },
+        {
+          "q": "Does find and replace use a pattern?",
+          "a": "It replaces every exact text occurrence within one column. Regular expressions are not executed."
+        }
+      ]
+    },
+    "compare-csv": {
+      "title": "Compare tables",
+      "h1": "See what changed.",
+      "tagline": "Two tables. One clear change report.",
+      "description": "Compare tables from CSV, TSV or Excel on your device. Choose keys or row position. The report names every changed column.",
+      "answer": "Compare tables checks two CSV, TSV or Excel tables on your device using a key column or row position. Matching column headings are required. The preview and downloadable CSV or Excel report identify added rows, removed rows and changed cells with their column names and before and after values. Duplicate keys require correction or comparison by position.",
+      "steps": [
+        "Choose two tables.",
+        "Choose keys or row position. The report names every changed column.",
+        "Review the result and download a copy."
+      ],
+      "faq": [
+        {
+          "q": "What happens with duplicate keys?",
+          "a": "Key comparison stops rather than guessing a match. Fix duplicate keys or compare by row position."
+        },
+        {
+          "q": "What is marked as changed?",
+          "a": "Each changed cell gets a report row with its column, old value and new value. Added and removed rows list their cells too."
+        },
+        {
+          "q": "Can I compare differently ordered rows?",
+          "a": "Key matching ignores row order. Position matching compares the first row with the first row and continues in order."
+        }
+      ]
+    },
+    "merge-csv-by-column": {
+      "title": "Join tables",
+      "h1": "Bring two tables together.",
+      "tagline": "Match a column. Bring the details over.",
+      "description": "Join tables from CSV, TSV or Excel on your device. Choose each key and the columns to bring from the second table.",
+      "answer": "Join tables matches two CSV, TSV or Excel tables by selected key columns on your device. It keeps every first table row and brings chosen columns from the second table. Matching uses exact text, including spaces and letter case. Duplicate lookup keys use their first source row. A ZIP contains the joined CSV and an unmatched and duplicate key report.",
+      "steps": [
+        "Choose two tables.",
+        "Choose each key and the columns to bring from the second table.",
+        "Review the result and download a copy."
+      ],
+      "faq": [
+        {
+          "q": "Which rows remain after joining?",
+          "a": "Every row in the first table remains, ordered by key. Missing lookup values become empty cells."
+        },
+        {
+          "q": "What if a lookup key appears twice?",
+          "a": "The first source row supplies the values. The key report lists duplicate keys from both tables with their counts."
+        },
+        {
+          "q": "Are keys converted to numbers?",
+          "a": "Keys match as exact text. Padded IDs, spaces and letter case remain significant."
+        }
+      ]
+    }
+  }
+}

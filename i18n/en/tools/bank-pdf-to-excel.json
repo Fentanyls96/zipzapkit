@@ -1,0 +1,229 @@
+{
+  "content": {
+    "title": "Bank statement to Excel",
+    "h1": "Bank statement to Excel.",
+    "tagline": "Drop the PDF. Check the numbers. Export.",
+    "description": "Turn a bank statement PDF into Excel or CSV. Check balances, edit rows and fix columns before downloading.",
+    "answer": "Turn bank statement PDFs with selectable text into Excel or CSV, including password protected statements. Read dot or comma decimals, thousands separators, signed amounts and English, Dutch or French month names. Missing years use printed statement dates. Review rows and balances before exporting. Files stay on your device. Scans need a text layer; balance checks do not verify every value.",
+    "featureList": [
+      "Processed on your device",
+      "No file uploads",
+      "No login required"
+    ],
+    "steps": [
+      "Use a PDF with selectable text. Type its password if asked.",
+      "Check the rows against your statement.",
+      "Download Excel or CSV. The first page is free."
+    ],
+    "faq": [
+      {
+        "q": "Do statements with passwords work?",
+        "a": "Yes, type the PDF password on this device; it is not stored or uploaded. The tool does not guess passwords or remove them from the original file."
+      },
+      {
+        "q": "Which number formats can I read?",
+        "a": "Amounts can use dot or comma decimals, with comma, period or space thousands separators and currency before or after the number. Separate debit and credit columns, signed amounts and CR or DR markers are read; check the direction against your statement."
+      },
+      {
+        "q": "Which date formats can I read?",
+        "a": "Dates can use slashes, periods, ISO year first dates, or English, Dutch and French month names, including abbreviations and two digit years. Missing years use the printed statement period or date; choose Date order when numeric dates are ambiguous."
+      },
+      {
+        "q": "Can I read wrapped rows and several accounts?",
+        "a": "Wrapped descriptions and several transaction tables can be read from one PDF. Check each account against the original; a first balance without an opening balance remains unchecked."
+      },
+      {
+        "q": "Can I fix a transaction?",
+        "a": "Edit dates, descriptions, debits, credits and balances, then check the updated totals. You can add, delete or merge rows and undo changes."
+      },
+      {
+        "q": "What if the columns look wrong?",
+        "a": "Choose Fix columns to move boundaries and pick a role for each column. Applying them reads every page again and replaces your edits."
+      },
+      {
+        "q": "Does my statement leave this device?",
+        "a": "Your PDF is read in your browser. File contents are not uploaded."
+      },
+      {
+        "q": "Can I download Excel?",
+        "a": "Choose Excel or CSV and download the first page for free. Exporting every page needs the all pages option."
+      },
+      {
+        "q": "What do balance checks tell me?",
+        "a": "They compare transaction sums with printed balances. A match checks the maths; dates, descriptions and inferred amounts still need review."
+      },
+      {
+        "q": "What does masking cover?",
+        "a": "Masking hides long digit runs, IBANs, email addresses and phone numbers in descriptions, keeping the last four digits where applicable. Names remain, so check the export before sharing."
+      },
+      {
+        "q": "Can I use a scan?",
+        "a": "Scans without selectable text and OCR are not supported. Choose a PDF with a text layer."
+      },
+      {
+        "q": "Do I need an account?",
+        "a": "You can read a statement and export the first page without an account."
+      },
+      {
+        "q": "What is in the sample?",
+        "a": "A made up statement from Willow Vale Bank for Alex Sample. The transactions and account details are fictional."
+      },
+      {
+        "q": "Can I work offline?",
+        "a": "Keep a connection for the first statement read so the Excel module can load. Once the preview is ready, keep this page open to read and export offline."
+      }
+    ],
+    "paramLabels": {
+      "password": "PDF password",
+      "dateOrder": "Date order",
+      "auto": "Automatic",
+      "mdy": "Month / day / year",
+      "dmy": "Day / month / year",
+      "ymd": "Year / month / day",
+      "format": "Export format",
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "redact": "Mask private details"
+    },
+    "ui": {
+      "menuBadge": "PDF",
+      "actionHint.statement": "Rows and balances to check, then export",
+      "action.statement": "Statement to Excel",
+      "accountRequirement": "No account needed.",
+      "browserStorage": "Temporary files use browser storage or page memory. Start over tries to clear them; closed tabs may leave files until a later visit. Paid access also stores licence and checkout data.",
+      "application/pdf": "PDF",
+      "text/csv": "CSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel (XLSX)",
+      "workspace": "Your statement",
+      "extract": "Read statement",
+      "openPassword": "Open statement",
+      "passwordPrivacy": "Your password is used on this device only and is neither stored nor sent.",
+      "working": "Zapping…",
+      "reset": "Start over",
+      "progress": "Reading pages",
+      "previewNote": "Check rows against your PDF. Matching balances do not confirm every value.",
+      "dateNote": "Changing date order reads the PDF again and replaces your edits.",
+      "passed": "Balances add up",
+      "totals-verified": "Totals add up",
+      "failed": "{n} rows need a look",
+      "failedOne": "{n} row needs a look",
+      "unavailable": "No balances to check",
+      "ok": "checked",
+      "mismatch": "mismatches",
+      "mismatchOne": "mismatch",
+      "inferred": "inferred",
+      "unchecked": "unchecked",
+      "export": "Download Excel",
+      "exporting": "Zapping…",
+      "exportSummary": "Exported {exportedRows} of {totalRows} rows.",
+      "exportSummaryOne": "Exported {exportedRows} of {totalRows} row.",
+      "truncated": "The free export covers the first page.",
+      "summary": "Statement summary",
+      "accountKind": "Account",
+      "accountcard": "Card account",
+      "accountdeposit": "Deposit account",
+      "accountunknown": "Unknown",
+      "swapDirections": "Swap amounts",
+      "rowOk": "OK",
+      "rowMismatch": "Check this",
+      "rowInferred": "Inferred",
+      "rowUnchecked": "Not checked",
+      "opening": "Opening balance",
+      "closing": "Closing balance",
+      "problemsFirst": "Flagged first",
+      "grid": "Statement transactions",
+      "gridHelp": "Use arrows to move. Press Enter to edit, Tab to save or Escape to cancel; a dot marks an edit.",
+      "status": "Status",
+      "page": "Page",
+      "actions": "Row actions",
+      "edited": "Edited",
+      "emptyCell": "Empty",
+      "cellLabel": "{column}, row {row}",
+      "editLabel": "Edit {column}, row {row}",
+      "deleteRow": "Delete row {row}",
+      "insertRow": "Insert row below {row}",
+      "mergeRow": "Merge row {row} into previous row",
+      "undo": "Undo",
+      "redo": "Redo",
+      "emptyRows": "No rows remain. Undo or add a row.",
+      "addRow": "Add a row",
+      "invalidAmount": "That amount is not valid. Use the statement’s number format or leave it empty.",
+      "invalidDate": "That date is not valid. Use YYYY-MM-DD or leave it empty.",
+      "fixColumns": "Fix columns",
+      "columnsHelp": "Move the lines and choose each column’s role. Applying this layout reads all pages again and replaces your edits.",
+      "applyColumns": "Apply columns",
+      "closeColumns": "Close editor",
+      "addColumn": "Split column",
+      "removeColumn": "Remove column",
+      "columnRole": "Role for column {column}",
+      "boundary": "Boundary {column}",
+      "ignore": "Ignore",
+      "amount": "Amount",
+      "pageLabel": "Statement page",
+      "pageOption": "Page {page}",
+      "geometry": "Statement text and column boundaries",
+      "exportAll": "Export all pages",
+      "aggregateFailed": "Printed totals differ. Check the rows.",
+      "closingFailed": "The closing balance differs. Check the rows.",
+      "exportDate": "Date",
+      "exportAccount": "Account",
+      "exportSecondaryDate": "Posting / value date",
+      "exportReference": "Reference",
+      "secondaryDate": "Posting / value date",
+      "reference": "Reference",
+      "exportDescription": "Description",
+      "exportDebit": "Debit",
+      "exportCredit": "Credit",
+      "exportBalance": "Balance",
+      "exportPage": "Source page",
+      "exportCheck": "Check",
+      "exportSheet": "Transactions",
+      "menuLine": "Check rows, then download Excel.",
+      "bubbleIdle": "Drop your statement.",
+      "dropHint": "PDF · Selectable text",
+      "example.before": "01/02  Cedar market 1      98.02   1,729.33\n01/03  Salary deposit 2   311.53   2,040.86\n01/04  Metro pass 3        88.73   1,952.13",
+      "example.after": "Date|Description|Debit|Credit|Balance\n2026-01-02|Cedar market 1|98.02||1,729.33\n2026-01-03|Salary deposit 2||311.53|2,040.86\n2026-01-04|Metro pass 3|88.73||1,952.13",
+      "example.note": "Balances add up",
+      "help": "Open statement help",
+      "openGroup": "Open statement",
+      "unsupportedNext": "Choose a PDF with selectable text.",
+      "helpSymbol": "?",
+      "controls": "File controls",
+      "exportControls": "Export options",
+      "reviewControls": "Review controls",
+      "done": "Done in {time}",
+      "exportCsv": "Download CSV"
+    },
+    "sampleLabels": {
+      "statement": "Try a sample"
+    },
+    "limitLabels": {
+      "exportPages": "Free export covers the first statement page."
+    },
+    "featureLabels": {
+      "export-all-pages": "Export all pages",
+      "redact": "Mask private details"
+    },
+    "errorMessages": {
+      "file-too-large": "This file exceeds the size limit. Choose a smaller file.",
+      "too-many-files": "More than one file was chosen. Choose one PDF.",
+      "export-failed": "Couldn't save the download. Try downloading again.",
+      "no-text-layer": "No selectable text was found. Choose a PDF with a text layer.",
+      "no-table-found": "No table was found. Use Fix columns to mark one.",
+      "invalid-columns": "The columns overlap or need roles. Choose a date column and amount columns with separate boundaries.",
+      "invalid-table": "The transaction table could not be read. Read the PDF again.",
+      "invalid-format": "That format is not available. Choose Excel or CSV.",
+      "feature-required": "Paid options aren’t open yet. Choose a free option.",
+      "password-required": "This PDF needs a password. Type it to read your statement.",
+      "wrong-password": "That password did not open the PDF. Try again.",
+      "invalid-pdf": "This PDF could not be read. Choose a valid PDF.",
+      "cancelled": "Reading cancelled. You can try again.",
+      "internal-error": "The file could not be processed. Try again or choose another PDF.",
+      "unknown-operation": "That action is not available. Start over.",
+      "file-unavailable": "The local file could not be read. Choose it again.",
+      "file-not-found": "The local file was removed. Choose it again.",
+      "asset-unavailable": "Couldn't load the Excel module. Reconnect and read the statement again."
+    }
+  },
+  "presets": {}
+}

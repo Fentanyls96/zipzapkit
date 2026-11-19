@@ -1,0 +1,229 @@
+{
+  "content": {
+    "title": "⟦ja⟧ Bank statement to Excel",
+    "h1": "⟦ja⟧ Bank statement to Excel.",
+    "tagline": "⟦ja⟧ Drop the PDF. Check the numbers. Export.",
+    "description": "⟦ja⟧ Turn a bank statement PDF into Excel or CSV. Check balances, edit rows and fix columns before downloading.",
+    "answer": "⟦ja⟧ Turn bank statement PDFs with selectable text into Excel or CSV, including password protected statements. Read dot or comma decimals, thousands separators, signed amounts and English, Dutch or French month names. Missing years use printed statement dates. Review rows and balances before exporting. Files stay on your device. Scans need a text layer; balance checks do not verify every value.",
+    "featureList": [
+      "⟦ja⟧ Processed on your device",
+      "⟦ja⟧ No file uploads",
+      "⟦ja⟧ No login required"
+    ],
+    "steps": [
+      "⟦ja⟧ Use a PDF with selectable text. Type its password if asked.",
+      "⟦ja⟧ Check the rows against your statement.",
+      "⟦ja⟧ Download Excel or CSV. The first page is free."
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Do statements with passwords work?",
+        "a": "⟦ja⟧ Yes, type the PDF password on this device; it is not stored or uploaded. The tool does not guess passwords or remove them from the original file."
+      },
+      {
+        "q": "⟦ja⟧ Which number formats can I read?",
+        "a": "⟦ja⟧ Amounts can use dot or comma decimals, with comma, period or space thousands separators and currency before or after the number. Separate debit and credit columns, signed amounts and CR or DR markers are read; check the direction against your statement."
+      },
+      {
+        "q": "⟦ja⟧ Which date formats can I read?",
+        "a": "⟦ja⟧ Dates can use slashes, periods, ISO year first dates, or English, Dutch and French month names, including abbreviations and two digit years. Missing years use the printed statement period or date; choose Date order when numeric dates are ambiguous."
+      },
+      {
+        "q": "⟦ja⟧ Can I read wrapped rows and several accounts?",
+        "a": "⟦ja⟧ Wrapped descriptions and several transaction tables can be read from one PDF. Check each account against the original; a first balance without an opening balance remains unchecked."
+      },
+      {
+        "q": "⟦ja⟧ Can I fix a transaction?",
+        "a": "⟦ja⟧ Edit dates, descriptions, debits, credits and balances, then check the updated totals. You can add, delete or merge rows and undo changes."
+      },
+      {
+        "q": "⟦ja⟧ What if the columns look wrong?",
+        "a": "⟦ja⟧ Choose Fix columns to move boundaries and pick a role for each column. Applying them reads every page again and replaces your edits."
+      },
+      {
+        "q": "⟦ja⟧ Does my statement leave this device?",
+        "a": "⟦ja⟧ Your PDF is read in your browser. File contents are not uploaded."
+      },
+      {
+        "q": "⟦ja⟧ Can I download Excel?",
+        "a": "⟦ja⟧ Choose Excel or CSV and download the first page for free. Exporting every page needs the all pages option."
+      },
+      {
+        "q": "⟦ja⟧ What do balance checks tell me?",
+        "a": "⟦ja⟧ They compare transaction sums with printed balances. A match checks the maths; dates, descriptions and inferred amounts still need review."
+      },
+      {
+        "q": "⟦ja⟧ What does masking cover?",
+        "a": "⟦ja⟧ Masking hides long digit runs, IBANs, email addresses and phone numbers in descriptions, keeping the last four digits where applicable. Names remain, so check the export before sharing."
+      },
+      {
+        "q": "⟦ja⟧ Can I use a scan?",
+        "a": "⟦ja⟧ Scans without selectable text and OCR are not supported. Choose a PDF with a text layer."
+      },
+      {
+        "q": "⟦ja⟧ Do I need an account?",
+        "a": "⟦ja⟧ You can read a statement and export the first page without an account."
+      },
+      {
+        "q": "⟦ja⟧ What is in the sample?",
+        "a": "⟦ja⟧ A made up statement from Willow Vale Bank for Alex Sample. The transactions and account details are fictional."
+      },
+      {
+        "q": "⟦ja⟧ Can I work offline?",
+        "a": "⟦ja⟧ Keep a connection for the first statement read so the Excel module can load. Once the preview is ready, keep this page open to read and export offline."
+      }
+    ],
+    "paramLabels": {
+      "password": "⟦ja⟧ PDF password",
+      "dateOrder": "⟦ja⟧ Date order",
+      "auto": "⟦ja⟧ Automatic",
+      "mdy": "⟦ja⟧ Month / day / year",
+      "dmy": "⟦ja⟧ Day / month / year",
+      "ymd": "⟦ja⟧ Year / month / day",
+      "format": "⟦ja⟧ Export format",
+      "xlsx": "⟦ja⟧ Excel",
+      "csv": "⟦ja⟧ CSV",
+      "redact": "⟦ja⟧ Mask private details"
+    },
+    "ui": {
+      "menuBadge": "⟦ja⟧ PDF",
+      "actionHint.statement": "⟦ja⟧ Rows and balances to check, then export",
+      "action.statement": "⟦ja⟧ Statement to Excel",
+      "accountRequirement": "⟦ja⟧ No account needed.",
+      "browserStorage": "⟦ja⟧ Temporary files use browser storage or page memory. Start over tries to clear them; closed tabs may leave files until a later visit. Paid access also stores licence and checkout data.",
+      "application/pdf": "⟦ja⟧ PDF",
+      "text/csv": "⟦ja⟧ CSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "⟦ja⟧ Excel (XLSX)",
+      "workspace": "⟦ja⟧ Your statement",
+      "extract": "⟦ja⟧ Read statement",
+      "openPassword": "⟦ja⟧ Open statement",
+      "passwordPrivacy": "⟦ja⟧ Your password is used on this device only and is neither stored nor sent.",
+      "working": "⟦ja⟧ Zapping…",
+      "reset": "⟦ja⟧ Start over",
+      "progress": "⟦ja⟧ Reading pages",
+      "previewNote": "⟦ja⟧ Check rows against your PDF. Matching balances do not confirm every value.",
+      "dateNote": "⟦ja⟧ Changing date order reads the PDF again and replaces your edits.",
+      "passed": "⟦ja⟧ Balances add up",
+      "totals-verified": "⟦ja⟧ Totals add up",
+      "failed": "⟦ja⟧ {n} rows need a look",
+      "failedOne": "⟦ja⟧ {n} row needs a look",
+      "unavailable": "⟦ja⟧ No balances to check",
+      "ok": "⟦ja⟧ checked",
+      "mismatch": "⟦ja⟧ mismatches",
+      "mismatchOne": "⟦ja⟧ mismatch",
+      "inferred": "⟦ja⟧ inferred",
+      "unchecked": "⟦ja⟧ unchecked",
+      "export": "⟦ja⟧ Download Excel",
+      "exporting": "⟦ja⟧ Zapping…",
+      "exportSummary": "⟦ja⟧ Exported {exportedRows} of {totalRows} rows.",
+      "exportSummaryOne": "⟦ja⟧ Exported {exportedRows} of {totalRows} row.",
+      "truncated": "⟦ja⟧ The free export covers the first page.",
+      "summary": "⟦ja⟧ Statement summary",
+      "accountKind": "⟦ja⟧ Account",
+      "accountcard": "⟦ja⟧ Card account",
+      "accountdeposit": "⟦ja⟧ Deposit account",
+      "accountunknown": "⟦ja⟧ Unknown",
+      "swapDirections": "⟦ja⟧ Swap amounts",
+      "rowOk": "⟦ja⟧ OK",
+      "rowMismatch": "⟦ja⟧ Check this",
+      "rowInferred": "⟦ja⟧ Inferred",
+      "rowUnchecked": "⟦ja⟧ Not checked",
+      "opening": "⟦ja⟧ Opening balance",
+      "closing": "⟦ja⟧ Closing balance",
+      "problemsFirst": "⟦ja⟧ Flagged first",
+      "grid": "⟦ja⟧ Statement transactions",
+      "gridHelp": "⟦ja⟧ Use arrows to move. Press Enter to edit, Tab to save or Escape to cancel; a dot marks an edit.",
+      "status": "⟦ja⟧ Status",
+      "page": "⟦ja⟧ Page",
+      "actions": "⟦ja⟧ Row actions",
+      "edited": "⟦ja⟧ Edited",
+      "emptyCell": "⟦ja⟧ Empty",
+      "cellLabel": "⟦ja⟧ {column}, row {row}",
+      "editLabel": "⟦ja⟧ Edit {column}, row {row}",
+      "deleteRow": "⟦ja⟧ Delete row {row}",
+      "insertRow": "⟦ja⟧ Insert row below {row}",
+      "mergeRow": "⟦ja⟧ Merge row {row} into previous row",
+      "undo": "⟦ja⟧ Undo",
+      "redo": "⟦ja⟧ Redo",
+      "emptyRows": "⟦ja⟧ No rows remain. Undo or add a row.",
+      "addRow": "⟦ja⟧ Add a row",
+      "invalidAmount": "⟦ja⟧ That amount is not valid. Use the statement’s number format or leave it empty.",
+      "invalidDate": "⟦ja⟧ That date is not valid. Use YYYY-MM-DD or leave it empty.",
+      "fixColumns": "⟦ja⟧ Fix columns",
+      "columnsHelp": "⟦ja⟧ Move the lines and choose each column’s role. Applying this layout reads all pages again and replaces your edits.",
+      "applyColumns": "⟦ja⟧ Apply columns",
+      "closeColumns": "⟦ja⟧ Close editor",
+      "addColumn": "⟦ja⟧ Split column",
+      "removeColumn": "⟦ja⟧ Remove column",
+      "columnRole": "⟦ja⟧ Role for column {column}",
+      "boundary": "⟦ja⟧ Boundary {column}",
+      "ignore": "⟦ja⟧ Ignore",
+      "amount": "⟦ja⟧ Amount",
+      "pageLabel": "⟦ja⟧ Statement page",
+      "pageOption": "⟦ja⟧ Page {page}",
+      "geometry": "⟦ja⟧ Statement text and column boundaries",
+      "exportAll": "⟦ja⟧ Export all pages",
+      "aggregateFailed": "⟦ja⟧ Printed totals differ. Check the rows.",
+      "closingFailed": "⟦ja⟧ The closing balance differs. Check the rows.",
+      "exportDate": "⟦ja⟧ Date",
+      "exportAccount": "⟦ja⟧ Account",
+      "exportSecondaryDate": "⟦ja⟧ Posting / value date",
+      "exportReference": "⟦ja⟧ Reference",
+      "secondaryDate": "⟦ja⟧ Posting / value date",
+      "reference": "⟦ja⟧ Reference",
+      "exportDescription": "⟦ja⟧ Description",
+      "exportDebit": "⟦ja⟧ Debit",
+      "exportCredit": "⟦ja⟧ Credit",
+      "exportBalance": "⟦ja⟧ Balance",
+      "exportPage": "⟦ja⟧ Source page",
+      "exportCheck": "⟦ja⟧ Check",
+      "exportSheet": "⟦ja⟧ Transactions",
+      "menuLine": "⟦ja⟧ Check rows, then download Excel.",
+      "bubbleIdle": "⟦ja⟧ Drop your statement.",
+      "dropHint": "⟦ja⟧ PDF · Selectable text",
+      "example.before": "⟦ja⟧ 01/02  Cedar market 1      98.02   1,729.33\n01/03  Salary deposit 2   311.53   2,040.86\n01/04  Metro pass 3        88.73   1,952.13",
+      "example.after": "⟦ja⟧ Date|Description|Debit|Credit|Balance\n2026-01-02|Cedar market 1|98.02||1,729.33\n2026-01-03|Salary deposit 2||311.53|2,040.86\n2026-01-04|Metro pass 3|88.73||1,952.13",
+      "example.note": "⟦ja⟧ Balances add up",
+      "help": "⟦ja⟧ Open statement help",
+      "openGroup": "⟦ja⟧ Open statement",
+      "unsupportedNext": "⟦ja⟧ Choose a PDF with selectable text.",
+      "helpSymbol": "⟦ja⟧ ?",
+      "controls": "⟦ja⟧ File controls",
+      "exportControls": "⟦ja⟧ Export options",
+      "reviewControls": "⟦ja⟧ Review controls",
+      "done": "⟦ja⟧ Done in {time}",
+      "exportCsv": "⟦ja⟧ Download CSV"
+    },
+    "sampleLabels": {
+      "statement": "⟦ja⟧ Try a sample"
+    },
+    "limitLabels": {
+      "exportPages": "⟦ja⟧ Free export covers the first statement page."
+    },
+    "featureLabels": {
+      "export-all-pages": "⟦ja⟧ Export all pages",
+      "redact": "⟦ja⟧ Mask private details"
+    },
+    "errorMessages": {
+      "file-too-large": "⟦ja⟧ This file exceeds the size limit. Choose a smaller file.",
+      "too-many-files": "⟦ja⟧ More than one file was chosen. Choose one PDF.",
+      "export-failed": "⟦ja⟧ Couldn't save the download. Try downloading again.",
+      "no-text-layer": "⟦ja⟧ No selectable text was found. Choose a PDF with a text layer.",
+      "no-table-found": "⟦ja⟧ No table was found. Use Fix columns to mark one.",
+      "invalid-columns": "⟦ja⟧ The columns overlap or need roles. Choose a date column and amount columns with separate boundaries.",
+      "invalid-table": "⟦ja⟧ The transaction table could not be read. Read the PDF again.",
+      "invalid-format": "⟦ja⟧ That format is not available. Choose Excel or CSV.",
+      "feature-required": "⟦ja⟧ Paid options aren’t open yet. Choose a free option.",
+      "password-required": "⟦ja⟧ This PDF needs a password. Type it to read your statement.",
+      "wrong-password": "⟦ja⟧ That password did not open the PDF. Try again.",
+      "invalid-pdf": "⟦ja⟧ This PDF could not be read. Choose a valid PDF.",
+      "cancelled": "⟦ja⟧ Reading cancelled. You can try again.",
+      "internal-error": "⟦ja⟧ The file could not be processed. Try again or choose another PDF.",
+      "unknown-operation": "⟦ja⟧ That action is not available. Start over.",
+      "file-unavailable": "⟦ja⟧ The local file could not be read. Choose it again.",
+      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
+      "asset-unavailable": "⟦ja⟧ Couldn't load the Excel module. Reconnect and read the statement again."
+    }
+  },
+  "presets": {}
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "bank-statement-pdf-to-excel",
+    "title": "⟦ja⟧ Bank statement PDF to Excel",
+    "description": "⟦ja⟧ Convert a bank statement PDF to Excel or CSV on your own device, then confirm the rows against the balances printed on the statement.",
+    "answer": "⟦ja⟧ Drop the statement PDF into the box below. The transactions are read on your device into a table with dates, descriptions, money out, money in and balance. Each row is checked against the running balance printed on the statement, so a misread amount is flagged before you export to Excel or CSV.",
+    "tool": "bank-pdf-to-excel",
+    "steps": [
+      "⟦ja⟧ Drop a statement PDF that has selectable text.",
+      "⟦ja⟧ Look at the status line: it says whether the balances add up.",
+      "⟦ja⟧ Open any flagged row and correct it against your PDF.",
+      "⟦ja⟧ Download Excel or CSV."
+    ],
+    "sections": [
+      {
+        "heading": "⟦ja⟧ How you know the result is right",
+        "body": "⟦ja⟧ A statement prints a balance after each transaction, or totals for the period. The tool recomputes those from the rows it read and compares them with what is printed. When they agree, a wrong amount or a missing row would have broken the chain. When they do not, the rows that fail are marked."
+      },
+      {
+        "heading": "⟦ja⟧ What the check cannot tell you",
+        "body": "⟦ja⟧ Matching balances confirm the amounts and their direction. They do not confirm that a date or a description was read correctly, so glance over those columns before you rely on the file."
+      },
+      {
+        "heading": "⟦ja⟧ When a statement will not convert",
+        "body": "⟦ja⟧ A scanned statement is a picture of a page with no text inside it, and scanned PDFs are not supported. If you cannot select the text in your PDF viewer, download the statement again from your bank as a PDF rather than printing and scanning it."
+      }
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Is my statement uploaded anywhere?",
+        "a": "⟦ja⟧ No. The PDF is read in your browser and nothing is sent to a server."
+      },
+      {
+        "q": "⟦ja⟧ Which number and date formats are read?",
+        "a": "⟦ja⟧ Dot or comma decimals, the usual thousands separators, signed amounts, and dates written with numbers or with English, Dutch or French month names."
+      },
+      {
+        "q": "⟦ja⟧ What if my statement has several accounts?",
+        "a": "⟦ja⟧ The rows of each account table are read in order. Check the balance column to see where one account ends and the next begins."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "csv-to-xlsx"
+    ]
+  },
+  {
+    "slug": "merge-pdf-without-uploading",
+    "title": "⟦ja⟧ Merge PDF files without uploading them",
+    "description": "⟦ja⟧ Combine PDFs and pictures into one PDF in your browser. The files stay on your device; you can check that by turning your connection off.",
+    "answer": "⟦ja⟧ Drop your PDFs into the box below, put them in the order you want, and download one combined PDF. The work is done by your browser on your own device, so the files are never sent to a server. JPG and PNG pictures can go in the same pile and become pages.",
+    "tool": "merge-pdf",
+    "steps": [
+      "⟦ja⟧ Drop the PDFs, and any JPG or PNG pictures, into the box.",
+      "⟦ja⟧ Use Move before and Move after to set the order.",
+      "⟦ja⟧ Run the merge, then download the combined PDF."
+    ],
+    "sections": [
+      {
+        "heading": "⟦ja⟧ Why uploading matters",
+        "body": "⟦ja⟧ Most online PDF tools send your file to their server, process it there, and send the result back. For a contract, a payslip or an identity document, that means a copy has left your hands. Here the page loads once and the merging happens inside your browser."
+      },
+      {
+        "heading": "⟦ja⟧ How to check it yourself",
+        "body": "⟦ja⟧ Load this page, then turn off your Wi-Fi or unplug the network cable. Drop your files and merge them. It still works, because nothing needs to be sent anywhere."
+      }
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ How many files can I merge at once?",
+        "a": "⟦ja⟧ The box says how many it takes at a time. Very large files are limited by the memory of your device, not by an account or a daily quota."
+      },
+      {
+        "q": "⟦ja⟧ Can I merge a password-protected PDF?",
+        "a": "⟦ja⟧ Unlock it first with Unlock PDF, using the password you already have. Then merge the unlocked file."
+      },
+      {
+        "q": "⟦ja⟧ Does merging reduce quality?",
+        "a": "⟦ja⟧ No. Pages are copied as they are; text stays text and pictures keep their resolution."
+      }
+    ],
+    "related": [
+      "split-pdf",
+      "compress-pdf",
+      "unlock-pdf"
+    ]
+  },
+  {
+    "slug": "merge-csv-files-different-columns",
+    "title": "⟦ja⟧ Merge CSV files by column heading",
+    "description": "⟦ja⟧ Combine several CSV tables into one, matching columns by their headings so that reordered or missing columns line up correctly.",
+    "answer": "⟦ja⟧ Drop the files into the box below and choose to combine them. Columns are matched by heading, not by position, so a file with the same columns in another order lines up correctly. A column that one file lacks is left blank for its rows, and the result is one table.",
+    "tool": "merge-csv",
+    "steps": [
+      "⟦ja⟧ Drop two or more CSV files.",
+      "⟦ja⟧ Check the preview: each heading appears once.",
+      "⟦ja⟧ Combine, then download the single table."
+    ],
+    "sections": [
+      {
+        "heading": "⟦ja⟧ Why pasting files together goes wrong",
+        "body": "⟦ja⟧ Copying one file under another assumes both have the same columns in the same order. When an export changes, amounts slide under the wrong heading and nothing warns you. Matching by heading avoids that."
+      },
+      {
+        "heading": "⟦ja⟧ What happens to columns that differ",
+        "body": "⟦ja⟧ A heading found in only some files becomes a column in the result, blank where a file did not have it. If one file repeats the same heading twice, the tool stops and tells you, because it cannot know which of the two you mean."
+      }
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Do the files need the same delimiter?",
+        "a": "⟦ja⟧ No. Commas, semicolons and tabs are detected for each file."
+      },
+      {
+        "q": "⟦ja⟧ Are numbers or dates changed?",
+        "a": "⟦ja⟧ No. Values are kept as written; a cell that looks like a formula is marked so a spreadsheet will not run it."
+      },
+      {
+        "q": "⟦ja⟧ Are my files uploaded?",
+        "a": "⟦ja⟧ No. They are read and combined in your browser."
+      }
+    ],
+    "related": [
+      "remove-duplicate-rows",
+      "compare-csv",
+      "csv-to-xlsx"
+    ]
+  }
+]

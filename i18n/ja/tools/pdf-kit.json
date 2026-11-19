@@ -1,0 +1,1024 @@
+{
+  "content": {
+    "title": "⟦ja⟧ PDF kit",
+    "h1": "⟦ja⟧ Make room for your PDF.",
+    "tagline": "⟦ja⟧ Merge, split, arrange. Keep the pages you need.",
+    "description": "⟦ja⟧ Merge and split PDFs, arrange pages, make page images or extract text. Bring images together into a PDF, with files kept on your device.",
+    "answer": "⟦ja⟧ The PDF kit merges, splits and arranges PDFs on the device without uploading files. Structural edits keep page contents, sizes and rotations. It also renders page images, makes PDFs from images and extracts existing text. Use Unlock with your password for locked files; scanned text and OCR are not supported. Files are limited to 200 MB and 2000 pages total.",
+    "featureList": [
+      "⟦ja⟧ All actions free",
+      "⟦ja⟧ No file uploads",
+      "⟦ja⟧ Structural edits keep selectable text"
+    ],
+    "steps": [
+      "⟦ja⟧ Choose an action for your PDFs or images.",
+      "⟦ja⟧ Arrange pages or choose the output.",
+      "⟦ja⟧ Save a copy. Keep your originals."
+    ],
+    "faq": [
+      {
+        "q": "⟦ja⟧ Will my text stay selectable?",
+        "a": "⟦ja⟧ Merge, split and page edits copy PDF pages without rendering them. PDF to images creates pictures instead."
+      },
+      {
+        "q": "⟦ja⟧ Can I open a locked PDF?",
+        "a": "⟦ja⟧ Choose Unlock first and supply your password. This tool does not guess passwords."
+      },
+      {
+        "q": "⟦ja⟧ What are the limits?",
+        "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+      },
+      {
+        "q": "⟦ja⟧ What text can I get?",
+        "a": "⟦ja⟧ Scanned text and OCR are not supported. Get the text reads an existing text layer."
+      },
+      {
+        "q": "⟦ja⟧ Can I work offline?",
+        "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+      }
+    ],
+    "paramLabels": {
+      "protect": "⟦ja⟧ Protect PDF",
+      "unlock": "⟦ja⟧ Unlock PDF",
+      "numbers": "⟦ja⟧ Add page numbers",
+      "watermark": "⟦ja⟧ Watermark PDF",
+      "sign": "⟦ja⟧ Sign PDF",
+      "clean": "⟦ja⟧ Clean PDF details",
+      "compress": "⟦ja⟧ Compress PDF",
+      "password": "⟦ja⟧ Open password",
+      "position": "⟦ja⟧ Position",
+      "top-left": "⟦ja⟧ Top left",
+      "top-centre": "⟦ja⟧ Top centre",
+      "top-right": "⟦ja⟧ Top right",
+      "bottom-left": "⟦ja⟧ Bottom left",
+      "bottom-centre": "⟦ja⟧ Bottom centre",
+      "bottom-right": "⟦ja⟧ Bottom right",
+      "startNumber": "⟦ja⟧ Start number",
+      "firstPage": "⟦ja⟧ First page to number",
+      "numberFormat": "⟦ja⟧ Number format",
+      "number": "⟦ja⟧ 1",
+      "fraction": "⟦ja⟧ 1 / 7",
+      "page-label": "⟦ja⟧ Page 1",
+      "fontSize": "⟦ja⟧ Number size",
+      "watermarkText": "⟦ja⟧ Watermark text",
+      "watermarkStyle": "⟦ja⟧ Watermark layout",
+      "diagonal": "⟦ja⟧ Diagonal",
+      "centred": "⟦ja⟧ Centred",
+      "opacity": "⟦ja⟧ Opacity",
+      "watermarkSize": "⟦ja⟧ Watermark size",
+      "signatureKind": "⟦ja⟧ Signature",
+      "keepDrawing": "⟦ja⟧ Keep drawing for this session",
+      "draw": "⟦ja⟧ Draw",
+      "type": "⟦ja⟧ Type",
+      "upload": "⟦ja⟧ Choose picture",
+      "signatureText": "⟦ja⟧ Your name",
+      "signatureStrokes": "⟦ja⟧ Signature strokes",
+      "signatureUpload": "⟦ja⟧ Signature picture",
+      "signatureUploadType": "⟦ja⟧ Picture type",
+      "signatureData": "⟦ja⟧ Signature image",
+      "signatureX": "⟦ja⟧ Horizontal position",
+      "signatureY": "⟦ja⟧ Vertical position",
+      "signatureWidth": "⟦ja⟧ Signature width",
+      "removeComments": "⟦ja⟧ Remove comments",
+      "compression": "⟦ja⟧ Compression",
+      "light": "⟦ja⟧ Light",
+      "balanced": "⟦ja⟧ Balanced",
+      "strong": "⟦ja⟧ Strong",
+      "mode": "⟦ja⟧ Action",
+      "intent": "⟦ja⟧ Page choice",
+      "ranges": "⟦ja⟧ Page ranges",
+      "splitMode": "⟦ja⟧ Split by",
+      "every": "⟦ja⟧ Pages per file",
+      "format": "⟦ja⟧ Image format",
+      "scale": "⟦ja⟧ Image scale",
+      "pageSize": "⟦ja⟧ Page size",
+      "margin": "⟦ja⟧ Margins in points",
+      "pages": "⟦ja⟧ Page arrangement",
+      "page": "⟦ja⟧ Page number",
+      "merge": "⟦ja⟧ Merge PDFs",
+      "split": "⟦ja⟧ Split PDF",
+      "organise": "⟦ja⟧ Organise pages",
+      "images": "⟦ja⟧ PDF to images",
+      "from-images": "⟦ja⟧ Images to PDF",
+      "text": "⟦ja⟧ Get text",
+      "all": "⟦ja⟧ All pages",
+      "remove": "⟦ja⟧ Remove pages",
+      "extract": "⟦ja⟧ Extract pages",
+      "rotate": "⟦ja⟧ Rotate pages",
+      "image/png": "⟦ja⟧ PNG",
+      "image/jpeg": "⟦ja⟧ JPG",
+      "fit": "⟦ja⟧ Fit to image",
+      "a4": "⟦ja⟧ A4",
+      "letter": "⟦ja⟧ Letter",
+      "textFormat": "⟦ja⟧ Text format",
+      "plain": "⟦ja⟧ Plain text",
+      "md": "⟦ja⟧ Markdown"
+    },
+    "ui": {
+      "action.protect": "⟦ja⟧ Protect PDF",
+      "actionHint.protect": "⟦ja⟧ An open password with AES-256 encryption",
+      "question.protect": "⟦ja⟧ Which password should open this PDF?",
+      "help.protect": "⟦ja⟧ Keep a copy of the password. It is cleared after use.",
+      "buttonPlain.protect": "⟦ja⟧ Protect PDF",
+      "outcomePlain.protect": "⟦ja⟧ You'll get **a password protected PDF** for each file.",
+      "done.protect": "⟦ja⟧ Your PDFs are ready.",
+      "action.unlock": "⟦ja⟧ Unlock PDF",
+      "actionHint.unlock": "⟦ja⟧ Use your password to save an unlocked copy",
+      "question.unlock": "⟦ja⟧ What password opens your PDF?",
+      "help.unlock": "⟦ja⟧ Use the password for your own file. Leave blank for owner restrictions.",
+      "buttonPlain.unlock": "⟦ja⟧ Unlock PDF",
+      "outcomePlain.unlock": "⟦ja⟧ You'll get **an unlocked PDF** for each file.",
+      "done.unlock": "⟦ja⟧ Your PDFs are ready.",
+      "action.numbers": "⟦ja⟧ Add page numbers",
+      "actionHint.numbers": "⟦ja⟧ Six positions, your starting page and number",
+      "question.numbers": "⟦ja⟧ Where should the page numbers go?",
+      "help.numbers": "⟦ja⟧ Choose a position, first page, start number, format and size.",
+      "buttonPlain.numbers": "⟦ja⟧ Number PDF",
+      "outcomePlain.numbers": "⟦ja⟧ You'll get **a numbered PDF** for each file.",
+      "done.numbers": "⟦ja⟧ Your PDFs are ready.",
+      "action.watermark": "⟦ja⟧ Watermark PDF",
+      "actionHint.watermark": "⟦ja⟧ Your text, diagonal or centred",
+      "question.watermark": "⟦ja⟧ What should the watermark say?",
+      "help.watermark": "⟦ja⟧ Choose text, layout, opacity, size and page ranges. Blank ranges means all pages.",
+      "buttonPlain.watermark": "⟦ja⟧ Watermark PDF",
+      "outcomePlain.watermark": "⟦ja⟧ You'll get **a watermarked PDF** for each file.",
+      "done.watermark": "⟦ja⟧ Your PDFs are ready.",
+      "action.sign": "⟦ja⟧ Sign PDF",
+      "actionHint.sign": "⟦ja⟧ A signature picture, not a digital certificate",
+      "question.sign": "⟦ja⟧ Where should your signature go?",
+      "help.sign": "⟦ja⟧ Draw, type or choose a PNG or JPG. Drag the signature on the preview, then choose its size and pages.",
+      "buttonPlain.sign": "⟦ja⟧ Sign PDF",
+      "outcomePlain.sign": "⟦ja⟧ You'll get **a PDF with a signature picture** for each file.",
+      "done.sign": "⟦ja⟧ Your PDFs are ready.",
+      "action.clean": "⟦ja⟧ Clean PDF details",
+      "actionHint.clean": "⟦ja⟧ Details, scripts, attachments and thumbnails",
+      "question.clean": "⟦ja⟧ Remove comments as well?",
+      "help.clean": "⟦ja⟧ Details, XMP, scripts, attachments and thumbnails are removed. Page text and images stay.",
+      "buttonPlain.clean": "⟦ja⟧ Clean PDF",
+      "outcomePlain.clean": "⟦ja⟧ You'll get **a PDF with details removed** for each file.",
+      "done.clean": "⟦ja⟧ Your PDFs are ready.",
+      "action.compress": "⟦ja⟧ Compress PDF",
+      "actionHint.compress": "⟦ja⟧ Smaller JPEGs while text and vectors stay",
+      "question.compress": "⟦ja⟧ How much picture detail should stay?",
+      "help.compress": "⟦ja⟧ Light keeps more picture detail. Balanced and Strong use fewer pixels and lower JPEG quality.",
+      "buttonPlain.compress": "⟦ja⟧ Compress PDF",
+      "outcomePlain.compress": "⟦ja⟧ You'll get **a smaller PDF**, or the original if nothing shrinks.",
+      "done.compress": "⟦ja⟧ Your PDFs are ready.",
+      "unlockFirst": "⟦ja⟧ Unlock first",
+      "unlockContinue": "⟦ja⟧ Continue editing",
+      "unlockedHelp": "⟦ja⟧ Download the unlocked copy or continue with your previous action.",
+      "signatureCanvas": "⟦ja⟧ Draw your signature",
+      "clearSignature": "⟦ja⟧ Clear signature",
+      "keepSignature": "⟦ja⟧ Keep drawing for this session",
+      "signatureNotice": "⟦ja⟧ This adds a picture of a signature, not a certificate based digital signature.",
+      "signaturePicture": "⟦ja⟧ Signature picture",
+      "signatureMove": "⟦ja⟧ Signature position",
+      "signatureMoveHelp": "⟦ja⟧ Drag to place it. Arrow keys move it; Shift moves further.",
+      "signatureUploadHelp": "⟦ja⟧ PNG or JPG. White backgrounds become transparent.",
+      "previewLive": "⟦ja⟧ First affected page",
+      "previewPending": "⟦ja⟧ Updating preview…",
+      "previewRetry": "⟦ja⟧ Refresh preview",
+      "batchTextOutcome": "⟦ja⟧ You'll get **separate text files**, plus a ZIP.",
+      "batchNotice": "⟦ja⟧ Each PDF gets the same settings. Page ranges must fit each file.",
+      "batchOutcome": "⟦ja⟧ You'll get **{n} separate PDFs**, plus a ZIP.",
+      "batchReady": "⟦ja⟧ {n} PDFs ready",
+      "batchReadyOne": "⟦ja⟧ {n} PDF ready",
+      "batchZip": "⟦ja⟧ Download ZIP",
+      "batchDownload": "⟦ja⟧ Download {name}",
+      "batchFailed": "⟦ja⟧ {name}: {error}",
+      "sizeBeforeAfter": "⟦ja⟧ {name}: {before} → {after}",
+      "smallerBy": "⟦ja⟧ {percent}% smaller",
+      "compressionHelp.light": "⟦ja⟧ Keeps the most picture detail. Smallest saving.",
+      "compressionHelp.balanced": "⟦ja⟧ Good for sharing and email.",
+      "compressionHelp.strong": "⟦ja⟧ Smallest file. Pictures lose visible detail.",
+      "nothingSmaller": "⟦ja⟧ Nothing got smaller. The original is ready.",
+      "smallerReady": "⟦ja⟧ The smaller copy is ready.",
+      "bytes": "⟦ja⟧ {n} bytes",
+      "bytesOne": "⟦ja⟧ {n} byte",
+      "removalList": "⟦ja⟧ Found and removed",
+      "noDetails": "⟦ja⟧ No matching details were found.",
+      "infoFields": "⟦ja⟧ Info fields",
+      "xmp": "⟦ja⟧ XMP streams",
+      "javascript": "⟦ja⟧ JavaScript actions",
+      "attachments": "⟦ja⟧ Embedded attachments",
+      "thumbnails": "⟦ja⟧ Page thumbnails",
+      "comments": "⟦ja⟧ Page annotations",
+      "cleanNotice": "⟦ja⟧ Page text and images remain. This is not redaction.",
+      "numberPreviewHelp": "⟦ja⟧ Preview uses the first numbered page of the first PDF.",
+      "rangesAll": "⟦ja⟧ All pages",
+      "signatureDefaultPages": "⟦ja⟧ Blank ranges signs all pages.",
+      "privacyLine": "⟦ja⟧ No upload. No account.",
+      "fileCount": "⟦ja⟧ {n} files",
+      "fileCountOne": "⟦ja⟧ {n} file",
+      "reorderHint": "⟦ja⟧ Drag to reorder",
+      "addFiles": "⟦ja⟧ Add files",
+      "sortByName": "⟦ja⟧ Sort by name",
+      "removeFile": "⟦ja⟧ Remove {name}",
+      "removeSymbol": "⟦ja⟧ ×",
+      "optionHelp.pageSize.fit": "⟦ja⟧ Each picture becomes a page of its own size.",
+      "optionHelp.pageSize.a4": "⟦ja⟧ Pictures are centred on A4 pages.",
+      "optionHelp.pageSize.letter": "⟦ja⟧ Pictures are centred on US Letter pages.",
+      "optionHelp.compression.light": "⟦ja⟧ Keeps the most picture detail. Smallest saving.",
+      "optionHelp.compression.balanced": "⟦ja⟧ Good for sharing and email.",
+      "optionHelp.compression.strong": "⟦ja⟧ Smallest file. Pictures lose visible detail.",
+      "optionHelp.format.image/png": "⟦ja⟧ Sharp text and flat colour. Larger files.",
+      "optionHelp.format.image/jpeg": "⟦ja⟧ Smaller files. Suits photos.",
+      "optionLabel.splitMode.ranges": "⟦ja⟧ Typed ranges",
+      "optionLabel.splitMode.every": "⟦ja⟧ Every few pages",
+      "optionHelp.splitMode.ranges": "⟦ja⟧ One PDF for each range you type.",
+      "optionHelp.splitMode.every": "⟦ja⟧ A new PDF every few pages.",
+      "optionHelp.textFormat.plain": "⟦ja⟧ Text only, in reading order.",
+      "optionHelp.textFormat.md": "⟦ja⟧ Headings, lists and tables as Markdown.",
+      "optionHelp.watermarkStyle.diagonal": "⟦ja⟧ Across the page, corner to corner.",
+      "optionHelp.watermarkStyle.centred": "⟦ja⟧ Level, in the middle of the page.",
+      "question.split-every": "⟦ja⟧ How many pages belong in each file?",
+      "help.split-every": "⟦ja⟧ Choose pages per file. The last file may have fewer.",
+      "done.split-every": "⟦ja⟧ Your files are ready.",
+      "fileBadgeOther": "⟦ja⟧ FILE",
+      "question.merge": "⟦ja⟧ What order should they go in?",
+      "help.merge": "⟦ja⟧ Move files into order. Choose page size and margins for pictures.",
+      "buttonPlain.merge": "⟦ja⟧ Merge PDFs",
+      "outcomePlain.merge": "⟦ja⟧ You'll get **one PDF**.",
+      "done.merge": "⟦ja⟧ Your PDF is ready.",
+      "question.split": "⟦ja⟧ Which pages go in each new file?",
+      "help.split": "⟦ja⟧ Type ranges separated by commas. Each range becomes one PDF.",
+      "buttonPlain.split": "⟦ja⟧ Split PDF",
+      "outcomePlain.split": "⟦ja⟧ You'll get **PDF files** for your page ranges.",
+      "done.split": "⟦ja⟧ Your files are ready.",
+      "question.organise": "⟦ja⟧ Arrange the pages the way you want them.",
+      "help.organise": "⟦ja⟧ Move, rotate, duplicate or remove pages before saving.",
+      "buttonPlain.organise": "⟦ja⟧ Save PDF",
+      "outcomePlain.organise": "⟦ja⟧ You'll get **one PDF** with your chosen pages.",
+      "done.organise": "⟦ja⟧ Your PDF is ready.",
+      "question.remove": "⟦ja⟧ Which pages should go?",
+      "help.remove": "⟦ja⟧ Remove the pages you do not need, then save a copy.",
+      "buttonPlain.remove": "⟦ja⟧ Save PDF",
+      "outcomePlain.remove": "⟦ja⟧ You'll get **one PDF** with the pages you keep.",
+      "done.remove": "⟦ja⟧ Your PDF is ready.",
+      "question.extract": "⟦ja⟧ Which pages do you want to keep?",
+      "help.extract": "⟦ja⟧ Type page ranges separated by commas. They become one PDF.",
+      "buttonPlain.extract": "⟦ja⟧ Extract pages",
+      "outcomePlain.extract": "⟦ja⟧ You'll get **one PDF** with your chosen pages.",
+      "done.extract": "⟦ja⟧ Your PDF is ready.",
+      "question.images": "⟦ja⟧ Which image type do you want?",
+      "help.images": "⟦ja⟧ Choose PNG or JPG. Each page becomes an image.",
+      "buttonPlain.images": "⟦ja⟧ Make images",
+      "outcomePlain.images": "⟦ja⟧ You'll get **page images** in one ZIP.",
+      "done.images": "⟦ja⟧ Your files are ready.",
+      "question.from-images": "⟦ja⟧ What order should the pictures go in?",
+      "help.from-images": "⟦ja⟧ Move pictures into order, then choose page size and margins.",
+      "buttonPlain.from-images": "⟦ja⟧ Make PDF",
+      "outcomePlain.from-images": "⟦ja⟧ You'll get **one PDF**.",
+      "done.from-images": "⟦ja⟧ Your PDF is ready.",
+      "question.text": "⟦ja⟧ Want the words from this PDF?",
+      "help.text": "⟦ja⟧ The text is being prepared. Download it when ready.",
+      "buttonPlain.text": "⟦ja⟧ Get text",
+      "outcomePlain.text": "⟦ja⟧ You'll get **one text file**.",
+      "done.text": "⟦ja⟧ Your text is ready.",
+      "button.merge": "⟦ja⟧ Merge {n} files",
+      "button.mergeOne": "⟦ja⟧ Merge {n} file",
+      "button.split": "⟦ja⟧ Split into {n} files",
+      "button.splitOne": "⟦ja⟧ Split into {n} file",
+      "button.organise": "⟦ja⟧ Save {n} pages",
+      "button.organiseOne": "⟦ja⟧ Save {n} page",
+      "button.remove": "⟦ja⟧ Save {n} pages",
+      "button.removeOne": "⟦ja⟧ Save {n} page",
+      "button.extract": "⟦ja⟧ Extract {n} pages",
+      "button.extractOne": "⟦ja⟧ Extract {n} page",
+      "button.images": "⟦ja⟧ Make {n} images",
+      "button.imagesOne": "⟦ja⟧ Make {n} image",
+      "outcome.pages": "⟦ja⟧ You'll get **one PDF** with {n} pages.",
+      "outcome.pagesOne": "⟦ja⟧ You'll get **one PDF** with {n} page.",
+      "outcome.split": "⟦ja⟧ You'll get **{n} PDFs** in one ZIP: {ranges}.",
+      "outcome.splitOne": "⟦ja⟧ You'll get **{n} PDF**: {ranges}.",
+      "rangeSingle": "⟦ja⟧ page {n}",
+      "rangeMany": "⟦ja⟧ pages {first}–{last}",
+      "rangeJoin": "⟦ja⟧ , ",
+      "rangeLast": "⟦ja⟧  and ",
+      "outcome.images": "⟦ja⟧ You'll get **{n} images** in one ZIP.",
+      "outcome.imagesOne": "⟦ja⟧ You'll get **{n} image** in one ZIP.",
+      "menuBadge": "⟦ja⟧ PDF",
+      "actionHint.merge": "⟦ja⟧ PDFs and pictures in one PDF, in your order",
+      "action.merge": "⟦ja⟧ Merge PDFs",
+      "actionHint.split": "⟦ja⟧ By page ranges or every few pages",
+      "action.split": "⟦ja⟧ Split PDF",
+      "actionHint.organise": "⟦ja⟧ Reorder, rotate, duplicate or remove",
+      "action.organise": "⟦ja⟧ Organise pages",
+      "actionHint.images": "⟦ja⟧ A PNG or JPG for each page",
+      "action.images": "⟦ja⟧ Export images",
+      "actionHint.from-images": "⟦ja⟧ One page per picture",
+      "action.from-images": "⟦ja⟧ Make PDF",
+      "actionHint.text": "⟦ja⟧ One result per file, plus a ZIP",
+      "action.text": "⟦ja⟧ Get the text",
+      "actionHint.remove": "⟦ja⟧ Drop the pages you don't need",
+      "action.remove": "⟦ja⟧ Remove pages",
+      "actionHint.extract": "⟦ja⟧ Keep only the pages you pick",
+      "action.extract": "⟦ja⟧ Extract pages",
+      "bubbleIdle": "⟦ja⟧ Drop your files.",
+      "dropHint": "⟦ja⟧ PDFs, JPGs or PNGs",
+      "dropHint.application/pdf": "⟦ja⟧ PDF files",
+      "menuLine": "⟦ja⟧ Merge, split, arrange PDF pages.",
+      "openGroup": "⟦ja⟧ Open PDFs",
+      "unsupportedNext": "⟦ja⟧ Choose PDFs or images.",
+      "accountRequirement": "⟦ja⟧ No account needed.",
+      "browserStorage": "⟦ja⟧ Temporary files stay in browser storage or page memory. Start over clears this workspace.",
+      "workspace": "⟦ja⟧ Your PDF",
+      "ready": "⟦ja⟧ {n} files in the box",
+      "readyOne": "⟦ja⟧ {n} file in the box",
+      "extractRun": "⟦ja⟧ Extract",
+      "removeHelp": "⟦ja⟧ Remove pages, then save a copy.",
+      "extractHelp": "⟦ja⟧ Choose the page ranges to keep.",
+      "pageCount": "⟦ja⟧ {n} pages",
+      "pageCountOne": "⟦ja⟧ {n} page",
+      "organised": "⟦ja⟧ {n} pages, {removed} removed",
+      "organisedOne": "⟦ja⟧ {n} page, {removed} removed",
+      "merged": "⟦ja⟧ {n} files merged",
+      "mergedOne": "⟦ja⟧ {n} file merged",
+      "split": "⟦ja⟧ {n} PDFs ready",
+      "splitOne": "⟦ja⟧ {n} PDF ready",
+      "imagesDone": "⟦ja⟧ {n} images ready",
+      "imagesDoneOne": "⟦ja⟧ {n} image ready",
+      "pdfDone": "⟦ja⟧ {n} pages saved",
+      "pdfDoneOne": "⟦ja⟧ {n} page saved",
+      "textDone": "⟦ja⟧ Text is ready",
+      "working": "⟦ja⟧ Zapping…",
+      "progress": "⟦ja⟧ Page {done} of {total}",
+      "merge": "⟦ja⟧ Merge",
+      "splitRun": "⟦ja⟧ Split",
+      "save": "⟦ja⟧ Save PDF",
+      "imagesRun": "⟦ja⟧ Make images",
+      "fromImagesRun": "⟦ja⟧ Make PDF",
+      "textRun": "⟦ja⟧ Get text",
+      "download": "⟦ja⟧ Download",
+      "reset": "⟦ja⟧ Start over",
+      "cancel": "⟦ja⟧ Cancel",
+      "loading": "⟦ja⟧ Opening pages…",
+      "preview": "⟦ja⟧ Page {n}",
+      "previewError": "⟦ja⟧ Preview unavailable. Try another page.",
+      "files": "⟦ja⟧ File order",
+      "pagesLabel": "⟦ja⟧ Page order",
+      "moveBefore": "⟦ja⟧ Move before",
+      "moveAfter": "⟦ja⟧ Move after",
+      "rotate": "⟦ja⟧ Rotate page",
+      "delete": "⟦ja⟧ Remove page",
+      "duplicate": "⟦ja⟧ Duplicate page",
+      "select": "⟦ja⟧ Select page {n}",
+      "help": "⟦ja⟧ Open PDF help",
+      "helpSymbol": "⟦ja⟧ ?",
+      "helpText": "⟦ja⟧ Reorder by dragging, or use Move before and Move after.",
+      "rangeHint": "⟦ja⟧ Use ranges such as 1-3, 7, 10-.",
+      "downloadFailed": "⟦ja⟧ Couldn’t save the download. Try again.",
+      "done": "⟦ja⟧ Done in {time}",
+      "application/pdf": "⟦ja⟧ PDF",
+      "application/zip": "⟦ja⟧ ZIP",
+      "image/jpeg": "⟦ja⟧ JPG",
+      "image/png": "⟦ja⟧ PNG",
+      "image/webp": "⟦ja⟧ WebP",
+      "image/avif": "⟦ja⟧ AVIF",
+      "image/gif": "⟦ja⟧ GIF",
+      "text/plain": "⟦ja⟧ Text",
+      "pageMarker": "⟦ja⟧ --- Page {n} ---",
+      "rangeExample": "⟦ja⟧ 1-3, 7, 10-",
+      "rangesHelp": "⟦ja⟧ Page ranges",
+      "clearResult": "⟦ja⟧ Change choices",
+      "selected": "⟦ja⟧ Page {n}, rotation {rotation}°",
+      "text/markdown": "⟦ja⟧ Markdown",
+      "action.markdown": "⟦ja⟧ PDF to Markdown",
+      "actionHint.markdown": "⟦ja⟧ Headings, lists and tables, plus a ZIP",
+      "question.markdown": "⟦ja⟧ Want this PDF as Markdown?",
+      "help.markdown": "⟦ja⟧ Headings, lists and tables are worked out from the layout. Download it when ready.",
+      "buttonPlain.markdown": "⟦ja⟧ Make Markdown",
+      "outcomePlain.markdown": "⟦ja⟧ You'll get **one Markdown file**.",
+      "done.markdown": "⟦ja⟧ Your Markdown is ready."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "totalPages": "⟦ja⟧ At most 2000 pages per job.",
+      "maxRenderedPixels": "⟦ja⟧ At most 40 million pixels per rendered page.",
+      "signatureBytes": "⟦ja⟧ Signature pictures can be up to 10 MB.",
+      "lightPixelsPerInch": "⟦ja⟧ Light targets 200 pixels per inch.",
+      "balancedPixelsPerInch": "⟦ja⟧ Balanced targets 144 pixels per inch.",
+      "strongPixelsPerInch": "⟦ja⟧ Strong targets 96 pixels per inch.",
+      "lightQuality": "⟦ja⟧ Light uses JPEG quality 0.85.",
+      "balancedQuality": "⟦ja⟧ Balanced uses JPEG quality 0.72.",
+      "strongQuality": "⟦ja⟧ Strong uses JPEG quality 0.55."
+    },
+    "errorMessages": {
+      "wrong-password": "⟦ja⟧ That password didn’t open this PDF. Check it and try again.",
+      "password-required": "⟦ja⟧ Choose an open password within 127 UTF-8 bytes. Try another password.",
+      "signature-required": "⟦ja⟧ Add a signature first. Draw, type or choose a picture.",
+      "font-unavailable": "⟦ja⟧ The PDF font is unavailable. Reload this tool.",
+      "unsupported-text": "⟦ja⟧ Some characters are not in this font. Use supported letters.",
+      "locked-pdf": "⟦ja⟧ This PDF is locked. Unlock it first.",
+      "invalid-pdf": "⟦ja⟧ Couldn’t read this PDF. Choose another file.",
+      "file-too-large": "⟦ja⟧ This file exceeds 200 MB. Choose a smaller file.",
+      "page-limit": "⟦ja⟧ These files exceed 2000 pages. Choose fewer pages.",
+      "too-many-files": "⟦ja⟧ Too many files were chosen. Choose fewer files.",
+      "invalid-ranges": "⟦ja⟧ Those page ranges don’t fit. Check the page numbers.",
+      "invalid-options": "⟦ja⟧ Those settings don’t fit. Check your choices.",
+      "empty-pages": "⟦ja⟧ No pages remain. Keep at least one page.",
+      "no-text-layer": "⟦ja⟧ This PDF has no text layer. Try OCR elsewhere.",
+      "raster-unavailable": "⟦ja⟧ This browser can’t render PDF pages. Try a newer browser.",
+      "codec-unavailable": "⟦ja⟧ This browser can’t open that image. Try JPG or PNG.",
+      "render-too-large": "⟦ja⟧ This page exceeds the image limit. Choose a smaller scale.",
+      "image-invalid": "⟦ja⟧ Couldn’t open this image. Choose another file.",
+      "cancelled": "⟦ja⟧ Work stopped. Start over when ready.",
+      "file-unavailable": "⟦ja⟧ The local file is unavailable. Choose it again.",
+      "file-not-found": "⟦ja⟧ The local file was removed. Choose it again.",
+      "internal-error": "⟦ja⟧ Couldn’t finish this PDF. Try again.",
+      "unknown-operation": "⟦ja⟧ That action isn’t available. Start over.",
+      "export-failed": "⟦ja⟧ Couldn’t save the download. Try downloading again."
+    }
+  },
+  "presets": {
+    "protect-pdf": {
+      "title": "⟦ja⟧ Protect PDF",
+      "h1": "⟦ja⟧ Protect your PDF.",
+      "tagline": "⟦ja⟧ Add a password to open it.",
+      "description": "⟦ja⟧ Set an open password on your PDFs using AES-256 encryption. Work on one file or a batch, with passwords kept out of links and storage.",
+      "answer": "⟦ja⟧ Protect PDF adds an open password with AES-256 revision 6 encryption on this device. Choose a password before saving each protected copy; it is never put in a link or browser storage. Page text and pictures are preserved. Already encrypted files need Unlock first, and forgotten passwords cannot be recovered here.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to protect.",
+        "⟦ja⟧ Enter the password that should open the copies.",
+        "⟦ja⟧ Protect the files, then download the copies."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Which encryption is used?",
+          "a": "⟦ja⟧ Protected copies use AES-256 revision 6. Older PDF readers may need updating."
+        },
+        {
+          "q": "⟦ja⟧ Where is my password kept?",
+          "a": "⟦ja⟧ It is held in memory while the worker uses it, then cleared from the field. It is never saved in a link or browser storage."
+        },
+        {
+          "q": "⟦ja⟧ Can you recover a forgotten password?",
+          "a": "⟦ja⟧ No. Keep your password somewhere you can find it."
+        },
+        {
+          "q": "⟦ja⟧ Can I protect a PDF/A file?",
+          "a": "⟦ja⟧ Yes, but the protected copy is no longer PDF/A. Encryption is forbidden by PDF/A, so its XMP conformance claim is removed."
+        }
+      ]
+    },
+    "unlock-pdf": {
+      "title": "⟦ja⟧ Unlock PDF",
+      "h1": "⟦ja⟧ Unlock your PDF.",
+      "tagline": "⟦ja⟧ Open it once. Save an unlocked copy.",
+      "description": "⟦ja⟧ Use the password for your own PDF to save an unencrypted copy. PDFs with owner restrictions and no open password can be unlocked with the field blank.",
+      "answer": "⟦ja⟧ Unlock PDF uses the password you provide to decrypt your own PDF and save an unencrypted copy on this device. A wrong password produces an error; this tool does not guess passwords. Files with owner restrictions but no open password can use an empty field. Existing page text, pictures and geometry are preserved.",
+      "steps": [
+        "⟦ja⟧ Choose your locked PDFs.",
+        "⟦ja⟧ Enter the password, or leave blank for owner restrictions.",
+        "⟦ja⟧ Unlock the files, then download unencrypted copies."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Does this guess passwords?",
+          "a": "⟦ja⟧ No. Supply the password that opens your own file."
+        },
+        {
+          "q": "⟦ja⟧ What if my PDF opens without a password?",
+          "a": "⟦ja⟧ Leave the field blank. Owner restrictions are removed from the saved copy."
+        },
+        {
+          "q": "⟦ja⟧ What happens with a wrong password?",
+          "a": "⟦ja⟧ The file stays unchanged and an error asks you to check the password. The field clears after the attempt."
+        }
+      ]
+    },
+    "add-page-numbers-to-pdf": {
+      "title": "⟦ja⟧ Add page numbers",
+      "h1": "⟦ja⟧ Number your PDF pages.",
+      "tagline": "⟦ja⟧ Choose where the count begins.",
+      "description": "⟦ja⟧ Add vector page numbers at six positions. Choose the first page, starting number, format and size, including documents with rotated or mixed size pages.",
+      "answer": "⟦ja⟧ Add page numbers writes selectable vector text on your PDF pages using the bundled Arimo font. Choose among six positions, set the first page and starting number, and select a plain number, count or Page label. Placement follows visible page rotation and size. Original page text and pictures remain intact; preview the first affected page.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to number.",
+        "⟦ja⟧ Choose position, starting page, number, format and size.",
+        "⟦ja⟧ Check the preview, then save numbered copies."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I skip a cover page?",
+          "a": "⟦ja⟧ Set First page to number to the page after the cover. Start number controls the first printed number."
+        },
+        {
+          "q": "⟦ja⟧ Do rotated pages work?",
+          "a": "⟦ja⟧ Numbers follow the visible page orientation and crop area. Mixed page sizes keep their own geometry."
+        },
+        {
+          "q": "⟦ja⟧ What does the fraction show?",
+          "a": "⟦ja⟧ It shows the running number and the final number in that numbered sequence. Pages before the first numbered page are excluded."
+        }
+      ]
+    },
+    "watermark-pdf": {
+      "title": "⟦ja⟧ Watermark PDF",
+      "h1": "⟦ja⟧ Watermark your PDF.",
+      "tagline": "⟦ja⟧ Your words, across the pages you choose.",
+      "description": "⟦ja⟧ Add a text watermark. Latin, Greek and Cyrillic text stays vector; Chinese and other scripts are placed as a picture drawn with your device font. Choose diagonal or centred placement, opacity, size and all pages or selected ranges, with a live page preview.",
+      "answer": "⟦ja⟧ Watermark PDF adds text to selected pages on this device without turning pages into pictures. Latin, Greek and Cyrillic text is vector; Chinese and other scripts are placed as a transparent picture drawn with a device font. Choose diagonal or centred placement, opacity, size and page ranges. A preview shows the first affected page; a watermark is not removal protection.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to watermark.",
+        "⟦ja⟧ Enter text and choose layout, opacity, size and pages.",
+        "⟦ja⟧ Check the preview, then save watermarked copies."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Is the watermark a picture?",
+          "a": "⟦ja⟧ Latin, Greek and Cyrillic text is vector text in the bundled Arimo font. Other scripts, such as Chinese, are placed as a transparent picture."
+        },
+        {
+          "q": "⟦ja⟧ Can the watermark be in Chinese?",
+          "a": "⟦ja⟧ Yes. Chinese, Japanese, Korean and other scripts are drawn with a font on your device. The page content is not turned into pictures."
+        },
+        {
+          "q": "⟦ja⟧ Can I mark only selected pages?",
+          "a": "⟦ja⟧ Enter ranges such as 1-3, 7. Leave ranges blank to mark all pages."
+        },
+        {
+          "q": "⟦ja⟧ Does this stop editing or copying?",
+          "a": "⟦ja⟧ No. A watermark is visible text, not a restriction on the PDF."
+        }
+      ]
+    },
+    "sign-pdf": {
+      "title": "⟦ja⟧ Sign PDF",
+      "h1": "⟦ja⟧ Add your signature.",
+      "tagline": "⟦ja⟧ Draw, type or choose a picture.",
+      "description": "⟦ja⟧ Draw, type or choose a signature picture, then drag it onto a PDF page preview. Resize it and choose pages. This is not a certificate based digital signature.",
+      "answer": "⟦ja⟧ Sign PDF places a transparent PNG picture of your signature on chosen pages. Draw with a mouse, touch or pen, type a name, or choose a PNG or JPG. Drag the picture on the preview and resize it before saving. This adds a picture of a signature, not a certificate based digital signature or identity verification.",
+      "steps": [
+        "⟦ja⟧ Choose PDFs and draw, type or choose a signature picture.",
+        "⟦ja⟧ Drag it on the preview, resize it and choose pages.",
+        "⟦ja⟧ Save copies with the signature picture."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Is this a digital signature?",
+          "a": "⟦ja⟧ This adds a picture of a signature. It is not a certificate based digital signature and does not verify identity."
+        },
+        {
+          "q": "⟦ja⟧ Is my drawing saved?",
+          "a": "⟦ja⟧ Only if you choose to keep it for this session, in page memory. Reloading the page clears it; it is never saved in browser storage."
+        },
+        {
+          "q": "⟦ja⟧ Which signature pictures work?",
+          "a": "⟦ja⟧ Choose PNG or JPG, up to 10 MB and 40 million pixels. White backgrounds become transparent; large pictures are resized before placement."
+        }
+      ]
+    },
+    "remove-pdf-metadata": {
+      "title": "⟦ja⟧ Clean PDF details",
+      "h1": "⟦ja⟧ Clean your PDF details.",
+      "tagline": "⟦ja⟧ Remove hidden details. Keep the pages.",
+      "description": "⟦ja⟧ Remove PDF Info fields, XMP metadata, document scripts, embedded attachments and page thumbnails. Optionally remove comments and see a list of what was removed.",
+      "answer": "⟦ja⟧ Clean PDF details removes the Info dictionary, XMP metadata, document JavaScript, embedded attachments and page thumbnails on this device. A result list names the categories found and removed without showing their values. Optionally remove page annotations with Remove comments. Text and images on the pages remain; this is not redaction or a complete sensitive data audit.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to clean.",
+        "⟦ja⟧ Choose whether to remove comments too.",
+        "⟦ja⟧ Clean the files, review the removal list and download copies."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Which details are removed?",
+          "a": "⟦ja⟧ Info fields, XMP, document scripts, embedded attachments and page thumbnails are removed. The result lists what was found."
+        },
+        {
+          "q": "⟦ja⟧ Does this hide text on the pages?",
+          "a": "⟦ja⟧ No. Page text and pictures remain, including any personal details visible there."
+        },
+        {
+          "q": "⟦ja⟧ What does Remove comments cover?",
+          "a": "⟦ja⟧ It removes all page annotations, including links and form widgets. Leave it off to keep annotations other than embedded file attachments."
+        }
+      ]
+    },
+    "compress-pdf": {
+      "title": "⟦ja⟧ Compress PDF",
+      "h1": "⟦ja⟧ Make your PDF smaller.",
+      "tagline": "⟦ja⟧ Keep text sharp. Trim eligible pictures.",
+      "description": "⟦ja⟧ Compress eligible RGB and grayscale JPEG pictures while keeping text and vectors untouched. Compare actual sizes, with the original offered whenever saving makes no reduction.",
+      "answer": "⟦ja⟧ Compress PDF keeps text and vectors untouched while downscaling eligible embedded RGB and grayscale JPEG images above the chosen pixel density. Light, Balanced and Strong set density and JPEG quality. Only smaller image streams replace originals; the PDF uses object streams. Masked, CMYK, indexed, inline and other image codecs are skipped. Results show actual sizes without promising savings.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to compress.",
+        "⟦ja⟧ Choose Light, Balanced or Strong.",
+        "⟦ja⟧ Compare actual sizes and download the smaller copy or original."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ What do the levels change?",
+          "a": "⟦ja⟧ Light targets 200 pixels per inch at JPEG quality 0.85; Balanced targets 144 at 0.72. Strong targets 96 at 0.55."
+        },
+        {
+          "q": "⟦ja⟧ Which pictures are skipped?",
+          "a": "⟦ja⟧ CMYK, masked, indexed, custom colour profiles and non-JPEG codecs are skipped. Pages with inline images keep all their image streams."
+        },
+        {
+          "q": "⟦ja⟧ What if the result is not smaller?",
+          "a": "⟦ja⟧ The result says nothing got smaller and offers the original. Text and vector content are never rasterised."
+        }
+      ]
+    },
+    "merge-pdf-images": {
+      "title": "⟦ja⟧ Merge PDFs and images",
+      "h1": "⟦ja⟧ Merge PDFs and images.",
+      "tagline": "⟦ja⟧ Put documents and pictures in one PDF.",
+      "description": "⟦ja⟧ Combine PDFs, JPG, PNG, WebP, AVIF and GIF images into one PDF in your chosen order. Set page size and margins for pictures; PDF pages keep their original geometry.",
+      "answer": "⟦ja⟧ Merge PDFs and images combines documents and pictures into one PDF on this device. PDF pages keep their content, sizes and rotations; JPG and PNG pictures are embedded directly. Other supported images use the browser codec. Reorder files and choose picture page size and margins. Locked PDFs and HEIC images are not supported.",
+      "steps": [
+        "⟦ja⟧ Choose PDFs and supported images together.",
+        "⟦ja⟧ Put files in order; choose page size and margins for pictures.",
+        "⟦ja⟧ Merge the files, then download one PDF."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Do picture settings resize PDF pages?",
+          "a": "⟦ja⟧ No. Page size and margins apply to pictures; existing PDF pages keep their geometry."
+        },
+        {
+          "q": "⟦ja⟧ Are JPG and PNG pictures re-encoded?",
+          "a": "⟦ja⟧ JPG and PNG pictures are embedded directly. WebP, AVIF and GIF use the browser codec; animated images contribute one still frame."
+        },
+        {
+          "q": "⟦ja⟧ What order will the pages use?",
+          "a": "⟦ja⟧ Files follow the listed order. All pages from each PDF stay together; each picture adds one page."
+        },
+        {
+          "q": "⟦ja⟧ How many files can I merge?",
+          "a": "⟦ja⟧ Choose 2 to 50 files, up to 200 MB each and 2000 pages total. Available browser memory may limit large jobs sooner."
+        }
+      ]
+    },
+    "merge-pdf": {
+      "title": "⟦ja⟧ Merge PDFs",
+      "h1": "⟦ja⟧ Merge PDFs.",
+      "tagline": "⟦ja⟧ Put your PDFs in order.",
+      "description": "⟦ja⟧ Combine PDFs into one file on your device. Reorder files before merging; page sizes, rotations and selectable text stay with their pages.",
+      "answer": "⟦ja⟧ Merge PDFs joins the pages of your chosen PDFs into one document on this device. Drag files into order or use the movement buttons before merging. Each page keeps its original size, rotation and selectable text. Use Unlock first for locked PDFs before merging them.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to join.",
+        "⟦ja⟧ Put the files in order, then merge.",
+        "⟦ja⟧ Download one PDF with all their pages."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Which order will the pages use?",
+          "a": "⟦ja⟧ Files follow the order shown in the workspace. Pages within each file keep their original order."
+        },
+        {
+          "q": "⟦ja⟧ Will the text stay selectable?",
+          "a": "⟦ja⟧ Merging copies the PDF pages without making pictures. Existing text stays with its page."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "split-pdf": {
+      "title": "⟦ja⟧ Split PDF",
+      "h1": "⟦ja⟧ Split PDF.",
+      "tagline": "⟦ja⟧ Choose the pages. Save the pieces.",
+      "description": "⟦ja⟧ Split a PDF by page ranges or every N pages. Download one PDF or a ZIP of separate pieces, with the original page sizes.",
+      "answer": "⟦ja⟧ Split PDF saves pieces of one PDF on this device. Enter comma separated page ranges to make one file per range, or split after each chosen number of pages. Several pieces arrive in a ZIP. The pages retain their sizes, rotation flags and existing text layers.",
+      "steps": [
+        "⟦ja⟧ Choose one PDF to split.",
+        "⟦ja⟧ Enter page ranges or choose pages per file.",
+        "⟦ja⟧ Download the PDF or ZIP of pieces."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ How do ranges work?",
+          "a": "⟦ja⟧ Each comma separated range becomes a separate PDF. An open range such as 10- continues to the final page."
+        },
+        {
+          "q": "⟦ja⟧ What happens to overlapping ranges?",
+          "a": "⟦ja⟧ Overlapping, reversed and out of range page numbers are rejected. Change the ranges before splitting."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "organize-pdf": {
+      "title": "⟦ja⟧ Organise PDF",
+      "h1": "⟦ja⟧ Organise PDF.",
+      "tagline": "⟦ja⟧ Put every page in place.",
+      "description": "⟦ja⟧ Reorder, rotate, delete or duplicate PDF pages. Lazy page previews help you choose; saving keeps the original vector page contents and text.",
+      "answer": "⟦ja⟧ Organise PDF lets you arrange the pages of one PDF on this device. Use page previews to reorder, rotate, duplicate or remove pages before saving a copy. Only the previews are rendered as pictures. The saved PDF keeps the source page contents, sizes and existing selectable text.",
+      "steps": [
+        "⟦ja⟧ Choose a PDF and open its page previews.",
+        "⟦ja⟧ Move, rotate, duplicate or remove pages.",
+        "⟦ja⟧ Save the arrangement as a new PDF."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I move pages with a keyboard?",
+          "a": "⟦ja⟧ Use Move before and Move after on each page. Alt with Left or Right also moves the focused page."
+        },
+        {
+          "q": "⟦ja⟧ Does removing a page change my original?",
+          "a": "⟦ja⟧ Edits are saved into a new PDF. Your original file is kept."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "rotate-pdf": {
+      "title": "⟦ja⟧ Rotate PDF",
+      "h1": "⟦ja⟧ Rotate PDF.",
+      "tagline": "⟦ja⟧ Turn your pages the right way.",
+      "description": "⟦ja⟧ Rotate selected PDF pages in quarter turns and save a copy. Existing rotation flags and mixed page sizes are preserved while applying your changes.",
+      "answer": "⟦ja⟧ Rotate PDF turns individual pages in quarter turns before saving a new PDF on this device. Each turn is added to the page’s existing rotation. Page dimensions and contents are copied without rendering them into pictures. Review the previews, then save the pages with their text still selectable.",
+      "steps": [
+        "⟦ja⟧ Choose the PDF with turned pages.",
+        "⟦ja⟧ Rotate each page until it faces the right way.",
+        "⟦ja⟧ Save a copy with those rotations."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ How much does each turn rotate?",
+          "a": "⟦ja⟧ Rotate page adds a quarter turn clockwise. Use it again to turn the page further."
+        },
+        {
+          "q": "⟦ja⟧ Will the page size change?",
+          "a": "⟦ja⟧ Rotating changes its rotation flag. Its page dimensions and contents stay with the page."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "delete-pdf-pages": {
+      "title": "⟦ja⟧ Delete PDF pages",
+      "h1": "⟦ja⟧ Delete PDF pages.",
+      "tagline": "⟦ja⟧ Remove the pages you don’t need.",
+      "description": "⟦ja⟧ Remove pages from a PDF using page previews. Review the remaining pages before saving a copy, keeping text selectable and page sizes unchanged.",
+      "answer": "⟦ja⟧ Delete PDF pages removes the pages you choose from one PDF on this device. Review the page previews and remove unwanted pages before saving a copy. The remaining pages retain their original sizes, rotations and selectable text. At least one page must remain in the saved document.",
+      "steps": [
+        "⟦ja⟧ Open the PDF and find the unwanted pages.",
+        "⟦ja⟧ Remove them and check what remains.",
+        "⟦ja⟧ Save the remaining pages into a new PDF."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I remove every page?",
+          "a": "⟦ja⟧ A saved PDF must keep at least one page. Start over to discard an empty arrangement."
+        },
+        {
+          "q": "⟦ja⟧ Can I check which pages remain?",
+          "a": "⟦ja⟧ The workspace shows the remaining page previews and removal count. Review these before saving."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "extract-pdf-pages": {
+      "title": "⟦ja⟧ Extract PDF pages",
+      "h1": "⟦ja⟧ Extract PDF pages.",
+      "tagline": "⟦ja⟧ Keep the pages you need.",
+      "description": "⟦ja⟧ Extract selected PDF page ranges into one PDF. Enter ranges such as 1-3, 7, 10- and keep those pages in the order you choose.",
+      "answer": "⟦ja⟧ Extract PDF pages copies selected ranges from one PDF into a new document on this device. Enter the ranges in the order you want them to appear. All selected ranges are combined into one PDF. Each copied page retains its original size, rotation flag and existing selectable text.",
+      "steps": [
+        "⟦ja⟧ Open the PDF containing the pages you need.",
+        "⟦ja⟧ Enter the ranges to keep, in your chosen order.",
+        "⟦ja⟧ Extract and download one PDF."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Do separate ranges become separate files?",
+          "a": "⟦ja⟧ Extract combines your selected ranges into one PDF. Use Split PDF to make separate pieces instead."
+        },
+        {
+          "q": "⟦ja⟧ Can I change the order with ranges?",
+          "a": "⟦ja⟧ Ranges follow the order you enter. Repeated or overlapping page numbers are rejected."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "⟦ja⟧ PDF to JPG",
+      "h1": "⟦ja⟧ PDF to JPG.",
+      "tagline": "⟦ja⟧ Get a JPG for each page.",
+      "description": "⟦ja⟧ Render PDF pages as JPG images on your device. Choose a scale before creating a ZIP; JPG fills transparent areas with white.",
+      "answer": "⟦ja⟧ PDF to JPG renders each page of your PDFs into a JPEG image on this device. Choose a scale before making the images. Page rotation is included, and the background is white. JPEG can lose detail and cannot retain selectable text. Images arrive together in a ZIP with separate page names.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to turn into JPGs.",
+        "⟦ja⟧ Choose an image scale and make the images.",
+        "⟦ja⟧ Download the ZIP and open its page images."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Will JPG keep selectable text?",
+          "a": "⟦ja⟧ JPG is a picture of the page. Keep the PDF if you need selectable text."
+        },
+        {
+          "q": "⟦ja⟧ How are the pictures named?",
+          "a": "⟦ja⟧ Each name includes the file’s position and page number. This keeps page names separate across multiple PDFs."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "pdf-to-png": {
+      "title": "⟦ja⟧ PDF to PNG",
+      "h1": "⟦ja⟧ PDF to PNG.",
+      "tagline": "⟦ja⟧ Get a PNG for each page.",
+      "description": "⟦ja⟧ Save each PDF page as a PNG image in a ZIP. Choose the rendering scale; pages are rendered one at a time on your device.",
+      "answer": "⟦ja⟧ PDF to PNG renders your PDF pages into PNG images on this device. Choose the rendering scale before making the images. Each picture includes the page’s rotation and uses a white background. Pages are processed individually, and the encoded images arrive together in a ZIP. Selectable text remains in the original PDF.",
+      "steps": [
+        "⟦ja⟧ Choose the PDFs to turn into PNGs.",
+        "⟦ja⟧ Choose a scale for the page images.",
+        "⟦ja⟧ Download the ZIP containing the PNG pages."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Does the scale change the PDF?",
+          "a": "⟦ja⟧ Scale changes the dimensions of the rendered images. The original PDF is kept."
+        },
+        {
+          "q": "⟦ja⟧ Why might a page exceed the image limit?",
+          "a": "⟦ja⟧ Larger pages and scales use more pixels. Choose a smaller scale when the limit is reached."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "jpg-to-pdf": {
+      "title": "⟦ja⟧ JPG to PDF",
+      "h1": "⟦ja⟧ JPG to PDF.",
+      "tagline": "⟦ja⟧ Put your photos into one PDF.",
+      "description": "⟦ja⟧ Combine JPG photos into a PDF in your chosen order. Use each image’s size or choose A4 or Letter paper with margins.",
+      "answer": "⟦ja⟧ JPG to PDF places your photos into one PDF on this device. Arrange the images before saving, with one image on each page. Fit to image uses each picture’s dimensions; A4 and Letter fit it onto paper. Margins leave space around the image, and proportions are kept while fitting.",
+      "steps": [
+        "⟦ja⟧ Choose the JPG photos to bring together.",
+        "⟦ja⟧ Put them in order and choose a page size.",
+        "⟦ja⟧ Make and download one PDF."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Will each photo get its own page?",
+          "a": "⟦ja⟧ Each image becomes a separate page in the displayed order. Use the movement buttons or drag files to rearrange them."
+        },
+        {
+          "q": "⟦ja⟧ What do the paper sizes do?",
+          "a": "⟦ja⟧ A4 and Letter centre each image within the selected margins. Fit to image uses the picture’s dimensions plus margins."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "png-to-pdf": {
+      "title": "⟦ja⟧ PNG to PDF",
+      "h1": "⟦ja⟧ PNG to PDF.",
+      "tagline": "⟦ja⟧ Put your pictures into one PDF.",
+      "description": "⟦ja⟧ Create a PDF from PNG images on your device. Reorder pictures, choose paper size and margins, and keep PNG transparency in the resulting pages.",
+      "answer": "⟦ja⟧ PNG to PDF puts your pictures into one PDF on this device, with one image per page. Rearrange the images and choose fit to image, A4 or Letter before saving. PNG transparency is retained in the PDF image. Margins add space around the picture, and fitting keeps its proportions.",
+      "steps": [
+        "⟦ja⟧ Choose the PNG pictures for your PDF.",
+        "⟦ja⟧ Arrange them, then choose paper and margins.",
+        "⟦ja⟧ Make the PDF and download a copy."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can PNG transparency stay in the PDF?",
+          "a": "⟦ja⟧ PNG images keep their transparency when embedded. A PDF viewer may show a white page behind them."
+        },
+        {
+          "q": "⟦ja⟧ Can I mix image sizes?",
+          "a": "⟦ja⟧ Fit to image gives each picture its own page dimensions. A4 or Letter uses the same paper size throughout."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "pdf-to-text": {
+      "title": "⟦ja⟧ PDF to text",
+      "h1": "⟦ja⟧ PDF to text.",
+      "tagline": "⟦ja⟧ Get the words from your PDF.",
+      "description": "⟦ja⟧ Extract an existing PDF text layer into a text file with page markers. Scanned text and OCR are not supported. Choose one file or several; get separate results and a ZIP.",
+      "answer": "⟦ja⟧ PDF to text reads existing text layers on this device, one PDF at a time. Each result contains page markers and page breaks; reading order may need review. Choose several files for separate downloads and one ZIP. Failed files do not stop the others. Scanned text and OCR are not supported.",
+      "steps": [
+        "⟦ja⟧ Choose a PDF with an existing text layer.",
+        "⟦ja⟧ Get the text and download the text file.",
+        "⟦ja⟧ Check its reading order against the original pages."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ Can I choose several files?",
+          "a": "⟦ja⟧ Each file is processed separately in order. Download individual results or one ZIP."
+        },
+        {
+          "q": "⟦ja⟧ What if one file cannot be read?",
+          "a": "⟦ja⟧ That file gets its own error. The other files continue."
+        },
+        {
+          "q": "⟦ja⟧ What words can I get?",
+          "a": "⟦ja⟧ An existing text layer can be extracted. Scanned text and OCR are not supported."
+        },
+        {
+          "q": "⟦ja⟧ Will columns stay in the same layout?",
+          "a": "⟦ja⟧ Text is saved as plain text with page breaks. Check the reading order against the original PDF."
+        },
+        {
+          "q": "⟦ja⟧ What are the limits?",
+          "a": "⟦ja⟧ Each file can be up to 200 MB, with 2000 pages total. Browser memory may run out sooner."
+        },
+        {
+          "q": "⟦ja⟧ Can I work offline?",
+          "a": "⟦ja⟧ After this tool is ready, processing needs no connection. Keep the page open."
+        }
+      ]
+    },
+    "pdf-to-markdown": {
+      "title": "⟦ja⟧ PDF to Markdown",
+      "h1": "⟦ja⟧ PDF to Markdown.",
+      "tagline": "⟦ja⟧ Headings, lists and tables from your PDF.",
+      "description": "⟦ja⟧ Convert the text of a PDF to Markdown on your device. Headings are found from type size, lists from their markers and tables from aligned columns. Pictures are left out. Scanned pages are not supported.",
+      "answer": "⟦ja⟧ PDF to Markdown reads the text layer of a PDF on this device, without uploading it, and rebuilds structure from layout. Larger type becomes headings, bullets and numbers become lists, and aligned columns become tables. Repeating page headers and page numbers are dropped. Scanned PDFs are not supported. Several files give separate results and one ZIP.",
+      "steps": [
+        "⟦ja⟧ Choose PDFs that contain selectable text.",
+        "⟦ja⟧ Wait for the Markdown to be prepared.",
+        "⟦ja⟧ Download the Markdown file."
+      ],
+      "faq": [
+        {
+          "q": "⟦ja⟧ How are headings and tables found?",
+          "a": "⟦ja⟧ A PDF stores positioned text, not structure. Larger type becomes a heading, and lines whose columns line up become a table."
+        },
+        {
+          "q": "⟦ja⟧ Why does my result need tidying?",
+          "a": "⟦ja⟧ Layout is inferred, so multi-column pages, complex tables and unusual fonts can come out imperfect. Check the result before relying on it."
+        },
+        {
+          "q": "⟦ja⟧ Does it work on scanned PDFs?",
+          "a": "⟦ja⟧ No. Scanned pages are not supported, because this tool reads the text layer only."
+        },
+        {
+          "q": "⟦ja⟧ Can I convert several PDFs?",
+          "a": "⟦ja⟧ Each PDF is converted separately, in order. Download the Markdown files one by one or together in a ZIP."
+        }
+      ]
+    }
+  }
+}

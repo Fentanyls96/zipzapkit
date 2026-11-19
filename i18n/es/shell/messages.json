@@ -227,7 +227,7 @@
   "notFoundTitle": "Esa página no está aquí.",
   "notFoundBody": "Abre la caja y elige un archivo.",
   "goHome": "Ir al inicio",
-  "offlineTitle": "⟦todo⟧ You're offline.",
-  "offlineBody": "⟦todo⟧ Tools you've opened on this device still work. This one hasn't been opened here yet.",
-  "offlineHome": "⟦todo⟧ Go to the home page"
+  "offlineTitle": "Estás sin conexión.",
+  "offlineBody": "Las herramientas que abriste en este dispositivo siguen funcionando. Esta todavía no se ha abierto aquí.",
+  "offlineHome": "Ir a la página de inicio"
 }

@@ -102,9 +102,9 @@
       },
       {
         "id": "offline",
-        "title": "⟦todo⟧ Offline use",
+        "title": "オフラインでの利用",
         "paragraphs": [
-          "⟦todo⟧ The site keeps its own page code on this device so tools you’ve opened work without a connection. It never saves your file contents for offline use. Clearing site data removes the saved code."
+          "このサイトは、一度開いたツールを接続なしで使えるよう、ページのコードをこの端末に保存します。オフライン利用のためにファイルの内容を保存することはありません。サイトデータを消去すると、保存したコードも削除されます。"
         ]
       },
       {

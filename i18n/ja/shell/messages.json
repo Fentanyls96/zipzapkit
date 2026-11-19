@@ -227,7 +227,7 @@
   "notFoundTitle": "このページは見つかりません。",
   "notFoundBody": "箱を開けて、ファイルを選んでください。",
   "goHome": "ホームへ",
-  "offlineTitle": "⟦todo⟧ You're offline.",
-  "offlineBody": "⟦todo⟧ Tools you've opened on this device still work. This one hasn't been opened here yet.",
-  "offlineHome": "⟦todo⟧ Go to the home page"
+  "offlineTitle": "オフラインです。",
+  "offlineBody": "この端末で開いたことのあるツールは、そのまま使えます。このツールはまだこの端末で開かれていません。",
+  "offlineHome": "ホームに戻る"
 }

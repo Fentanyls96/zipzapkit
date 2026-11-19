@@ -54,10 +54,10 @@
   "localExplanation": "Elige un archivo, revisa el resultado y descárgalo.",
   "yourFiles": "Hecho para quedarse contigo",
   "yourFilesBody": "Tu dispositivo hace el trabajo, así que tus archivos nunca tienen que subirse.",
-  "offlineQuestion": "⟦todo⟧ Can I use the tools offline?",
+  "offlineQuestion": "¿Puedo usar las herramientas sin conexión?",
   "offlineAnswer": [
-    "⟦todo⟧ We save site code, never your files, so opened tools work offline.",
-    "⟦todo⟧ Clear site data to remove the saved code."
+    "Guardamos el código del sitio, nunca tus archivos, así que las herramientas que abriste funcionan sin conexión.",
+    "Borra los datos del sitio para quitar el código guardado."
   ],
   "contactBody": "¿Ves un problema o tienes una idea? Escríbenos.",
   "aboutDescription": "Conoce {name}: quién lo hace y qué herramientas trae la caja."

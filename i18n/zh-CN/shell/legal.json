@@ -102,9 +102,9 @@
       },
       {
         "id": "offline",
-        "title": "⟦todo⟧ Offline use",
+        "title": "离线使用",
         "paragraphs": [
-          "⟦todo⟧ The site keeps its own page code on this device so tools you’ve opened work without a connection. It never saves your file contents for offline use. Clearing site data removes the saved code."
+          "本网站会把自身的页面代码保存在这台设备上，让你打开过的工具在没有网络时也能使用。它从不为离线使用而保存你的文件内容。清除网站数据会删除已保存的代码。"
         ]
       },
       {

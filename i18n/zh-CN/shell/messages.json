@@ -227,7 +227,7 @@
   "notFoundTitle": "这里没有这个页面。",
   "notFoundBody": "打开盒子，选择一个文件。",
   "goHome": "返回首页",
-  "offlineTitle": "⟦todo⟧ You're offline.",
-  "offlineBody": "⟦todo⟧ Tools you've opened on this device still work. This one hasn't been opened here yet.",
-  "offlineHome": "⟦todo⟧ Go to the home page"
+  "offlineTitle": "你已离线。",
+  "offlineBody": "在这台设备上打开过的工具仍然可用。这个工具还没有在这里打开过。",
+  "offlineHome": "返回首页"
 }

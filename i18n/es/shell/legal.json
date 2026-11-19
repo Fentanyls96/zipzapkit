@@ -102,9 +102,9 @@
       },
       {
         "id": "offline",
-        "title": "⟦todo⟧ Offline use",
+        "title": "Uso sin conexión",
         "paragraphs": [
-          "⟦todo⟧ The site keeps its own page code on this device so tools you’ve opened work without a connection. It never saves your file contents for offline use. Clearing site data removes the saved code."
+          "El sitio guarda su propio código en este dispositivo para que las herramientas que abriste funcionen sin conexión. Nunca guarda el contenido de tus archivos para el uso sin conexión. Al borrar los datos del sitio se elimina el código guardado."
         ]
       },
       {

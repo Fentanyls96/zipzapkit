@@ -56,6 +56,22 @@ it('joins exact text keys, chooses first source duplicate, retains left duplicat
  const result=await run(c,'join',[left,right],{header:'yes',key:'#0',rightKey:'#0',joinColumns:'["#1"]'});expect(result.summary).toMatchObject({rows:4,unmatchedLeft:2,unmatchedRight:2,duplicateLeft:1,duplicateRight:1});
  const zip=unzipSync(await c.files.read(result.outputs[0]!));expect(parse(zip['joined.csv']!)).toEqual([['id','name','city'],['001','Ada','First'],['001','Another','First'],['002','Bo',''],['003','Cy','']]);const audit=parse(zip['keys.csv']!);expect(audit).toContainEqual(['Duplicate key','Second','001','2']);expect(audit).toContainEqual(['Duplicate key','First','001','2']);expect(audit).toContainEqual(['Unmatched key','Second','2','1']);
 });
+it('keeps exact text in both join CSVs, including fields that need quoting', async () => {
+  const c = context();
+  const left = await input(c, 'id,note\n+86 138 0013 8000,"=Tea, ""Cedar"""\n');
+  const right = await input(c, 'id,value\n@home,Home\n');
+  const options = { header: 'yes', key: '#0', rightKey: '#0' };
+
+  for (const keepText of [false, true]) {
+    const result = await run(c, 'join', [left, right], { ...options, keepText });
+    const zip = unzipSync(await c.files.read(result.outputs[0]!));
+    const prefix = keepText ? '' : "'";
+    expect(parse(zip['joined.csv']!)[1]).toEqual([
+      prefix + '+86 138 0013 8000', prefix + '=Tea, "Cedar"', '', '',
+    ]);
+    expect(parse(zip['keys.csv']!)).toContainEqual(['Unmatched key', 'Second', prefix + '@home', '1']);
+  }
+});
 it.each(['sort','filter','compare','join'])('opens independently constructed Excel for %s, and delimited batches produce valid ZIPs',async mode=>{
  const c=context(),book=new ExcelJS.Workbook(),sheet=book.addWorksheet('Input');sheet.addRows([['id','name'],['002','Bo'],['001','Ada']]);const ref=await c.files.write(new Uint8Array(await book.xlsx.writeBuffer()),{type:XLSX,name:'input.xlsx'});
  const params=mode==='sort'?sorted('#0'):mode==='filter'?{header:'yes',columns:'["#1"]'}:{header:'yes',key:'#0',rightKey:'#0'};

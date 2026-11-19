@@ -25,3 +25,28 @@ it.each(actions)('$name shows its format, per-file progress, individual failure 
  const primary=screen.getByRole('button',{name:m.batchZip});expect(primary.className).toBe('primary');expect(host.download).not.toHaveBeenCalled();fireEvent.click(primary);await waitFor(()=>expect(host.download).toHaveBeenCalledWith(zip));
  fireEvent.click(screen.getByRole('button',{name:'Download first.result'}));await waitFor(()=>expect(host.download).toHaveBeenCalledWith(output));
 });
+
+it('reapplies the CSV text choice across an independent batch', async () => {
+  const { manifest, action } = actions.find(item => item.name === 'sheet-kit:table-csv')!;
+  const inputs = ['first.tsv', 'second.tsv'].map(name => ({ id: name, name, type: 'text/tab-separated-values', bytes: 1 }));
+  const archive = { id: 'archive', name: 'results.zip', type: 'application/zip', bytes: 1 };
+  const files = new MemoryFileStore();
+  const remove = vi.spyOn(files, 'remove');
+  const host: WorkspaceHost = {
+    manifest, locale: 'en', initialParams: action.params, inputs, intakeSource: 'picker', files,
+    entitlements: { has: () => false }, telemetry: { track: vi.fn() }, requestUnlock: vi.fn(), reset: vi.fn(),
+    download: vi.fn(async () => {}),
+    run: vi.fn(async () => ({
+      outputs: [archive],
+      summary: { completed: 2, failed: 0, archive: archive.id, files: inputs.map(input => ({ input: input.id, outputs: [] })) },
+    })),
+  };
+  render(<BatchWorkspace host={host} action={action}/>);
+  await screen.findByRole('button', { name: m.batchZip });
+  fireEvent.click(await screen.findByRole('radio', { name: 'Keep exactly' }));
+  await screen.findByRole('button', { name: m.batchZip });
+  expect(remove).toHaveBeenCalledWith(archive.id);
+  expect(host.run).toHaveBeenLastCalledWith('__for-each', {
+    inputs, params: { operation: action.operation, options: { ...action.params, keepText: true } },
+  }, expect.any(Function));
+});

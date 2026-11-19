@@ -22,6 +22,10 @@
 .sheet-files li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .sheet-files span{flex:1;overflow-wrap:anywhere}
 .sheet-workspace summary{cursor:pointer}
+.sheet-csv-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;margin:24px 0}
+.sheet-csv-layout>.sheet-controls{align-content:start;margin:0}
+.sheet-csv-panel>.primary{width:100%;margin:8px 0 0}
+@media(max-width:760px){.sheet-csv-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.sheet-controls{align-items:stretch}.sheet-controls>label{flex:1;min-width:128px}.sheet-primary{width:100%;margin-left:0}}
 
 .sheet-preview .sheet-gap{max-width:none;padding:0}

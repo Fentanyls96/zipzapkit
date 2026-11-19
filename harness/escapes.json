@@ -58,5 +58,23 @@
     "what": "For a minute or two after a production deploy, some visitors got the previous page while its hashed script was no longer served, so the tool failed to load. Checks run right after a deploy also saw a mix of versions.",
     "foundBy": "reviewer, live check during a release",
     "nowCaughtBy": "loop release: carries the last two releases' hashed files and waits for eight consecutive responses of the new build"
+  },
+  {
+    "date": "2026-11-19",
+    "what": "A new tool (text-kit) merged without its ids in functions/_allow.json, so the usage endpoint would have dropped every event from it. The build regenerates the file but nothing checked the committed copy.",
+    "foundBy": "planner, leftover change after a verify run",
+    "nowCaughtBy": "tests/usage-allow-current.test.ts"
+  },
+  {
+    "date": "2026-11-19",
+    "what": "Translated type badges (IMG, FILE) would have broken the tool menu icons and overflowed the fixed-width badge box.",
+    "foundBy": "translation sub-agent report",
+    "nowCaughtBy": "scripts/i18n/check.ts treats menuBadge, fileBadgeOther and selectionBadges as fixed fields"
+  },
+  {
+    "date": "2026-11-19",
+    "what": "Protected checks (check-build.mjs, truth-gate.ts, count-catalog test) assumed every page was English, so the i18n task was blocked three rounds on checks the executor may not edit.",
+    "foundBy": "loop: i18n-foundation blocked",
+    "nowCaughtBy": "planner made the checks locale-aware; lesson for briefs: when a task changes what a protected check assumes, update the check before the run"
   }
 ]

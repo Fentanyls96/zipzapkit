@@ -20,6 +20,7 @@
     "@repo/image-convert": "0.1.0",
     "@repo/pdf-kit": "0.1.0",
     "@repo/sheet-kit": "0.1.0",
+    "@repo/text-kit": "0.1.0",
     "@repo/zip-kit": "0.1.0",
     "@repo/doc-text": "0.1.0",
     "@repo/file-hash": "0.1.0"

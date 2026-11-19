@@ -5,6 +5,7 @@ import { manifest as imageManifest, engineErrorCodes as imageErrorCodes } from '
 import { manifest as pdfManifest, engineErrorCodes as pdfErrorCodes } from '@repo/pdf-kit/manifest';
 import { manifest as sheetManifest, engineErrorCodes as sheetErrorCodes } from '@repo/sheet-kit/manifest';
 import {manifest as hashManifest,engineErrorCodes as hashErrorCodes} from '@repo/file-hash/manifest';
+import { manifest as textManifest, engineErrorCodes as textErrorCodes } from '@repo/text-kit/manifest';
 import { validateManifest } from '@repo/core';
 import type { Locale, ToolManifest } from '@repo/core/contract';
 
@@ -14,6 +15,7 @@ export const toolCatalog = [
   { manifest: imageManifest, errorCodes: imageErrorCodes },
   { manifest: pdfManifest, errorCodes: pdfErrorCodes },
   { manifest: sheetManifest, errorCodes: sheetErrorCodes },
+  { manifest: textManifest, errorCodes: textErrorCodes },
   { manifest: zipManifest, errorCodes: zipErrorCodes },
   { manifest: docManifest, errorCodes: docErrorCodes },
   {manifest:hashManifest,errorCodes:hashErrorCodes},

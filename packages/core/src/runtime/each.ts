@@ -1,8 +1,8 @@
-import type { EngineContext, JsonValue, OperationRequest, OperationResult, ToolEngine } from '../contract.js';
+import type { EngineContext, JsonValue, OperationRequest, OperationResult, OperationWarning, ToolEngine } from '../contract.js';
 import { ownedFiles } from './chunks.js';
 import { Archive, chunks, check, pause } from '../archive.js';
 
-export interface InputResult { input: string; outputs: string[]; error?: string; summary?: JsonValue }
+export interface InputResult { input: string; outputs: string[]; error?: string; errorDetail?: JsonValue; summary?: JsonValue; warnings?: OperationWarning[] }
 export interface EachSummary { files: InputResult[]; completed: number; failed: number; archive?: string; archiveError?: string }
 /** Serial independent jobs; retain successes, isolate failures, and stream a ZIP in the worker. */
 export async function runEach(engine: ToolEngine, request: OperationRequest, ctx: EngineContext): Promise<OperationResult> {
@@ -35,12 +35,13 @@ export async function runEach(engine: ToolEngine, request: OperationRequest, ctx
           renamed.push({...ref,name});
         }
         outputs.push(...renamed);
-        files.push({input:input.id,outputs:result.outputs.map(ref=>ref.id),...(result.summary===undefined?{}:{summary:result.summary})});
+        files.push({input:input.id,outputs:result.outputs.map(ref=>ref.id),...(result.summary===undefined?{}:{summary:result.summary}),...(result.warnings?.length?{warnings:result.warnings}:{})});
       } catch (error) {
         for (const id of created) {await ctx.files.remove(id);owned.delete(id);}
         check(ctx);
         const code=(error as {code?:unknown})?.code;
-        files.push({input:input.id,outputs:[],error:typeof code==='string'?code:'internal-error'});
+        const detail=(error as {detail?:JsonValue})?.detail;
+        files.push({input:input.id,outputs:[],error:typeof code==='string'?code:'internal-error',...(detail===undefined?{}:{errorDetail:detail})});
       }
     }
     check(ctx);

@@ -106,6 +106,39 @@ const layoutMergeFiles = [
 const layoutCompressFile = { name: 'padded.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([await readFile(pdf('blank.pdf')), Buffer.alloc(4096, 32)]) };
 
 export const cases = [
+  {
+    id:'text-json-format-literals',slug:'json-formatter',
+    files:[inline('cedar-config-a81.json','{"id":12345678901234567890,"price":1.10,"label":"\\u4e2d"}','application/json')],
+    before:async page=>{await page.waitForSelector('.tool-option');await toolLayout(page);await page.context().setOffline(true);},
+    check:({downloads})=>{const text=textOf(named(downloads,/\.json$/));assert.match(text,/12345678901234567890/);assert.match(text,/1\.10/);assert.match(text,/\\u4e2d/);assert.match(text,/\n  "id":/);},
+  },
+  {
+    id:'text-json-validation-location',slug:'json-validator',downloads:false,expectError:true,
+    files:[inline('cedar-invalid-b92.json','{\n  "a": 1\n  "b": 2\n}','application/json')],
+    check:async({page,text,downloads})=>{assert.match(text,/Line 3, column 3/);assert.equal(downloads.length,0);assert.equal(await page.getByRole('button',{name:/^Download/}).count(),0);},
+  },
+  {id:'text-json-validation-valid',slug:'json-validator',downloads:false,files:[inline('cedar-valid-c43.json','{"id":12345678901234567890}','application/json')],check:async({page,text})=>{assert.match(text,/Valid\./);assert.equal(await page.getByRole('button',{name:/^Download/}).count(),0);}},
+  {id:'text-json-minify',slug:'minify-json',files:[inline('cedar-compact-d04.json','{ "n": 1.10, "text": "two  spaces" }','application/json')],check:({downloads})=>assert.equal(textOf(named(downloads,/\.json$/)),'{"n":1.10,"text":"two  spaces"}')},
+  {id:'text-yaml-country',slug:'yaml-to-json',files:[inline('cedar-country-e55.yaml','country: NO\nid: 12345678901234567890\n','application/yaml')],check:({downloads})=>{const text=textOf(named(downloads,/\.json$/));assert.equal(JSON.parse(text).country,'NO');assert.match(text,/12345678901234567890/);}},
+  {id:'text-json-yaml-strings',slug:'json-to-yaml',files:[inline('cedar-strings-f16.json','{"answer":"yes","id":12345678901234567890}','application/json')],check:({downloads})=>{const text=textOf(named(downloads,/\.yaml$/));assert.match(text,/answer: ["']yes["']/);assert.match(text,/id: 12345678901234567890/);}},
+  {id:'text-xml-format-mixed',slug:'xml-formatter',files:[inline('cedar-markup-g77.xml','<doc><p>one <b>two</b> three</p><item id="1"/></doc>','application/xml')],check:({downloads})=>{const text=textOf(named(downloads,/\.xml$/));assert.match(text,/<p>one <b>two<\/b> three<\/p>/);assert.match(text,/\n  <item id="1"\/>/);}},
+  {id:'text-xml-validation-location',slug:'xml-formatter',downloads:false,expectError:true,files:[inline('cedar-broken-h38.xml','<a>\n<b></a>','application/xml')],before:page=>page.getByRole('radio',{name:'Validate',exact:true}).check(),check:async({page,text})=>{assert.match(text,/Line 2, column \d+/);assert.equal(await page.getByRole('button',{name:/^Download/}).count(),0);}},
+  {id:'text-xml-json-attributes',slug:'xml-to-json',files:[inline('cedar-attributes-i99.xml','<r id="1"><n>007</n><i>a</i><i>b</i></r>','application/xml')],check:({downloads})=>assert.deepEqual(JSON.parse(textOf(named(downloads,/\.json$/))),{r:{'@id':'1',n:'007',i:['a','b']}})},
+  {id:'text-json-xml-wrapper',slug:'json-to-xml',files:[inline('cedar-wrapper-j50.json','{"a":{"@id":"1","#text":"x & y"},"b":"007"}','application/json')],check:({downloads})=>assert.equal(textOf(named(downloads,/\.xml$/)),'<root><a id="1">x &amp; y</a><b>007</b></root>')},
+  {id:'text-kit-action-picker',slug:'text-kit',files:[inline('cedar-picker-k01.json','{"n":1.10}','application/json')],before:page=>pickAction(page,'Format JSON'),check:({downloads})=>assert.match(textOf(named(downloads,/\.json$/)),/1\.10/)},
+  {id:'text-json-phone-layout',slug:'json-formatter',viewport:{width:375,height:812},files:[inline('cedar-phone-p46.json','{"n":1.10}','application/json')],before:page=>toolLayout(page,true),check:async({downloads,page})=>{assert.match(textOf(named(downloads,/\.json$/)),/1\.10/);await toolLayout(page,true);}},
+  {
+    id:'text-json-add-files',slug:'json-formatter',files:[inline('cedar-add-q07.json','{"a":1}','application/json')],
+    before:async page=>{const [picker]=await Promise.all([page.waitForEvent('filechooser'),page.locator('.tool-file-add').click()]);await picker.setFiles(inline('cedar-added-r68.json','{"a":2}','application/json'));},
+    until:async page=>(await page.getByRole('button',{name:/^Download/}).count())===3,
+    check:({downloads})=>assert.deepEqual(entries(named(downloads,/\.zip$/)).sort(),['cedar-add-q07.json','cedar-added-r68.json']),
+  },
+  {
+    id:'text-json-batch-isolates-failure',slug:'json-formatter',
+    files:[inline('cedar-first-l62.json','{"n":12345678901234567890}','application/json'),inline('cedar-bad-m23.json','{broken','application/json'),inline('cedar-last-n84.json','{"n":1.10}','application/json')],
+    until:async page=>(await page.getByRole('button',{name:/^Download/}).count())===3,
+    check:({downloads,text})=>{assert.equal(downloads.filter(file=>/\.json$/.test(file.name)).length,2);assert.match(text,/cedar-bad-m23\.json/);assert.match(text,/JSON syntax could not be read/);const zip=named(downloads,/\.zip$/);assert.deepEqual(entries(zip).sort(),['cedar-first-l62.json','cedar-last-n84.json']);assert.match(textOf(named(downloads,/cedar-first-l62\.json$/)),/12345678901234567890/);assert.match(textOf(named(downloads,/cedar-last-n84\.json$/)),/1\.10/);},
+  },
   ...[false, true].map(phone => ({
     id: `pdf-layout-merge${phone ? '-phone' : ''}`, slug: 'merge-pdf-and-images',
     ...(phone ? { viewport: { width: 375, height: 812 } } : {}), files: layoutMergeFiles,

@@ -8,7 +8,7 @@ export const messages = {
   selectionBadges: {pdf:'PDF',images:'IMG',tables:'CSV',text:'DOC',archives:'ZIP',other:'FILE'},
   selectionLabels: {pdf:'{n} PDFs',pdfOne:'{n} PDF',images:'{n} images',imagesOne:'{n} image',tables:'{n} tables',tablesOne:'{n} table',text:'{n} documents',textOne:'{n} document',archives:'{n} archives',archivesOne:'{n} archive',other:'{n} files',otherOne:'{n} file'},
   replaceQuestion: 'Replace the current file?', replaceHelp: 'Your current result and edits will be cleared.', replaceConfirm: 'Replace file', replaceCancel: 'Keep current file',
-  batchFormats: {'text/plain':'text','text/markdown':'Markdown','text/html':'HTML','text/csv':'CSV','application/json':'JSON','image/png':'PNG'},
+  batchFormats: {'text/plain':'text','text/markdown':'Markdown','text/html':'HTML','text/csv':'CSV','application/json':'JSON','application/yaml':'YAML','application/xml':'XML','image/png':'PNG'},
   batchQuestion: 'Want {format} from each file?', batchHelp: 'Each file runs in order. A failed file is skipped.',
   batchOutcome: "You'll get **{n} {format} results**, plus one ZIP of successful files.", batchOutcomeOne: "You'll get **{n} {format} result**, plus one ZIP of successful files.",
   batchOutcomeFiles: "You'll get **{n} {format} results** as individual downloads.", batchOutcomeFilesOne: "You'll get **{n} {format} result** as an individual download.",

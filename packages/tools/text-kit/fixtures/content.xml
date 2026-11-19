@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<doc id='007'><p>one <b>two</b> three</p><code><![CDATA[x < y]]></code><?view exact  spacing?><!-- note --><pre xml:space="preserve">  a
+   b  </pre><constructor><__proto__>&#x4e2d;</__proto__></constructor></doc>

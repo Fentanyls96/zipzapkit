@@ -9,7 +9,11 @@ const root = join(import.meta.dirname, '../../i18n');
 export const englishHash = (text: string) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 export function flatten(value: unknown, path = '', out: Record<string, string> = {}): Record<string, string> {
   if (typeof value === 'string') out[path] = value;
-  else if (Array.isArray(value)) value.forEach((item, i) => flatten(item, `${path}[${i}]`, out));
+  // Items that carry an id or slug are keyed by it, so inserting a section does not mark every later one stale.
+  else if (Array.isArray(value)) value.forEach((item, i) => {
+    const named = item && typeof item === 'object' && !Array.isArray(item) ? ((item as Record<string, unknown>).id ?? (item as Record<string, unknown>).slug) : undefined;
+    flatten(item, typeof named === 'string' ? `${path}[${named}]` : `${path}[${i}]`, out);
+  });
   else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) flatten(item, path ? `${path}.${key}` : key, out);
   return out;
 }

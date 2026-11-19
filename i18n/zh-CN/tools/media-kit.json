@@ -1,323 +1,323 @@
 {
   "content": {
-    "title": "⟦todo⟧ Audio and video tools",
-    "h1": "⟦todo⟧ Edit audio and video.",
-    "tagline": "⟦todo⟧ Change the file type, trim a clip or save its sound.",
-    "description": "⟦todo⟧ Change a video container, trim at a keyframe, mute a video, extract sound or convert WAV to FLAC on your device.",
-    "answer": "⟦todo⟧ Audio and video tools can change a container, trim video, remove sound, extract an audio track or convert audio to WAV or FLAC. Track copies keep the original quality. Audio conversion may also offer AAC or Opus when your browser provides an encoder. The tool removes subtitles and descriptive tags.",
+    "title": "音视频工具",
+    "h1": "编辑音频和视频。",
+    "tagline": "更换文件格式、剪出片段，或把声音单独存下来。",
+    "description": "在你的设备上更换视频封装格式、按关键帧剪切视频、去除视频声音、提取音频，或把 WAV 转成 FLAC。",
+    "answer": "音视频工具可以更换封装格式、剪切视频、去除声音、提取音轨，或把音频转成 WAV 或 FLAC。直接复制的轨道保持原有质量。如果浏览器提供相应的编码器，音频转换还可能提供 AAC 或 Opus。工具会删除字幕和描述性标签。",
     "featureList": [
-      "⟦todo⟧ Processing on your device",
-      "⟦todo⟧ Track copying",
-      "⟦todo⟧ WAV and FLAC conversion"
+      "在你的设备上处理",
+      "直接复制轨道",
+      "WAV 和 FLAC 转换"
     ],
     "steps": [
-      "⟦todo⟧ Choose an audio or video file.",
-      "⟦todo⟧ Pick an action and check the settings.",
-      "⟦todo⟧ Download the result."
+      "选择一个音频或视频文件。",
+      "选择操作，检查设置。",
+      "下载结果。"
     ],
     "faq": [
       {
-        "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-        "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+        "q": "能打开 AVI、WMV 或 FLV 吗？",
+        "a": "这个工具可以读取 MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC 和 Ogg。无法读取 AVI、WMV 和 FLV。"
       },
       {
-        "q": "⟦todo⟧ What happens to file details?",
-        "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+        "q": "文件信息会怎样？",
+        "a": "字幕以及标题、位置等描述性标签会被删除。你的文件在本设备上处理。"
       },
       {
-        "q": "⟦todo⟧ Can I save as MP3?",
-        "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+        "q": "能保存为 MP3 吗？",
+        "a": "转换格式中没有 MP3。你可以按原格式提取已有的 MP3 音轨。"
       },
       {
-        "q": "⟦todo⟧ Which browsers can I use?",
-        "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+        "q": "可以用哪些浏览器？",
+        "a": "请使用最新版的桌面浏览器，或 Safari 26 及更高版本。处理文件期间请保持此标签页打开。"
       }
     ],
     "paramLabels": {
-      "16000": "⟦todo⟧ 16 kHz",
-      "44100": "⟦todo⟧ 44.1 kHz",
-      "48000": "⟦todo⟧ 48 kHz",
-      "container": "⟦todo⟧ File type",
-      "mp4": "⟦todo⟧ MP4",
-      "mov": "⟦todo⟧ MOV",
-      "mkv": "⟦todo⟧ MKV",
-      "webm": "⟦todo⟧ WebM",
-      "mode": "⟦todo⟧ Trim mode",
-      "fast": "⟦todo⟧ Fast trim",
-      "start": "⟦todo⟧ Start time",
-      "end": "⟦todo⟧ End time",
-      "audioFormat": "⟦todo⟧ Audio format",
-      "wav": "⟦todo⟧ WAV",
-      "flac": "⟦todo⟧ FLAC",
-      "aac": "⟦todo⟧ AAC",
-      "opus": "⟦todo⟧ Opus",
-      "sampleRate": "⟦todo⟧ Sample rate",
-      "keep": "⟦todo⟧ Keep original",
-      "channels": "⟦todo⟧ Channels",
-      "mono": "⟦todo⟧ Mono",
-      "stereo": "⟦todo⟧ Stereo"
+      "16000": "16 kHz",
+      "44100": "44.1 kHz",
+      "48000": "48 kHz",
+      "container": "文件格式",
+      "mp4": "MP4",
+      "mov": "MOV",
+      "mkv": "MKV",
+      "webm": "WebM",
+      "mode": "剪切方式",
+      "fast": "快速剪切",
+      "start": "开始时间",
+      "end": "结束时间",
+      "audioFormat": "音频格式",
+      "wav": "WAV",
+      "flac": "FLAC",
+      "aac": "AAC",
+      "opus": "Opus",
+      "sampleRate": "采样率",
+      "keep": "保持原样",
+      "channels": "声道",
+      "mono": "单声道",
+      "stereo": "立体声"
     },
     "ui": {
-      "video/mp4": "⟦todo⟧ MP4",
-      "video/quicktime": "⟦todo⟧ MOV",
-      "video/x-matroska": "⟦todo⟧ MKV",
-      "video/webm": "⟦todo⟧ WebM",
-      "audio/wav": "⟦todo⟧ WAV",
-      "audio/flac": "⟦todo⟧ FLAC",
-      "audio/mpeg": "⟦todo⟧ MP3",
-      "audio/mp4": "⟦todo⟧ M4A",
-      "audio/aac": "⟦todo⟧ AAC",
-      "audio/ogg": "⟦todo⟧ Ogg",
-      "audio/x-matroska": "⟦todo⟧ Matroska audio",
-      "audio/webm": "⟦todo⟧ WebM audio",
+      "video/mp4": "MP4",
+      "video/quicktime": "MOV",
+      "video/x-matroska": "MKV",
+      "video/webm": "WebM",
+      "audio/wav": "WAV",
+      "audio/flac": "FLAC",
+      "audio/mpeg": "MP3",
+      "audio/mp4": "M4A",
+      "audio/aac": "AAC",
+      "audio/ogg": "Ogg",
+      "audio/x-matroska": "Matroska 音频",
+      "audio/webm": "WebM 音频",
       "menuBadge": "AV",
-      "menuLine": "⟦todo⟧ Trim video and save sound.",
-      "openGroup": "⟦todo⟧ Open media tools",
-      "bubbleIdle": "⟦todo⟧ Drop your audio or video.",
-      "dropHint": "⟦todo⟧ MP4, MOV, MKV, WebM and audio",
-      "unsupportedNext": "⟦todo⟧ Choose a supported audio or video file.",
-      "action.remux": "⟦todo⟧ Change video container",
-      "actionHint.remux": "⟦todo⟧ Save the same tracks in another file type",
-      "action.trim": "⟦todo⟧ Trim video",
-      "actionHint.trim": "⟦todo⟧ Cut a clip at a keyframe",
-      "action.remove-audio": "⟦todo⟧ Remove audio",
-      "actionHint.remove-audio": "⟦todo⟧ Save the picture without sound",
-      "action.extract-audio": "⟦todo⟧ Extract audio",
-      "actionHint.extract-audio": "⟦todo⟧ Save the original sound separately",
-      "action.audio-convert": "⟦todo⟧ Convert audio",
-      "actionHint.audio-convert": "⟦todo⟧ Change audio format or sample settings",
-      "button.remux": "⟦todo⟧ Change container",
-      "button.trim": "⟦todo⟧ Trim video",
-      "button.remove-audio": "⟦todo⟧ Remove audio",
-      "button.extract-audio": "⟦todo⟧ Extract audio",
-      "button.audio-convert": "⟦todo⟧ Convert audio",
-      "outcome.remux": "⟦todo⟧ The original tracks in your chosen file type.",
-      "outcome.trim": "⟦todo⟧ A clip starting at a keyframe.",
-      "outcome.remove-audio": "⟦todo⟧ A video with the sound removed.",
-      "outcome.extract-audio": "⟦todo⟧ The main audio track in its original encoding.",
-      "outcome.audio-convert": "⟦todo⟧ The main audio track in your chosen format.",
-      "option.mp4": "⟦todo⟧ A common format for sharing video.",
-      "option.mov": "⟦todo⟧ A QuickTime file.",
-      "option.mkv": "⟦todo⟧ A Matroska file that can hold many kinds of tracks.",
-      "option.webm": "⟦todo⟧ A web video file for compatible tracks.",
-      "option.wav": "⟦todo⟧ Uncompressed sound.",
-      "option.flac": "⟦todo⟧ Compresses audio while preserving samples at the chosen settings.",
-      "option.aac": "⟦todo⟧ Compressed audio in an M4A file.",
-      "option.opus": "⟦todo⟧ Compressed audio in an Opus file.",
-      "hint.sampleRate": "⟦todo⟧ Choose how often the audio is sampled.",
-      "hint.channels": "⟦todo⟧ Keep the channels or mix to mono or stereo.",
-      "missing.containers": "⟦todo⟧ Some file types are hidden because they cannot hold these tracks.",
-      "missing.encoders": "⟦todo⟧ Some audio formats are hidden because your browser cannot encode them at these settings.",
-      "missing.decoder": "⟦todo⟧ Your browser cannot decode this audio track.",
-      "inspecting": "⟦todo⟧ Reading file details…",
-      "working": "⟦todo⟧ Working…",
-      "ready": "⟦todo⟧ All yours.",
-      "keepOpen": "⟦todo⟧ Keep this tab open.",
-      "files": "⟦todo⟧ {n} files",
-      "filesOne": "⟦todo⟧ {n} file",
-      "addFiles": "⟦todo⟧ Add files",
-      "removeFile": "⟦todo⟧ Remove {name}",
-      "reset": "⟦todo⟧ Start over",
-      "cancel": "⟦todo⟧ Cancel",
-      "download": "⟦todo⟧ Download",
-      "downloadFile": "⟦todo⟧ Download {name}",
-      "duration": "⟦todo⟧ Duration {time}",
-      "video": "⟦todo⟧ Video",
-      "audio": "⟦todo⟧ Audio",
-      "subtitle": "⟦todo⟧ Subtitles",
-      "unknown": "⟦todo⟧ Unknown",
-      "dimensions": "⟦todo⟧ {width} × {height}",
-      "audioDetails": "⟦todo⟧ {channels} ch · {rate} Hz",
-      "timeHint": "⟦todo⟧ Use minutes and seconds, for example 01:23.4.",
-      "invalidTrim": "⟦todo⟧ Enter a start and end within the video duration.",
-      "actualTrim": "⟦todo⟧ Actual clip {start} to {end}",
-      "privacy": "⟦todo⟧ No upload. No account.",
-      "pcm-audio": "⟦todo⟧ Some players cannot play the PCM audio in this MP4.",
-      "codec.avc": "⟦todo⟧ H.264",
-      "codec.hevc": "⟦todo⟧ H.265",
-      "codec.vp8": "⟦todo⟧ VP8",
-      "codec.vp9": "⟦todo⟧ VP9",
-      "codec.av1": "⟦todo⟧ AV1",
-      "codec.aac": "⟦todo⟧ AAC",
-      "codec.opus": "⟦todo⟧ Opus",
-      "codec.mp3": "⟦todo⟧ MP3",
-      "codec.vorbis": "⟦todo⟧ Vorbis",
-      "codec.flac": "⟦todo⟧ FLAC",
-      "codec.pcm": "⟦todo⟧ PCM",
-      "codec.webvtt": "⟦todo⟧ WebVTT"
+      "menuLine": "剪切视频，保存声音。",
+      "openGroup": "打开音视频工具",
+      "bubbleIdle": "把音频或视频拖进来。",
+      "dropHint": "MP4、MOV、MKV、WebM 和音频",
+      "unsupportedNext": "请选择受支持的音频或视频文件。",
+      "action.remux": "更换视频封装格式",
+      "actionHint.remux": "把相同的轨道存为另一种文件格式",
+      "action.trim": "剪切视频",
+      "actionHint.trim": "在关键帧处剪出片段",
+      "action.remove-audio": "去除视频声音",
+      "actionHint.remove-audio": "只保存画面，不要声音",
+      "action.extract-audio": "提取音频",
+      "actionHint.extract-audio": "把原有的声音单独保存",
+      "action.audio-convert": "转换音频格式",
+      "actionHint.audio-convert": "更改音频格式或采样设置",
+      "button.remux": "更换封装格式",
+      "button.trim": "剪切视频",
+      "button.remove-audio": "去除声音",
+      "button.extract-audio": "提取音频",
+      "button.audio-convert": "转换音频",
+      "outcome.remux": "你会得到原有的轨道，存为你选择的文件格式。",
+      "outcome.trim": "你会得到一个从关键帧开始的片段。",
+      "outcome.remove-audio": "你会得到一个去除了声音的视频。",
+      "outcome.extract-audio": "你会得到保持原有编码的主音轨。",
+      "outcome.audio-convert": "你会得到转成所选格式的主音轨。",
+      "option.mp4": "分享视频的常用格式。",
+      "option.mov": "QuickTime 文件。",
+      "option.mkv": "Matroska 文件，可以容纳多种轨道。",
+      "option.webm": "网页视频文件，适用于兼容的轨道。",
+      "option.wav": "未经压缩的音频。",
+      "option.flac": "压缩音频，并保留所选设置下的采样数据。",
+      "option.aac": "压缩音频，存为 M4A 文件。",
+      "option.opus": "压缩音频，存为 Opus 文件。",
+      "hint.sampleRate": "选择音频的采样频率。",
+      "hint.channels": "保留原有声道，或混合为单声道或立体声。",
+      "missing.containers": "部分文件格式无法容纳这些轨道，已被隐藏。",
+      "missing.encoders": "你的浏览器无法在这些设置下编码部分音频格式，这些格式已被隐藏。",
+      "missing.decoder": "你的浏览器无法解码这条音轨。",
+      "inspecting": "正在读取文件信息…",
+      "working": "处理中…",
+      "ready": "好了，拿去吧。",
+      "keepOpen": "请保持此标签页打开。",
+      "files": "{n} 个文件",
+      "filesOne": "{n} 个文件",
+      "addFiles": "添加文件",
+      "removeFile": "移除 {name}",
+      "reset": "重新开始",
+      "cancel": "取消",
+      "download": "下载",
+      "downloadFile": "下载 {name}",
+      "duration": "时长 {time}",
+      "video": "视频",
+      "audio": "音频",
+      "subtitle": "字幕",
+      "unknown": "未知",
+      "dimensions": "{width} × {height}",
+      "audioDetails": "{channels} 声道 · {rate} Hz",
+      "timeHint": "请用分和秒填写，例如 01:23.4。",
+      "invalidTrim": "请输入视频时长范围内的开始和结束时间。",
+      "actualTrim": "实际片段 {start} 至 {end}",
+      "privacy": "不上传，无需注册。",
+      "pcm-audio": "部分播放器无法播放这个 MP4 中的 PCM 音频。",
+      "codec.avc": "H.264",
+      "codec.hevc": "H.265",
+      "codec.vp8": "VP8",
+      "codec.vp9": "VP9",
+      "codec.av1": "AV1",
+      "codec.aac": "AAC",
+      "codec.opus": "Opus",
+      "codec.mp3": "MP3",
+      "codec.vorbis": "Vorbis",
+      "codec.flac": "FLAC",
+      "codec.pcm": "PCM",
+      "codec.webvtt": "WebVTT"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "input-unsupported": "⟦todo⟧ This file or track could not be opened. Try a supported file.",
-      "decode-unavailable": "⟦todo⟧ Your browser could not decode this audio track.",
-      "codec-not-allowed-in-container": "⟦todo⟧ The selected file type cannot hold these tracks. Choose another file type.",
-      "audio-encode-unavailable": "⟦todo⟧ Your browser cannot make that audio format at these settings.",
-      "storage-required": "⟦todo⟧ Local storage is unavailable or full. Free some space or choose a smaller file.",
-      "cancelled": "⟦todo⟧ Processing stopped.",
-      "invalid-options": "⟦todo⟧ Check the settings and try again.",
-      "internal-error": "⟦todo⟧ Could not finish this file. Try again.",
-      "file-unavailable": "⟦todo⟧ The local file is unavailable. Choose it again.",
-      "export-failed": "⟦todo⟧ Could not save the download. Try again."
+      "input-unsupported": "无法打开这个文件或轨道。请换一个受支持的文件。",
+      "decode-unavailable": "你的浏览器无法解码这条音轨。",
+      "codec-not-allowed-in-container": "所选文件格式无法容纳这些轨道。请换一种文件格式。",
+      "audio-encode-unavailable": "在这些设置下，你的浏览器无法生成这种音频格式。",
+      "storage-required": "本地存储不可用或已满。请腾出空间，或选择更小的文件。",
+      "cancelled": "处理已停止。",
+      "invalid-options": "请检查设置后重试。",
+      "internal-error": "这个文件没能处理完。请重试。",
+      "file-unavailable": "本地文件不可用。请重新选择。",
+      "export-failed": "下载没能保存。请重试。"
     }
   },
   "presets": {
     "mov-to-mp4": {
-      "title": "⟦todo⟧ MOV to MP4",
-      "h1": "⟦todo⟧ Convert MOV to MP4.",
-      "tagline": "⟦todo⟧ Keep the original picture and sound.",
-      "description": "⟦todo⟧ Copy the picture and audio from MOV to MP4 on your device without re-encoding.",
-      "answer": "⟦todo⟧ MOV to MP4 copies compatible video and audio tracks into an MP4 file on your device. There is no re-encoding, so the picture and sound quality stay the same. It removes subtitles and descriptive tags such as title and location. Some players cannot play PCM audio in MP4.",
+      "title": "MOV 转 MP4",
+      "h1": "MOV 转 MP4。",
+      "tagline": "保留原有的画面和声音。",
+      "description": "在你的设备上把 MOV 的画面和声音复制到 MP4，不重新编码。",
+      "answer": "MOV 转 MP4 在你的设备上把兼容的视频和音频轨道复制到 MP4 文件中。由于不重新编码，画面和声音的质量保持不变。字幕以及标题、位置等描述性标签会被删除。部分播放器无法播放 MP4 中的 PCM 音频。",
       "steps": [
-        "⟦todo⟧ Choose a MOV file.",
-        "⟦todo⟧ Confirm MP4 as the file type.",
-        "⟦todo⟧ Change the container and download the MP4."
+        "选择一个 MOV 文件。",
+        "确认文件格式为 MP4。",
+        "更换封装格式，然后下载 MP4。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the quality change?",
-          "a": "⟦todo⟧ The picture and audio tracks are copied without re-encoding. Quality stays the same."
+          "q": "质量会变吗？",
+          "a": "画面和音频轨道直接复制，不重新编码。质量保持不变。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "文件信息会怎样？",
+          "a": "字幕以及标题、位置等描述性标签会被删除。你的文件在本设备上处理。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "能打开 AVI、WMV 或 FLV 吗？",
+          "a": "这个工具可以读取 MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC 和 Ogg。无法读取 AVI、WMV 和 FLV。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用最新版的桌面浏览器，或 Safari 26 及更高版本。处理文件期间请保持此标签页打开。"
         }
       ]
     },
     "trim-video": {
-      "title": "⟦todo⟧ Fast video trim",
-      "h1": "⟦todo⟧ Trim a video.",
-      "tagline": "⟦todo⟧ Keep the part you want.",
-      "description": "⟦todo⟧ Trim a video without re-encoding and see where the saved clip starts and ends.",
-      "answer": "⟦todo⟧ Fast video trim saves a clip without re-encoding, so the original picture and sound quality stay the same. It starts at the nearest keyframe at or before your chosen start and shows the actual range. The clip can include extra frames around the cut. Subtitles and descriptive tags are removed.",
+      "title": "视频剪切",
+      "h1": "剪切视频。",
+      "tagline": "保留你想要的部分。",
+      "description": "剪切视频时不重新编码，并显示保存的片段从哪里开始、到哪里结束。",
+      "answer": "快速剪切视频时不重新编码，所以原有的画面和声音质量保持不变。片段从不晚于所选开始时间的最近关键帧开始，并显示实际范围。片段在剪切点附近可能包含多余的帧。字幕和描述性标签会被删除。",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Enter the start and end times.",
-        "⟦todo⟧ Trim, check the actual range and download."
+        "选择一个视频。",
+        "输入开始和结束时间。",
+        "剪切视频，确认实际范围后下载。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Why did the start time move?",
-          "a": "⟦todo⟧ A keyframe can start playback by itself. Fast trim uses the closest keyframe at or before your chosen start."
+          "q": "开始时间为什么变了？",
+          "a": "关键帧可以独立开始播放。快速剪切会使用不晚于所选开始时间的最近关键帧。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "文件信息会怎样？",
+          "a": "字幕以及标题、位置等描述性标签会被删除。你的文件在本设备上处理。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "能打开 AVI、WMV 或 FLV 吗？",
+          "a": "这个工具可以读取 MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC 和 Ogg。无法读取 AVI、WMV 和 FLV。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用最新版的桌面浏览器，或 Safari 26 及更高版本。处理文件期间请保持此标签页打开。"
         }
       ]
     },
     "remove-audio-from-video": {
-      "title": "⟦todo⟧ Remove audio from video",
-      "h1": "⟦todo⟧ Remove audio from video.",
-      "tagline": "⟦todo⟧ Save a silent copy.",
-      "description": "⟦todo⟧ Remove all sound from a video on your device while keeping the original picture quality.",
-      "answer": "⟦todo⟧ Remove audio from video saves a silent file by copying its video tracks and leaving out every audio track. The picture quality stays the same because there is no re-encoding. The output keeps the input container. Subtitles and descriptive tags such as title and location are removed during export.",
+      "title": "视频去除声音",
+      "h1": "去除视频中的声音。",
+      "tagline": "保存一份无声副本。",
+      "description": "在你的设备上去除视频中的全部声音，并保留原有画质。",
+      "answer": "视频去除声音会复制视频轨道并舍弃所有音轨，保存为无声文件。由于不重新编码，画质保持不变。输出文件沿用原文件的封装格式。导出时，字幕以及标题、位置等描述性标签会被删除。",
       "steps": [
-        "⟦todo⟧ Choose a video with sound.",
-        "⟦todo⟧ Select Remove audio.",
-        "⟦todo⟧ Download the silent copy."
+        "选择一个有声音的视频。",
+        "选择“去除视频声音”。",
+        "下载无声副本。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the picture look the same?",
-          "a": "⟦todo⟧ The tool copies the video without re-encoding. The original picture quality stays the same."
+          "q": "画面会和原来一样吗？",
+          "a": "工具直接复制视频，不重新编码。原有画质保持不变。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "文件信息会怎样？",
+          "a": "字幕以及标题、位置等描述性标签会被删除。你的文件在本设备上处理。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "能打开 AVI、WMV 或 FLV 吗？",
+          "a": "这个工具可以读取 MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC 和 Ogg。无法读取 AVI、WMV 和 FLV。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用最新版的桌面浏览器，或 Safari 26 及更高版本。处理文件期间请保持此标签页打开。"
         }
       ]
     },
     "extract-audio": {
-      "title": "⟦todo⟧ Extract audio from video",
-      "h1": "⟦todo⟧ Extract audio from video.",
-      "tagline": "⟦todo⟧ Save the original sound.",
-      "description": "⟦todo⟧ Copy the main audio track from a video into its own file on your device.",
-      "answer": "⟦todo⟧ Extract audio saves the main audio track as a separate file on your device. The sound is copied without re-encoding, so quality stays the same. The download format depends on the original audio encoding. The output contains no picture or subtitles, and descriptive tags like title and location are removed.",
+      "title": "提取视频中的音频",
+      "h1": "提取视频中的音频。",
+      "tagline": "保存原有的声音。",
+      "description": "在你的设备上把视频中的主音轨复制成单独的文件。",
+      "answer": "提取音频在你的设备上把主音轨保存为单独的文件。声音直接复制，不重新编码，所以质量保持不变。下载的格式取决于原音频的编码。输出文件不含画面和字幕，标题、位置等描述性标签也会被删除。",
       "steps": [
-        "⟦todo⟧ Choose a file with sound.",
-        "⟦todo⟧ Check the audio track listed.",
-        "⟦todo⟧ Extract and download the sound."
+        "选择一个有声音的文件。",
+        "检查列出的音轨。",
+        "提取并下载声音。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which audio file will I get?",
-          "a": "⟦todo⟧ AAC becomes M4A, Opus becomes an Opus file, and MP3 stays MP3. PCM becomes WAV, FLAC stays FLAC, and Vorbis becomes Ogg."
+          "q": "会得到什么格式的音频文件？",
+          "a": "AAC 存为 M4A，Opus 存为 Opus 文件，MP3 仍是 MP3。PCM 存为 WAV，FLAC 仍是 FLAC，Vorbis 存为 Ogg。"
         },
         {
-          "q": "⟦todo⟧ Can I save as MP3?",
-          "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+          "q": "能保存为 MP3 吗？",
+          "a": "转换格式中没有 MP3。你可以按原格式提取已有的 MP3 音轨。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "文件信息会怎样？",
+          "a": "字幕以及标题、位置等描述性标签会被删除。你的文件在本设备上处理。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "能打开 AVI、WMV 或 FLV 吗？",
+          "a": "这个工具可以读取 MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC 和 Ogg。无法读取 AVI、WMV 和 FLV。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用最新版的桌面浏览器，或 Safari 26 及更高版本。处理文件期间请保持此标签页打开。"
         }
       ]
     },
     "wav-to-flac": {
-      "title": "⟦todo⟧ WAV to FLAC",
-      "h1": "⟦todo⟧ Convert WAV to FLAC.",
-      "tagline": "⟦todo⟧ Keep your samples in a FLAC file.",
-      "description": "⟦todo⟧ Turn WAV into FLAC on your device and keep the original sample rate and channels.",
-      "answer": "⟦todo⟧ WAV to FLAC compresses uncompressed WAV audio on your device. With compatible PCM audio and the original rate and channel settings, FLAC preserves the samples. You can also change the sample rate or mix the channels before saving. Descriptive tags are removed, and the original file stays on your device.",
+      "title": "WAV 转 FLAC",
+      "h1": "WAV 转 FLAC。",
+      "tagline": "把你的采样数据存进 FLAC 文件。",
+      "description": "在你的设备上把 WAV 转成 FLAC，并保留原有的采样率和声道。",
+      "answer": "WAV 转 FLAC 在你的设备上压缩未经压缩的 WAV 音频。对于兼容的 PCM 音频，在保持原有采样率和声道设置时，FLAC 会保留采样数据。保存前也可以更改采样率或混合声道。描述性标签会被删除，原文件留在你的设备上。",
       "steps": [
-        "⟦todo⟧ Choose a WAV file.",
-        "⟦todo⟧ Confirm FLAC and your sample settings.",
-        "⟦todo⟧ Convert and download the FLAC."
+        "选择一个 WAV 文件。",
+        "确认 FLAC 和采样设置。",
+        "转换并下载 FLAC。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will FLAC change the sound?",
-          "a": "⟦todo⟧ FLAC preserves the samples from compatible PCM audio. Keep the original rate and channels to avoid resampling or mixing."
+          "q": "转成 FLAC 声音会变吗？",
+          "a": "对于兼容的 PCM 音频，FLAC 会保留其采样数据。保持原有的采样率和声道，可避免重新采样或混合声道。"
         },
         {
-          "q": "⟦todo⟧ Can I save as MP3?",
-          "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+          "q": "能保存为 MP3 吗？",
+          "a": "转换格式中没有 MP3。你可以按原格式提取已有的 MP3 音轨。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "文件信息会怎样？",
+          "a": "字幕以及标题、位置等描述性标签会被删除。你的文件在本设备上处理。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "能打开 AVI、WMV 或 FLV 吗？",
+          "a": "这个工具可以读取 MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC 和 Ogg。无法读取 AVI、WMV 和 FLV。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "可以用哪些浏览器？",
+          "a": "请使用最新版的桌面浏览器，或 Safari 26 及更高版本。处理文件期间请保持此标签页打开。"
         }
       ]
     }

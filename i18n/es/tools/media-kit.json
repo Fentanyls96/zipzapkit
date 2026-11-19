@@ -1,323 +1,323 @@
 {
   "content": {
-    "title": "⟦todo⟧ Audio and video tools",
-    "h1": "⟦todo⟧ Edit audio and video.",
-    "tagline": "⟦todo⟧ Change the file type, trim a clip or save its sound.",
-    "description": "⟦todo⟧ Change a video container, trim at a keyframe, mute a video, extract sound or convert WAV to FLAC on your device.",
-    "answer": "⟦todo⟧ Audio and video tools can change a container, trim video, remove sound, extract an audio track or convert audio to WAV or FLAC. Track copies keep the original quality. Audio conversion may also offer AAC or Opus when your browser provides an encoder. The tool removes subtitles and descriptive tags.",
+    "title": "Herramientas de audio y video",
+    "h1": "Edita audio y video.",
+    "tagline": "Cambia el tipo de archivo, recorta un clip o guarda su sonido.",
+    "description": "Cambia el contenedor de un video, recórtalo en un fotograma clave, quita o extrae su audio, o convierte WAV a FLAC en tu dispositivo.",
+    "answer": "Las herramientas de audio y video pueden cambiar el contenedor, recortar video, quitar el sonido, extraer una pista de audio o convertir audio a WAV o FLAC. Las pistas copiadas conservan la calidad original. La conversión de audio también puede ofrecer AAC u Opus si tu navegador tiene un codificador para ellos. La herramienta quita los subtítulos y las etiquetas descriptivas.",
     "featureList": [
-      "⟦todo⟧ Processing on your device",
-      "⟦todo⟧ Track copying",
-      "⟦todo⟧ WAV and FLAC conversion"
+      "Procesamiento en tu dispositivo",
+      "Copia de pistas",
+      "Conversión a WAV y FLAC"
     ],
     "steps": [
-      "⟦todo⟧ Choose an audio or video file.",
-      "⟦todo⟧ Pick an action and check the settings.",
-      "⟦todo⟧ Download the result."
+      "Elige un archivo de audio o video.",
+      "Elige una acción y revisa los ajustes.",
+      "Descarga el resultado."
     ],
     "faq": [
       {
-        "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-        "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+        "q": "¿Puedo abrir AVI, WMV o FLV?",
+        "a": "Esta herramienta lee MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC y Ogg. No puede leer AVI, WMV ni FLV."
       },
       {
-        "q": "⟦todo⟧ What happens to file details?",
-        "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+        "q": "¿Qué pasa con los datos del archivo?",
+        "a": "Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Tu archivo se procesa en este dispositivo."
       },
       {
-        "q": "⟦todo⟧ Can I save as MP3?",
-        "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+        "q": "¿Puedo guardar en MP3?",
+        "a": "MP3 no está disponible como formato de conversión. Puedes extraer una pista MP3 existente en su formato original."
       },
       {
-        "q": "⟦todo⟧ Which browsers can I use?",
-        "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+        "q": "¿Qué navegadores puedo usar?",
+        "a": "Usa un navegador de escritorio actual o Safari 26 o posterior. Mantén la pestaña abierta mientras se procesa tu archivo."
       }
     ],
     "paramLabels": {
-      "16000": "⟦todo⟧ 16 kHz",
-      "44100": "⟦todo⟧ 44.1 kHz",
-      "48000": "⟦todo⟧ 48 kHz",
-      "container": "⟦todo⟧ File type",
-      "mp4": "⟦todo⟧ MP4",
-      "mov": "⟦todo⟧ MOV",
-      "mkv": "⟦todo⟧ MKV",
-      "webm": "⟦todo⟧ WebM",
-      "mode": "⟦todo⟧ Trim mode",
-      "fast": "⟦todo⟧ Fast trim",
-      "start": "⟦todo⟧ Start time",
-      "end": "⟦todo⟧ End time",
-      "audioFormat": "⟦todo⟧ Audio format",
-      "wav": "⟦todo⟧ WAV",
-      "flac": "⟦todo⟧ FLAC",
-      "aac": "⟦todo⟧ AAC",
-      "opus": "⟦todo⟧ Opus",
-      "sampleRate": "⟦todo⟧ Sample rate",
-      "keep": "⟦todo⟧ Keep original",
-      "channels": "⟦todo⟧ Channels",
-      "mono": "⟦todo⟧ Mono",
-      "stereo": "⟦todo⟧ Stereo"
+      "16000": "16 kHz",
+      "44100": "44.1 kHz",
+      "48000": "48 kHz",
+      "container": "Tipo de archivo",
+      "mp4": "MP4",
+      "mov": "MOV",
+      "mkv": "MKV",
+      "webm": "WebM",
+      "mode": "Modo de recorte",
+      "fast": "Recorte rápido",
+      "start": "Tiempo de inicio",
+      "end": "Tiempo final",
+      "audioFormat": "Formato de audio",
+      "wav": "WAV",
+      "flac": "FLAC",
+      "aac": "AAC",
+      "opus": "Opus",
+      "sampleRate": "Frecuencia de muestreo",
+      "keep": "Conservar original",
+      "channels": "Canales",
+      "mono": "Mono",
+      "stereo": "Estéreo"
     },
     "ui": {
-      "video/mp4": "⟦todo⟧ MP4",
-      "video/quicktime": "⟦todo⟧ MOV",
-      "video/x-matroska": "⟦todo⟧ MKV",
-      "video/webm": "⟦todo⟧ WebM",
-      "audio/wav": "⟦todo⟧ WAV",
-      "audio/flac": "⟦todo⟧ FLAC",
-      "audio/mpeg": "⟦todo⟧ MP3",
-      "audio/mp4": "⟦todo⟧ M4A",
-      "audio/aac": "⟦todo⟧ AAC",
-      "audio/ogg": "⟦todo⟧ Ogg",
-      "audio/x-matroska": "⟦todo⟧ Matroska audio",
-      "audio/webm": "⟦todo⟧ WebM audio",
+      "video/mp4": "MP4",
+      "video/quicktime": "MOV",
+      "video/x-matroska": "MKV",
+      "video/webm": "WebM",
+      "audio/wav": "WAV",
+      "audio/flac": "FLAC",
+      "audio/mpeg": "MP3",
+      "audio/mp4": "M4A",
+      "audio/aac": "AAC",
+      "audio/ogg": "Ogg",
+      "audio/x-matroska": "Audio Matroska",
+      "audio/webm": "Audio WebM",
       "menuBadge": "AV",
-      "menuLine": "⟦todo⟧ Trim video and save sound.",
-      "openGroup": "⟦todo⟧ Open media tools",
-      "bubbleIdle": "⟦todo⟧ Drop your audio or video.",
-      "dropHint": "⟦todo⟧ MP4, MOV, MKV, WebM and audio",
-      "unsupportedNext": "⟦todo⟧ Choose a supported audio or video file.",
-      "action.remux": "⟦todo⟧ Change video container",
-      "actionHint.remux": "⟦todo⟧ Save the same tracks in another file type",
-      "action.trim": "⟦todo⟧ Trim video",
-      "actionHint.trim": "⟦todo⟧ Cut a clip at a keyframe",
-      "action.remove-audio": "⟦todo⟧ Remove audio",
-      "actionHint.remove-audio": "⟦todo⟧ Save the picture without sound",
-      "action.extract-audio": "⟦todo⟧ Extract audio",
-      "actionHint.extract-audio": "⟦todo⟧ Save the original sound separately",
-      "action.audio-convert": "⟦todo⟧ Convert audio",
-      "actionHint.audio-convert": "⟦todo⟧ Change audio format or sample settings",
-      "button.remux": "⟦todo⟧ Change container",
-      "button.trim": "⟦todo⟧ Trim video",
-      "button.remove-audio": "⟦todo⟧ Remove audio",
-      "button.extract-audio": "⟦todo⟧ Extract audio",
-      "button.audio-convert": "⟦todo⟧ Convert audio",
-      "outcome.remux": "⟦todo⟧ The original tracks in your chosen file type.",
-      "outcome.trim": "⟦todo⟧ A clip starting at a keyframe.",
-      "outcome.remove-audio": "⟦todo⟧ A video with the sound removed.",
-      "outcome.extract-audio": "⟦todo⟧ The main audio track in its original encoding.",
-      "outcome.audio-convert": "⟦todo⟧ The main audio track in your chosen format.",
-      "option.mp4": "⟦todo⟧ A common format for sharing video.",
-      "option.mov": "⟦todo⟧ A QuickTime file.",
-      "option.mkv": "⟦todo⟧ A Matroska file that can hold many kinds of tracks.",
-      "option.webm": "⟦todo⟧ A web video file for compatible tracks.",
-      "option.wav": "⟦todo⟧ Uncompressed sound.",
-      "option.flac": "⟦todo⟧ Compresses audio while preserving samples at the chosen settings.",
-      "option.aac": "⟦todo⟧ Compressed audio in an M4A file.",
-      "option.opus": "⟦todo⟧ Compressed audio in an Opus file.",
-      "hint.sampleRate": "⟦todo⟧ Choose how often the audio is sampled.",
-      "hint.channels": "⟦todo⟧ Keep the channels or mix to mono or stereo.",
-      "missing.containers": "⟦todo⟧ Some file types are hidden because they cannot hold these tracks.",
-      "missing.encoders": "⟦todo⟧ Some audio formats are hidden because your browser cannot encode them at these settings.",
-      "missing.decoder": "⟦todo⟧ Your browser cannot decode this audio track.",
-      "inspecting": "⟦todo⟧ Reading file details…",
-      "working": "⟦todo⟧ Working…",
-      "ready": "⟦todo⟧ All yours.",
-      "keepOpen": "⟦todo⟧ Keep this tab open.",
-      "files": "⟦todo⟧ {n} files",
-      "filesOne": "⟦todo⟧ {n} file",
-      "addFiles": "⟦todo⟧ Add files",
-      "removeFile": "⟦todo⟧ Remove {name}",
-      "reset": "⟦todo⟧ Start over",
-      "cancel": "⟦todo⟧ Cancel",
-      "download": "⟦todo⟧ Download",
-      "downloadFile": "⟦todo⟧ Download {name}",
-      "duration": "⟦todo⟧ Duration {time}",
-      "video": "⟦todo⟧ Video",
-      "audio": "⟦todo⟧ Audio",
-      "subtitle": "⟦todo⟧ Subtitles",
-      "unknown": "⟦todo⟧ Unknown",
-      "dimensions": "⟦todo⟧ {width} × {height}",
-      "audioDetails": "⟦todo⟧ {channels} ch · {rate} Hz",
-      "timeHint": "⟦todo⟧ Use minutes and seconds, for example 01:23.4.",
-      "invalidTrim": "⟦todo⟧ Enter a start and end within the video duration.",
-      "actualTrim": "⟦todo⟧ Actual clip {start} to {end}",
-      "privacy": "⟦todo⟧ No upload. No account.",
-      "pcm-audio": "⟦todo⟧ Some players cannot play the PCM audio in this MP4.",
-      "codec.avc": "⟦todo⟧ H.264",
-      "codec.hevc": "⟦todo⟧ H.265",
-      "codec.vp8": "⟦todo⟧ VP8",
-      "codec.vp9": "⟦todo⟧ VP9",
-      "codec.av1": "⟦todo⟧ AV1",
-      "codec.aac": "⟦todo⟧ AAC",
-      "codec.opus": "⟦todo⟧ Opus",
-      "codec.mp3": "⟦todo⟧ MP3",
-      "codec.vorbis": "⟦todo⟧ Vorbis",
-      "codec.flac": "⟦todo⟧ FLAC",
-      "codec.pcm": "⟦todo⟧ PCM",
-      "codec.webvtt": "⟦todo⟧ WebVTT"
+      "menuLine": "Recorta video y guarda el sonido.",
+      "openGroup": "Abrir herramientas de audio y video",
+      "bubbleIdle": "Suelta tu audio o video.",
+      "dropHint": "MP4, MOV, MKV, WebM y audio",
+      "unsupportedNext": "Elige un archivo de audio o video compatible.",
+      "action.remux": "Cambiar contenedor de video",
+      "actionHint.remux": "Guarda las mismas pistas en otro tipo de archivo",
+      "action.trim": "Recortar video",
+      "actionHint.trim": "Corta un clip en un fotograma clave",
+      "action.remove-audio": "Quitar audio",
+      "actionHint.remove-audio": "Guarda la imagen sin sonido",
+      "action.extract-audio": "Extraer audio",
+      "actionHint.extract-audio": "Guarda el sonido original por separado",
+      "action.audio-convert": "Convertir audio",
+      "actionHint.audio-convert": "Cambia el formato del audio o los ajustes de muestreo",
+      "button.remux": "Cambiar contenedor",
+      "button.trim": "Recortar video",
+      "button.remove-audio": "Quitar audio",
+      "button.extract-audio": "Extraer audio",
+      "button.audio-convert": "Convertir audio",
+      "outcome.remux": "Las pistas originales en el tipo de archivo que elijas.",
+      "outcome.trim": "Un clip que empieza en un fotograma clave.",
+      "outcome.remove-audio": "Un video sin sonido.",
+      "outcome.extract-audio": "La pista de audio principal en su codificación original.",
+      "outcome.audio-convert": "La pista de audio principal en el formato que elijas.",
+      "option.mp4": "Un formato habitual para compartir video.",
+      "option.mov": "Un archivo de QuickTime.",
+      "option.mkv": "Un archivo Matroska que admite muchos tipos de pistas.",
+      "option.webm": "Un archivo de video web para pistas compatibles.",
+      "option.wav": "Sonido sin comprimir.",
+      "option.flac": "Comprime el audio y conserva las muestras con los ajustes elegidos.",
+      "option.aac": "Audio comprimido en un archivo M4A.",
+      "option.opus": "Audio comprimido en un archivo Opus.",
+      "hint.sampleRate": "Elige con qué frecuencia se muestrea el audio.",
+      "hint.channels": "Conserva los canales o mézclalos en mono o estéreo.",
+      "missing.containers": "Algunos tipos de archivo no se muestran porque no admiten estas pistas.",
+      "missing.encoders": "Algunos formatos de audio no se muestran porque tu navegador no puede codificarlos con estos ajustes.",
+      "missing.decoder": "Tu navegador no puede decodificar esta pista de audio.",
+      "inspecting": "Leyendo los datos del archivo…",
+      "working": "Procesando…",
+      "ready": "Listo, es tuyo.",
+      "keepOpen": "Mantén esta pestaña abierta.",
+      "files": "{n} archivos",
+      "filesOne": "{n} archivo",
+      "addFiles": "Añadir archivos",
+      "removeFile": "Quitar {name}",
+      "reset": "Empezar de nuevo",
+      "cancel": "Cancelar",
+      "download": "Descargar",
+      "downloadFile": "Descargar {name}",
+      "duration": "Duración {time}",
+      "video": "Video",
+      "audio": "Audio",
+      "subtitle": "Subtítulos",
+      "unknown": "Desconocido",
+      "dimensions": "{width} × {height}",
+      "audioDetails": "{channels} can. · {rate} Hz",
+      "timeHint": "Usa minutos y segundos, por ejemplo 01:23.4.",
+      "invalidTrim": "Escribe un inicio y un final dentro de la duración del video.",
+      "actualTrim": "Clip real: de {start} a {end}",
+      "privacy": "Sin subidas. Sin cuenta.",
+      "pcm-audio": "Algunos reproductores no pueden reproducir el audio PCM de este MP4.",
+      "codec.avc": "H.264",
+      "codec.hevc": "H.265",
+      "codec.vp8": "VP8",
+      "codec.vp9": "VP9",
+      "codec.av1": "AV1",
+      "codec.aac": "AAC",
+      "codec.opus": "Opus",
+      "codec.mp3": "MP3",
+      "codec.vorbis": "Vorbis",
+      "codec.flac": "FLAC",
+      "codec.pcm": "PCM",
+      "codec.webvtt": "WebVTT"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "input-unsupported": "⟦todo⟧ This file or track could not be opened. Try a supported file.",
-      "decode-unavailable": "⟦todo⟧ Your browser could not decode this audio track.",
-      "codec-not-allowed-in-container": "⟦todo⟧ The selected file type cannot hold these tracks. Choose another file type.",
-      "audio-encode-unavailable": "⟦todo⟧ Your browser cannot make that audio format at these settings.",
-      "storage-required": "⟦todo⟧ Local storage is unavailable or full. Free some space or choose a smaller file.",
-      "cancelled": "⟦todo⟧ Processing stopped.",
-      "invalid-options": "⟦todo⟧ Check the settings and try again.",
-      "internal-error": "⟦todo⟧ Could not finish this file. Try again.",
-      "file-unavailable": "⟦todo⟧ The local file is unavailable. Choose it again.",
-      "export-failed": "⟦todo⟧ Could not save the download. Try again."
+      "input-unsupported": "No se pudo abrir este archivo o esta pista. Prueba con un archivo compatible.",
+      "decode-unavailable": "Tu navegador no pudo decodificar esta pista de audio.",
+      "codec-not-allowed-in-container": "El tipo de archivo elegido no admite estas pistas. Elige otro tipo de archivo.",
+      "audio-encode-unavailable": "Tu navegador no puede crear ese formato de audio con estos ajustes.",
+      "storage-required": "El almacenamiento local no está disponible o está lleno. Libera espacio o elige un archivo más pequeño.",
+      "cancelled": "Procesamiento detenido.",
+      "invalid-options": "Revisa los ajustes e inténtalo de nuevo.",
+      "internal-error": "No se pudo completar este archivo. Inténtalo de nuevo.",
+      "file-unavailable": "El archivo local no está disponible. Vuelve a elegirlo.",
+      "export-failed": "No se pudo guardar la descarga. Inténtalo de nuevo."
     }
   },
   "presets": {
     "mov-to-mp4": {
-      "title": "⟦todo⟧ MOV to MP4",
-      "h1": "⟦todo⟧ Convert MOV to MP4.",
-      "tagline": "⟦todo⟧ Keep the original picture and sound.",
-      "description": "⟦todo⟧ Copy the picture and audio from MOV to MP4 on your device without re-encoding.",
-      "answer": "⟦todo⟧ MOV to MP4 copies compatible video and audio tracks into an MP4 file on your device. There is no re-encoding, so the picture and sound quality stay the same. It removes subtitles and descriptive tags such as title and location. Some players cannot play PCM audio in MP4.",
+      "title": "Convertir MOV a MP4",
+      "h1": "Convierte MOV a MP4.",
+      "tagline": "Conserva la imagen y el sonido originales.",
+      "description": "Convierte MOV a MP4 en tu dispositivo: la imagen y el audio se copian sin volver a codificarlos.",
+      "answer": "Convertir MOV a MP4 copia las pistas de video y audio compatibles a un archivo MP4 en tu dispositivo. No se vuelve a codificar nada, así que la calidad de imagen y de sonido no cambia. Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Algunos reproductores no pueden reproducir audio PCM en MP4.",
       "steps": [
-        "⟦todo⟧ Choose a MOV file.",
-        "⟦todo⟧ Confirm MP4 as the file type.",
-        "⟦todo⟧ Change the container and download the MP4."
+        "Elige un archivo MOV.",
+        "Confirma MP4 como tipo de archivo.",
+        "Cambia el contenedor y descarga el MP4."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the quality change?",
-          "a": "⟦todo⟧ The picture and audio tracks are copied without re-encoding. Quality stays the same."
+          "q": "¿Cambiará la calidad?",
+          "a": "Las pistas de imagen y de audio se copian sin volver a codificarlas. La calidad no cambia."
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "¿Qué pasa con los datos del archivo?",
+          "a": "Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Tu archivo se procesa en este dispositivo."
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "¿Puedo abrir AVI, WMV o FLV?",
+          "a": "Esta herramienta lee MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC y Ogg. No puede leer AVI, WMV ni FLV."
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "¿Qué navegadores puedo usar?",
+          "a": "Usa un navegador de escritorio actual o Safari 26 o posterior. Mantén la pestaña abierta mientras se procesa tu archivo."
         }
       ]
     },
     "trim-video": {
-      "title": "⟦todo⟧ Fast video trim",
-      "h1": "⟦todo⟧ Trim a video.",
-      "tagline": "⟦todo⟧ Keep the part you want.",
-      "description": "⟦todo⟧ Trim a video without re-encoding and see where the saved clip starts and ends.",
-      "answer": "⟦todo⟧ Fast video trim saves a clip without re-encoding, so the original picture and sound quality stay the same. It starts at the nearest keyframe at or before your chosen start and shows the actual range. The clip can include extra frames around the cut. Subtitles and descriptive tags are removed.",
+      "title": "Recortar video sin volver a codificar",
+      "h1": "Recorta un video.",
+      "tagline": "Quédate con la parte que quieres.",
+      "description": "Recorta un video sin volver a codificarlo y mira dónde empieza y termina el clip guardado.",
+      "answer": "El recorte rápido de video guarda un clip sin volver a codificarlo, así que la calidad original de imagen y sonido no cambia. El clip empieza en el fotograma clave más cercano situado en el inicio que elijas o antes, y se muestra el rango real. Puede incluir fotogramas de más alrededor del corte. Se quitan los subtítulos y las etiquetas descriptivas.",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Enter the start and end times.",
-        "⟦todo⟧ Trim, check the actual range and download."
+        "Elige un video.",
+        "Escribe el inicio y el final.",
+        "Recorta, revisa el rango real y descarga."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Why did the start time move?",
-          "a": "⟦todo⟧ A keyframe can start playback by itself. Fast trim uses the closest keyframe at or before your chosen start."
+          "q": "¿Por qué se movió el inicio?",
+          "a": "Un fotograma clave puede iniciar la reproducción por sí solo. El recorte rápido usa el fotograma clave más cercano situado en el inicio que elijas o antes."
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "¿Qué pasa con los datos del archivo?",
+          "a": "Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Tu archivo se procesa en este dispositivo."
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "¿Puedo abrir AVI, WMV o FLV?",
+          "a": "Esta herramienta lee MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC y Ogg. No puede leer AVI, WMV ni FLV."
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "¿Qué navegadores puedo usar?",
+          "a": "Usa un navegador de escritorio actual o Safari 26 o posterior. Mantén la pestaña abierta mientras se procesa tu archivo."
         }
       ]
     },
     "remove-audio-from-video": {
-      "title": "⟦todo⟧ Remove audio from video",
-      "h1": "⟦todo⟧ Remove audio from video.",
-      "tagline": "⟦todo⟧ Save a silent copy.",
-      "description": "⟦todo⟧ Remove all sound from a video on your device while keeping the original picture quality.",
-      "answer": "⟦todo⟧ Remove audio from video saves a silent file by copying its video tracks and leaving out every audio track. The picture quality stays the same because there is no re-encoding. The output keeps the input container. Subtitles and descriptive tags such as title and location are removed during export.",
+      "title": "Quitar audio de un video",
+      "h1": "Quita el audio de un video.",
+      "tagline": "Guarda una copia sin sonido.",
+      "description": "Quita todo el audio de un video en tu dispositivo y conserva la calidad de imagen original.",
+      "answer": "Quitar audio de un video guarda un archivo sin sonido: copia sus pistas de video y deja fuera todas las pistas de audio. La calidad de imagen no cambia porque no se vuelve a codificar. El resultado mantiene el contenedor del archivo de entrada. Al exportar se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación.",
       "steps": [
-        "⟦todo⟧ Choose a video with sound.",
-        "⟦todo⟧ Select Remove audio.",
-        "⟦todo⟧ Download the silent copy."
+        "Elige un video con sonido.",
+        "Elige Quitar audio.",
+        "Descarga la copia sin sonido."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the picture look the same?",
-          "a": "⟦todo⟧ The tool copies the video without re-encoding. The original picture quality stays the same."
+          "q": "¿La imagen se verá igual?",
+          "a": "La herramienta copia el video sin volver a codificarlo. La calidad de imagen original no cambia."
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "¿Qué pasa con los datos del archivo?",
+          "a": "Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Tu archivo se procesa en este dispositivo."
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "¿Puedo abrir AVI, WMV o FLV?",
+          "a": "Esta herramienta lee MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC y Ogg. No puede leer AVI, WMV ni FLV."
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "¿Qué navegadores puedo usar?",
+          "a": "Usa un navegador de escritorio actual o Safari 26 o posterior. Mantén la pestaña abierta mientras se procesa tu archivo."
         }
       ]
     },
     "extract-audio": {
-      "title": "⟦todo⟧ Extract audio from video",
-      "h1": "⟦todo⟧ Extract audio from video.",
-      "tagline": "⟦todo⟧ Save the original sound.",
-      "description": "⟦todo⟧ Copy the main audio track from a video into its own file on your device.",
-      "answer": "⟦todo⟧ Extract audio saves the main audio track as a separate file on your device. The sound is copied without re-encoding, so quality stays the same. The download format depends on the original audio encoding. The output contains no picture or subtitles, and descriptive tags like title and location are removed.",
+      "title": "Extraer audio de un video",
+      "h1": "Extrae el audio de un video.",
+      "tagline": "Guarda el sonido original.",
+      "description": "Extrae el audio de un video: su pista de audio principal se copia a un archivo aparte en tu dispositivo.",
+      "answer": "Extraer audio guarda la pista de audio principal como un archivo aparte en tu dispositivo. El sonido se copia sin volver a codificarlo, así que la calidad no cambia. El formato de la descarga depende de la codificación original del audio. El resultado no incluye imagen ni subtítulos, y se quitan las etiquetas descriptivas, como el título y la ubicación.",
       "steps": [
-        "⟦todo⟧ Choose a file with sound.",
-        "⟦todo⟧ Check the audio track listed.",
-        "⟦todo⟧ Extract and download the sound."
+        "Elige un archivo con sonido.",
+        "Revisa la pista de audio que aparece.",
+        "Extrae y descarga el sonido."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which audio file will I get?",
-          "a": "⟦todo⟧ AAC becomes M4A, Opus becomes an Opus file, and MP3 stays MP3. PCM becomes WAV, FLAC stays FLAC, and Vorbis becomes Ogg."
+          "q": "¿Qué archivo de audio obtendré?",
+          "a": "AAC pasa a M4A, Opus pasa a un archivo Opus y MP3 sigue en MP3. PCM pasa a WAV, FLAC sigue en FLAC y Vorbis pasa a Ogg."
         },
         {
-          "q": "⟦todo⟧ Can I save as MP3?",
-          "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+          "q": "¿Puedo guardar en MP3?",
+          "a": "MP3 no está disponible como formato de conversión. Puedes extraer una pista MP3 existente en su formato original."
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "¿Qué pasa con los datos del archivo?",
+          "a": "Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Tu archivo se procesa en este dispositivo."
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "¿Puedo abrir AVI, WMV o FLV?",
+          "a": "Esta herramienta lee MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC y Ogg. No puede leer AVI, WMV ni FLV."
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "¿Qué navegadores puedo usar?",
+          "a": "Usa un navegador de escritorio actual o Safari 26 o posterior. Mantén la pestaña abierta mientras se procesa tu archivo."
         }
       ]
     },
     "wav-to-flac": {
-      "title": "⟦todo⟧ WAV to FLAC",
-      "h1": "⟦todo⟧ Convert WAV to FLAC.",
-      "tagline": "⟦todo⟧ Keep your samples in a FLAC file.",
-      "description": "⟦todo⟧ Turn WAV into FLAC on your device and keep the original sample rate and channels.",
-      "answer": "⟦todo⟧ WAV to FLAC compresses uncompressed WAV audio on your device. With compatible PCM audio and the original rate and channel settings, FLAC preserves the samples. You can also change the sample rate or mix the channels before saving. Descriptive tags are removed, and the original file stays on your device.",
+      "title": "Convertir WAV a FLAC",
+      "h1": "Convierte WAV a FLAC.",
+      "tagline": "Conserva tus muestras en un archivo FLAC.",
+      "description": "Convierte WAV a FLAC en tu dispositivo y conserva la frecuencia de muestreo y los canales originales.",
+      "answer": "Convertir WAV a FLAC comprime audio WAV sin comprimir en tu dispositivo. Con audio PCM compatible y la frecuencia y los canales originales, FLAC conserva las muestras. También puedes cambiar la frecuencia de muestreo o mezclar los canales antes de guardar. Se quitan las etiquetas descriptivas y el archivo original se queda en tu dispositivo.",
       "steps": [
-        "⟦todo⟧ Choose a WAV file.",
-        "⟦todo⟧ Confirm FLAC and your sample settings.",
-        "⟦todo⟧ Convert and download the FLAC."
+        "Elige un archivo WAV.",
+        "Confirma FLAC y tus ajustes de muestreo.",
+        "Convierte y descarga el FLAC."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will FLAC change the sound?",
-          "a": "⟦todo⟧ FLAC preserves the samples from compatible PCM audio. Keep the original rate and channels to avoid resampling or mixing."
+          "q": "¿FLAC cambia el sonido?",
+          "a": "FLAC conserva las muestras del audio PCM compatible. Mantén la frecuencia y los canales originales para evitar el remuestreo o la mezcla."
         },
         {
-          "q": "⟦todo⟧ Can I save as MP3?",
-          "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+          "q": "¿Puedo guardar en MP3?",
+          "a": "MP3 no está disponible como formato de conversión. Puedes extraer una pista MP3 existente en su formato original."
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "¿Qué pasa con los datos del archivo?",
+          "a": "Se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación. Tu archivo se procesa en este dispositivo."
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "¿Puedo abrir AVI, WMV o FLV?",
+          "a": "Esta herramienta lee MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC y Ogg. No puede leer AVI, WMV ni FLV."
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "¿Qué navegadores puedo usar?",
+          "a": "Usa un navegador de escritorio actual o Safari 26 o posterior. Mantén la pestaña abierta mientras se procesa tu archivo."
         }
       ]
     }

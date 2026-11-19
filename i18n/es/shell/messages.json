@@ -37,8 +37,8 @@
     "textOne": "{n} documento",
     "archives": "{n} archivos comprimidos",
     "archivesOne": "{n} archivo comprimido",
-    "media": "⟦todo⟧ {n} audio and video files",
-    "mediaOne": "⟦todo⟧ {n} audio or video file",
+    "media": "{n} archivos de audio y video",
+    "mediaOne": "{n} archivo de audio o video",
     "other": "{n} archivos",
     "otherOne": "{n} archivo"
   },
@@ -86,7 +86,7 @@
     "tables": "tabla",
     "text": "documento",
     "archives": "ZIP",
-    "media": "⟦todo⟧ audio or video"
+    "media": "audio o video"
   },
   "dragSeparator": " · ",
   "searchTools": "Buscar herramienta",

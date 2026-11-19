@@ -1,323 +1,323 @@
 {
   "content": {
-    "title": "⟦todo⟧ Audio and video tools",
-    "h1": "⟦todo⟧ Edit audio and video.",
-    "tagline": "⟦todo⟧ Change the file type, trim a clip or save its sound.",
-    "description": "⟦todo⟧ Change a video container, trim at a keyframe, mute a video, extract sound or convert WAV to FLAC on your device.",
-    "answer": "⟦todo⟧ Audio and video tools can change a container, trim video, remove sound, extract an audio track or convert audio to WAV or FLAC. Track copies keep the original quality. Audio conversion may also offer AAC or Opus when your browser provides an encoder. The tool removes subtitles and descriptive tags.",
+    "title": "音声・動画ツール",
+    "h1": "音声と動画を編集。",
+    "tagline": "ファイル形式の変更、動画のカット、音声の保存。",
+    "description": "動画のコンテナ変更、キーフレームでのカット、音声の削除と抽出、WAVからFLACへの変換を端末上で。",
+    "answer": "音声・動画ツールでは、コンテナの変更、動画のカット、音声の削除、音声トラックの抽出、WAVやFLACへの音声変換ができます。トラックをコピーする処理では、元の品質が保たれます。ブラウザがエンコーダーを備えていれば、音声変換でAACやOpusを選べる場合もあります。字幕とタグ情報は削除されます。",
     "featureList": [
-      "⟦todo⟧ Processing on your device",
-      "⟦todo⟧ Track copying",
-      "⟦todo⟧ WAV and FLAC conversion"
+      "端末上で処理",
+      "トラックのコピー",
+      "WAV・FLAC変換"
     ],
     "steps": [
-      "⟦todo⟧ Choose an audio or video file.",
-      "⟦todo⟧ Pick an action and check the settings.",
-      "⟦todo⟧ Download the result."
+      "音声か動画のファイルを選びます。",
+      "操作を選び、設定を確認します。",
+      "結果をダウンロードします。"
     ],
     "faq": [
       {
-        "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-        "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+        "q": "AVI、WMV、FLVは開けますか？",
+        "a": "このツールで読み込めるのは、MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC、Oggです。AVI、WMV、FLVは読み込めません。"
       },
       {
-        "q": "⟦todo⟧ What happens to file details?",
-        "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+        "q": "ファイルの情報はどうなりますか？",
+        "a": "字幕と、タイトルや位置情報などのタグ情報は削除されます。ファイルはこの端末で処理されます。"
       },
       {
-        "q": "⟦todo⟧ Can I save as MP3?",
-        "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+        "q": "MP3で保存できますか？",
+        "a": "変換先の形式としてMP3は選べません。既存のMP3トラックなら、元の形式のまま抽出できます。"
       },
       {
-        "q": "⟦todo⟧ Which browsers can I use?",
-        "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+        "q": "どのブラウザで使えますか？",
+        "a": "最新のデスクトップ版ブラウザか、Safari 26以降を使ってください。ファイルの処理中は、タブを開いたままにしてください。"
       }
     ],
     "paramLabels": {
-      "16000": "⟦todo⟧ 16 kHz",
-      "44100": "⟦todo⟧ 44.1 kHz",
-      "48000": "⟦todo⟧ 48 kHz",
-      "container": "⟦todo⟧ File type",
-      "mp4": "⟦todo⟧ MP4",
-      "mov": "⟦todo⟧ MOV",
-      "mkv": "⟦todo⟧ MKV",
-      "webm": "⟦todo⟧ WebM",
-      "mode": "⟦todo⟧ Trim mode",
-      "fast": "⟦todo⟧ Fast trim",
-      "start": "⟦todo⟧ Start time",
-      "end": "⟦todo⟧ End time",
-      "audioFormat": "⟦todo⟧ Audio format",
-      "wav": "⟦todo⟧ WAV",
-      "flac": "⟦todo⟧ FLAC",
-      "aac": "⟦todo⟧ AAC",
-      "opus": "⟦todo⟧ Opus",
-      "sampleRate": "⟦todo⟧ Sample rate",
-      "keep": "⟦todo⟧ Keep original",
-      "channels": "⟦todo⟧ Channels",
-      "mono": "⟦todo⟧ Mono",
-      "stereo": "⟦todo⟧ Stereo"
+      "16000": "16 kHz",
+      "44100": "44.1 kHz",
+      "48000": "48 kHz",
+      "container": "ファイル形式",
+      "mp4": "MP4",
+      "mov": "MOV",
+      "mkv": "MKV",
+      "webm": "WebM",
+      "mode": "カットの方法",
+      "fast": "高速カット",
+      "start": "開始時間",
+      "end": "終了時間",
+      "audioFormat": "音声の形式",
+      "wav": "WAV",
+      "flac": "FLAC",
+      "aac": "AAC",
+      "opus": "Opus",
+      "sampleRate": "サンプリングレート",
+      "keep": "元のまま",
+      "channels": "チャンネル",
+      "mono": "モノラル",
+      "stereo": "ステレオ"
     },
     "ui": {
-      "video/mp4": "⟦todo⟧ MP4",
-      "video/quicktime": "⟦todo⟧ MOV",
-      "video/x-matroska": "⟦todo⟧ MKV",
-      "video/webm": "⟦todo⟧ WebM",
-      "audio/wav": "⟦todo⟧ WAV",
-      "audio/flac": "⟦todo⟧ FLAC",
-      "audio/mpeg": "⟦todo⟧ MP3",
-      "audio/mp4": "⟦todo⟧ M4A",
-      "audio/aac": "⟦todo⟧ AAC",
-      "audio/ogg": "⟦todo⟧ Ogg",
-      "audio/x-matroska": "⟦todo⟧ Matroska audio",
-      "audio/webm": "⟦todo⟧ WebM audio",
+      "video/mp4": "MP4",
+      "video/quicktime": "MOV",
+      "video/x-matroska": "MKV",
+      "video/webm": "WebM",
+      "audio/wav": "WAV",
+      "audio/flac": "FLAC",
+      "audio/mpeg": "MP3",
+      "audio/mp4": "M4A",
+      "audio/aac": "AAC",
+      "audio/ogg": "Ogg",
+      "audio/x-matroska": "Matroska音声",
+      "audio/webm": "WebM音声",
       "menuBadge": "AV",
-      "menuLine": "⟦todo⟧ Trim video and save sound.",
-      "openGroup": "⟦todo⟧ Open media tools",
-      "bubbleIdle": "⟦todo⟧ Drop your audio or video.",
-      "dropHint": "⟦todo⟧ MP4, MOV, MKV, WebM and audio",
-      "unsupportedNext": "⟦todo⟧ Choose a supported audio or video file.",
-      "action.remux": "⟦todo⟧ Change video container",
-      "actionHint.remux": "⟦todo⟧ Save the same tracks in another file type",
-      "action.trim": "⟦todo⟧ Trim video",
-      "actionHint.trim": "⟦todo⟧ Cut a clip at a keyframe",
-      "action.remove-audio": "⟦todo⟧ Remove audio",
-      "actionHint.remove-audio": "⟦todo⟧ Save the picture without sound",
-      "action.extract-audio": "⟦todo⟧ Extract audio",
-      "actionHint.extract-audio": "⟦todo⟧ Save the original sound separately",
-      "action.audio-convert": "⟦todo⟧ Convert audio",
-      "actionHint.audio-convert": "⟦todo⟧ Change audio format or sample settings",
-      "button.remux": "⟦todo⟧ Change container",
-      "button.trim": "⟦todo⟧ Trim video",
-      "button.remove-audio": "⟦todo⟧ Remove audio",
-      "button.extract-audio": "⟦todo⟧ Extract audio",
-      "button.audio-convert": "⟦todo⟧ Convert audio",
-      "outcome.remux": "⟦todo⟧ The original tracks in your chosen file type.",
-      "outcome.trim": "⟦todo⟧ A clip starting at a keyframe.",
-      "outcome.remove-audio": "⟦todo⟧ A video with the sound removed.",
-      "outcome.extract-audio": "⟦todo⟧ The main audio track in its original encoding.",
-      "outcome.audio-convert": "⟦todo⟧ The main audio track in your chosen format.",
-      "option.mp4": "⟦todo⟧ A common format for sharing video.",
-      "option.mov": "⟦todo⟧ A QuickTime file.",
-      "option.mkv": "⟦todo⟧ A Matroska file that can hold many kinds of tracks.",
-      "option.webm": "⟦todo⟧ A web video file for compatible tracks.",
-      "option.wav": "⟦todo⟧ Uncompressed sound.",
-      "option.flac": "⟦todo⟧ Compresses audio while preserving samples at the chosen settings.",
-      "option.aac": "⟦todo⟧ Compressed audio in an M4A file.",
-      "option.opus": "⟦todo⟧ Compressed audio in an Opus file.",
-      "hint.sampleRate": "⟦todo⟧ Choose how often the audio is sampled.",
-      "hint.channels": "⟦todo⟧ Keep the channels or mix to mono or stereo.",
-      "missing.containers": "⟦todo⟧ Some file types are hidden because they cannot hold these tracks.",
-      "missing.encoders": "⟦todo⟧ Some audio formats are hidden because your browser cannot encode them at these settings.",
-      "missing.decoder": "⟦todo⟧ Your browser cannot decode this audio track.",
-      "inspecting": "⟦todo⟧ Reading file details…",
-      "working": "⟦todo⟧ Working…",
-      "ready": "⟦todo⟧ All yours.",
-      "keepOpen": "⟦todo⟧ Keep this tab open.",
-      "files": "⟦todo⟧ {n} files",
-      "filesOne": "⟦todo⟧ {n} file",
-      "addFiles": "⟦todo⟧ Add files",
-      "removeFile": "⟦todo⟧ Remove {name}",
-      "reset": "⟦todo⟧ Start over",
-      "cancel": "⟦todo⟧ Cancel",
-      "download": "⟦todo⟧ Download",
-      "downloadFile": "⟦todo⟧ Download {name}",
-      "duration": "⟦todo⟧ Duration {time}",
-      "video": "⟦todo⟧ Video",
-      "audio": "⟦todo⟧ Audio",
-      "subtitle": "⟦todo⟧ Subtitles",
-      "unknown": "⟦todo⟧ Unknown",
-      "dimensions": "⟦todo⟧ {width} × {height}",
-      "audioDetails": "⟦todo⟧ {channels} ch · {rate} Hz",
-      "timeHint": "⟦todo⟧ Use minutes and seconds, for example 01:23.4.",
-      "invalidTrim": "⟦todo⟧ Enter a start and end within the video duration.",
-      "actualTrim": "⟦todo⟧ Actual clip {start} to {end}",
-      "privacy": "⟦todo⟧ No upload. No account.",
-      "pcm-audio": "⟦todo⟧ Some players cannot play the PCM audio in this MP4.",
-      "codec.avc": "⟦todo⟧ H.264",
-      "codec.hevc": "⟦todo⟧ H.265",
-      "codec.vp8": "⟦todo⟧ VP8",
-      "codec.vp9": "⟦todo⟧ VP9",
-      "codec.av1": "⟦todo⟧ AV1",
-      "codec.aac": "⟦todo⟧ AAC",
-      "codec.opus": "⟦todo⟧ Opus",
-      "codec.mp3": "⟦todo⟧ MP3",
-      "codec.vorbis": "⟦todo⟧ Vorbis",
-      "codec.flac": "⟦todo⟧ FLAC",
-      "codec.pcm": "⟦todo⟧ PCM",
-      "codec.webvtt": "⟦todo⟧ WebVTT"
+      "menuLine": "動画のカット、音声の保存。",
+      "openGroup": "音声・動画ツールを開く",
+      "bubbleIdle": "音声か動画をドロップしてください。",
+      "dropHint": "MP4、MOV、MKV、WebM、音声ファイル",
+      "unsupportedNext": "対応している音声か動画のファイルを選んでください。",
+      "action.remux": "動画のコンテナを変更",
+      "actionHint.remux": "同じトラックを別のファイル形式で保存",
+      "action.trim": "動画をカット",
+      "actionHint.trim": "キーフレームの位置でクリップを切り出す",
+      "action.remove-audio": "音声を削除",
+      "actionHint.remove-audio": "音声なしで映像を保存",
+      "action.extract-audio": "音声を抽出",
+      "actionHint.extract-audio": "元の音声を別のファイルに保存",
+      "action.audio-convert": "音声を変換",
+      "actionHint.audio-convert": "音声の形式やサンプリング設定を変更",
+      "button.remux": "コンテナを変更",
+      "button.trim": "動画をカット",
+      "button.remove-audio": "音声を削除",
+      "button.extract-audio": "音声を抽出",
+      "button.audio-convert": "音声を変換",
+      "outcome.remux": "元のトラックを、選んだファイル形式に収めます。",
+      "outcome.trim": "キーフレームから始まるクリップができます。",
+      "outcome.remove-audio": "音声を削除した動画ができます。",
+      "outcome.extract-audio": "メインの音声トラックを、元のエンコードのまま保存します。",
+      "outcome.audio-convert": "メインの音声トラックを、選んだ形式で保存します。",
+      "option.mp4": "動画の共有によく使われる形式です。",
+      "option.mov": "QuickTimeのファイルです。",
+      "option.mkv": "さまざまな種類のトラックを収められるMatroskaファイルです。",
+      "option.webm": "対応するトラック向けのWeb動画ファイルです。",
+      "option.wav": "非圧縮の音声です。",
+      "option.flac": "選んだ設定でのサンプルを保ったまま、音声を圧縮します。",
+      "option.aac": "M4Aファイルに入った圧縮音声です。",
+      "option.opus": "Opusファイルに入った圧縮音声です。",
+      "hint.sampleRate": "音声をサンプリングする頻度を選びます。",
+      "hint.channels": "チャンネルをそのまま残すか、モノラルかステレオにミックスします。",
+      "missing.containers": "これらのトラックを収められないため、一部のファイル形式は表示していません。",
+      "missing.encoders": "お使いのブラウザがこの設定でエンコードできないため、一部の音声形式は表示していません。",
+      "missing.decoder": "お使いのブラウザでは、この音声トラックをデコードできません。",
+      "inspecting": "ファイルの情報を読み込んでいます…",
+      "working": "処理中…",
+      "ready": "できあがり。",
+      "keepOpen": "このタブは開いたままにしてください。",
+      "files": "{n}件のファイル",
+      "filesOne": "{n}件のファイル",
+      "addFiles": "ファイルを追加",
+      "removeFile": "{name}を取り除く",
+      "reset": "最初からやり直す",
+      "cancel": "中止",
+      "download": "ダウンロード",
+      "downloadFile": "{name}をダウンロード",
+      "duration": "再生時間：{time}",
+      "video": "映像",
+      "audio": "音声",
+      "subtitle": "字幕",
+      "unknown": "不明",
+      "dimensions": "{width} × {height}",
+      "audioDetails": "{channels} ch · {rate} Hz",
+      "timeHint": "分と秒で入力してください（例：01:23.4）。",
+      "invalidTrim": "動画の長さの範囲内で、開始と終了を入力してください。",
+      "actualTrim": "実際のクリップ：{start}〜{end}",
+      "privacy": "アップロードなし。登録不要。",
+      "pcm-audio": "このMP4のPCM音声は、プレーヤーによっては再生できません。",
+      "codec.avc": "H.264",
+      "codec.hevc": "H.265",
+      "codec.vp8": "VP8",
+      "codec.vp9": "VP9",
+      "codec.av1": "AV1",
+      "codec.aac": "AAC",
+      "codec.opus": "Opus",
+      "codec.mp3": "MP3",
+      "codec.vorbis": "Vorbis",
+      "codec.flac": "FLAC",
+      "codec.pcm": "PCM",
+      "codec.webvtt": "WebVTT"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "input-unsupported": "⟦todo⟧ This file or track could not be opened. Try a supported file.",
-      "decode-unavailable": "⟦todo⟧ Your browser could not decode this audio track.",
-      "codec-not-allowed-in-container": "⟦todo⟧ The selected file type cannot hold these tracks. Choose another file type.",
-      "audio-encode-unavailable": "⟦todo⟧ Your browser cannot make that audio format at these settings.",
-      "storage-required": "⟦todo⟧ Local storage is unavailable or full. Free some space or choose a smaller file.",
-      "cancelled": "⟦todo⟧ Processing stopped.",
-      "invalid-options": "⟦todo⟧ Check the settings and try again.",
-      "internal-error": "⟦todo⟧ Could not finish this file. Try again.",
-      "file-unavailable": "⟦todo⟧ The local file is unavailable. Choose it again.",
-      "export-failed": "⟦todo⟧ Could not save the download. Try again."
+      "input-unsupported": "このファイルまたはトラックを開けませんでした。対応しているファイルでお試しください。",
+      "decode-unavailable": "お使いのブラウザでは、この音声トラックをデコードできませんでした。",
+      "codec-not-allowed-in-container": "選んだファイル形式には、これらのトラックを収められません。別のファイル形式を選んでください。",
+      "audio-encode-unavailable": "お使いのブラウザでは、この設定でその音声形式を作成できません。",
+      "storage-required": "端末内の保存領域が使えないか、いっぱいです。空きを作るか、小さいファイルを選んでください。",
+      "cancelled": "処理を中止しました。",
+      "invalid-options": "設定を確認して、もう一度お試しください。",
+      "internal-error": "このファイルの処理を完了できませんでした。もう一度お試しください。",
+      "file-unavailable": "端末上のファイルを利用できません。もう一度選んでください。",
+      "export-failed": "ダウンロードを保存できませんでした。もう一度お試しください。"
     }
   },
   "presets": {
     "mov-to-mp4": {
-      "title": "⟦todo⟧ MOV to MP4",
-      "h1": "⟦todo⟧ Convert MOV to MP4.",
-      "tagline": "⟦todo⟧ Keep the original picture and sound.",
-      "description": "⟦todo⟧ Copy the picture and audio from MOV to MP4 on your device without re-encoding.",
-      "answer": "⟦todo⟧ MOV to MP4 copies compatible video and audio tracks into an MP4 file on your device. There is no re-encoding, so the picture and sound quality stay the same. It removes subtitles and descriptive tags such as title and location. Some players cannot play PCM audio in MP4.",
+      "title": "MOVをMP4に変換",
+      "h1": "MOVをMP4に変換。",
+      "tagline": "映像も音声も、元のまま。",
+      "description": "MOVの映像と音声を、再エンコードせずにMP4へコピー。端末上で変換します。",
+      "answer": "「MOVをMP4に変換」は、互換性のある映像と音声のトラックを、端末上でMP4ファイルにコピーします。再エンコードしないため、映像と音声の品質は変わりません。字幕と、タイトルや位置情報などのタグ情報は削除されます。MP4内のPCM音声は、プレーヤーによっては再生できません。",
       "steps": [
-        "⟦todo⟧ Choose a MOV file.",
-        "⟦todo⟧ Confirm MP4 as the file type.",
-        "⟦todo⟧ Change the container and download the MP4."
+        "MOVファイルを選びます。",
+        "ファイル形式がMP4になっていることを確認します。",
+        "コンテナを変更して、MP4をダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the quality change?",
-          "a": "⟦todo⟧ The picture and audio tracks are copied without re-encoding. Quality stays the same."
+          "q": "画質や音質は変わりますか？",
+          "a": "映像と音声のトラックは、再エンコードせずにコピーされます。品質は変わりません。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "ファイルの情報はどうなりますか？",
+          "a": "字幕と、タイトルや位置情報などのタグ情報は削除されます。ファイルはこの端末で処理されます。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "AVI、WMV、FLVは開けますか？",
+          "a": "このツールで読み込めるのは、MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC、Oggです。AVI、WMV、FLVは読み込めません。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "どのブラウザで使えますか？",
+          "a": "最新のデスクトップ版ブラウザか、Safari 26以降を使ってください。ファイルの処理中は、タブを開いたままにしてください。"
         }
       ]
     },
     "trim-video": {
-      "title": "⟦todo⟧ Fast video trim",
-      "h1": "⟦todo⟧ Trim a video.",
-      "tagline": "⟦todo⟧ Keep the part you want.",
-      "description": "⟦todo⟧ Trim a video without re-encoding and see where the saved clip starts and ends.",
-      "answer": "⟦todo⟧ Fast video trim saves a clip without re-encoding, so the original picture and sound quality stay the same. It starts at the nearest keyframe at or before your chosen start and shows the actual range. The clip can include extra frames around the cut. Subtitles and descriptive tags are removed.",
+      "title": "動画の高速カット",
+      "h1": "動画をカット。",
+      "tagline": "必要な部分だけを残す。",
+      "description": "動画を再エンコードせずにカット。保存されるクリップの開始位置と終了位置を確認できます。",
+      "answer": "「動画の高速カット」は、再エンコードせずにクリップを保存するため、元の映像と音声の品質は変わりません。クリップは、指定した開始位置かそれより前の、いちばん近いキーフレームから始まり、実際の範囲が表示されます。カット位置の前後に、余分なフレームが含まれることがあります。字幕とタグ情報は削除されます。",
       "steps": [
-        "⟦todo⟧ Choose a video.",
-        "⟦todo⟧ Enter the start and end times.",
-        "⟦todo⟧ Trim, check the actual range and download."
+        "動画を選びます。",
+        "開始時間と終了時間を入力します。",
+        "カットして実際の範囲を確認し、ダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Why did the start time move?",
-          "a": "⟦todo⟧ A keyframe can start playback by itself. Fast trim uses the closest keyframe at or before your chosen start."
+          "q": "開始時間がずれたのはなぜですか？",
+          "a": "キーフレームは、それだけで再生を始められるフレームです。高速カットでは、指定した開始位置かそれより前の、いちばん近いキーフレームを使います。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "ファイルの情報はどうなりますか？",
+          "a": "字幕と、タイトルや位置情報などのタグ情報は削除されます。ファイルはこの端末で処理されます。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "AVI、WMV、FLVは開けますか？",
+          "a": "このツールで読み込めるのは、MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC、Oggです。AVI、WMV、FLVは読み込めません。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "どのブラウザで使えますか？",
+          "a": "最新のデスクトップ版ブラウザか、Safari 26以降を使ってください。ファイルの処理中は、タブを開いたままにしてください。"
         }
       ]
     },
     "remove-audio-from-video": {
-      "title": "⟦todo⟧ Remove audio from video",
-      "h1": "⟦todo⟧ Remove audio from video.",
-      "tagline": "⟦todo⟧ Save a silent copy.",
-      "description": "⟦todo⟧ Remove all sound from a video on your device while keeping the original picture quality.",
-      "answer": "⟦todo⟧ Remove audio from video saves a silent file by copying its video tracks and leaving out every audio track. The picture quality stays the same because there is no re-encoding. The output keeps the input container. Subtitles and descriptive tags such as title and location are removed during export.",
+      "title": "動画の音声を削除",
+      "h1": "動画の音声を削除。",
+      "tagline": "音のないコピーを保存。",
+      "description": "動画の音声をすべて端末上で削除。映像は元の画質のまま保ちます。",
+      "answer": "「動画の音声を削除」は、映像トラックをコピーし、音声トラックをすべて除いて、音のないファイルを保存します。再エンコードしないため、画質は変わりません。出力は入力と同じコンテナのままです。字幕と、タイトルや位置情報などのタグ情報は、書き出しの際に削除されます。",
       "steps": [
-        "⟦todo⟧ Choose a video with sound.",
-        "⟦todo⟧ Select Remove audio.",
-        "⟦todo⟧ Download the silent copy."
+        "音声のある動画を選びます。",
+        "「音声を削除」を選びます。",
+        "音のないコピーをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the picture look the same?",
-          "a": "⟦todo⟧ The tool copies the video without re-encoding. The original picture quality stays the same."
+          "q": "映像の見た目は変わりますか？",
+          "a": "このツールは映像を再エンコードせずにコピーします。元の画質は変わりません。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "ファイルの情報はどうなりますか？",
+          "a": "字幕と、タイトルや位置情報などのタグ情報は削除されます。ファイルはこの端末で処理されます。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "AVI、WMV、FLVは開けますか？",
+          "a": "このツールで読み込めるのは、MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC、Oggです。AVI、WMV、FLVは読み込めません。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "どのブラウザで使えますか？",
+          "a": "最新のデスクトップ版ブラウザか、Safari 26以降を使ってください。ファイルの処理中は、タブを開いたままにしてください。"
         }
       ]
     },
     "extract-audio": {
-      "title": "⟦todo⟧ Extract audio from video",
-      "h1": "⟦todo⟧ Extract audio from video.",
-      "tagline": "⟦todo⟧ Save the original sound.",
-      "description": "⟦todo⟧ Copy the main audio track from a video into its own file on your device.",
-      "answer": "⟦todo⟧ Extract audio saves the main audio track as a separate file on your device. The sound is copied without re-encoding, so quality stays the same. The download format depends on the original audio encoding. The output contains no picture or subtitles, and descriptive tags like title and location are removed.",
+      "title": "動画から音声を抽出",
+      "h1": "動画から音声を抽出。",
+      "tagline": "元の音声を保存。",
+      "description": "動画のメインの音声トラックを抽出。端末上で、単独のファイルにコピーします。",
+      "answer": "「音声を抽出」は、メインの音声トラックを端末上で別のファイルとして保存します。音声は再エンコードせずにコピーされるため、音質は変わりません。ダウンロードする形式は、元の音声のエンコードによって決まります。出力には映像も字幕も含まれず、タイトルや位置情報などのタグ情報は削除されます。",
       "steps": [
-        "⟦todo⟧ Choose a file with sound.",
-        "⟦todo⟧ Check the audio track listed.",
-        "⟦todo⟧ Extract and download the sound."
+        "音声のあるファイルを選びます。",
+        "表示された音声トラックを確認します。",
+        "音声を抽出して、ダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which audio file will I get?",
-          "a": "⟦todo⟧ AAC becomes M4A, Opus becomes an Opus file, and MP3 stays MP3. PCM becomes WAV, FLAC stays FLAC, and Vorbis becomes Ogg."
+          "q": "どんな音声ファイルになりますか？",
+          "a": "AACはM4A、OpusはOpusファイルになり、MP3はMP3のままです。PCMはWAVになり、FLACはFLACのまま、VorbisはOggになります。"
         },
         {
-          "q": "⟦todo⟧ Can I save as MP3?",
-          "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+          "q": "MP3で保存できますか？",
+          "a": "変換先の形式としてMP3は選べません。既存のMP3トラックなら、元の形式のまま抽出できます。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "ファイルの情報はどうなりますか？",
+          "a": "字幕と、タイトルや位置情報などのタグ情報は削除されます。ファイルはこの端末で処理されます。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "AVI、WMV、FLVは開けますか？",
+          "a": "このツールで読み込めるのは、MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC、Oggです。AVI、WMV、FLVは読み込めません。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "どのブラウザで使えますか？",
+          "a": "最新のデスクトップ版ブラウザか、Safari 26以降を使ってください。ファイルの処理中は、タブを開いたままにしてください。"
         }
       ]
     },
     "wav-to-flac": {
-      "title": "⟦todo⟧ WAV to FLAC",
-      "h1": "⟦todo⟧ Convert WAV to FLAC.",
-      "tagline": "⟦todo⟧ Keep your samples in a FLAC file.",
-      "description": "⟦todo⟧ Turn WAV into FLAC on your device and keep the original sample rate and channels.",
-      "answer": "⟦todo⟧ WAV to FLAC compresses uncompressed WAV audio on your device. With compatible PCM audio and the original rate and channel settings, FLAC preserves the samples. You can also change the sample rate or mix the channels before saving. Descriptive tags are removed, and the original file stays on your device.",
+      "title": "WAVをFLACに変換",
+      "h1": "WAVをFLACに変換。",
+      "tagline": "サンプルを保ったまま、FLACファイルに。",
+      "description": "WAVを端末上でFLACに変換。元のサンプリングレートとチャンネルを保てます。",
+      "answer": "「WAVをFLACに変換」は、非圧縮のWAV音声を端末上で圧縮します。対応するPCM音声で、元のサンプリングレートとチャンネル設定のままなら、FLACはサンプルを保ちます。保存前に、サンプリングレートを変えたり、チャンネルをミックスしたりもできます。タグ情報は削除され、元のファイルは端末の外に出ません。",
       "steps": [
-        "⟦todo⟧ Choose a WAV file.",
-        "⟦todo⟧ Confirm FLAC and your sample settings.",
-        "⟦todo⟧ Convert and download the FLAC."
+        "WAVファイルを選びます。",
+        "FLACとサンプリング設定を確認します。",
+        "変換して、FLACをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will FLAC change the sound?",
-          "a": "⟦todo⟧ FLAC preserves the samples from compatible PCM audio. Keep the original rate and channels to avoid resampling or mixing."
+          "q": "FLACにすると音は変わりますか？",
+          "a": "対応するPCM音声なら、FLACはサンプルを保ちます。リサンプリングやミックスを避けるには、元のサンプリングレートとチャンネルのままにしてください。"
         },
         {
-          "q": "⟦todo⟧ Can I save as MP3?",
-          "a": "⟦todo⟧ MP3 is unavailable as a conversion format. You can extract an existing MP3 track in its original format."
+          "q": "MP3で保存できますか？",
+          "a": "変換先の形式としてMP3は選べません。既存のMP3トラックなら、元の形式のまま抽出できます。"
         },
         {
-          "q": "⟦todo⟧ What happens to file details?",
-          "a": "⟦todo⟧ Subtitles and descriptive tags such as title and location are removed. Your file is processed on this device."
+          "q": "ファイルの情報はどうなりますか？",
+          "a": "字幕と、タイトルや位置情報などのタグ情報は削除されます。ファイルはこの端末で処理されます。"
         },
         {
-          "q": "⟦todo⟧ Can I open AVI, WMV or FLV?",
-          "a": "⟦todo⟧ This tool reads MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC and Ogg. AVI, WMV and FLV cannot be read."
+          "q": "AVI、WMV、FLVは開けますか？",
+          "a": "このツールで読み込めるのは、MP4、MOV、MKV、WebM、WAV、FLAC、MP3、AAC、Oggです。AVI、WMV、FLVは読み込めません。"
         },
         {
-          "q": "⟦todo⟧ Which browsers can I use?",
-          "a": "⟦todo⟧ Use a current desktop browser or Safari 26 or later. Keep the tab open while your file is being processed."
+          "q": "どのブラウザで使えますか？",
+          "a": "最新のデスクトップ版ブラウザか、Safari 26以降を使ってください。ファイルの処理中は、タブを開いたままにしてください。"
         }
       ]
     }

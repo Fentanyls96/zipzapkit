@@ -37,8 +37,8 @@
     "textOne": "{n} 份文档",
     "archives": "{n} 个压缩包",
     "archivesOne": "{n} 个压缩包",
-    "media": "⟦todo⟧ {n} audio and video files",
-    "mediaOne": "⟦todo⟧ {n} audio or video file",
+    "media": "{n} 个音视频文件",
+    "mediaOne": "{n} 个音视频文件",
     "other": "{n} 个文件",
     "otherOne": "{n} 个文件"
   },
@@ -86,7 +86,7 @@
     "tables": "表格",
     "text": "文档",
     "archives": "ZIP",
-    "media": "⟦todo⟧ audio or video"
+    "media": "音频或视频"
   },
   "dragSeparator": " · ",
   "searchTools": "查找工具",

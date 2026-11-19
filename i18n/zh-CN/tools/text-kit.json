@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "JSON、YAML、XML 工具",
-    "h1": "让数据清晰好读。",
+    "h1": "⟦todo⟧ Edit text files.",
     "tagline": "数据留在你手边。",
-    "description": "格式化、校验和转换 JSON、YAML 与 XML。文件留在本设备上。",
-    "answer": "这些工具在本设备上对 JSON、YAML 和 XML 进行格式化、校验和转换。JSON 格式化会保留数字字面量和字符串转义的原有写法。YAML 转换可以选择版本，也支持大整数。XML 转换可选简单对象或 JsonML。可以选择一个或多个文件；失败的文件会被跳过，成功的文件各有单独结果，另附一个 ZIP。",
+    "description": "⟦todo⟧ Convert subtitles, fix text encoding, compare files and format structured data.",
+    "answer": "⟦todo⟧ Text tools convert subtitles, shift cue timing, convert text to UTF-8 and compare two files. They also format, check and convert JSON, YAML and XML. JSON formatting keeps number literals and string escapes as written. When you format several data files, download individual results or a ZIP.",
     "featureList": [
       "文件留在本设备上",
       "严格的 JSON 校验",
@@ -12,7 +12,7 @@
       "XML 与 JSON 互转"
     ],
     "steps": [
-      "选择 JSON、YAML 或 XML 文件。",
+      "⟦todo⟧ Choose your text files.",
       "选择操作和相应选项。",
       "查看结果或下载文件。"
     ],
@@ -33,6 +33,69 @@
     "paramLabels": {
       "2": "两个空格",
       "4": "四个空格",
+      "utf-8": "⟦todo⟧ utf-8",
+      "gbk": "⟦todo⟧ gbk",
+      "gb18030": "⟦todo⟧ gb18030",
+      "big5": "⟦todo⟧ big5",
+      "shift_jis": "⟦todo⟧ shift_jis",
+      "euc-jp": "⟦todo⟧ euc-jp",
+      "iso-2022-jp": "⟦todo⟧ iso-2022-jp",
+      "euc-kr": "⟦todo⟧ euc-kr",
+      "windows-1250": "⟦todo⟧ windows-1250",
+      "windows-1251": "⟦todo⟧ windows-1251",
+      "windows-1252": "⟦todo⟧ windows-1252",
+      "windows-1253": "⟦todo⟧ windows-1253",
+      "windows-1254": "⟦todo⟧ windows-1254",
+      "windows-1255": "⟦todo⟧ windows-1255",
+      "windows-1256": "⟦todo⟧ windows-1256",
+      "windows-1257": "⟦todo⟧ windows-1257",
+      "windows-1258": "⟦todo⟧ windows-1258",
+      "windows-874": "⟦todo⟧ windows-874",
+      "ibm866": "⟦todo⟧ ibm866",
+      "iso-8859-2": "⟦todo⟧ iso-8859-2",
+      "iso-8859-3": "⟦todo⟧ iso-8859-3",
+      "iso-8859-4": "⟦todo⟧ iso-8859-4",
+      "iso-8859-5": "⟦todo⟧ iso-8859-5",
+      "iso-8859-6": "⟦todo⟧ iso-8859-6",
+      "iso-8859-7": "⟦todo⟧ iso-8859-7",
+      "iso-8859-8": "⟦todo⟧ iso-8859-8",
+      "iso-8859-8-i": "⟦todo⟧ iso-8859-8-i",
+      "iso-8859-10": "⟦todo⟧ iso-8859-10",
+      "iso-8859-13": "⟦todo⟧ iso-8859-13",
+      "iso-8859-14": "⟦todo⟧ iso-8859-14",
+      "iso-8859-15": "⟦todo⟧ iso-8859-15",
+      "iso-8859-16": "⟦todo⟧ iso-8859-16",
+      "koi8-r": "⟦todo⟧ koi8-r",
+      "koi8-u": "⟦todo⟧ koi8-u",
+      "macintosh": "⟦todo⟧ macintosh",
+      "x-mac-cyrillic": "⟦todo⟧ x-mac-cyrillic",
+      "utf-16le": "⟦todo⟧ utf-16le",
+      "utf-16be": "⟦todo⟧ utf-16be",
+      "x-user-defined": "⟦todo⟧ x-user-defined",
+      "utf-32": "⟦todo⟧ utf-32",
+      "utf-32le": "⟦todo⟧ utf-32le",
+      "utf-32be": "⟦todo⟧ utf-32be",
+      "iso-2022-kr": "⟦todo⟧ iso-2022-kr",
+      "iso-2022-cn": "⟦todo⟧ iso-2022-cn",
+      "subtitles": "⟦todo⟧ Subtitles",
+      "encoding": "⟦todo⟧ Text encoding",
+      "compare": "⟦todo⟧ Compare files",
+      "subFormat": "⟦todo⟧ Subtitle format",
+      "vtt": "⟦todo⟧ WebVTT",
+      "srt": "⟦todo⟧ SRT",
+      "same": "⟦todo⟧ Keep format",
+      "shiftMs": "⟦todo⟧ Shift in milliseconds",
+      "fromCue": "⟦todo⟧ Start at cue",
+      "sourceEncoding": "⟦todo⟧ Source encoding",
+      "bom": "⟦todo⟧ UTF-8 BOM",
+      "lineEndings": "⟦todo⟧ Line endings",
+      "keep": "⟦todo⟧ Keep line endings",
+      "lf": "⟦todo⟧ LF",
+      "crlf": "⟦todo⟧ CRLF",
+      "ignoreWhitespace": "⟦todo⟧ Ignore whitespace",
+      "ignoreCase": "⟦todo⟧ Ignore case",
+      "ignoreLineEndings": "⟦todo⟧ Ignore line endings",
+      "context": "⟦todo⟧ Context lines",
       "mode": "操作",
       "json": "JSON",
       "yaml-json": "YAML 转 JSON",
@@ -59,11 +122,115 @@
       "keepComments": "注释"
     },
     "ui": {
+      "action.srt-to-vtt": "⟦todo⟧ SRT to VTT",
+      "actionHint.srt-to-vtt": "⟦todo⟧ Make a WebVTT subtitle file.",
+      "button.srt-to-vtt": "⟦todo⟧ Convert subtitles",
+      "outcome.srt-to-vtt": "⟦todo⟧ You will get a VTT file.",
+      "action.vtt-to-srt": "⟦todo⟧ VTT to SRT",
+      "actionHint.vtt-to-srt": "⟦todo⟧ Make a numbered SRT subtitle file.",
+      "button.vtt-to-srt": "⟦todo⟧ Convert subtitles",
+      "outcome.vtt-to-srt": "⟦todo⟧ You will get an SRT file.",
+      "action.shift-subtitle-timing": "⟦todo⟧ Shift subtitle timing",
+      "actionHint.shift-subtitle-timing": "⟦todo⟧ Move cues earlier or later.",
+      "button.shift-subtitle-timing": "⟦todo⟧ Shift subtitles",
+      "outcome.shift-subtitle-timing": "⟦todo⟧ You will get a subtitle file with new timing.",
+      "action.convert-to-utf8": "⟦todo⟧ Convert to UTF-8",
+      "actionHint.convert-to-utf8": "⟦todo⟧ Read garbled text and save it as UTF-8.",
+      "button.convert-to-utf8": "⟦todo⟧ Convert encoding",
+      "outcome.convert-to-utf8": "⟦todo⟧ You will get a UTF-8 copy of your file.",
+      "action.csv-utf8-for-excel": "⟦todo⟧ Fix Excel CSV",
+      "actionHint.csv-utf8-for-excel": "⟦todo⟧ Save readable UTF-8 CSV for Excel.",
+      "button.csv-utf8-for-excel": "⟦todo⟧ Fix CSV text",
+      "outcome.csv-utf8-for-excel": "⟦todo⟧ You will get a UTF-8 CSV file.",
+      "action.compare-text-files": "⟦todo⟧ Compare text files",
+      "actionHint.compare-text-files": "⟦todo⟧ See changes in a patch and an HTML report.",
+      "button.compare-text-files": "⟦todo⟧ Compare files",
+      "outcome.compare-text-files": "⟦todo⟧ Changes come as a patch and an HTML report.",
+      "text/plain": "⟦todo⟧ Plain text",
       "application/json": "JSON",
+      "application/x-ndjson": "⟦todo⟧ JSONL",
       "application/yaml": "YAML",
+      "text/yaml": "⟦todo⟧ YAML",
+      "application/x-yaml": "⟦todo⟧ YAML",
+      "text/javascript": "⟦todo⟧ JavaScript",
+      "application/javascript": "⟦todo⟧ JavaScript",
+      "text/typescript": "⟦todo⟧ TypeScript",
+      "application/typescript": "⟦todo⟧ TypeScript",
+      "text/x-python": "⟦todo⟧ Python",
+      "text/x-ruby": "⟦todo⟧ Ruby",
+      "text/x-shellscript": "⟦todo⟧ Shell script",
+      "text/x-c": "⟦todo⟧ C",
+      "text/x-c++": "⟦todo⟧ C++",
+      "text/x-csharp": "⟦todo⟧ C#",
+      "text/x-java-source": "⟦todo⟧ Java",
+      "text/x-go": "⟦todo⟧ Go",
+      "text/x-rust": "⟦todo⟧ Rust",
+      "text/x-php": "⟦todo⟧ PHP",
+      "text/x-swift": "⟦todo⟧ Swift",
+      "text/x-kotlin": "⟦todo⟧ Kotlin",
+      "text/x-r": "⟦todo⟧ R",
+      "application/sql": "⟦todo⟧ SQL",
+      "text/css": "⟦todo⟧ CSS",
+      "text/x-scss": "⟦todo⟧ SCSS",
       "application/xml": "XML",
+      "text/xml": "⟦todo⟧ XML",
+      "application/toml": "⟦todo⟧ TOML",
+      "application/x-subrip": "⟦todo⟧ SRT",
+      "text/vtt": "⟦todo⟧ WebVTT",
+      "text/x-diff": "⟦todo⟧ Unified patch",
+      "text/csv": "⟦todo⟧ CSV",
+      "text/tab-separated-values": "⟦todo⟧ TSV",
+      "text/markdown": "⟦todo⟧ Markdown",
+      "text/html": "⟦todo⟧ HTML",
+      "text/calendar": "⟦todo⟧ iCalendar",
+      "application/x-ipynb+json": "⟦todo⟧ Jupyter notebook",
+      "text/*": "⟦todo⟧ Other text formats",
+      "dropHint.application/x-subrip": "⟦todo⟧ SRT subtitles",
+      "dropHint.text/vtt": "⟦todo⟧ WebVTT subtitles",
+      "dropHint.text/csv": "⟦todo⟧ CSV files",
+      "optionHelp.subFormat.vtt": "⟦todo⟧ Save subtitles for a web video player.",
+      "optionHelp.subFormat.srt": "⟦todo⟧ Save numbered SRT cues.",
+      "optionHelp.subFormat.same": "⟦todo⟧ Keep the original subtitle format.",
+      "optionHelp.lineEndings.keep": "⟦todo⟧ Keep the original line breaks.",
+      "optionHelp.lineEndings.lf": "⟦todo⟧ Use LF line breaks.",
+      "optionHelp.lineEndings.crlf": "⟦todo⟧ Use CRLF line breaks.",
+      "optionLabel.bom.true": "⟦todo⟧ Add BOM",
+      "optionLabel.bom.false": "⟦todo⟧ Leave BOM out",
+      "optionHelp.bom.true": "⟦todo⟧ Mark this file as UTF-8 for Excel.",
+      "optionHelp.bom.false": "⟦todo⟧ Save UTF-8 text without a marker.",
+      "optionLabel.ignoreWhitespace.true": "⟦todo⟧ Ignore edge spaces",
+      "optionLabel.ignoreWhitespace.false": "⟦todo⟧ Compare spaces",
+      "optionHelp.ignoreWhitespace.true": "⟦todo⟧ Skip spaces at the start and end of lines.",
+      "optionHelp.ignoreWhitespace.false": "⟦todo⟧ Show changes to spaces.",
+      "optionLabel.ignoreCase.true": "⟦todo⟧ Ignore case",
+      "optionLabel.ignoreCase.false": "⟦todo⟧ Compare case",
+      "optionHelp.ignoreCase.true": "⟦todo⟧ Treat uppercase and lowercase letters alike.",
+      "optionHelp.ignoreCase.false": "⟦todo⟧ Show changes in letter case.",
+      "optionLabel.ignoreLineEndings.true": "⟦todo⟧ Ignore line endings",
+      "optionLabel.ignoreLineEndings.false": "⟦todo⟧ Compare line endings",
+      "optionHelp.ignoreLineEndings.true": "⟦todo⟧ Treat LF and CRLF alike.",
+      "optionHelp.ignoreLineEndings.false": "⟦todo⟧ Show changes between LF and CRLF.",
+      "shiftHelp": "⟦todo⟧ Use a negative number to move cues earlier.",
+      "detectedEncoding": "⟦todo⟧ Source encoding: {label} ({confidence})",
+      "encodingAlternatives": "⟦todo⟧ Other possible encodings: {labels}",
+      "encodingReplacements": "⟦todo⟧ Replacement characters: {count}",
+      "encodingPreview": "⟦todo⟧ Text preview",
+      "compareOriginal": "⟦todo⟧ Original",
+      "compareRevised": "⟦todo⟧ Revised",
+      "compareSwap": "⟦todo⟧ Swap order",
+      "compareNeedsFiles": "⟦todo⟧ Choose the original file and the revised file.",
+      "compareIdentical": "⟦todo⟧ The files match with these settings.",
+      "downloadPatch": "⟦todo⟧ Download patch",
+      "downloadReport": "⟦todo⟧ Download HTML",
+      "warning.low-confidence": "⟦todo⟧ The source encoding is uncertain. Check the text before you use it.",
+      "warning.removed-cues": "⟦todo⟧ Cues removed before the start: {count}.",
+      "warning.dropped-tags": "⟦todo⟧ Subtitle tags removed: {count}.",
+      "warning.dropped-style": "⟦todo⟧ Style blocks removed: {count}.",
+      "warning.dropped-region": "⟦todo⟧ Region blocks removed: {count}.",
+      "warning.dropped-note": "⟦todo⟧ Note blocks removed: {count}.",
+      "warning.dropped-cue-settings": "⟦todo⟧ Cues with settings removed: {count}.",
       "bubbleIdle": "放进来吧。",
-      "menuLine": "格式化和转换数据",
+      "menuLine": "⟦todo⟧ Convert and compare text",
       "menuBadge": "TXT",
       "openGroup": "打开文本工具",
       "workspace": "文本工具",
@@ -75,19 +242,19 @@
       "retry": "重试",
       "done": "用时 {time}。",
       "files": "文件",
-      "fileBadgeOther": "File",
+      "fileBadgeOther": "FILE",
       "fileCountOne": "1 个文件",
       "fileCount": "{n} 个文件",
       "removeFile": "移除 {name}",
       "removeSymbol": "×",
       "addFiles": "添加文件",
       "privacyLine": "不上传，无需注册。",
-      "dropLabel": "拖入 JSON、YAML 或 XML",
-      "dropHint": "JSON、YAML 或 XML 文件",
+      "dropLabel": "⟦todo⟧ Drop text files",
+      "dropHint": "⟦todo⟧ Text, subtitles or data files",
       "dropHint.application/json": "JSON 文件",
       "dropHint.application/yaml": "YAML 文件",
       "dropHint.application/xml": "XML 文件",
-      "unsupportedNext": "请改选 JSON、YAML 或 XML 文件。",
+      "unsupportedNext": "⟦todo⟧ Choose a supported text or subtitle file.",
       "valid": "校验通过。",
       "invalid": "需要检查。",
       "errorLocation": "第 {line} 行，第 {col} 列。",
@@ -154,9 +321,12 @@
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "jsonBytes": "JSON 输入：每个文件最大 20 MB",
-      "xmlBytes": "XML 输入：每个文件最大 20 MB",
-      "yamlBytes": "YAML 输入：最大 2 MB"
+      "jsonBytes": "⟦todo⟧ Each JSON input: up to 20 MB",
+      "xmlBytes": "⟦todo⟧ Each XML input: up to 20 MB",
+      "yamlBytes": "YAML 输入：最大 2 MB",
+      "subtitleBytes": "⟦todo⟧ Subtitles: up to 10 MB",
+      "encodingBytes": "⟦todo⟧ Text encoding: up to 50 MB",
+      "compareBytes": "⟦todo⟧ Each comparison input: up to 5 MB"
     },
     "errorMessages": {
       "invalid-json": "无法读取这个 JSON 的语法。请修正提示的行和列，然后重试。",
@@ -167,16 +337,176 @@
       "xml-shape": "这个 JSON 结构无法表示为 XML。请选择匹配的样式，并使用有效的文本和属性。",
       "yaml-limit": "YAML 中别名展开次数过多，或存在循环。请把别名换成普通值，然后重试。",
       "too-deep": "数据嵌套超出了 YAML 的层数限制。请把嵌套减到 200 层以内，然后重试。",
-      "file-too-large": "文件超出大小上限。请选择不超过 2 MB 的 YAML，或不超过 20 MB 的 JSON 和 XML。",
-      "intake-invalid": "这个操作需要一个类型相符的文件。请选择支持的文件，然后重试。",
+      "file-too-large": "⟦todo⟧ The file exceeds this action’s size or line limit. Try a smaller file.",
+      "intake-invalid": "⟦todo⟧ The selection does not match this action. Check the file types and count, then try again.",
       "invalid-options": "这个操作不支持这些选项。请重新选择选项，然后重试。",
       "invalid-encoding": "无法读取文件编码。请另存为 UTF-8，或修正 XML 的编码声明。",
+      "encoding-unsupported": "⟦todo⟧ This encoding cannot be read here. Save the source as UTF-8 in a text editor.",
+      "not-text": "⟦todo⟧ The file contains a null character. Choose a plain text file or check its encoding.",
+      "invalid-subtitles": "⟦todo⟧ A subtitle cue could not be read. Correct the subtitle format and timestamps.",
+      "too-different": "⟦todo⟧ The comparison took too long. Try comparing smaller sections.",
       "cancelled": "处理已取消。准备好后，请重新选择文件。",
       "internal-error": "文件无法处理。请换一个更小的文件重试。",
       "export-failed": "无法保存下载文件。请重新下载结果。"
     }
   },
   "presets": {
+    "srt-to-vtt": {
+      "title": "⟦todo⟧ SRT to VTT",
+      "h1": "⟦todo⟧ Convert SRT to VTT.",
+      "tagline": "⟦todo⟧ Make SRT subtitles work on the web.",
+      "description": "⟦todo⟧ Convert SRT subtitles to WebVTT for browser video players, with the option to shift cue timing.",
+      "answer": "⟦todo⟧ Convert SRT subtitles to WebVTT with a WEBVTT header and dot milliseconds for browser video players. The converter accepts SRT with CRLF, a UTF-8 BOM or missing cue numbers. Bold, italic and underline tags are kept. Other tags are removed and reported, while the words in the cue stay.",
+      "steps": [
+        "⟦todo⟧ Choose an SRT file.",
+        "⟦todo⟧ Convert to WebVTT.",
+        "⟦todo⟧ Download the VTT file."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ Will italic text survive?",
+          "a": "⟦todo⟧ Yes. Basic italic, bold and underline tags are kept."
+        },
+        {
+          "q": "⟦todo⟧ What happens to font tags?",
+          "a": "⟦todo⟧ Font tags are removed and counted in a warning. The enclosed words stay in the cue."
+        },
+        {
+          "q": "⟦todo⟧ Do SRT cues need numbers?",
+          "a": "⟦todo⟧ Cue numbers are optional. Each cue needs its timing line."
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "⟦todo⟧ VTT to SRT",
+      "h1": "⟦todo⟧ Convert VTT to SRT.",
+      "tagline": "⟦todo⟧ Make WebVTT subtitles work as SRT.",
+      "description": "⟦todo⟧ Convert WebVTT to numbered SRT subtitles with comma milliseconds and readable cue text.",
+      "answer": "⟦todo⟧ Convert WebVTT subtitles to SRT, including cues with times written without hours. The converter numbers the cues from one and writes comma milliseconds so players can read the result as SRT. It reports removed style, region and note blocks, and cue settings. Dialogue stays when speaker tags are removed.",
+      "steps": [
+        "⟦todo⟧ Choose a VTT file.",
+        "⟦todo⟧ Convert to SRT.",
+        "⟦todo⟧ Download the SRT file."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ Are styles and positions kept?",
+          "a": "⟦todo⟧ Style and region blocks and cue settings are removed. The panel counts what was dropped."
+        },
+        {
+          "q": "⟦todo⟧ What happens to speaker tags?",
+          "a": "⟦todo⟧ A voice tag is removed and its spoken text stays."
+        },
+        {
+          "q": "⟦todo⟧ Can WebVTT times omit hours?",
+          "a": "⟦todo⟧ Yes. The SRT download adds an hours field and uses a comma before the milliseconds."
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "⟦todo⟧ Shift subtitle timing",
+      "h1": "⟦todo⟧ Shift subtitle timing.",
+      "tagline": "⟦todo⟧ Move SRT or VTT cues earlier or later.",
+      "description": "⟦todo⟧ Sync SRT or WebVTT subtitles by shifting cue times in milliseconds. Start with any cue and keep the original format.",
+      "answer": "⟦todo⟧ Shift SRT or WebVTT cue times by a positive or negative number of milliseconds. The starting cue and all later cues move together. Cues that end at or before zero are removed, and any remaining negative start time is set to zero. By default the download keeps your subtitle format.",
+      "steps": [
+        "⟦todo⟧ Choose an SRT or VTT file.",
+        "⟦todo⟧ Enter the shift and starting cue.",
+        "⟦todo⟧ Shift and download the subtitles."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ How do I move subtitles earlier?",
+          "a": "⟦todo⟧ Enter a negative shift in milliseconds. To move subtitles later, enter a positive shift."
+        },
+        {
+          "q": "⟦todo⟧ Can I leave the first cues alone?",
+          "a": "⟦todo⟧ Choose the first cue you want to move by its position in the file, starting at one."
+        },
+        {
+          "q": "⟦todo⟧ What if a cue moves before zero?",
+          "a": "⟦todo⟧ A cue ending at or before zero is removed. A cue that still ends after zero starts at zero."
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "⟦todo⟧ Convert text to UTF-8",
+      "h1": "⟦todo⟧ Convert text to UTF-8.",
+      "tagline": "⟦todo⟧ Fix garbled text in plain files.",
+      "description": "⟦todo⟧ Fix garbled text (乱码) by converting GBK, Shift_JIS or another text encoding to UTF-8. Check the preview before downloading.",
+      "answer": "⟦todo⟧ Convert text such as GBK, Shift_JIS or Windows-1251 to UTF-8. Automatic encoding detection is statistical and can be wrong on short files. Check the preview and choose another source encoding if needed. The download keeps the file name and extension, with an option to keep or change line endings.",
+      "steps": [
+        "⟦todo⟧ Choose a text file.",
+        "⟦todo⟧ Convert and check the preview.",
+        "⟦todo⟧ Download or try another source encoding."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ How do I fix garbled Chinese text?",
+          "a": "⟦todo⟧ Try automatic detection, then check the preview. If the characters still look wrong, choose GBK, GB18030 or Big5 to match the source."
+        },
+        {
+          "q": "⟦todo⟧ Can automatic detection be wrong?",
+          "a": "⟦todo⟧ Yes. The detector looks for byte patterns, so short files can be hard to identify."
+        },
+        {
+          "q": "⟦todo⟧ What if I see replacement characters?",
+          "a": "⟦todo⟧ Choose another source encoding and check the preview again."
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "⟦todo⟧ UTF-8 CSV for Excel",
+      "h1": "⟦todo⟧ Fix CSV text for Excel.",
+      "tagline": "⟦todo⟧ Keep accents and Chinese readable in Excel.",
+      "description": "⟦todo⟧ Convert a CSV to UTF-8 with a BOM so Excel reads accented letters and Chinese characters correctly.",
+      "answer": "⟦todo⟧ Convert a CSV to UTF-8 with a byte order mark (BOM) that helps Excel recognise the encoding. The data remains CSV with the same name. Review the preview to make sure accents and Chinese characters are correct before downloading, and pick another source encoding if the preview looks wrong.",
+      "steps": [
+        "⟦todo⟧ Choose your CSV file.",
+        "⟦todo⟧ Convert and check the preview.",
+        "⟦todo⟧ Download the CSV and open it in Excel."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ Why add a UTF-8 BOM?",
+          "a": "⟦todo⟧ The marker at the start tells Excel the file is UTF-8 when it opens the CSV."
+        },
+        {
+          "q": "⟦todo⟧ Will my CSV become an Excel workbook?",
+          "a": "⟦todo⟧ The output stays CSV and keeps its original name and extension."
+        },
+        {
+          "q": "⟦todo⟧ What if the preview is garbled?",
+          "a": "⟦todo⟧ Choose the encoding of the original CSV and check the preview again."
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "⟦todo⟧ Compare text files",
+      "h1": "⟦todo⟧ Compare two text files.",
+      "tagline": "⟦todo⟧ See what changed between versions.",
+      "description": "⟦todo⟧ Compare two text files and download an HTML report and a unified patch. Choose whether to ignore case, whitespace or line endings.",
+      "answer": "⟦todo⟧ Compare two files with the original first and the revised file second. Download a standalone HTML report and a unified patch that can turn the original text into the revised text. If the files match under your settings, no downloads are needed. The report opens without a network connection.",
+      "steps": [
+        "⟦todo⟧ Choose the original and revised files.",
+        "⟦todo⟧ Check their order and compare.",
+        "⟦todo⟧ Download the patch and HTML report."
+      ],
+      "faq": [
+        {
+          "q": "⟦todo⟧ Which file goes first?",
+          "a": "⟦todo⟧ Choose the original first and the revised copy second. The patch applies in that direction."
+        },
+        {
+          "q": "⟦todo⟧ Can I ignore formatting changes?",
+          "a": "⟦todo⟧ You can ignore case, leading and trailing whitespace on each line, or differences between LF and CRLF. If changes remain, the downloadable patch still includes all changes."
+        },
+        {
+          "q": "⟦todo⟧ How large can the files be?",
+          "a": "⟦todo⟧ Each file can have up to 5 MB and 200,000 lines. A comparison that takes too long returns an error."
+        }
+      ]
+    },
     "json-formatter": {
       "title": "JSON 格式化",
       "h1": "格式化 JSON。",

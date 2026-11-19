@@ -14,7 +14,7 @@ export interface LocalFile { file: File; type: string; bytes: number; ref?: Arti
 export interface LocalSelection { files: LocalFile[]; source: IntakeSource; active: SelectionKind | 'all' }
 export async function detectSelection(incoming: File[], previous: LocalFile[] = []): Promise<LocalFile[]> {
   const unique=addSelection(previous.map(item=>item.file),incoming),result=[...previous];
-  for(const file of unique.slice(previous.length))result.push({file,type:detectFileType(new Uint8Array(await file.slice(0,512).arrayBuffer()),file.name),bytes:file.size});
+  for(const file of unique.slice(previous.length))result.push({file,type:detectFileType(new Uint8Array(await file.slice(0,512).arrayBuffer()),file.name,file.type),bytes:file.size});
   return result;
 }
 export function selectionMatch(selection:LocalSelection,manifests:readonly RoutingManifest[]) {

@@ -1,6 +1,8 @@
 import type { ArtifactRef, AssetLoader, Entitlements, FileStore, Telemetry, TelemetryEvent, AssetSpec } from '../contract.js';
 
 export class MemoryFileStore implements FileStore {
+  constructor(private readonly maxChunkBytes = 8_000_000) {}
+
   private data = new Map<string, Uint8Array>();
   private chunks = new Map<string, { meta: {type:string;name:string}; parts: Uint8Array[]; bytes: number }>();
   async readRange(ref: ArtifactRef, offset: number, length: number): Promise<Uint8Array> {
@@ -14,7 +16,7 @@ export class MemoryFileStore implements FileStore {
   async append(ref: ArtifactRef, data: Uint8Array): Promise<void> {
     const target=this.chunks.get(ref.id); if(!target)throw {code:'file-not-found'};
     // Memory fallback has an explicit ceiling; large jobs need disk storage.
-    if(target.bytes+data.length>8_000_000)throw {code:'storage-required'};
+    if(target.bytes+data.length>this.maxChunkBytes)throw {code:'storage-required'};
     target.parts.push(data.slice()); target.bytes+=data.length;
   }
   async finish(ref: ArtifactRef): Promise<ArtifactRef> {

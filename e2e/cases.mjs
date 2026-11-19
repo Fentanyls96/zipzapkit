@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { i18nCases } from './i18n-checks.mjs';
 import { unzipSync, strFromU8 } from 'fflate';
+import { applyPatch } from 'diff';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { archive, csvRows, pixels, near, readPdf, pdfPages, renderedPage, hasPicture, pickAction } from './output-checks.mjs';
@@ -106,7 +107,98 @@ const layoutMergeFiles = [
 // saving possible without assuming any percentage or image recompression ratio.
 const layoutCompressFile = { name: 'padded.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([await readFile(pdf('blank.pdf')), Buffer.alloc(4096, 32)]) };
 
+const subtitleText = '\ufeff1\r\n00:00:01,000 --> 00:00:02,500\r\nFirst cue\r\n\r\n'
+  + '2\r\n00:00:03.000 --> 00:00:04.000\r\nSecond cue\r\n\r\n'
+  + '00:00:05,000 --> 00:00:06,000\r\nThird cue\r\n\r\n'
+  + '4\r\n00:00:07,000 --> 00:00:08,000\r\nLast cue';
+const subtitleFile = inline('cedar-scene-4d8.srt', subtitleText, 'application/x-subrip');
+const gbkSource = '这是一个用于检测编码的中文样本文件，包含常见的汉字和标点符号。我们希望转换后的文字与原文完全一致，没有乱码。';
+function gbkBytes(source) {
+  // Use the platform decoder in reverse as an independent fixture generator.
+  const decoder = new TextDecoder('gbk', { fatal: true }), bytes = new Map();
+  for (let lead = 0x81; lead <= 0xfe; lead++) for (let trail = 0x40; trail <= 0xfe; trail++) {
+    if (trail === 0x7f) continue;
+    try { const char = decoder.decode(Uint8Array.of(lead, trail)); if (!bytes.has(char)) bytes.set(char, [lead, trail]); }
+    catch { /* Unassigned GBK code point. */ }
+  }
+  return Buffer.from([...source].flatMap(char => char.charCodeAt(0) < 128 ? [char.charCodeAt(0)] : bytes.get(char) ?? assert.fail(char)));
+}
+const originalText = 'old line\n';
+const revisedText = '<script>globalThis.reportRan = true</script><img src="https://example.invalid/report.png">\n';
+
 export const cases = [
+  {
+    id: 'srt-to-vtt', slug: 'srt-to-vtt', files: [subtitleFile],
+    before: async page => { await page.waitForSelector('.tool-layout'); await page.context().setOffline(true); },
+    check: ({ downloads }) => {
+      const text = textOf(named(downloads, /\.vtt$/));
+      assert.match(text, /^WEBVTT\n\n/);
+      assert.equal([...text.matchAll(/-->/g)].length, 4);
+      for (const cue of ['First cue', 'Second cue', 'Third cue', 'Last cue']) assert.ok(text.includes(cue), cue);
+    },
+  },
+  {
+    id: 'vtt-to-srt', slug: 'vtt-to-srt',
+    files: [inline('cedar-cue-c14.vtt', 'WEBVTT\n\n00:01.200 --> 00:02.500\n<i>Bonjour</i>\n', 'text/vtt')],
+    check: ({ downloads }) => assert.equal(textOf(named(downloads, /\.srt$/)), '1\n00:00:01,200 --> 00:00:02,500\n<i>Bonjour</i>\n'),
+  },
+  {
+    id: 'shift-subtitles', slug: 'shift-subtitle-timing', files: [subtitleFile],
+    before: async page => {
+      const shift = page.getByRole('spinbutton', { name: 'Shift in milliseconds' });
+      await shift.fill('1000');
+      await shift.press('Tab');
+      const from = page.getByRole('spinbutton', { name: 'Start at cue' });
+      await from.fill('3');
+      await from.press('Tab');
+    },
+    check: ({ downloads }) => {
+      const text = textOf(named(downloads, /\.srt$/));
+      assert.match(text, /00:00:03,000 --> 00:00:04,000\nSecond cue/);
+      assert.match(text, /00:00:06,000 --> 00:00:07,000\nThird cue/);
+      assert.match(text, /00:00:08,000 --> 00:00:09,000\nLast cue/);
+    },
+  },
+  {
+    id: 'gbk-to-utf8', slug: 'convert-to-utf8', files: [{ name: 'cedar-legacy-j73.txt', mimeType: 'text/plain', buffer: gbkBytes(gbkSource) }],
+    check: ({ downloads, text }) => {
+      assert.match(text, /Source encoding: gb(?:18030|k)/i);
+      assert.ok(text.includes(gbkSource));
+      assert.equal(textOf(named(downloads, /\.txt$/)), gbkSource);
+    },
+  },
+  {
+    id: 'csv-utf8-for-excel', slug: 'csv-utf8-for-excel',
+    files: [csv('cedar-excel-c73.csv', 'city\nMálaga\n北京\n')],
+    check: ({ downloads }) => {
+      const { bytes } = named(downloads, /\.csv$/);
+      assert.deepEqual([...bytes.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
+      assert.equal(bytes.toString('utf8', 3), 'city\nMálaga\n北京\n');
+    },
+  },
+  {
+    id: 'compare-two-files', slug: 'compare-text-files',
+    files: [inline('cedar-original-d73.txt', originalText), inline('cedar-revised-p06.txt', revisedText)],
+    before: async page => {
+      assert.match(await page.locator('.tool-file-card').first().innerText(), /Original/);
+      assert.match(await page.locator('.tool-file-card').nth(1).innerText(), /Revised/);
+    },
+    check: async ({ downloads, page }) => {
+      const patch = named(downloads, /\.patch$/), html = named(downloads, /\.html$/);
+      assert.equal(applyPatch(originalText, textOf(patch)), revisedText);
+      const report = await page.context().newPage(), requests = [];
+      report.on('request', request => { if (!request.isNavigationRequest()) requests.push(request.url()); });
+      try {
+        await report.goto('data:text/html;base64,' + html.bytes.toString('base64'));
+        assert.match(await report.locator('pre').innerText(), /<script>/);
+        assert.equal(await report.locator('img, script').count(), 0);
+        assert.equal(await report.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),
+          "default-src 'none'; style-src 'unsafe-inline'");
+        assert.equal(await report.evaluate(() => globalThis.reportRan), undefined);
+        assert.deepEqual(requests, []);
+      } finally { await report.close(); }
+    },
+  },
   {
     id:'text-json-format-literals',slug:'json-formatter',
     files:[inline('cedar-config-a81.json','{"id":12345678901234567890,"price":1.10,"label":"\\u4e2d"}','application/json')],

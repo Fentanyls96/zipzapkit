@@ -1,9 +1,9 @@
-import { actionAvailability } from './selection.js';
+import { acceptsType, actionAvailability } from './selection.js';
 import { textFileType } from './text-formats.js';
 import type { ToolManifest } from './contract.js';
 
 const extensions: Record<string, string> = {
-  pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+  ics: 'text/calendar', pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
   webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', zip: 'application/zip',
   svg: 'image/svg+xml', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', md: 'text/markdown', markdown: 'text/markdown',
   heic: 'image/heic', heif: 'image/heif',
@@ -13,7 +13,7 @@ const extensions: Record<string, string> = {
   rtf: 'application/rtf', csv: 'text/csv', tsv: 'text/tab-separated-values', json: 'application/json', ndjson: 'application/x-ndjson', jsonl: 'application/x-ndjson',
 };
 /** A short local header is enough. A recognised signature always wins over the name. */
-export function detectFileType(bytes: Uint8Array, name = ''): string {
+export function detectFileType(bytes: Uint8Array, name = '', reportedType = ''): string {
   const at = (offset: number, value: number[]) => value.every((byte, index) => bytes[offset + index] === byte);
   const text = (offset: number, value: string) => at(offset, [...value].map(char => char.charCodeAt(0)));
   if (text(0, '%PDF-')) return 'application/pdf';
@@ -32,7 +32,7 @@ export function detectFileType(bytes: Uint8Array, name = ''): string {
     if (brands.some(offset => ['heic','heix','hevc','hevx'].some(brand => text(offset, brand)))) return 'image/heic';
     if (brands.some(offset => text(offset, 'mif1'))) return 'image/heif';
   }
-  return extensions[name.toLowerCase().split('.').pop() ?? ''] ?? textFileType(name) ?? 'application/octet-stream';
+  return extensions[name.toLowerCase().split('.').pop() ?? ''] ?? textFileType(name) ?? (/^text\/[a-z0-9.+_-]+$/i.test(reportedType) ? reportedType.toLowerCase() : 'application/octet-stream');
 }
 
 export interface RoutedFile<T> { file: T; type: string; }
@@ -42,7 +42,7 @@ export function routeFiles<T>(files: RoutedFile<T>[], manifests: readonly Pick<T
   const groups = new Map<string, RouteGroup<T>>();
   const unsupported: RoutedFile<T>[] = [];
   for (const file of files) {
-    const matches = manifests.filter(manifest => (manifest.accepts.types.includes(file.type) || manifest.accepts.types.includes('*')));
+    const matches = manifests.filter(manifest => acceptsType(manifest.accepts.types, file.type));
     if (!matches.length) unsupported.push(file);
     for (const manifest of matches) {
       if (!groups.has(manifest.id)) groups.set(manifest.id, { toolId: manifest.id, files: [] });

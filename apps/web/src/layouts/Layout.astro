@@ -21,7 +21,10 @@ import { toolRoutes } from '../catalog';
 
 import { preselectedAction } from '../preselection';
 interface Props { title: string; description: string; locale?: Locale; staticPage?: boolean; preloadMascot?: boolean | 'full'; alternates?: { locale: string; href: string }[]; structuredData?: object }
-const { title, description, locale = 'en' } = Astro.props;
+const { locale = 'en' } = Astro.props;
+// Pending translations can share the same placeholder copy across locales.
+const metadata = (value: string) => value.startsWith('⟦todo⟧ ') ? value + ' · ' + languageName(locale) : value;
+const title = metadata(Astro.props.title), description = metadata(Astro.props.description);
 const {messages:m,discovery:d,legal:legalPages,guides} = translations(locale);
 const requestPath = Astro.url.pathname.replace(/\/404(?:\.html)?\/?$/, '/404.html');
 const plainPath = unlocalizedPath(requestPath);

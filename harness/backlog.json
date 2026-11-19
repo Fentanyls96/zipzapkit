@@ -322,7 +322,7 @@
     {
       "id": "csv-keep-text",
       "priority": 2,
-      "status": "ready",
+      "status": "done",
       "title": "CSV output: an option to keep text exactly (phone numbers starting with +)",
       "why": "Every CSV the spreadsheet tools write puts an apostrophe before cells that start with = + - @ (formula-injection protection). That is right for files opened in Excel or Google Sheets, but users exporting phone numbers such as +86 138… or data for another program get an apostrophe they did not ask for, and there is no way to turn it off (open item since 2026-11-17).",
       "scope": "`packages/tools/sheet-kit` engine, manifest and UI; e2e case. Add a boolean param `keepText` (default false, url:false is not needed but it must not be set by presets) to every sheet-kit operation whose output includes text/csv. When true, CSV cells are written exactly as they are (normal CSV quoting still applies); when false, today's protection stays unchanged. XLSX output is unaffected (text cells are never formulas). UI: in the side panel of every CSV-writing action, one option group 'Cells that start with + − = @' with two cards: 'Protect for spreadsheets' (adds ' so Excel and Sheets show text, not a formula) and 'Keep exactly' (for phone numbers or files for other programs; a spreadsheet may treat these cells as formulas). Content: one FAQ on the relevant landing pages (csv-to-json is not affected; converting to CSV pages are) explaining the choice truthfully. TRANSLATIONS: new English keys go into i18n/es, i18n/ja and i18n/zh-CN as `⟦todo⟧ ` + English after re-running `node --import tsx scripts/i18n/extract.ts`; `node --import tsx scripts/i18n/check.ts <locale>` must pass.",

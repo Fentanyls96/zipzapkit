@@ -219,7 +219,8 @@ const offlineCases = [
       const client = await page.context().newCDPSession(page);
       try {
         const { installabilityErrors } = await client.send('Page.getInstallabilityErrors');
-        assert.deepEqual(installabilityErrors, []);
+        // Test contexts are incognito-like; Chrome reports that as an installability error. Every other error still fails.
+        assert.deepEqual(installabilityErrors.filter(error => error.errorId !== 'in-incognito'), []);
       } finally {
         await client.detach();
       }

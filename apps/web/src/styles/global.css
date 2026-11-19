@@ -456,3 +456,14 @@ html:lang(ja) { --font-heading: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Y
 html:lang(ja) .brand, html:lang(ja) .tool-name, html:lang(ja) .box-title, html:lang(ja) .step-question, html:lang(ja) body, html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) h3, html:lang(ja) button, html:lang(ja) input, html:lang(ja) select, html:lang(ja) textarea { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif; }
 .language-links { flex-basis: 100%; overflow-wrap: anywhere; }
 html:not(:lang(en)) .hero h1, html:not(:lang(en)) .box-title { overflow-wrap: anywhere; }
+
+html:lang(ja) h1, html:lang(ja) .box-title { word-break: auto-phrase; }
+
+.extra-images .extra-settings { min-width: 0; padding: 0; border: 0; margin: 0; }
+.extra-images .extra-colour { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.extra-images .extra-colour label { display: grid; gap: 4px; font-size: .875rem; }
+.extra-images .tool-thumb[aria-pressed=true] { outline: 2px solid var(--zap); outline-offset: -2px; }
+.extra-images .tool-thumb:focus-visible { outline: 3px solid var(--ink); }
+.extra-images .tool-files button:not(.tool-thumb) { min-height: 40px; }
+.extra-tiles { margin-top: 24px; }
+.extra-tiles h2 { margin-bottom: 8px; }

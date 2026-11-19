@@ -4,6 +4,9 @@ import { existsSync } from 'node:fs';
 import { dirname, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Packages whose npm licence field passes but which ship code under licences we exclude (LAME and FFmpeg are LGPL/GPL).
+// Planner research 2026-11-19: @mediabunny/mp3-encoder, @mediabunny/aac-encoder and @mediabunny/ac3 bundle LGPL encoders.
+export const banned = ['@mediabunny/mp3-encoder', '@mediabunny/aac-encoder', '@mediabunny/ac3', '@mediabunny/server', 'node-av', 'ffmpeg-static', '@ffmpeg/ffmpeg', '@ffmpeg/core', 'fluent-ffmpeg', 'lamejs'];
 const allowed = new Set(['MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','ISC','MPL-2.0','Zlib','OFL-1.1','CC0-1.0','Unlicense','0BSD','BlueOak-1.0.0','Python-2.0','CC-BY-4.0']);
 // Parse SPDX AND/OR expressions, preserving parentheses. Unknown IDs fail closed.
 export function allowedLicense(expression) {
@@ -36,6 +39,7 @@ export async function auditLicenses() {
     if(!path){problems.push(`Cannot determine license: missing ${name}${optional ? " (optional)" : ""}`);return;}
     const pkg=await readPackage(path);
     // Private workspace code is not a third-party dependency. Never exempt external packages.
+    if(banned.includes(name))problems.push(`Banned package (ships LGPL/GPL code): ${name}@${pkg.version}`);
     if(!local.has(name)) {
       toolDependencies?.add(name);
       if(!allowedLicense(await packageLicense(pkg,path)))problems.push(`Disallowed or undetermined license: ${name}@${pkg.version}: ${JSON.stringify(pkg.license)}`);

@@ -107,7 +107,70 @@
       "flipY": "Voltear en vertical",
       "svgWidth": "Ancho del PNG",
       "svgHeight": "Alto del PNG",
-      "remove-details": "Quitar datos de la foto"
+      "remove-details": "Quitar datos de la foto",
+      "watermark": "Añadir marca de agua",
+      "grayscale": "Blanco y negro",
+      "pad": "Ajustar a una forma",
+      "stitch": "Unir imágenes",
+      "split": "Dividir imagen",
+      "outputFormat": "Formato de salida",
+      "outputQuality": "Calidad",
+      "auto": "Automático",
+      "markText": "Texto de la marca de agua",
+      "markPosition": "Posición",
+      "markSize": "Tamaño (%)",
+      "markOpacity": "Opacidad",
+      "markColor": "Color del texto",
+      "markOutline": "Texto con contorno",
+      "markAngle": "Ángulo",
+      "markSpacing": "Espaciado",
+      "top-left": "Arriba a la izquierda",
+      "top": "Arriba",
+      "top-right": "Arriba a la derecha",
+      "left": "Izquierda",
+      "centre": "Centro",
+      "right": "Derecha",
+      "bottom-left": "Abajo a la izquierda",
+      "bottom": "Abajo",
+      "bottom-right": "Abajo a la derecha",
+      "tiled": "En mosaico",
+      "-30": "30° a la izquierda",
+      "-45": "45° a la izquierda",
+      "sparse": "Amplio",
+      "normal": "Normal",
+      "dense": "Reducido",
+      "padMode": "Margen",
+      "padRatio": "Forma",
+      "padFill": "Relleno",
+      "padColor": "Color de relleno",
+      "borderSize": "Grosor (%)",
+      "ratio": "Ajustar a una forma",
+      "border": "Borde uniforme",
+      "colour": "Color sólido",
+      "transparent": "Transparente",
+      "4:5": "4:5",
+      "3:4": "3:4",
+      "2:3": "2:3",
+      "9:16": "9:16",
+      "3:2": "3:2",
+      "stitchDirection": "Dirección",
+      "stitchFit": "Ajuste de las imágenes",
+      "gap": "Separación (px)",
+      "vertical": "En vertical",
+      "horizontal": "En horizontal",
+      "smallest": "Igualar a la menor",
+      "largest": "Igualar a la mayor",
+      "none": "Tamaños originales",
+      "grid": "Cuadrícula",
+      "gridRows": "Filas",
+      "gridCols": "Columnas",
+      "squareTiles": "Crear piezas cuadradas",
+      "1x2": "1 × 2",
+      "2x1": "2 × 1",
+      "1x3": "1 × 3",
+      "3x1": "3 × 1",
+      "2x2": "2 × 2",
+      "3x3": "3 × 3"
     },
     "ui": {
       "outcomeReady.convert": "Obtendrás **{n} imágenes** en {format}.",
@@ -243,7 +306,96 @@
       "photoNo": "No",
       "photoUnknown": "No encontrado",
       "photoOrientation": "Se conserva la orientación de visualización. Se quitan todos los demás datos Exif.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "action.watermark": "Añadir marca de agua",
+      "actionHint.watermark": "Pon texto en tus imágenes",
+      "action.grayscale": "Blanco y negro",
+      "actionHint.grayscale": "Pasa los colores a tonos de gris",
+      "action.pad": "Ajustar a una forma",
+      "actionHint.pad": "Añade espacio para lograr una forma",
+      "action.border": "Añadir borde",
+      "actionHint.border": "Enmarca toda la imagen",
+      "action.stitch": "Unir imágenes",
+      "actionHint.stitch": "Junta imágenes en una sola",
+      "action.split": "Dividir imagen",
+      "actionHint.split": "Corta una imagen en piezas numeradas",
+      "buttonPlain.watermark": "Marcar imágenes",
+      "outcomePlain.watermark": "Obtendrás una copia marcada de cada imagen.",
+      "buttonPlain.grayscale": "Pasar a gris",
+      "outcomePlain.grayscale": "Obtendrás una copia en gris de cada imagen.",
+      "buttonPlain.pad": "Añadir margen",
+      "outcomePlain.pad": "Obtendrás copias con espacio añadido para lograr la forma.",
+      "buttonPlain.border": "Añadir borde",
+      "outcomePlain.border": "Obtendrás una copia enmarcada de cada imagen.",
+      "buttonPlain.stitch": "Unir imágenes",
+      "outcomePlain.stitch": "Obtendrás una sola imagen en el orden que se muestra.",
+      "buttonPlain.split": "Dividir imagen",
+      "outcomePlain.split": "Obtendrás piezas numeradas y un ZIP.",
+      "extra.lock": "Sin subidas. Sin cuenta.",
+      "extra.placeholder": "Solo para verificación",
+      "extra.hex": "Color hexadecimal",
+      "extra.background": "Color de fondo",
+      "extra.gridCustom": "Cuadrícula personalizada",
+      "extra.downloadZip": "Descargar ZIP",
+      "extra.add": "Añadir archivos",
+      "extra.removeSymbol": "×",
+      "extra.remove": "Quitar {name}",
+      "extra.earlier": "Mover arriba",
+      "extra.later": "Mover abajo",
+      "extra.reorder": "Arrastra para reordenar",
+      "extra.sort": "Ordenar por nombre",
+      "extra.needTwo": "Añade otra imagen para poder unirlas.",
+      "extra.tiles": "Piezas",
+      "extra.edited": "Tus imágenes editadas están listas.",
+      "extra.batchSummary": "Listas: {converted}. Omitidas: {skipped}.",
+      "extra.previewFailed": "No se pudo mostrar la vista previa. Revisa la imagen y los ajustes.",
+      "extra.scaled": "La imagen unida se redujo para que quepa.",
+      "extra.jpegClear": "Elige Automático, PNG o WebP para un margen transparente.",
+      "option.outputFormat.auto": "Conserva el formato de origen cuando es posible.",
+      "option.outputFormat.image/jpeg": "Guarda en JPEG con fondo blanco.",
+      "option.outputFormat.image/png": "Conserva las zonas transparentes y guarda sin perder calidad.",
+      "option.outputFormat.image/webp": "Conserva las zonas transparentes y ajusta la calidad.",
+      "option.markPosition.top-left": "Coloca el texto en la esquina superior izquierda.",
+      "option.markPosition.top": "Centra el texto en el borde superior.",
+      "option.markPosition.top-right": "Coloca el texto en la esquina superior derecha.",
+      "option.markPosition.left": "Centra el texto en el borde izquierdo.",
+      "option.markPosition.centre": "Pon el texto en el centro.",
+      "option.markPosition.right": "Centra el texto en el borde derecho.",
+      "option.markPosition.bottom-left": "Coloca el texto en la esquina inferior izquierda.",
+      "option.markPosition.bottom": "Centra el texto en el borde inferior.",
+      "option.markPosition.bottom-right": "Coloca el texto en la esquina inferior derecha.",
+      "option.markPosition.tiled": "Repite el texto por toda la imagen.",
+      "option.markAngle.0": "Mantén el texto repetido en horizontal.",
+      "option.markAngle.-30": "Inclina un poco el texto repetido.",
+      "option.markAngle.-45": "Inclina más el texto repetido.",
+      "option.markSpacing.sparse": "Deja más espacio entre las marcas.",
+      "option.markSpacing.normal": "Deja un espacio moderado entre las marcas.",
+      "option.markSpacing.dense": "Pon las marcas más juntas.",
+      "option.padMode.ratio": "Añade espacio hasta lograr la forma elegida.",
+      "option.padMode.border": "Añade el mismo grosor en cada lado.",
+      "option.padRatio.1:1": "Iguala el ancho y el alto.",
+      "option.padRatio.4:5": "Crea una imagen algo más alta que ancha.",
+      "option.padRatio.3:4": "Usa una forma vertical clásica.",
+      "option.padRatio.2:3": "Usa una forma de foto vertical.",
+      "option.padRatio.9:16": "Usa la forma de una pantalla de teléfono en vertical.",
+      "option.padRatio.16:9": "Usa una forma panorámica.",
+      "option.padRatio.4:3": "Usa una forma horizontal clásica.",
+      "option.padRatio.3:2": "Usa una forma de foto horizontal.",
+      "option.padRatio.custom": "Escribe tu propia proporción de ancho y alto.",
+      "option.padFill.colour": "Rellena el espacio nuevo con un color.",
+      "option.padFill.transparent": "Deja transparente el espacio nuevo.",
+      "option.stitchDirection.vertical": "Apila las imágenes de arriba abajo.",
+      "option.stitchDirection.horizontal": "Coloca las imágenes de izquierda a derecha.",
+      "option.stitchFit.smallest": "Iguala al ancho más estrecho o al alto más bajo.",
+      "option.stitchFit.largest": "Iguala al ancho más amplio o al alto más alto.",
+      "option.stitchFit.none": "Centra cada imagen en su propio tamaño.",
+      "option.grid.1x2": "Corta una fila de dos piezas.",
+      "option.grid.2x1": "Corta dos filas de una pieza.",
+      "option.grid.1x3": "Corta una fila de tres piezas.",
+      "option.grid.3x1": "Corta tres filas de una pieza.",
+      "option.grid.2x2": "Corta cuatro piezas en dos filas.",
+      "option.grid.3x3": "Corta nueve piezas en tres filas.",
+      "option.grid.custom": "Escribe tu propio número de filas y columnas."
     },
     "sampleLabels": {},
     "featureLabels": {},
@@ -615,6 +767,196 @@
         {
           "q": "¿Se reparan las fotos dañadas?",
           "a": "Los contenedores mal formados se rechazan antes de guardar. Elige un original intacto e inténtalo de nuevo."
+        }
+      ]
+    },
+    "add-watermark-to-image": {
+      "title": "Añadir marca de agua a una imagen",
+      "h1": "Añade una marca de agua.",
+      "tagline": "Pon tu texto en una imagen.",
+      "description": "Añade una marca de agua de texto a una imagen. Elige una esquina o repite la marca por toda la imagen, revisa la vista previa y descarga.",
+      "answer": "Pon un nombre, una fecha o una nota en una imagen con una marca de agua de texto. Elige el tamaño, el color y la posición, o repite la marca por toda la imagen. Revisa el texto en la vista previa antes de guardar cada imagen o un ZIP. Una marca de agua visible marca una copia que cualquiera puede seguir editando o compartiendo.",
+      "steps": [
+        "Elige las imágenes que quieres marcar.",
+        "Escribe tu texto y revisa su posición en la vista previa.",
+        "Aplica la marca de agua y descarga las imágenes."
+      ],
+      "faq": [
+        {
+          "q": "¿Puedo usar texto en chino o japonés?",
+          "a": "Las marcas de agua usan las fuentes de tu dispositivo. Algunos dispositivos no tienen fuentes para chino o japonés, así que revisa la vista previa."
+        },
+        {
+          "q": "¿Una marca de agua protege la copia?",
+          "a": "Una marca de agua visible marca la copia. Aun así, cualquiera puede editarla o compartirla."
+        },
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Puedo editar varias imágenes a la vez?",
+          "a": "Los mismos ajustes se aplican a cada imagen. Descarga los resultados por separado o en un ZIP."
+        }
+      ]
+    },
+    "watermark-id-copy": {
+      "title": "Marca de agua en copia de documento de identidad",
+      "h1": "Marca la copia de tu documento de identidad.",
+      "tagline": "Marca tu copia con su finalidad.",
+      "description": "Añade tu propia nota sobre la copia de un documento de identidad. Comprueba que el documento se siga leyendo bien antes de descargarlo.",
+      "answer": "Pon una nota en la copia de un documento de identidad para indicar para quién es o por qué se hizo. La herramienta empieza con una marca suave e inclinada sobre toda la imagen. Tú escribes el texto y puedes comprobar en la vista previa que el documento se lee bien antes de descargar la copia marcada.",
+      "steps": [
+        "Elige una imagen de la copia de tu documento de identidad.",
+        "Escribe para qué es y comprueba que la copia se siga leyendo bien.",
+        "Aplica la marca de agua y descarga la copia marcada."
+      ],
+      "faq": [
+        {
+          "q": "¿Una marca de agua protege la copia?",
+          "a": "Una marca de agua visible marca la copia. Aun así, cualquiera puede editarla o compartirla."
+        },
+        {
+          "q": "¿Puedo usar texto en chino o japonés?",
+          "a": "Las marcas de agua usan las fuentes de tu dispositivo. Algunos dispositivos no tienen fuentes para chino o japonés, así que revisa la vista previa."
+        },
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Qué puede decir la nota?",
+          "a": "Usa el nombre del destinatario, la fecha o para qué es la copia. No pongas números personales en la nota."
+        }
+      ]
+    },
+    "black-and-white-image": {
+      "title": "Poner una imagen en blanco y negro",
+      "h1": "Pon tus imágenes en blanco y negro.",
+      "tagline": "Pasa los colores a tonos de gris.",
+      "description": "Pon una foto o captura de pantalla en blanco y negro. Revisa los tonos de gris en la vista previa y guarda en JPG, PNG o WebP.",
+      "answer": "La opción Blanco y negro convierte los colores de una imagen en tonos de gris. La imagen conserva sus dimensiones, y PNG y WebP pueden conservar las zonas transparentes. Úsala con una sola imagen o con un lote, y luego descarga cada imagen o reúnelas en un ZIP.",
+      "steps": [
+        "Elige las imágenes que quieres pasar a blanco y negro.",
+        "Revisa la vista previa y elige un formato de salida.",
+        "Crea las copias en gris y descárgalas."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Puedo editar varias imágenes a la vez?",
+          "a": "Los mismos ajustes se aplican a cada imagen. Descarga los resultados por separado o en un ZIP."
+        },
+        {
+          "q": "¿Las zonas transparentes siguen siéndolo?",
+          "a": "PNG y WebP conservan las zonas transparentes. JPEG las rellena de blanco."
+        }
+      ]
+    },
+    "pad-image-to-square": {
+      "title": "Foto cuadrada sin recortar",
+      "h1": "Haz tus fotos cuadradas sin recortar.",
+      "tagline": "Conserva la imagen entera dentro de un cuadrado.",
+      "description": "Haz una imagen cuadrada añadiendo espacio alrededor. Elige un color o un margen transparente y revisa la imagen entera en la vista previa.",
+      "answer": "Haz una imagen cuadrada añadiendo espacio a su lado más corto. La imagen queda centrada y conserva su tamaño y sus píxeles originales antes de codificarse. Puedes elegir otra proporción o escribir la tuya. Rellena el espacio extra con cualquier color o déjalo transparente para usar la imagen sobre otro fondo.",
+      "steps": [
+        "Elige las imágenes que quieres ajustar.",
+        "Elige una forma y con qué rellenar el espacio extra.",
+        "Añade el margen y descarga."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Puedo editar varias imágenes a la vez?",
+          "a": "Los mismos ajustes se aplican a cada imagen. Descarga los resultados por separado o en un ZIP."
+        },
+        {
+          "q": "¿El espacio añadido puede ser transparente?",
+          "a": "Elige Transparente con PNG, WebP o Automático. Con un JPEG de origen y un margen transparente, Automático usa PNG."
+        }
+      ]
+    },
+    "add-border-to-image": {
+      "title": "Añadir borde a una imagen",
+      "h1": "Añade un borde a tu imagen.",
+      "tagline": "Pon el mismo borde en todos los lados.",
+      "description": "Añade un borde uniforme a una foto o captura de pantalla. Elige el grosor y el color, revisa la vista previa y descarga.",
+      "answer": "Añade un borde uniforme por fuera de cada lado de una imagen. El grosor es un porcentaje del lado más corto. La imagen dentro del borde conserva sus dimensiones originales. Elige el color y revisa la vista previa; luego descarga una imagen o un ZIP con todo el lote.",
+      "steps": [
+        "Elige las imágenes que quieres enmarcar.",
+        "Define el grosor y el relleno del borde.",
+        "Revisa la vista previa y descarga las imágenes enmarcadas."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Puedo editar varias imágenes a la vez?",
+          "a": "Los mismos ajustes se aplican a cada imagen. Descarga los resultados por separado o en un ZIP."
+        },
+        {
+          "q": "¿El borde tapa la imagen?",
+          "a": "El borde añade espacio por fuera de tu imagen. Cada lado recibe el mismo grosor."
+        }
+      ]
+    },
+    "combine-images-vertically": {
+      "title": "Unir imágenes en una sola",
+      "h1": "Une imágenes en vertical.",
+      "tagline": "Apila tus fotos en una sola imagen larga.",
+      "description": "Une fotos o capturas de pantalla en una sola imagen larga. Cambia su orden, define la separación y elige cómo ajustar sus anchos.",
+      "answer": "Une dos o más imágenes en el orden que elijas. Apílalas en vertical para obtener una captura de pantalla larga o colócalas una al lado de otra. Puedes igualar sus anchos o sus altos, o mantener cada imagen en su propio tamaño. Añade una separación para dar espacio a cada imagen.",
+      "steps": [
+        "Elige las imágenes que quieres unir.",
+        "Ordénalas y define el ajuste y la separación.",
+        "Únelas y descarga una sola imagen."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Puedo mantener cada imagen en su propio tamaño?",
+          "a": "Elige Tamaños originales para centrar cada imagen sobre el fondo. Si la imagen unida supera el límite de tamaño, se reduce."
+        },
+        {
+          "q": "¿Puedo unir capturas de pantalla una al lado de otra?",
+          "a": "Elige En horizontal. Entonces las opciones de ajuste igualan los altos en lugar de los anchos."
+        }
+      ]
+    },
+    "split-image-grid": {
+      "title": "Dividir imagen en cuadrícula",
+      "h1": "Divide una imagen en cuadrícula.",
+      "tagline": "Obtén piezas numeradas y un ZIP.",
+      "description": "Divide una imagen en una cuadrícula de piezas numeradas. Elige filas y columnas o crea piezas cuadradas, y descarga un ZIP.",
+      "answer": "Divide una imagen en una cuadrícula y obtén archivos numerados en orden de lectura. Descarga las piezas una a una o juntas en un ZIP. Con piezas cuadradas, la imagen se recorta alrededor de su centro antes de dividirse. Para una cuadrícula en redes sociales, empieza por la última pieza y publica el resto en orden inverso.",
+      "steps": [
+        "Elige la imagen que quieres dividir.",
+        "Elige la cuadrícula o escribe las filas y columnas.",
+        "Divide la imagen y descarga el ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa con los archivos JPEG?",
+          "a": "Si guardas en JPEG, la imagen se vuelve a codificar. Elige PNG para guardar los píxeles editados sin otra ronda de compresión JPEG."
+        },
+        {
+          "q": "¿Qué pieza publico primero?",
+          "a": "Las cuadrículas de las redes sociales muestran primero la publicación más reciente. Publica primero la última pieza numerada y sigue hacia atrás."
+        },
+        {
+          "q": "¿Adónde van los píxeles sobrantes?",
+          "a": "Los píxeles sobrantes van a las primeras filas y columnas. Activa Crear piezas cuadradas para obtener cuadrados iguales recortados desde el centro."
         }
       ]
     }

@@ -5,7 +5,9 @@ import { MemoryFileStore } from '@repo/core/memory';
 export type WorkspaceFiles = FileStore & {
   ready?: Promise<void>;
   blob?(ref: ArtifactRef): Promise<Blob>;
-  importFile?(file: File, type: string, cancelled: () => boolean): Promise<ArtifactRef>;
+  importFile?(file: File, type: string, cancelled: () => boolean, memoryOnly?: boolean): Promise<ArtifactRef>;
+  /** In-memory side store (OPFS store only); image tools keep decoded inputs here. */
+  transient?: FileStore;
 };
 
 let textFiles: WorkspaceFiles | undefined;
@@ -18,7 +20,8 @@ export function workspaceFiles(toolId: string): WorkspaceFiles {
 }
 
 export async function importWorkspaceFile(files: WorkspaceFiles, file: File, type: string, cancelled: () => boolean) {
-  if (files.importFile) return files.importFile(file, type, cancelled);
+  // Pictures stay in memory (image-extras, 2026-11-19); everything else goes to private storage when available.
+  if (files.importFile) return files.importFile(file, type, cancelled, type.startsWith('image/'));
   const buffer = await file.arrayBuffer();
   if (cancelled()) throw { code: 'cancelled' };
   return files.write(new Uint8Array(buffer), { type, name: file.webkitRelativePath || file.name });

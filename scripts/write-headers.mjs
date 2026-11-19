@@ -51,6 +51,16 @@ export async function writeHeaders(dist = 'dist') {
     '  Cross-Origin-Opener-Policy: same-origin',
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), browsing-topics=()',
     ''];
+  // Offline use: every response names its build so the service worker never stores a page from another deploy.
+  // dist/build-version.txt is written by the offline build step; without it nothing changes.
+  let build = '';
+  try { build = (await readFile(resolve(dist, 'build-version.txt'), 'utf8')).trim(); } catch { /* No offline build step yet. */ }
+  if (build) {
+    if (!/^[a-f\d]{8,64}$/.test(build)) throw new Error(`build-version.txt must be 8–64 hex characters, got ${JSON.stringify(build.slice(0, 80))}`);
+    lines.splice(lines.length - 1, 0, `  X-Zipzap-Build: ${build}`);
+  }
+  // Hashed build files never change; the worker script must always be revalidated.
+  lines.push('/_astro/*', '  Cache-Control: public, max-age=31536000, immutable', '', '/sw.js', '  Cache-Control: no-cache', '');
   await writeFile(resolve(dist, '_headers'), lines.join('\n'));
   return hashes.size;
 }

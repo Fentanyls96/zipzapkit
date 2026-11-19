@@ -1,3 +1,4 @@
+import { formatNumber } from '@repo/core';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import type { ArtifactRef, JsonValue, OperationResult, WorkspaceHost } from '@repo/core/contract';
 import type { EachSummary } from '@repo/core/runtime';
@@ -120,7 +121,7 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
       await queue.current.catch(()=>{});
       if(!mounted.current)return;
       const result=await host.run(batch?'__for-each':mode,{inputs:files,params:batch?{operation:mode,options}:options},p=>{
-        if(mounted.current)setProgress(u.progress!.replace('{done}',String(p.done??0)).replace('{total}',String(p.total??0)));
+        if(mounted.current)setProgress(u.progress!.replace('{done}',formatNumber(p.done??0,host.locale)).replace('{total}',formatNumber(p.total??0,host.locale)));
       });
       if(!mounted.current){for(const ref of result.outputs)await host.files.remove(ref.id);return;}
       resultRefs.current=result.outputs;setOutputs(result.outputs);
@@ -144,16 +145,16 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
   const pdfOutputs=outputs.filter(ref=>ref.type==='application/pdf');
   return <section className="workspace-result pdf-workspace tool-layout" aria-label={u.workspace}>
     <div className="tool-files">
-      <div className="tool-files-heading"><h2>{formatCount(u,'fileCount',files.length)}</h2></div>
+      <div className="tool-files-heading"><h2>{formatCount(u,'fileCount',files.length, undefined, host.locale)}</h2></div>
       <FileCards host={host} files={files} pageCounts={pageCounts} queue={queue} active={!busy} busy={busy} mode={mode} onRemove={index=>{if(files.length===1){host.reset();return;}invalidate();setFiles(current=>current.filter((_,i)=>i!==index));}} {...(onAddFiles?{onAdd:onAddFiles}:{})}/>
     </div>
     <div className="tool-side"><div className="tool-side-body">
-    <div className="workspace-heading">{scene}<div><h2 role="status">{busy?u.working:done?mode==='text'?u.textDone:formatCount(u,'batchReady',successful.length):formatCount(u,'ready',files.length)}</h2>{done&&duration&&<p className="muted">{u.done!.replace('{time}',duration)}</p>}</div><button className="text-button" onClick={()=>{setPassword('');host.reset();}}>{busy?u.cancel:u.reset}</button></div>
+    <div className="workspace-heading">{scene}<div><h2 role="status">{busy?u.working:done?mode==='text'?u.textDone:formatCount(u,'batchReady',successful.length, undefined, host.locale):formatCount(u,'ready',files.length, undefined, host.locale)}</h2>{done&&duration&&<p className="muted">{u.done!.replace('{time}',duration)}</p>}</div><button className="text-button" onClick={()=>{setPassword('');host.reset();}}>{busy?u.cancel:u.reset}</button></div>
     {done&&<ul>{rows.map(row=>{
       const input=files.find(ref=>ref.id===row.input)!,summary=(row.summary??{}) as Record<string,JsonValue>,removed=summary.removed as Record<string,JsonValue>|undefined;
       return <li key={row.input}>
         {row.error?<p role="alert">{u.batchFailed!.replace('{name}',input.name).replace('{error}',c.errorMessages[row.error]??u.downloadFailed!)}</p>:<>
-          {mode==='compress'&&<><p className="result-saving">{summary.smaller&&Number(summary.before)>0&&Number(summary.after)<Number(summary.before)&&<strong className="tool-headline">{u.smallerBy!.replace('{percent}',String(Math.round((1-Number(summary.after)/Number(summary.before))*100)))}</strong>}{u.sizeBeforeAfter!.replace('{name}',input.name).replace('{before}',formatFileSize(Number(summary.before),host.locale)).replace('{after}',formatFileSize(Number(summary.after),host.locale))}</p><p>{summary.smaller?u.smallerReady:u.nothingSmaller}</p></>}
+          {mode==='compress'&&<><p className="result-saving">{summary.smaller&&Number(summary.before)>0&&Number(summary.after)<Number(summary.before)&&<strong className="tool-headline">{u.smallerBy!.replace('{percent}',formatNumber(Math.round((1-Number(summary.after)/Number(summary.before))*100),host.locale))}</strong>}{u.sizeBeforeAfter!.replace('{name}',input.name).replace('{before}',formatFileSize(Number(summary.before),host.locale)).replace('{after}',formatFileSize(Number(summary.after),host.locale))}</p><p>{summary.smaller?u.smallerReady:u.nothingSmaller}</p></>}
           {mode==='clean'&&removed&&<><p>{u.removalList}</p><ul>{Object.entries(removed).map(([key,value])=><li key={key}>{u[key]}{': '}{Array.isArray(value)?value.length?value.join(', '):'0':String(value)}</li>)}</ul></>}
           {batch&&row.outputs.map(id=>{const ref=outputs.find(ref=>ref.id===id);return ref&&<button className="secondary" key={id} onClick={()=>void download(ref)}>{u.batchDownload!.replace('{name}',ref.name)}</button>;})}
         </>}
@@ -197,7 +198,7 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
     {done&&mode==='unlock'&&onUnlocked&&successful.length===files.length&&pdfOutputs.length>0&&<><p className="step-help">{u.unlockedHelp}</p><button className="secondary" onClick={()=>onUnlocked(pdfOutputs)}>{u.unlockContinue}</button></>}
     </div>
     <div className="tool-side-foot">
-    <Outcome text={batch&&mode==='text'?u.batchTextOutcome!:batch?u.batchOutcome!.replace('{n}',String(done?successful.length:files.length)):u[`outcomePlain.${mode}`]!}/>
+    <Outcome text={batch&&mode==='text'?u.batchTextOutcome!:batch?u.batchOutcome!.replace('{n}',formatNumber(done?successful.length:files.length,host.locale)):u[`outcomePlain.${mode}`]!}/>
       <button className="pdf-primary primary" disabled={busy||!done&&!valid||done&&batch&&!archive} onClick={()=>void(done?download(batch?outputs.find(ref=>ref.id===archive):outputs[0]):run())}>{primary}</button>
       <PrivacyLine text={u.privacyLine!}/>
     </div></div>

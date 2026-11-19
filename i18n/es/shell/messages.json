@@ -219,5 +219,10 @@
   "licenseUnavailable": "⟦es⟧ No pass covers this option yet. Try a free option.",
   "notFoundTitle": "⟦es⟧ That page isn't here.",
   "notFoundBody": "⟦es⟧ Open the box and choose a file.",
-  "goHome": "⟦es⟧ Go home"
+  "goHome": "⟦es⟧ Go home",
+  "languageNav": "⟦todo⟧ Languages",
+  "legalTranslationNote": "⟦todo⟧ This page is a translation. If it differs from the English version, the English version applies.",
+  "brandTagline": "⟦todo⟧ Files stay with you.",
+  "operatorIdentity": "⟦todo⟧ ZipZapKit, operated by an independent developer",
+  "webBrowser": "⟦todo⟧ Web browser"
 }

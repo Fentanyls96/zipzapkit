@@ -449,3 +449,9 @@ button.primary:disabled { background: var(--mist); color: var(--ink-soft); borde
 .selection-group[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .selection-group:hover { background: var(--mist); }
 .selection-skipped { width: 100%; max-width: 976px; font-size: .8125rem; color: var(--ink-soft); text-align: left; }
+
+/* Use the device's Japanese fonts; the Latin heading face is never requested. */
+html:lang(ja) { --font-heading: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif; }
+html:lang(ja) .brand, html:lang(ja) .tool-name, html:lang(ja) .box-title, html:lang(ja) .step-question, html:lang(ja) body, html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) h3, html:lang(ja) button, html:lang(ja) input, html:lang(ja) select, html:lang(ja) textarea { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif; }
+.language-links { flex-basis: 100%; overflow-wrap: anywhere; }
+html:not(:lang(en)) .hero h1, html:not(:lang(en)) .box-title { overflow-wrap: anywhere; }

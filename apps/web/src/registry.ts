@@ -1,4 +1,4 @@
-import { toolCatalog } from './catalog';
+import { toolCatalog } from './catalog-base';
 import type { ToolManifest, WorkspaceHost } from '@repo/core/contract';
 import type { ComponentType } from 'react';
 import { exposeSvgRasterizer } from '@repo/core/browser';
@@ -43,4 +43,4 @@ export const registry: ToolRegistration[] = toolCatalog.map(entry => {
   return { ...entry, ...runtime };
 });
 export const categories = (['documents','images','media','cad-data'] as const).filter(category => toolCatalog.some(entry => entry.manifest.category === category));
-export { toolRoutes } from './catalog';
+export { toolRoutes } from './catalog-base';

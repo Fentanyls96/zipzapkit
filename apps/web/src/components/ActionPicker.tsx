@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ActionSpec } from '@repo/core/contract';
-import { messages as m } from '../messages/en';
+import { useCopy } from '../locale-copy';
 import { phoneQuery } from '../breakpoints';
 export interface ActionChoice { toolId: string; action: ActionSpec; label: string; hint?: string | undefined }
 /** Native buttons retain Tab/Enter/Space; arrows and Home/End move within the list. */
 export default function ActionPicker({ choices, onPick }: { choices: ActionChoice[]; onPick: (choice: ActionChoice) => void }) {
+  const {messages:m} = useCopy();
   const [expanded, setExpanded] = useState(false);
   const [limit,setLimit]=useState(6);
   useEffect(()=>{

@@ -48,6 +48,7 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
   const {manifest:pdfManifest}=await import('../packages/tools/pdf-kit/src/manifest');
   const files = new Map<string, string>([
     ...pdfManifest.assets.map(asset=>[asset.url.slice(1),'font fixture'] as [string,string]),
+    ['es/bank-pdf-to-excel/index.html', tool], ['ja/png-to-jpg/index.html', tool],
     ['index.html', home], ['sheet-kit/index.html', tool], ['bank-pdf-to-excel/index.html', tool], ['image-convert/index.html', tool], ['png-to-jpg/index.html', tool],
     ['_astro/asset-graph-client.json', JSON.stringify(graph)], ['_astro/exceljs.js', 'ExcelJS bytes cached after parsing'], ['_astro/bank.css', '.bank {}'],
     ...graph.map(entry => [entry.file, `/* ${entry.file} */`] as [string, string]),
@@ -61,6 +62,8 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
     const html = sums(['bank-pdf-to-excel/index.html']), css = sums(['_astro/bank.css']), js = sums([...startup, ...selected]);
     expect(row('/bank-pdf-to-excel/')).toEqual([...html, ...css, ...js, html[0]! + css[0]! + js[0]!, html[1]! + css[1]! + js[1]!]);
     expect(row('/').slice(4, 6)).toEqual(sums(startup));
+    expect(row('/es/bank-pdf-to-excel/').slice(2)).toEqual(row('/bank-pdf-to-excel/').slice(2));
+    expect(row('/ja/png-to-jpg/').slice(2)).toEqual(row('/png-to-jpg/').slice(2));
     expect(row('/image-convert/').slice(2)).toEqual(row('/png-to-jpg/').slice(2));
     const bankInventory = report.split('\n').find(line => line.startsWith('- **/bank-pdf-to-excel/**'))!;
     expect(bankInventory).not.toContain('_astro/exceljs.js'); expect(bankInventory).not.toContain('_astro/images.js'); expect(bankInventory).not.toContain('_astro/image-ui.js');

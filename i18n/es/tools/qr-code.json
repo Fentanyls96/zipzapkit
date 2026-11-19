@@ -1,256 +1,256 @@
 {
   "content": {
-    "title": "⟦todo⟧ QR codes and barcodes",
-    "h1": "⟦todo⟧ Read and make QR codes.",
-    "tagline": "⟦todo⟧ Read codes from pictures or make your own.",
-    "description": "⟦todo⟧ Read QR codes and barcodes from pictures. Make a single QR image or a ZIP from a list.",
-    "answer": "⟦todo⟧ Use the code tools to read QR codes and barcodes in photos and screenshots, then save the results as CSV. To make a QR code, enter text or a link and choose PNG or SVG. To make several codes at once, add a list with one value per line.",
+    "title": "Códigos QR y códigos de barras",
+    "h1": "Lee y crea códigos QR.",
+    "tagline": "Lee códigos de imágenes o crea los tuyos.",
+    "description": "Lee códigos QR y códigos de barras en imágenes. Crea una sola imagen QR o un ZIP a partir de una lista.",
+    "answer": "Usa las herramientas de códigos para leer códigos QR y códigos de barras en fotos y capturas de pantalla, y luego guarda los resultados como CSV. Para crear un código QR, escribe un texto o un enlace y elige PNG o SVG. Para crear varios códigos a la vez, añade una lista con un valor por línea.",
     "featureList": [
-      "⟦todo⟧ Read codes from pictures",
-      "⟦todo⟧ Make PNG or SVG codes",
-      "⟦todo⟧ Save a batch as ZIP"
+      "Lee códigos en imágenes",
+      "Crea códigos en PNG o SVG",
+      "Guarda un lote como ZIP"
     ],
     "steps": [
-      "⟦todo⟧ Choose a code tool.",
-      "⟦todo⟧ Add pictures, a list or text.",
-      "⟦todo⟧ Review the result and download it."
+      "Elige una herramienta de códigos.",
+      "Añade imágenes, una lista o un texto.",
+      "Revisa el resultado y descárgalo."
     ],
     "faq": [
       {
-        "q": "⟦todo⟧ Will the reader open a link?",
-        "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+        "q": "¿El lector abrirá un enlace?",
+        "a": "Muestra la dirección completa como texto plano para que puedas revisarla primero."
       },
       {
-        "q": "⟦todo⟧ Can a picture contain several codes?",
-        "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+        "q": "¿Una imagen puede tener varios códigos?",
+        "a": "El lector busca hasta 20 códigos en cada imagen."
       },
       {
-        "q": "⟦todo⟧ What if no code is found?",
-        "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+        "q": "¿Y si no encuentra ningún código?",
+        "a": "Prueba con una imagen más nítida en la que se vea el código entero."
       },
       {
-        "q": "⟦todo⟧ Who owns the QR Code trademark?",
-        "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+        "q": "¿De quién es la marca QR Code?",
+        "a": "QR Code es una marca registrada de DENSO WAVE INCORPORATED."
       }
     ],
     "paramLabels": {
-      "codeKinds": "⟦todo⟧ Code types",
-      "all": "⟦todo⟧ All codes",
-      "qr": "⟦todo⟧ QR codes",
-      "barcodes": "⟦todo⟧ Barcodes",
-      "text": "⟦todo⟧ Text or link",
-      "ecc": "⟦todo⟧ Error correction",
-      "L": "⟦todo⟧ Low (L)",
-      "M": "⟦todo⟧ Medium (M)",
-      "Q": "⟦todo⟧ Quartile (Q)",
-      "H": "⟦todo⟧ High (H)",
-      "qrSize": "⟦todo⟧ Size in pixels",
-      "dark": "⟦todo⟧ Dark color",
-      "light": "⟦todo⟧ Light color",
-      "qrFormat": "⟦todo⟧ Image format",
-      "png": "⟦todo⟧ PNG",
-      "svg": "⟦todo⟧ SVG"
+      "codeKinds": "Tipos de código",
+      "all": "Todos los códigos",
+      "qr": "Códigos QR",
+      "barcodes": "Códigos de barras",
+      "text": "Texto o enlace",
+      "ecc": "Corrección de errores",
+      "L": "Baja (L)",
+      "M": "Media (M)",
+      "Q": "Cuartil (Q)",
+      "H": "Alta (H)",
+      "qrSize": "Tamaño en píxeles",
+      "dark": "Color oscuro",
+      "light": "Color claro",
+      "qrFormat": "Formato de imagen",
+      "png": "PNG",
+      "svg": "SVG"
     },
     "ui": {
-      "menuLine": "⟦todo⟧ Read and make codes.",
+      "menuLine": "Lee y crea códigos.",
       "menuBadge": "IMG",
-      "openGroup": "⟦todo⟧ Open code tools",
-      "image/png": "⟦todo⟧ PNG",
-      "image/jpeg": "⟦todo⟧ JPG",
-      "image/webp": "⟦todo⟧ WebP",
-      "image/gif": "⟦todo⟧ GIF",
-      "image/avif": "⟦todo⟧ AVIF",
-      "image/svg+xml": "⟦todo⟧ SVG",
-      "text/plain": "⟦todo⟧ TXT",
-      "text/csv": "⟦todo⟧ CSV",
-      "application/zip": "⟦todo⟧ ZIP",
-      "bubbleIdle": "⟦todo⟧ Drop pictures or a list",
-      "dropHint": "⟦todo⟧ Pictures, TXT or CSV",
-      "unsupportedNext": "⟦todo⟧ Choose a picture or a TXT or CSV list.",
-      "action.read-qr": "⟦todo⟧ Read QR codes",
-      "action.read-barcode": "⟦todo⟧ Read barcodes",
-      "action.generate": "⟦todo⟧ Make QR code",
-      "action.generate-list": "⟦todo⟧ Make QR codes",
-      "actionHint.read-qr": "⟦todo⟧ Get the text from QR code pictures.",
-      "actionHint.read-barcode": "⟦todo⟧ Get the values from barcode pictures.",
-      "actionHint.generate": "⟦todo⟧ Turn text or a link into a QR code.",
-      "actionHint.generate-list": "⟦todo⟧ Make one QR image per line.",
-      "readButton": "⟦todo⟧ Read codes",
-      "listButton": "⟦todo⟧ Make QR codes",
-      "downloadCsv": "⟦todo⟧ Download CSV",
-      "downloadZip": "⟦todo⟧ Download ZIP",
-      "download": "⟦todo⟧ Download",
-      "reset": "⟦todo⟧ Start over",
-      "working": "⟦todo⟧ Zapping…",
-      "preview": "⟦todo⟧ QR code preview",
-      "previewEmpty": "⟦todo⟧ Enter text or a link to see the preview.",
-      "readEmpty": "⟦todo⟧ Read the pictures to see their codes here.",
-      "noCodes": "⟦todo⟧ No codes found. Try a sharper picture.",
-      "linkWarning": "⟦todo⟧ Check the address before you open it.",
-      "listOutcome": "⟦todo⟧ Get a ZIP of numbered QR images.",
-      "skipped": "⟦todo⟧ {skipped} blank lines skipped.",
-      "skippedOne": "⟦todo⟧ {skipped} blank line skipped.",
-      "privacy": "⟦todo⟧ No upload. No account.",
-      "downloadError": "⟦todo⟧ Download failed. Try again."
+      "openGroup": "Abrir herramientas de códigos",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "image/webp": "WebP",
+      "image/gif": "GIF",
+      "image/avif": "AVIF",
+      "image/svg+xml": "SVG",
+      "text/plain": "TXT",
+      "text/csv": "CSV",
+      "application/zip": "ZIP",
+      "bubbleIdle": "Suelta imágenes o una lista",
+      "dropHint": "Imágenes, TXT o CSV",
+      "unsupportedNext": "Elige una imagen o una lista en TXT o CSV.",
+      "action.read-qr": "Leer códigos QR",
+      "action.read-barcode": "Leer códigos de barras",
+      "action.generate": "Crear código QR",
+      "action.generate-list": "Crear códigos QR",
+      "actionHint.read-qr": "Obtén el texto de imágenes de códigos QR.",
+      "actionHint.read-barcode": "Obtén los valores de imágenes de códigos de barras.",
+      "actionHint.generate": "Convierte un texto o un enlace en un código QR.",
+      "actionHint.generate-list": "Crea una imagen QR por línea.",
+      "readButton": "Leer códigos",
+      "listButton": "Crear códigos QR",
+      "downloadCsv": "Descargar CSV",
+      "downloadZip": "Descargar ZIP",
+      "download": "Descargar",
+      "reset": "Empezar de nuevo",
+      "working": "Procesando…",
+      "preview": "Vista previa del código QR",
+      "previewEmpty": "Escribe un texto o un enlace para ver la vista previa.",
+      "readEmpty": "Lee las imágenes para ver aquí sus códigos.",
+      "noCodes": "No se encontraron códigos. Prueba con una imagen más nítida.",
+      "linkWarning": "Revisa la dirección antes de abrirla.",
+      "listOutcome": "Obtén un ZIP con imágenes QR numeradas.",
+      "skipped": "Se omitieron {skipped} líneas en blanco.",
+      "skippedOne": "Se omitió {skipped} línea en blanco.",
+      "privacy": "Sin subidas. Sin cuenta.",
+      "downloadError": "No se pudo descargar. Inténtalo de nuevo."
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "codesPerPicture": "⟦todo⟧ Codes per picture",
-      "listValues": "⟦todo⟧ Values per list"
+      "codesPerPicture": "Códigos por imagen",
+      "listValues": "Valores por lista"
     },
     "errorMessages": {
-      "invalid-input": "⟦todo⟧ Choose the files for this action and try again.",
-      "invalid-options": "⟦todo⟧ Check the options and try again.",
-      "image-invalid": "⟦todo⟧ This picture could not be opened. Try another copy.",
-      "reader-unavailable": "⟦todo⟧ The reader could not start. Reload the page.",
-      "too-long": "⟦todo⟧ This text is too long. Shorten it or lower error correction.",
-      "low-contrast": "⟦todo⟧ These colors are too close. Pick a darker foreground or lighter background.",
-      "size-too-small": "⟦todo⟧ This size is too small. Increase the size or choose SVG.",
-      "empty-list": "⟦todo⟧ The list is empty. Add a value and try again.",
-      "too-many-lines": "⟦todo⟧ The list has too many values. Use 500 or fewer.",
-      "cancelled": "⟦todo⟧ The action stopped. Try again."
+      "invalid-input": "Elige los archivos para esta acción e inténtalo de nuevo.",
+      "invalid-options": "Revisa las opciones e inténtalo de nuevo.",
+      "image-invalid": "No se pudo abrir esta imagen. Prueba con otra copia.",
+      "reader-unavailable": "No se pudo iniciar el lector. Vuelve a cargar la página.",
+      "too-long": "Este texto es demasiado largo. Acórtalo o baja la corrección de errores.",
+      "low-contrast": "Estos colores se parecen demasiado. Elige un primer plano más oscuro o un fondo más claro.",
+      "size-too-small": "Este tamaño es demasiado pequeño. Auméntalo o elige SVG.",
+      "empty-list": "La lista está vacía. Añade un valor e inténtalo de nuevo.",
+      "too-many-lines": "La lista tiene demasiados valores. Usa 500 o menos.",
+      "cancelled": "La acción se detuvo. Inténtalo de nuevo."
     }
   },
   "presets": {
     "qr-code-reader": {
-      "title": "⟦todo⟧ QR code reader from pictures",
-      "h1": "⟦todo⟧ Read QR codes from pictures.",
-      "tagline": "⟦todo⟧ See the text behind a QR code.",
-      "description": "⟦todo⟧ Read QR codes from screenshots and photos. Check the text and download a CSV.",
-      "answer": "⟦todo⟧ The QR code reader extracts text from QR codes in photos and screenshots. Add pictures, read the codes, and review the full text before deciding what to do with it. The result shows each code separately. You can also download a CSV with the file name, format and text.",
+      "title": "Leer código QR de una imagen",
+      "h1": "Lee códigos QR de imágenes.",
+      "tagline": "Mira el texto que guarda un código QR.",
+      "description": "Lee códigos QR de capturas de pantalla y fotos. Revisa el texto y descarga un CSV.",
+      "answer": "El lector de códigos QR extrae el texto de los códigos QR que aparecen en fotos y capturas de pantalla. Añade imágenes, lee los códigos y revisa el texto completo antes de decidir qué hacer con él. El resultado muestra cada código por separado. También puedes descargar un CSV con el nombre del archivo, el formato y el texto.",
       "steps": [
-        "⟦todo⟧ Add screenshots or photos.",
-        "⟦todo⟧ Read the QR codes.",
-        "⟦todo⟧ Check the text and download the CSV."
+        "Añade capturas de pantalla o fotos.",
+        "Lee los códigos QR.",
+        "Revisa el texto y descarga el CSV."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the reader open a link?",
-          "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+          "q": "¿El lector abrirá un enlace?",
+          "a": "Muestra la dirección completa como texto plano para que puedas revisarla primero."
         },
         {
-          "q": "⟦todo⟧ Can a picture contain several codes?",
-          "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+          "q": "¿Una imagen puede tener varios códigos?",
+          "a": "El lector busca hasta 20 códigos en cada imagen."
         },
         {
-          "q": "⟦todo⟧ What if no code is found?",
-          "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+          "q": "¿Y si no encuentra ningún código?",
+          "a": "Prueba con una imagen más nítida en la que se vea el código entero."
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "¿De quién es la marca QR Code?",
+          "a": "QR Code es una marca registrada de DENSO WAVE INCORPORATED."
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop QR code pictures",
-        "dropHint": "⟦todo⟧ PNG, JPG, WebP, GIF or AVIF"
+        "bubbleIdle": "Suelta imágenes de códigos QR",
+        "dropHint": "PNG, JPG, WebP, GIF o AVIF"
       }
     },
     "barcode-reader": {
-      "title": "⟦todo⟧ Barcode reader from pictures",
-      "h1": "⟦todo⟧ Read barcodes from pictures.",
-      "tagline": "⟦todo⟧ Get the numbers and text from barcodes.",
-      "description": "⟦todo⟧ Read barcodes such as EAN and Code 128 from pictures. Review the values and save them as CSV.",
-      "answer": "⟦todo⟧ The barcode reader extracts values from pictures of barcodes, such as EAN product labels and Code 128. Add pictures of the labels you want to read and review the values shown beside each format. Download the CSV to keep a list with the source file name for each code.",
+      "title": "Lector de código de barras en imágenes",
+      "h1": "Lee códigos de barras en imágenes.",
+      "tagline": "Obtén los números y el texto de los códigos de barras.",
+      "description": "Lee códigos de barras como EAN y Code 128 en imágenes. Revisa los valores y guárdalos como CSV.",
+      "answer": "El lector de código de barras extrae los valores de imágenes de códigos de barras, como etiquetas de producto EAN y Code 128. Añade imágenes de las etiquetas que quieras leer y revisa los valores que aparecen junto a cada formato. Descarga el CSV para guardar una lista con el nombre del archivo de origen de cada código.",
       "steps": [
-        "⟦todo⟧ Add your barcode pictures.",
-        "⟦todo⟧ Read the barcodes.",
-        "⟦todo⟧ Check the values and download the CSV."
+        "Añade tus imágenes de códigos de barras.",
+        "Lee los códigos de barras.",
+        "Revisa los valores y descarga el CSV."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which barcodes can I read?",
-          "a": "⟦todo⟧ Supported formats include EAN, UPC, Code 39 and Code 128."
+          "q": "¿Qué códigos de barras puedo leer?",
+          "a": "Entre los formatos compatibles están EAN, UPC, Code 39 y Code 128."
         },
         {
-          "q": "⟦todo⟧ Will the reader open a link?",
-          "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+          "q": "¿El lector abrirá un enlace?",
+          "a": "Muestra la dirección completa como texto plano para que puedas revisarla primero."
         },
         {
-          "q": "⟦todo⟧ Can a picture contain several codes?",
-          "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+          "q": "¿Una imagen puede tener varios códigos?",
+          "a": "El lector busca hasta 20 códigos en cada imagen."
         },
         {
-          "q": "⟦todo⟧ What if no code is found?",
-          "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+          "q": "¿Y si no encuentra ningún código?",
+          "a": "Prueba con una imagen más nítida en la que se vea el código entero."
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "¿De quién es la marca QR Code?",
+          "a": "QR Code es una marca registrada de DENSO WAVE INCORPORATED."
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop barcode pictures",
-        "dropHint": "⟦todo⟧ PNG, JPG, WebP, GIF or AVIF"
+        "bubbleIdle": "Suelta imágenes de códigos de barras",
+        "dropHint": "PNG, JPG, WebP, GIF o AVIF"
       }
     },
     "qr-code-generator": {
-      "title": "⟦todo⟧ QR code generator for text and links",
-      "h1": "⟦todo⟧ Make a QR code.",
-      "tagline": "⟦todo⟧ Turn text or a link into a QR code.",
-      "description": "⟦todo⟧ Make a QR code from text or a link. Preview the colors and download a PNG or SVG.",
-      "answer": "⟦todo⟧ The QR code generator turns text or a link into a scannable image. Enter the exact content you want the code to hold, then adjust the colors, size and error correction. Check the live preview and download a PNG for sharing or an SVG for scaling and print.",
+      "title": "Generador de código QR para texto y enlaces",
+      "h1": "Crea un código QR.",
+      "tagline": "Convierte un texto o un enlace en un código QR.",
+      "description": "Crea un código QR a partir de un texto o un enlace. Mira los colores en la vista previa y descarga un PNG o un SVG.",
+      "answer": "El generador de código QR convierte un texto o un enlace en una imagen que se puede escanear. Escribe el contenido exacto que quieres que guarde el código y ajusta los colores, el tamaño y la corrección de errores. Revisa la vista previa en vivo y descarga un PNG para compartir o un SVG para escalar e imprimir.",
       "steps": [
-        "⟦todo⟧ Enter text or a link.",
-        "⟦todo⟧ Check the preview and choose a format.",
-        "⟦todo⟧ Download the QR code."
+        "Escribe un texto o un enlace.",
+        "Revisa la vista previa y elige un formato.",
+        "Descarga el código QR."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which format should I choose?",
-          "a": "⟦todo⟧ PNG is useful for sharing as an image. SVG scales for print."
+          "q": "¿Qué formato elijo?",
+          "a": "PNG sirve para compartir como imagen. SVG se puede escalar para imprimir."
         },
         {
-          "q": "⟦todo⟧ What is error correction?",
-          "a": "⟦todo⟧ It helps a scanner recover the text if part of the code is damaged. Higher levels leave less room for text."
+          "q": "¿Qué es la corrección de errores?",
+          "a": "Ayuda a que un escáner recupere el texto si parte del código está dañada. Los niveles más altos dejan menos espacio para el texto."
         },
         {
-          "q": "⟦todo⟧ Can I use custom colors?",
-          "a": "⟦todo⟧ Yes. Choose a dark foreground and a light background with clear contrast."
+          "q": "¿Puedo usar colores personalizados?",
+          "a": "Sí. Elige un primer plano oscuro y un fondo claro que contrasten bien."
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "¿De quién es la marca QR Code?",
+          "a": "QR Code es una marca registrada de DENSO WAVE INCORPORATED."
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Make a QR code",
-        "dropHint": "⟦todo⟧ Enter text after the workspace opens"
+        "bubbleIdle": "Crea un código QR",
+        "dropHint": "Escribe el texto cuando se abra el espacio de trabajo"
       }
     },
     "bulk-qr-code-generator": {
-      "title": "⟦todo⟧ Bulk QR code generator from a list",
-      "h1": "⟦todo⟧ Make QR codes in bulk.",
-      "tagline": "⟦todo⟧ Turn a list into a ZIP of QR codes.",
-      "description": "⟦todo⟧ Make one QR code per line from a TXT or CSV list. Download numbered PNG or SVG files in a ZIP.",
-      "answer": "⟦todo⟧ The bulk QR code generator makes a separate code for each nonempty line in a TXT or CSV file. Put one value on each line, choose PNG or SVG, and download the ZIP. The images are numbered in list order, so you can match them to the original values.",
+      "title": "Generar códigos QR en lote desde una lista",
+      "h1": "Crea códigos QR en lote.",
+      "tagline": "Convierte una lista en un ZIP de códigos QR.",
+      "description": "Crea un código QR por línea a partir de una lista en TXT o CSV. Descarga archivos PNG o SVG numerados en un ZIP.",
+      "answer": "El generador de códigos QR en lote crea un código distinto para cada línea no vacía de un archivo TXT o CSV. Pon un valor en cada línea, elige PNG o SVG y descarga el ZIP. Las imágenes se numeran en el orden de la lista, así que puedes relacionarlas con los valores originales.",
       "steps": [
-        "⟦todo⟧ Put one value on each line.",
-        "⟦todo⟧ Add the list and choose a format.",
-        "⟦todo⟧ Download the ZIP of numbered codes."
+        "Pon un valor en cada línea.",
+        "Añade la lista y elige un formato.",
+        "Descarga el ZIP de códigos numerados."
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ How should I lay out the list?",
-          "a": "⟦todo⟧ Put one value on each line, without a header."
+          "q": "¿Cómo organizo la lista?",
+          "a": "Pon un valor en cada línea, sin encabezado."
         },
         {
-          "q": "⟦todo⟧ What happens to blank lines?",
-          "a": "⟦todo⟧ They are skipped and counted in the result."
+          "q": "¿Qué pasa con las líneas en blanco?",
+          "a": "Se omiten y se cuentan en el resultado."
         },
         {
-          "q": "⟦todo⟧ How many values can I use?",
-          "a": "⟦todo⟧ The list can contain up to 500 nonempty lines."
+          "q": "¿Cuántos valores puedo usar?",
+          "a": "La lista puede tener hasta 500 líneas no vacías."
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "¿De quién es la marca QR Code?",
+          "a": "QR Code es una marca registrada de DENSO WAVE INCORPORATED."
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop your code list",
-        "dropHint": "⟦todo⟧ TXT or CSV"
+        "bubbleIdle": "Suelta tu lista de códigos",
+        "dropHint": "TXT o CSV"
       }
     }
   }

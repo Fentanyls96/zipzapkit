@@ -1,256 +1,256 @@
 {
   "content": {
-    "title": "⟦todo⟧ QR codes and barcodes",
-    "h1": "⟦todo⟧ Read and make QR codes.",
-    "tagline": "⟦todo⟧ Read codes from pictures or make your own.",
-    "description": "⟦todo⟧ Read QR codes and barcodes from pictures. Make a single QR image or a ZIP from a list.",
-    "answer": "⟦todo⟧ Use the code tools to read QR codes and barcodes in photos and screenshots, then save the results as CSV. To make a QR code, enter text or a link and choose PNG or SVG. To make several codes at once, add a list with one value per line.",
+    "title": "二维码与条形码工具",
+    "h1": "识别和生成二维码。",
+    "tagline": "从图片识别二维码和条形码，也能自己生成二维码。",
+    "description": "识别图片中的二维码和条形码。可生成单张二维码图片，或从列表批量生成 ZIP。",
+    "answer": "用这些工具识别照片和截图中的二维码和条形码，并把结果保存为 CSV。要生成二维码，请输入文字或链接，并选择 PNG 或 SVG。要一次生成多个二维码，请添加一份列表，每行一个值。",
     "featureList": [
-      "⟦todo⟧ Read codes from pictures",
-      "⟦todo⟧ Make PNG or SVG codes",
-      "⟦todo⟧ Save a batch as ZIP"
+      "识别图片中的二维码和条形码",
+      "生成 PNG 或 SVG 二维码",
+      "批量保存为 ZIP"
     ],
     "steps": [
-      "⟦todo⟧ Choose a code tool.",
-      "⟦todo⟧ Add pictures, a list or text.",
-      "⟦todo⟧ Review the result and download it."
+      "选择要用的工具。",
+      "添加图片、列表或文字。",
+      "查看结果并下载。"
     ],
     "faq": [
       {
-        "q": "⟦todo⟧ Will the reader open a link?",
-        "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+        "q": "识别后会打开链接吗？",
+        "a": "它会以纯文本显示完整地址，方便你先检查。"
       },
       {
-        "q": "⟦todo⟧ Can a picture contain several codes?",
-        "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+        "q": "一张图片里可以有多个码吗？",
+        "a": "识别器会在每张图片中查找最多 20 个码。"
       },
       {
-        "q": "⟦todo⟧ What if no code is found?",
-        "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+        "q": "识别不到码怎么办？",
+        "a": "换一张更清晰、能看到完整码的图片试试。"
       },
       {
-        "q": "⟦todo⟧ Who owns the QR Code trademark?",
-        "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+        "q": "QR Code 商标归谁所有？",
+        "a": "QR Code 是 DENSO WAVE INCORPORATED 的注册商标。"
       }
     ],
     "paramLabels": {
-      "codeKinds": "⟦todo⟧ Code types",
-      "all": "⟦todo⟧ All codes",
-      "qr": "⟦todo⟧ QR codes",
-      "barcodes": "⟦todo⟧ Barcodes",
-      "text": "⟦todo⟧ Text or link",
-      "ecc": "⟦todo⟧ Error correction",
-      "L": "⟦todo⟧ Low (L)",
-      "M": "⟦todo⟧ Medium (M)",
-      "Q": "⟦todo⟧ Quartile (Q)",
-      "H": "⟦todo⟧ High (H)",
-      "qrSize": "⟦todo⟧ Size in pixels",
-      "dark": "⟦todo⟧ Dark color",
-      "light": "⟦todo⟧ Light color",
-      "qrFormat": "⟦todo⟧ Image format",
-      "png": "⟦todo⟧ PNG",
-      "svg": "⟦todo⟧ SVG"
+      "codeKinds": "码类型",
+      "all": "全部类型",
+      "qr": "二维码",
+      "barcodes": "条形码",
+      "text": "文字或链接",
+      "ecc": "纠错等级",
+      "L": "低（L）",
+      "M": "中（M）",
+      "Q": "较高（Q）",
+      "H": "高（H）",
+      "qrSize": "尺寸（像素）",
+      "dark": "深色",
+      "light": "浅色",
+      "qrFormat": "图片格式",
+      "png": "PNG",
+      "svg": "SVG"
     },
     "ui": {
-      "menuLine": "⟦todo⟧ Read and make codes.",
+      "menuLine": "识别二维码和条形码，生成二维码。",
       "menuBadge": "IMG",
-      "openGroup": "⟦todo⟧ Open code tools",
-      "image/png": "⟦todo⟧ PNG",
-      "image/jpeg": "⟦todo⟧ JPG",
-      "image/webp": "⟦todo⟧ WebP",
-      "image/gif": "⟦todo⟧ GIF",
-      "image/avif": "⟦todo⟧ AVIF",
-      "image/svg+xml": "⟦todo⟧ SVG",
-      "text/plain": "⟦todo⟧ TXT",
-      "text/csv": "⟦todo⟧ CSV",
-      "application/zip": "⟦todo⟧ ZIP",
-      "bubbleIdle": "⟦todo⟧ Drop pictures or a list",
-      "dropHint": "⟦todo⟧ Pictures, TXT or CSV",
-      "unsupportedNext": "⟦todo⟧ Choose a picture or a TXT or CSV list.",
-      "action.read-qr": "⟦todo⟧ Read QR codes",
-      "action.read-barcode": "⟦todo⟧ Read barcodes",
-      "action.generate": "⟦todo⟧ Make QR code",
-      "action.generate-list": "⟦todo⟧ Make QR codes",
-      "actionHint.read-qr": "⟦todo⟧ Get the text from QR code pictures.",
-      "actionHint.read-barcode": "⟦todo⟧ Get the values from barcode pictures.",
-      "actionHint.generate": "⟦todo⟧ Turn text or a link into a QR code.",
-      "actionHint.generate-list": "⟦todo⟧ Make one QR image per line.",
-      "readButton": "⟦todo⟧ Read codes",
-      "listButton": "⟦todo⟧ Make QR codes",
-      "downloadCsv": "⟦todo⟧ Download CSV",
-      "downloadZip": "⟦todo⟧ Download ZIP",
-      "download": "⟦todo⟧ Download",
-      "reset": "⟦todo⟧ Start over",
-      "working": "⟦todo⟧ Zapping…",
-      "preview": "⟦todo⟧ QR code preview",
-      "previewEmpty": "⟦todo⟧ Enter text or a link to see the preview.",
-      "readEmpty": "⟦todo⟧ Read the pictures to see their codes here.",
-      "noCodes": "⟦todo⟧ No codes found. Try a sharper picture.",
-      "linkWarning": "⟦todo⟧ Check the address before you open it.",
-      "listOutcome": "⟦todo⟧ Get a ZIP of numbered QR images.",
-      "skipped": "⟦todo⟧ {skipped} blank lines skipped.",
-      "skippedOne": "⟦todo⟧ {skipped} blank line skipped.",
-      "privacy": "⟦todo⟧ No upload. No account.",
-      "downloadError": "⟦todo⟧ Download failed. Try again."
+      "openGroup": "打开二维码与条形码工具",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "image/webp": "WebP",
+      "image/gif": "GIF",
+      "image/avif": "AVIF",
+      "image/svg+xml": "SVG",
+      "text/plain": "TXT",
+      "text/csv": "CSV",
+      "application/zip": "ZIP",
+      "bubbleIdle": "把图片或列表拖进来",
+      "dropHint": "图片、TXT 或 CSV",
+      "unsupportedNext": "请选择一张图片，或一份 TXT 或 CSV 列表。",
+      "action.read-qr": "识别二维码",
+      "action.read-barcode": "识别条形码",
+      "action.generate": "生成二维码",
+      "action.generate-list": "批量生成二维码",
+      "actionHint.read-qr": "获取二维码图片中的文字。",
+      "actionHint.read-barcode": "获取条形码图片中的内容。",
+      "actionHint.generate": "把文字或链接转成二维码。",
+      "actionHint.generate-list": "每行生成一张二维码图片。",
+      "readButton": "开始识别",
+      "listButton": "生成二维码",
+      "downloadCsv": "下载 CSV",
+      "downloadZip": "下载 ZIP",
+      "download": "下载",
+      "reset": "重新开始",
+      "working": "处理中…",
+      "preview": "二维码预览",
+      "previewEmpty": "输入文字或链接后显示预览。",
+      "readEmpty": "识别图片后，图中的码会显示在这里。",
+      "noCodes": "没有找到码。换一张更清晰的图片试试。",
+      "linkWarning": "打开前请先检查这个地址。",
+      "listOutcome": "你会得到一个 ZIP，里面是带编号的二维码图片。",
+      "skipped": "已跳过 {skipped} 个空行。",
+      "skippedOne": "已跳过 {skipped} 个空行。",
+      "privacy": "不上传，无需注册。",
+      "downloadError": "下载失败，请重试。"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "codesPerPicture": "⟦todo⟧ Codes per picture",
-      "listValues": "⟦todo⟧ Values per list"
+      "codesPerPicture": "每张图片的码数量",
+      "listValues": "每份列表的值数量"
     },
     "errorMessages": {
-      "invalid-input": "⟦todo⟧ Choose the files for this action and try again.",
-      "invalid-options": "⟦todo⟧ Check the options and try again.",
-      "image-invalid": "⟦todo⟧ This picture could not be opened. Try another copy.",
-      "reader-unavailable": "⟦todo⟧ The reader could not start. Reload the page.",
-      "too-long": "⟦todo⟧ This text is too long. Shorten it or lower error correction.",
-      "low-contrast": "⟦todo⟧ These colors are too close. Pick a darker foreground or lighter background.",
-      "size-too-small": "⟦todo⟧ This size is too small. Increase the size or choose SVG.",
-      "empty-list": "⟦todo⟧ The list is empty. Add a value and try again.",
-      "too-many-lines": "⟦todo⟧ The list has too many values. Use 500 or fewer.",
-      "cancelled": "⟦todo⟧ The action stopped. Try again."
+      "invalid-input": "请为这个操作选择文件，然后重试。",
+      "invalid-options": "请检查设置后重试。",
+      "image-invalid": "无法打开这张图片。请换一份副本试试。",
+      "reader-unavailable": "识别器无法启动。请重新加载页面。",
+      "too-long": "文字太长。请缩短内容，或降低纠错等级。",
+      "low-contrast": "这两种颜色太接近。请选择更深的前景色或更浅的背景色。",
+      "size-too-small": "尺寸太小。请增大尺寸，或选择 SVG。",
+      "empty-list": "列表是空的。请添加一个值后重试。",
+      "too-many-lines": "列表中的值太多。请控制在 500 个以内。",
+      "cancelled": "操作已停止，请重试。"
     }
   },
   "presets": {
     "qr-code-reader": {
-      "title": "⟦todo⟧ QR code reader from pictures",
-      "h1": "⟦todo⟧ Read QR codes from pictures.",
-      "tagline": "⟦todo⟧ See the text behind a QR code.",
-      "description": "⟦todo⟧ Read QR codes from screenshots and photos. Check the text and download a CSV.",
-      "answer": "⟦todo⟧ The QR code reader extracts text from QR codes in photos and screenshots. Add pictures, read the codes, and review the full text before deciding what to do with it. The result shows each code separately. You can also download a CSV with the file name, format and text.",
+      "title": "图片二维码识别",
+      "h1": "识别图片中的二维码。",
+      "tagline": "查看二维码里的文字内容。",
+      "description": "识别截图和照片中的二维码。核对文字内容，并下载 CSV。",
+      "answer": "二维码识别工具可以提取照片和截图中二维码里的文字。添加图片并识别，先查看完整文字，再决定如何使用。结果会分别显示每个码。你也可以下载 CSV，其中包含文件名、格式和文字。",
       "steps": [
-        "⟦todo⟧ Add screenshots or photos.",
-        "⟦todo⟧ Read the QR codes.",
-        "⟦todo⟧ Check the text and download the CSV."
+        "添加截图或照片。",
+        "识别二维码。",
+        "核对文字，下载 CSV。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the reader open a link?",
-          "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+          "q": "识别后会打开链接吗？",
+          "a": "它会以纯文本显示完整地址，方便你先检查。"
         },
         {
-          "q": "⟦todo⟧ Can a picture contain several codes?",
-          "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+          "q": "一张图片里可以有多个码吗？",
+          "a": "识别器会在每张图片中查找最多 20 个码。"
         },
         {
-          "q": "⟦todo⟧ What if no code is found?",
-          "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+          "q": "识别不到码怎么办？",
+          "a": "换一张更清晰、能看到完整码的图片试试。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QR Code 商标归谁所有？",
+          "a": "QR Code 是 DENSO WAVE INCORPORATED 的注册商标。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop QR code pictures",
-        "dropHint": "⟦todo⟧ PNG, JPG, WebP, GIF or AVIF"
+        "bubbleIdle": "把二维码图片拖进来",
+        "dropHint": "PNG、JPG、WebP、GIF 或 AVIF"
       }
     },
     "barcode-reader": {
-      "title": "⟦todo⟧ Barcode reader from pictures",
-      "h1": "⟦todo⟧ Read barcodes from pictures.",
-      "tagline": "⟦todo⟧ Get the numbers and text from barcodes.",
-      "description": "⟦todo⟧ Read barcodes such as EAN and Code 128 from pictures. Review the values and save them as CSV.",
-      "answer": "⟦todo⟧ The barcode reader extracts values from pictures of barcodes, such as EAN product labels and Code 128. Add pictures of the labels you want to read and review the values shown beside each format. Download the CSV to keep a list with the source file name for each code.",
+      "title": "条形码识别",
+      "h1": "识别图片中的条形码。",
+      "tagline": "获取条形码中的数字和文字。",
+      "description": "识别图片中的 EAN、Code 128 等条形码。核对数值，并保存为 CSV。",
+      "answer": "条形码识别工具可以从条形码图片中提取数值，例如 EAN 商品标签和 Code 128。添加要识别的标签图片，查看每种格式旁显示的数值。下载 CSV，可以保留一份列表，其中每个码都附有来源文件名。",
       "steps": [
-        "⟦todo⟧ Add your barcode pictures.",
-        "⟦todo⟧ Read the barcodes.",
-        "⟦todo⟧ Check the values and download the CSV."
+        "添加你的条形码图片。",
+        "识别条形码。",
+        "核对数值，下载 CSV。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which barcodes can I read?",
-          "a": "⟦todo⟧ Supported formats include EAN, UPC, Code 39 and Code 128."
+          "q": "可以识别哪些条形码？",
+          "a": "支持的格式包括 EAN、UPC、Code 39 和 Code 128。"
         },
         {
-          "q": "⟦todo⟧ Will the reader open a link?",
-          "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+          "q": "识别后会打开链接吗？",
+          "a": "它会以纯文本显示完整地址，方便你先检查。"
         },
         {
-          "q": "⟦todo⟧ Can a picture contain several codes?",
-          "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+          "q": "一张图片里可以有多个码吗？",
+          "a": "识别器会在每张图片中查找最多 20 个码。"
         },
         {
-          "q": "⟦todo⟧ What if no code is found?",
-          "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+          "q": "识别不到码怎么办？",
+          "a": "换一张更清晰、能看到完整码的图片试试。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QR Code 商标归谁所有？",
+          "a": "QR Code 是 DENSO WAVE INCORPORATED 的注册商标。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop barcode pictures",
-        "dropHint": "⟦todo⟧ PNG, JPG, WebP, GIF or AVIF"
+        "bubbleIdle": "把条形码图片拖进来",
+        "dropHint": "PNG、JPG、WebP、GIF 或 AVIF"
       }
     },
     "qr-code-generator": {
-      "title": "⟦todo⟧ QR code generator for text and links",
-      "h1": "⟦todo⟧ Make a QR code.",
-      "tagline": "⟦todo⟧ Turn text or a link into a QR code.",
-      "description": "⟦todo⟧ Make a QR code from text or a link. Preview the colors and download a PNG or SVG.",
-      "answer": "⟦todo⟧ The QR code generator turns text or a link into a scannable image. Enter the exact content you want the code to hold, then adjust the colors, size and error correction. Check the live preview and download a PNG for sharing or an SVG for scaling and print.",
+      "title": "二维码生成器",
+      "h1": "生成二维码。",
+      "tagline": "把文字或链接转成二维码。",
+      "description": "用文字或链接生成二维码。预览颜色效果，下载 PNG 或 SVG。",
+      "answer": "二维码生成器可以把文字或链接转成可扫描的图片。输入你希望二维码包含的准确内容，然后调整颜色、尺寸和纠错等级。查看实时预览，下载 PNG 用于分享，或下载 SVG 用于缩放和打印。",
       "steps": [
-        "⟦todo⟧ Enter text or a link.",
-        "⟦todo⟧ Check the preview and choose a format.",
-        "⟦todo⟧ Download the QR code."
+        "输入文字或链接。",
+        "查看预览并选择格式。",
+        "下载二维码。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which format should I choose?",
-          "a": "⟦todo⟧ PNG is useful for sharing as an image. SVG scales for print."
+          "q": "应该选择哪种格式？",
+          "a": "PNG 适合作为图片分享。SVG 可以缩放，适合打印。"
         },
         {
-          "q": "⟦todo⟧ What is error correction?",
-          "a": "⟦todo⟧ It helps a scanner recover the text if part of the code is damaged. Higher levels leave less room for text."
+          "q": "什么是纠错等级？",
+          "a": "二维码部分受损时，纠错可以帮助扫码设备恢复内容。等级越高，能容纳的文字越少。"
         },
         {
-          "q": "⟦todo⟧ Can I use custom colors?",
-          "a": "⟦todo⟧ Yes. Choose a dark foreground and a light background with clear contrast."
+          "q": "可以使用自定义颜色吗？",
+          "a": "可以。请选择深色前景和浅色背景，并保持清晰的对比。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QR Code 商标归谁所有？",
+          "a": "QR Code 是 DENSO WAVE INCORPORATED 的注册商标。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Make a QR code",
-        "dropHint": "⟦todo⟧ Enter text after the workspace opens"
+        "bubbleIdle": "生成二维码",
+        "dropHint": "工作区打开后输入文字"
       }
     },
     "bulk-qr-code-generator": {
-      "title": "⟦todo⟧ Bulk QR code generator from a list",
-      "h1": "⟦todo⟧ Make QR codes in bulk.",
-      "tagline": "⟦todo⟧ Turn a list into a ZIP of QR codes.",
-      "description": "⟦todo⟧ Make one QR code per line from a TXT or CSV list. Download numbered PNG or SVG files in a ZIP.",
-      "answer": "⟦todo⟧ The bulk QR code generator makes a separate code for each nonempty line in a TXT or CSV file. Put one value on each line, choose PNG or SVG, and download the ZIP. The images are numbered in list order, so you can match them to the original values.",
+      "title": "批量生成二维码",
+      "h1": "批量生成二维码。",
+      "tagline": "把一份列表转成二维码 ZIP 压缩包。",
+      "description": "从 TXT 或 CSV 列表每行生成一个二维码，下载装有带编号 PNG 或 SVG 文件的 ZIP。",
+      "answer": "批量二维码生成器会为 TXT 或 CSV 文件中的每个非空行分别生成一个二维码。每行放一个值，选择 PNG 或 SVG，然后下载 ZIP。图片按列表顺序编号，方便你和原始值一一对应。",
       "steps": [
-        "⟦todo⟧ Put one value on each line.",
-        "⟦todo⟧ Add the list and choose a format.",
-        "⟦todo⟧ Download the ZIP of numbered codes."
+        "每行放一个值。",
+        "添加列表并选择格式。",
+        "下载带编号二维码的 ZIP。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ How should I lay out the list?",
-          "a": "⟦todo⟧ Put one value on each line, without a header."
+          "q": "列表应该怎么排？",
+          "a": "每行放一个值，不要表头。"
         },
         {
-          "q": "⟦todo⟧ What happens to blank lines?",
-          "a": "⟦todo⟧ They are skipped and counted in the result."
+          "q": "空行会怎么处理？",
+          "a": "空行会被跳过，并在结果中计数。"
         },
         {
-          "q": "⟦todo⟧ How many values can I use?",
-          "a": "⟦todo⟧ The list can contain up to 500 nonempty lines."
+          "q": "最多可以放多少个值？",
+          "a": "列表最多可包含 500 个非空行。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QR Code 商标归谁所有？",
+          "a": "QR Code 是 DENSO WAVE INCORPORATED 的注册商标。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop your code list",
-        "dropHint": "⟦todo⟧ TXT or CSV"
+        "bubbleIdle": "把你的列表拖进来",
+        "dropHint": "TXT 或 CSV"
       }
     }
   }

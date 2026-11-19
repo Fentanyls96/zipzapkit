@@ -1,256 +1,256 @@
 {
   "content": {
-    "title": "⟦todo⟧ QR codes and barcodes",
-    "h1": "⟦todo⟧ Read and make QR codes.",
-    "tagline": "⟦todo⟧ Read codes from pictures or make your own.",
-    "description": "⟦todo⟧ Read QR codes and barcodes from pictures. Make a single QR image or a ZIP from a list.",
-    "answer": "⟦todo⟧ Use the code tools to read QR codes and barcodes in photos and screenshots, then save the results as CSV. To make a QR code, enter text or a link and choose PNG or SVG. To make several codes at once, add a list with one value per line.",
+    "title": "QRコード・バーコード",
+    "h1": "QRコードの読み取りと作成。",
+    "tagline": "画像からコードを読み取るか、自分で作るか。",
+    "description": "画像からQRコードやバーコードを読み取り。QRコード画像をひとつ作るほか、リストからZIPでまとめて作成。",
+    "answer": "写真やスクリーンショットに写ったQRコードやバーコードを読み取り、結果をCSVで保存できます。QRコードを作るには、テキストかURLを入力し、PNGかSVGを選びます。複数のコードをまとめて作るには、各行に値をひとつずつ書いたリストを追加します。",
     "featureList": [
-      "⟦todo⟧ Read codes from pictures",
-      "⟦todo⟧ Make PNG or SVG codes",
-      "⟦todo⟧ Save a batch as ZIP"
+      "画像からコードを読み取り",
+      "PNGやSVGでコードを作成",
+      "まとめてZIPで保存"
     ],
     "steps": [
-      "⟦todo⟧ Choose a code tool.",
-      "⟦todo⟧ Add pictures, a list or text.",
-      "⟦todo⟧ Review the result and download it."
+      "使うツールを選びます。",
+      "画像、リスト、テキストのいずれかを追加します。",
+      "結果を確認して、ダウンロードします。"
     ],
     "faq": [
       {
-        "q": "⟦todo⟧ Will the reader open a link?",
-        "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+        "q": "読み取ったURLは開かれますか？",
+        "a": "URL全体をリンクにせず文字のまま表示するので、先に確認できます。"
       },
       {
-        "q": "⟦todo⟧ Can a picture contain several codes?",
-        "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+        "q": "ひとつの画像に複数のコードが写っていても読み取れますか？",
+        "a": "画像ごとに最大20個のコードを探します。"
       },
       {
-        "q": "⟦todo⟧ What if no code is found?",
-        "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+        "q": "コードが見つからない場合は？",
+        "a": "コード全体が写った、もっと鮮明な画像でお試しください。"
       },
       {
-        "q": "⟦todo⟧ Who owns the QR Code trademark?",
-        "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+        "q": "QRコードは誰の商標ですか？",
+        "a": "QRコードは株式会社デンソーウェーブの登録商標です。"
       }
     ],
     "paramLabels": {
-      "codeKinds": "⟦todo⟧ Code types",
-      "all": "⟦todo⟧ All codes",
-      "qr": "⟦todo⟧ QR codes",
-      "barcodes": "⟦todo⟧ Barcodes",
-      "text": "⟦todo⟧ Text or link",
-      "ecc": "⟦todo⟧ Error correction",
-      "L": "⟦todo⟧ Low (L)",
-      "M": "⟦todo⟧ Medium (M)",
-      "Q": "⟦todo⟧ Quartile (Q)",
-      "H": "⟦todo⟧ High (H)",
-      "qrSize": "⟦todo⟧ Size in pixels",
-      "dark": "⟦todo⟧ Dark color",
-      "light": "⟦todo⟧ Light color",
-      "qrFormat": "⟦todo⟧ Image format",
-      "png": "⟦todo⟧ PNG",
-      "svg": "⟦todo⟧ SVG"
+      "codeKinds": "コードの種類",
+      "all": "すべてのコード",
+      "qr": "QRコード",
+      "barcodes": "バーコード",
+      "text": "テキストまたはURL",
+      "ecc": "誤り訂正レベル",
+      "L": "低（L）",
+      "M": "中（M）",
+      "Q": "やや高（Q）",
+      "H": "高（H）",
+      "qrSize": "サイズ（ピクセル）",
+      "dark": "暗い色",
+      "light": "明るい色",
+      "qrFormat": "画像形式",
+      "png": "PNG",
+      "svg": "SVG"
     },
     "ui": {
-      "menuLine": "⟦todo⟧ Read and make codes.",
+      "menuLine": "コードの読み取りと作成。",
       "menuBadge": "IMG",
-      "openGroup": "⟦todo⟧ Open code tools",
-      "image/png": "⟦todo⟧ PNG",
-      "image/jpeg": "⟦todo⟧ JPG",
-      "image/webp": "⟦todo⟧ WebP",
-      "image/gif": "⟦todo⟧ GIF",
-      "image/avif": "⟦todo⟧ AVIF",
-      "image/svg+xml": "⟦todo⟧ SVG",
-      "text/plain": "⟦todo⟧ TXT",
-      "text/csv": "⟦todo⟧ CSV",
-      "application/zip": "⟦todo⟧ ZIP",
-      "bubbleIdle": "⟦todo⟧ Drop pictures or a list",
-      "dropHint": "⟦todo⟧ Pictures, TXT or CSV",
-      "unsupportedNext": "⟦todo⟧ Choose a picture or a TXT or CSV list.",
-      "action.read-qr": "⟦todo⟧ Read QR codes",
-      "action.read-barcode": "⟦todo⟧ Read barcodes",
-      "action.generate": "⟦todo⟧ Make QR code",
-      "action.generate-list": "⟦todo⟧ Make QR codes",
-      "actionHint.read-qr": "⟦todo⟧ Get the text from QR code pictures.",
-      "actionHint.read-barcode": "⟦todo⟧ Get the values from barcode pictures.",
-      "actionHint.generate": "⟦todo⟧ Turn text or a link into a QR code.",
-      "actionHint.generate-list": "⟦todo⟧ Make one QR image per line.",
-      "readButton": "⟦todo⟧ Read codes",
-      "listButton": "⟦todo⟧ Make QR codes",
-      "downloadCsv": "⟦todo⟧ Download CSV",
-      "downloadZip": "⟦todo⟧ Download ZIP",
-      "download": "⟦todo⟧ Download",
-      "reset": "⟦todo⟧ Start over",
-      "working": "⟦todo⟧ Zapping…",
-      "preview": "⟦todo⟧ QR code preview",
-      "previewEmpty": "⟦todo⟧ Enter text or a link to see the preview.",
-      "readEmpty": "⟦todo⟧ Read the pictures to see their codes here.",
-      "noCodes": "⟦todo⟧ No codes found. Try a sharper picture.",
-      "linkWarning": "⟦todo⟧ Check the address before you open it.",
-      "listOutcome": "⟦todo⟧ Get a ZIP of numbered QR images.",
-      "skipped": "⟦todo⟧ {skipped} blank lines skipped.",
-      "skippedOne": "⟦todo⟧ {skipped} blank line skipped.",
-      "privacy": "⟦todo⟧ No upload. No account.",
-      "downloadError": "⟦todo⟧ Download failed. Try again."
+      "openGroup": "QRコード・バーコードのツールを開く",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "image/webp": "WebP",
+      "image/gif": "GIF",
+      "image/avif": "AVIF",
+      "image/svg+xml": "SVG",
+      "text/plain": "TXT",
+      "text/csv": "CSV",
+      "application/zip": "ZIP",
+      "bubbleIdle": "画像かリストをドロップ",
+      "dropHint": "画像、TXT、CSV",
+      "unsupportedNext": "画像か、TXTまたはCSVのリストを選んでください。",
+      "action.read-qr": "QRコード読み取り",
+      "action.read-barcode": "バーコード読み取り",
+      "action.generate": "QRコード作成",
+      "action.generate-list": "QRコード一括作成",
+      "actionHint.read-qr": "QRコードの画像からテキストを取り出す。",
+      "actionHint.read-barcode": "バーコードの画像から値を取り出す。",
+      "actionHint.generate": "テキストやURLをQRコードに。",
+      "actionHint.generate-list": "行ごとにQRコード画像をひとつ作成。",
+      "readButton": "コードを読み取る",
+      "listButton": "QRコードを一括作成",
+      "downloadCsv": "CSVをダウンロード",
+      "downloadZip": "ZIPをダウンロード",
+      "download": "ダウンロード",
+      "reset": "最初からやり直す",
+      "working": "処理中…",
+      "preview": "QRコードのプレビュー",
+      "previewEmpty": "テキストかURLを入力すると、プレビューが表示されます。",
+      "readEmpty": "画像を読み取ると、ここにコードが表示されます。",
+      "noCodes": "コードが見つかりませんでした。もっと鮮明な画像でお試しください。",
+      "linkWarning": "開く前にURLを確認してください。",
+      "listOutcome": "番号付きのQRコード画像をまとめたZIPができます。",
+      "skipped": "空行を{skipped}行飛ばしました。",
+      "skippedOne": "空行を{skipped}行飛ばしました。",
+      "privacy": "アップロードなし。登録不要。",
+      "downloadError": "ダウンロードできませんでした。もう一度お試しください。"
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "codesPerPicture": "⟦todo⟧ Codes per picture",
-      "listValues": "⟦todo⟧ Values per list"
+      "codesPerPicture": "画像ごとのコード数",
+      "listValues": "リストの値の数"
     },
     "errorMessages": {
-      "invalid-input": "⟦todo⟧ Choose the files for this action and try again.",
-      "invalid-options": "⟦todo⟧ Check the options and try again.",
-      "image-invalid": "⟦todo⟧ This picture could not be opened. Try another copy.",
-      "reader-unavailable": "⟦todo⟧ The reader could not start. Reload the page.",
-      "too-long": "⟦todo⟧ This text is too long. Shorten it or lower error correction.",
-      "low-contrast": "⟦todo⟧ These colors are too close. Pick a darker foreground or lighter background.",
-      "size-too-small": "⟦todo⟧ This size is too small. Increase the size or choose SVG.",
-      "empty-list": "⟦todo⟧ The list is empty. Add a value and try again.",
-      "too-many-lines": "⟦todo⟧ The list has too many values. Use 500 or fewer.",
-      "cancelled": "⟦todo⟧ The action stopped. Try again."
+      "invalid-input": "この操作に使うファイルを選んで、もう一度お試しください。",
+      "invalid-options": "設定を確認して、もう一度お試しください。",
+      "image-invalid": "この画像を開けませんでした。別のコピーでお試しください。",
+      "reader-unavailable": "読み取り機能を開始できませんでした。ページを再読み込みしてください。",
+      "too-long": "テキストが長すぎます。短くするか、誤り訂正レベルを下げてください。",
+      "low-contrast": "色が近すぎます。前景をもっと暗い色にするか、背景をもっと明るい色にしてください。",
+      "size-too-small": "サイズが小さすぎます。サイズを大きくするか、SVGを選んでください。",
+      "empty-list": "リストが空です。値を追加して、もう一度お試しください。",
+      "too-many-lines": "リストの値が多すぎます。500個以下にしてください。",
+      "cancelled": "処理が中止されました。もう一度お試しください。"
     }
   },
   "presets": {
     "qr-code-reader": {
-      "title": "⟦todo⟧ QR code reader from pictures",
-      "h1": "⟦todo⟧ Read QR codes from pictures.",
-      "tagline": "⟦todo⟧ See the text behind a QR code.",
-      "description": "⟦todo⟧ Read QR codes from screenshots and photos. Check the text and download a CSV.",
-      "answer": "⟦todo⟧ The QR code reader extracts text from QR codes in photos and screenshots. Add pictures, read the codes, and review the full text before deciding what to do with it. The result shows each code separately. You can also download a CSV with the file name, format and text.",
+      "title": "画像のQRコード読み取り",
+      "h1": "画像からQRコードを読み取る。",
+      "tagline": "QRコードの中のテキストを確認。",
+      "description": "スクリーンショットや写真のQRコードを読み取り。テキストを確認して、CSVをダウンロードできます。",
+      "answer": "QRコード読み取りでは、写真やスクリーンショットに写ったQRコードからテキストを取り出します。画像を追加してコードを読み取り、どう使うか決める前にテキスト全体を確認してください。結果はコードごとに分けて表示されます。ファイル名、形式、テキストを含むCSVもダウンロードできます。",
       "steps": [
-        "⟦todo⟧ Add screenshots or photos.",
-        "⟦todo⟧ Read the QR codes.",
-        "⟦todo⟧ Check the text and download the CSV."
+        "スクリーンショットか写真を追加します。",
+        "QRコードを読み取ります。",
+        "テキストを確認して、CSVをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Will the reader open a link?",
-          "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+          "q": "読み取ったURLは開かれますか？",
+          "a": "URL全体をリンクにせず文字のまま表示するので、先に確認できます。"
         },
         {
-          "q": "⟦todo⟧ Can a picture contain several codes?",
-          "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+          "q": "ひとつの画像に複数のコードが写っていても読み取れますか？",
+          "a": "画像ごとに最大20個のコードを探します。"
         },
         {
-          "q": "⟦todo⟧ What if no code is found?",
-          "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+          "q": "コードが見つからない場合は？",
+          "a": "コード全体が写った、もっと鮮明な画像でお試しください。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QRコードは誰の商標ですか？",
+          "a": "QRコードは株式会社デンソーウェーブの登録商標です。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop QR code pictures",
-        "dropHint": "⟦todo⟧ PNG, JPG, WebP, GIF or AVIF"
+        "bubbleIdle": "QRコードの画像をドロップ",
+        "dropHint": "PNG、JPG、WebP、GIF、AVIF"
       }
     },
     "barcode-reader": {
-      "title": "⟦todo⟧ Barcode reader from pictures",
-      "h1": "⟦todo⟧ Read barcodes from pictures.",
-      "tagline": "⟦todo⟧ Get the numbers and text from barcodes.",
-      "description": "⟦todo⟧ Read barcodes such as EAN and Code 128 from pictures. Review the values and save them as CSV.",
-      "answer": "⟦todo⟧ The barcode reader extracts values from pictures of barcodes, such as EAN product labels and Code 128. Add pictures of the labels you want to read and review the values shown beside each format. Download the CSV to keep a list with the source file name for each code.",
+      "title": "画像のバーコード読み取り",
+      "h1": "画像からバーコードを読み取る。",
+      "tagline": "バーコードの数字や文字を取り出す。",
+      "description": "EANやCode 128などのバーコードを画像から読み取り。値を確認して、CSVで保存できます。",
+      "answer": "バーコード読み取りでは、EANの商品ラベルやCode 128などのバーコードの画像から値を取り出します。読み取りたいラベルの画像を追加し、形式の横に表示された値を確認してください。CSVをダウンロードすれば、コードごとに読み取り元のファイル名が付いた一覧を残せます。",
       "steps": [
-        "⟦todo⟧ Add your barcode pictures.",
-        "⟦todo⟧ Read the barcodes.",
-        "⟦todo⟧ Check the values and download the CSV."
+        "バーコードの画像を追加します。",
+        "バーコードを読み取ります。",
+        "値を確認して、CSVをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which barcodes can I read?",
-          "a": "⟦todo⟧ Supported formats include EAN, UPC, Code 39 and Code 128."
+          "q": "どのバーコードを読み取れますか？",
+          "a": "EAN、UPC、Code 39、Code 128などの形式に対応しています。"
         },
         {
-          "q": "⟦todo⟧ Will the reader open a link?",
-          "a": "⟦todo⟧ It displays the full address as plain text so you can check it first."
+          "q": "読み取ったURLは開かれますか？",
+          "a": "URL全体をリンクにせず文字のまま表示するので、先に確認できます。"
         },
         {
-          "q": "⟦todo⟧ Can a picture contain several codes?",
-          "a": "⟦todo⟧ The reader looks for up to 20 codes in each picture."
+          "q": "ひとつの画像に複数のコードが写っていても読み取れますか？",
+          "a": "画像ごとに最大20個のコードを探します。"
         },
         {
-          "q": "⟦todo⟧ What if no code is found?",
-          "a": "⟦todo⟧ Try a sharper picture with the whole code in view."
+          "q": "コードが見つからない場合は？",
+          "a": "コード全体が写った、もっと鮮明な画像でお試しください。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QRコードは誰の商標ですか？",
+          "a": "QRコードは株式会社デンソーウェーブの登録商標です。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop barcode pictures",
-        "dropHint": "⟦todo⟧ PNG, JPG, WebP, GIF or AVIF"
+        "bubbleIdle": "バーコードの画像をドロップ",
+        "dropHint": "PNG、JPG、WebP、GIF、AVIF"
       }
     },
     "qr-code-generator": {
-      "title": "⟦todo⟧ QR code generator for text and links",
-      "h1": "⟦todo⟧ Make a QR code.",
-      "tagline": "⟦todo⟧ Turn text or a link into a QR code.",
-      "description": "⟦todo⟧ Make a QR code from text or a link. Preview the colors and download a PNG or SVG.",
-      "answer": "⟦todo⟧ The QR code generator turns text or a link into a scannable image. Enter the exact content you want the code to hold, then adjust the colors, size and error correction. Check the live preview and download a PNG for sharing or an SVG for scaling and print.",
+      "title": "QRコード作成（テキスト・URL）",
+      "h1": "QRコードを作成。",
+      "tagline": "テキストやURLをQRコードに。",
+      "description": "テキストやURLからQRコードを作成。色をプレビューで確認して、PNGかSVGでダウンロード。",
+      "answer": "QRコード作成では、テキストやURLを読み取り用の画像にします。コードに入れたい内容を正確に入力し、色、サイズ、誤り訂正レベルを調整してください。ライブプレビューを確認し、共有用ならPNG、拡大・縮小や印刷用ならSVGをダウンロードします。",
       "steps": [
-        "⟦todo⟧ Enter text or a link.",
-        "⟦todo⟧ Check the preview and choose a format.",
-        "⟦todo⟧ Download the QR code."
+        "テキストかURLを入力します。",
+        "プレビューを確認し、形式を選びます。",
+        "QRコードをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ Which format should I choose?",
-          "a": "⟦todo⟧ PNG is useful for sharing as an image. SVG scales for print."
+          "q": "どの形式を選べばよいですか？",
+          "a": "PNGは画像として共有するのに便利です。SVGは印刷に合わせて拡大・縮小できます。"
         },
         {
-          "q": "⟦todo⟧ What is error correction?",
-          "a": "⟦todo⟧ It helps a scanner recover the text if part of the code is damaged. Higher levels leave less room for text."
+          "q": "誤り訂正とは何ですか？",
+          "a": "コードの一部が傷ついていても、読み取る側がテキストを復元しやすくする仕組みです。レベルを上げるほど、入れられるテキストは少なくなります。"
         },
         {
-          "q": "⟦todo⟧ Can I use custom colors?",
-          "a": "⟦todo⟧ Yes. Choose a dark foreground and a light background with clear contrast."
+          "q": "色は変えられますか？",
+          "a": "はい。前景には暗い色、背景には明るい色を選び、明暗の差をはっきりつけてください。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QRコードは誰の商標ですか？",
+          "a": "QRコードは株式会社デンソーウェーブの登録商標です。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Make a QR code",
-        "dropHint": "⟦todo⟧ Enter text after the workspace opens"
+        "bubbleIdle": "QRコードを作成",
+        "dropHint": "作業画面が開いたらテキストを入力"
       }
     },
     "bulk-qr-code-generator": {
-      "title": "⟦todo⟧ Bulk QR code generator from a list",
-      "h1": "⟦todo⟧ Make QR codes in bulk.",
-      "tagline": "⟦todo⟧ Turn a list into a ZIP of QR codes.",
-      "description": "⟦todo⟧ Make one QR code per line from a TXT or CSV list. Download numbered PNG or SVG files in a ZIP.",
-      "answer": "⟦todo⟧ The bulk QR code generator makes a separate code for each nonempty line in a TXT or CSV file. Put one value on each line, choose PNG or SVG, and download the ZIP. The images are numbered in list order, so you can match them to the original values.",
+      "title": "リストからQRコード一括作成",
+      "h1": "QRコードを一括作成。",
+      "tagline": "リストを、QRコードのZIPに。",
+      "description": "TXTやCSVのリストから、行ごとにQRコードを作成。番号付きのPNGかSVGをZIPでダウンロード。",
+      "answer": "QRコード一括作成では、TXTやCSVファイルの空行以外の各行から、それぞれ別のコードを作ります。各行に値をひとつずつ書き、PNGかSVGを選んで、ZIPをダウンロードします。画像にはリストの順に番号が付くので、元の値と照らし合わせられます。",
       "steps": [
-        "⟦todo⟧ Put one value on each line.",
-        "⟦todo⟧ Add the list and choose a format.",
-        "⟦todo⟧ Download the ZIP of numbered codes."
+        "各行に値をひとつずつ書きます。",
+        "リストを追加し、形式を選びます。",
+        "番号付きのコードが入ったZIPをダウンロードします。"
       ],
       "faq": [
         {
-          "q": "⟦todo⟧ How should I lay out the list?",
-          "a": "⟦todo⟧ Put one value on each line, without a header."
+          "q": "リストはどう書けばよいですか？",
+          "a": "見出し行を付けずに、各行に値をひとつずつ書いてください。"
         },
         {
-          "q": "⟦todo⟧ What happens to blank lines?",
-          "a": "⟦todo⟧ They are skipped and counted in the result."
+          "q": "空行はどうなりますか？",
+          "a": "空行は飛ばされ、その数が結果に表示されます。"
         },
         {
-          "q": "⟦todo⟧ How many values can I use?",
-          "a": "⟦todo⟧ The list can contain up to 500 nonempty lines."
+          "q": "値はいくつまで使えますか？",
+          "a": "リストには、空行を除いて最大500行まで入れられます。"
         },
         {
-          "q": "⟦todo⟧ Who owns the QR Code trademark?",
-          "a": "⟦todo⟧ QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+          "q": "QRコードは誰の商標ですか？",
+          "a": "QRコードは株式会社デンソーウェーブの登録商標です。"
         }
       ],
       "ui": {
-        "bubbleIdle": "⟦todo⟧ Drop your code list",
-        "dropHint": "⟦todo⟧ TXT or CSV"
+        "bubbleIdle": "コードのリストをドロップ",
+        "dropHint": "TXTまたはCSV"
       }
     }
   }

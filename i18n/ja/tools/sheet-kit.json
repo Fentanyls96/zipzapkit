@@ -4,7 +4,7 @@
     "h1": "データを広げる場所。",
     "tagline": "CSV・Excelの表を変換、結合、整理。",
     "description": "Excel・CSV・JSONの変換、表の結合、行の整理、ファイル分割。データはあなたの端末の中で確認できます。",
-    "answer": "⟦todo⟧ The data kit converts, sorts, filters, compares and joins CSV, TSV and Excel tables on your device. JSON conversion, row cleanup, combining and splitting are also available. Delimited data is read in chunks; Excel input has a workbook size limit. Text stays text by default. CSV exports protect formula starters by default. The tool uses stored values from source formulas.",
+    "answer": "表データツールは、CSV・TSV・Excelの表の変換、並べ替え、絞り込み、比較、キー列での結合をあなたの端末上で行います。JSONの変換、行の整理、結合、分割にも対応しています。区切り形式のデータは少しずつ分けて読み込みます。Excelの入力にはブックのサイズ上限があります。初期設定では、文字列は文字列のまま扱います。CSVの出力では、初期設定で数式の先頭になる文字を保護します。元ファイルの数式については、保存済みの値を使います。",
     "featureList": [
       "すべての操作が無料",
       "ファイルのアップロードなし",
@@ -34,7 +34,7 @@
       },
       {
         "q": "数式はどう扱われますか？",
-        "a": "⟦todo⟧ CSV exports add an apostrophe before formula starters by default, with an exception for plain signed numbers. XLSX cells use stored values without executing formulas."
+        "a": "CSVの出力では初期設定で、数式の先頭になる文字にアポストロフィを付け、符号付きの単純な数値は入力どおりに残します。XLSXのセルは保存済みの値を使い、数式は実行しません。"
       },
       {
         "q": "ファイルサイズなどの上限は？",
@@ -45,14 +45,14 @@
         "a": "このツールの準備ができたあとは、処理に通信は必要ありません。大きな処理には、端末内の保存領域に空きが必要です。"
       },
       {
-        "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-        "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+        "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+        "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
       }
     ],
     "paramLabels": {
       "previewOnly": "先頭の行をプレビュー",
       "mode": "操作",
-      "keepText": "⟦todo⟧ Cells that start with + − = @",
+      "keepText": "+ − = @ で始まるセル",
       "encoding": "文字コード",
       "delimiter": "区切り文字",
       "quote": "引用符",
@@ -237,11 +237,11 @@
       "helpSymbol": "?",
       "helpText": "数値と日付の自動判定をオンにしない限り、文字列は文字列のままです。",
       "flattenHelp": "入れ子のJSONはドット区切りのキーになります。配列はJSONテキストのまま残ります。",
-      "formulaHelp": "⟦todo⟧ CSV formula starters get an apostrophe by default. Excel cells use text values.",
-      "optionLabel.keepText.false": "⟦todo⟧ Protect for spreadsheets",
-      "optionHelp.keepText.false": "⟦todo⟧ Adds an apostrophe before formula starters so Excel and Google Sheets read them as text.",
-      "optionLabel.keepText.true": "⟦todo⟧ Keep exactly",
-      "optionHelp.keepText.true": "⟦todo⟧ Keeps phone numbers and text as written for other programs, though a spreadsheet may read some cells as formulas.",
+      "formulaHelp": "初期設定では、CSVで数式の先頭になる文字にアポストロフィを付けます。Excelのセルは文字列の値になります。",
+      "optionLabel.keepText.false": "表計算ソフト向けに保護",
+      "optionHelp.keepText.false": "数式の先頭になる文字の前にアポストロフィを付け、ExcelやGoogle Sheetsで文字列として読み込まれるようにします。",
+      "optionLabel.keepText.true": "そのまま残す",
+      "optionHelp.keepText.true": "ほかのプログラム向けに、電話番号や文字列を入力どおりに残します。ただし、表計算ソフトでは一部のセルが数式として読み込まれる場合があります。",
       "typesHelp": "自動判定では、単純な数値とISO形式の日付を読み取ります。あいまいな日付は文字列のままです。",
       "orderHelp": "表は表示されている順番で結合します。",
       "detected": "検出結果：{encoding}、{delimiter}、{quote}、{lineEnding}",
@@ -463,8 +463,8 @@
           "a": "このツールの準備ができたあとは、処理に通信は必要ありません。ページは開いたままにしてください。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -528,8 +528,8 @@
       "title": "JSONをCSVに変換",
       "h1": "JSONをCSVに。",
       "tagline": "JSONを表の形に。",
-      "description": "⟦todo⟧ Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected by default. Choose one file or several; get separate results and a ZIP.",
-      "answer": "⟦todo⟧ JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected by default. Several files produce independent results and one ZIP. A failed file does not stop the others.",
+      "description": "オブジェクトの配列や改行区切りJSONをCSVに変換。入れ子の項目はドット区切りの列名に、配列はJSONテキストのままです。",
+      "answer": "「JSONをCSVに変換」は、オブジェクトの配列や改行区切りのJSONをこの端末で読み込みます。入れ子の項目はドット区切りの列になり、配列はJSONテキストのまま、欠けている値は空のセルになります。ドット区切りの名前が衝突する場合は処理せず、数式の先頭になる文字は初期設定で保護します。複数のファイルからは、それぞれの結果とひとつのZIPができます。失敗したファイルがあっても、ほかのファイルの処理は続きます。",
       "steps": [
         "JSONを表の形にします。",
         "プレビューと選んだ内容を確認します。",
@@ -553,8 +553,8 @@
           "a": "このツールの準備ができたあとは、処理に通信は必要ありません。ページは開いたままにしてください。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -562,8 +562,8 @@
       "title": "TSVをCSVに変換",
       "h1": "TSVをCSVに。",
       "tagline": "タブをカンマに。文字はそのまま。",
-      "description": "⟦todo⟧ Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection by default. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
-      "answer": "⟦todo⟧ TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection by default. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
+      "description": "タブ区切りの表を、この端末でカンマ区切りのCSVに変換。引用符で囲まれたタブや改行は、セルの中に残ります。",
+      "answer": "「TSVをCSVに変換」は、タブ区切りの表をこの端末で読み込みます。引用符で囲まれたタブや改行はセルの中に残り、文字列の値は文字がそのまま保たれ、数式の先頭になる文字は初期設定で保護されます。列の数がそろっていない行がある場合は処理しません。複数のファイルは別々に処理し、個別のダウンロードとひとつのZIPを用意します。文字コードの判定が不確かな場合は個別に確認してください。失敗したファイルがあっても、ほかのファイルの処理は続きます。",
       "steps": [
         "タブをカンマに替えます。文字はそのまま残ります。",
         "プレビューと選んだ内容を確認します。",
@@ -587,8 +587,8 @@
           "a": "このツールの準備ができたあとは、処理に通信は必要ありません。ページは開いたままにしてください。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -617,8 +617,8 @@
           "a": "列は見出しで照合するため、順番は関係ありません。あるファイルにない見出しは、そのファイルの行では空欄になります。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -647,8 +647,8 @@
           "a": "はい。ZIP内のどのファイルも、元の表と同じ見出し行から始まります。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -677,8 +677,8 @@
           "a": "すべてのセルが完全に一致する行です。余分な空白を違いとみなしたくない場合は、先に空白の削除をオンにしてください。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -707,8 +707,8 @@
           "a": "区切り形式の入力は、分割して読み込み、一時的に並べ替えた部分を使って処理します。Excelを開く場合は、これまでどおりブックのサイズ上限があります。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -717,7 +717,7 @@
       "h1": "必要な行だけを残す。",
       "tagline": "列を選ぶ。行を絞り込む。文字を置換する。",
       "description": "CSV・TSV・Excelの表を、この端末で絞り込み。すべての条件に一致した行が残ります。列の選択と並べ替え、置換もできます。",
-      "answer": "⟦todo⟧ Filter CSV keeps matching rows and selected columns from CSV, TSV and Excel tables on your device. Keep or drop columns, reorder the output, and combine contains, equals, empty and numeric comparisons. Literal find and replace applies within one chosen column after filtering. Values remain text, and CSV formula starters are protected by default. Several tables download as ZIP.",
+      "answer": "「CSVの行を絞り込み」は、CSV、TSV、Excelの表から、条件に一致する行と選んだ列をあなたの端末で残します。列を残すか除くかを選び、出力の列を並べ替え、「含む」「等しい」「空」と数値の比較を組み合わせられます。絞り込みのあと、選んだひとつの列の中で、入力どおりの文字列を検索して置換します。値は文字列のままで、CSVで数式の先頭になる文字は初期設定で保護されます。複数の表はZIPでダウンロードします。",
       "steps": [
         "表を選びます。",
         "すべての条件に一致した行だけが残ります。列を選んで並べ替え、置換を指定します。",
@@ -737,8 +737,8 @@
           "a": "ひとつの列の中で、入力した文字列とまったく同じ箇所をすべて置換します。正規表現は実行されません。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -767,8 +767,8 @@
           "a": "キーで照合する場合、行の順番は関係ありません。位置で照合する場合は、先頭の行どうしを比べ、そのまま順番に進みます。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     },
@@ -797,8 +797,8 @@
           "a": "キーは文字どおりに照合します。ゼロ埋めしたID、空白、大文字と小文字の違いも区別されます。"
         },
         {
-          "q": "⟦todo⟧ Why did my phone number gain an apostrophe?",
-          "a": "⟦todo⟧ Protect for spreadsheets adds an apostrophe before formula starters by default. Choose Keep exactly to keep numbers such as +86 138 0013 8000 as written in the CSV, which a spreadsheet may read as a formula."
+          "q": "電話番号にアポストロフィが付いたのはなぜですか？",
+          "a": "初期設定の「表計算ソフト向けに保護」では、数式の先頭になる文字の前にアポストロフィを付けます。「そのまま残す」を選ぶと、+86 138 0013 8000のような番号を入力どおりにCSVへ書き出しますが、表計算ソフトでは数式として読み込まれる場合があります。"
         }
       ]
     }

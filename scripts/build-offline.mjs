@@ -12,7 +12,8 @@ import { readAssetGraph, walk } from './report-size.ts';
 
 const origin = 'https://offline-build.invalid';
 const siteOrigin = new URL(site.url).origin;
-const registryModule = 'apps/web/src/registry.ts';
+// Modules that pick one tool's workspace and worker by id (dynamic imports of other tools are not this route's files).
+const registryModules = ['apps/web/src/registry.ts', 'apps/web/src/tool-runtimes.ts'];
 const homeModule = 'apps/web/src/components/HomeDropzone.tsx';
 const homeWorkspace = 'apps/web/src/components/HomeWorkspace.tsx';
 const engineModule = /\/src\/(?:engine|workers)\//;
@@ -93,7 +94,7 @@ function dependencyWalker(graph, owners) {
       seen.add(file);
       const node = graph.get(file);
       if (!node) return;
-      const dispatch = node.modules.includes(registryModule);
+      const dispatch = node.modules.some(module => registryModules.includes(module));
       for (const edge of [...node.imports, ...node.css]) follow(edge, file);
       for (const edge of [...node.dynamicImports, ...node.assets]) {
         if (dispatch && owners.has(edge) && owners.get(edge) !== id) continue; // Explicit selection of a different tool.

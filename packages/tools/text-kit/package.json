@@ -1,0 +1,19 @@
+{
+  "name": "@repo/text-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./manifest": "./src/manifest.ts",
+    "./engine": "./src/engine/index.ts",
+    "./ui": "./src/ui/Workspace.tsx"
+  },
+  "dependencies": {
+    "@repo/core": "0.1.0",
+    "jsonc-parser": "3.3.1",
+    "yaml": "2.9.1",
+    "saxes": "5.0.1"
+  },
+  "peerDependencies": { "react": "19.3.1" }
+}

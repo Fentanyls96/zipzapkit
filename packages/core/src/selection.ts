@@ -27,6 +27,7 @@ export function groupSelection<T extends SelectionFile>(files: readonly T[]) {
   return [...groups.values()];
 }
 const independent: Record<string, Record<string,string>> = {
+  'text-kit': {'json-formatter':'application/json','json-validator':'application/json','minify-json':'application/json','yaml-to-json':'application/json','json-to-yaml':'application/yaml','xml-formatter':'application/xml','xml-to-json':'application/json','json-to-xml':'application/xml'},
   'doc-text': {text:'text/plain',md:'text/markdown',html:'text/html','html-md':'text/markdown','epub-md':'text/markdown','pptx-md':'text/markdown','odt-md':'text/markdown','ipynb-md':'text/markdown','sheet-md':'text/markdown','rtf-md':'text/markdown','text-md':'text/markdown','mixed-md':'text/markdown'}, 'pdf-kit': {text:'text/plain',markdown:'text/markdown'},
   'sheet-kit': {'xlsx-csv':'text/csv','table-csv':'text/csv','json-csv':'text/csv','csv-json':'application/json'}, 'image-convert': {svg:'image/png'},
 };

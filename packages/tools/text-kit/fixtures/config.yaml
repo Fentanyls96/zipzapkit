@@ -1,0 +1,4 @@
+country: NO
+enabled: yes
+id: 12345678901234567890
+resource: !Ref StorageBucket

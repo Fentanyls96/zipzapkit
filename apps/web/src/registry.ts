@@ -10,6 +10,10 @@ export interface ToolRegistration {
   connectPlatform?(worker: Worker): () => void;
 }
 const runtimes: Record<string, Pick<ToolRegistration, 'loadWorkspace' | 'createWorker' | 'connectPlatform'>> = {
+  'text-kit': {
+    loadWorkspace: () => import('@repo/text-kit/ui'),
+    createWorker: () => new Worker(new URL('./workers/text.ts', import.meta.url), { type: 'module' }),
+  },
   'file-hash': {loadWorkspace:()=>import('@repo/file-hash/ui'),createWorker:()=>new Worker(new URL('./workers/checksums.ts',import.meta.url),{type:'module'})},
   'bank-pdf-to-excel': {
     loadWorkspace: () => import('@repo/bank-pdf-to-excel/ui'),

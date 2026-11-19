@@ -38,7 +38,7 @@ it('measures startup PDF assets, defers ExcelJS until parse, and excludes the ot
     node('_astro/bank.js', { modules: ['packages/tools/bank-pdf-to-excel/src/engine/index.ts', 'apps/web/src/workers/bank.ts'], assets: ['_astro/pdf-worker.js', '_astro/exceljs.js'] }),
     node('_astro/images.js', { modules: ['packages/tools/image-convert/src/engine/index.ts', 'apps/web/src/workers/images.ts'] }),
     node('_astro/pdf-worker.js'),
-    ...['zip-kit','doc-text','file-hash'].flatMap(id=>[node(`_astro/${id}-ui.js`,{modules:[`packages/tools/${id}/src/ui/Workspace.tsx`]}),node(`_astro/${id}-worker.js`,{modules:[`packages/tools/${id}/src/engine/index.ts`,`apps/web/src/workers/${id}.ts`]})]),
+    ...['zip-kit','doc-text','file-hash','text-kit'].flatMap(id=>[node(`_astro/${id}-ui.js`,{modules:[`packages/tools/${id}/src/ui/Workspace.tsx`]}),node(`_astro/${id}-worker.js`,{modules:[`packages/tools/${id}/src/engine/index.ts`,`apps/web/src/workers/${id}.ts`]})]),
     node('_astro/sheet-ui.js', { modules: ['packages/tools/sheet-kit/src/ui/Workspace.tsx'] }),
     node('_astro/sheets.js', { modules: ['packages/tools/sheet-kit/src/engine/index.ts', 'apps/web/src/workers/sheets.ts'], assets: ['_astro/exceljs.js'] }),
     node('_astro/pdf-kit-ui.js', { modules: ['packages/tools/pdf-kit/src/ui/Workspace.tsx'] }),

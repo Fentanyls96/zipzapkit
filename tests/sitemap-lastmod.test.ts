@@ -25,6 +25,7 @@ const history: Record<string, string> = {
   'packages/tools/zip-kit/': '2026-11-05T12:00:00Z',
   'packages/tools/doc-text/': '2026-11-06T12:00:00Z',
   'packages/tools/file-hash/': '2026-11-07T12:00:00Z',
+  'packages/tools/text-kit/': '2026-11-08T12:00:00Z',
 };
 
 beforeEach(() => {

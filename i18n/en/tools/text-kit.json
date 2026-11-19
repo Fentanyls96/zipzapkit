@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "Text tools",
-    "h1": "Make data readable.",
+    "h1": "Edit text files.",
     "tagline": "Keep data close.",
-    "description": "Format, check and convert JSON, YAML and XML. Files stay on this device.",
-    "answer": "Text tools format, check and convert JSON, YAML and XML on this device. JSON formatting keeps number literals and string escapes as written. YAML conversion supports version choices and large integers. XML conversion offers simple objects or JsonML. Choose one file or several; failed files are skipped, with individual results and a ZIP for successful files.",
+    "description": "Convert subtitles, fix text encoding, compare files and format structured data.",
+    "answer": "Text tools convert subtitles, shift cue timing, convert text to UTF-8 and compare two files. They also format, check and convert JSON, YAML and XML. JSON formatting keeps number literals and string escapes as written. When you format several data files, download individual results or a ZIP.",
     "featureList": [
       "Files stay on this device",
       "Strict JSON checks",
@@ -12,7 +12,7 @@
       "XML and JSON conversion"
     ],
     "steps": [
-      "Choose JSON, YAML or XML files.",
+      "Choose your text files.",
       "Choose an action and its options.",
       "Read the result or download files."
     ],
@@ -33,6 +33,69 @@
     "paramLabels": {
       "2": "Two spaces",
       "4": "Four spaces",
+      "utf-8": "utf-8",
+      "gbk": "gbk",
+      "gb18030": "gb18030",
+      "big5": "big5",
+      "shift_jis": "shift_jis",
+      "euc-jp": "euc-jp",
+      "iso-2022-jp": "iso-2022-jp",
+      "euc-kr": "euc-kr",
+      "windows-1250": "windows-1250",
+      "windows-1251": "windows-1251",
+      "windows-1252": "windows-1252",
+      "windows-1253": "windows-1253",
+      "windows-1254": "windows-1254",
+      "windows-1255": "windows-1255",
+      "windows-1256": "windows-1256",
+      "windows-1257": "windows-1257",
+      "windows-1258": "windows-1258",
+      "windows-874": "windows-874",
+      "ibm866": "ibm866",
+      "iso-8859-2": "iso-8859-2",
+      "iso-8859-3": "iso-8859-3",
+      "iso-8859-4": "iso-8859-4",
+      "iso-8859-5": "iso-8859-5",
+      "iso-8859-6": "iso-8859-6",
+      "iso-8859-7": "iso-8859-7",
+      "iso-8859-8": "iso-8859-8",
+      "iso-8859-8-i": "iso-8859-8-i",
+      "iso-8859-10": "iso-8859-10",
+      "iso-8859-13": "iso-8859-13",
+      "iso-8859-14": "iso-8859-14",
+      "iso-8859-15": "iso-8859-15",
+      "iso-8859-16": "iso-8859-16",
+      "koi8-r": "koi8-r",
+      "koi8-u": "koi8-u",
+      "macintosh": "macintosh",
+      "x-mac-cyrillic": "x-mac-cyrillic",
+      "utf-16le": "utf-16le",
+      "utf-16be": "utf-16be",
+      "x-user-defined": "x-user-defined",
+      "utf-32": "utf-32",
+      "utf-32le": "utf-32le",
+      "utf-32be": "utf-32be",
+      "iso-2022-kr": "iso-2022-kr",
+      "iso-2022-cn": "iso-2022-cn",
+      "subtitles": "Subtitles",
+      "encoding": "Text encoding",
+      "compare": "Compare files",
+      "subFormat": "Subtitle format",
+      "vtt": "WebVTT",
+      "srt": "SRT",
+      "same": "Keep format",
+      "shiftMs": "Shift in milliseconds",
+      "fromCue": "Start at cue",
+      "sourceEncoding": "Source encoding",
+      "bom": "UTF-8 BOM",
+      "lineEndings": "Line endings",
+      "keep": "Keep line endings",
+      "lf": "LF",
+      "crlf": "CRLF",
+      "ignoreWhitespace": "Ignore whitespace",
+      "ignoreCase": "Ignore case",
+      "ignoreLineEndings": "Ignore line endings",
+      "context": "Context lines",
       "mode": "Action",
       "json": "JSON",
       "yaml-json": "YAML to JSON",
@@ -59,11 +122,115 @@
       "keepComments": "Comments"
     },
     "ui": {
+      "action.srt-to-vtt": "SRT to VTT",
+      "actionHint.srt-to-vtt": "Make a WebVTT subtitle file.",
+      "button.srt-to-vtt": "Convert subtitles",
+      "outcome.srt-to-vtt": "You will get a VTT file.",
+      "action.vtt-to-srt": "VTT to SRT",
+      "actionHint.vtt-to-srt": "Make a numbered SRT subtitle file.",
+      "button.vtt-to-srt": "Convert subtitles",
+      "outcome.vtt-to-srt": "You will get an SRT file.",
+      "action.shift-subtitle-timing": "Shift subtitle timing",
+      "actionHint.shift-subtitle-timing": "Move cues earlier or later.",
+      "button.shift-subtitle-timing": "Shift subtitles",
+      "outcome.shift-subtitle-timing": "You will get a subtitle file with new timing.",
+      "action.convert-to-utf8": "Convert to UTF-8",
+      "actionHint.convert-to-utf8": "Read garbled text and save it as UTF-8.",
+      "button.convert-to-utf8": "Convert encoding",
+      "outcome.convert-to-utf8": "You will get a UTF-8 copy of your file.",
+      "action.csv-utf8-for-excel": "Fix Excel CSV",
+      "actionHint.csv-utf8-for-excel": "Save readable UTF-8 CSV for Excel.",
+      "button.csv-utf8-for-excel": "Fix CSV text",
+      "outcome.csv-utf8-for-excel": "You will get a UTF-8 CSV file.",
+      "action.compare-text-files": "Compare text files",
+      "actionHint.compare-text-files": "See changes in a patch and an HTML report.",
+      "button.compare-text-files": "Compare files",
+      "outcome.compare-text-files": "Changes come as a patch and an HTML report.",
+      "text/plain": "Plain text",
       "application/json": "JSON",
+      "application/x-ndjson": "JSONL",
       "application/yaml": "YAML",
+      "text/yaml": "YAML",
+      "application/x-yaml": "YAML",
+      "text/javascript": "JavaScript",
+      "application/javascript": "JavaScript",
+      "text/typescript": "TypeScript",
+      "application/typescript": "TypeScript",
+      "text/x-python": "Python",
+      "text/x-ruby": "Ruby",
+      "text/x-shellscript": "Shell script",
+      "text/x-c": "C",
+      "text/x-c++": "C++",
+      "text/x-csharp": "C#",
+      "text/x-java-source": "Java",
+      "text/x-go": "Go",
+      "text/x-rust": "Rust",
+      "text/x-php": "PHP",
+      "text/x-swift": "Swift",
+      "text/x-kotlin": "Kotlin",
+      "text/x-r": "R",
+      "application/sql": "SQL",
+      "text/css": "CSS",
+      "text/x-scss": "SCSS",
       "application/xml": "XML",
+      "text/xml": "XML",
+      "application/toml": "TOML",
+      "application/x-subrip": "SRT",
+      "text/vtt": "WebVTT",
+      "text/x-diff": "Unified patch",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "text/markdown": "Markdown",
+      "text/html": "HTML",
+      "text/calendar": "iCalendar",
+      "application/x-ipynb+json": "Jupyter notebook",
+      "text/*": "Other text formats",
+      "dropHint.application/x-subrip": "SRT subtitles",
+      "dropHint.text/vtt": "WebVTT subtitles",
+      "dropHint.text/csv": "CSV files",
+      "optionHelp.subFormat.vtt": "Save subtitles for a web video player.",
+      "optionHelp.subFormat.srt": "Save numbered SRT cues.",
+      "optionHelp.subFormat.same": "Keep the original subtitle format.",
+      "optionHelp.lineEndings.keep": "Keep the original line breaks.",
+      "optionHelp.lineEndings.lf": "Use LF line breaks.",
+      "optionHelp.lineEndings.crlf": "Use CRLF line breaks.",
+      "optionLabel.bom.true": "Add BOM",
+      "optionLabel.bom.false": "Leave BOM out",
+      "optionHelp.bom.true": "Mark this file as UTF-8 for Excel.",
+      "optionHelp.bom.false": "Save UTF-8 text without a marker.",
+      "optionLabel.ignoreWhitespace.true": "Ignore edge spaces",
+      "optionLabel.ignoreWhitespace.false": "Compare spaces",
+      "optionHelp.ignoreWhitespace.true": "Skip spaces at the start and end of lines.",
+      "optionHelp.ignoreWhitespace.false": "Show changes to spaces.",
+      "optionLabel.ignoreCase.true": "Ignore case",
+      "optionLabel.ignoreCase.false": "Compare case",
+      "optionHelp.ignoreCase.true": "Treat uppercase and lowercase letters alike.",
+      "optionHelp.ignoreCase.false": "Show changes in letter case.",
+      "optionLabel.ignoreLineEndings.true": "Ignore line endings",
+      "optionLabel.ignoreLineEndings.false": "Compare line endings",
+      "optionHelp.ignoreLineEndings.true": "Treat LF and CRLF alike.",
+      "optionHelp.ignoreLineEndings.false": "Show changes between LF and CRLF.",
+      "shiftHelp": "Use a negative number to move cues earlier.",
+      "detectedEncoding": "Source encoding: {label} ({confidence})",
+      "encodingAlternatives": "Other possible encodings: {labels}",
+      "encodingReplacements": "Replacement characters: {count}",
+      "encodingPreview": "Text preview",
+      "compareOriginal": "Original",
+      "compareRevised": "Revised",
+      "compareSwap": "Swap order",
+      "compareNeedsFiles": "Choose the original file and the revised file.",
+      "compareIdentical": "The files match with these settings.",
+      "downloadPatch": "Download patch",
+      "downloadReport": "Download HTML",
+      "warning.low-confidence": "The source encoding is uncertain. Check the text before you use it.",
+      "warning.removed-cues": "Cues removed before the start: {count}.",
+      "warning.dropped-tags": "Subtitle tags removed: {count}.",
+      "warning.dropped-style": "Style blocks removed: {count}.",
+      "warning.dropped-region": "Region blocks removed: {count}.",
+      "warning.dropped-note": "Note blocks removed: {count}.",
+      "warning.dropped-cue-settings": "Cues with settings removed: {count}.",
       "bubbleIdle": "Drop it in.",
-      "menuLine": "Format and convert data",
+      "menuLine": "Convert and compare text",
       "menuBadge": "TXT",
       "openGroup": "Open text tools",
       "workspace": "Text tools",
@@ -75,19 +242,19 @@
       "retry": "Try again",
       "done": "Done in {time}.",
       "files": "Files",
-      "fileBadgeOther": "File",
+      "fileBadgeOther": "FILE",
       "fileCountOne": "1 file",
       "fileCount": "{n} files",
       "removeFile": "Remove {name}",
       "removeSymbol": "×",
       "addFiles": "Add files",
       "privacyLine": "No upload. No account.",
-      "dropLabel": "Drop JSON, YAML or XML",
-      "dropHint": "JSON, YAML or XML files",
+      "dropLabel": "Drop text files",
+      "dropHint": "Text, subtitles or data files",
       "dropHint.application/json": "JSON files",
       "dropHint.application/yaml": "YAML files",
       "dropHint.application/xml": "XML files",
-      "unsupportedNext": "Choose JSON, YAML or XML instead.",
+      "unsupportedNext": "Choose a supported text or subtitle file.",
       "valid": "Valid.",
       "invalid": "Needs a look.",
       "errorLocation": "Line {line}, column {col}.",
@@ -154,9 +321,12 @@
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "jsonBytes": "JSON input: up to 20 MB per file",
-      "xmlBytes": "XML input: up to 20 MB per file",
-      "yamlBytes": "YAML input: up to 2 MB"
+      "jsonBytes": "Each JSON input: up to 20 MB",
+      "xmlBytes": "Each XML input: up to 20 MB",
+      "yamlBytes": "YAML input: up to 2 MB",
+      "subtitleBytes": "Subtitles: up to 10 MB",
+      "encodingBytes": "Text encoding: up to 50 MB",
+      "compareBytes": "Each comparison input: up to 5 MB"
     },
     "errorMessages": {
       "invalid-json": "The JSON syntax could not be read. Correct the reported line and column, then try again.",
@@ -167,16 +337,176 @@
       "xml-shape": "The JSON structure cannot represent XML. Choose the matching style and use valid text and attributes.",
       "yaml-limit": "The YAML has too many alias expansions or a cycle. Replace aliases with plain values, then try again.",
       "too-deep": "The data is nested beyond the YAML limit. Reduce nesting to 200 levels, then try again.",
-      "file-too-large": "The file exceeds the size limit. Choose YAML up to 2 MB, or JSON and XML up to 20 MB.",
-      "intake-invalid": "This action needs one file of the matching type. Choose a supported file, then try again.",
+      "file-too-large": "The file exceeds this action’s size or line limit. Try a smaller file.",
+      "intake-invalid": "The selection does not match this action. Check the file types and count, then try again.",
       "invalid-options": "These options are not supported for this action. Choose the options again, then retry.",
       "invalid-encoding": "The file encoding could not be read. Save it as UTF-8 or correct the XML encoding declaration.",
+      "encoding-unsupported": "This encoding cannot be read here. Save the source as UTF-8 in a text editor.",
+      "not-text": "The file contains a null character. Choose a plain text file or check its encoding.",
+      "invalid-subtitles": "A subtitle cue could not be read. Correct the subtitle format and timestamps.",
+      "too-different": "The comparison took too long. Try comparing smaller sections.",
       "cancelled": "The work was cancelled. Choose the file again when you are ready.",
       "internal-error": "The file could not be processed. Try again with a smaller file.",
       "export-failed": "The download could not be saved. Try downloading the result again."
     }
   },
   "presets": {
+    "srt-to-vtt": {
+      "title": "SRT to VTT",
+      "h1": "Convert SRT to VTT.",
+      "tagline": "Make SRT subtitles work on the web.",
+      "description": "Convert SRT subtitles to WebVTT for browser video players, with the option to shift cue timing.",
+      "answer": "Convert SRT subtitles to WebVTT with a WEBVTT header and dot milliseconds for browser video players. The converter accepts SRT with CRLF, a UTF-8 BOM or missing cue numbers. Bold, italic and underline tags are kept. Other tags are removed and reported, while the words in the cue stay.",
+      "steps": [
+        "Choose an SRT file.",
+        "Convert to WebVTT.",
+        "Download the VTT file."
+      ],
+      "faq": [
+        {
+          "q": "Will italic text survive?",
+          "a": "Yes. Basic italic, bold and underline tags are kept."
+        },
+        {
+          "q": "What happens to font tags?",
+          "a": "Font tags are removed and counted in a warning. The enclosed words stay in the cue."
+        },
+        {
+          "q": "Do SRT cues need numbers?",
+          "a": "Cue numbers are optional. Each cue needs its timing line."
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "VTT to SRT",
+      "h1": "Convert VTT to SRT.",
+      "tagline": "Make WebVTT subtitles work as SRT.",
+      "description": "Convert WebVTT to numbered SRT subtitles with comma milliseconds and readable cue text.",
+      "answer": "Convert WebVTT subtitles to SRT, including cues with times written without hours. The converter numbers the cues from one and writes comma milliseconds so players can read the result as SRT. It reports removed style, region and note blocks, and cue settings. Dialogue stays when speaker tags are removed.",
+      "steps": [
+        "Choose a VTT file.",
+        "Convert to SRT.",
+        "Download the SRT file."
+      ],
+      "faq": [
+        {
+          "q": "Are styles and positions kept?",
+          "a": "Style and region blocks and cue settings are removed. The panel counts what was dropped."
+        },
+        {
+          "q": "What happens to speaker tags?",
+          "a": "A voice tag is removed and its spoken text stays."
+        },
+        {
+          "q": "Can WebVTT times omit hours?",
+          "a": "Yes. The SRT download adds an hours field and uses a comma before the milliseconds."
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "Shift subtitle timing",
+      "h1": "Shift subtitle timing.",
+      "tagline": "Move SRT or VTT cues earlier or later.",
+      "description": "Sync SRT or WebVTT subtitles by shifting cue times in milliseconds. Start with any cue and keep the original format.",
+      "answer": "Shift SRT or WebVTT cue times by a positive or negative number of milliseconds. The starting cue and all later cues move together. Cues that end at or before zero are removed, and any remaining negative start time is set to zero. By default the download keeps your subtitle format.",
+      "steps": [
+        "Choose an SRT or VTT file.",
+        "Enter the shift and starting cue.",
+        "Shift and download the subtitles."
+      ],
+      "faq": [
+        {
+          "q": "How do I move subtitles earlier?",
+          "a": "Enter a negative shift in milliseconds. To move subtitles later, enter a positive shift."
+        },
+        {
+          "q": "Can I leave the first cues alone?",
+          "a": "Choose the first cue you want to move by its position in the file, starting at one."
+        },
+        {
+          "q": "What if a cue moves before zero?",
+          "a": "A cue ending at or before zero is removed. A cue that still ends after zero starts at zero."
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "Convert text to UTF-8",
+      "h1": "Convert text to UTF-8.",
+      "tagline": "Fix garbled text in plain files.",
+      "description": "Fix garbled text (乱码) by converting GBK, Shift_JIS or another text encoding to UTF-8. Check the preview before downloading.",
+      "answer": "Convert text such as GBK, Shift_JIS or Windows-1251 to UTF-8. Automatic encoding detection is statistical and can be wrong on short files. Check the preview and choose another source encoding if needed. The download keeps the file name and extension, with an option to keep or change line endings.",
+      "steps": [
+        "Choose a text file.",
+        "Convert and check the preview.",
+        "Download or try another source encoding."
+      ],
+      "faq": [
+        {
+          "q": "How do I fix garbled Chinese text?",
+          "a": "Try automatic detection, then check the preview. If the characters still look wrong, choose GBK, GB18030 or Big5 to match the source."
+        },
+        {
+          "q": "Can automatic detection be wrong?",
+          "a": "Yes. The detector looks for byte patterns, so short files can be hard to identify."
+        },
+        {
+          "q": "What if I see replacement characters?",
+          "a": "Choose another source encoding and check the preview again."
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "UTF-8 CSV for Excel",
+      "h1": "Fix CSV text for Excel.",
+      "tagline": "Keep accents and Chinese readable in Excel.",
+      "description": "Convert a CSV to UTF-8 with a BOM so Excel reads accented letters and Chinese characters correctly.",
+      "answer": "Convert a CSV to UTF-8 with a byte order mark (BOM) that helps Excel recognise the encoding. The data remains CSV with the same name. Review the preview to make sure accents and Chinese characters are correct before downloading, and pick another source encoding if the preview looks wrong.",
+      "steps": [
+        "Choose your CSV file.",
+        "Convert and check the preview.",
+        "Download the CSV and open it in Excel."
+      ],
+      "faq": [
+        {
+          "q": "Why add a UTF-8 BOM?",
+          "a": "The marker at the start tells Excel the file is UTF-8 when it opens the CSV."
+        },
+        {
+          "q": "Will my CSV become an Excel workbook?",
+          "a": "The output stays CSV and keeps its original name and extension."
+        },
+        {
+          "q": "What if the preview is garbled?",
+          "a": "Choose the encoding of the original CSV and check the preview again."
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "Compare text files",
+      "h1": "Compare two text files.",
+      "tagline": "See what changed between versions.",
+      "description": "Compare two text files and download an HTML report and a unified patch. Choose whether to ignore case, whitespace or line endings.",
+      "answer": "Compare two files with the original first and the revised file second. Download a standalone HTML report and a unified patch that can turn the original text into the revised text. If the files match under your settings, no downloads are needed. The report opens without a network connection.",
+      "steps": [
+        "Choose the original and revised files.",
+        "Check their order and compare.",
+        "Download the patch and HTML report."
+      ],
+      "faq": [
+        {
+          "q": "Which file goes first?",
+          "a": "Choose the original first and the revised copy second. The patch applies in that direction."
+        },
+        {
+          "q": "Can I ignore formatting changes?",
+          "a": "You can ignore case, leading and trailing whitespace on each line, or differences between LF and CRLF. If changes remain, the downloadable patch still includes all changes."
+        },
+        {
+          "q": "How large can the files be?",
+          "a": "Each file can have up to 5 MB and 200,000 lines. A comparison that takes too long returns an error."
+        }
+      ]
+    },
     "json-formatter": {
       "title": "Format JSON",
       "h1": "Format JSON.",

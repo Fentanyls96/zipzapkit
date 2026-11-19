@@ -30,11 +30,19 @@ const formats = [
   { extensions: [], type: 'application/typescript', language: 'typescript' },
   { extensions: [], type: 'text/xml', language: 'xml' },
 ];
+const subtitleAndDiffFormats = [
+  { extensions: ['srt'], type: 'application/x-subrip', language: '' },
+  { extensions: ['vtt'], type: 'text/vtt', language: '' },
+  { extensions: ['patch', 'diff'], type: 'text/x-diff', language: '' },
+];
+export const subtitleAndDiffTypes = subtitleAndDiffFormats.map(format => format.type);
+export const subtitleAndDiffExtensions = subtitleAndDiffFormats.flatMap(format => format.extensions.map(extension => `.${extension}`));
 export const textFileTypes = formats.map(format => format.type);
 export const textFileExtensions = formats.flatMap(format => format.extensions.map(extension => `.${extension}`));
 export function textFileType(name: string): string | undefined {
   const extension = name.toLowerCase().split('.').pop() ?? '';
-  return formats.find(format => format.extensions.includes(extension))?.type;
+  return formats.find(format => format.extensions.includes(extension))?.type
+    ?? subtitleAndDiffFormats.find(format => format.extensions.includes(extension))?.type;
 }
 export function textFileLanguage(type: string, name: string): string {
   const extension = name.toLowerCase().split('.').pop();

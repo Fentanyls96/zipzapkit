@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "Herramientas de texto",
-    "h1": "Haz legibles tus datos.",
+    "h1": "Edita archivos de texto.",
     "tagline": "Mantén tus datos cerca.",
-    "description": "Formatea, valida y convierte JSON, YAML y XML. Los archivos se quedan en este dispositivo.",
-    "answer": "Las herramientas de texto formatean, validan y convierten JSON, YAML y XML en este dispositivo. Al formatear JSON, los literales numéricos y las secuencias de escape se quedan como se escribieron. La conversión de YAML permite elegir la versión y admite enteros grandes. La conversión de XML ofrece objetos simples o JsonML. Elige uno o varios archivos; los que fallan se omiten, con resultados individuales y un ZIP de los archivos procesados correctamente.",
+    "description": "Convierte subtítulos, corrige la codificación de texto, compara archivos y formatea datos estructurados.",
+    "answer": "Las herramientas de texto convierten subtítulos, desplazan los tiempos de los subtítulos, convierten texto a UTF-8 y comparan dos archivos. También formatean, validan y convierten JSON, YAML y XML. Al formatear JSON, los literales numéricos y las secuencias de escape de las cadenas se quedan como se escribieron. Si formateas varios archivos de datos, descarga cada resultado o un ZIP.",
     "featureList": [
       "Los archivos se quedan en este dispositivo",
       "Validación estricta de JSON",
@@ -12,7 +12,7 @@
       "Conversión entre XML y JSON"
     ],
     "steps": [
-      "Elige archivos JSON, YAML o XML.",
+      "Elige tus archivos de texto.",
       "Elige una acción y sus opciones.",
       "Lee el resultado o descarga los archivos."
     ],
@@ -33,6 +33,69 @@
     "paramLabels": {
       "2": "Dos espacios",
       "4": "Cuatro espacios",
+      "utf-8": "utf-8",
+      "gbk": "gbk",
+      "gb18030": "gb18030",
+      "big5": "big5",
+      "shift_jis": "shift_jis",
+      "euc-jp": "euc-jp",
+      "iso-2022-jp": "iso-2022-jp",
+      "euc-kr": "euc-kr",
+      "windows-1250": "windows-1250",
+      "windows-1251": "windows-1251",
+      "windows-1252": "windows-1252",
+      "windows-1253": "windows-1253",
+      "windows-1254": "windows-1254",
+      "windows-1255": "windows-1255",
+      "windows-1256": "windows-1256",
+      "windows-1257": "windows-1257",
+      "windows-1258": "windows-1258",
+      "windows-874": "windows-874",
+      "ibm866": "ibm866",
+      "iso-8859-2": "iso-8859-2",
+      "iso-8859-3": "iso-8859-3",
+      "iso-8859-4": "iso-8859-4",
+      "iso-8859-5": "iso-8859-5",
+      "iso-8859-6": "iso-8859-6",
+      "iso-8859-7": "iso-8859-7",
+      "iso-8859-8": "iso-8859-8",
+      "iso-8859-8-i": "iso-8859-8-i",
+      "iso-8859-10": "iso-8859-10",
+      "iso-8859-13": "iso-8859-13",
+      "iso-8859-14": "iso-8859-14",
+      "iso-8859-15": "iso-8859-15",
+      "iso-8859-16": "iso-8859-16",
+      "koi8-r": "koi8-r",
+      "koi8-u": "koi8-u",
+      "macintosh": "macintosh",
+      "x-mac-cyrillic": "x-mac-cyrillic",
+      "utf-16le": "utf-16le",
+      "utf-16be": "utf-16be",
+      "x-user-defined": "x-user-defined",
+      "utf-32": "utf-32",
+      "utf-32le": "utf-32le",
+      "utf-32be": "utf-32be",
+      "iso-2022-kr": "iso-2022-kr",
+      "iso-2022-cn": "iso-2022-cn",
+      "subtitles": "Subtítulos",
+      "encoding": "Codificación de texto",
+      "compare": "Comparar archivos",
+      "subFormat": "Formato de subtítulos",
+      "vtt": "WebVTT",
+      "srt": "SRT",
+      "same": "Conservar formato",
+      "shiftMs": "Desplazamiento en milisegundos",
+      "fromCue": "Empezar en el subtítulo",
+      "sourceEncoding": "Codificación de origen",
+      "bom": "BOM de UTF-8",
+      "lineEndings": "Finales de línea",
+      "keep": "Conservar finales de línea",
+      "lf": "LF",
+      "crlf": "CRLF",
+      "ignoreWhitespace": "Ignorar espacios",
+      "ignoreCase": "Ignorar mayúsculas",
+      "ignoreLineEndings": "Ignorar finales de línea",
+      "context": "Líneas de contexto",
       "mode": "Acción",
       "json": "JSON",
       "yaml-json": "YAML a JSON",
@@ -59,11 +122,115 @@
       "keepComments": "Comentarios"
     },
     "ui": {
+      "action.srt-to-vtt": "SRT a VTT",
+      "actionHint.srt-to-vtt": "Crea un archivo de subtítulos WebVTT.",
+      "button.srt-to-vtt": "Convertir subtítulos",
+      "outcome.srt-to-vtt": "Obtendrás un archivo VTT.",
+      "action.vtt-to-srt": "VTT a SRT",
+      "actionHint.vtt-to-srt": "Crea un archivo de subtítulos SRT numerado.",
+      "button.vtt-to-srt": "Convertir subtítulos",
+      "outcome.vtt-to-srt": "Obtendrás un archivo SRT.",
+      "action.shift-subtitle-timing": "Sincronizar subtítulos",
+      "actionHint.shift-subtitle-timing": "Adelanta o atrasa los subtítulos.",
+      "button.shift-subtitle-timing": "Desplazar subtítulos",
+      "outcome.shift-subtitle-timing": "Obtendrás un archivo de subtítulos con los nuevos tiempos.",
+      "action.convert-to-utf8": "Convertir a UTF-8",
+      "actionHint.convert-to-utf8": "Lee texto con caracteres extraños y guárdalo en UTF-8.",
+      "button.convert-to-utf8": "Convertir codificación",
+      "outcome.convert-to-utf8": "Obtendrás una copia en UTF-8 de tu archivo.",
+      "action.csv-utf8-for-excel": "Arreglar CSV para Excel",
+      "actionHint.csv-utf8-for-excel": "Guarda un CSV en UTF-8 que Excel lee bien.",
+      "button.csv-utf8-for-excel": "Arreglar texto CSV",
+      "outcome.csv-utf8-for-excel": "Obtendrás un archivo CSV en UTF-8.",
+      "action.compare-text-files": "Comparar archivos de texto",
+      "actionHint.compare-text-files": "Ve los cambios en un parche y un informe HTML.",
+      "button.compare-text-files": "Comparar archivos",
+      "outcome.compare-text-files": "Obtendrás los cambios en un parche y un informe HTML.",
+      "text/plain": "Texto plano",
       "application/json": "JSON",
+      "application/x-ndjson": "JSONL",
       "application/yaml": "YAML",
+      "text/yaml": "YAML",
+      "application/x-yaml": "YAML",
+      "text/javascript": "JavaScript",
+      "application/javascript": "JavaScript",
+      "text/typescript": "TypeScript",
+      "application/typescript": "TypeScript",
+      "text/x-python": "Python",
+      "text/x-ruby": "Ruby",
+      "text/x-shellscript": "Script de shell",
+      "text/x-c": "C",
+      "text/x-c++": "C++",
+      "text/x-csharp": "C#",
+      "text/x-java-source": "Java",
+      "text/x-go": "Go",
+      "text/x-rust": "Rust",
+      "text/x-php": "PHP",
+      "text/x-swift": "Swift",
+      "text/x-kotlin": "Kotlin",
+      "text/x-r": "R",
+      "application/sql": "SQL",
+      "text/css": "CSS",
+      "text/x-scss": "SCSS",
       "application/xml": "XML",
+      "text/xml": "XML",
+      "application/toml": "TOML",
+      "application/x-subrip": "SRT",
+      "text/vtt": "WebVTT",
+      "text/x-diff": "Parche unificado",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "text/markdown": "Markdown",
+      "text/html": "HTML",
+      "text/calendar": "iCalendar",
+      "application/x-ipynb+json": "Notebook de Jupyter",
+      "text/*": "Otros formatos de texto",
+      "dropHint.application/x-subrip": "Subtítulos SRT",
+      "dropHint.text/vtt": "Subtítulos WebVTT",
+      "dropHint.text/csv": "Archivos CSV",
+      "optionHelp.subFormat.vtt": "Guarda los subtítulos para un reproductor de video web.",
+      "optionHelp.subFormat.srt": "Guarda subtítulos SRT numerados.",
+      "optionHelp.subFormat.same": "Conserva el formato original de los subtítulos.",
+      "optionHelp.lineEndings.keep": "Conserva los saltos de línea originales.",
+      "optionHelp.lineEndings.lf": "Usa saltos de línea LF.",
+      "optionHelp.lineEndings.crlf": "Usa saltos de línea CRLF.",
+      "optionLabel.bom.true": "Añadir BOM",
+      "optionLabel.bom.false": "No añadir BOM",
+      "optionHelp.bom.true": "Marca este archivo como UTF-8 para Excel.",
+      "optionHelp.bom.false": "Guarda el texto en UTF-8 sin marca.",
+      "optionLabel.ignoreWhitespace.true": "Ignorar espacios en los extremos",
+      "optionLabel.ignoreWhitespace.false": "Comparar espacios",
+      "optionHelp.ignoreWhitespace.true": "Omite los espacios al principio y al final de cada línea.",
+      "optionHelp.ignoreWhitespace.false": "Muestra los cambios en los espacios.",
+      "optionLabel.ignoreCase.true": "Ignorar mayúsculas",
+      "optionLabel.ignoreCase.false": "Comparar mayúsculas",
+      "optionHelp.ignoreCase.true": "Trata igual las mayúsculas y las minúsculas.",
+      "optionHelp.ignoreCase.false": "Muestra los cambios entre mayúsculas y minúsculas.",
+      "optionLabel.ignoreLineEndings.true": "Ignorar finales de línea",
+      "optionLabel.ignoreLineEndings.false": "Comparar finales de línea",
+      "optionHelp.ignoreLineEndings.true": "Trata LF y CRLF como iguales.",
+      "optionHelp.ignoreLineEndings.false": "Muestra los cambios entre LF y CRLF.",
+      "shiftHelp": "Usa un número negativo para adelantar los subtítulos.",
+      "detectedEncoding": "Codificación de origen: {label} ({confidence})",
+      "encodingAlternatives": "Otras codificaciones posibles: {labels}",
+      "encodingReplacements": "Caracteres de reemplazo: {count}",
+      "encodingPreview": "Vista previa del texto",
+      "compareOriginal": "Original",
+      "compareRevised": "Revisado",
+      "compareSwap": "Intercambiar orden",
+      "compareNeedsFiles": "Elige el archivo original y el archivo revisado.",
+      "compareIdentical": "Los archivos coinciden con estos ajustes.",
+      "downloadPatch": "Descargar parche",
+      "downloadReport": "Descargar HTML",
+      "warning.low-confidence": "La codificación de origen no está clara. Revisa el texto antes de usarlo.",
+      "warning.removed-cues": "Subtítulos eliminados antes del inicio: {count}.",
+      "warning.dropped-tags": "Etiquetas de subtítulo eliminadas: {count}.",
+      "warning.dropped-style": "Bloques de estilo eliminados: {count}.",
+      "warning.dropped-region": "Bloques de región eliminados: {count}.",
+      "warning.dropped-note": "Bloques de nota eliminados: {count}.",
+      "warning.dropped-cue-settings": "Subtítulos con ajustes eliminados: {count}.",
       "bubbleIdle": "Suéltalo aquí.",
-      "menuLine": "Formatea y convierte datos",
+      "menuLine": "Convierte y compara texto",
       "menuBadge": "TXT",
       "openGroup": "Abrir herramientas de texto",
       "workspace": "Herramientas de texto",
@@ -75,19 +242,19 @@
       "retry": "Reintentar",
       "done": "Listo en {time}.",
       "files": "Archivos",
-      "fileBadgeOther": "File",
+      "fileBadgeOther": "FILE",
       "fileCountOne": "1 archivo",
       "fileCount": "{n} archivos",
       "removeFile": "Quitar {name}",
       "removeSymbol": "×",
       "addFiles": "Añadir archivos",
       "privacyLine": "Sin subidas. Sin cuenta.",
-      "dropLabel": "Suelta JSON, YAML o XML",
-      "dropHint": "Archivos JSON, YAML o XML",
+      "dropLabel": "Suelta tus archivos de texto",
+      "dropHint": "Texto, subtítulos o archivos de datos",
       "dropHint.application/json": "Archivos JSON",
       "dropHint.application/yaml": "Archivos YAML",
       "dropHint.application/xml": "Archivos XML",
-      "unsupportedNext": "Elige un archivo JSON, YAML o XML.",
+      "unsupportedNext": "Elige un archivo de texto o de subtítulos compatible.",
       "valid": "Válido.",
       "invalid": "Necesita una revisión.",
       "errorLocation": "Línea {line}, columna {col}.",
@@ -154,9 +321,12 @@
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "jsonBytes": "Entrada JSON: hasta 20 MB por archivo",
-      "xmlBytes": "Entrada XML: hasta 20 MB por archivo",
-      "yamlBytes": "Entrada YAML: hasta 2 MB"
+      "jsonBytes": "Cada entrada JSON: hasta 20 MB",
+      "xmlBytes": "Cada entrada XML: hasta 20 MB",
+      "yamlBytes": "Entrada YAML: hasta 2 MB",
+      "subtitleBytes": "Subtítulos: hasta 10 MB",
+      "encodingBytes": "Codificación de texto: hasta 50 MB",
+      "compareBytes": "Cada archivo para comparar: hasta 5 MB"
     },
     "errorMessages": {
       "invalid-json": "No se pudo leer la sintaxis del JSON. Corrige la línea y la columna indicadas y vuelve a intentarlo.",
@@ -167,16 +337,176 @@
       "xml-shape": "La estructura del JSON no puede representar XML. Elige el estilo que corresponda y usa texto y atributos válidos.",
       "yaml-limit": "El YAML tiene demasiadas expansiones de alias o un ciclo. Sustituye los alias por valores simples y vuelve a intentarlo.",
       "too-deep": "Los datos superan el límite de anidamiento de YAML. Reduce el anidamiento a 200 niveles como máximo y vuelve a intentarlo.",
-      "file-too-large": "El archivo supera el límite de tamaño. Elige YAML de hasta 2 MB, o JSON y XML de hasta 20 MB.",
-      "intake-invalid": "Esta acción necesita un archivo del tipo correspondiente. Elige un archivo compatible y vuelve a intentarlo.",
+      "file-too-large": "El archivo supera el límite de tamaño o de líneas de esta acción. Prueba con un archivo más pequeño.",
+      "intake-invalid": "La selección no corresponde a esta acción. Revisa los tipos y el número de archivos, y vuelve a intentarlo.",
       "invalid-options": "Estas opciones no son compatibles con esta acción. Vuelve a elegir las opciones e inténtalo de nuevo.",
       "invalid-encoding": "No se pudo leer la codificación del archivo. Guárdalo como UTF-8 o corrige la declaración de codificación del XML.",
+      "encoding-unsupported": "Esta codificación no se puede leer aquí. Guarda el original como UTF-8 en un editor de texto.",
+      "not-text": "El archivo contiene un carácter nulo. Elige un archivo de texto plano o revisa su codificación.",
+      "invalid-subtitles": "No se pudo leer un subtítulo. Corrige el formato de los subtítulos y las marcas de tiempo.",
+      "too-different": "La comparación tardó demasiado. Prueba a comparar secciones más pequeñas.",
       "cancelled": "Se canceló el proceso. Vuelve a elegir el archivo cuando quieras.",
       "internal-error": "No se pudo procesar el archivo. Vuelve a intentarlo con un archivo más pequeño.",
       "export-failed": "No se pudo guardar la descarga. Intenta descargar el resultado de nuevo."
     }
   },
   "presets": {
+    "srt-to-vtt": {
+      "title": "Convertir SRT a VTT",
+      "h1": "Convierte SRT a VTT.",
+      "tagline": "Haz que tus subtítulos SRT funcionen en la web.",
+      "description": "Convierte subtítulos SRT a WebVTT para reproductores de video del navegador, con la opción de desplazar los tiempos.",
+      "answer": "Convierte subtítulos SRT a WebVTT, con la cabecera WEBVTT y los milisegundos separados por punto, para reproductores de video del navegador. El conversor acepta SRT con CRLF, con BOM de UTF-8 o sin números de subtítulo. Se conservan las etiquetas de negrita, cursiva y subrayado. Las demás etiquetas se quitan y se avisa de ellas, pero las palabras del subtítulo se quedan.",
+      "steps": [
+        "Elige un archivo SRT.",
+        "Convierte a WebVTT.",
+        "Descarga el archivo VTT."
+      ],
+      "faq": [
+        {
+          "q": "¿Se conserva la cursiva?",
+          "a": "Sí. Se conservan las etiquetas básicas de cursiva, negrita y subrayado."
+        },
+        {
+          "q": "¿Qué pasa con las etiquetas de fuente?",
+          "a": "Las etiquetas de fuente se quitan y se cuentan en un aviso. Las palabras que contienen se quedan en el subtítulo."
+        },
+        {
+          "q": "¿Los subtítulos SRT necesitan números?",
+          "a": "Los números de subtítulo son opcionales. Cada subtítulo necesita su línea de tiempos."
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "Convertir VTT a SRT",
+      "h1": "Convierte VTT a SRT.",
+      "tagline": "Usa tus subtítulos WebVTT como SRT.",
+      "description": "Convierte WebVTT a subtítulos SRT numerados, con los milisegundos separados por coma y el texto de cada subtítulo legible.",
+      "answer": "Convierte subtítulos WebVTT a SRT, incluidos los subtítulos con tiempos escritos sin horas. El conversor numera los subtítulos desde uno y separa los milisegundos con coma para que los reproductores lean el resultado como SRT. Avisa de los bloques de estilo, región y nota quitados, y de los ajustes de subtítulo quitados. El diálogo se queda cuando se quitan las etiquetas de hablante.",
+      "steps": [
+        "Elige un archivo VTT.",
+        "Convierte a SRT.",
+        "Descarga el archivo SRT."
+      ],
+      "faq": [
+        {
+          "q": "¿Se conservan los estilos y las posiciones?",
+          "a": "Se quitan los bloques de estilo y de región, y los ajustes de subtítulo. El panel cuenta lo que se ha quitado."
+        },
+        {
+          "q": "¿Qué pasa con las etiquetas de hablante?",
+          "a": "Se quita la etiqueta de voz y se conserva el texto hablado."
+        },
+        {
+          "q": "¿Los tiempos de WebVTT pueden omitir las horas?",
+          "a": "Sí. La descarga SRT añade el campo de horas y usa una coma antes de los milisegundos."
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "Sincronizar subtítulos",
+      "h1": "Sincroniza los tiempos de tus subtítulos.",
+      "tagline": "Adelanta o atrasa los subtítulos SRT o VTT.",
+      "description": "Sincroniza subtítulos SRT o WebVTT desplazando sus tiempos en milisegundos. Empieza en cualquier subtítulo y conserva el formato original.",
+      "answer": "Desplaza los tiempos de los subtítulos SRT o WebVTT un número positivo o negativo de milisegundos. El subtítulo inicial y todos los siguientes se mueven juntos. Los subtítulos que terminan en cero o antes se quitan, y cualquier inicio negativo que quede pasa a cero. Por defecto, la descarga conserva el formato de tus subtítulos.",
+      "steps": [
+        "Elige un archivo SRT o VTT.",
+        "Escribe el desplazamiento y el subtítulo inicial.",
+        "Desplaza y descarga los subtítulos."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo adelanto los subtítulos?",
+          "a": "Escribe un desplazamiento negativo en milisegundos. Para atrasarlos, escribe un desplazamiento positivo."
+        },
+        {
+          "q": "¿Puedo dejar sin cambios los primeros subtítulos?",
+          "a": "Elige el primer subtítulo que quieres mover por su posición en el archivo, contando desde uno."
+        },
+        {
+          "q": "¿Qué pasa si un subtítulo queda antes de cero?",
+          "a": "Un subtítulo que termina en cero o antes se quita. Uno que aún termina después de cero empieza en cero."
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "Convertir texto a UTF-8",
+      "h1": "Convierte texto a UTF-8.",
+      "tagline": "Arregla los caracteres extraños en archivos de texto plano.",
+      "description": "Arregla los caracteres extraños: convierte GBK, Shift_JIS u otra codificación de texto a UTF-8. Revisa la vista previa antes de descargar.",
+      "answer": "Convierte texto en GBK, Shift_JIS o Windows-1251 a UTF-8. La detección automática de la codificación es estadística y puede fallar con archivos cortos. Revisa la vista previa y, si hace falta, elige otra codificación de origen. La descarga conserva el nombre y la extensión del archivo, con la opción de conservar o cambiar los finales de línea.",
+      "steps": [
+        "Elige un archivo de texto.",
+        "Convierte y revisa la vista previa.",
+        "Descarga o prueba otra codificación de origen."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo arreglo texto chino con caracteres extraños?",
+          "a": "Prueba la detección automática y revisa la vista previa. Si los caracteres siguen viéndose mal, elige GBK, GB18030 o Big5 según el original."
+        },
+        {
+          "q": "¿Puede fallar la detección automática?",
+          "a": "Sí. El detector busca patrones de bytes, así que los archivos cortos pueden ser difíciles de identificar."
+        },
+        {
+          "q": "¿Y si veo caracteres de reemplazo?",
+          "a": "Elige otra codificación de origen y vuelve a revisar la vista previa."
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "CSV UTF-8 para Excel sin caracteres extraños",
+      "h1": "Arregla los caracteres extraños del CSV en Excel.",
+      "tagline": "Mantén legibles en Excel los acentos y el chino.",
+      "description": "Convierte un CSV a UTF-8 con BOM para que Excel lea bien las letras acentuadas y los caracteres chinos.",
+      "answer": "Convierte un CSV a UTF-8 con una marca de orden de bytes (BOM) que ayuda a Excel a reconocer la codificación. Los datos siguen en CSV, con el mismo nombre. Antes de descargar, revisa en la vista previa que los acentos y los caracteres chinos se vean bien, y elige otra codificación de origen si la vista previa se ve mal.",
+      "steps": [
+        "Elige tu archivo CSV.",
+        "Convierte y revisa la vista previa.",
+        "Descarga el CSV y ábrelo en Excel."
+      ],
+      "faq": [
+        {
+          "q": "¿Por qué añadir un BOM de UTF-8?",
+          "a": "Esa marca al principio del archivo le indica a Excel que está en UTF-8 cuando abre el CSV."
+        },
+        {
+          "q": "¿Mi CSV se convertirá en un libro de Excel?",
+          "a": "El resultado sigue siendo CSV y conserva su nombre y su extensión originales."
+        },
+        {
+          "q": "¿Y si la vista previa muestra caracteres extraños?",
+          "a": "Elige la codificación del CSV original y vuelve a revisar la vista previa."
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "Comparar dos archivos de texto",
+      "h1": "Compara dos archivos de texto.",
+      "tagline": "Mira qué cambió entre versiones.",
+      "description": "Compara dos archivos de texto y descarga un informe HTML y un parche unificado. Elige si ignorar mayúsculas, espacios o finales de línea.",
+      "answer": "Compara dos archivos: primero el original y después el revisado. Descarga un informe HTML independiente y un parche unificado que puede convertir el texto original en el revisado. Si los archivos coinciden con tus ajustes, no hace falta descargar nada. El informe se abre sin conexión a la red.",
+      "steps": [
+        "Elige el archivo original y el revisado.",
+        "Comprueba su orden y compáralos.",
+        "Descarga el parche y el informe HTML."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué archivo va primero?",
+          "a": "Elige primero el original y después la copia revisada. El parche se aplica en ese sentido."
+        },
+        {
+          "q": "¿Puedo ignorar los cambios de formato?",
+          "a": "Puedes ignorar las mayúsculas, los espacios al principio y al final de cada línea o las diferencias entre LF y CRLF. Si quedan cambios, el parche descargable incluye igualmente todos los cambios."
+        },
+        {
+          "q": "¿Qué tamaño pueden tener los archivos?",
+          "a": "Cada archivo puede tener hasta 5 MB y 200.000 líneas. Si la comparación tarda demasiado, se devuelve un error."
+        }
+      ]
+    },
     "json-formatter": {
       "title": "Formatear JSON",
       "h1": "Formatear JSON.",

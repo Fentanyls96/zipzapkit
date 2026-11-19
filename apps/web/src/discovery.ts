@@ -1,4 +1,4 @@
-import { formatFileSize, resolveContent } from '@repo/core';
+import { acceptsType, formatFileSize, resolveContent } from '@repo/core';
 import type { ArtifactRef, Locale, ToolContent, ToolManifest } from '@repo/core/contract';
 import type { ToolRoute } from './catalog';
 import { englishCopy, type ShellCopy } from './locale-copy';
@@ -24,7 +24,7 @@ export function processingRows(manifest: ToolManifest, locale: Locale = 'en', d 
 
 /** Match actual output artifacts, not extensions or advertised operation names. */
 export function acceptingTools(sourceId: string, outputs: readonly ArtifactRef[], manifests: readonly ToolManifest[]) {
-  return manifests.filter(manifest => manifest.id !== sourceId && outputs.some(output => (manifest.accepts.types.includes(output.type) || manifest.accepts.types.includes('*')) && output.bytes <= manifest.accepts.maxBytes) && manifest.accepts.maxFiles > 0);
+  return manifests.filter(manifest => manifest.id !== sourceId && outputs.some(output => acceptsType(manifest.accepts.types, output.type) && output.bytes <= manifest.accepts.maxBytes) && manifest.accepts.maxFiles > 0);
 }
 export function relatedTools(manifest: ToolManifest, manifests: readonly ToolManifest[]) {
   return manifest.related.flatMap(id => manifests.find(tool => tool.id === id) ?? []);

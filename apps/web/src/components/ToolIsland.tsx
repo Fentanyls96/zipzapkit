@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 
 import type { ActionSpec, ArtifactRef, IntakeSource, JsonValue, Locale, PresetSpec, ToolManifest, WorkspaceHost } from '@repo/core/contract';
 import { createEngineClient, exposeFileStore, ownedFiles } from '@repo/core/runtime';
 import { createUsage, usageAction } from '../usage';
-import { getBrowserFileStore, detectCapabilities, type OpfsFileStore } from '@repo/core/browser';
-import { resolveContent, resolveParams, matchingActions, isIndependentAction } from '@repo/core';
+import { detectCapabilities } from '@repo/core/browser';
+import { importWorkspaceFile, workspaceFiles, type WorkspaceFiles } from '../workspace-files';
+import { acceptsType, resolveContent, resolveParams, matchingActions, isIndependentAction } from '@repo/core';
 import { registry } from '../registry';
 import { CopyContext, useCopy, type ShellCopy } from '../locale-copy';
 import { localizeTools } from '../client-catalog';
@@ -23,7 +24,7 @@ import { homeTool, type HomeTool } from '../home-tools';
 import BatchWorkspace from './BatchWorkspace';
 import { preselectedAction } from '../preselection';
 
-type Runtime = { retire(refs:readonly ArtifactRef[]):void; worker: Worker; client: ReturnType<typeof createEngineClient>; files: OpfsFileStore; Workspace: ComponentType<{ onAddFiles?:()=>void; host: WorkspaceHost; duration?: string; scene?: ReactNode; onStateChange?: (state: KitState) => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void }>; samples: Map<string, Uint8Array>; owned: Set<string>; unlocked: Set<string>; license: WebLicense };
+type Runtime = { retire(refs:readonly ArtifactRef[]):void; worker: Worker; client: ReturnType<typeof createEngineClient>; files: WorkspaceFiles; Workspace: ComponentType<{ onAddFiles?:()=>void; host: WorkspaceHost; duration?: string; scene?: ReactNode; onStateChange?: (state: KitState) => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void }>; samples: Map<string, Uint8Array>; owned: Set<string>; unlocked: Set<string>; license: WebLicense };
 function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, initialInputs = [], initialSource = 'drop', initialSelection }: { manifest: ToolManifest; locale?: Locale; presetParams?: Record<string, JsonValue>; preset?: PresetSpec | null; initialInputs?: ArtifactRef[]; initialSource?: IntakeSource; initialSelection?:LocalFile[]|undefined }) {
   const {messages:m,discovery:d,tools:routingCopy} = useCopy();
   const content = resolveContent(manifest, locale, preset);
@@ -77,7 +78,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   useEffect(() => {
     let disposed = false;
     const entry = registry.find(entry => entry.manifest.id === manifest.id)!;
-    const files = getBrowserFileStore();
+    const files = workspaceFiles(manifest.id);
     const owned = new Set<string>(initialInputs.map(ref => ref.id));
     let worker: Worker;
     try { worker = entry.createWorker(); }
@@ -139,23 +140,45 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   async function choose(choice:ActionChoice, files:LocalFile[], source:IntakeSource) {
     if(!runtime || lock.current)return;
     lock.current=true;setBusy(true);setError('');const token=++generation.current,refs:ArtifactRef[]=[],created=new Set<string>();
+    const destination = workspaceFiles(choice.toolId);
     try {
-      for(const item of files) {
-        const {file,type}=item;
-        const ref=item.ref ?? (runtime.files.importFile?await runtime.files.importFile(file,type,()=>token!==generation.current,type.startsWith('image/')):await runtime.files.write(new Uint8Array(await file.arrayBuffer()),{type,name:file.webkitRelativePath||file.name}));
-        if(!item.ref)created.add(ref.id);item.ref=ref;refs.push(ref);runtime.owned.add(ref.id);
-        if(token!==generation.current)throw {code:'cancelled'};
+      const target = choice.toolId === manifest.id ? undefined
+        : (await localizeTools([routingManifests.find(tool => tool.id === choice.toolId)!], locale))[0]!;
+      const selected: LocalFile[] = [];
+      for (const item of files) {
+        const ref = item.ref && destination === runtime.files ? item.ref
+          : item.ref ? await destination.write(await runtime.files.read(item.ref), { name: item.ref.name, type: item.type })
+          : await importWorkspaceFile(destination, item.file, item.type, () => token !== generation.current);
+        if (ref !== item.ref) created.add(ref.id);
+        if (destination === runtime.files) runtime.owned.add(ref.id);
+        if (token !== generation.current) throw { code: 'cancelled' };
+        refs.push(ref);
+        selected.push({ ...item, ref });
       }
-      const keep=new Set(refs.map(ref=>ref.id));for(const previous of selectionFiles.current)if(previous.ref&&!keep.has(previous.ref.id)){void runtime.files.remove(previous.ref.id);runtime.owned.delete(previous.ref.id);}
-      selectionFiles.current=files;
-      if(choice.toolId!==manifest.id) {
-        const target=(await localizeTools([routingManifests.find(tool=>tool.id===choice.toolId)!],locale))[0]!;
-        if(token!==generation.current)throw {code:'cancelled'};
-        setPending(undefined);history.pushState({localTool:target.id},'',localePath(locale, `/${target.id}/`));syncLanguageLinks();
-        runtime.retire(refs);setRuntime(undefined);
-        setForward({manifest:target,refs,source,params:choice.action.params,files});
-      } else openRefs(runtime,refs,source,{...actionParams(choice),...(currentInputs.current.length&&currentOperation.current===choice.action.operation?currentOptions.current:{})},choice.action);
-    }catch{for(const id of created){runtime.owned.delete(id);await runtime.files.remove(id);}for(const item of files)if(item.ref&&created.has(item.ref.id))delete item.ref;if(token===generation.current)setError(m.homeReadError);}
+      const keep = new Set(refs.map(ref => ref.id));
+      for (const previous of selectionFiles.current) if (previous.ref && !keep.has(previous.ref.id)) {
+        void runtime.files.remove(previous.ref.id);
+        runtime.owned.delete(previous.ref.id);
+      }
+      selectionFiles.current = selected;
+      if (target) {
+        setPending(undefined);
+        history.pushState({ localTool: target.id }, '', localePath(locale, '/' + target.id + '/'));
+        syncLanguageLinks();
+        runtime.retire(refs);
+        setRuntime(undefined);
+        setForward({ manifest: target, refs, source, params: choice.action.params, files: selected });
+      } else {
+        for (const ref of refs) runtime.owned.add(ref.id);
+        openRefs(runtime, refs, source, { ...actionParams(choice), ...(currentInputs.current.length && currentOperation.current === choice.action.operation ? currentOptions.current : {}) }, choice.action);
+      }
+    } catch {
+      for (const id of created) {
+        runtime.owned.delete(id);
+        await destination.remove(id);
+      }
+      if (token === generation.current) setError(m.homeReadError);
+    }
     finally{lock.current=false;setBusy(false);}
   }
   async function intake(files: File[], source: IntakeSource, replacing=false) {
@@ -164,7 +187,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     if (!runtime || lock.current || forward) return;
     if(host && !replacing) {
       const operation=currentOperation.current;
-      const multiple=['pdf-kit','image-convert'].includes(manifest.id)&&manifest.actions.some(action=>action.operation===operation&&action.maxFiles>1) || ['merge','zip','convert','combine','csv-xlsx','from-images','sort','filter','hash','remove-details'].includes(operation) || manifest.actions.some(action=>action.operation===operation && isIndependentAction(manifest.id,action.id));
+      const multiple=['pdf-kit','image-convert'].includes(manifest.id)&&manifest.actions.some(action=>action.operation===operation&&action.maxFiles>1) || ['merge','zip','convert','combine','compare','csv-xlsx','from-images','sort','filter','hash','remove-details'].includes(operation) || manifest.actions.some(action=>action.operation===operation && isIndependentAction(manifest.id,action.id));
       if(!multiple){setReplacement({files,source});return;}
     }
     lock.current=true;setBusy(true);setError('');setNotice('');
@@ -180,9 +203,10 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
       const matches=selectionMatch(next,routingManifests);
       const selected=preselectedAction(manifest,preset,presetParams,new URLSearchParams(location.search));
       const preferredSpec=host?manifest.actions.find(action=>action.id===currentAction.current):selected;
-      const preferredFiles=preferredSpec?detected.filter(file=>preferredSpec.accepts.includes(file.type)||preferredSpec.accepts.includes('*')):[];
+      const preferredFiles=preferredSpec?detected.filter(file=>acceptsType(preferredSpec.accepts, file.type)):[];
       const own=preferredSpec&&preferredFiles.length?matchingActions(preferredFiles,[manifest]):manifest.accepts.types.includes('*')?matchingActions(detected,[manifest]):matches.all.offered.filter(choice=>choice.toolId===manifest.id);
-      const preferred=own.find(choice=>choice.action.id===preferredSpec?.id);
+      const preferred=own.find(choice=>choice.action.id===preferredSpec?.id)
+        ?? (preferredSpec?.operation === 'compare' && preferredFiles.length === 1 ? { toolId: manifest.id, action: preferredSpec } : undefined);
       const choice=preferred ?? (!pending && matches.groups.length<=1 && !matches.skipped.length && own.length===1?own[0]:undefined);
       if(host){runtime.client.cancelAll();const inputs=new Set(host.inputs.map(ref=>ref.id));for(const id of runtime.owned)if(!inputs.has(id)){void runtime.files.remove(id);runtime.owned.delete(id);}setHost(undefined);setOutputs([]);}
       const chosenFiles=choice&&choice.action.id===preferredSpec?.id?preferredFiles:manifest.accepts.types.includes('*')?detected:matches.all.files;
@@ -282,7 +306,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   useEffect(() => {
     if (!runtime || consumed.current || !initialInputs.length) return;
     consumed.current = true;
-    const valid = initialInputs.length <= manifest.accepts.maxFiles && initialInputs.every(ref => (manifest.accepts.types.includes(ref.type) || manifest.accepts.types.includes('*')) && ref.bytes <= manifest.accepts.maxBytes);
+    const valid = initialInputs.length <= manifest.accepts.maxFiles && initialInputs.every(ref => acceptsType(manifest.accepts.types, ref.type) && ref.bytes <= manifest.accepts.maxBytes);
     if (!valid) { setError(m.intakeError); return; }
     if(!selectionFiles.current.length)selectionFiles.current=initialSelection??initialInputs.map(ref=>({ref,type:ref.type,bytes:ref.bytes,file:{name:ref.name,size:ref.bytes,lastModified:-1} as File}));
     openRefs(runtime, initialInputs, initialSource);
@@ -294,7 +318,7 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
   const nextCards = [
     ...(outputs.length ? [...manifest.actions].sort((a, b) => a.rank - b.rank).flatMap(action => {
       const page = manifest.presets.find(item => item.id === action.presetId);
-      if (!page || action.id === workspaceAction?.id || page.id === preset?.id || action.minFiles > outputs.length || !outputs.every(output => action.accepts.includes(output.type))) return [];
+      if (!page || action.id === workspaceAction?.id || page.id === preset?.id || action.minFiles > outputs.length || !outputs.every(output => acceptsType(action.accepts, output.type))) return [];
       return [{ key: `${manifest.id}:${action.id}`, href: localePath(locale, `/${page.slug}/`), name: content.ui[`action.${action.id}`] ?? resolveContent(manifest, locale, page).title, line: content.ui[`actionHint.${action.id}`] }];
     }).slice(0, 3) : []),
     ...next.map(tool => { const other = tools.find(item=>item.id===tool.id); return { key: tool.id, href: localePath(locale, `/${tool.id}/`), name: other?.title, line: other?.menuLine }; }),

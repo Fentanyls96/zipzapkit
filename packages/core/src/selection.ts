@@ -1,5 +1,5 @@
 import type { ActionSpec, ToolManifest } from './contract.js';
-import { textFileTypes } from './text-formats.js';
+import { subtitleAndDiffTypes, textFileTypes } from './text-formats.js';
 
 export type SelectionKind = 'pdf' | 'images' | 'tables' | 'text' | 'archives' | 'other';
 export interface SelectionFile { type: string; bytes?: number }
@@ -7,13 +7,16 @@ export type RoutingManifest = Pick<ToolManifest, 'id' | 'actions' | 'accepts'>;
 export interface OfferedAction { toolId: string; action: ActionSpec }
 export type UnavailableReason = { code: 'type' } | { code: 'minFiles' | 'maxFiles' | 'maxBytes'; limit: number; actual: number; excess: number };
 export interface ActionAvailability extends OfferedAction { reasons: UnavailableReason[] }
+export function acceptsType(types: readonly string[], type: string): boolean {
+  return types.includes(type) || types.includes('*') || type.startsWith('text/') && types.includes('text/*');
+}
 export function selectionKind(type: string): SelectionKind {
   if (type === 'application/pdf') return 'pdf';
   if (['image/jpeg','image/png','image/webp','image/avif','image/gif','image/svg+xml'].includes(type)) return 'images';
   if (['text/csv','text/tab-separated-values','application/json','application/x-ndjson','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'].includes(type)) return 'tables';
   if (type.startsWith('text/') || ['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/epub+zip','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.oasis.opendocument.text','application/x-ipynb+json','application/rtf'].includes(type)) return 'text';
   if (type === 'application/zip') return 'archives';
-  if (textFileTypes.includes(type)) return 'text';
+  if (textFileTypes.includes(type) || subtitleAndDiffTypes.includes(type)) return 'text';
   return 'other';
 }
 /** Detected types, never extensions. First appearance determines chip order. */
@@ -37,7 +40,7 @@ export function independentFormat(toolId:string,actionId:string) { return Object
 export function actionAvailability(files: readonly SelectionFile[], manifests: readonly (Pick<ToolManifest,'id'|'actions'> & Partial<Pick<ToolManifest,'accepts'>>)[]): ActionAvailability[] {
   return manifests.flatMap(manifest => manifest.actions.map(action => {
     const reasons: UnavailableReason[] = [];
-    if (files.some(file => !action.accepts.includes(file.type) && !action.accepts.includes('*'))) reasons.push({code:'type'});
+    if (files.some(file => !acceptsType(action.accepts, file.type))) reasons.push({code:'type'});
     const maxFiles = Math.min(action.maxFiles, manifest.accepts?.maxFiles ?? action.maxFiles);
     if (files.length < action.minFiles) reasons.push({code:'minFiles',limit:action.minFiles,actual:files.length,excess:action.minFiles-files.length});
     if (files.length > maxFiles) reasons.push({code:'maxFiles',limit:maxFiles,actual:files.length,excess:files.length-maxFiles});
@@ -49,7 +52,7 @@ export function actionAvailability(files: readonly SelectionFile[], manifests: r
 /** Wildcard packaging can keep any bytes, but does not mean a format can be opened. */
 export function matchSelection<T extends SelectionFile>(files: readonly T[], manifests: readonly RoutingManifest[]) {
   const usable: T[] = [], skipped: T[] = [];
-  for (const file of files) (manifests.some(tool => tool.actions.some(action => action.accepts.includes(file.type)||tool.id==='file-hash'&&action.accepts.includes('*'))) ? usable : skipped).push(file);
+  for (const file of files) (manifests.some(tool => tool.actions.some(action => (!action.accepts.includes('*') || tool.id === 'file-hash') && acceptsType(action.accepts, file.type))) ? usable : skipped).push(file);
   function match<K extends SelectionKind | 'all'>(id: K, selection: T[]) {
     const availability = actionAvailability(selection, manifests);
     return {id,files:selection,offered:availability.filter(item=>!item.reasons.length),unavailable:availability.filter(item=>item.reasons.length)};

@@ -1,10 +1,10 @@
 {
   "content": {
-    "title": "JSON・YAML・XMLツール",
-    "h1": "データを読みやすく。",
+    "title": "テキストツール",
+    "h1": "テキストファイルを編集。",
     "tagline": "データは手元に。",
-    "description": "JSON・YAML・XMLの整形、検証、変換。ファイルはこの端末の外に出ません。",
-    "answer": "JSON・YAML・XMLツールは、この端末でJSON、YAML、XMLを整形、検証、変換します。JSONの整形では、数値リテラルと文字列のエスケープを元の書き方のまま残します。YAMLの変換では、バージョンを選べて、大きな整数にも対応しています。XMLの変換では、簡易形式のオブジェクトかJsonMLを選べます。ファイルはひとつでも複数でも選べます。失敗したファイルは飛ばし、成功したファイルには個別の結果とZIPを用意します。",
+    "description": "字幕の変換、文字化けの修正、ファイルの比較、構造化データの整形ができます。",
+    "answer": "テキストツールでは、字幕の変換、字幕のタイミング調整、テキストのUTF-8への変換、二つのファイルの比較ができます。JSON、YAML、XMLの整形、検証、変換にも対応しています。JSONの整形では、数値リテラルと文字列のエスケープを元の書き方のまま残します。複数のデータファイルを整形した場合は、個別の結果かZIPでダウンロードできます。",
     "featureList": [
       "ファイルは端末の外に出ません",
       "厳密なJSON検証",
@@ -12,7 +12,7 @@
       "XMLとJSONの変換"
     ],
     "steps": [
-      "JSON、YAML、XMLのファイルを選びます。",
+      "テキストファイルを選びます。",
       "操作と設定を選びます。",
       "結果を確認するか、ファイルをダウンロードします。"
     ],
@@ -33,6 +33,69 @@
     "paramLabels": {
       "2": "スペース二つ",
       "4": "スペース四つ",
+      "utf-8": "utf-8",
+      "gbk": "gbk",
+      "gb18030": "gb18030",
+      "big5": "big5",
+      "shift_jis": "shift_jis",
+      "euc-jp": "euc-jp",
+      "iso-2022-jp": "iso-2022-jp",
+      "euc-kr": "euc-kr",
+      "windows-1250": "windows-1250",
+      "windows-1251": "windows-1251",
+      "windows-1252": "windows-1252",
+      "windows-1253": "windows-1253",
+      "windows-1254": "windows-1254",
+      "windows-1255": "windows-1255",
+      "windows-1256": "windows-1256",
+      "windows-1257": "windows-1257",
+      "windows-1258": "windows-1258",
+      "windows-874": "windows-874",
+      "ibm866": "ibm866",
+      "iso-8859-2": "iso-8859-2",
+      "iso-8859-3": "iso-8859-3",
+      "iso-8859-4": "iso-8859-4",
+      "iso-8859-5": "iso-8859-5",
+      "iso-8859-6": "iso-8859-6",
+      "iso-8859-7": "iso-8859-7",
+      "iso-8859-8": "iso-8859-8",
+      "iso-8859-8-i": "iso-8859-8-i",
+      "iso-8859-10": "iso-8859-10",
+      "iso-8859-13": "iso-8859-13",
+      "iso-8859-14": "iso-8859-14",
+      "iso-8859-15": "iso-8859-15",
+      "iso-8859-16": "iso-8859-16",
+      "koi8-r": "koi8-r",
+      "koi8-u": "koi8-u",
+      "macintosh": "macintosh",
+      "x-mac-cyrillic": "x-mac-cyrillic",
+      "utf-16le": "utf-16le",
+      "utf-16be": "utf-16be",
+      "x-user-defined": "x-user-defined",
+      "utf-32": "utf-32",
+      "utf-32le": "utf-32le",
+      "utf-32be": "utf-32be",
+      "iso-2022-kr": "iso-2022-kr",
+      "iso-2022-cn": "iso-2022-cn",
+      "subtitles": "字幕",
+      "encoding": "文字コード",
+      "compare": "ファイルを比較",
+      "subFormat": "字幕の形式",
+      "vtt": "WebVTT",
+      "srt": "SRT",
+      "same": "元の形式のまま",
+      "shiftMs": "ずらす時間（ミリ秒）",
+      "fromCue": "開始する字幕の番号",
+      "sourceEncoding": "元の文字コード",
+      "bom": "UTF-8のBOM",
+      "lineEndings": "改行コード",
+      "keep": "元の改行コードのまま",
+      "lf": "LF",
+      "crlf": "CRLF",
+      "ignoreWhitespace": "空白を無視",
+      "ignoreCase": "大文字・小文字を無視",
+      "ignoreLineEndings": "改行コードの違いを無視",
+      "context": "前後に表示する行数",
       "mode": "操作",
       "json": "JSON",
       "yaml-json": "YAMLをJSONに変換",
@@ -59,14 +122,118 @@
       "keepComments": "コメント"
     },
     "ui": {
+      "action.srt-to-vtt": "SRTをVTTに変換",
+      "actionHint.srt-to-vtt": "WebVTTの字幕ファイルを作成します。",
+      "button.srt-to-vtt": "字幕を変換",
+      "outcome.srt-to-vtt": "VTTファイルを作成します。",
+      "action.vtt-to-srt": "VTTをSRTに変換",
+      "actionHint.vtt-to-srt": "字幕番号付きのSRTファイルを作成します。",
+      "button.vtt-to-srt": "字幕を変換",
+      "outcome.vtt-to-srt": "SRTファイルを作成します。",
+      "action.shift-subtitle-timing": "字幕のタイミングをずらす",
+      "actionHint.shift-subtitle-timing": "字幕を早めたり遅らせたりします。",
+      "button.shift-subtitle-timing": "字幕をずらす",
+      "outcome.shift-subtitle-timing": "タイミングを変えた字幕ファイルを作成します。",
+      "action.convert-to-utf8": "UTF-8に変換",
+      "actionHint.convert-to-utf8": "文字化けしたテキストを読み取り、UTF-8で保存します。",
+      "button.convert-to-utf8": "文字コードを変換",
+      "outcome.convert-to-utf8": "UTF-8に変換したファイルを作成します。",
+      "action.csv-utf8-for-excel": "ExcelのCSV文字化けを修正",
+      "actionHint.csv-utf8-for-excel": "Excelで読めるUTF-8のCSVを保存します。",
+      "button.csv-utf8-for-excel": "CSVを修正",
+      "outcome.csv-utf8-for-excel": "UTF-8のCSVファイルを作成します。",
+      "action.compare-text-files": "テキストファイルを比較",
+      "actionHint.compare-text-files": "変更点をパッチとHTMLレポートで確認します。",
+      "button.compare-text-files": "ファイルを比較",
+      "outcome.compare-text-files": "変更点はパッチとHTMLレポートで受け取れます。",
+      "text/plain": "テキスト",
       "application/json": "JSON",
+      "application/x-ndjson": "JSONL",
       "application/yaml": "YAML",
+      "text/yaml": "YAML",
+      "application/x-yaml": "YAML",
+      "text/javascript": "JavaScript",
+      "application/javascript": "JavaScript",
+      "text/typescript": "TypeScript",
+      "application/typescript": "TypeScript",
+      "text/x-python": "Python",
+      "text/x-ruby": "Ruby",
+      "text/x-shellscript": "シェルスクリプト",
+      "text/x-c": "C",
+      "text/x-c++": "C++",
+      "text/x-csharp": "C#",
+      "text/x-java-source": "Java",
+      "text/x-go": "Go",
+      "text/x-rust": "Rust",
+      "text/x-php": "PHP",
+      "text/x-swift": "Swift",
+      "text/x-kotlin": "Kotlin",
+      "text/x-r": "R",
+      "application/sql": "SQL",
+      "text/css": "CSS",
+      "text/x-scss": "SCSS",
       "application/xml": "XML",
+      "text/xml": "XML",
+      "application/toml": "TOML",
+      "application/x-subrip": "SRT",
+      "text/vtt": "WebVTT",
+      "text/x-diff": "unified形式のパッチ",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "text/markdown": "Markdown",
+      "text/html": "HTML",
+      "text/calendar": "iCalendar",
+      "application/x-ipynb+json": "Jupyterノートブック",
+      "text/*": "その他のテキスト形式",
+      "dropHint.application/x-subrip": "SRT字幕",
+      "dropHint.text/vtt": "WebVTT字幕",
+      "dropHint.text/csv": "CSVファイル",
+      "optionHelp.subFormat.vtt": "Webの動画プレーヤー向けに字幕を保存します。",
+      "optionHelp.subFormat.srt": "番号付きのSRT字幕を保存します。",
+      "optionHelp.subFormat.same": "元の字幕形式のまま保存します。",
+      "optionHelp.lineEndings.keep": "元の改行をそのまま残します。",
+      "optionHelp.lineEndings.lf": "改行にLFを使います。",
+      "optionHelp.lineEndings.crlf": "改行にCRLFを使います。",
+      "optionLabel.bom.true": "BOMを付ける",
+      "optionLabel.bom.false": "BOMを付けない",
+      "optionHelp.bom.true": "ExcelがUTF-8と認識できるように、目印を付けます。",
+      "optionHelp.bom.false": "目印を付けずにUTF-8で保存します。",
+      "optionLabel.ignoreWhitespace.true": "行頭と行末の空白を無視",
+      "optionLabel.ignoreWhitespace.false": "空白も比較",
+      "optionHelp.ignoreWhitespace.true": "行頭と行末の空白は比較しません。",
+      "optionHelp.ignoreWhitespace.false": "空白の変更も表示します。",
+      "optionLabel.ignoreCase.true": "大文字・小文字を無視",
+      "optionLabel.ignoreCase.false": "大文字・小文字を区別",
+      "optionHelp.ignoreCase.true": "大文字と小文字を同じ文字として扱います。",
+      "optionHelp.ignoreCase.false": "大文字と小文字の違いも表示します。",
+      "optionLabel.ignoreLineEndings.true": "改行コードの違いを無視",
+      "optionLabel.ignoreLineEndings.false": "改行コードも比較",
+      "optionHelp.ignoreLineEndings.true": "LFとCRLFを同じものとして扱います。",
+      "optionHelp.ignoreLineEndings.false": "LFとCRLFの違いも表示します。",
+      "shiftHelp": "字幕を早めるには、負の数を入力します。",
+      "detectedEncoding": "元の文字コード：{label}（{confidence}）",
+      "encodingAlternatives": "ほかに考えられる文字コード：{labels}",
+      "encodingReplacements": "置換文字：{count}個",
+      "encodingPreview": "テキストのプレビュー",
+      "compareOriginal": "元のファイル",
+      "compareRevised": "変更後のファイル",
+      "compareSwap": "順番を入れ替え",
+      "compareNeedsFiles": "元のファイルと変更後のファイルを選んでください。",
+      "compareIdentical": "この設定では、二つのファイルは一致しています。",
+      "downloadPatch": "パッチをダウンロード",
+      "downloadReport": "HTMLをダウンロード",
+      "warning.low-confidence": "元の文字コードを確定できませんでした。使う前にテキストを確認してください。",
+      "warning.removed-cues": "開始時点より前になったため削除した字幕：{count}件。",
+      "warning.dropped-tags": "削除した字幕タグ：{count}件。",
+      "warning.dropped-style": "削除したSTYLEブロック：{count}件。",
+      "warning.dropped-region": "削除したREGIONブロック：{count}件。",
+      "warning.dropped-note": "削除したNOTEブロック：{count}件。",
+      "warning.dropped-cue-settings": "配置設定を削除した字幕：{count}件。",
       "bubbleIdle": "ここにどうぞ。",
-      "menuLine": "データの整形と変換",
+      "menuLine": "テキストの変換と比較",
       "menuBadge": "TXT",
-      "openGroup": "JSON・YAML・XMLツールを開く",
-      "workspace": "JSON・YAML・XMLツール",
+      "openGroup": "テキストツールを開く",
+      "workspace": "テキストツール",
       "working": "処理中…",
       "ready": "準備ができたらどうぞ。",
       "complete": "できあがり。",
@@ -75,19 +242,19 @@
       "retry": "もう一度試す",
       "done": "{time}で完了。",
       "files": "ファイル",
-      "fileBadgeOther": "File",
+      "fileBadgeOther": "FILE",
       "fileCountOne": "1件のファイル",
       "fileCount": "{n}件のファイル",
       "removeFile": "{name}を取り除く",
       "removeSymbol": "×",
       "addFiles": "ファイルを追加",
       "privacyLine": "アップロードなし。登録不要。",
-      "dropLabel": "JSON、YAML、XMLをドロップ",
-      "dropHint": "JSON、YAML、XMLファイル",
+      "dropLabel": "テキストファイルをドロップ",
+      "dropHint": "テキスト、字幕、データのファイル",
       "dropHint.application/json": "JSONファイル",
       "dropHint.application/yaml": "YAMLファイル",
       "dropHint.application/xml": "XMLファイル",
-      "unsupportedNext": "代わりにJSON、YAML、XMLのファイルを選んでください。",
+      "unsupportedNext": "対応しているテキストか字幕のファイルを選んでください。",
       "valid": "有効です。",
       "invalid": "確認が必要です。",
       "errorLocation": "{line}行目、{col}列目。",
@@ -156,7 +323,10 @@
     "limitLabels": {
       "jsonBytes": "JSONの入力：ファイルごとに20 MBまで",
       "xmlBytes": "XMLの入力：ファイルごとに20 MBまで",
-      "yamlBytes": "YAMLの入力：2 MBまで"
+      "yamlBytes": "YAMLの入力：2 MBまで",
+      "subtitleBytes": "字幕：10 MBまで",
+      "encodingBytes": "文字コードの変換：50 MBまで",
+      "compareBytes": "比較の入力：ファイルごとに5 MBまで"
     },
     "errorMessages": {
       "invalid-json": "JSONの構文を読み取れませんでした。表示された行と列を修正して、もう一度お試しください。",
@@ -167,16 +337,176 @@
       "xml-shape": "このJSONの構造ではXMLを表せません。合う形式を選び、有効なテキストと属性を使ってください。",
       "yaml-limit": "YAMLのエイリアスの展開が多すぎるか、循環しています。エイリアスを通常の値に置き換えて、もう一度お試しください。",
       "too-deep": "データの入れ子がYAMLの上限を超えています。入れ子を200階層までに減らして、もう一度お試しください。",
-      "file-too-large": "ファイルがサイズの上限を超えています。YAMLは2 MBまで、JSONとXMLは20 MBまでのファイルを選んでください。",
-      "intake-invalid": "この操作には、対応する種類のファイルがひとつ必要です。対応しているファイルを選んで、もう一度お試しください。",
+      "file-too-large": "ファイルがこの操作のサイズか行数の上限を超えています。小さいファイルでお試しください。",
+      "intake-invalid": "選んだファイルがこの操作に合いません。ファイルの種類と数を確認して、もう一度お試しください。",
       "invalid-options": "この操作では、これらの設定に対応していません。設定を選び直して、もう一度お試しください。",
       "invalid-encoding": "ファイルの文字コードを読み取れませんでした。UTF-8で保存するか、XMLの文字コード宣言を修正してください。",
+      "encoding-unsupported": "この文字コードはここでは読み込めません。テキストエディタで元のファイルをUTF-8で保存してください。",
+      "not-text": "ファイルにヌル文字が含まれています。テキストファイルを選ぶか、文字コードを確認してください。",
+      "invalid-subtitles": "読み取れない字幕があります。字幕の形式とタイムコードを修正してください。",
+      "too-different": "比較に時間がかかりすぎました。範囲を小さく分けて比較してください。",
       "cancelled": "処理を中止しました。準備ができたら、もう一度ファイルを選んでください。",
       "internal-error": "ファイルを処理できませんでした。小さいファイルでもう一度お試しください。",
       "export-failed": "ダウンロードを保存できませんでした。もう一度結果をダウンロードしてください。"
     }
   },
   "presets": {
+    "srt-to-vtt": {
+      "title": "SRTをVTTに変換",
+      "h1": "SRTをVTTに。",
+      "tagline": "SRT字幕をWebで使えるように。",
+      "description": "SRT字幕を、ブラウザの動画プレーヤー用のWebVTTに変換。字幕のタイミングもずらせます。",
+      "answer": "「SRTをVTTに変換」は、SRT字幕を、ブラウザの動画プレーヤー向けのWebVTTに変換します。WEBVTTヘッダーを付け、ミリ秒の前はドットにします。CRLFの改行、UTF-8のBOM、字幕番号の抜けがあるSRTも読み込めます。太字、斜体、下線のタグは残ります。それ以外のタグは削除して件数を表示し、字幕の文字はそのまま残します。",
+      "steps": [
+        "SRTファイルを選びます。",
+        "WebVTTに変換します。",
+        "VTTファイルをダウンロードします。"
+      ],
+      "faq": [
+        {
+          "q": "斜体は残りますか？",
+          "a": "はい。基本的な斜体、太字、下線のタグは残ります。"
+        },
+        {
+          "q": "fontタグはどうなりますか？",
+          "a": "fontタグは削除し、警告で件数を表示します。タグで囲まれた文字は字幕に残ります。"
+        },
+        {
+          "q": "SRTの字幕番号は必要ですか？",
+          "a": "字幕番号はなくてもかまいません。各字幕にはタイムコードの行が必要です。"
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "VTTをSRTに変換",
+      "h1": "VTTをSRTに。",
+      "tagline": "WebVTT字幕をSRTとして使えるように。",
+      "description": "WebVTTを、字幕番号とカンマ区切りのミリ秒を使うSRT字幕に変換。字幕の文字は読みやすく残します。",
+      "answer": "「VTTをSRTに変換」は、時刻の「時」を省いた字幕も含めて、WebVTT字幕をSRTに変換します。字幕に一から番号を振り、ミリ秒の前をカンマにするので、プレーヤーでSRTとして読み込めます。削除したSTYLE・REGION・NOTEブロックと配置設定は、件数を表示します。話者タグを削除しても、せりふは残ります。",
+      "steps": [
+        "VTTファイルを選びます。",
+        "SRTに変換します。",
+        "SRTファイルをダウンロードします。"
+      ],
+      "faq": [
+        {
+          "q": "スタイルや表示位置は保たれますか？",
+          "a": "STYLEブロック、REGIONブロック、配置設定は削除されます。削除した件数は作業画面に表示されます。"
+        },
+        {
+          "q": "話者タグはどうなりますか？",
+          "a": "話者タグは削除され、せりふはそのまま残ります。"
+        },
+        {
+          "q": "WebVTTの時刻で「時」は省略できますか？",
+          "a": "はい。ダウンロードするSRTでは「時」を補い、ミリ秒の前にカンマを使います。"
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "字幕のタイミングをずらす",
+      "h1": "字幕のタイミングをずらす。",
+      "tagline": "SRTやVTTの字幕を、早めたり遅らせたり。",
+      "description": "SRTやWebVTTの字幕のタイミングをミリ秒単位でずらして同期。開始する字幕を選べ、形式はそのままです。",
+      "answer": "「字幕のタイミングをずらす」は、SRTやWebVTTの字幕の時刻を、正または負のミリ秒数でずらします。開始する字幕とそれ以降の字幕は、すべて一緒に動きます。終了時刻がゼロ以前になる字幕は削除し、開始時刻が負のまま残った字幕はゼロから始めます。初期設定では、ダウンロードは元の字幕形式のままです。",
+      "steps": [
+        "SRTかVTTのファイルを選びます。",
+        "ずらす時間と開始する字幕を入力します。",
+        "字幕をずらしてダウンロードします。"
+      ],
+      "faq": [
+        {
+          "q": "字幕を早めるには？",
+          "a": "ずらす時間に負の数をミリ秒で入力します。字幕を遅らせるには、正の数を入力します。"
+        },
+        {
+          "q": "最初のほうの字幕はそのままにできますか？",
+          "a": "ずらしたい最初の字幕を、ファイル内の順番で指定してください。順番は一から数えます。"
+        },
+        {
+          "q": "字幕がゼロより前に移動したら？",
+          "a": "終了時刻がゼロ以前になる字幕は削除されます。終了時刻がまだゼロより後の字幕は、ゼロから始まります。"
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "文字化けテキストをUTF-8に変換",
+      "h1": "テキストをUTF-8に。",
+      "tagline": "テキストファイルの文字化けを解消。",
+      "description": "Shift_JIS、GBKなどの文字コードをUTF-8に変換して文字化けを修正。ダウンロード前にプレビューで確認できます。",
+      "answer": "GBK、Shift_JIS、Windows-1251などのテキストをUTF-8に変換します。文字コードの自動判定は統計的な推定なので、短いファイルでは誤ることがあります。プレビューを確認し、必要なら元の文字コードを選び直してください。ダウンロードではファイル名と拡張子は変わらず、改行コードはそのまま残すか変更するかを選べます。",
+      "steps": [
+        "テキストファイルを選びます。",
+        "変換して、プレビューを確認します。",
+        "ダウンロードするか、元の文字コードを選び直します。"
+      ],
+      "faq": [
+        {
+          "q": "中国語の文字化けを直すには？",
+          "a": "まず自動判定を試し、プレビューを確認してください。まだ文字がおかしい場合は、元のファイルに合わせてGBK、GB18030、Big5のいずれかを選んでください。"
+        },
+        {
+          "q": "自動判定が間違うことはありますか？",
+          "a": "はい。バイトの並び方から判定するため、短いファイルは判定しにくいことがあります。"
+        },
+        {
+          "q": "置換文字（�）が表示されたら？",
+          "a": "元の文字コードを選び直し、もう一度プレビューを確認してください。"
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "ExcelのCSV文字化けをUTF-8で修正",
+      "h1": "Excel用にCSVの文字化けを修正。",
+      "tagline": "アクセント付きの文字や中国語も、Excelで読めるように。",
+      "description": "CSVをBOM付きのUTF-8に変換。アクセント付きの文字や中国語の文字を、Excelで正しく読めるようにします。",
+      "answer": "Excelが文字コードを認識しやすくなるバイトオーダーマーク（BOM）を付けて、CSVをUTF-8に変換します。データはCSVのままで、ファイル名も変わりません。ダウンロードの前に、アクセント付きの文字や中国語の文字が正しいかをプレビューで確認し、おかしい場合は元の文字コードを選び直してください。",
+      "steps": [
+        "CSVファイルを選びます。",
+        "変換して、プレビューを確認します。",
+        "CSVをダウンロードし、Excelで開きます。"
+      ],
+      "faq": [
+        {
+          "q": "UTF-8のBOMを付けるのはなぜですか？",
+          "a": "ファイルの先頭にあるこの目印で、ExcelはCSVを開くときにUTF-8のファイルだと認識します。"
+        },
+        {
+          "q": "CSVはExcelブックになりますか？",
+          "a": "出力はCSVのままで、元のファイル名と拡張子も変わりません。"
+        },
+        {
+          "q": "プレビューが文字化けしている場合は？",
+          "a": "元のCSVの文字コードを選び、もう一度プレビューを確認してください。"
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "テキストファイルを比較",
+      "h1": "二つのテキストファイルを比較。",
+      "tagline": "変更前と変更後の違いを確認。",
+      "description": "二つのテキストファイルを比較し、HTMLレポートとunified形式のパッチを保存。大文字・小文字、空白、改行コードの違いを無視するかも選べます。",
+      "answer": "「テキストファイルを比較」では、一つ目に元のファイル、二つ目に変更後のファイルを選んで比較します。単体で開けるHTMLレポートと、元のテキストを変更後のテキストに変換できるunified形式のパッチをダウンロードできます。設定した条件でファイルが一致する場合、ダウンロードは不要です。レポートはネットワークに接続しなくても開けます。",
+      "steps": [
+        "元のファイルと変更後のファイルを選びます。",
+        "順番を確認して比較します。",
+        "パッチとHTMLレポートをダウンロードします。"
+      ],
+      "faq": [
+        {
+          "q": "どちらのファイルを先に選びますか？",
+          "a": "先に元のファイル、次に変更後のファイルを選んでください。パッチはその向きで適用されます。"
+        },
+        {
+          "q": "書式だけの違いは無視できますか？",
+          "a": "大文字・小文字、各行の先頭と末尾の空白、LFとCRLFの違いを無視できます。違いが残る場合、ダウンロードできるパッチには、無視した違いも含めてすべての変更が入ります。"
+        },
+        {
+          "q": "ファイルの上限はどれくらいですか？",
+          "a": "各ファイルの上限は5 MB、200,000行です。比較に時間がかかりすぎる場合はエラーになります。"
+        }
+      ]
+    },
     "json-formatter": {
       "title": "JSON整形",
       "h1": "JSONを整形。",

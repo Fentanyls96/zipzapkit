@@ -1,10 +1,10 @@
 {
   "content": {
-    "title": "JSON、YAML、XML 工具",
-    "h1": "让数据清晰好读。",
+    "title": "文本工具",
+    "h1": "编辑文本文件。",
     "tagline": "数据留在你手边。",
-    "description": "格式化、校验和转换 JSON、YAML 与 XML。文件留在本设备上。",
-    "answer": "这些工具在本设备上对 JSON、YAML 和 XML 进行格式化、校验和转换。JSON 格式化会保留数字字面量和字符串转义的原有写法。YAML 转换可以选择版本，也支持大整数。XML 转换可选简单对象或 JsonML。可以选择一个或多个文件；失败的文件会被跳过，成功的文件各有单独结果，另附一个 ZIP。",
+    "description": "转换字幕、修复文本编码乱码、对比文件，并格式化结构化数据。",
+    "answer": "文本工具可以转换字幕、调整字幕时间轴、把文本转为 UTF-8，以及对比两个文件。还能格式化、校验和转换 JSON、YAML 与 XML。JSON 格式化保持数字字面量和字符串转义的原有写法。格式化多个数据文件时，可以单独下载各个结果，也可以下载一个 ZIP。",
     "featureList": [
       "文件留在本设备上",
       "严格的 JSON 校验",
@@ -12,7 +12,7 @@
       "XML 与 JSON 互转"
     ],
     "steps": [
-      "选择 JSON、YAML 或 XML 文件。",
+      "选择你的文本文件。",
       "选择操作和相应选项。",
       "查看结果或下载文件。"
     ],
@@ -33,6 +33,69 @@
     "paramLabels": {
       "2": "两个空格",
       "4": "四个空格",
+      "utf-8": "utf-8",
+      "gbk": "gbk",
+      "gb18030": "gb18030",
+      "big5": "big5",
+      "shift_jis": "shift_jis",
+      "euc-jp": "euc-jp",
+      "iso-2022-jp": "iso-2022-jp",
+      "euc-kr": "euc-kr",
+      "windows-1250": "windows-1250",
+      "windows-1251": "windows-1251",
+      "windows-1252": "windows-1252",
+      "windows-1253": "windows-1253",
+      "windows-1254": "windows-1254",
+      "windows-1255": "windows-1255",
+      "windows-1256": "windows-1256",
+      "windows-1257": "windows-1257",
+      "windows-1258": "windows-1258",
+      "windows-874": "windows-874",
+      "ibm866": "ibm866",
+      "iso-8859-2": "iso-8859-2",
+      "iso-8859-3": "iso-8859-3",
+      "iso-8859-4": "iso-8859-4",
+      "iso-8859-5": "iso-8859-5",
+      "iso-8859-6": "iso-8859-6",
+      "iso-8859-7": "iso-8859-7",
+      "iso-8859-8": "iso-8859-8",
+      "iso-8859-8-i": "iso-8859-8-i",
+      "iso-8859-10": "iso-8859-10",
+      "iso-8859-13": "iso-8859-13",
+      "iso-8859-14": "iso-8859-14",
+      "iso-8859-15": "iso-8859-15",
+      "iso-8859-16": "iso-8859-16",
+      "koi8-r": "koi8-r",
+      "koi8-u": "koi8-u",
+      "macintosh": "macintosh",
+      "x-mac-cyrillic": "x-mac-cyrillic",
+      "utf-16le": "utf-16le",
+      "utf-16be": "utf-16be",
+      "x-user-defined": "x-user-defined",
+      "utf-32": "utf-32",
+      "utf-32le": "utf-32le",
+      "utf-32be": "utf-32be",
+      "iso-2022-kr": "iso-2022-kr",
+      "iso-2022-cn": "iso-2022-cn",
+      "subtitles": "字幕",
+      "encoding": "文本编码",
+      "compare": "对比文件",
+      "subFormat": "字幕格式",
+      "vtt": "WebVTT",
+      "srt": "SRT",
+      "same": "保持原格式",
+      "shiftMs": "偏移量（毫秒）",
+      "fromCue": "起始字幕序号",
+      "sourceEncoding": "源文件编码",
+      "bom": "UTF-8 BOM",
+      "lineEndings": "换行符",
+      "keep": "保留原换行符",
+      "lf": "LF",
+      "crlf": "CRLF",
+      "ignoreWhitespace": "忽略空白",
+      "ignoreCase": "忽略大小写",
+      "ignoreLineEndings": "忽略换行符差异",
+      "context": "上下文行数",
       "mode": "操作",
       "json": "JSON",
       "yaml-json": "YAML 转 JSON",
@@ -59,11 +122,115 @@
       "keepComments": "注释"
     },
     "ui": {
+      "action.srt-to-vtt": "SRT 转 VTT",
+      "actionHint.srt-to-vtt": "生成 WebVTT 字幕文件。",
+      "button.srt-to-vtt": "转换字幕",
+      "outcome.srt-to-vtt": "你将得到一个 VTT 文件。",
+      "action.vtt-to-srt": "VTT 转 SRT",
+      "actionHint.vtt-to-srt": "生成带序号的 SRT 字幕文件。",
+      "button.vtt-to-srt": "转换字幕",
+      "outcome.vtt-to-srt": "你将得到一个 SRT 文件。",
+      "action.shift-subtitle-timing": "字幕时间轴调整",
+      "actionHint.shift-subtitle-timing": "把字幕提前或延后。",
+      "button.shift-subtitle-timing": "调整时间轴",
+      "outcome.shift-subtitle-timing": "你将得到一个调整了时间轴的字幕文件。",
+      "action.convert-to-utf8": "文本转 UTF-8",
+      "actionHint.convert-to-utf8": "读取乱码文本，另存为 UTF-8。",
+      "button.convert-to-utf8": "转换编码",
+      "outcome.convert-to-utf8": "你将得到文件的 UTF-8 副本。",
+      "action.csv-utf8-for-excel": "修复 Excel CSV 乱码",
+      "actionHint.csv-utf8-for-excel": "保存 Excel 能正常显示的 UTF-8 CSV。",
+      "button.csv-utf8-for-excel": "修复 CSV 文本",
+      "outcome.csv-utf8-for-excel": "你将得到一个 UTF-8 CSV 文件。",
+      "action.compare-text-files": "文本对比",
+      "actionHint.compare-text-files": "通过补丁和 HTML 报告查看改动。",
+      "button.compare-text-files": "对比文件",
+      "outcome.compare-text-files": "改动以补丁和 HTML 报告的形式给出。",
+      "text/plain": "纯文本",
       "application/json": "JSON",
+      "application/x-ndjson": "JSONL",
       "application/yaml": "YAML",
+      "text/yaml": "YAML",
+      "application/x-yaml": "YAML",
+      "text/javascript": "JavaScript",
+      "application/javascript": "JavaScript",
+      "text/typescript": "TypeScript",
+      "application/typescript": "TypeScript",
+      "text/x-python": "Python",
+      "text/x-ruby": "Ruby",
+      "text/x-shellscript": "Shell 脚本",
+      "text/x-c": "C",
+      "text/x-c++": "C++",
+      "text/x-csharp": "C#",
+      "text/x-java-source": "Java",
+      "text/x-go": "Go",
+      "text/x-rust": "Rust",
+      "text/x-php": "PHP",
+      "text/x-swift": "Swift",
+      "text/x-kotlin": "Kotlin",
+      "text/x-r": "R",
+      "application/sql": "SQL",
+      "text/css": "CSS",
+      "text/x-scss": "SCSS",
       "application/xml": "XML",
+      "text/xml": "XML",
+      "application/toml": "TOML",
+      "application/x-subrip": "SRT",
+      "text/vtt": "WebVTT",
+      "text/x-diff": "统一格式补丁",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "text/markdown": "Markdown",
+      "text/html": "HTML",
+      "text/calendar": "iCalendar",
+      "application/x-ipynb+json": "Jupyter Notebook",
+      "text/*": "其他文本格式",
+      "dropHint.application/x-subrip": "SRT 字幕",
+      "dropHint.text/vtt": "WebVTT 字幕",
+      "dropHint.text/csv": "CSV 文件",
+      "optionHelp.subFormat.vtt": "保存为网页视频播放器使用的字幕。",
+      "optionHelp.subFormat.srt": "保存为带序号的 SRT 字幕。",
+      "optionHelp.subFormat.same": "保持原来的字幕格式。",
+      "optionHelp.lineEndings.keep": "保留原有的换行符。",
+      "optionHelp.lineEndings.lf": "使用 LF 换行符。",
+      "optionHelp.lineEndings.crlf": "使用 CRLF 换行符。",
+      "optionLabel.bom.true": "添加 BOM",
+      "optionLabel.bom.false": "不加 BOM",
+      "optionHelp.bom.true": "向 Excel 标明这是 UTF-8 文件。",
+      "optionHelp.bom.false": "保存不带标记的 UTF-8 文本。",
+      "optionLabel.ignoreWhitespace.true": "忽略首尾空格",
+      "optionLabel.ignoreWhitespace.false": "对比空格",
+      "optionHelp.ignoreWhitespace.true": "跳过行首和行尾的空格。",
+      "optionHelp.ignoreWhitespace.false": "显示空格的改动。",
+      "optionLabel.ignoreCase.true": "忽略大小写",
+      "optionLabel.ignoreCase.false": "区分大小写",
+      "optionHelp.ignoreCase.true": "大写和小写字母视为相同。",
+      "optionHelp.ignoreCase.false": "显示字母大小写的改动。",
+      "optionLabel.ignoreLineEndings.true": "忽略换行符差异",
+      "optionLabel.ignoreLineEndings.false": "对比换行符",
+      "optionHelp.ignoreLineEndings.true": "LF 和 CRLF 视为相同。",
+      "optionHelp.ignoreLineEndings.false": "显示 LF 与 CRLF 之间的改动。",
+      "shiftHelp": "输入负数可把字幕提前。",
+      "detectedEncoding": "源文件编码：{label}（{confidence}）",
+      "encodingAlternatives": "其他可能的编码：{labels}",
+      "encodingReplacements": "替换字符：{count} 个",
+      "encodingPreview": "文本预览",
+      "compareOriginal": "原文件",
+      "compareRevised": "修改后的文件",
+      "compareSwap": "交换顺序",
+      "compareNeedsFiles": "请选择原文件和修改后的文件。",
+      "compareIdentical": "按这些设置，文件内容一致。",
+      "downloadPatch": "下载补丁",
+      "downloadReport": "下载 HTML",
+      "warning.low-confidence": "无法确定源文件编码。使用前请检查文本。",
+      "warning.removed-cues": "已删除早于开头的字幕：{count} 条。",
+      "warning.dropped-tags": "已删除字幕标签：{count} 个。",
+      "warning.dropped-style": "已删除样式块：{count} 个。",
+      "warning.dropped-region": "已删除区域块：{count} 个。",
+      "warning.dropped-note": "已删除注释块：{count} 个。",
+      "warning.dropped-cue-settings": "已删除 {count} 条字幕的设置。",
       "bubbleIdle": "放进来吧。",
-      "menuLine": "格式化和转换数据",
+      "menuLine": "转换和对比文本",
       "menuBadge": "TXT",
       "openGroup": "打开文本工具",
       "workspace": "文本工具",
@@ -75,19 +242,19 @@
       "retry": "重试",
       "done": "用时 {time}。",
       "files": "文件",
-      "fileBadgeOther": "File",
+      "fileBadgeOther": "FILE",
       "fileCountOne": "1 个文件",
       "fileCount": "{n} 个文件",
       "removeFile": "移除 {name}",
       "removeSymbol": "×",
       "addFiles": "添加文件",
       "privacyLine": "不上传，无需注册。",
-      "dropLabel": "拖入 JSON、YAML 或 XML",
-      "dropHint": "JSON、YAML 或 XML 文件",
+      "dropLabel": "拖入文本文件",
+      "dropHint": "文本、字幕或数据文件",
       "dropHint.application/json": "JSON 文件",
       "dropHint.application/yaml": "YAML 文件",
       "dropHint.application/xml": "XML 文件",
-      "unsupportedNext": "请改选 JSON、YAML 或 XML 文件。",
+      "unsupportedNext": "请选择受支持的文本或字幕文件。",
       "valid": "校验通过。",
       "invalid": "需要检查。",
       "errorLocation": "第 {line} 行，第 {col} 列。",
@@ -154,9 +321,12 @@
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {
-      "jsonBytes": "JSON 输入：每个文件最大 20 MB",
-      "xmlBytes": "XML 输入：每个文件最大 20 MB",
-      "yamlBytes": "YAML 输入：最大 2 MB"
+      "jsonBytes": "每个 JSON 输入：最大 20 MB",
+      "xmlBytes": "每个 XML 输入：最大 20 MB",
+      "yamlBytes": "YAML 输入：最大 2 MB",
+      "subtitleBytes": "字幕：最大 10 MB",
+      "encodingBytes": "文本编码：最大 50 MB",
+      "compareBytes": "每个对比文件：最大 5 MB"
     },
     "errorMessages": {
       "invalid-json": "无法读取这个 JSON 的语法。请修正提示的行和列，然后重试。",
@@ -167,16 +337,176 @@
       "xml-shape": "这个 JSON 结构无法表示为 XML。请选择匹配的样式，并使用有效的文本和属性。",
       "yaml-limit": "YAML 中别名展开次数过多，或存在循环。请把别名换成普通值，然后重试。",
       "too-deep": "数据嵌套超出了 YAML 的层数限制。请把嵌套减到 200 层以内，然后重试。",
-      "file-too-large": "文件超出大小上限。请选择不超过 2 MB 的 YAML，或不超过 20 MB 的 JSON 和 XML。",
-      "intake-invalid": "这个操作需要一个类型相符的文件。请选择支持的文件，然后重试。",
+      "file-too-large": "文件超出了这个操作的大小或行数限制。请换一个更小的文件。",
+      "intake-invalid": "所选文件与这个操作不匹配。请检查文件类型和数量，然后重试。",
       "invalid-options": "这个操作不支持这些选项。请重新选择选项，然后重试。",
       "invalid-encoding": "无法读取文件编码。请另存为 UTF-8，或修正 XML 的编码声明。",
+      "encoding-unsupported": "这里无法读取这种编码。请在文本编辑器中把源文件另存为 UTF-8。",
+      "not-text": "文件中含有空字符。请选择纯文本文件，或检查它的编码。",
+      "invalid-subtitles": "有字幕条目无法读取。请修正字幕格式和时间码。",
+      "too-different": "对比耗时过长。请分成较小的部分再对比。",
       "cancelled": "处理已取消。准备好后，请重新选择文件。",
       "internal-error": "文件无法处理。请换一个更小的文件重试。",
       "export-failed": "无法保存下载文件。请重新下载结果。"
     }
   },
   "presets": {
+    "srt-to-vtt": {
+      "title": "SRT 转 VTT",
+      "h1": "SRT 转 VTT。",
+      "tagline": "让 SRT 字幕在网页上也能用。",
+      "description": "把 SRT 字幕转为 WebVTT，供浏览器视频播放器使用，还可调整字幕时间轴。",
+      "answer": "把 SRT 字幕转为 WebVTT：加上 WEBVTT 文件头，毫秒前改用点号，供浏览器视频播放器使用。可读取使用 CRLF、带 UTF-8 BOM 或缺少字幕序号的 SRT。粗体、斜体和下划线标签会保留。其他标签会被删除并报告，字幕中的文字保持不变。",
+      "steps": [
+        "选择 SRT 文件。",
+        "转换为 WebVTT。",
+        "下载 VTT 文件。"
+      ],
+      "faq": [
+        {
+          "q": "斜体会保留吗？",
+          "a": "会。基本的斜体、粗体和下划线标签都会保留。"
+        },
+        {
+          "q": "字体标签会怎样处理？",
+          "a": "字体标签会被删除，并在警告中计数。标签内的文字仍留在字幕中。"
+        },
+        {
+          "q": "SRT 字幕必须有序号吗？",
+          "a": "字幕序号不是必需的。每条字幕都必须有时间码行。"
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "VTT 转 SRT",
+      "h1": "VTT 转 SRT。",
+      "tagline": "把 WebVTT 字幕转成可用的 SRT。",
+      "description": "把 WebVTT 转为带序号的 SRT 字幕，毫秒前用逗号，字幕文字清晰可读。",
+      "answer": "把 WebVTT 字幕转为 SRT，时间省略了小时的字幕也能转换。字幕从一开始编号，毫秒前写逗号，播放器可以把结果当作 SRT 读取。删除的样式块、区域块、注释块和字幕设置都会报告。删除说话人标签后，对白仍会保留。",
+      "steps": [
+        "选择 VTT 文件。",
+        "转换为 SRT。",
+        "下载 SRT 文件。"
+      ],
+      "faq": [
+        {
+          "q": "样式和位置会保留吗？",
+          "a": "样式块、区域块和字幕设置会被删除。面板会统计删除了多少。"
+        },
+        {
+          "q": "说话人标签会怎样处理？",
+          "a": "说话人标签会被删除，其中的对白文字保留。"
+        },
+        {
+          "q": "WebVTT 时间可以省略小时吗？",
+          "a": "可以。下载的 SRT 会补上小时字段，并在毫秒前使用逗号。"
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "字幕时间轴调整",
+      "h1": "调整字幕时间轴。",
+      "tagline": "把 SRT 或 VTT 字幕提前或延后。",
+      "description": "按毫秒平移字幕时间，让 SRT 或 WebVTT 字幕同步。可从任意一条字幕开始，保持原格式。",
+      "answer": "按正数或负数毫秒平移 SRT 或 WebVTT 字幕的时间。起始字幕及其后的所有字幕一起移动。结束时间在零或零之前的字幕会被删除，其余字幕若开始时间为负，则设为零。下载的文件默认保持你的字幕格式。",
+      "steps": [
+        "选择 SRT 或 VTT 文件。",
+        "输入偏移量和起始字幕。",
+        "调整并下载字幕。"
+      ],
+      "faq": [
+        {
+          "q": "怎么把字幕提前？",
+          "a": "输入以毫秒为单位的负偏移量。要把字幕延后，输入正偏移量。"
+        },
+        {
+          "q": "能让前面的字幕保持不动吗？",
+          "a": "按字幕在文件中的位置（从一开始计数），选择要移动的第一条字幕。"
+        },
+        {
+          "q": "字幕移到零之前怎么办？",
+          "a": "结束时间在零或零之前的字幕会被删除。结束时间仍在零之后的字幕从零开始。"
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "乱码转 UTF-8",
+      "h1": "文本转 UTF-8。",
+      "tagline": "修复纯文本文件中的乱码。",
+      "description": "把 GBK、Shift_JIS 等文本编码转为 UTF-8，修复乱码。下载前请查看预览。",
+      "answer": "把 GBK、Shift_JIS 或 Windows-1251 等编码的文本转为 UTF-8。自动识别编码依靠统计，短文件可能识别错误。请查看预览，必要时选择其他源文件编码。下载的文件保留原文件名和扩展名，换行符可以保留或更改。",
+      "steps": [
+        "选择文本文件。",
+        "转换并查看预览。",
+        "下载，或换一种源文件编码再试。"
+      ],
+      "faq": [
+        {
+          "q": "中文乱码怎么修复？",
+          "a": "先用自动识别，再查看预览。如果文字仍然不对，请按源文件选择 GBK、GB18030 或 Big5。"
+        },
+        {
+          "q": "自动识别会出错吗？",
+          "a": "会。识别依据的是字节特征，所以短文件可能难以判断。"
+        },
+        {
+          "q": "看到替换字符怎么办？",
+          "a": "选择其他源文件编码，然后再次查看预览。"
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "CSV 用 Excel 打开乱码：转为 UTF-8",
+      "h1": "修复 Excel 打开 CSV 的乱码。",
+      "tagline": "让重音字母和中文在 Excel 中正常显示。",
+      "description": "把 CSV 转为带 BOM 的 UTF-8，让 Excel 正确读取重音字母和中文字符。",
+      "answer": "把 CSV 转为带字节顺序标记（BOM）的 UTF-8，帮助 Excel 识别编码。数据仍是 CSV，文件名不变。下载前请查看预览，确认重音字母和中文字符显示正确；预览不对时，请选择其他源文件编码。",
+      "steps": [
+        "选择你的 CSV 文件。",
+        "转换并查看预览。",
+        "下载 CSV，用 Excel 打开。"
+      ],
+      "faq": [
+        {
+          "q": "为什么要加 UTF-8 BOM？",
+          "a": "Excel 打开 CSV 时，文件开头的这个标记会告诉它文件是 UTF-8。"
+        },
+        {
+          "q": "CSV 会变成 Excel 工作簿吗？",
+          "a": "输出仍是 CSV，保留原文件名和扩展名。"
+        },
+        {
+          "q": "预览是乱码怎么办？",
+          "a": "选择原 CSV 的编码，然后再次查看预览。"
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "文本对比",
+      "h1": "对比两个文本文件。",
+      "tagline": "看清版本之间的改动。",
+      "description": "对比两个文本文件，下载 HTML 报告和统一格式补丁。可选择忽略大小写、空白或换行符差异。",
+      "answer": "对比两个文件：原文件在前，修改后的文件在后。可下载独立的 HTML 报告，以及能把原文本变成修改后文本的统一格式补丁。如果按你的设置两个文件一致，就无需下载。报告无需联网即可打开。",
+      "steps": [
+        "选择原文件和修改后的文件。",
+        "确认顺序，然后对比。",
+        "下载补丁和 HTML 报告。"
+      ],
+      "faq": [
+        {
+          "q": "哪个文件放在前面？",
+          "a": "先选原文件，再选修改后的副本。补丁按这个方向应用。"
+        },
+        {
+          "q": "能忽略格式上的改动吗？",
+          "a": "可以忽略大小写、每行首尾的空白，或 LF 与 CRLF 的差异。如果仍有改动，可下载的补丁依然包含全部改动。"
+        },
+        {
+          "q": "文件最大可以多大？",
+          "a": "每个文件最大 5 MB、最多 200,000 行。对比耗时过长会报错。"
+        }
+      ]
+    },
     "json-formatter": {
       "title": "JSON 格式化",
       "h1": "格式化 JSON。",

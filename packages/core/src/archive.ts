@@ -19,12 +19,12 @@ export async function range(ctx: EngineContext, ref: ArtifactRef, offset: number
 }
 export class Sink {
   private parts: Uint8Array[] = []; private bytes = 0; private ref: ArtifactRef | undefined;
-  constructor(readonly ctx: EngineContext, readonly meta: { type: string; name: string }, private owned: Set<string>) {}
+  constructor(readonly ctx: EngineContext, readonly meta: { type: string; name: string }, private owned: Set<string>, private bufferLimit = 32_000_000) {}
   async open() { check(this.ctx); if (hasChunks(this.ctx.files)) { this.ref = await this.ctx.files.begin(this.meta); this.owned.add(this.ref.id); } return this; }
   async push(data: Uint8Array) {
     check(this.ctx); if (!data.length) return;
     if (this.ref && hasChunks(this.ctx.files)) await this.ctx.files.append(this.ref, data);
-    else { if (this.bytes + data.length > 32_000_000) throw { code: 'storage-required' }; this.parts.push(data.slice()); }
+    else { if (this.bytes + data.length > this.bufferLimit) throw { code: 'storage-required' }; this.parts.push(data.slice()); }
     this.bytes += data.length;
   }
   async finish() {
@@ -35,14 +35,18 @@ export class Sink {
 }
 export class Archive {
   private pending: Uint8Array[] = []; private error: unknown; private zip: Zip; private sink: Sink;
-  constructor(ctx: EngineContext, name: string, owned: Set<string>, private level: 0|1|6|9 = 6) {
-    this.sink = new Sink(ctx, { name, type: 'application/zip' }, owned);
+  constructor(
+    ctx: EngineContext, name: string, owned: Set<string>, private level: 0|1|6|9 = 6,
+    private options: { type?: string; bufferLimit?: number | undefined; mtime?: Date } = {},
+  ) {
+    this.sink = new Sink(ctx, { name, type: options.type ?? 'application/zip' }, owned, options.bufferLimit);
     this.zip = new Zip((error, data) => { if (error) this.error = error; else this.pending.push(data); });
   }
   async open() { await this.sink.open(); return this; }
   async drain() { if (this.error) throw this.error; for (const part of this.pending.splice(0)) await this.sink.push(part); }
   async entry(name: string, source: AsyncIterable<Uint8Array>) {
-    const file = new ZipDeflate(safePath(name), { level: this.level }); this.zip.add(file);
+    const { mtime } = this.options;
+    const file = new ZipDeflate(safePath(name), { level: this.level, ...(mtime ? { mtime } : {}) }); this.zip.add(file);
     for await (const part of source) { file.push(part, false); await this.drain(); }
     file.push(new Uint8Array(), true); await this.drain();
   }

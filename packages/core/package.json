@@ -13,7 +13,8 @@
     "./memory": "./src/platform/memory.ts",
     "./node": "./src/platform/node/image.ts",
     "./archive": "./src/archive.ts",
-    "./text-formats": "./src/text-formats.ts"
+    "./text-formats": "./src/text-formats.ts",
+    "./xlsx": "./src/xlsx.ts"
   },
   "dependencies": {
     "fflate": "0.8.3"

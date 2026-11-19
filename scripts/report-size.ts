@@ -123,9 +123,10 @@ export async function readAssetGraph(built: string[]): Promise<Map<string, Asset
 export async function reportSize(dist = resolve('dist')): Promise<string> {
   const built = await walk(dist);
   const graph = await readAssetGraph(built);
-  // Raw URL assets have no import edge. The bank tool prepares ExcelJS after parsing.
-  // The data kit and PDF assets warm before enabling intake.
-  const deferredAssets = new Set([...graph.values()].flatMap(node => node.assets.filter(file => /(?:^|\/)exceljs[.-]/i.test(file))));
+  // Older builds deferred the bank worker's ExcelJS asset until after parsing.
+  const bankWorkers = [...graph.values()].filter(node => node.modules.includes('apps/web/src/workers/bank.ts'));
+  const deferredAssets = new Set([...staticAssets(bankWorkers.map(node => node.file), graph, true)]
+    .filter(file => /(?:^|\/)exceljs[.-]/i.test(file)));
   const sizes = new Map<string, Bytes>();
   async function measure(file: string): Promise<Bytes> {
     if (!sizes.has(file)) {
@@ -208,7 +209,8 @@ export async function reportSize(dist = resolve('dist')): Promise<string> {
   const island = findChunk('apps/web/src/components/ToolIsland.tsx');
   lines.push('', '## Lazy chunks per tool', '',
     'These files are deferred on the home page until a tool is selected. On a dedicated tool or preset route they load before interaction and are already counted above. Shared dependencies already present on home are omitted; the shared ToolIsland loader is included for each tool because either selection needs it.', '',
-    'The data kit warms ExcelJS before enabling intake; its startup inventory includes the shared asset. The bank tool prepares the same asset after its first successful parse, before returning the ready preview. Neither tool downloads spreadsheet code during export.', '');
+    'The data kit warms its ExcelJS reader before enabling intake. Its startup inventory includes that asset.',
+    deferredAssets.size ? 'This build loads ExcelJS after the first successful bank statement parse.' : 'The bank worker includes its XLSX writer in its startup bundle.', '');
   for (const tool of tools) {
     const files = new Set([...tool.files, ...staticAssets([island], graph)]);
     for (const file of home.files) files.delete(file);
@@ -230,6 +232,7 @@ export async function reportSize(dist = resolve('dist')): Promise<string> {
       `| ${flacEncoder} | ${size.raw} | ${size.gzip} |`, '');
   }
   lines.push('## After the first successful bank statement parse', '', '| Chunk | Loaded when | Raw bytes | Gzip bytes |', '| --- | --- | ---: | ---: |');
+  if (!deferredAssets.size) lines.push('| None | | 0 | 0 |');
   for (const file of [...deferredAssets].sort()) {
     const size = await measure(file);
     lines.push(`| ${file} | After successful parse; before ready preview | ${size.raw} | ${size.gzip} |`);

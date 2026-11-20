@@ -15,6 +15,7 @@ import ManageLicense from '../components/ManageLicense';
 import { paymentConfig } from '../license-browser';
 import { identityGraph } from '../discovery';
 
+import LanguageMenu from '../components/LanguageMenu.astro';
 import ToolsMenu from '../components/ToolsMenu.astro';
 import { headingFallback } from '../../../../scripts/heading-fallback';
 import { toolRoutes } from '../catalog';
@@ -40,6 +41,10 @@ const fontUrl = home && locale === 'en' ? '/fonts/bricolage-grotesque-home.woff2
 const canonical = new URL(requestPath, site.url).href;
 const socialImage = new URL('/assets/social-card.jpg', site.url).href;
 const alternates = Astro.props.alternates ?? [...locales.map(locale => ({locale,href:new URL(localePath(locale, plainPath),site.url).href})), {locale:'x-default',href:new URL(plainPath,site.url).href}];
+const languageLinks = alternates.flatMap(link => {
+  const locale = locales.find(locale => locale === link.locale);
+  return locale ? [{ locale, href: new URL(link.href).pathname }] : [];
+});
 const structuredData = Astro.props.structuredData ?? { '@context': 'https://schema.org', '@graph': [
   ...identityGraph(site, locale),
   { '@type': 'WebPage', inLanguage: locale, '@id': `${canonical}#page`, url: canonical, name: title, description, isPartOf: { '@id': `${site.url}/#website` }, publisher: { '@id': `${site.url}/#organization` }, breadcrumb: { '@id': `${canonical}#breadcrumbs` } },
@@ -50,8 +55,10 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
 ] };
 ---
 <!doctype html>
-<html lang={locale}>
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="color-scheme" content="light" />{Astro.url.pathname === '/' && site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}{Astro.url.pathname === '/' && site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}<title>{title} · {site.name}</title><link rel="canonical" href={canonical} />{alternates.map(alternate => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}{!['ja', 'zh-CN'].includes(locale) && <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />}
+<html lang={locale} data-skip-locale-redirect={plainPath === '/offline/' || plainPath === '/404.html' ? '' : undefined}>
+  <head><meta charset="utf-8" />
+    {locale === 'en' && <script is:inline data-locale-redirect set:html={import.meta.env.LOCALE_REDIRECT_SCRIPT} />}
+    <meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><meta name="color-scheme" content="light" />{Astro.url.pathname === '/' && site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}{Astro.url.pathname === '/' && site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}<title>{title} · {site.name}</title><link rel="canonical" href={canonical} />{alternates.map(alternate => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}{!['ja', 'zh-CN'].includes(locale) && <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />}
     {Astro.props.preloadMascot === 'full' && <link rel="preload" as="image" type="image/avif" href={mascotSizes[0]!.avifSrc} imagesrcset={partSrcSet(mascotSizes, 'avif')} fetchpriority="high" />}
     <meta property="og:locale" content={openGraphLocale(locale)} /><meta property="og:type" content="website" /><meta property="og:title" content={`${title} · ${site.name}`} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={socialImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={`${title} · ${site.name}`} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={socialImage} />
@@ -61,7 +68,7 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
     <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png" /><link rel="icon" href="/icon-16.png" sizes="16x16" type="image/png" /><link rel="apple-touch-icon" href="/icon-180.png" /><link rel="manifest" href="/site.webmanifest" /><script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} /><slot name="head" /></head>
   <body data-usage={JSON.stringify(usageContext)}>
     <a href="#main" class="skip" data-testid="skip-content">{m.skip}</a>
-    <header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href={localePath(locale, "/")} data-testid="brand-home" aria-label={`${site.name} ${m.home}`}><img class="brand-logo" src={logo.sizes[0]!.png} srcset={logo.sizes.map((size, index) => `${size.webp} ${index + 1}x`).join(', ')} width={logo.sizes[0]!.width} height={logo.sizes[0]!.height} alt="" decoding="async" /></a><span class="brand-tagline">{m.brandTagline}</span></div><nav class="header-nav" aria-label={m.nav}><ToolsMenu locale={locale} /></nav></div></header>
+    <header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href={localePath(locale, "/")} data-testid="brand-home" aria-label={`${site.name} ${m.home}`}><img class="brand-logo" src={logo.sizes[0]!.png} srcset={logo.sizes.map((size, index) => `${size.webp} ${index + 1}x`).join(', ')} width={logo.sizes[0]!.width} height={logo.sizes[0]!.height} alt="" decoding="async" /></a><span class="brand-tagline">{m.brandTagline}</span></div><nav class="header-nav" aria-label={m.nav}><LanguageMenu locale={locale} links={languageLinks} /><ToolsMenu locale={locale} /></nav></div></header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <p>{m.footer}</p>
@@ -71,17 +78,23 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
         {Object.values(legalPages).map(page => <a href={localePath(locale, `/${page.slug}/`)} aria-current={plainPath === `/${page.slug}/` ? 'page' : undefined}>{page.title}</a>)}
         <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
       </nav>
-      <nav data-language-links class="language-links" aria-label={m.languageNav}>{alternates.filter(link=>link.locale !== 'x-default').map((link,index)=><>{index > 0 && ' · '}{link.locale === locale ? <span aria-current="page">{languageName(locale)}</span> : <a data-locale={link.locale} href={new URL(link.href).pathname}>{languageName(link.locale as Locale)}</a>}</>)}</nav>
+      <nav data-language-links class="language-links" aria-label={m.languageNav}>{languageLinks.map((link,index)=><>{index > 0 && ' · '}{link.locale === locale ? <span aria-current="page">{languageName(locale)}</span> : <a data-locale={link.locale} href={link.href} lang={link.locale} hreflang={link.locale}>{languageName(link.locale)}</a>}</>)}</nav>
       {paymentConfig && !Astro.props.staticPage && <ManageLicense client:idle locale={locale} copy={{messages:m,discovery:d}} />}
     </footer>
     <script>
       import { createUsage, pageUsageContext } from '../usage';
       import { sweepBrowserFiles } from '@repo/core/browser-cleanup';
       import { attachToolsMenu } from '../tools-menu';
+      import { rememberLocaleChoice } from '../locale-preference';
       import { registerOffline } from '../offline/register';
       if (import.meta.env.PROD) registerOffline();
       createUsage(pageUsageContext()).page();
-      document.querySelectorAll<HTMLElement>('[data-tools-menu]').forEach(attachToolsMenu);
+      document.querySelectorAll<HTMLElement>('[data-tools-menu]').forEach(menu => attachToolsMenu(menu));
+      document.querySelectorAll<HTMLElement>('[data-language-menu]').forEach(menu => attachToolsMenu(menu, { openOnHover: false }));
+      document.addEventListener('click', event => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>('[data-language-menu] a[data-locale], [data-language-links] a[data-locale]');
+        if (link?.dataset.locale) rememberLocaleChoice(link.dataset.locale);
+      });
       // Every entry route removes abandoned sessions without creating a workspace.
       const cleanup = () => { void sweepBrowserFiles().catch(() => {}); };
       cleanup();

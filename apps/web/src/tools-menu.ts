@@ -1,5 +1,5 @@
 /** Progressive enhancement for build-time anchors. CSS handles hover/focus without JS. */
-export function attachToolsMenu(root: HTMLElement) {
+export function attachToolsMenu(root: HTMLElement, { openOnHover = true } = {}) {
   const trigger = root.querySelector<HTMLButtonElement>('button')!;
   const links = [...root.querySelectorAll<HTMLAnchorElement>('a')];
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -7,13 +7,13 @@ export function attachToolsMenu(root: HTMLElement) {
   const clear = () => { clearTimeout(timer); };
   const open = (value: boolean) => { clear(); root.dataset.open = String(value); trigger.setAttribute('aria-expanded', String(value)); };
   const leave = () => { clear(); timer = setTimeout(() => { if (!root.contains(document.activeElement) || document.activeElement === trigger) open(false); }, 180); };
-  const enter = (event: PointerEvent) => { if (event.pointerType !== 'touch') open(true); };
+  const enter = (event: PointerEvent) => { if (openOnHover && event.pointerType !== 'touch') open(true); };
   const down = (event: PointerEvent) => { pointer = event.pointerType; };
-  const focus = () => { if (!returning && pointer !== 'touch') open(true); };
+  const focus = () => { if (openOnHover && !returning && pointer !== 'touch') open(true); };
   const blur = (event: FocusEvent) => { if (!root.contains(event.relatedTarget as Node | null)) open(false); };
   const click = (event: MouseEvent) => {
     if ((event.target as Element).closest('a')) open(false);
-    else if ((event.target as Element).closest('button') && (pointer === 'touch' || event.detail === 0)) open(root.dataset.open !== 'true');
+    else if ((event.target as Element).closest('button') && (!openOnHover || pointer === 'touch' || event.detail === 0)) open(root.dataset.open !== 'true');
     pointer = '';
   };
   const outside = (event: PointerEvent) => { if (!root.contains(event.target as Node)) open(false); };
@@ -30,7 +30,7 @@ export function attachToolsMenu(root: HTMLElement) {
     }
   };
   root.dataset.enhanced = 'true'; open(false);
-  root.addEventListener('pointerenter', enter); root.addEventListener('pointerleave', leave);
+  if (openOnHover) { root.addEventListener('pointerenter', enter); root.addEventListener('pointerleave', leave); }
   root.addEventListener('pointerdown', down); root.addEventListener('focusin', focus); root.addEventListener('focusout', blur);
   root.addEventListener('click', click); root.addEventListener('keydown', key); document.addEventListener('pointerdown', outside);
   return () => {

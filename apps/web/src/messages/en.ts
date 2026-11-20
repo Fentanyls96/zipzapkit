@@ -1,5 +1,6 @@
 import { site } from '../site.config';
 export const messages = {
+  languageButton: 'Change language ({language})', languageMenu: 'Choose a language',
   languageNav: 'Languages', legalTranslationNote: 'This page is a translation. If it differs from the English version, the English version applies.',
   brandTagline: site.tagline, operatorIdentity: site.operator, webBrowser: 'Web browser',
   guides: 'Guides', guidesDescription: 'Answers to file questions, with the tool ready to use.', relatedTools: 'Related tools',

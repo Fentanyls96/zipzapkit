@@ -45,6 +45,17 @@ input[type=checkbox] { min-height: 0; width: 18px; height: 18px; accent-color: v
 /* Keep the menu and its panel connected across the gap. */
 .tools-panel::before { content: ''; position: absolute; inset: -8px 0 auto; height: 8px; }
 .tools-menu:not([data-enhanced]):is(:hover,:focus-within) .tools-panel, .tools-menu[data-open=true] .tools-panel { visibility: visible; opacity: 1; transform: translateY(0); }
+.language-menu { position: relative; }
+.language-menu .tools-trigger { white-space: nowrap; }
+.language-code { display: none; }
+.tools-panel.language-panel { inset-inline-end: 0; width: max-content; min-width: 160px; padding: 8px; }
+.language-panel a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 8px; border-radius: 8px; }
+.language-panel a:hover { background: var(--mist); text-decoration: none; }
+.language-panel a[aria-current=page] { background: var(--zap-wash); }
+@media (max-width: 640px) {
+  .language-name { display: none; }
+  .language-code { display: inline; }
+}
 .menu-heading { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 16px; }
 .directory-columns { columns: 4; column-gap: 28px; }
 .directory-category { display: contents; }

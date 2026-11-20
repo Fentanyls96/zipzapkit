@@ -93,14 +93,14 @@ export function truthProblems(text: string, manifests: readonly ToolManifest[], 
     // English, plus the Spanish, Japanese and Chinese wording used in i18n/ (planner, 2026-11-19).
     const disclaimers = [
       /\b(?:scanned|scans|OCR)\b[^.!?]{0,130}\b(?:not supported|not included|not available)|\b(?:no|without)\s+OCR\b|\b(?:do|does) not support\s+(?:scanned|OCR)\b/i,
-      /\bno se (?:admite|admiten|incluye|incluyen|ofrece|hace)\b[^.!?]{0,130}\bOCR\b|\bOCR\b[^.!?]{0,130}\bno (?:se )?(?:admite|admiten|incluye|está disponible|están disponibles)\b|\b(?:sin|ni)\s+OCR\b/i,
-      /OCR[^。]{0,60}(?:対応して(?:い)?ません|非対応|含まれ(?:てい)?ません|行いません|できません)|(?:対応しておらず|対応していない)[^。]{0,60}OCR/,
-      /(?:不支持|暂不支持|不提供|不包含|没有)[^。]{0,60}OCR|OCR[^。]{0,60}(?:不支持|暂不支持|不提供|不包含)/,
+      /\bno se (?:admite|admiten|incluye|incluyen|ofrece|hace)\b[^.!?]{0,130}\bOCR\b|\bOCR\b[^.!?]{0,130}\bno (?:se )?(?:admite|admiten|incluye|está disponible|están disponibles)\b|\b(?:sin|ni)\s+OCR\b|OCR en otro lugar/i,
+      /OCR[^。]{0,60}(?:対応して(?:い)?ません|非対応|含まれ(?:てい)?ません|行いません|できません)|(?:対応しておらず|対応していない)[^。]{0,60}OCR|OCRは別のツール/,
+      /(?:不支持|暂不支持|不提供|不包含|没有)[^。]{0,60}OCR|OCR[^。]{0,60}(?:不支持|暂不支持|不提供|不包含)|其他工具进行 OCR/,
       // French, German, Portuguese, Italian (2026-11-20), including advice to use an OCR tool elsewhere.
       /OCR[^.!?]{0,80}(?:ne sont pas pris|ne sont pas prises|n[’']est pas inclus|non pris en charge)|outil d[’']OCR ailleurs/i,
       /OCR[^.!?]{0,80}(?:nicht unterstützt|nicht enthalten|ebenfalls nicht)|woanders mit OCR/i,
-      /OCR[^.!?]{0,80}não (?:são|é|está) (?:suportad|compatíve|incluíd)|não há suporte[^.!?]{0,120}OCR|OCR em outro lugar/i,
-      /OCR[^.!?]{0,80}non (?:sono |è )?(?:supportat|inclus)|OCR altrove/i,
+      /OCR[^.!?]{0,80}não (?:são|é|está) (?:suportad|compatíve|incluíd)|(?:não há|sem) suporte[^.!?]{0,120}OCR|não há OCR|OCR em outro lugar/i,
+      /OCR[^.!?]{0,80}non (?:sono |è )?(?:supportat|inclus)|OCR altrove|strumento con OCR/i,
     ];
     if (!disclaimers.some(pattern => pattern.test(context))) problems.push(`Missing unsupported disclaimer near: ${match[0]}`);
   }

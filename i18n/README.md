@@ -8,7 +8,7 @@ Stale translations: `i18n/<locale>/_stamps.json` records which English each tran
 (`node --import tsx scripts/i18n/stamp.ts <locale>` after accepting a translation). If you change English that is
 already translated, replace each affected translation with `⟦todo⟧ ` + the new English; `check.ts` fails otherwise.
 
-Locales in use: `es` (Spanish), `ja` (Japanese), `zh-CN` (Simplified Chinese, pending the contract change).
+Locales in use: `es` (Spanish), `ja` (Japanese), `zh-CN` (Simplified Chinese), `fr` (French), `de` (German), `pt` (Portuguese, Brazilian usage), `it` (Italian).
 
 ## Rules for every translated file
 
@@ -40,6 +40,44 @@ Locales in use: `es` (Spanish), `ja` (Japanese), `zh-CN` (Simplified Chinese, pe
 9. **Legal pages** are translated in full and faithfully, without adding or removing obligations.
 10. **Output is valid JSON**, UTF-8, two-space indent, ending with a newline. Straight double quotes for JSON; use
     the language's own quotation marks inside text (`«»` or `“”` for es is fine, `「」` for ja, `“”` for zh-CN).
+
+## Glossary for fr, de, pt, it (use exactly)
+
+| English | fr | de | pt (Brazil) | it |
+|---|---|---|---|---|
+| Zip-zap your files, on your device. | Vos fichiers, traités sur votre appareil. | Deine Dateien, direkt auf deinem Gerät. | Seus arquivos, processados no seu dispositivo. | I tuoi file, elaborati sul tuo dispositivo. |
+| Convert, merge, compress and more. Your files are never uploaded. | Convertir, fusionner, compresser et plus. Vos fichiers ne sont jamais envoyés. | Konvertieren, zusammenfügen, komprimieren und mehr. Deine Dateien werden nie hochgeladen. | Converta, junte, comprima e mais. Seus arquivos nunca são enviados. | Converti, unisci, comprimi e altro. I tuoi file non vengono mai caricati. |
+| No upload. No account. | Aucun envoi. Aucun compte. | Kein Upload. Kein Konto. | Sem envio. Sem conta. | Nessun caricamento. Nessun account. |
+| Stays on your device | Reste sur votre appareil | Bleibt auf deinem Gerät | Fica no seu dispositivo | Resta sul tuo dispositivo |
+| Files stay with you. | Vos fichiers restent chez vous. | Deine Dateien bleiben bei dir. | Seus arquivos ficam com você. | I tuoi file restano con te. |
+| Made for files you'd rather not upload. | Pour les fichiers que vous préférez ne pas envoyer. | Für Dateien, die du lieber nicht hochlädst. | Para arquivos que você prefere não enviar. | Per i file che preferisci non caricare. |
+| Drop files here | Déposez vos fichiers ici | Dateien hier ablegen | Solte os arquivos aqui | Trascina qui i file |
+| Choose files / Choose a file | Choisir des fichiers / Choisir un fichier | Dateien auswählen / Datei auswählen | Escolher arquivos / Escolher arquivo | Scegli i file / Scegli un file |
+| Zapping… | Traitement… | Wird verarbeitet… | Processando… | Elaborazione… |
+| All yours. | C’est prêt. | Fertig. | Pronto. | Fatto. |
+| Done in {time} | Terminé en {time} | Fertig in {time} | Concluído em {time} | Completato in {time} |
+| Start over | Recommencer | Neu beginnen | Recomeçar | Ricomincia |
+| Download / Download all | Télécharger / Tout télécharger | Herunterladen / Alle herunterladen | Baixar / Baixar tudo | Scarica / Scarica tutto |
+| Tools | Outils | Werkzeuge | Ferramentas | Strumenti |
+| Bank statement to Excel. | Relevé bancaire vers Excel. | Kontoauszug in Excel. | Extrato bancário para Excel. | Estratto conto in Excel. |
+| Balances add up | Les soldes concordent | Die Salden stimmen | Os saldos conferem | I saldi tornano |
+| Merge PDF | Fusionner PDF | PDF zusammenfügen | Juntar PDF | Unire PDF |
+| Split PDF | Diviser PDF | PDF teilen | Dividir PDF | Dividere PDF |
+| Compress PDF | Compresser PDF | PDF komprimieren | Comprimir PDF | Comprimere PDF |
+| PDF to Excel | PDF en Excel | PDF in Excel | PDF para Excel | PDF in Excel |
+| Watermark | Filigrane | Wasserzeichen | Marca d’água | Filigrana |
+| Remove photo info (metadata) | Supprimer les infos de la photo | Fotoinfos entfernen | Remover dados da foto | Rimuovere i dati della foto |
+| Compress images | Compresser des images | Bilder komprimieren | Comprimir imagens | Comprimere immagini |
+| Convert video to MP4 | Convertir une vidéo en MP4 | Video in MP4 umwandeln | Converter vídeo para MP4 | Convertire video in MP4 |
+| QR code generator | Générateur de QR code | QR-Code-Generator | Gerador de QR Code | Generatore di codici QR |
+| on this device | sur cet appareil | auf diesem Gerät | neste dispositivo | su questo dispositivo |
+| upload | envoyer (envoi) | hochladen (Upload) | enviar (envio) | caricare (caricamento) |
+| Guides | Guides | Anleitungen | Guias | Guide |
+| Privacy / Terms / Refunds / About | Confidentialité / Conditions / Remboursements / À propos | Datenschutz / Nutzungsbedingungen / Erstattungen / Über uns | Privacidade / Termos / Reembolsos / Sobre | Privacy / Termini / Rimborsi / Chi siamo |
+
+Register: `fr` uses *vous*; `de` uses informal *du* (as most consumer web tools do) consistently; `pt` uses Brazilian Portuguese
+with *você*; `it` uses informal *tu*. Use the decimal comma only in running text where the checker allows it; keep numbers
+exactly. Meta `description` at most 155 characters.
 
 ## Glossary (use exactly)
 

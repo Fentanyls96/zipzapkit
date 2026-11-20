@@ -225,7 +225,7 @@ async function checkDiscovery(directory) {
       checkFooter(html, path, locale);
       if (path.endsWith('/404.html')) assert.ok(doc.querySelector(`main a[href="${localeHref(locale, '/')}"]`), '404 must offer a link home');
       assert.equal(doc.querySelector('.privacy-chip'), null);
-      assert.equal(doc.querySelector('.site-header .header-nav').textContent.trim().startsWith(messages.tools), true);
+      assert.ok(doc.querySelector('.site-header .header-nav').textContent.includes(messages.tools), `Header must offer Tools: ${path}`); // the language button sits before it (2026-11-20)
       assert.equal(doc.querySelector('meta[property="og:image"]')?.getAttribute('content'), `${site.url}/assets/social-card.jpg`);
       assert.equal(doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content'), 'summary_large_image');
       assert.equal(doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content'), `${site.url}/assets/social-card.jpg`);

@@ -361,8 +361,8 @@ export const manifest: ToolManifest = {
   "content": {
     "en": {
       "title": "Merge PDFs and images",
-      "h1": "Merge PDFs and images.",
-      "tagline": "Put documents and pictures in one PDF.",
+      "h1": "Merge PDFs and images",
+      "tagline": "Put documents and pictures in one PDF",
       "description": "Combine PDFs, JPG, PNG, WebP, AVIF and GIF images into one PDF in your chosen order. Set page size and margins for pictures; PDF pages keep their original geometry.",
       "answer": "Merge PDFs and images combines documents and pictures into one PDF on this device. PDF pages keep their content, sizes and rotations; JPG and PNG pictures are embedded directly. Other supported images use the browser codec. Reorder files and choose picture page size and margins. Locked PDFs and HEIC images are not supported.",
       "steps": [
@@ -400,8 +400,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Merge PDFs",
-          "h1": "Merge PDFs.",
-          "tagline": "Put your PDFs in order.",
+          "h1": "Merge PDFs",
+          "tagline": "Put your PDFs in order",
           "description": "Combine PDFs into one file on your device. Reorder files before merging; page sizes, rotations and selectable text stay with their pages.",
           "answer": "Merge PDFs joins the pages of your chosen PDFs into one document on this device. Drag files into order or use the movement buttons before merging. Each page keeps its original size, rotation and selectable text. Use Unlock first for locked PDFs before merging them.",
           "steps": [
@@ -439,8 +439,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Split PDF",
-          "h1": "Split PDF.",
-          "tagline": "Choose the pages. Save the pieces.",
+          "h1": "Split PDF",
+          "tagline": "Choose the pages and save the pieces",
           "description": "Split a PDF by page ranges or every N pages. Download one PDF or a ZIP of separate pieces, with the original page sizes.",
           "answer": "Split PDF saves pieces of one PDF on this device. Enter comma separated page ranges to make one file per range, or split after each chosen number of pages. Several pieces arrive in a ZIP. The pages retain their sizes, rotation flags and existing text layers.",
           "steps": [
@@ -478,8 +478,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Organise PDF",
-          "h1": "Organise PDF.",
-          "tagline": "Put every page in place.",
+          "h1": "Organise PDF",
+          "tagline": "Put every page in place",
           "description": "Reorder, rotate, delete or duplicate PDF pages. Lazy page previews help you choose; saving keeps the original vector page contents and text.",
           "answer": "Organise PDF lets you arrange the pages of one PDF on this device. Use page previews to reorder, rotate, duplicate or remove pages before saving a copy. Only the previews are rendered as pictures. The saved PDF keeps the source page contents, sizes and existing selectable text.",
           "steps": [
@@ -518,8 +518,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Rotate PDF",
-          "h1": "Rotate PDF.",
-          "tagline": "Turn your pages the right way.",
+          "h1": "Rotate PDF",
+          "tagline": "Turn your pages the right way",
           "description": "Rotate selected PDF pages in quarter turns and save a copy. Existing rotation flags and mixed page sizes are preserved while applying your changes.",
           "answer": "Rotate PDF turns individual pages in quarter turns before saving a new PDF on this device. Each turn is added to the page’s existing rotation. Page dimensions and contents are copied without rendering them into pictures. Review the previews, then save the pages with their text still selectable.",
           "steps": [
@@ -558,8 +558,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Delete PDF pages",
-          "h1": "Delete PDF pages.",
-          "tagline": "Remove the pages you don’t need.",
+          "h1": "Delete PDF pages",
+          "tagline": "Remove the pages you don’t need",
           "description": "Remove pages from a PDF using page previews. Review the remaining pages before saving a copy, keeping text selectable and page sizes unchanged.",
           "answer": "Delete PDF pages removes the pages you choose from one PDF on this device. Review the page previews and remove unwanted pages before saving a copy. The remaining pages retain their original sizes, rotations and selectable text. At least one page must remain in the saved document.",
           "steps": [
@@ -598,8 +598,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Extract PDF pages",
-          "h1": "Extract PDF pages.",
-          "tagline": "Keep the pages you need.",
+          "h1": "Extract PDF pages",
+          "tagline": "Keep the pages you need",
           "description": "Extract selected PDF page ranges into one PDF. Enter ranges such as 1-3, 7, 10- and keep those pages in the order you choose.",
           "answer": "Extract PDF pages copies selected ranges from one PDF into a new document on this device. Enter the ranges in the order you want them to appear. All selected ranges are combined into one PDF. Each copied page retains its original size, rotation flag and existing selectable text.",
           "steps": [
@@ -638,8 +638,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "PDF to JPG",
-          "h1": "PDF to JPG.",
-          "tagline": "Get a JPG for each page.",
+          "h1": "PDF to JPG",
+          "tagline": "Get a JPG for each page",
           "description": "Render PDF pages as JPG images on your device. Choose a scale before creating a ZIP; JPG fills transparent areas with white.",
           "answer": "PDF to JPG renders each page of your PDFs into a JPEG image on this device. Choose a scale before making the images. Page rotation is included, and the background is white. JPEG can lose detail and cannot retain selectable text. Images arrive together in a ZIP with separate page names.",
           "steps": [
@@ -678,8 +678,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "PDF to PNG",
-          "h1": "PDF to PNG.",
-          "tagline": "Get a PNG for each page.",
+          "h1": "PDF to PNG",
+          "tagline": "Get a PNG for each page",
           "description": "Save each PDF page as a PNG image in a ZIP. Choose the rendering scale; pages are rendered one at a time on your device.",
           "answer": "PDF to PNG renders your PDF pages into PNG images on this device. Choose the rendering scale before making the images. Each picture includes the page’s rotation and uses a white background. Pages are processed individually, and the encoded images arrive together in a ZIP. Selectable text remains in the original PDF.",
           "steps": [
@@ -717,8 +717,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "JPG to PDF",
-          "h1": "JPG to PDF.",
-          "tagline": "Put your photos into one PDF.",
+          "h1": "JPG to PDF",
+          "tagline": "Put your photos into one PDF",
           "description": "Combine JPG photos into a PDF in your chosen order. Use each image’s size or choose A4 or Letter paper with margins.",
           "answer": "JPG to PDF places your photos into one PDF on this device. Arrange the images before saving, with one image on each page. Fit to image uses each picture’s dimensions; A4 and Letter fit it onto paper. Margins leave space around the image, and proportions are kept while fitting.",
           "steps": [
@@ -756,8 +756,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "PNG to PDF",
-          "h1": "PNG to PDF.",
-          "tagline": "Put your pictures into one PDF.",
+          "h1": "PNG to PDF",
+          "tagline": "Put your pictures into one PDF",
           "description": "Create a PDF from PNG images on your device. Reorder pictures, choose paper size and margins, and keep PNG transparency in the resulting pages.",
           "answer": "PNG to PDF puts your pictures into one PDF on this device, with one image per page. Rearrange the images and choose fit to image, A4 or Letter before saving. PNG transparency is retained in the PDF image. Margins add space around the picture, and fitting keeps its proportions.",
           "steps": [
@@ -795,8 +795,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "PDF to text",
-          "h1": "PDF to text.",
-          "tagline": "Get the words from your PDF.",
+          "h1": "PDF to text",
+          "tagline": "Get the words from your PDF",
           "description": "Extract an existing PDF text layer into a text file with page markers. Scanned text and OCR are not supported. Choose one file or several; get separate results and a ZIP.",
           "answer": "PDF to text reads existing text layers on this device, one PDF at a time. Each result contains page markers and page breaks; reading order may need review. Choose several files for separate downloads and one ZIP. Failed files do not stop the others. Scanned text and OCR are not supported.",
           "steps": [
@@ -976,8 +976,8 @@ export const manifest: ToolManifest = {
   "content": {
     "en": {
       "title": "PDF kit",
-      "h1": "Make room for your PDF.",
-      "tagline": "Merge, split, arrange. Keep the pages you need.",
+      "h1": "Make room for your PDF",
+      "tagline": "Merge, split and arrange, keeping the pages you need",
       "description": "Merge and split PDFs, arrange pages, make page images or extract text. Bring images together into a PDF, with files kept on your device.",
       "answer": "The PDF kit merges, splits and arranges PDFs on the device without uploading files. Structural edits keep page contents, sizes and rotations. It also renders page images, makes PDFs from images and extracts existing text. Use Unlock with your password for locked files; scanned text and OCR are not supported. Files are limited to 200 MB and 2000 pages total.",
       "featureList": [
@@ -1043,7 +1043,7 @@ export const manifest: ToolManifest = {
       },
       "ui": {
         ...upgradeUi,
-        privacyLine: 'No upload. No account.',
+        privacyLine: 'No upload, no account',
         fileCount: '{n} files', fileCountOne: '{n} file',
         reorderHint: 'Drag to reorder',
         addFiles: 'Add files', sortByName: 'Sort by name',
@@ -1139,10 +1139,10 @@ export const manifest: ToolManifest = {
         "actionHint.text": "One result per file, plus a ZIP", "action.text": "Get the text",
         "actionHint.remove": "Drop the pages you don't need", "action.remove": "Remove pages",
         "actionHint.extract": "Keep only the pages you pick", "action.extract": "Extract pages",
-        "bubbleIdle": "Drop your files.",
+        "bubbleIdle": "Drop your files",
         "dropHint": "PDFs, JPGs or PNGs",
         "dropHint.application/pdf": "PDF files",
-        "menuLine": "Merge, split, arrange PDF pages.",
+        "menuLine": "Merge, split, arrange PDF pages",
         "openGroup": "Open PDFs",
         "unsupportedNext": "Choose PDFs or images.",
         "accountRequirement": "No account needed.",
@@ -1251,6 +1251,6 @@ export const manifest: ToolManifest = {
 parameters.textFormat = { type: 'enum', values: ['plain', 'md'], default: 'plain' };
 (manifest.operations.find(operation => operation.id === 'text')!.output as string[]).push('text/markdown');
 manifest.actions.push({ id: 'markdown', operation: 'text', params: { mode: 'text', textFormat: 'md' }, accepts: ['application/pdf'], minFiles: 1, maxFiles: 50, rank: 81, presetId: 'pdf-to-markdown' });
-manifest.presets.push({"id": "pdf-to-markdown", "slug": "pdf-to-markdown", "params": {"mode": "text", "textFormat": "md"}, "content": {"en": {"title": "PDF to Markdown", "h1": "PDF to Markdown.", "tagline": "Headings, lists and tables from your PDF.", "description": "Convert the text of a PDF to Markdown on your device. Headings are found from type size, lists from their markers and tables from aligned columns. Pictures are left out. Scanned pages are not supported.", "answer": "PDF to Markdown reads the text layer of a PDF on this device, without uploading it, and rebuilds structure from layout. Larger type becomes headings, bullets and numbers become lists, and aligned columns become tables. Repeating page headers and page numbers are dropped. Scanned PDFs are not supported. Several files give separate results and one ZIP.", "steps": ["Choose PDFs that contain selectable text.", "Wait for the Markdown to be prepared.", "Download the Markdown file."], "faq": [{"q": "How are headings and tables found?", "a": "A PDF stores positioned text, not structure. Larger type becomes a heading, and lines whose columns line up become a table."}, {"q": "Why does my result need tidying?", "a": "Layout is inferred, so multi-column pages, complex tables and unusual fonts can come out imperfect. Check the result before relying on it."}, {"q": "Does it work on scanned PDFs?", "a": "No. Scanned pages are not supported, because this tool reads the text layer only."}, {"q": "Can I convert several PDFs?", "a": "Each PDF is converted separately, in order. Download the Markdown files one by one or together in a ZIP."}]}}});
+manifest.presets.push({"id": "pdf-to-markdown", "slug": "pdf-to-markdown", "params": {"mode": "text", "textFormat": "md"}, "content": {"en": {"title": "PDF to Markdown", "h1": "PDF to Markdown", "tagline": "Headings, lists and tables from your PDF", "description": "Convert the text of a PDF to Markdown on your device. Headings are found from type size, lists from their markers and tables from aligned columns. Pictures are left out. Scanned pages are not supported.", "answer": "PDF to Markdown reads the text layer of a PDF on this device, without uploading it, and rebuilds structure from layout. Larger type becomes headings, bullets and numbers become lists, and aligned columns become tables. Repeating page headers and page numbers are dropped. Scanned PDFs are not supported. Several files give separate results and one ZIP.", "steps": ["Choose PDFs that contain selectable text.", "Wait for the Markdown to be prepared.", "Download the Markdown file."], "faq": [{"q": "How are headings and tables found?", "a": "A PDF stores positioned text, not structure. Larger type becomes a heading, and lines whose columns line up become a table."}, {"q": "Why does my result need tidying?", "a": "Layout is inferred, so multi-column pages, complex tables and unusual fonts can come out imperfect. Check the result before relying on it."}, {"q": "Does it work on scanned PDFs?", "a": "No. Scanned pages are not supported, because this tool reads the text layer only."}, {"q": "Can I convert several PDFs?", "a": "Each PDF is converted separately, in order. Download the Markdown files one by one or together in a ZIP."}]}}});
 Object.assign(manifest.content.en.paramLabels, { textFormat: 'Text format', plain: 'Plain text', md: 'Markdown' });
 Object.assign(manifest.content.en.ui, { 'text/markdown': 'Markdown', 'action.markdown': 'PDF to Markdown', 'actionHint.markdown': 'Headings, lists and tables, plus a ZIP', 'question.markdown': 'Want this PDF as Markdown?', 'help.markdown': 'Headings, lists and tables are worked out from the layout. Download it when ready.', 'buttonPlain.markdown': 'Make Markdown', 'outcomePlain.markdown': "You'll get **one Markdown file**.", 'done.markdown': 'Your Markdown is ready.' });

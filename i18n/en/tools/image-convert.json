@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Image converter",
-    "h1": "Convert images.",
-    "tagline": "JPG, PNG or WebP. Resize if you like.",
+    "h1": "Convert images",
+    "tagline": "JPG, PNG or WebP, resized if you like",
     "description": "Convert, crop, rotate or flip images, render SVGs to PNG and make favicons. Preview changes and download results on your device.",
     "answer": "Convert raster images, crop, rotate or flip them, render sanitised SVGs to PNG, or make favicon bundles on your device. A live preview shows crop and rotation changes before saving. Browser decoders determine supported raster formats; animations use the first frame. Outputs omit source metadata. HEIC and HEIF are not supported.",
     "featureList": [
@@ -255,8 +255,8 @@
       "dimensions": "{width} × {height} px",
       "select": "Preview {name}",
       "previewError": "Couldn't show the preview. You can still download the result.",
-      "menuLine": "Change format, resize, download images.",
-      "bubbleIdle": "Drop your images.",
+      "menuLine": "Change format, resize, download images",
+      "bubbleIdle": "Drop your images",
       "dropHint": "JPG, PNG, WebP, AVIF or GIF",
       "help": "Open image help",
       "controls": "File controls",
@@ -331,7 +331,7 @@
       "outcomePlain.stitch": "Get one picture in the order shown.",
       "buttonPlain.split": "Split image",
       "outcomePlain.split": "Get numbered tiles and one ZIP.",
-      "extra.lock": "No upload. No account.",
+      "extra.lock": "No upload, no account",
       "extra.placeholder": "For verification only",
       "extra.hex": "Hex colour",
       "extra.background": "Background colour",
@@ -426,8 +426,8 @@
   "presets": {
     "png-to-jpg": {
       "title": "PNG to JPG",
-      "h1": "PNG to JPG.",
-      "tagline": "Drop your PNGs. Get JPGs.",
+      "h1": "PNG to JPG",
+      "tagline": "Drop in PNGs, get JPGs",
       "description": "Convert PNG images to JPEG on your device. Choose a background for transparent areas and adjust JPEG quality before downloading.",
       "answer": "PNG to JPG converts PNG images to JPEG on this device without uploading them. Transparent areas are filled with the background colour you choose, because JPEG has no transparency. Set the JPEG quality, resize if needed and compare the preview. Several files convert together, with separate downloads and one ZIP. Source metadata is not copied.",
       "steps": [
@@ -452,8 +452,8 @@
     },
     "jpg-to-png": {
       "title": "JPG to PNG",
-      "h1": "JPG to PNG.",
-      "tagline": "Drop your JPGs. Get PNGs.",
+      "h1": "JPG to PNG",
+      "tagline": "Drop in JPGs, get PNGs",
       "description": "Create a PNG from a JPEG locally. PNG preserves the decoded pixels, but cannot recover detail already removed by JPEG compression.",
       "answer": "JPG to PNG decodes JPEG images on this device and saves the same pixels as PNG without uploading them. PNG stores those pixels exactly, so no further detail is lost, but detail already removed by JPEG compression does not return. Files often grow. Several images convert together, with separate downloads and one ZIP. Source metadata is not copied.",
       "steps": [
@@ -478,8 +478,8 @@
     },
     "webp-to-jpg": {
       "title": "WebP to JPG",
-      "h1": "WebP to JPG.",
-      "tagline": "Drop your WebPs. Get JPGs.",
+      "h1": "WebP to JPG",
+      "tagline": "Drop in WebPs, get JPGs",
       "description": "Open WebP images with your browser decoder and save JPEG copies for apps that need them. Transparent pixels use your chosen background.",
       "answer": "WebP to JPG opens WebP images with your browser's decoder and saves JPEG copies on this device, without uploads. Transparent pixels are filled with the background colour you choose. Set JPEG quality and optional resizing, then compare the preview. Animated WebP files use the first frame. Several images convert together, with separate downloads and one ZIP.",
       "steps": [
@@ -504,8 +504,8 @@
     },
     "jpg-to-webp": {
       "title": "JPG to WebP",
-      "h1": "JPG to WebP.",
-      "tagline": "Drop your JPGs. Get WebPs.",
+      "h1": "JPG to WebP",
+      "tagline": "Drop in JPGs, get WebPs",
       "description": "Convert JPEG photos to WebP with adjustable quality and optional resizing. WebP output is available only when your browser can encode it.",
       "answer": "JPG to WebP re-encodes JPEG photos as WebP on this device, without uploading them. Choose the quality, resize if needed and compare the size and preview before downloading. WebP output depends on your browser's encoder, and the page says so when it is unavailable. Several photos convert together, with separate downloads and one ZIP.",
       "steps": [
@@ -530,8 +530,8 @@
     },
     "png-to-webp": {
       "title": "PNG to WebP",
-      "h1": "PNG to WebP.",
-      "tagline": "Drop your PNGs. Get WebPs.",
+      "h1": "PNG to WebP",
+      "tagline": "Drop in PNGs, get WebPs",
       "description": "Convert PNG artwork to WebP while keeping transparency. WebP uses the selected quality setting; compare the result before downloading.",
       "answer": "PNG to WebP converts PNG artwork and screenshots to WebP on this device, without uploads, and keeps transparency. WebP uses the quality you choose, so fine detail can change; compare the preview and size before downloading. Output depends on your browser's WebP encoder. Several images convert together, with separate downloads and one ZIP.",
       "steps": [
@@ -556,8 +556,8 @@
     },
     "compress-jpg": {
       "title": "Compress JPG",
-      "h1": "Compress JPG.",
-      "tagline": "Drop your JPGs. Choose their quality.",
+      "h1": "Compress JPG",
+      "tagline": "Drop your JPGs and choose their quality",
       "description": "Reencode JPEG photos at your chosen quality. Compare the output size and preview; the result may be larger than the original.",
       "answer": "Compress JPG re-encodes JPEG photos at the quality you choose, on this device and without uploads. Lower quality gives smaller files and more visible artefacts. The page shows the new size beside a preview, and a result can be larger than the original when the source was already compressed. Resizing reduces size further. Metadata is not copied.",
       "steps": [
@@ -582,8 +582,8 @@
     },
     "resize-image": {
       "title": "Resize image",
-      "h1": "Resize images.",
-      "tagline": "Drop your images. Choose their size.",
+      "h1": "Resize images",
+      "tagline": "Drop your images and choose their size",
       "description": "Resize images to fit within your chosen dimensions, preserving aspect ratio and never enlarging the original. Set your limits before converting.",
       "answer": "Resize image scales pictures down to fit inside the width and height you set, on this device and without uploads. Proportions are kept unless you turn that off, and an image is never enlarged beyond its original size. Save as JPG, PNG or WebP. Several images resize together, with separate downloads and one ZIP.",
       "steps": [
@@ -608,8 +608,8 @@
     },
     "crop-image": {
       "title": "Crop image",
-      "h1": "Crop image.",
-      "tagline": "Keep the part you want.",
+      "h1": "Crop image",
+      "tagline": "Keep the part you want",
       "description": "Crop an image with a free selection, square, 4:3, 16:9 or custom ratio. Adjust the area while a live preview shows the result.",
       "steps": [
         "Choose one image to crop.",
@@ -634,8 +634,8 @@
     },
     "rotate-image": {
       "title": "Rotate image",
-      "h1": "Rotate image.",
-      "tagline": "Turn it around. Flip it over.",
+      "h1": "Rotate image",
+      "tagline": "Turn it around or flip it over",
       "description": "Rotate an image in quarter turns or mirror it horizontally and vertically. Check the live preview, then save the transformed image as PNG.",
       "steps": [
         "Choose the image to turn.",
@@ -660,8 +660,8 @@
     },
     "svg-to-png": {
       "title": "SVG to PNG",
-      "h1": "SVG to PNG.",
-      "tagline": "Give your SVG a pixel size.",
+      "h1": "SVG to PNG",
+      "tagline": "Give your SVG a pixel size",
       "description": "Render an SVG as PNG at the width and height you choose. Scripts, styles and external references are removed before the platform renders it. Choose several SVG files for separate PNG results and a ZIP.",
       "steps": [
         "Choose a plain SVG file.",
@@ -686,8 +686,8 @@
     },
     "favicon-generator": {
       "title": "Make a favicon",
-      "h1": "Make a favicon.",
-      "tagline": "Give your site its small face.",
+      "h1": "Make a favicon",
+      "tagline": "Give your site its small face",
       "description": "Create a favicon ZIP from one image. Get favicon.ico with 16×16, 32×32 and 48×48 icons, PNG sizes and a ready HTML snippet.",
       "steps": [
         "Choose one image for your icon.",
@@ -712,8 +712,8 @@
     },
     "remove-exif": {
       "title": "Remove photo details",
-      "h1": "Remove photo details.",
-      "tagline": "Keep the picture. Leave the details behind.",
+      "h1": "Remove photo details",
+      "tagline": "Keep the picture, leave the details behind",
       "description": "Remove Exif, location, comments and other hidden metadata from JPEG, PNG and WebP photos without re-encoding. Review details first; batches download as ZIP.",
       "answer": "Remove photo details rewrites JPEG, PNG and WebP containers on your device without re-encoding image data. It removes Exif, XMP, comments and other supported metadata while retaining colour profiles and animation. JPEG display orientation is kept in a minimal Exif record. Review detected details before removal. Several photos produce one ZIP; damaged containers are rejected.",
       "steps": [
@@ -742,8 +742,8 @@
     },
     "remove-photo-location": {
       "title": "Remove photo location",
-      "h1": "Remove photo location.",
-      "tagline": "Share the picture without its location.",
+      "h1": "Remove photo location",
+      "tagline": "Share the picture without its location",
       "description": "Check for photo location metadata, then remove it along with camera details and comments. JPEG, PNG and WebP image data stays unchanged.",
       "answer": "Remove photo location checks JPEG, PNG and WebP metadata on your device, then removes supported metadata containers without re-encoding the picture. GPS presence is shown before removal, alongside detected camera, date, software and comments. Colour profiles, animation and JPEG display orientation are preserved. Several photos download together as ZIP. Locations visible in the picture remain visible.",
       "steps": [
@@ -772,8 +772,8 @@
     },
     "add-watermark-to-image": {
       "title": "Add a watermark to an image",
-      "h1": "Add a watermark.",
-      "tagline": "Put your text on a picture.",
+      "h1": "Add a watermark",
+      "tagline": "Put your text on a picture",
       "description": "Add a text watermark to an image. Pick a corner or repeat the mark across the picture, then check the preview and download.",
       "answer": "Put a name, date or note on a picture with a text watermark. Pick the size, colour and position, or repeat the mark across the picture. Preview the text before saving each picture or a ZIP. A visible watermark marks a copy that someone can still edit or share.",
       "steps": [
@@ -802,8 +802,8 @@
     },
     "watermark-id-copy": {
       "title": "Watermark an ID copy",
-      "h1": "Watermark an ID copy.",
-      "tagline": "Mark your copy with its purpose.",
+      "h1": "Watermark an ID copy",
+      "tagline": "Mark your copy with its purpose",
       "description": "Add your own note across an ID copy. Check that the document stays readable before you download it.",
       "answer": "Put a note on an ID copy to show who it is for or why it was made. The tool starts with a light, angled mark across the picture. You supply the text and can check the document’s readability in the preview before you download the marked copy.",
       "steps": [
@@ -832,8 +832,8 @@
     },
     "black-and-white-image": {
       "title": "Make an image black and white",
-      "h1": "Make images black and white.",
-      "tagline": "Turn colours into shades of grey.",
+      "h1": "Make images black and white",
+      "tagline": "Turn colours into shades of grey",
       "description": "Make a photo or screenshot black and white. Check the grey tones in the preview and save as JPG, PNG or WebP.",
       "answer": "Black and white converts the colours in a picture to shades of grey. The picture keeps its dimensions, and PNG and WebP can keep clear areas. Use it on a single picture or on a batch, then download each image or collect them in a ZIP.",
       "steps": [
@@ -858,8 +858,8 @@
     },
     "pad-image-to-square": {
       "title": "Pad an image to a square",
-      "h1": "Fit images to a square.",
-      "tagline": "Keep the whole picture inside a square.",
+      "h1": "Fit images to a square",
+      "tagline": "Keep the whole picture inside a square",
       "description": "Make an image square by adding space around it. Choose a colour or clear padding and preview the whole picture.",
       "answer": "Make an image square by adding space to its shorter side. The picture is centred and keeps its original size and pixels before encoding. You can pick another ratio or enter your own. Fill the extra space with any colour or leave it clear for use on another background.",
       "steps": [
@@ -884,8 +884,8 @@
     },
     "add-border-to-image": {
       "title": "Add a border to an image",
-      "h1": "Add an image border.",
-      "tagline": "Put the same border on every side.",
+      "h1": "Add an image border",
+      "tagline": "Put the same border on every side",
       "description": "Add an even border around a photo or screenshot. Choose its thickness and colour, then preview and download.",
       "answer": "Add an even border outside every edge of a picture. The thickness is a percentage of the shorter side. The picture inside the border keeps its original dimensions. Set the colour and preview the result, then download one picture or a ZIP of the batch.",
       "steps": [
@@ -910,8 +910,8 @@
     },
     "combine-images-vertically": {
       "title": "Combine images vertically",
-      "h1": "Combine images vertically.",
-      "tagline": "Stack your pictures into one long image.",
+      "h1": "Combine images vertically",
+      "tagline": "Stack your pictures into one long image",
       "description": "Stack photos or screenshots into one long picture. Reorder them, set a gap and choose how to fit their widths.",
       "answer": "Combine two or more images in the order you set. Stack them vertically for a long screenshot, or lay them side by side. You can match their widths or heights, or keep each image at its own size. Add a gap to give each picture room.",
       "steps": [
@@ -936,8 +936,8 @@
     },
     "split-image-grid": {
       "title": "Split an image into a grid",
-      "h1": "Split an image into tiles.",
-      "tagline": "Get numbered tiles and one ZIP.",
+      "h1": "Split an image into tiles",
+      "tagline": "Get numbered tiles and one ZIP",
       "description": "Cut an image into a grid of numbered tiles. Choose rows and columns or make square tiles, then download a ZIP.",
       "answer": "Split one picture into a grid and get numbered files in reading order. Download the tiles individually or together in a ZIP. Square tiles crop the picture around its centre before splitting. For a social grid, start with the last tile and post the rest in reverse order.",
       "steps": [

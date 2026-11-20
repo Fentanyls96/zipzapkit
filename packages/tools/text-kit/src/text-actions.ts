@@ -52,8 +52,8 @@ export const textOperations: OperationSpec[] = [
 const pages = [
   {
     id: 'srt-to-vtt', operation: 'subtitles', params: { mode: 'subtitles', subFormat: 'vtt' }, accepts: ['application/x-subrip'],
-    title: 'SRT to VTT', h1: 'Convert SRT to VTT.',
-    tagline: 'Make SRT subtitles work on the web.',
+    title: 'SRT to VTT', h1: 'Convert SRT to VTT',
+    tagline: 'Make SRT subtitles work on the web',
     description: 'Convert SRT subtitles to WebVTT for browser video players, with the option to shift cue timing.',
     answer: 'Convert SRT subtitles to WebVTT with a WEBVTT header and dot milliseconds for browser video players. The converter accepts SRT with CRLF, a UTF-8 BOM or missing cue numbers. Bold, italic and underline tags are kept. Other tags are removed and reported, while the words in the cue stay.',
     steps: ['Choose an SRT file.', 'Convert to WebVTT.', 'Download the VTT file.'],
@@ -66,8 +66,8 @@ const pages = [
   },
   {
     id: 'vtt-to-srt', operation: 'subtitles', params: { mode: 'subtitles', subFormat: 'srt' }, accepts: ['text/vtt'],
-    title: 'VTT to SRT', h1: 'Convert VTT to SRT.',
-    tagline: 'Make WebVTT subtitles work as SRT.',
+    title: 'VTT to SRT', h1: 'Convert VTT to SRT',
+    tagline: 'Make WebVTT subtitles work as SRT',
     description: 'Convert WebVTT to numbered SRT subtitles with comma milliseconds and readable cue text.',
     answer: 'Convert WebVTT subtitles to SRT, including cues with times written without hours. The converter numbers the cues from one and writes comma milliseconds so players can read the result as SRT. It reports removed style, region and note blocks, and cue settings. Dialogue stays when speaker tags are removed.',
     steps: ['Choose a VTT file.', 'Convert to SRT.', 'Download the SRT file.'],
@@ -80,8 +80,8 @@ const pages = [
   },
   {
     id: 'shift-subtitle-timing', operation: 'subtitles', params: { mode: 'subtitles', subFormat: 'same' }, accepts: subtitles,
-    title: 'Shift subtitle timing', h1: 'Shift subtitle timing.',
-    tagline: 'Move SRT or VTT cues earlier or later.',
+    title: 'Shift subtitle timing', h1: 'Shift subtitle timing',
+    tagline: 'Move SRT or VTT cues earlier or later',
     description: 'Sync SRT or WebVTT subtitles by shifting cue times in milliseconds. Start with any cue and keep the original format.',
     answer: 'Shift SRT or WebVTT cue times by a positive or negative number of milliseconds. The starting cue and all later cues move together. Cues that end at or before zero are removed, and any remaining negative start time is set to zero. By default the download keeps your subtitle format.',
     steps: ['Choose an SRT or VTT file.', 'Enter the shift and starting cue.', 'Shift and download the subtitles.'],
@@ -94,8 +94,8 @@ const pages = [
   },
   {
     id: 'convert-to-utf8', operation: 'encoding', params: { mode: 'encoding' }, accepts: textTypes,
-    title: 'Convert text to UTF-8', h1: 'Convert text to UTF-8.',
-    tagline: 'Fix garbled text in plain files.',
+    title: 'Convert text to UTF-8', h1: 'Convert text to UTF-8',
+    tagline: 'Fix garbled text in plain files',
     description: 'Fix garbled text (乱码) by converting GBK, Shift_JIS or another text encoding to UTF-8. Check the preview before downloading.',
     answer: 'Convert text such as GBK, Shift_JIS or Windows-1251 to UTF-8. Automatic encoding detection is statistical and can be wrong on short files. Check the preview and choose another source encoding if needed. The download keeps the file name and extension, with an option to keep or change line endings.',
     steps: ['Choose a text file.', 'Convert and check the preview.', 'Download or try another source encoding.'],
@@ -108,8 +108,8 @@ const pages = [
   },
   {
     id: 'csv-utf8-for-excel', operation: 'encoding', params: { mode: 'encoding', bom: true }, accepts: ['text/csv'],
-    title: 'UTF-8 CSV for Excel', h1: 'Fix CSV text for Excel.',
-    tagline: 'Keep accents and Chinese readable in Excel.',
+    title: 'UTF-8 CSV for Excel', h1: 'Fix CSV text for Excel',
+    tagline: 'Keep accents and Chinese readable in Excel',
     description: 'Convert a CSV to UTF-8 with a BOM so Excel reads accented letters and Chinese characters correctly.',
     answer: 'Convert a CSV to UTF-8 with a byte order mark (BOM) that helps Excel recognise the encoding. The data remains CSV with the same name. Review the preview to make sure accents and Chinese characters are correct before downloading, and pick another source encoding if the preview looks wrong.',
     steps: ['Choose your CSV file.', 'Convert and check the preview.', 'Download the CSV and open it in Excel.'],
@@ -122,8 +122,8 @@ const pages = [
   },
   {
     id: 'compare-text-files', operation: 'compare', params: { mode: 'compare' }, accepts: textTypes,
-    title: 'Compare text files', h1: 'Compare two text files.',
-    tagline: 'See what changed between versions.',
+    title: 'Compare text files', h1: 'Compare two text files',
+    tagline: 'See what changed between versions',
     description: 'Compare two text files and download an HTML report and a unified patch. Choose whether to ignore case, whitespace or line endings.',
     answer: 'Compare two files with the original first and the revised file second. Download a standalone HTML report and a unified patch that can turn the original text into the revised text. If the files match under your settings, no downloads are needed. The report opens without a network connection.',
     steps: ['Choose the original and revised files.', 'Check their order and compare.', 'Download the patch and HTML report.'],

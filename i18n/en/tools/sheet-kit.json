@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Data kit",
-    "h1": "Make room for your data.",
-    "tagline": "Convert, combine and clean your tables.",
+    "h1": "Make room for your data",
+    "tagline": "Convert, combine and clean your tables",
     "description": "Convert Excel, CSV and JSON, combine matching tables, clean rows or split files. Check your data on your device.",
     "answer": "The data kit converts, sorts, filters, compares and joins CSV, TSV and Excel tables on your device. JSON conversion, row cleanup, combining and splitting are also available. Delimited data is read in chunks; Excel input has a workbook size limit. Text stays text by default. CSV exports protect formula starters by default. The tool uses stored values from source formulas.",
     "featureList": [
@@ -192,9 +192,9 @@
       "application/x-ndjson": "NDJSON",
       "application/zip": "ZIP",
       "workspace": "Your data",
-      "bubbleIdle": "Drop your tables.",
+      "bubbleIdle": "Drop your tables",
       "dropHint": "Excel, CSV, TSV or JSON",
-      "menuLine": "Convert, combine and clean tables.",
+      "menuLine": "Convert, combine and clean tables",
       "openGroup": "Open data",
       "unsupportedNext": "Choose a table or workbook.",
       "accountRequirement": "No account needed.",
@@ -436,8 +436,8 @@
   "presets": {
     "xlsx-to-csv": {
       "title": "Excel to CSV",
-      "h1": "Excel to CSV.",
-      "tagline": "Turn workbook sheets into CSV files.",
+      "h1": "Excel to CSV",
+      "tagline": "Turn workbook sheets into CSV files",
       "description": "Choose the sheets you need from your workbook. Each selected sheet becomes a CSV, and several arrive in a ZIP. Cells use stored values; formulas are not recalculated. Check the preview before saving, especially dates and formula results. Your original workbook stays as it was, on this device. Choose one file or several; get separate results and a ZIP.",
       "answer": "Excel to CSV reads XLSX workbooks on this device and exports worksheets as CSV. Several workbooks run separately, with individual results and one ZIP; multiple sheets within a workbook are packaged together. Cells use stored values and formulas are not recalculated. Review dates and formula results. A failed workbook does not stop the others.",
       "steps": [
@@ -470,8 +470,8 @@
     },
     "csv-to-xlsx": {
       "title": "CSV to Excel",
-      "h1": "CSV to Excel.",
-      "tagline": "Put your tables into one workbook.",
+      "h1": "CSV to Excel",
+      "tagline": "Put your tables into one workbook",
       "description": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection. ZIP codes, phone numbers and long IDs keep their characters. Tables that exceed a sheet’s row limit continue on another sheet without dropping rows.",
       "answer": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection. ZIP codes, phone numbers and long IDs keep their characters. Tables that exceed a sheet’s row limit continue on another sheet without dropping rows.",
       "steps": [
@@ -496,8 +496,8 @@
     },
     "csv-to-json": {
       "title": "CSV to JSON",
-      "h1": "CSV to JSON.",
-      "tagline": "Turn table rows into JSON objects.",
+      "h1": "CSV to JSON",
+      "tagline": "Turn table rows into JSON objects",
       "description": "Convert CSV rows into a JSON array of objects on this device. The first row supplies the keys, and cell values remain strings. Check the detected delimiter and encoding before converting. Repeated or blank column names need fixing first, so one field cannot silently replace another in the result. Choose one file or several; get separate results and a ZIP.",
       "answer": "CSV to JSON reads tables on this device and writes arrays of objects. The first row supplies keys and cell values remain strings; repeated or blank column names are rejected. Several files run separately with individual downloads and one ZIP. Detection uses encoding and delimiter defaults; review uncertain input separately. Failed files do not stop others.",
       "steps": [
@@ -526,8 +526,8 @@
     },
     "json-to-csv": {
       "title": "JSON to CSV",
-      "h1": "JSON to CSV.",
-      "tagline": "Give your JSON a table shape.",
+      "h1": "JSON to CSV",
+      "tagline": "Give your JSON a table shape",
       "description": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected by default. Choose one file or several; get separate results and a ZIP.",
       "answer": "JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected by default. Several files produce independent results and one ZIP. A failed file does not stop the others.",
       "steps": [
@@ -560,8 +560,8 @@
     },
     "tsv-to-csv": {
       "title": "TSV to CSV",
-      "h1": "TSV to CSV.",
-      "tagline": "Swap tabs for commas. Keep text.",
+      "h1": "TSV to CSV",
+      "tagline": "Swap tabs for commas, keep the text",
       "description": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection by default. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
       "answer": "TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection by default. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
       "steps": [
@@ -594,8 +594,8 @@
     },
     "merge-csv": {
       "title": "Combine CSV files",
-      "h1": "Combine CSV files.",
-      "tagline": "Bring matching tables into one file.",
+      "h1": "Combine CSV files",
+      "tagline": "Bring matching tables into one file",
       "description": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so tables with a different column order still line up. A heading found in only some tables gets blank cells in the others. Headers appear once in the result, and rows keep the chosen file order.",
       "answer": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so tables with a different column order still line up. A heading found in only some tables gets blank cells in the others. Headers appear once in the result, and rows keep the chosen file order.",
       "steps": [
@@ -624,8 +624,8 @@
     },
     "split-csv": {
       "title": "Split CSV",
-      "h1": "Split CSV.",
-      "tagline": "Give each part its own CSV.",
+      "h1": "Split CSV",
+      "tagline": "Give each part its own CSV",
       "description": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value. Each file keeps the header. Group values remain in the data, while safe numbered file names avoid collisions and path characters.",
       "answer": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value. Each file keeps the header. Group values remain in the data, while safe numbered file names avoid collisions and path characters.",
       "steps": [
@@ -654,8 +654,8 @@
     },
     "remove-duplicate-rows": {
       "title": "Remove duplicate rows",
-      "h1": "Remove duplicate rows.",
-      "tagline": "Keep one copy of each row.",
+      "h1": "Remove duplicate rows",
+      "tagline": "Keep one copy of each row",
       "description": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep. The workspace shows how many rows each step removed. Duplicate checks compare complete rows before the chosen columns are saved.",
       "answer": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep. The workspace shows how many rows each step removed. Duplicate checks compare complete rows before the chosen columns are saved.",
       "steps": [
@@ -684,8 +684,8 @@
     },
     "sort-csv": {
       "title": "Sort CSV",
-      "h1": "Put rows in order.",
-      "tagline": "Choose columns. Keep equal rows together.",
+      "h1": "Put rows in order",
+      "tagline": "Choose columns, keep equal rows together",
       "description": "Sort CSV from CSV, TSV or Excel on your device. Add columns in priority order. Text stays text in the result.",
       "answer": "Sort CSV orders CSV, TSV and Excel tables on your device by one or more columns. Choose text, number, ISO date or detected value ordering for each column, in either direction. Equal values keep their original order. Heading detection can be overridden. Values remain text in CSV output, with formula starters protected. Several tables download as ZIP.",
       "steps": [
@@ -714,8 +714,8 @@
     },
     "filter-csv": {
       "title": "Filter CSV",
-      "h1": "Keep the rows you need.",
-      "tagline": "Pick columns. Filter rows. Replace text.",
+      "h1": "Keep the rows you need",
+      "tagline": "Pick columns, filter rows, replace text",
       "description": "Filter CSV from CSV, TSV or Excel on your device. Filters must all match. Pick and reorder columns, then choose replacements.",
       "answer": "Filter CSV keeps matching rows and selected columns from CSV, TSV and Excel tables on your device. Keep or drop columns, reorder the output, and combine contains, equals, empty and numeric comparisons. Literal find and replace applies within one chosen column after filtering. Values remain text, and CSV formula starters are protected by default. Several tables download as ZIP.",
       "steps": [
@@ -744,8 +744,8 @@
     },
     "compare-csv": {
       "title": "Compare tables",
-      "h1": "See what changed.",
-      "tagline": "Two tables. One clear change report.",
+      "h1": "See what changed",
+      "tagline": "Two tables, one clear change report",
       "description": "Compare tables from CSV, TSV or Excel on your device. Choose keys or row position. The report names every changed column.",
       "answer": "Compare tables checks two CSV, TSV or Excel tables on your device using a key column or row position. Matching column headings are required. The preview and downloadable CSV or Excel report identify added rows, removed rows and changed cells with their column names and before and after values. Duplicate keys require correction or comparison by position.",
       "steps": [
@@ -774,8 +774,8 @@
     },
     "merge-csv-by-column": {
       "title": "Join tables",
-      "h1": "Bring two tables together.",
-      "tagline": "Match a column. Bring the details over.",
+      "h1": "Bring two tables together",
+      "tagline": "Match a column and bring the details over",
       "description": "Join tables from CSV, TSV or Excel on your device. Choose each key and the columns to bring from the second table.",
       "answer": "Join tables matches two CSV, TSV or Excel tables by selected key columns on your device. It keeps every first table row and brings chosen columns from the second table. Matching uses exact text, including spaces and letter case. Duplicate lookup keys use their first source row. A ZIP contains the joined CSV and an unmatched and duplicate key report.",
       "steps": [

@@ -124,8 +124,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Zip files",
-          "h1": "Zip files.",
-          "tagline": "Put your files in one ZIP.",
+          "h1": "Zip files",
+          "tagline": "Put your files in one ZIP",
           "description": "Pack up to 500 files into a standard ZIP. Choose compression and keep dropped folder names, or flatten them into one folder.",
           "steps": [
             "Choose the files to pack.",
@@ -150,8 +150,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Unzip files",
-          "h1": "Unzip files.",
-          "tagline": "Look inside. Take what you need.",
+          "h1": "Unzip files",
+          "tagline": "Look inside and take what you need",
           "description": "List ZIP entries and their packed and expanded sizes. Download one file, a selection or every safe file. Unsafe entries are skipped and counted; size and compression limits still stop the archive.",
           "steps": [
             "Open a standard ZIP archive.",
@@ -173,8 +173,8 @@ export const manifest: ToolManifest = {
   "content": {
     "en": {
       "title": "ZIP files",
-      "h1": "Zip your files.",
-      "tagline": "Pack files together. Look inside a ZIP.",
+      "h1": "Zip your files",
+      "tagline": "Pack files together or look inside a ZIP",
       "description": "Create ZIP archives or inspect and extract their files on your device. Choose compression, keep folder paths and download selected entries.",
       "answer": "Create ZIP archives or extract selected files on your device without uploads. Choose compression and keep folders when packing. Unzipping skips unsafe paths, symbolic links and later duplicate names, and shows the skipped count. Expanded size and compression limits reject the whole archive. Locked archives, ZIP64 and other formats are not supported.",
       "featureList": [
@@ -247,8 +247,8 @@ export const manifest: ToolManifest = {
         "cancel": "Cancel",
         "accountRequirement": "No account needed.",
         "browserStorage": "Temporary files use browser storage. Start over clears this session.",
-        "menuLine": "Pack files, open ZIP archives.",
-        "bubbleIdle": "Drop your files.",
+        "menuLine": "Pack files, open ZIP archives",
+        "bubbleIdle": "Drop your files",
         "dropHint": "Files or a ZIP archive",
         "openGroup": "ZIP files",
         "unsupportedNext": "Choose another file.",

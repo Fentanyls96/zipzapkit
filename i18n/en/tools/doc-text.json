@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Document text",
-    "h1": "Get the words.",
-    "tagline": "Documents to Markdown, text or HTML.",
+    "h1": "Get the words",
+    "tagline": "Documents to Markdown, text or HTML",
     "description": "Export DOCX as text, Markdown or HTML with extracted images. Turn Markdown into clean HTML, or let your browser print it to PDF.",
     "answer": "This tool reads DOCX documents into text, Markdown or HTML on your device. Headings, lists, tables, links and emphasis carry into structured exports, with images saved alongside in a ZIP. Page layout, headers, footers and fonts do not carry over. Markdown becomes HTML; your browser makes the PDF through printing.",
     "featureList": [
@@ -90,8 +90,8 @@
       "cancel": "Cancel",
       "accountRequirement": "No account needed.",
       "browserStorage": "Temporary files use browser storage. Start over clears this session.",
-      "menuLine": "Documents to Markdown or text.",
-      "bubbleIdle": "Drop your document.",
+      "menuLine": "Documents to Markdown or text",
+      "bubbleIdle": "Drop your document",
       "dropHint": "DOCX or Markdown",
       "openGroup": "Document text",
       "unsupportedNext": "Choose another file.",
@@ -254,8 +254,8 @@
     "docx-to-text": {
       "answer": "Word to text reads DOCX documents on this device and exports their words as plain text. Several documents run separately, with individual downloads and one results ZIP. Embedded pictures are packaged beside each document result. Formatting and page layout are not preserved. A failed document does not stop the others; legacy DOC files cannot be read.",
       "title": "Word to text",
-      "h1": "Word to text.",
-      "tagline": "Keep the words. Choose text.",
+      "h1": "Word to text",
+      "tagline": "Keep the words, choose text",
       "description": "Read the words from a DOCX as plain text. Document images are extracted into a ZIP; page layout and fonts are left behind. Choose one file or several; get separate results and a ZIP.",
       "steps": [
         "Open your DOCX file.",
@@ -280,8 +280,8 @@
     "docx-to-markdown": {
       "answer": "Word to Markdown reads DOCX documents on this device, preserving supported headings, lists, tables, links and emphasis as Markdown. Embedded pictures are packaged beside each result. Choose several documents for individual downloads and one results ZIP; failures are reported per file. Office page layout is not preserved, and legacy DOC files cannot be read.",
       "title": "Word to Markdown",
-      "h1": "Word to Markdown.",
-      "tagline": "Keep the words. Choose Markdown.",
+      "h1": "Word to Markdown",
+      "tagline": "Keep the words, choose Markdown",
       "description": "Convert DOCX content into Markdown with headings, emphasis, lists, links and tables. Extracted images sit beside the Markdown in a ZIP. Choose one file or several; get separate results and a ZIP.",
       "steps": [
         "Choose your DOCX document.",
@@ -306,8 +306,8 @@
     "docx-to-html": {
       "answer": "Word to HTML converts supported DOCX content into sanitized HTML on this device. Headings, lists, tables, links and emphasis are retained; embedded pictures are packaged beside the HTML. Several documents run separately with individual downloads and one results ZIP. Failed files do not stop others. Office page layout and legacy DOC files are not supported.",
       "title": "Word to HTML",
-      "h1": "Word to HTML.",
-      "tagline": "Keep the words. Choose HTML.",
+      "h1": "Word to HTML",
+      "tagline": "Keep the words, choose HTML",
       "description": "Export DOCX as a clean HTML document. Headings, lists, tables, links and emphasis remain; extracted images are packaged beside it. Choose one file or several; get separate results and a ZIP.",
       "steps": [
         "Choose a DOCX file.",
@@ -331,8 +331,8 @@
     },
     "markdown-to-pdf": {
       "title": "Markdown to PDF",
-      "h1": "Markdown to PDF.",
-      "tagline": "Print the words. Keep a PDF.",
+      "h1": "Markdown to PDF",
+      "tagline": "Print the words, keep a PDF",
       "description": "Turn Markdown into clean HTML with a print stylesheet. Open your browser’s print dialog and choose Save as PDF; the browser makes the PDF.",
       "steps": [
         "Choose a Markdown file.",
@@ -357,8 +357,8 @@
     },
     "html-to-markdown": {
       "title": "HTML to Markdown",
-      "h1": "HTML to Markdown.",
-      "tagline": "Keep the article. Leave the markup.",
+      "h1": "HTML to Markdown",
+      "tagline": "Keep the article, leave the markup",
       "description": "Convert a saved web page or HTML file to Markdown on your device. Headings, links, lists, tables, quotes and code blocks are kept; scripts, styles, navigation, forms and pictures are left out.",
       "answer": "HTML to Markdown converts a saved web page or HTML file into Markdown on this device, without uploading it. Headings, emphasis, links, lists, tables, quotes and code blocks are kept. Scripts, styles, navigation, footers, forms and pictures are left out, and only web and mail links remain. Several files convert separately, with individual downloads and one ZIP.",
       "steps": [
@@ -387,8 +387,8 @@
     },
     "epub-to-markdown": {
       "title": "EPUB to Markdown",
-      "h1": "EPUB to Markdown.",
-      "tagline": "A whole book in one text file.",
+      "h1": "EPUB to Markdown",
+      "tagline": "A whole book in one text file",
       "description": "Convert an EPUB e-book to one Markdown file on your device. Chapters follow the reading order set by the book, with headings, emphasis, lists, tables and links kept. Pictures and styling are left out.",
       "answer": "EPUB to Markdown converts an e-book into one Markdown file on this device, without uploading it. Chapters follow its reading order, starting with the title. Headings, emphasis, lists, tables and web links are kept; pictures, styling and the contents page are left out. Books with copy protection cannot be read. Several books give separate files and one ZIP.",
       "steps": [
@@ -417,8 +417,8 @@
     },
     "pptx-to-markdown": {
       "title": "PowerPoint to Markdown",
-      "h1": "PowerPoint to Markdown.",
-      "tagline": "Slides as an outline you can edit.",
+      "h1": "PowerPoint to Markdown",
+      "tagline": "Slides as an outline you can edit",
       "description": "Convert a PowerPoint PPTX to Markdown on your device. Each slide becomes a section headed by its title, with bullets by level, tables and speaker notes. Pictures, charts and layout are left out.",
       "answer": "PowerPoint to Markdown converts a PPTX presentation into one Markdown file on this device, without uploading it. Each slide becomes a section headed by its title, in presentation order. Bullet levels, bold and italic text, tables and speaker notes are kept. Pictures, charts and layout are left out. Several files give separate results and one ZIP.",
       "steps": [
@@ -447,8 +447,8 @@
     },
     "odt-to-markdown": {
       "title": "ODT to Markdown",
-      "h1": "ODT to Markdown.",
-      "tagline": "Your document as plain, tidy text.",
+      "h1": "ODT to Markdown",
+      "tagline": "Your document as plain, tidy text",
       "description": "Convert an OpenDocument Text file from LibreOffice or OpenOffice to Markdown on your device. Headings, bold and italic text, lists, tables and web links are kept. Pictures, comments and page layout are left out.",
       "answer": "ODT to Markdown converts an OpenDocument Text file, as saved by LibreOffice or OpenOffice, into Markdown on this device, without uploading it. Heading levels, bold and italic text, nested lists, tables and web links are kept. Pictures, comments, footnotes, tracked changes and page layout are left out. Numbered lists become bullet lists. Several documents give separate files and one ZIP.",
       "steps": [
@@ -477,8 +477,8 @@
     },
     "ipynb-to-markdown": {
       "title": "Jupyter notebook to Markdown",
-      "h1": "Notebook to Markdown.",
-      "tagline": "Prose, code and results in one file.",
+      "h1": "Notebook to Markdown",
+      "tagline": "Prose, code and results in one file",
       "description": "Convert a Jupyter notebook to Markdown on your device. Markdown cells stay as written, code cells become fenced code blocks in the notebook language, and text output follows each cell. Nothing is run.",
       "answer": "Notebook to Markdown converts a Jupyter .ipynb file into one Markdown file on this device, without uploading it. Markdown cells stay as written. Code cells become fenced code blocks labelled with the notebook language, followed by their saved text output and errors. Pictures are left out and nothing is run. Several notebooks give separate files and one ZIP.",
       "steps": [
@@ -507,8 +507,8 @@
     },
     "excel-to-markdown": {
       "title": "Excel to Markdown",
-      "h1": "Excel to Markdown.",
-      "tagline": "Sheets as tables you can paste anywhere.",
+      "h1": "Excel to Markdown",
+      "tagline": "Sheets as tables you can paste anywhere",
       "description": "Convert an Excel workbook to Markdown tables on your device. Each visible sheet becomes a section with its own table. Dates are written as dates, and stored formula results are used.",
       "answer": "Excel to Markdown converts an XLSX workbook into Markdown tables on this device, without uploading it. Each visible sheet becomes a section named after the sheet, with the first row as its header. Dates are written as dates and formulas show their stored results. Hidden sheets, formatting and charts are left out. Several workbooks give separate files and one ZIP.",
       "steps": [
@@ -537,8 +537,8 @@
     },
     "csv-to-markdown": {
       "title": "CSV to Markdown",
-      "h1": "CSV to Markdown.",
-      "tagline": "Rows and columns, ready to paste.",
+      "h1": "CSV to Markdown",
+      "tagline": "Rows and columns, ready to paste",
       "description": "Convert a CSV or TSV file to a Markdown table on your device. The first row becomes the header. Quoted commas and line breaks stay inside their cells, and the delimiter is detected.",
       "answer": "CSV to Markdown converts a CSV or TSV file into a Markdown table on this device, without uploading it. The first row becomes the table header. Commas, quotes and line breaks inside quoted cells stay in their cells, and comma, semicolon, tab or pipe delimiters are detected. Values are kept as text, exactly as typed.",
       "steps": [
@@ -567,8 +567,8 @@
     },
     "convert-to-markdown": {
       "title": "Convert to Markdown",
-      "h1": "Convert to Markdown.",
-      "tagline": "Mixed documents in. Markdown out.",
+      "h1": "Convert to Markdown",
+      "tagline": "Mixed documents in, Markdown out",
       "description": "Convert documents, plain text, JSON, YAML and source files to Markdown. Drop different kinds together and get one Markdown file for each, plus a ZIP.",
       "answer": "Convert to Markdown turns Word, RTF, spreadsheets, web pages, books, slides, notebooks, text, JSON, YAML and source files into Markdown on your device. Each file gets a Markdown result, plus a ZIP for the set. Text keeps paragraphs; code becomes labelled blocks. Nothing is uploaded or run, and pictures are left out. PDFs have their own PDF to Markdown page.",
       "steps": [
@@ -601,8 +601,8 @@
     },
     "rtf-to-markdown": {
       "title": "RTF to Markdown",
-      "h1": "RTF to Markdown.",
-      "tagline": "Rich text in. Plain Markdown out.",
+      "h1": "RTF to Markdown",
+      "tagline": "Rich text in, plain Markdown out",
       "description": "Convert a Rich Text Format file from Word, WordPad or TextEdit to Markdown on your device. Headings, bold and italic text, lists, tables and web links are kept. Pictures, headers, footers and page layout are left out.",
       "answer": "RTF to Markdown converts a Rich Text Format file, as saved by Word, WordPad or TextEdit, into Markdown on this device, without uploading it. Heading styles, bold and italic text, lists, tables and web links are kept. Pictures, headers, footers, footnotes and page layout are left out. Several documents convert separately, with individual downloads and one ZIP.",
       "steps": [
@@ -635,8 +635,8 @@
     },
     "text-to-markdown": {
       "title": "Text to Markdown",
-      "h1": "Text to Markdown.",
-      "tagline": "Notes and code, ready to paste.",
+      "h1": "Text to Markdown",
+      "tagline": "Notes and code, ready to paste",
       "description": "Convert plain text, JSON, YAML and source files to Markdown. Keep paragraphs in text and put code in labelled blocks, with a separate result for each file.",
       "answer": "Text to Markdown converts plain text, JSON, YAML and source files on your device. Plain text keeps paragraphs, blank lines and indentation. JSON, YAML and code become labelled blocks with fences longer than any backtick run inside. Nothing is run or uploaded. Choose one file or a mixed set for separate Markdown files and a ZIP.",
       "steps": [

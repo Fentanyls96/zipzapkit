@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "PDF kit",
-    "h1": "Make room for your PDF.",
-    "tagline": "Merge, split, arrange. Keep the pages you need.",
+    "h1": "Make room for your PDF",
+    "tagline": "Merge, split and arrange, keeping the pages you need",
     "description": "Merge and split PDFs, arrange pages, make page images or extract text. Bring images together into a PDF, with files kept on your device.",
     "answer": "The PDF kit merges, splits and arranges PDFs on the device without uploading files. Structural edits keep page contents, sizes and rotations. It also renders page images, makes PDFs from images and extracts existing text. Use Unlock with your password for locked files; scanned text and OCR are not supported. Files are limited to 200 MB and 2000 pages total.",
     "featureList": [
@@ -207,7 +207,7 @@
       "numberPreviewHelp": "Preview uses the first numbered page of the first PDF.",
       "rangesAll": "All pages",
       "signatureDefaultPages": "Blank ranges signs all pages.",
-      "privacyLine": "No upload. No account.",
+      "privacyLine": "No upload, no account",
       "fileCount": "{n} files",
       "fileCountOne": "{n} file",
       "reorderHint": "Drag to reorder",
@@ -314,10 +314,10 @@
       "action.remove": "Remove pages",
       "actionHint.extract": "Keep only the pages you pick",
       "action.extract": "Extract pages",
-      "bubbleIdle": "Drop your files.",
+      "bubbleIdle": "Drop your files",
       "dropHint": "PDFs, JPGs or PNGs",
       "dropHint.application/pdf": "PDF files",
-      "menuLine": "Merge, split, arrange PDF pages.",
+      "menuLine": "Merge, split, arrange PDF pages",
       "openGroup": "Open PDFs",
       "unsupportedNext": "Choose PDFs or images.",
       "accountRequirement": "No account needed.",
@@ -434,8 +434,8 @@
   "presets": {
     "protect-pdf": {
       "title": "Protect PDF",
-      "h1": "Protect your PDF.",
-      "tagline": "Add a password to open it.",
+      "h1": "Protect your PDF",
+      "tagline": "Add a password to open it",
       "description": "Set an open password on your PDFs using AES-256 encryption. Work on one file or a batch, with passwords kept out of links and storage.",
       "answer": "Protect PDF adds an open password with AES-256 revision 6 encryption on this device. Choose a password before saving each protected copy; it is never put in a link or browser storage. Page text and pictures are preserved. Already encrypted files need Unlock first, and forgotten passwords cannot be recovered here.",
       "steps": [
@@ -464,8 +464,8 @@
     },
     "unlock-pdf": {
       "title": "Unlock PDF",
-      "h1": "Unlock your PDF.",
-      "tagline": "Open it once. Save an unlocked copy.",
+      "h1": "Unlock your PDF",
+      "tagline": "Open it once, save an unlocked copy",
       "description": "Use the password for your own PDF to save an unencrypted copy. PDFs with owner restrictions and no open password can be unlocked with the field blank.",
       "answer": "Unlock PDF uses the password you provide to decrypt your own PDF and save an unencrypted copy on this device. A wrong password produces an error; this tool does not guess passwords. Files with owner restrictions but no open password can use an empty field. Existing page text, pictures and geometry are preserved.",
       "steps": [
@@ -490,8 +490,8 @@
     },
     "add-page-numbers-to-pdf": {
       "title": "Add page numbers",
-      "h1": "Number your PDF pages.",
-      "tagline": "Choose where the count begins.",
+      "h1": "Number your PDF pages",
+      "tagline": "Choose where the count begins",
       "description": "Add vector page numbers at six positions. Choose the first page, starting number, format and size, including documents with rotated or mixed size pages.",
       "answer": "Add page numbers writes selectable vector text on your PDF pages using the bundled Arimo font. Choose among six positions, set the first page and starting number, and select a plain number, count or Page label. Placement follows visible page rotation and size. Original page text and pictures remain intact; preview the first affected page.",
       "steps": [
@@ -516,8 +516,8 @@
     },
     "watermark-pdf": {
       "title": "Watermark PDF",
-      "h1": "Watermark your PDF.",
-      "tagline": "Your words, across the pages you choose.",
+      "h1": "Watermark your PDF",
+      "tagline": "Your words, across the pages you choose",
       "description": "Add a text watermark. Latin, Greek and Cyrillic text stays vector; Chinese and other scripts are placed as a picture drawn with your device font. Choose diagonal or centred placement, opacity, size and all pages or selected ranges, with a live page preview.",
       "answer": "Watermark PDF adds text to selected pages on this device without turning pages into pictures. Latin, Greek and Cyrillic text is vector; Chinese and other scripts are placed as a transparent picture drawn with a device font. Choose diagonal or centred placement, opacity, size and page ranges. A preview shows the first affected page; a watermark is not removal protection.",
       "steps": [
@@ -546,8 +546,8 @@
     },
     "sign-pdf": {
       "title": "Sign PDF",
-      "h1": "Add your signature.",
-      "tagline": "Draw, type or choose a picture.",
+      "h1": "Add your signature",
+      "tagline": "Draw, type or choose a picture",
       "description": "Draw, type or choose a signature picture, then drag it onto a PDF page preview. Resize it and choose pages. This is not a certificate based digital signature.",
       "answer": "Sign PDF places a transparent PNG picture of your signature on chosen pages. Draw with a mouse, touch or pen, type a name, or choose a PNG or JPG. Drag the picture on the preview and resize it before saving. This adds a picture of a signature, not a certificate based digital signature or identity verification.",
       "steps": [
@@ -572,8 +572,8 @@
     },
     "remove-pdf-metadata": {
       "title": "Clean PDF details",
-      "h1": "Clean your PDF details.",
-      "tagline": "Remove hidden details. Keep the pages.",
+      "h1": "Clean your PDF details",
+      "tagline": "Remove hidden details, keep the pages",
       "description": "Remove PDF Info fields, XMP metadata, document scripts, embedded attachments and page thumbnails. Optionally remove comments and see a list of what was removed.",
       "answer": "Clean PDF details removes the Info dictionary, XMP metadata, document JavaScript, embedded attachments and page thumbnails on this device. A result list names the categories found and removed without showing their values. Optionally remove page annotations with Remove comments. Text and images on the pages remain; this is not redaction or a complete sensitive data audit.",
       "steps": [
@@ -598,8 +598,8 @@
     },
     "compress-pdf": {
       "title": "Compress PDF",
-      "h1": "Make your PDF smaller.",
-      "tagline": "Keep text sharp. Trim eligible pictures.",
+      "h1": "Make your PDF smaller",
+      "tagline": "Keep text sharp and trim eligible pictures",
       "description": "Compress eligible RGB and grayscale JPEG pictures while keeping text and vectors untouched. Compare actual sizes, with the original offered whenever saving makes no reduction.",
       "answer": "Compress PDF keeps text and vectors untouched while downscaling eligible embedded RGB and grayscale JPEG images above the chosen pixel density. Light, Balanced and Strong set density and JPEG quality. Only smaller image streams replace originals; the PDF uses object streams. Masked, CMYK, indexed, inline and other image codecs are skipped. Results show actual sizes without promising savings.",
       "steps": [
@@ -624,8 +624,8 @@
     },
     "merge-pdf-images": {
       "title": "Merge PDFs and images",
-      "h1": "Merge PDFs and images.",
-      "tagline": "Put documents and pictures in one PDF.",
+      "h1": "Merge PDFs and images",
+      "tagline": "Put documents and pictures in one PDF",
       "description": "Combine PDFs, JPG, PNG, WebP, AVIF and GIF images into one PDF in your chosen order. Set page size and margins for pictures; PDF pages keep their original geometry.",
       "answer": "Merge PDFs and images combines documents and pictures into one PDF on this device. PDF pages keep their content, sizes and rotations; JPG and PNG pictures are embedded directly. Other supported images use the browser codec. Reorder files and choose picture page size and margins. Locked PDFs and HEIC images are not supported.",
       "steps": [
@@ -654,8 +654,8 @@
     },
     "merge-pdf": {
       "title": "Merge PDFs",
-      "h1": "Merge PDFs.",
-      "tagline": "Put your PDFs in order.",
+      "h1": "Merge PDFs",
+      "tagline": "Put your PDFs in order",
       "description": "Combine PDFs into one file on your device. Reorder files before merging; page sizes, rotations and selectable text stay with their pages.",
       "answer": "Merge PDFs joins the pages of your chosen PDFs into one document on this device. Drag files into order or use the movement buttons before merging. Each page keeps its original size, rotation and selectable text. Use Unlock first for locked PDFs before merging them.",
       "steps": [
@@ -684,8 +684,8 @@
     },
     "split-pdf": {
       "title": "Split PDF",
-      "h1": "Split PDF.",
-      "tagline": "Choose the pages. Save the pieces.",
+      "h1": "Split PDF",
+      "tagline": "Choose the pages and save the pieces",
       "description": "Split a PDF by page ranges or every N pages. Download one PDF or a ZIP of separate pieces, with the original page sizes.",
       "answer": "Split PDF saves pieces of one PDF on this device. Enter comma separated page ranges to make one file per range, or split after each chosen number of pages. Several pieces arrive in a ZIP. The pages retain their sizes, rotation flags and existing text layers.",
       "steps": [
@@ -714,8 +714,8 @@
     },
     "organize-pdf": {
       "title": "Organise PDF",
-      "h1": "Organise PDF.",
-      "tagline": "Put every page in place.",
+      "h1": "Organise PDF",
+      "tagline": "Put every page in place",
       "description": "Reorder, rotate, delete or duplicate PDF pages. Lazy page previews help you choose; saving keeps the original vector page contents and text.",
       "answer": "Organise PDF lets you arrange the pages of one PDF on this device. Use page previews to reorder, rotate, duplicate or remove pages before saving a copy. Only the previews are rendered as pictures. The saved PDF keeps the source page contents, sizes and existing selectable text.",
       "steps": [
@@ -744,8 +744,8 @@
     },
     "rotate-pdf": {
       "title": "Rotate PDF",
-      "h1": "Rotate PDF.",
-      "tagline": "Turn your pages the right way.",
+      "h1": "Rotate PDF",
+      "tagline": "Turn your pages the right way",
       "description": "Rotate selected PDF pages in quarter turns and save a copy. Existing rotation flags and mixed page sizes are preserved while applying your changes.",
       "answer": "Rotate PDF turns individual pages in quarter turns before saving a new PDF on this device. Each turn is added to the page’s existing rotation. Page dimensions and contents are copied without rendering them into pictures. Review the previews, then save the pages with their text still selectable.",
       "steps": [
@@ -774,8 +774,8 @@
     },
     "delete-pdf-pages": {
       "title": "Delete PDF pages",
-      "h1": "Delete PDF pages.",
-      "tagline": "Remove the pages you don’t need.",
+      "h1": "Delete PDF pages",
+      "tagline": "Remove the pages you don’t need",
       "description": "Remove pages from a PDF using page previews. Review the remaining pages before saving a copy, keeping text selectable and page sizes unchanged.",
       "answer": "Delete PDF pages removes the pages you choose from one PDF on this device. Review the page previews and remove unwanted pages before saving a copy. The remaining pages retain their original sizes, rotations and selectable text. At least one page must remain in the saved document.",
       "steps": [
@@ -804,8 +804,8 @@
     },
     "extract-pdf-pages": {
       "title": "Extract PDF pages",
-      "h1": "Extract PDF pages.",
-      "tagline": "Keep the pages you need.",
+      "h1": "Extract PDF pages",
+      "tagline": "Keep the pages you need",
       "description": "Extract selected PDF page ranges into one PDF. Enter ranges such as 1-3, 7, 10- and keep those pages in the order you choose.",
       "answer": "Extract PDF pages copies selected ranges from one PDF into a new document on this device. Enter the ranges in the order you want them to appear. All selected ranges are combined into one PDF. Each copied page retains its original size, rotation flag and existing selectable text.",
       "steps": [
@@ -834,8 +834,8 @@
     },
     "pdf-to-jpg": {
       "title": "PDF to JPG",
-      "h1": "PDF to JPG.",
-      "tagline": "Get a JPG for each page.",
+      "h1": "PDF to JPG",
+      "tagline": "Get a JPG for each page",
       "description": "Render PDF pages as JPG images on your device. Choose a scale before creating a ZIP; JPG fills transparent areas with white.",
       "answer": "PDF to JPG renders each page of your PDFs into a JPEG image on this device. Choose a scale before making the images. Page rotation is included, and the background is white. JPEG can lose detail and cannot retain selectable text. Images arrive together in a ZIP with separate page names.",
       "steps": [
@@ -864,8 +864,8 @@
     },
     "pdf-to-png": {
       "title": "PDF to PNG",
-      "h1": "PDF to PNG.",
-      "tagline": "Get a PNG for each page.",
+      "h1": "PDF to PNG",
+      "tagline": "Get a PNG for each page",
       "description": "Save each PDF page as a PNG image in a ZIP. Choose the rendering scale; pages are rendered one at a time on your device.",
       "answer": "PDF to PNG renders your PDF pages into PNG images on this device. Choose the rendering scale before making the images. Each picture includes the page’s rotation and uses a white background. Pages are processed individually, and the encoded images arrive together in a ZIP. Selectable text remains in the original PDF.",
       "steps": [
@@ -894,8 +894,8 @@
     },
     "jpg-to-pdf": {
       "title": "JPG to PDF",
-      "h1": "JPG to PDF.",
-      "tagline": "Put your photos into one PDF.",
+      "h1": "JPG to PDF",
+      "tagline": "Put your photos into one PDF",
       "description": "Combine JPG photos into a PDF in your chosen order. Use each image’s size or choose A4 or Letter paper with margins.",
       "answer": "JPG to PDF places your photos into one PDF on this device. Arrange the images before saving, with one image on each page. Fit to image uses each picture’s dimensions; A4 and Letter fit it onto paper. Margins leave space around the image, and proportions are kept while fitting.",
       "steps": [
@@ -924,8 +924,8 @@
     },
     "png-to-pdf": {
       "title": "PNG to PDF",
-      "h1": "PNG to PDF.",
-      "tagline": "Put your pictures into one PDF.",
+      "h1": "PNG to PDF",
+      "tagline": "Put your pictures into one PDF",
       "description": "Create a PDF from PNG images on your device. Reorder pictures, choose paper size and margins, and keep PNG transparency in the resulting pages.",
       "answer": "PNG to PDF puts your pictures into one PDF on this device, with one image per page. Rearrange the images and choose fit to image, A4 or Letter before saving. PNG transparency is retained in the PDF image. Margins add space around the picture, and fitting keeps its proportions.",
       "steps": [
@@ -954,8 +954,8 @@
     },
     "pdf-to-text": {
       "title": "PDF to text",
-      "h1": "PDF to text.",
-      "tagline": "Get the words from your PDF.",
+      "h1": "PDF to text",
+      "tagline": "Get the words from your PDF",
       "description": "Extract an existing PDF text layer into a text file with page markers. Scanned text and OCR are not supported. Choose one file or several; get separate results and a ZIP.",
       "answer": "PDF to text reads existing text layers on this device, one PDF at a time. Each result contains page markers and page breaks; reading order may need review. Choose several files for separate downloads and one ZIP. Failed files do not stop the others. Scanned text and OCR are not supported.",
       "steps": [
@@ -992,8 +992,8 @@
     },
     "pdf-to-markdown": {
       "title": "PDF to Markdown",
-      "h1": "PDF to Markdown.",
-      "tagline": "Headings, lists and tables from your PDF.",
+      "h1": "PDF to Markdown",
+      "tagline": "Headings, lists and tables from your PDF",
       "description": "Convert the text of a PDF to Markdown on your device. Headings are found from type size, lists from their markers and tables from aligned columns. Pictures are left out. Scanned pages are not supported.",
       "answer": "PDF to Markdown reads the text layer of a PDF on this device, without uploading it, and rebuilds structure from layout. Larger type becomes headings, bullets and numbers become lists, and aligned columns become tables. Repeating page headers and page numbers are dropped. Scanned PDFs are not supported. Several files give separate results and one ZIP.",
       "steps": [

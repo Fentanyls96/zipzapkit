@@ -41,6 +41,24 @@ Locales in use: `es` (Spanish), `ja` (Japanese), `zh-CN` (Simplified Chinese), `
 10. **Output is valid JSON**, UTF-8, two-space indent, ending with a newline. Straight double quotes for JSON; use
     the language's own quotation marks inside text (`«»` or `“”` for es is fine, `「」` for ja, `“”` for zh-CN).
 
+## Display copy: write it the way Apple's local websites do (owner, 2026-11-20)
+
+Headlines, the line under them, page titles and descriptions, menu lines, buttons, short labels and the home page are
+display copy. Write them the way apple.com/<country> writes in that language: transcreate, do not translate. A native
+copywriter at Apple would not keep English word order, English rhythm or a literal metaphor that does not work in the
+language. Short, confident, warm, concrete; one idea per line; the words a person in that country actually uses.
+
+- **No full stop at the end of display lines** in any language (no `.`, `。`): `h1`, `tagline`, `menuLine`, the box
+  title and hint, the lock line, the footer line, the home-page lines. Two short ideas in one line are joined the way the
+  language does it (comma, “and”, a dash, 、 or ，), not with an internal full stop. `scripts/i18n/check.ts` enforces this.
+- Full sentences (answers, FAQ, steps, help text, errors, legal) keep normal punctuation, and must also read as if written
+  in that language first. Fix anything that sounds translated.
+- Meaning stays exact: never add a claim, never drop a limitation, keep numbers, placeholders and names.
+- Per language: `es` like apple.com/es and /mx (tú, plain verbs); `fr` like apple.com/fr (vous, elegant, short);
+  `de` like apple.com/de (du, direct, no stiff nominal style); `pt` like apple.com/br (você, light and natural); `it` like
+  apple.com/it (tu, warm); `ja` like apple.com/jp (crisp noun phrases for headlines, です・ます in sentences, no
+  translated-English feel); `zh-CN` like apple.com.cn (简洁有节奏，四字或短句，不用翻译腔，句子用你).
+
 ## Glossary for fr, de, pt, it (use exactly)
 
 | English | fr | de | pt (Brazil) | it |

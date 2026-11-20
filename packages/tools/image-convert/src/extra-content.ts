@@ -35,42 +35,42 @@ export function addImageActions(manifest: ToolManifest, input: string[]) {
     manifest.presets.push({ id: slug, slug, params, content: { en: content } });
 
   page('add-watermark-to-image', { mode: 'watermark' }, {
-    title: 'Add a watermark to an image', h1: 'Add a watermark.', tagline: 'Put your text on a picture.',
+    title: 'Add a watermark to an image', h1: 'Add a watermark', tagline: 'Put your text on a picture',
     description: 'Add a text watermark to an image. Pick a corner or repeat the mark across the picture, then check the preview and download.',
     answer: 'Put a name, date or note on a picture with a text watermark. Pick the size, colour and position, or repeat the mark across the picture. Preview the text before saving each picture or a ZIP. A visible watermark marks a copy that someone can still edit or share.',
     steps: ['Choose the images to mark.', 'Enter your text and check its placement in the preview.', 'Apply the watermark and download the images.'],
     faq: [deviceFonts, visibleMark, jpeg, downloads],
   });
   page('watermark-id-copy', { mode: 'watermark', markPosition: 'tiled', markOpacity: 0.3, markAngle: '-30', markText: '' }, {
-    title: 'Watermark an ID copy', h1: 'Watermark an ID copy.', tagline: 'Mark your copy with its purpose.',
+    title: 'Watermark an ID copy', h1: 'Watermark an ID copy', tagline: 'Mark your copy with its purpose',
     description: 'Add your own note across an ID copy. Check that the document stays readable before you download it.',
     answer: 'Put a note on an ID copy to show who it is for or why it was made. The tool starts with a light, angled mark across the picture. You supply the text and can check the document’s readability in the preview before you download the marked copy.',
     steps: ['Choose a picture of your ID copy.', 'Enter its purpose and check that the copy stays readable.', 'Apply the watermark and download the marked copy.'],
     faq: [visibleMark, deviceFonts, jpeg, { q: 'What could the note say?', a: 'Use the name of the recipient, the date or what the copy is for. Leave personal numbers out of the note.' }],
   });
   page('black-and-white-image', { mode: 'grayscale' }, {
-    title: 'Make an image black and white', h1: 'Make images black and white.', tagline: 'Turn colours into shades of grey.',
+    title: 'Make an image black and white', h1: 'Make images black and white', tagline: 'Turn colours into shades of grey',
     description: 'Make a photo or screenshot black and white. Check the grey tones in the preview and save as JPG, PNG or WebP.',
     answer: 'Black and white converts the colours in a picture to shades of grey. The picture keeps its dimensions, and PNG and WebP can keep clear areas. Use it on a single picture or on a batch, then download each image or collect them in a ZIP.',
     steps: ['Choose the pictures to turn black and white.', 'Check the preview and choose an output format.', 'Make the grey copies and download them.'],
     faq: [jpeg, downloads, { q: 'Will clear areas stay clear?', a: 'PNG and WebP keep clear areas. JPEG fills them with white.' }],
   });
   page('pad-image-to-square', { mode: 'pad', padMode: 'ratio', padRatio: '1:1' }, {
-    title: 'Pad an image to a square', h1: 'Fit images to a square.', tagline: 'Keep the whole picture inside a square.',
+    title: 'Pad an image to a square', h1: 'Fit images to a square', tagline: 'Keep the whole picture inside a square',
     description: 'Make an image square by adding space around it. Choose a colour or clear padding and preview the whole picture.',
     answer: 'Make an image square by adding space to its shorter side. The picture is centred and keeps its original size and pixels before encoding. You can pick another ratio or enter your own. Fill the extra space with any colour or leave it clear for use on another background.',
     steps: ['Choose the images to fit.', 'Pick a shape and choose what fills the extra space.', 'Apply the padding and download.'],
     faq: [jpeg, downloads, { q: 'Can the added space be transparent?', a: 'Choose Clear with PNG, WebP or Auto. Auto uses PNG for a JPEG source when the padding is clear.' }],
   });
   page('add-border-to-image', { mode: 'pad', padMode: 'border' }, {
-    title: 'Add a border to an image', h1: 'Add an image border.', tagline: 'Put the same border on every side.',
+    title: 'Add a border to an image', h1: 'Add an image border', tagline: 'Put the same border on every side',
     description: 'Add an even border around a photo or screenshot. Choose its thickness and colour, then preview and download.',
     answer: 'Add an even border outside every edge of a picture. The thickness is a percentage of the shorter side. The picture inside the border keeps its original dimensions. Set the colour and preview the result, then download one picture or a ZIP of the batch.',
     steps: ['Choose the images to frame.', 'Set the border thickness and fill.', 'Preview and download the framed images.'],
     faq: [jpeg, downloads, { q: 'Does the border cover the picture?', a: 'The border adds space outside your picture. Each side gets the same thickness.' }],
   });
   page('combine-images-vertically', { mode: 'stitch', stitchDirection: 'vertical' }, {
-    title: 'Combine images vertically', h1: 'Combine images vertically.', tagline: 'Stack your pictures into one long image.',
+    title: 'Combine images vertically', h1: 'Combine images vertically', tagline: 'Stack your pictures into one long image',
     description: 'Stack photos or screenshots into one long picture. Reorder them, set a gap and choose how to fit their widths.',
     answer: 'Combine two or more images in the order you set. Stack them vertically for a long screenshot, or lay them side by side. You can match their widths or heights, or keep each image at its own size. Add a gap to give each picture room.',
     steps: ['Choose the pictures to combine.', 'Put them in order and set the fit and spacing.', 'Combine and download one image.'],
@@ -78,7 +78,7 @@ export function addImageActions(manifest: ToolManifest, input: string[]) {
       { q: 'Can I join screenshots side by side?', a: 'Choose Side by side. The fit options then match heights instead of widths.' }],
   });
   page('split-image-grid', { mode: 'split', grid: '3x3' }, {
-    title: 'Split an image into a grid', h1: 'Split an image into tiles.', tagline: 'Get numbered tiles and one ZIP.',
+    title: 'Split an image into a grid', h1: 'Split an image into tiles', tagline: 'Get numbered tiles and one ZIP',
     description: 'Cut an image into a grid of numbered tiles. Choose rows and columns or make square tiles, then download a ZIP.',
     answer: 'Split one picture into a grid and get numbered files in reading order. Download the tiles individually or together in a ZIP. Square tiles crop the picture around its centre before splitting. For a social grid, start with the last tile and post the rest in reverse order.',
     steps: ['Choose the picture to split.', 'Pick the grid or enter rows and columns.', 'Split the picture and download the ZIP.'],
@@ -116,7 +116,7 @@ export function addImageActions(manifest: ToolManifest, input: string[]) {
     'buttonPlain.border': 'Apply border', 'outcomePlain.border': 'Get a framed copy of each picture.',
     'buttonPlain.stitch': 'Combine images', 'outcomePlain.stitch': 'Get one picture in the order shown.',
     'buttonPlain.split': 'Split image', 'outcomePlain.split': 'Get numbered tiles and one ZIP.',
-    'extra.lock': 'No upload. No account.',
+    'extra.lock': 'No upload, no account',
     'extra.placeholder': 'For verification only',
     'extra.hex': 'Hex colour',
     'extra.background': 'Background colour',

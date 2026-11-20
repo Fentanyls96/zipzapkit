@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Text tools",
-    "h1": "Edit text files.",
-    "tagline": "Keep data close.",
+    "h1": "Edit text files",
+    "tagline": "Keep data close",
     "description": "Convert subtitles, fix text encoding, compare files and format structured data.",
     "answer": "Text tools convert subtitles, shift cue timing, convert text to UTF-8 and compare two files. They also format, check and convert JSON, YAML and XML. JSON formatting keeps number literals and string escapes as written. When you format several data files, download individual results or a ZIP.",
     "featureList": [
@@ -229,7 +229,7 @@
       "warning.dropped-region": "Region blocks removed: {count}.",
       "warning.dropped-note": "Note blocks removed: {count}.",
       "warning.dropped-cue-settings": "Cues with settings removed: {count}.",
-      "bubbleIdle": "Drop it in.",
+      "bubbleIdle": "Drop it in",
       "menuLine": "Convert and compare text",
       "menuBadge": "TXT",
       "openGroup": "Open text tools",
@@ -248,7 +248,7 @@
       "removeFile": "Remove {name}",
       "removeSymbol": "×",
       "addFiles": "Add files",
-      "privacyLine": "No upload. No account.",
+      "privacyLine": "No upload, no account",
       "dropLabel": "Drop text files",
       "dropHint": "Text, subtitles or data files",
       "dropHint.application/json": "JSON files",
@@ -353,8 +353,8 @@
   "presets": {
     "srt-to-vtt": {
       "title": "SRT to VTT",
-      "h1": "Convert SRT to VTT.",
-      "tagline": "Make SRT subtitles work on the web.",
+      "h1": "Convert SRT to VTT",
+      "tagline": "Make SRT subtitles work on the web",
       "description": "Convert SRT subtitles to WebVTT for browser video players, with the option to shift cue timing.",
       "answer": "Convert SRT subtitles to WebVTT with a WEBVTT header and dot milliseconds for browser video players. The converter accepts SRT with CRLF, a UTF-8 BOM or missing cue numbers. Bold, italic and underline tags are kept. Other tags are removed and reported, while the words in the cue stay.",
       "steps": [
@@ -379,8 +379,8 @@
     },
     "vtt-to-srt": {
       "title": "VTT to SRT",
-      "h1": "Convert VTT to SRT.",
-      "tagline": "Make WebVTT subtitles work as SRT.",
+      "h1": "Convert VTT to SRT",
+      "tagline": "Make WebVTT subtitles work as SRT",
       "description": "Convert WebVTT to numbered SRT subtitles with comma milliseconds and readable cue text.",
       "answer": "Convert WebVTT subtitles to SRT, including cues with times written without hours. The converter numbers the cues from one and writes comma milliseconds so players can read the result as SRT. It reports removed style, region and note blocks, and cue settings. Dialogue stays when speaker tags are removed.",
       "steps": [
@@ -405,8 +405,8 @@
     },
     "shift-subtitle-timing": {
       "title": "Shift subtitle timing",
-      "h1": "Shift subtitle timing.",
-      "tagline": "Move SRT or VTT cues earlier or later.",
+      "h1": "Shift subtitle timing",
+      "tagline": "Move SRT or VTT cues earlier or later",
       "description": "Sync SRT or WebVTT subtitles by shifting cue times in milliseconds. Start with any cue and keep the original format.",
       "answer": "Shift SRT or WebVTT cue times by a positive or negative number of milliseconds. The starting cue and all later cues move together. Cues that end at or before zero are removed, and any remaining negative start time is set to zero. By default the download keeps your subtitle format.",
       "steps": [
@@ -431,8 +431,8 @@
     },
     "convert-to-utf8": {
       "title": "Convert text to UTF-8",
-      "h1": "Convert text to UTF-8.",
-      "tagline": "Fix garbled text in plain files.",
+      "h1": "Convert text to UTF-8",
+      "tagline": "Fix garbled text in plain files",
       "description": "Fix garbled text (乱码) by converting GBK, Shift_JIS or another text encoding to UTF-8. Check the preview before downloading.",
       "answer": "Convert text such as GBK, Shift_JIS or Windows-1251 to UTF-8. Automatic encoding detection is statistical and can be wrong on short files. Check the preview and choose another source encoding if needed. The download keeps the file name and extension, with an option to keep or change line endings.",
       "steps": [
@@ -457,8 +457,8 @@
     },
     "csv-utf8-for-excel": {
       "title": "UTF-8 CSV for Excel",
-      "h1": "Fix CSV text for Excel.",
-      "tagline": "Keep accents and Chinese readable in Excel.",
+      "h1": "Fix CSV text for Excel",
+      "tagline": "Keep accents and Chinese readable in Excel",
       "description": "Convert a CSV to UTF-8 with a BOM so Excel reads accented letters and Chinese characters correctly.",
       "answer": "Convert a CSV to UTF-8 with a byte order mark (BOM) that helps Excel recognise the encoding. The data remains CSV with the same name. Review the preview to make sure accents and Chinese characters are correct before downloading, and pick another source encoding if the preview looks wrong.",
       "steps": [
@@ -483,8 +483,8 @@
     },
     "compare-text-files": {
       "title": "Compare text files",
-      "h1": "Compare two text files.",
-      "tagline": "See what changed between versions.",
+      "h1": "Compare two text files",
+      "tagline": "See what changed between versions",
       "description": "Compare two text files and download an HTML report and a unified patch. Choose whether to ignore case, whitespace or line endings.",
       "answer": "Compare two files with the original first and the revised file second. Download a standalone HTML report and a unified patch that can turn the original text into the revised text. If the files match under your settings, no downloads are needed. The report opens without a network connection.",
       "steps": [
@@ -509,8 +509,8 @@
     },
     "json-formatter": {
       "title": "Format JSON",
-      "h1": "Format JSON.",
-      "tagline": "Keep data close.",
+      "h1": "Format JSON",
+      "tagline": "Keep data close",
       "description": "Format JSON files on your device. Keep number literals and string escapes as written.",
       "answer": "JSON formatter adds readable indentation to strict JSON. Number literals, including large integers and original decimal spellings, and string escapes stay as written. Choose spaces or tabs, then download a JSON file. Duplicate keys produce a warning. Several files get separate results and a ZIP.",
       "steps": [
@@ -539,8 +539,8 @@
     },
     "json-validator": {
       "title": "Validate JSON",
-      "h1": "Validate JSON.",
-      "tagline": "Keep data close.",
+      "h1": "Validate JSON",
+      "tagline": "Keep data close",
       "description": "Check strict JSON on your device. See syntax errors with line and column, without downloading a file.",
       "answer": "JSON validator checks strict JSON on this device and shows whether it is valid. The first offending token is reported with its line and column, starting at one. Duplicate keys are counted separately as a warning. Validation creates no file or ZIP, does not repair input, and accepts a single scalar value.",
       "steps": [
@@ -569,8 +569,8 @@
     },
     "minify-json": {
       "title": "Minify JSON",
-      "h1": "Minify JSON.",
-      "tagline": "Keep data close.",
+      "h1": "Minify JSON",
+      "tagline": "Keep data close",
       "description": "Remove whitespace between JSON tokens on your device. Keep numeric literals and spaces within strings.",
       "answer": "Minify JSON removes whitespace between tokens on this device and downloads compact JSON. Spaces inside strings, string escapes, large integers and decimal spellings stay as written. The input must be strict JSON, with no comments or trailing commas. Several files get separate results and a ZIP.",
       "steps": [
@@ -599,8 +599,8 @@
     },
     "yaml-to-json": {
       "title": "YAML to JSON",
-      "h1": "YAML to JSON.",
-      "tagline": "Keep data close.",
+      "h1": "YAML to JSON",
+      "tagline": "Keep data close",
       "description": "Convert YAML to JSON on your device. Choose YAML 1.2 or 1.1 and keep large integers.",
       "answer": "YAML to JSON converts configuration files using YAML 1.2 by default. Words such as NO remain strings unless you choose YAML 1.1. Large integers are preserved. Several documents become a JSON array, and unknown tags become plain values with warnings. Several files get separate results and a ZIP.",
       "steps": [
@@ -633,8 +633,8 @@
     },
     "json-to-yaml": {
       "title": "JSON to YAML",
-      "h1": "JSON to YAML.",
-      "tagline": "Keep data close.",
+      "h1": "JSON to YAML",
+      "tagline": "Keep data close",
       "description": "Convert strict JSON to readable YAML on your device. Keep large integers and quote ambiguous strings.",
       "answer": "JSON to YAML converts strict JSON, preserving integers beyond the safe JavaScript number range. Strings that could become booleans, numbers or null are quoted for YAML compatibility. Long lines are not folded. Choose indentation, then download YAML. Several files get separate results and a ZIP.",
       "steps": [
@@ -667,8 +667,8 @@
     },
     "xml-formatter": {
       "title": "Format XML",
-      "h1": "Format XML.",
-      "tagline": "Keep data close.",
+      "h1": "Format XML",
+      "tagline": "Keep data close",
       "description": "Format, minify or check XML on your device. Keep mixed content and preserved spaces.",
       "answer": "XML formatter checks documents before adding indentation or removing whitespace between elements. Mixed content, CDATA, processing instructions and preserved spaces keep their layout. Attributes use double quotes, and character references become characters with XML escaping where needed. Entity declarations and undefined entities are refused. Several files get separate results and a ZIP.",
       "steps": [
@@ -701,8 +701,8 @@
     },
     "xml-to-json": {
       "title": "XML to JSON",
-      "h1": "XML to JSON.",
-      "tagline": "Keep data close.",
+      "h1": "XML to JSON",
+      "tagline": "Keep data close",
       "description": "Convert XML to JSON on your device. Choose simple objects or JsonML to retain content order.",
       "answer": "XML to JSON converts documents without guessing data types. Simple style keeps the root name, prefixes attributes with @, and groups repeated children into arrays. Text remains strings, including numeric identifiers. JsonML retains elements, attributes, text and their order. Several files get separate results and a ZIP.",
       "steps": [
@@ -739,8 +739,8 @@
     },
     "json-to-xml": {
       "title": "JSON to XML",
-      "h1": "JSON to XML.",
-      "tagline": "Keep data close.",
+      "h1": "JSON to XML",
+      "tagline": "Keep data close",
       "description": "Convert JSON to XML on your device. Read simple objects with @attributes or JsonML arrays.",
       "answer": "JSON to XML converts simple objects or JsonML arrays. Simple style reads @ prefixed attributes, repeated children from arrays and #text as text content. Several top level keys receive a root wrapper. JsonML preserves element and text order. Several files get separate results and a ZIP.",
       "steps": [

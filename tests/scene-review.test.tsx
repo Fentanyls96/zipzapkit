@@ -17,7 +17,7 @@ it.each([null, ...manifest.presets])('renders the image scene and label controls
   parent.innerHTML = renderToStaticMarkup(<ToolIsland manifest={manifest} preset={preset} />);
   const scene = parent.querySelector('[data-box-scene]')!, label = scene.querySelector('.box-label')!;
   expect(scene.getAttribute('data-state')).toBe('idle');
-  expect(scene.querySelector('.box-title')!.textContent).toBe('Drop your images.');
+  expect(scene.querySelector('.box-title')!.textContent).toBe('Drop your images');
   // The button and the hint follow the action's own file limit in the manifest.
   const limit = manifest.actions.find(action => action.presetId === preset?.id)?.maxFiles ?? Math.max(1, ...manifest.actions.map(action => action.maxFiles));
   expect(label.querySelector('button')!.textContent).toBe(limit > 1 ? m.chooseMany : m.choose);

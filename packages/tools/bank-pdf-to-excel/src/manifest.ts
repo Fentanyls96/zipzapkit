@@ -106,8 +106,8 @@ export const manifest: ToolManifest = {
   content: {
   "en": {
     "title": "Bank statement to Excel",
-    "h1": "Bank statement to Excel.",
-    "tagline": "Drop the PDF. Check the numbers. Export.",
+    "h1": "Bank statement to Excel",
+    "tagline": "Drop the PDF, check the numbers, export",
     "description": "Turn a bank statement PDF into Excel or CSV. Check balances, edit rows and fix columns before downloading.",
     "answer": "Turn bank statement PDFs with selectable text into Excel or CSV, including password protected statements. Read dot or comma decimals, thousands separators, signed amounts and English, Dutch or French month names. Missing years use printed statement dates. Review rows and balances before exporting. Files stay on your device. Scans need a text layer; balance checks do not verify every value.",
     "featureList": [
@@ -281,8 +281,8 @@ export const manifest: ToolManifest = {
       "exportPage": "Source page",
       "exportCheck": "Check",
       "exportSheet": "Transactions",
-      "menuLine": "Check rows, then download Excel.",
-      "bubbleIdle": "Drop your statement.",
+      "menuLine": "Check rows, then download Excel",
+      "bubbleIdle": "Drop your statement",
       "dropHint": "PDF · Selectable text",
       // The example on the page is the first three rows of the bundled sample, exactly as the engine reads them (tests/statement-example.test.ts).
       "example.before": "01/02  Cedar market 1      98.02   1,729.33\n01/03  Salary deposit 2   311.53   2,040.86\n01/04  Metro pass 3        88.73   1,952.13",

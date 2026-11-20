@@ -99,7 +99,7 @@ async function toolLayout(page, phone = false) {
   const workspace = page.locator('.workspace-result.tool-layout');
   assert.equal(await workspace.locator('button.primary').count(), 1, 'one primary action');
   assert.equal(await workspace.locator('.tool-side-foot > button.pdf-primary.primary').count(), 1, 'the action stays in the panel foot');
-  assert.equal((await workspace.locator('.tool-lock').innerText()).trim(), 'No upload. No account.');
+  assert.equal((await workspace.locator('.tool-lock').innerText()).trim(), 'No upload, no account');
   if (phone) {
     // Look at the beginning of the files, without scrolling to the panel end.
     await workspace.evaluate(node => window.scrollTo(0, window.scrollY + node.getBoundingClientRect().top - 16));
@@ -201,7 +201,7 @@ const offlineCases = [
       assert.deepEqual(offlineFailures.get(page), []);
       const response = await page.goto(new URL('/merge-pdf/?action=merge', page.url()).href);
       assert.ok(response?.ok() && response.fromServiceWorker());
-      assert.equal(await page.locator('h1').innerText(), "You're offline.");
+      assert.equal(await page.locator('h1').innerText(), "You're offline");
       assert.equal(await page.getByRole('link', { name: 'Go to the home page' }).getAttribute('href'), '/');
       assert.deepEqual(offlineFailures.get(page), []);
     },
@@ -860,12 +860,12 @@ export const cases = [
   } })),
   // Home first screen: the agreed wording, in its three layers, on desktop and phone (owner decision 2026-11-17).
   ...[['home-first-screen', undefined], ['home-first-screen-phone', { width: 375, height: 812 }]].map(([id, viewport]) => ({ id, slug: '', path: '/', viewport, downloads: false, until: async page => (await page.locator('h1').count()) > 0, check: async ({ page }) => {
-    assert.equal((await page.locator('h1').innerText()).trim(), 'Zip-zap your files, on your device.');
-    assert.equal((await page.locator('.tagline').innerText()).trim(), 'Convert, merge, compress and more. Your files are never uploaded.');
+    assert.equal((await page.locator('h1').innerText()).trim(), 'Zip-zap your files, on your device');
+    assert.equal((await page.locator('.tagline').innerText()).trim(), 'Convert, merge, compress and more — your files are never uploaded');
     assert.equal((await page.locator('.box-title').innerText()).trim(), 'Drop files here');
-    assert.equal((await page.locator('.label-hint').innerText()).trim(), "One or many. We'll suggest the next step.");
+    assert.equal((await page.locator('.label-hint').innerText()).trim(), "One or many — we'll suggest the next step");
     assert.equal((await page.locator('.box-label button').first().innerText()).trim(), 'Choose files');
-    assert.equal((await page.locator('.box-privacy').innerText()).trim(), 'No upload. No account.');
+    assert.equal((await page.locator('.box-privacy').innerText()).trim(), 'No upload, no account');
     assert.ok(await page.locator('.box-privacy').isVisible(), 'the lock line is visible');
   } })),
   // Design round of 2026-11-17: tool search, drag summary, statement example, next-step cards.

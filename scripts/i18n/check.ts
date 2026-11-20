@@ -20,6 +20,24 @@ const placeholders = (text: string) => (text.match(/\{[A-Za-z][A-Za-z0-9_]*\}/g)
 const numbers = (text: string) => (text.replace(/\{[^}]*\}/g, '').match(/\d+(?:[.,]\d+)*/g) ?? []).map(n => n.replace(/[.,]/g, '')).sort();
 const bold = (text: string) => (text.match(/\*\*/g) ?? []).length;
 
+// Display lines (headlines, the line under them, menu lines, the box, the lock line, home-page lines) end without a
+// full stop in every language (owner, 2026-11-20).
+const displayShell = new Set(['brandTagline', 'homeTitle', 'homeDescription', 'homeHint', 'dropLimitMany', 'dropLimitOne', 'homeChoiceBody', 'homeUnsupported', 'footer', 'privacyTag', 'bubbleIdle', 'notFoundTitle', 'offlineTitle']);
+const displayUi = new Set(['menuLine', 'bubbleIdle', 'dropLabel', 'dropHint', 'privacy', 'privacyLine', 'extra.lock']);
+export function isDisplayKey(name: string, path: string[]): boolean {
+  const key = path.at(-1) ?? '';
+  if (name === 'shell/messages.json') return path.length === 1 && displayShell.has(key);
+  if (!name.startsWith('tools/')) return false;
+  if (key === 'h1' || key === 'tagline') return true;
+  return path.at(-2) === 'ui' && (displayUi.has(key) || key.startsWith('dropHint.'));
+}
+export function displayProblems(name: string, value: unknown, path: string[] = [], problems: string[] = []): string[] {
+  if (typeof value === 'string') { if (isDisplayKey(name, path) && /[.。．]$/.test(value.trim())) problems.push(`${name}:${path.join('.')}: display line ends with a full stop`); }
+  else if (Array.isArray(value)) value.forEach((item, i) => displayProblems(name, item, [...path, String(i)], problems));
+  else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) displayProblems(name, item, [...path, key], problems);
+  return problems;
+}
+
 export function compare(name: string, en: unknown, tr: unknown, path: string[] = [], problems: string[] = []): string[] {
   const at = `${name}:${path.join('.') || '(root)'}`;
   if (typeof en === 'string') {
@@ -62,6 +80,7 @@ export function checkLocale(locale: string, dir = root, partial = false, strict 
     if (!existsSync(target)) { if (!partial) problems.push(`${name}: missing file`); continue; }
     let tr: unknown; try { tr = JSON.parse(readFileSync(target, 'utf8')); } catch (error) { problems.push(`${name}: invalid JSON (${(error as Error).message})`); continue; }
     compare(name, JSON.parse(readFileSync(join(root, 'en', name), 'utf8')), tr, [], problems);
+    displayProblems(name, tr, [], problems);
   }
   // Stale translations: English changed after the string was translated (see stamp.ts).
   const stampFile = join(dir, locale, '_stamps.json');

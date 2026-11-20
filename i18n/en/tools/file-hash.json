@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "File checksum",
-    "h1": "Check your file.",
-    "tagline": "Make a checksum. Compare it with the original.",
+    "h1": "Check your file",
+    "tagline": "Make a checksum and compare it with the original",
     "description": "Calculate SHA-256, SHA-1 or SHA-512 file checksums on your device. Compare an expected value and download a checksum list for several files.",
     "answer": "File checksum calculates SHA-256, SHA-1 or SHA-512 for any file on your device. Files are read in chunks inside a worker, without uploading their contents. Paste an expected hexadecimal value to check for a match. Several files appear in a results table and a downloadable checksum list. A matching checksum does not prove a file is safe.",
     "featureList": [
@@ -40,9 +40,9 @@
       "action.checksum": "File checksum",
       "actionHint.checksum": "Compare the file with an expected checksum",
       "menuBadge": "FILE",
-      "menuLine": "Make and compare file checksums.",
+      "menuLine": "Make and compare file checksums",
       "openGroup": "Open checksums",
-      "bubbleIdle": "Drop your files.",
+      "bubbleIdle": "Drop your files",
       "dropHint": "Any file type",
       "unsupportedNext": "Choose a file to check.",
       "workspace": "File checksums",
@@ -84,8 +84,8 @@
   "presets": {
     "file-checksum": {
       "title": "Make a file checksum",
-      "h1": "Make a file checksum.",
-      "tagline": "Check files before you use them.",
+      "h1": "Make a file checksum",
+      "tagline": "Check files before you use them",
       "description": "Make a file checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
       "answer": "Make a file checksum reads any file in chunks and calculates SHA-256, SHA-1 or SHA-512 on your device. Each file receives a hexadecimal checksum in a table. Paste an expected value to compare it with every result, then download a checksum list. No file is uploaded. A checksum match alone does not establish trust or safety.",
       "steps": [
@@ -110,8 +110,8 @@
     },
     "sha256-checksum": {
       "title": "SHA-256 checksum",
-      "h1": "Check a SHA-256 checksum.",
-      "tagline": "Compare your copy with the expected value.",
+      "h1": "Check a SHA-256 checksum",
+      "tagline": "Compare your copy with the expected value",
       "description": "SHA-256 checksum. Read any file in chunks on your device, compare an expected value and save a checksum list.",
       "answer": "SHA-256 checksum calculates a SHA-256 digest for any file using incremental reading in a worker on your device. Paste a hexadecimal expected value to see whether it matches. Multiple files are checked separately and share a downloadable checksum list. SHA-1 and SHA-512 are also available. Matching checksums confirm agreement with the expected value, not the safety of its source.",
       "steps": [

@@ -346,8 +346,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Format JSON",
-          "h1": "Format JSON.",
-          "tagline": "Keep data close.",
+          "h1": "Format JSON",
+          "tagline": "Keep data close",
           "description": "Format JSON files on your device. Keep number literals and string escapes as written.",
           "answer": "JSON formatter adds readable indentation to strict JSON. Number literals, including large integers and original decimal spellings, and string escapes stay as written. Choose spaces or tabs, then download a JSON file. Duplicate keys produce a warning. Several files get separate results and a ZIP.",
           "steps": [
@@ -386,8 +386,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Validate JSON",
-          "h1": "Validate JSON.",
-          "tagline": "Keep data close.",
+          "h1": "Validate JSON",
+          "tagline": "Keep data close",
           "description": "Check strict JSON on your device. See syntax errors with line and column, without downloading a file.",
           "answer": "JSON validator checks strict JSON on this device and shows whether it is valid. The first offending token is reported with its line and column, starting at one. Duplicate keys are counted separately as a warning. Validation creates no file or ZIP, does not repair input, and accepts a single scalar value.",
           "steps": [
@@ -426,8 +426,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Minify JSON",
-          "h1": "Minify JSON.",
-          "tagline": "Keep data close.",
+          "h1": "Minify JSON",
+          "tagline": "Keep data close",
           "description": "Remove whitespace between JSON tokens on your device. Keep numeric literals and spaces within strings.",
           "answer": "Minify JSON removes whitespace between tokens on this device and downloads compact JSON. Spaces inside strings, string escapes, large integers and decimal spellings stay as written. The input must be strict JSON, with no comments or trailing commas. Several files get separate results and a ZIP.",
           "steps": [
@@ -465,8 +465,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "YAML to JSON",
-          "h1": "YAML to JSON.",
-          "tagline": "Keep data close.",
+          "h1": "YAML to JSON",
+          "tagline": "Keep data close",
           "description": "Convert YAML to JSON on your device. Choose YAML 1.2 or 1.1 and keep large integers.",
           "answer": "YAML to JSON converts configuration files using YAML 1.2 by default. Words such as NO remain strings unless you choose YAML 1.1. Large integers are preserved. Several documents become a JSON array, and unknown tags become plain values with warnings. Several files get separate results and a ZIP.",
           "steps": [
@@ -508,8 +508,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "JSON to YAML",
-          "h1": "JSON to YAML.",
-          "tagline": "Keep data close.",
+          "h1": "JSON to YAML",
+          "tagline": "Keep data close",
           "description": "Convert strict JSON to readable YAML on your device. Keep large integers and quote ambiguous strings.",
           "answer": "JSON to YAML converts strict JSON, preserving integers beyond the safe JavaScript number range. Strings that could become booleans, numbers or null are quoted for YAML compatibility. Long lines are not folded. Choose indentation, then download YAML. Several files get separate results and a ZIP.",
           "steps": [
@@ -552,8 +552,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "Format XML",
-          "h1": "Format XML.",
-          "tagline": "Keep data close.",
+          "h1": "Format XML",
+          "tagline": "Keep data close",
           "description": "Format, minify or check XML on your device. Keep mixed content and preserved spaces.",
           "answer": "XML formatter checks documents before adding indentation or removing whitespace between elements. Mixed content, CDATA, processing instructions and preserved spaces keep their layout. Attributes use double quotes, and character references become characters with XML escaping where needed. Entity declarations and undefined entities are refused. Several files get separate results and a ZIP.",
           "steps": [
@@ -595,8 +595,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "XML to JSON",
-          "h1": "XML to JSON.",
-          "tagline": "Keep data close.",
+          "h1": "XML to JSON",
+          "tagline": "Keep data close",
           "description": "Convert XML to JSON on your device. Choose simple objects or JsonML to retain content order.",
           "answer": "XML to JSON converts documents without guessing data types. Simple style keeps the root name, prefixes attributes with @, and groups repeated children into arrays. Text remains strings, including numeric identifiers. JsonML retains elements, attributes, text and their order. Several files get separate results and a ZIP.",
           "steps": [
@@ -642,8 +642,8 @@ export const manifest: ToolManifest = {
       "content": {
         "en": {
           "title": "JSON to XML",
-          "h1": "JSON to XML.",
-          "tagline": "Keep data close.",
+          "h1": "JSON to XML",
+          "tagline": "Keep data close",
           "description": "Convert JSON to XML on your device. Read simple objects with @attributes or JsonML arrays.",
           "answer": "JSON to XML converts simple objects or JsonML arrays. Simple style reads @ prefixed attributes, repeated children from arrays and #text as text content. Several top level keys receive a root wrapper. JsonML preserves element and text order. Several files get separate results and a ZIP.",
           "steps": [
@@ -721,8 +721,8 @@ export const manifest: ToolManifest = {
   "content": {
     "en": {
       "title": "Text tools",
-      "h1": "Edit text files.",
-      "tagline": "Keep data close.",
+      "h1": "Edit text files",
+      "tagline": "Keep data close",
       "description": "Convert subtitles, fix text encoding, compare files and format structured data.",
       "answer": "Text tools convert subtitles, shift cue timing, convert text to UTF-8 and compare two files. They also format, check and convert JSON, YAML and XML. JSON formatting keeps number literals and string escapes as written. When you format several data files, download individual results or a ZIP.",
       "featureList": [
@@ -845,7 +845,7 @@ export const manifest: ToolManifest = {
         "warning.dropped-region": "Region blocks removed: {count}.",
         "warning.dropped-note": "Note blocks removed: {count}.",
         "warning.dropped-cue-settings": "Cues with settings removed: {count}.",
-        "bubbleIdle": "Drop it in.",
+        "bubbleIdle": "Drop it in",
         "menuLine": "Convert and compare text",
         "menuBadge": "TXT",
         "openGroup": "Open text tools",
@@ -864,7 +864,7 @@ export const manifest: ToolManifest = {
         "removeFile": "Remove {name}",
         "removeSymbol": "\u00d7",
         "addFiles": "Add files",
-        "privacyLine": "No upload. No account.",
+        "privacyLine": "No upload, no account",
         "dropLabel": "Drop text files",
         "dropHint": "Text, subtitles or data files",
         "dropHint.application/json": "JSON files",

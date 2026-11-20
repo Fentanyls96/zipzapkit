@@ -33,8 +33,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "PNG to JPG",
-        "h1": "PNG to JPG.",
-        "tagline": "Drop your PNGs. Get JPGs.",
+        "h1": "PNG to JPG",
+        "tagline": "Drop in PNGs, get JPGs",
         "description": "Convert PNG images to JPEG on your device. Choose a background for transparent areas and adjust JPEG quality before downloading."
       }
     }
@@ -48,8 +48,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "JPG to PNG",
-        "h1": "JPG to PNG.",
-        "tagline": "Drop your JPGs. Get PNGs.",
+        "h1": "JPG to PNG",
+        "tagline": "Drop in JPGs, get PNGs",
         "description": "Create a PNG from a JPEG locally. PNG preserves the decoded pixels, but cannot recover detail already removed by JPEG compression."
       }
     }
@@ -63,8 +63,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "WebP to JPG",
-        "h1": "WebP to JPG.",
-        "tagline": "Drop your WebPs. Get JPGs.",
+        "h1": "WebP to JPG",
+        "tagline": "Drop in WebPs, get JPGs",
         "description": "Open WebP images with your browser decoder and save JPEG copies for apps that need them. Transparent pixels use your chosen background."
       }
     }
@@ -78,8 +78,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "JPG to WebP",
-        "h1": "JPG to WebP.",
-        "tagline": "Drop your JPGs. Get WebPs.",
+        "h1": "JPG to WebP",
+        "tagline": "Drop in JPGs, get WebPs",
         "description": "Convert JPEG photos to WebP with adjustable quality and optional resizing. WebP output is available only when your browser can encode it."
       }
     }
@@ -93,8 +93,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "PNG to WebP",
-        "h1": "PNG to WebP.",
-        "tagline": "Drop your PNGs. Get WebPs.",
+        "h1": "PNG to WebP",
+        "tagline": "Drop in PNGs, get WebPs",
         "description": "Convert PNG artwork to WebP while keeping transparency. WebP uses the selected quality setting; compare the result before downloading."
       }
     }
@@ -109,8 +109,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "Compress JPG",
-        "h1": "Compress JPG.",
-        "tagline": "Drop your JPGs. Choose their quality.",
+        "h1": "Compress JPG",
+        "tagline": "Drop your JPGs and choose their quality",
         "description": "Reencode JPEG photos at your chosen quality. Compare the output size and preview; the result may be larger than the original."
       }
     }
@@ -125,8 +125,8 @@ export const manifest: ToolManifest = {
     "content": {
       "en": {
         "title": "Resize image",
-        "h1": "Resize images.",
-        "tagline": "Drop your images. Choose their size.",
+        "h1": "Resize images",
+        "tagline": "Drop your images and choose their size",
         "description": "Resize images to fit within your chosen dimensions, preserving aspect ratio and never enlarging the original. Set your limits before converting."
       }
     }
@@ -140,8 +140,8 @@ export const manifest: ToolManifest = {
   content: {
   "en": {
     "title": "Image converter",
-    "h1": "Convert images.",
-    "tagline": "JPG, PNG or WebP. Resize if you like.",
+    "h1": "Convert images",
+    "tagline": "JPG, PNG or WebP, resized if you like",
     "description": "Convert images to JPG, PNG or WebP. Resize, compare previews and download images or a ZIP.",
     "answer": "This tool converts images to JPEG, PNG or WebP and optionally resizes them in a worker on the device without uploading files. Inputs include JPEG, PNG, WebP, AVIF and GIF when supported by the browser. Animated inputs use the first frame. HEIC and HEIF are not supported. Outputs omit source metadata and may lose detail.",
     "featureList": [
@@ -286,8 +286,8 @@ export const manifest: ToolManifest = {
       "dimensions": "{width} × {height} px",
       "select": "Preview {name}",
       "previewError": "Couldn't show the preview. You can still download the result.",
-      "menuLine": "Change format, resize, download images.",
-      "bubbleIdle": "Drop your images.",
+      "menuLine": "Change format, resize, download images",
+      "bubbleIdle": "Drop your images",
       "dropHint": "JPG, PNG, WebP, AVIF or GIF",
       "help": "Open image help",
       "controls": "File controls",
@@ -360,13 +360,13 @@ Object.assign(manifest.content.en.ui, {
 });
 manifest.content.en.errorMessages['svg-invalid']='Couldn’t read this SVG. Save a smaller, plain SVG first.';
 manifest.actions.push({id:"crop",operation:"crop",params:{mode:"crop"},accepts:rasterTypes,minFiles:1,maxFiles:1,rank:40,presetId:"crop-image"});
-manifest.presets.push({"id": "crop-image", "slug": "crop-image", "params": {"mode": "crop"}, "content": {"en": {"title": "Crop image", "h1": "Crop image.", "tagline": "Keep the part you want.", "description": "Crop an image with a free selection, square, 4:3, 16:9 or custom ratio. Adjust the area while a live preview shows the result.", "steps": ["Choose one image to crop.", "Set the area and crop shape.", "Save a PNG of the selected area."], "faq": [{"q": "Can I move the crop?", "a": "Use Left and Top to position it. Width and Height set the area as percentages."}]}}});
+manifest.presets.push({"id": "crop-image", "slug": "crop-image", "params": {"mode": "crop"}, "content": {"en": {"title": "Crop image", "h1": "Crop image", "tagline": "Keep the part you want", "description": "Crop an image with a free selection, square, 4:3, 16:9 or custom ratio. Adjust the area while a live preview shows the result.", "steps": ["Choose one image to crop.", "Set the area and crop shape.", "Save a PNG of the selected area."], "faq": [{"q": "Can I move the crop?", "a": "Use Left and Top to position it. Width and Height set the area as percentages."}]}}});
 manifest.actions.push({id:"rotate",operation:"rotate",params:{mode:"rotate"},accepts:rasterTypes,minFiles:1,maxFiles:1,rank:41,presetId:"rotate-image"});
-manifest.presets.push({"id": "rotate-image", "slug": "rotate-image", "params": {"mode": "rotate"}, "content": {"en": {"title": "Rotate image", "h1": "Rotate image.", "tagline": "Turn it around. Flip it over.", "description": "Rotate an image in quarter turns or mirror it horizontally and vertically. Check the live preview, then save the transformed image as PNG.", "steps": ["Choose the image to turn.", "Set rotation and flip directions.", "Check the preview and save PNG."], "faq": [{"q": "Will the image be stretched?", "a": "Quarter turns and flips retain the selected pixels. The output is a PNG without source metadata."}]}}});
+manifest.presets.push({"id": "rotate-image", "slug": "rotate-image", "params": {"mode": "rotate"}, "content": {"en": {"title": "Rotate image", "h1": "Rotate image", "tagline": "Turn it around or flip it over", "description": "Rotate an image in quarter turns or mirror it horizontally and vertically. Check the live preview, then save the transformed image as PNG.", "steps": ["Choose the image to turn.", "Set rotation and flip directions.", "Check the preview and save PNG."], "faq": [{"q": "Will the image be stretched?", "a": "Quarter turns and flips retain the selected pixels. The output is a PNG without source metadata."}]}}});
 manifest.actions.push({id:"svg",operation:"svg",params:{mode:"svg"},accepts:['image/svg+xml'],minFiles:1,maxFiles:50,rank:42,presetId:"svg-to-png"});
-manifest.presets.push({"id": "svg-to-png", "slug": "svg-to-png", "params": {"mode": "svg"}, "content": {"en": {"title": "SVG to PNG", "h1": "SVG to PNG.", "tagline": "Give your SVG a pixel size.", "description": "Render an SVG as PNG at the width and height you choose. Scripts, styles and external references are removed before the platform renders it.", "steps": ["Choose a plain SVG file.", "Set the PNG width and height.", "Review the rendered preview and save."], "faq": [{"q": "Will external pictures or fonts load?", "a": "External references, scripts and styles are removed. Save a self contained SVG using vector shapes and local text."}]}}});
+manifest.presets.push({"id": "svg-to-png", "slug": "svg-to-png", "params": {"mode": "svg"}, "content": {"en": {"title": "SVG to PNG", "h1": "SVG to PNG", "tagline": "Give your SVG a pixel size", "description": "Render an SVG as PNG at the width and height you choose. Scripts, styles and external references are removed before the platform renders it.", "steps": ["Choose a plain SVG file.", "Set the PNG width and height.", "Review the rendered preview and save."], "faq": [{"q": "Will external pictures or fonts load?", "a": "External references, scripts and styles are removed. Save a self contained SVG using vector shapes and local text."}]}}});
 manifest.actions.push({id:"favicon",operation:"favicon",params:{mode:"favicon"},accepts:rasterTypes,minFiles:1,maxFiles:1,rank:43,presetId:"favicon-generator"});
-manifest.presets.push({"id": "favicon-generator", "slug": "favicon-generator", "params": {"mode": "favicon"}, "content": {"en": {"title": "Make a favicon", "h1": "Make a favicon.", "tagline": "Give your site its small face.", "description": "Create a favicon ZIP from one image. Get favicon.ico with 16×16, 32×32 and 48×48 icons, PNG sizes and a ready HTML snippet.", "steps": ["Choose one image for your icon.", "Review the image before making icons.", "Download and unpack the favicon ZIP."], "faq": [{"q": "What is in the ZIP?", "a": "It contains an ICO with 16×16, 32×32 and 48×48 images plus PNG sizes. The HTML snippet links the favicon and touch icon."}]}}});
+manifest.presets.push({"id": "favicon-generator", "slug": "favicon-generator", "params": {"mode": "favicon"}, "content": {"en": {"title": "Make a favicon", "h1": "Make a favicon", "tagline": "Give your site its small face", "description": "Create a favicon ZIP from one image. Get favicon.ico with 16×16, 32×32 and 48×48 icons, PNG sizes and a ready HTML snippet.", "steps": ["Choose one image for your icon.", "Review the image before making icons.", "Download and unpack the favicon ZIP."], "faq": [{"q": "What is in the ZIP?", "a": "It contains an ICO with 16×16, 32×32 and 48×48 images plus PNG sizes. The HTML snippet links the favicon and touch icon."}]}}});
 
 // Installed production closure, checked by check:licenses.
 for (const dependency of [{"name":"fflate","spdx":"MIT","url":"https://www.npmjs.com/package/fflate","use":"runtime"},{"name":"saxes","spdx":"ISC","url":"https://www.npmjs.com/package/saxes","use":"runtime"},{"name":"xmlchars","spdx":"MIT","url":"https://www.npmjs.com/package/xmlchars","use":"runtime"},{"name":"react","spdx":"MIT","url":"https://www.npmjs.com/package/react","use":"runtime"}] as const) if (!manifest.dependencies.some(item => item.name === dependency.name)) manifest.dependencies.push(dependency);
@@ -402,9 +402,9 @@ Object.assign(manifest.content.en.ui,{
 manifest.content.en.errorMessages['photo-invalid']='Couldn’t read this photo safely. Choose an intact JPEG, PNG or WebP.';
 manifest.content.en.errorMessages['storage-required']='Local storage is unavailable or full. Free space and try again.';
 for(const [id,title,h1,tagline,description,answer] of [
-  ['remove-exif','Remove photo details','Remove photo details.','Keep the picture. Leave the details behind.','Remove Exif, location, comments and other hidden metadata from JPEG, PNG and WebP photos without re-encoding. Review details first; batches download as ZIP.',
+  ['remove-exif','Remove photo details','Remove photo details','Keep the picture, leave the details behind','Remove Exif, location, comments and other hidden metadata from JPEG, PNG and WebP photos without re-encoding. Review details first; batches download as ZIP.',
   'Remove photo details rewrites JPEG, PNG and WebP containers on your device without re-encoding image data. It removes Exif, XMP, comments and other supported metadata while retaining colour profiles and animation. JPEG display orientation is kept in a minimal Exif record. Review detected details before removal. Several photos produce one ZIP; damaged containers are rejected.'],
-  ['remove-photo-location','Remove photo location','Remove photo location.','Share the picture without its location.','Check for photo location metadata, then remove it along with camera details and comments. JPEG, PNG and WebP image data stays unchanged.',
+  ['remove-photo-location','Remove photo location','Remove photo location','Share the picture without its location','Check for photo location metadata, then remove it along with camera details and comments. JPEG, PNG and WebP image data stays unchanged.',
   'Remove photo location checks JPEG, PNG and WebP metadata on your device, then removes supported metadata containers without re-encoding the picture. GPS presence is shown before removal, alongside detected camera, date, software and comments. Colour profiles, animation and JPEG display orientation are preserved. Several photos download together as ZIP. Locations visible in the picture remain visible.'],
 ]){
   manifest.presets.push({id:id!,slug:id!,params:{mode:'remove-details'},content:{en:{title:title!,h1:h1!,tagline:tagline!,description:description!,answer:answer!,steps:['Choose JPEG, PNG or WebP photos.','Review details found before removing them.','Download the cleaned photo or ZIP.'],faq:[

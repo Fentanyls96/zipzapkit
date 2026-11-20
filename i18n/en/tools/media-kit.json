@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Audio and video tools",
-    "h1": "Edit audio and video.",
-    "tagline": "Change the file type, trim a clip or save its sound.",
+    "h1": "Edit audio and video",
+    "tagline": "Change the file type, trim a clip or save its sound",
     "description": "Convert, compress or trim video, make a GIF, or save audio on your device.",
     "answer": "Convert video to MP4 or WebM, compress it, trim a clip or make a GIF. You can also extract sound or convert it to WAV, FLAC, AAC or Opus. Available formats depend on the codecs your browser supports. The tool removes subtitles and descriptive tags.",
     "featureList": [
@@ -85,9 +85,9 @@
       "audio/x-matroska": "Matroska audio",
       "audio/webm": "WebM audio",
       "menuBadge": "AV",
-      "menuLine": "Trim video and save sound.",
+      "menuLine": "Trim video and save sound",
       "openGroup": "Open media tools",
-      "bubbleIdle": "Drop your audio or video.",
+      "bubbleIdle": "Drop your audio or video",
       "dropHint": "MP4, MOV, MKV, WebM and audio",
       "unsupportedNext": "Choose a supported audio or video file.",
       "action.remux": "Change video container",
@@ -178,7 +178,7 @@
       "timeHint": "Use minutes and seconds, for example 01:23.4.",
       "invalidTrim": "Enter a start and end within the video duration.",
       "actualTrim": "Actual clip {start} to {end}",
-      "privacy": "No upload. No account.",
+      "privacy": "No upload, no account",
       "pcm-audio": "Some players cannot play the PCM audio in this MP4.",
       "codec.avc": "H.264",
       "codec.hevc": "H.265",
@@ -215,8 +215,8 @@
   "presets": {
     "mov-to-mp4": {
       "title": "MOV to MP4",
-      "h1": "Convert MOV to MP4.",
-      "tagline": "Keep the original picture and sound.",
+      "h1": "Convert MOV to MP4",
+      "tagline": "Keep the original picture and sound",
       "description": "Copy MOV video into MP4 on your device and save PCM sound as AAC when your browser supports it.",
       "answer": "MOV to MP4 copies the picture and compatible audio tracks into an MP4 on your device. If your browser can make AAC, it converts PCM sound to AAC. Otherwise it keeps the PCM track, which some players cannot play in MP4. Subtitles and descriptive tags are removed.",
       "steps": [
@@ -245,8 +245,8 @@
     },
     "trim-video": {
       "title": "Fast video trim",
-      "h1": "Trim a video.",
-      "tagline": "Keep the part you want.",
+      "h1": "Trim a video",
+      "tagline": "Keep the part you want",
       "description": "Trim a video at a keyframe or choose exact trim and see where the saved clip starts and ends.",
       "answer": "Fast video trim saves a clip without re-encoding, so the original picture and sound quality stay the same. It starts at the nearest keyframe at or before your chosen start and shows the actual range. Choose exact trim to re-encode the clip at the times you enter. Subtitles and descriptive tags are removed.",
       "steps": [
@@ -275,8 +275,8 @@
     },
     "remove-audio-from-video": {
       "title": "Remove audio from video",
-      "h1": "Remove audio from video.",
-      "tagline": "Save a silent copy.",
+      "h1": "Remove audio from video",
+      "tagline": "Save a silent copy",
       "description": "Remove all sound from a video on your device while keeping the original picture quality.",
       "answer": "Remove audio from video saves a silent file by copying its video tracks and leaving out every audio track. The picture quality stays the same because there is no re-encoding. The output keeps the input container. Subtitles and descriptive tags such as title and location are removed during export.",
       "steps": [
@@ -305,8 +305,8 @@
     },
     "extract-audio": {
       "title": "Extract audio from video",
-      "h1": "Extract audio from video.",
-      "tagline": "Save the original sound.",
+      "h1": "Extract audio from video",
+      "tagline": "Save the original sound",
       "description": "Save the main audio track on your device in its original encoding, AAC or Opus.",
       "answer": "Extract audio saves the main audio track as a separate file on your device. Copy the original track to preserve its quality or choose AAC or Opus if your browser supports it. The output contains no picture, subtitles or descriptive tags. Check the format options before you extract.",
       "steps": [
@@ -339,8 +339,8 @@
     },
     "wav-to-flac": {
       "title": "WAV to FLAC",
-      "h1": "Convert WAV to FLAC.",
-      "tagline": "Keep your samples in a FLAC file.",
+      "h1": "Convert WAV to FLAC",
+      "tagline": "Keep your samples in a FLAC file",
       "description": "Turn WAV into FLAC on your device and keep the original sample rate and channels.",
       "answer": "WAV to FLAC compresses uncompressed WAV audio on your device. With compatible PCM audio and the original rate and channel settings, FLAC preserves the samples. You can also change the sample rate or mix the channels before saving. Descriptive tags are removed, and the original file stays on your device.",
       "steps": [
@@ -373,8 +373,8 @@
     },
     "convert-video-to-mp4": {
       "title": "Video to MP4",
-      "h1": "Convert video to MP4.",
-      "tagline": "Save an MP4 for sharing.",
+      "h1": "Convert video to MP4",
+      "tagline": "Save an MP4 for sharing",
       "description": "Convert video to MP4 with H.264 picture and AAC sound on your device.",
       "answer": "Convert video to MP4 on your device with H.264 picture and AAC sound. Compatible AAC tracks are copied. If your browser cannot make the AAC audio your file needs, choose WebM when available. Re-encoding lowers quality slightly, and the original file stays on your device. Keep this tab open until the download is ready.",
       "steps": [
@@ -403,8 +403,8 @@
     },
     "convert-video-to-webm": {
       "title": "Video to WebM",
-      "h1": "Convert video to WebM.",
-      "tagline": "Save a video for the web.",
+      "h1": "Convert video to WebM",
+      "tagline": "Save a video for the web",
       "description": "Convert video to WebM with VP9 picture and Opus sound on your device.",
       "answer": "Convert video to WebM on your device with VP9 picture and Opus sound. The tool copies compatible Opus tracks when the video has them. Re-encoding lowers quality slightly, and the result size depends on the video. Keep the tab open until processing finishes and the download is ready.",
       "steps": [
@@ -433,8 +433,8 @@
     },
     "compress-video": {
       "title": "Video compressor",
-      "h1": "Compress a video.",
-      "tagline": "Choose a height and quality.",
+      "h1": "Compress a video",
+      "tagline": "Choose a height and quality",
       "description": "Compress video on your device and see the actual file sizes before and after.",
       "answer": "Compress video on your device by choosing a maximum height and a quality setting. MP4 stays MP4, WebM stays WebM, and other supported videos become MP4. Re-encoding lowers quality slightly. The result size depends on the source video and your settings. It may exceed the original size.",
       "steps": [
@@ -463,8 +463,8 @@
     },
     "video-to-gif": {
       "title": "Video to GIF",
-      "h1": "Turn video into a GIF.",
-      "tagline": "Save a short clip that loops.",
+      "h1": "Turn video into a GIF",
+      "tagline": "Save a short clip that loops",
       "description": "Make a silent looping GIF from a short video clip on your device.",
       "answer": "Video to GIF makes a silent loop from a short clip on your device. Choose the start, end, width and frame rate. GIFs use at most 256 colours per frame and are usually much larger than the video. Keep this tab open until the GIF is ready to download.",
       "steps": [

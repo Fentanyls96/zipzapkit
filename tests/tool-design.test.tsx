@@ -43,7 +43,7 @@ it('announces drag, working, measured completion, failure and reset through one 
   expect(box.dataset.state).toBe('done');expect(screen.getByTestId('duration').textContent).toBe('0.4 s');
   state.run.mockRejectedValue({code:'image-invalid'});await act(async()=>{await state.host!.run('convert',{inputs:[input],params:{}}).catch(()=>{});});
   expect(box.dataset.state).toBe('error');expect(screen.getByTestId('kit-status').textContent).toBe('Hmm. Try another.');expect(screen.queryByTestId('duration')).toBeNull();
-  act(()=>state.host!.reset());expect(box.dataset.state).toBe('idle');expect(screen.getByTestId('kit-status').textContent).toBe('Drop your images.');
+  act(()=>state.host!.reset());expect(box.dataset.state).toBe('idle');expect(screen.getByTestId('kit-status').textContent).toBe('Drop your images');
   fireEvent.dragOver(screen.getByTestId('box-drop-target'));expect(box.dataset.state).toBe('over');expect(screen.getByTestId('kit-status').textContent).toBe('Drop it here.');
   fireEvent.dragLeave(screen.getByTestId('box-drop-target'));expect(box.dataset.state).toBe('idle');
 });

@@ -9,21 +9,21 @@ export function attachToolsMenu(root: HTMLElement) {
     root.addEventListener(event, handler, listener);
   };
   let timer: ReturnType<typeof setTimeout> | undefined;
-  let pointer = '', returning = false;
-  const clear = () => { clearTimeout(timer); };
+  let touch = false, returning = false;
   const open = (expanded: boolean) => {
-    clear();
+    clearTimeout(timer);
     const value = String(expanded);
     root.dataset.open = value;
     trigger.setAttribute('aria-expanded', value);
   };
   const click = (event: MouseEvent) => {
-    if ((event.target as Element).closest('a')) open(false);
-    else if ((event.target as Element).closest('button') && (!openOnHover || pointer === 'touch' || event.detail === 0)) open(root.dataset.open !== 'true');
-    pointer = '';
+    const target = event.target as Element;
+    if (target.closest('a')) open(false);
+    else if (trigger.contains(target) && (!openOnHover || touch || event.detail === 0)) open(root.dataset.open !== 'true');
+    touch = false;
   };
   const key = (event: KeyboardEvent) => {
-    pointer = '';
+    touch = false;
     if (event.key === 'Escape') {
       event.preventDefault(); returning = true; open(false); trigger.focus(); returning = false;
     } else if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
@@ -37,23 +37,23 @@ export function attachToolsMenu(root: HTMLElement) {
   };
   root.dataset.enhanced = 'true'; open(false);
   if (openOnHover) {
+    on('pointerdown', event => { touch = event.pointerType === 'touch'; });
+    on('focusin', () => { if (!returning && !touch) open(true); });
     on('pointerenter', event => { if (event.pointerType !== 'touch') open(true); });
     on('pointerleave', () => {
-      clear();
+      clearTimeout(timer);
       timer = setTimeout(() => {
         const focused = document.activeElement;
         if (focused === trigger || !root.contains(focused)) open(false);
       }, 180);
     });
   }
-  on('pointerdown', event => { pointer = event.pointerType; });
-  on('focusin', () => { if (openOnHover && !returning && pointer !== 'touch') open(true); });
   on('focusout', event => { if (!root.contains(event.relatedTarget as Node | null)) open(false); });
   on('click', click);
   on('keydown', key);
   document.addEventListener('pointerdown', event => { if (!root.contains(event.target as Node)) open(false); }, listener);
   return () => {
-    clear();
+    clearTimeout(timer);
     controller.abort();
     delete root.dataset.enhanced; delete root.dataset.open;
   };

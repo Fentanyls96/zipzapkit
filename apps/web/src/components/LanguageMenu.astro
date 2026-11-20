@@ -1,0 +1,29 @@
+---
+import type { Locale } from '@repo/core/contract';
+import { translations } from '../i18n';
+import { languageName } from '../locale-path';
+
+interface Props {
+  locale: Locale;
+  links: { locale: Locale; href: string }[];
+}
+const { locale, links } = Astro.props;
+const { messages: m } = translations(locale);
+const name = languageName(locale)!;
+---
+<div class="tools-menu language-menu" data-language-menu>
+  <button class="tools-trigger" type="button" aria-expanded="false" aria-controls="language-panel" aria-label={m.languageButton.replace('{language}', name)}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" />
+    </svg>
+    <span class="language-name">{name}</span><span class="language-code">{locale.slice(0, 2).toUpperCase()}</span>
+  </button>
+  <div class="tools-panel language-panel" id="language-panel" role="group" aria-label={m.languageMenu}>
+    {links.map(link => (
+      <a href={link.href} hreflang={link.locale} lang={link.locale} data-locale={link.locale} aria-current={link.locale === locale ? 'page' : undefined}>
+        {languageName(link.locale)}
+        {link.locale === locale && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>}
+      </a>
+    ))}
+  </div>
+</div>

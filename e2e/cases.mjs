@@ -371,7 +371,76 @@ async function decodeCode(bytes) {
 }
 const qrWorkspace = page => page.locator('.qr-workspace').waitFor();
 
+// The runner creates a fresh context per case. Supply its browser preferences before the head runs.
+const browserLanguages = locale => `Object.defineProperty(navigator, 'languages', { value: ${JSON.stringify([locale])} });`;
+const mergePage = '/merge-pdf/';
+
 export const cases = [
+  {
+    id: 'browser-language-spanish-and-manual-choice', slug: 'merge-pdf', path: '/ja/merge-pdf/',
+    init: browserLanguages('es-ES'), viewport: { width: 375, height: 812 }, downloads: false, until: async () => true,
+    check: async ({ page }) => {
+      assert.equal(new URL(page.url()).pathname, '/ja/merge-pdf/');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
+
+      const english = new URL(mergePage, page.url());
+      await page.goto(new URL('/terms/', english).href, { waitUntil: 'commit' });
+      await page.waitForURL(new URL('/es/terms/', english).href);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+
+      await page.goto(new URL('?pages=1#faq', english).href, { waitUntil: 'commit' });
+      await page.waitForURL(new URL('/es/merge-pdf/?pages=1#faq', english).href);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+      assert.equal(await page.evaluate(() => localStorage.getItem('zz-locale')), null);
+
+      const menu = page.locator('[data-language-menu][data-enhanced]');
+      const trigger = menu.getByRole('button');
+      await trigger.waitFor();
+      assert.equal(await trigger.locator('.language-code').innerText(), 'ES');
+      assert.equal(await trigger.locator('.language-name').isVisible(), false);
+      await trigger.focus();
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+      await trigger.press('Enter');
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+      const links = menu.getByRole('link');
+      assert.deepEqual(await links.evaluateAll(nodes => nodes.map(node => [node.textContent.trim(), node.getAttribute('href')])), [
+        ['English', '/merge-pdf/'], ['Español', '/es/merge-pdf/'], ['日本語', '/ja/merge-pdf/'], ['简体中文', '/zh-CN/merge-pdf/'],
+      ]);
+      assert.equal(await links.filter({ hasText: 'Español' }).getAttribute('aria-current'), 'page');
+      assert.ok(await menu.evaluate(node => node.closest('header').scrollWidth <= innerWidth));
+      await trigger.press('ArrowDown');
+      await page.waitForFunction(() => document.activeElement?.getAttribute('data-locale') === 'en');
+      await page.keyboard.press('ArrowDown');
+      assert.equal(await page.locator(':focus').getAttribute('data-locale'), 'es');
+      await page.keyboard.press('Escape');
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+      assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+      await trigger.press('Space');
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+      // At phone width the open menu covers the heading; click an empty spot below it to test closing from outside.
+      await page.mouse.click(8, 790);
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+      await trigger.press('Space');
+      await trigger.press('ArrowDown');
+      await Promise.all([page.waitForURL(english.href), page.keyboard.press('Enter')]);
+      assert.equal(await page.evaluate(() => localStorage.getItem('zz-locale')), 'en');
+      await page.goto(english.href);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+
+      await Promise.all([page.waitForURL('**/ja/merge-pdf/'), page.locator('[data-language-links] a[data-locale=ja]').click()]);
+      assert.equal(await page.evaluate(() => localStorage.getItem('zz-locale')), 'ja');
+      await page.goto(english.href, { waitUntil: 'commit' });
+      await page.waitForURL('**/ja/merge-pdf/');
+    },
+  },
+  ...['en-US', 'zh-TW'].map(locale => ({
+    id: `browser-language-stays-english-${locale}`, slug: 'merge-pdf', init: browserLanguages(locale), downloads: false, until: async () => true,
+    check: async ({ page }) => {
+      assert.equal(new URL(page.url()).pathname, mergePage);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('[data-language-menu] .language-name').innerText(), 'English');
+    },
+  })),
   { id: 'read-qr-cjk', slug: 'qr-code-reader', files: [cjkCode, linkCode], before: qrWorkspace,
     check: async ({ downloads, text, page }) => {
       assert.ok(text.includes(codeText));

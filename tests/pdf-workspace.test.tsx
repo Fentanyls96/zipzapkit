@@ -71,8 +71,11 @@ it('detaches thumbnail sources before revoking URLs on scroll, page deletion, pr
   });
   const {unmount}=setup('organise');
   await waitFor(()=>expect(observers.filter(observer=>observer.target)).toHaveLength(3));
+  const activeObservers=()=>observers.filter(observer=>observer.target&&!observer.disconnected);
   const show=async()=>{
-    await act(async()=>{for(const observer of observers.filter(entry=>entry.target&&!entry.disconnected))observer.callback([{isIntersecting:true}] as IntersectionObserverEntry[],{} as IntersectionObserver);});
+    // Saving pauses previews. Wait for React to attach the replacement observers.
+    await waitFor(()=>expect(activeObservers()).toHaveLength(screen.getAllByRole('button',{name:u.delete!}).length));
+    await act(async()=>{for(const observer of activeObservers())observer.callback([{isIntersecting:true}] as IntersectionObserverEntry[],{} as IntersectionObserver);});
     await waitFor(()=>expect(screen.getAllByRole('img').length).toBe(screen.getAllByRole('button',{name:u.delete!}).length));
     for(const image of screen.getAllByRole('img'))images.add(image as HTMLImageElement);
   };

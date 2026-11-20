@@ -11,7 +11,9 @@ const site = await serve(), browser = await chromium.launch({ channel: 'chrome',
 const results = [], toolPages = [];
 
 async function open(path, viewport, init) {
-  const context = await browser.newContext({ acceptDownloads: true, viewport: viewport ?? { width: 1280, height: 900 } }), page = await context.newPage(), problems = [];
+  // Contexts browse in English unless a case says otherwise: the site follows the browser language on a first visit,
+  // and this machine's system language must not change what the cases see (2026-11-20).
+  const context = await browser.newContext({ acceptDownloads: true, locale: 'en-US', viewport: viewport ?? { width: 1280, height: 900 } }), page = await context.newPage(), problems = [];
   page.on('console', message => { if (message.type() === 'error') problems.push('console error: ' + message.text().slice(0, 300)); });
   page.on('pageerror', error => problems.push('page error: ' + String(error.message).slice(0, 300)));
   // Hard rule: no network beyond the site itself. Any other host is a failure.

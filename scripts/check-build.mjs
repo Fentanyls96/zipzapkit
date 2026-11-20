@@ -218,7 +218,8 @@ async function checkDiscovery(directory) {
       assert.equal(menu.querySelector('.menu-home').getAttribute('href'), localeHref(locale, '/'));
       if (isHome) assert.equal(doc.querySelector('main .directory-columns').innerHTML, menu.querySelector('.directory-columns').innerHTML, 'Home and header must use the same directory');
       const metadata = [doc.title, doc.querySelector('meta[name="description"]').content, doc.querySelector('link[rel="canonical"]').href];
-      for (const [index, seen] of [allTitles, allDescriptions, allCanonicals].entries()) { assert.ok(metadata[index] && !seen.has(metadata[index]), `Duplicate or empty page metadata: ${path}`); seen.add(metadata[index]); }
+      // Titles and descriptions must be unique within a language (Spanish and Portuguese both say "Comprimir PDF"); canonicals site-wide.
+      for (const [index, seen] of [allTitles, allDescriptions, allCanonicals].entries()) { const key = index < 2 ? `${locale}\u0000${metadata[index]}` : metadata[index]; assert.ok(metadata[index] && !seen.has(key), `Duplicate or empty page metadata: ${path}`); seen.add(key); }
       assert.ok(doc.querySelector('a.skip[href="#main"]') && doc.querySelector('main#main'), `Skip link: ${path}`);
       const fontStyles = [...doc.querySelectorAll('style')].map(style => style.textContent).join('');
       assert.match(fontStyles, /font-display:\s*swap/, `Font swap: ${path}`);

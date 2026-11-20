@@ -22,10 +22,11 @@ const unitScales: Record<string, [string, number]> = {
 const wordNumbers: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60 };
 const numberPattern = `(?:[+-]?(?:\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?|${Object.keys(wordNumbers).join('|')})`;
 const units = Object.keys(unitScales).sort((a, b) => b.length - a.length).join('|');
-const quantityPattern = new RegExp(`(?<![\\w.])(${numberPattern})(?:\\s*(million|thousand|billion))?\\s*(${units}|[kmgt]bps)(?:\\s*(?:/|per\\s+)\\s*(${units}))?\\b`, 'gi');
+// A number word must stand alone (Portuguese "zeros" is not zero + s); \\b after the magnitude: French "40 millions" is not "40 million" + the unit "s" (2026-11-20).
+const quantityPattern = new RegExp(`(?<![\\w.])(${numberPattern})(?:(?<=\\d)|(?![A-Za-zÀ-ÿ]))(?:\\s*(million|thousand|billion)\\b)?\\s*(${units}|[kmgt]bps)(?:\\s*(?:/|per\\s+)\\s*(${units}))?\\b`, 'gi');
 const currencyNames: Record<string, string> = { dollars: 'USD', dollar: 'USD', euros: 'EUR', euro: 'EUR', pounds: 'GBP', pound: 'GBP', yen: 'JPY', yuan: 'CNY', rupees: 'INR', rupee: 'INR' };
 const currencyCodes = [...Intl.supportedValuesOf('currency'), 'BTC', 'ETH', ...Object.keys(currencyNames)].join('|');
-const currencyPattern = new RegExp(`([$€£¥₹₩₽₺₴₫₱₦₪฿₸])\\s*(${numberPattern})|(${numberPattern})\\s*(${currencyCodes})\\b|\\b(${currencyCodes})\\s*(${numberPattern})`, 'gi');
+const currencyPattern = new RegExp(`([$€£¥₹₩₽₺₴₫₱₦₪฿₸])\\s*(${numberPattern})|(?<![A-Za-zÀ-ÿ])(${numberPattern})(?![A-Za-zÀ-ÿ])\\s*(${currencyCodes})\\b|\\b(${currencyCodes})\\b\\s*(${numberPattern})`, 'gi'); // numbers and codes must stand alone: German "gelten" is not GEL + ten, French "teneur" is not ten + EUR
 const numeric = (value: string) => wordNumbers[value.toLowerCase()] ?? Number(value.replace(/,/g, ''));
 const close = (a: number, b: number) => Math.abs(a - b) <= Math.max(1, Math.abs(b)) * 1e-10;
 const magnitudes: Record<string, number> = { million: 1e6, thousand: 1e3, billion: 1e9 };
@@ -95,6 +96,11 @@ export function truthProblems(text: string, manifests: readonly ToolManifest[], 
       /\bno se (?:admite|admiten|incluye|incluyen|ofrece|hace)\b[^.!?]{0,130}\bOCR\b|\bOCR\b[^.!?]{0,130}\bno (?:se )?(?:admite|admiten|incluye|está disponible|están disponibles)\b|\b(?:sin|ni)\s+OCR\b/i,
       /OCR[^。]{0,60}(?:対応して(?:い)?ません|非対応|含まれ(?:てい)?ません|行いません|できません)|(?:対応しておらず|対応していない)[^。]{0,60}OCR/,
       /(?:不支持|暂不支持|不提供|不包含|没有)[^。]{0,60}OCR|OCR[^。]{0,60}(?:不支持|暂不支持|不提供|不包含)/,
+      // French, German, Portuguese, Italian (2026-11-20), including advice to use an OCR tool elsewhere.
+      /OCR[^.!?]{0,80}(?:ne sont pas pris|ne sont pas prises|n[’']est pas inclus|non pris en charge)|outil d[’']OCR ailleurs/i,
+      /OCR[^.!?]{0,80}(?:nicht unterstützt|nicht enthalten|ebenfalls nicht)|woanders mit OCR/i,
+      /OCR[^.!?]{0,80}não (?:são|é|está) (?:suportad|compatíve|incluíd)|não há suporte[^.!?]{0,120}OCR|OCR em outro lugar/i,
+      /OCR[^.!?]{0,80}non (?:sono |è )?(?:supportat|inclus)|OCR altrove/i,
     ];
     if (!disclaimers.some(pattern => pattern.test(context))) problems.push(`Missing unsupported disclaimer near: ${match[0]}`);
   }

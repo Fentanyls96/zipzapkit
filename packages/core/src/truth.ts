@@ -8,6 +8,7 @@ export function onlyLosslessOutputs(manifest: ToolManifest): boolean {
 }
 
 export function bannedClaims(text: string, lossless = false): string[] {
-  const pattern = /\b(?:best|fastest|instantly|guaranteed|military[\s-]grade|100\s*%\s*accurate|lossless)\b/gi;
+  // Unicode-aware word edges: plain \b treats letters such as ä as boundaries, so German "bestätigt" matched "best".
+  const pattern = /(?<![\p{L}\p{N}])(?:best|fastest|instantly|guaranteed|military[\s-]grade|100\s*%\s*accurate|lossless)(?![\p{L}\p{N}])/giu;
   return [...text.matchAll(pattern)].map(match => match[0]).filter(word => !lossless || word.toLowerCase() !== 'lossless');
 }

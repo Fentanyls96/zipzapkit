@@ -384,6 +384,10 @@ export const cases = [
       assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
 
       const english = new URL(mergePage, page.url());
+      await page.goto(new URL('/terms/', english).href, { waitUntil: 'commit' });
+      await page.waitForURL(new URL('/es/terms/', english).href);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+
       await page.goto(new URL('?pages=1#faq', english).href, { waitUntil: 'commit' });
       await page.waitForURL(new URL('/es/merge-pdf/?pages=1#faq', english).href);
       assert.equal(await page.locator('html').getAttribute('lang'), 'es');

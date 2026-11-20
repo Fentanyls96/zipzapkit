@@ -255,7 +255,7 @@
       "dimensions": "{width} × {height} px",
       "select": "Vista previa de {name}",
       "previewError": "No se pudo mostrar la vista previa. Aun así puedes descargar el resultado.",
-      "menuLine": "Cambia formato y tamaño, y descarga tus imágenes",
+      "menuLine": "Cambia formato y tamaño, descarga imágenes",
       "bubbleIdle": "Suelta aquí tus imágenes",
       "dropHint": "JPG, PNG, WebP, AVIF o GIF",
       "help": "Abrir ayuda de imágenes",

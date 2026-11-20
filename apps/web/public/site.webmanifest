@@ -3,7 +3,7 @@
   "scope": "/",
   "name": "ZipZapKit",
   "short_name": "ZipZapKit",
-  "description": "Convert, merge, compress and more. Your files are never uploaded.",
+  "description": "Convert, merge, compress and more — your files are never uploaded",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

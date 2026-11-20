@@ -255,7 +255,7 @@
       "dimensions": "{width} × {height} px",
       "select": "Aperçu de {name}",
       "previewError": "Impossible d’afficher l’aperçu. Vous pouvez quand même télécharger le résultat.",
-      "menuLine": "Changer le format et la taille de vos images",
+      "menuLine": "Changez le format et la taille",
       "bubbleIdle": "Déposez vos images",
       "dropHint": "JPG, PNG, WebP, AVIF ou GIF",
       "help": "Ouvrir l’aide sur les images",

@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Códigos QR y códigos de barras",
-    "h1": "Lee y crea códigos QR.",
-    "tagline": "Lee códigos de imágenes o crea los tuyos.",
+    "h1": "Lee y crea códigos QR",
+    "tagline": "Lee códigos desde imágenes o crea los tuyos",
     "description": "Lee códigos QR y códigos de barras en imágenes. Crea una sola imagen QR o un ZIP a partir de una lista.",
     "answer": "Usa las herramientas de códigos para leer códigos QR y códigos de barras en fotos y capturas de pantalla, y luego guarda los resultados como CSV. Para crear un código QR, escribe un texto o un enlace y elige PNG o SVG. Para crear varios códigos a la vez, añade una lista con un valor por línea.",
     "featureList": [
@@ -52,7 +52,7 @@
       "svg": "SVG"
     },
     "ui": {
-      "menuLine": "Lee y crea códigos.",
+      "menuLine": "Lee y crea códigos",
       "menuBadge": "IMG",
       "openGroup": "Abrir herramientas de códigos",
       "image/png": "PNG",
@@ -90,7 +90,7 @@
       "listOutcome": "Obtén un ZIP con imágenes QR numeradas.",
       "skipped": "Se omitieron {skipped} líneas en blanco.",
       "skippedOne": "Se omitió {skipped} línea en blanco.",
-      "privacy": "Sin subidas. Sin cuenta.",
+      "privacy": "Sin subir archivos ni crear cuenta",
       "downloadError": "No se pudo descargar. Inténtalo de nuevo."
     },
     "sampleLabels": {},
@@ -115,8 +115,8 @@
   "presets": {
     "qr-code-reader": {
       "title": "Leer código QR de una imagen",
-      "h1": "Lee códigos QR de imágenes.",
-      "tagline": "Mira el texto que guarda un código QR.",
+      "h1": "Lee códigos QR desde imágenes",
+      "tagline": "Descubre qué texto guarda un código QR",
       "description": "Lee códigos QR de capturas de pantalla y fotos. Revisa el texto y descarga un CSV.",
       "answer": "El lector de códigos QR extrae el texto de los códigos QR que aparecen en fotos y capturas de pantalla. Añade imágenes, lee los códigos y revisa el texto completo antes de decidir qué hacer con él. El resultado muestra cada código por separado. También puedes descargar un CSV con el nombre del archivo, el formato y el texto.",
       "steps": [
@@ -143,16 +143,16 @@
         }
       ],
       "ui": {
-        "bubbleIdle": "Suelta imágenes de códigos QR",
+        "bubbleIdle": "Suelta imágenes con códigos QR",
         "dropHint": "PNG, JPG, WebP, GIF o AVIF"
       }
     },
     "barcode-reader": {
-      "title": "Lector de código de barras en imágenes",
-      "h1": "Lee códigos de barras en imágenes.",
-      "tagline": "Obtén los números y el texto de los códigos de barras.",
+      "title": "Lector de códigos de barras desde imágenes",
+      "h1": "Lee códigos de barras desde imágenes",
+      "tagline": "Obtén los números y el texto de un código de barras",
       "description": "Lee códigos de barras como EAN y Code 128 en imágenes. Revisa los valores y guárdalos como CSV.",
-      "answer": "El lector de código de barras extrae los valores de imágenes de códigos de barras, como etiquetas de producto EAN y Code 128. Añade imágenes de las etiquetas que quieras leer y revisa los valores que aparecen junto a cada formato. Descarga el CSV para guardar una lista con el nombre del archivo de origen de cada código.",
+      "answer": "El lector de códigos de barras extrae los valores de imágenes de códigos de barras, como etiquetas de producto EAN y Code 128. Añade imágenes de las etiquetas que quieras leer y revisa los valores que aparecen junto a cada formato. Descarga el CSV para guardar una lista con el nombre del archivo de origen de cada código.",
       "steps": [
         "Añade tus imágenes de códigos de barras.",
         "Lee los códigos de barras.",
@@ -181,14 +181,14 @@
         }
       ],
       "ui": {
-        "bubbleIdle": "Suelta imágenes de códigos de barras",
+        "bubbleIdle": "Suelta imágenes con códigos de barras",
         "dropHint": "PNG, JPG, WebP, GIF o AVIF"
       }
     },
     "qr-code-generator": {
       "title": "Generador de código QR para texto y enlaces",
-      "h1": "Crea un código QR.",
-      "tagline": "Convierte un texto o un enlace en un código QR.",
+      "h1": "Crea un código QR",
+      "tagline": "Convierte un texto o un enlace en un código QR",
       "description": "Crea un código QR a partir de un texto o un enlace. Mira los colores en la vista previa y descarga un PNG o un SVG.",
       "answer": "El generador de código QR convierte un texto o un enlace en una imagen que se puede escanear. Escribe el contenido exacto que quieres que guarde el código y ajusta los colores, el tamaño y la corrección de errores. Revisa la vista previa en vivo y descarga un PNG para compartir o un SVG para escalar e imprimir.",
       "steps": [
@@ -220,9 +220,9 @@
       }
     },
     "bulk-qr-code-generator": {
-      "title": "Generar códigos QR en lote desde una lista",
-      "h1": "Crea códigos QR en lote.",
-      "tagline": "Convierte una lista en un ZIP de códigos QR.",
+      "title": "Generador de códigos QR en lote desde una lista",
+      "h1": "Crea códigos QR en lote",
+      "tagline": "Convierte una lista en un ZIP de códigos QR",
       "description": "Crea un código QR por línea a partir de una lista en TXT o CSV. Descarga archivos PNG o SVG numerados en un ZIP.",
       "answer": "El generador de códigos QR en lote crea un código distinto para cada línea no vacía de un archivo TXT o CSV. Pon un valor en cada línea, elige PNG o SVG y descarga el ZIP. Las imágenes se numeran en el orden de la lista, así que puedes relacionarlas con los valores originales.",
       "steps": [

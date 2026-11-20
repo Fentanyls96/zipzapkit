@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Conversor de imágenes",
-    "h1": "Convierte imágenes.",
-    "tagline": "JPG, PNG o WebP. Cambia el tamaño si quieres.",
+    "h1": "Convierte tus imágenes",
+    "tagline": "En JPG, PNG o WebP, y con otro tamaño si quieres",
     "description": "Convierte, recorta, gira o voltea imágenes, pasa SVG a PNG y crea favicons. Revisa los cambios y descarga los resultados en tu dispositivo.",
     "answer": "Convierte imágenes de mapa de bits, recórtalas, gíralas o voltéalas, pasa a PNG archivos SVG depurados o crea paquetes de favicon en tu dispositivo. Una vista previa en vivo muestra el recorte y la rotación antes de guardar. Los decodificadores del navegador determinan qué formatos de mapa de bits se admiten; de las animaciones se usa el primer fotograma. Los resultados no incluyen los metadatos de origen. No se admiten HEIC ni HEIF.",
     "featureList": [
@@ -50,7 +50,7 @@
       },
       {
         "q": "¿Puedo usarlo sin conexión?",
-        "a": "Cuando la herramienta esté lista, convertir y crear un ZIP no necesitan conexión. Mantén esta página abierta."
+        "a": "Cuando la herramienta esté lista, ya no hace falta conexión para convertir ni para crear el ZIP. Deja esta página abierta."
       },
       {
         "q": "¿Puedo recortar o girar imágenes?",
@@ -205,7 +205,7 @@
       "outcome.convert": "Obtendrás **hasta {n} imágenes** en {format}.",
       "outcome.convertOne": "Obtendrás **{n} imagen** en {format}, si es compatible.",
       "menuBadge": "IMG",
-      "actionHint.convert": "JPG, PNG o WebP. También cambia el tamaño y comprime",
+      "actionHint.convert": "JPG, PNG o WebP, con cambio de tamaño y compresión",
       "action.convert": "Convertir imágenes",
       "accountRequirement": "No necesitas cuenta.",
       "browserStorage": "Los archivos temporales usan el almacenamiento del navegador o la memoria de la página. Empezar de nuevo intenta borrarlos; si cierras la pestaña, pueden quedar archivos hasta una visita posterior. El acceso de pago también guarda datos de licencia y de compra.",
@@ -224,8 +224,8 @@
       "original": "Tamaño y dimensiones originales",
       "result": "Tamaño y dimensiones nuevos",
       "pending": "Lista",
-      "inBoxOne": "{n} imagen en la caja",
-      "inBox": "{n} imágenes en la caja",
+      "inBoxOne": "{n} imagen añadida",
+      "inBox": "{n} imágenes añadidas",
       "previewEmpty": "Convierte para ver el resultado.",
       "previewLoading": "Abriendo vista previa…",
       "progress": "Archivo {done} de {total}",
@@ -255,8 +255,8 @@
       "dimensions": "{width} × {height} px",
       "select": "Vista previa de {name}",
       "previewError": "No se pudo mostrar la vista previa. Aun así puedes descargar el resultado.",
-      "menuLine": "Cambia formato y tamaño, y descarga.",
-      "bubbleIdle": "Suelta tus imágenes.",
+      "menuLine": "Cambia formato y tamaño, y descarga tus imágenes",
+      "bubbleIdle": "Suelta aquí tus imágenes",
       "dropHint": "JPG, PNG, WebP, AVIF o GIF",
       "help": "Abrir ayuda de imágenes",
       "controls": "Controles del archivo",
@@ -271,7 +271,7 @@
       "action.rotate": "Girar imagen",
       "actionHint.svg": "Un PNG por archivo y un ZIP",
       "action.svg": "SVG a PNG",
-      "actionHint.favicon": "Todos los tamaños de icono que necesita un sitio",
+      "actionHint.favicon": "Todos los tamaños de icono que necesita un sitio web",
       "action.favicon": "Crear favicon",
       "ready": "Lista",
       "editComplete": "Listo, es tuyo.",
@@ -312,26 +312,26 @@
       "action.grayscale": "Blanco y negro",
       "actionHint.grayscale": "Pasa los colores a tonos de gris",
       "action.pad": "Ajustar a una forma",
-      "actionHint.pad": "Añade espacio para lograr una forma",
+      "actionHint.pad": "Añade espacio hasta lograr una forma",
       "action.border": "Añadir borde",
       "actionHint.border": "Enmarca toda la imagen",
       "action.stitch": "Unir imágenes",
       "actionHint.stitch": "Junta imágenes en una sola",
       "action.split": "Dividir imagen",
       "actionHint.split": "Corta una imagen en piezas numeradas",
-      "buttonPlain.watermark": "Marcar imágenes",
-      "outcomePlain.watermark": "Obtendrás una copia marcada de cada imagen.",
-      "buttonPlain.grayscale": "Pasar a gris",
-      "outcomePlain.grayscale": "Obtendrás una copia en gris de cada imagen.",
+      "buttonPlain.watermark": "Aplicar marca de agua",
+      "outcomePlain.watermark": "Obtendrás una copia de cada imagen con la marca de agua.",
+      "buttonPlain.grayscale": "Crear copias en gris",
+      "outcomePlain.grayscale": "Obtendrás una copia en blanco y negro de cada imagen.",
       "buttonPlain.pad": "Añadir margen",
-      "outcomePlain.pad": "Obtendrás copias con espacio añadido para lograr la forma.",
+      "outcomePlain.pad": "Obtendrás copias con el espacio necesario para lograr la forma.",
       "buttonPlain.border": "Añadir borde",
       "outcomePlain.border": "Obtendrás una copia enmarcada de cada imagen.",
       "buttonPlain.stitch": "Unir imágenes",
       "outcomePlain.stitch": "Obtendrás una sola imagen en el orden que se muestra.",
       "buttonPlain.split": "Dividir imagen",
       "outcomePlain.split": "Obtendrás piezas numeradas y un ZIP.",
-      "extra.lock": "Sin subidas. Sin cuenta.",
+      "extra.lock": "Sin subir archivos ni crear cuenta",
       "extra.placeholder": "Solo para verificación",
       "extra.hex": "Color hexadecimal",
       "extra.background": "Color de fondo",
@@ -369,7 +369,7 @@
       "option.markAngle.-30": "Inclina un poco el texto repetido.",
       "option.markAngle.-45": "Inclina más el texto repetido.",
       "option.markSpacing.sparse": "Deja más espacio entre las marcas.",
-      "option.markSpacing.normal": "Deja un espacio moderado entre las marcas.",
+      "option.markSpacing.normal": "Deja un espacio medio entre las marcas.",
       "option.markSpacing.dense": "Pon las marcas más juntas.",
       "option.padMode.ratio": "Añade espacio hasta lograr la forma elegida.",
       "option.padMode.border": "Añade el mismo grosor en cada lado.",
@@ -386,8 +386,8 @@
       "option.padFill.transparent": "Deja transparente el espacio nuevo.",
       "option.stitchDirection.vertical": "Apila las imágenes de arriba abajo.",
       "option.stitchDirection.horizontal": "Coloca las imágenes de izquierda a derecha.",
-      "option.stitchFit.smallest": "Iguala al ancho más estrecho o al alto más bajo.",
-      "option.stitchFit.largest": "Iguala al ancho más amplio o al alto más alto.",
+      "option.stitchFit.smallest": "Iguala al menor ancho o al menor alto.",
+      "option.stitchFit.largest": "Iguala al mayor ancho o al mayor alto.",
       "option.stitchFit.none": "Centra cada imagen en su propio tamaño.",
       "option.grid.1x2": "Corta una fila de dos piezas.",
       "option.grid.2x1": "Corta dos filas de una pieza.",
@@ -426,8 +426,8 @@
   "presets": {
     "png-to-jpg": {
       "title": "PNG a JPG",
-      "h1": "PNG a JPG.",
-      "tagline": "Suelta tus PNG. Obtén JPG.",
+      "h1": "PNG a JPG",
+      "tagline": "Suelta tus PNG y llévatelos en JPG",
       "description": "Convierte imágenes PNG a JPEG en tu dispositivo. Elige un fondo para las zonas transparentes y ajusta la calidad JPEG antes de descargar.",
       "answer": "PNG a JPG convierte imágenes PNG a JPEG en este dispositivo sin subirlas. Las zonas transparentes se rellenan con el color de fondo que elijas, porque JPEG no admite transparencia. Ajusta la calidad JPEG, cambia el tamaño si lo necesitas y compara la vista previa. Varios archivos se convierten juntos, con descargas separadas y un ZIP. No se copian los metadatos de origen.",
       "steps": [
@@ -438,7 +438,7 @@
       "faq": [
         {
           "q": "¿Qué pasa con las zonas transparentes?",
-          "a": "JPEG no admite transparencia, así que las zonas transparentes toman el color de fondo que elijas. El color inicial es el blanco."
+          "a": "JPEG no admite transparencia, así que las zonas transparentes toman el color de fondo que elijas. Por defecto es blanco."
         },
         {
           "q": "¿El JPG será más pequeño que el PNG?",
@@ -452,8 +452,8 @@
     },
     "jpg-to-png": {
       "title": "JPG a PNG",
-      "h1": "JPG a PNG.",
-      "tagline": "Suelta tus JPG. Obtén PNG.",
+      "h1": "JPG a PNG",
+      "tagline": "Suelta tus JPG y llévatelos en PNG",
       "description": "Crea un PNG a partir de un JPEG en tu dispositivo. PNG conserva los píxeles decodificados, pero no recupera el detalle que ya quitó la compresión JPEG.",
       "answer": "JPG a PNG decodifica imágenes JPEG en este dispositivo y guarda los mismos píxeles como PNG sin subirlas. PNG guarda esos píxeles tal cual, así que no se pierde más detalle, pero el detalle que ya quitó la compresión JPEG no vuelve. Los archivos suelen crecer. Varias imágenes se convierten juntas, con descargas separadas y un ZIP. No se copian los metadatos de origen.",
       "steps": [
@@ -478,9 +478,9 @@
     },
     "webp-to-jpg": {
       "title": "WebP a JPG",
-      "h1": "WebP a JPG.",
-      "tagline": "Suelta tus WebP. Obtén JPG.",
-      "description": "Abre imágenes WebP con el decodificador de tu navegador y guarda copias JPEG para las apps que lo piden. Lo transparente toma el fondo que elijas.",
+      "h1": "WebP a JPG",
+      "tagline": "Suelta tus WebP y llévatelos en JPG",
+      "description": "Abre imágenes WebP con el decodificador del navegador y guarda copias JPEG para las apps que las piden. Las zonas transparentes toman el fondo que elijas.",
       "answer": "WebP a JPG abre imágenes WebP con el decodificador de tu navegador y guarda copias JPEG en este dispositivo, sin subidas. Los píxeles transparentes se rellenan con el color de fondo que elijas. Ajusta la calidad JPEG y, si quieres, el tamaño, y compara la vista previa. De los archivos WebP animados se usa el primer fotograma. Varias imágenes se convierten juntas, con descargas separadas y un ZIP.",
       "steps": [
         "Elige las imágenes WebP que quieres convertir.",
@@ -504,8 +504,8 @@
     },
     "jpg-to-webp": {
       "title": "JPG a WebP",
-      "h1": "JPG a WebP.",
-      "tagline": "Suelta tus JPG. Obtén WebP.",
+      "h1": "JPG a WebP",
+      "tagline": "Suelta tus JPG y llévatelos en WebP",
       "description": "Convierte fotos JPEG a WebP con calidad ajustable y cambio de tamaño opcional. La salida WebP solo está disponible si tu navegador puede codificarla.",
       "answer": "JPG a WebP vuelve a codificar fotos JPEG como WebP en este dispositivo, sin subirlas. Elige la calidad, cambia el tamaño si lo necesitas y compara el tamaño y la vista previa antes de descargar. La salida WebP depende del codificador de tu navegador, y la página te avisa si no está disponible. Varias fotos se convierten juntas, con descargas separadas y un ZIP.",
       "steps": [
@@ -530,8 +530,8 @@
     },
     "png-to-webp": {
       "title": "PNG a WebP",
-      "h1": "PNG a WebP.",
-      "tagline": "Suelta tus PNG. Obtén WebP.",
+      "h1": "PNG a WebP",
+      "tagline": "Suelta tus PNG y llévatelos en WebP",
       "description": "Convierte ilustraciones PNG a WebP conservando la transparencia. WebP usa la calidad que elijas; compara el resultado antes de descargar.",
       "answer": "PNG a WebP convierte ilustraciones y capturas de pantalla PNG a WebP en este dispositivo, sin subidas, y conserva la transparencia. WebP usa la calidad que elijas, así que el detalle fino puede cambiar; compara la vista previa y el tamaño antes de descargar. La salida depende del codificador WebP de tu navegador. Varias imágenes se convierten juntas, con descargas separadas y un ZIP.",
       "steps": [
@@ -556,8 +556,8 @@
     },
     "compress-jpg": {
       "title": "Comprimir JPG",
-      "h1": "Comprimir JPG.",
-      "tagline": "Suelta tus JPG. Elige su calidad.",
+      "h1": "Comprimir JPG",
+      "tagline": "Suelta tus JPG y elige la calidad",
       "description": "Vuelve a codificar fotos JPEG con la calidad que elijas. Compara el tamaño y la vista previa; el resultado puede ser más grande que el original.",
       "answer": "Comprimir JPG vuelve a codificar fotos JPEG con la calidad que elijas, en este dispositivo y sin subidas. Una calidad más baja da archivos más pequeños y artefactos más visibles. La página muestra el nuevo tamaño junto a una vista previa, y un resultado puede ser más grande que el original si este ya estaba comprimido. Cambiar el tamaño reduce aún más el peso del archivo. No se copian los metadatos.",
       "steps": [
@@ -582,9 +582,9 @@
     },
     "resize-image": {
       "title": "Cambiar tamaño de imagen",
-      "h1": "Cambia el tamaño de tus imágenes.",
-      "tagline": "Suelta tus imágenes. Elige su tamaño.",
-      "description": "Cambia el tamaño de imágenes para que quepan en tus dimensiones, sin perder la proporción ni agrandarlas nunca. Define los límites antes de convertir.",
+      "h1": "Cambia el tamaño de tus imágenes",
+      "tagline": "Suelta tus imágenes y elige el tamaño",
+      "description": "Reduce imágenes para que quepan en las medidas que elijas, sin deformarlas y sin agrandarlas nunca. Define los límites antes de convertir.",
       "answer": "Cambiar tamaño de imagen reduce las imágenes para que quepan en el ancho y el alto que definas, en este dispositivo y sin subidas. Las proporciones se mantienen salvo que lo desactives, y una imagen nunca se agranda más allá de su tamaño original. Guárdalas como JPG, PNG o WebP. Varias imágenes cambian de tamaño juntas, con descargas separadas y un ZIP.",
       "steps": [
         "Elige las imágenes a las que quieres cambiar el tamaño.",
@@ -608,8 +608,8 @@
     },
     "crop-image": {
       "title": "Recortar imagen",
-      "h1": "Recortar imagen.",
-      "tagline": "Quédate con la parte que quieres.",
+      "h1": "Recortar imagen",
+      "tagline": "Quédate con la parte que quieres",
       "description": "Recorta una imagen con selección libre, cuadrada, 4:3, 16:9 o de proporción personalizada. Ajusta el área y mira el resultado en la vista previa en vivo.",
       "steps": [
         "Elige una imagen para recortar.",
@@ -634,8 +634,8 @@
     },
     "rotate-image": {
       "title": "Girar imagen",
-      "h1": "Girar imagen.",
-      "tagline": "Gírala. Voltéala.",
+      "h1": "Girar imagen",
+      "tagline": "Gírala o voltéala",
       "description": "Gira una imagen en cuartos de vuelta o voltéala en horizontal y en vertical. Revisa la vista previa en vivo y guarda la imagen transformada como PNG.",
       "steps": [
         "Elige la imagen que quieres girar.",
@@ -660,8 +660,8 @@
     },
     "svg-to-png": {
       "title": "SVG a PNG",
-      "h1": "SVG a PNG.",
-      "tagline": "Dale a tu SVG un tamaño en píxeles.",
+      "h1": "SVG a PNG",
+      "tagline": "Dale a tu SVG un tamaño en píxeles",
       "description": "Convierte un SVG a PNG con el ancho y el alto que elijas. Antes se quitan scripts, estilos y referencias externas. Varios SVG dan PNG separados y un ZIP.",
       "steps": [
         "Elige un archivo SVG sencillo.",
@@ -686,8 +686,8 @@
     },
     "favicon-generator": {
       "title": "Crear un favicon",
-      "h1": "Crea un favicon.",
-      "tagline": "Dale a tu sitio su pequeña cara.",
+      "h1": "Crea un favicon",
+      "tagline": "Ponle cara a tu sitio web",
       "description": "Crea un ZIP de favicon a partir de una imagen. Incluye favicon.ico con iconos de 16×16, 32×32 y 48×48, tamaños PNG y un fragmento HTML listo.",
       "steps": [
         "Elige una imagen para tu icono.",
@@ -712,8 +712,8 @@
     },
     "remove-exif": {
       "title": "Quitar datos de la foto",
-      "h1": "Quita los datos de tus fotos.",
-      "tagline": "Conserva la imagen. Deja atrás los datos.",
+      "h1": "Quita los datos de tus fotos",
+      "tagline": "La foto se queda, los datos se van",
       "description": "Quita Exif, ubicación, comentarios y otros metadatos ocultos de fotos JPEG, PNG y WebP sin recodificar. Revisa los datos antes; varias fotos van en un ZIP.",
       "answer": "Quitar datos de la foto reescribe los contenedores JPEG, PNG y WebP en tu dispositivo sin volver a codificar los datos de imagen. Quita Exif, XMP, comentarios y otros metadatos compatibles, y conserva los perfiles de color y la animación. En JPEG, la orientación de visualización se mantiene en un registro Exif mínimo. Revisa los datos detectados antes de quitarlos. Varias fotos dan un ZIP; los contenedores dañados se rechazan.",
       "steps": [
@@ -742,8 +742,8 @@
     },
     "remove-photo-location": {
       "title": "Quitar ubicación de la foto",
-      "h1": "Quita la ubicación de tus fotos.",
-      "tagline": "Comparte la imagen sin su ubicación.",
+      "h1": "Quita la ubicación de tus fotos",
+      "tagline": "Comparte la foto sin su ubicación",
       "description": "Comprueba si la foto tiene datos de ubicación y quítalos junto con los datos de cámara y los comentarios. Los datos de imagen JPEG, PNG y WebP no cambian.",
       "answer": "Quitar ubicación de la foto revisa los metadatos JPEG, PNG y WebP en tu dispositivo y luego quita los contenedores de metadatos compatibles sin volver a codificar la imagen. Antes de quitarlos se muestra si hay GPS, junto con la cámara, la fecha, el software y los comentarios detectados. Se conservan los perfiles de color, la animación y la orientación de visualización JPEG. Varias fotos se descargan juntas en un ZIP. Los lugares que se ven en la imagen siguen visibles.",
       "steps": [
@@ -772,8 +772,8 @@
     },
     "add-watermark-to-image": {
       "title": "Añadir marca de agua a una imagen",
-      "h1": "Añade una marca de agua.",
-      "tagline": "Pon tu texto en una imagen.",
+      "h1": "Añade una marca de agua",
+      "tagline": "Pon tu texto sobre una imagen",
       "description": "Añade una marca de agua de texto a una imagen. Elige una esquina o repite la marca por toda la imagen, revisa la vista previa y descarga.",
       "answer": "Pon un nombre, una fecha o una nota en una imagen con una marca de agua de texto. Elige el tamaño, el color y la posición, o repite la marca por toda la imagen. Revisa el texto en la vista previa antes de guardar cada imagen o un ZIP. Una marca de agua visible marca una copia que cualquiera puede seguir editando o compartiendo.",
       "steps": [
@@ -802,8 +802,8 @@
     },
     "watermark-id-copy": {
       "title": "Marca de agua en copia de documento de identidad",
-      "h1": "Marca la copia de tu documento de identidad.",
-      "tagline": "Marca tu copia con su finalidad.",
+      "h1": "Marca la copia de tu documento de identidad",
+      "tagline": "Indica en la copia para qué es",
       "description": "Añade tu propia nota sobre la copia de un documento de identidad. Comprueba que el documento se siga leyendo bien antes de descargarlo.",
       "answer": "Pon una nota en la copia de un documento de identidad para indicar para quién es o por qué se hizo. La herramienta empieza con una marca suave e inclinada sobre toda la imagen. Tú escribes el texto y puedes comprobar en la vista previa que el documento se lee bien antes de descargar la copia marcada.",
       "steps": [
@@ -832,8 +832,8 @@
     },
     "black-and-white-image": {
       "title": "Poner una imagen en blanco y negro",
-      "h1": "Pon tus imágenes en blanco y negro.",
-      "tagline": "Pasa los colores a tonos de gris.",
+      "h1": "Pon tus imágenes en blanco y negro",
+      "tagline": "Convierte los colores en tonos de gris",
       "description": "Pon una foto o captura de pantalla en blanco y negro. Revisa los tonos de gris en la vista previa y guarda en JPG, PNG o WebP.",
       "answer": "La opción Blanco y negro convierte los colores de una imagen en tonos de gris. La imagen conserva sus dimensiones, y PNG y WebP pueden conservar las zonas transparentes. Úsala con una sola imagen o con un lote, y luego descarga cada imagen o reúnelas en un ZIP.",
       "steps": [
@@ -858,8 +858,8 @@
     },
     "pad-image-to-square": {
       "title": "Foto cuadrada sin recortar",
-      "h1": "Haz tus fotos cuadradas sin recortar.",
-      "tagline": "Conserva la imagen entera dentro de un cuadrado.",
+      "h1": "Haz tus fotos cuadradas sin recortar",
+      "tagline": "Toda la imagen, dentro de un cuadrado",
       "description": "Haz una imagen cuadrada añadiendo espacio alrededor. Elige un color o un margen transparente y revisa la imagen entera en la vista previa.",
       "answer": "Haz una imagen cuadrada añadiendo espacio a su lado más corto. La imagen queda centrada y conserva su tamaño y sus píxeles originales antes de codificarse. Puedes elegir otra proporción o escribir la tuya. Rellena el espacio extra con cualquier color o déjalo transparente para usar la imagen sobre otro fondo.",
       "steps": [
@@ -884,8 +884,8 @@
     },
     "add-border-to-image": {
       "title": "Añadir borde a una imagen",
-      "h1": "Añade un borde a tu imagen.",
-      "tagline": "Pon el mismo borde en todos los lados.",
+      "h1": "Añade un borde a tu imagen",
+      "tagline": "El mismo borde en todos los lados",
       "description": "Añade un borde uniforme a una foto o captura de pantalla. Elige el grosor y el color, revisa la vista previa y descarga.",
       "answer": "Añade un borde uniforme por fuera de cada lado de una imagen. El grosor es un porcentaje del lado más corto. La imagen dentro del borde conserva sus dimensiones originales. Elige el color y revisa la vista previa; luego descarga una imagen o un ZIP con todo el lote.",
       "steps": [
@@ -910,8 +910,8 @@
     },
     "combine-images-vertically": {
       "title": "Unir imágenes en una sola",
-      "h1": "Une imágenes en vertical.",
-      "tagline": "Apila tus fotos en una sola imagen larga.",
+      "h1": "Une imágenes en vertical",
+      "tagline": "Apila tus fotos en una sola imagen larga",
       "description": "Une fotos o capturas de pantalla en una sola imagen larga. Cambia su orden, define la separación y elige cómo ajustar sus anchos.",
       "answer": "Une dos o más imágenes en el orden que elijas. Apílalas en vertical para obtener una captura de pantalla larga o colócalas una al lado de otra. Puedes igualar sus anchos o sus altos, o mantener cada imagen en su propio tamaño. Añade una separación para dar espacio a cada imagen.",
       "steps": [
@@ -936,8 +936,8 @@
     },
     "split-image-grid": {
       "title": "Dividir imagen en cuadrícula",
-      "h1": "Divide una imagen en cuadrícula.",
-      "tagline": "Obtén piezas numeradas y un ZIP.",
+      "h1": "Divide una imagen en cuadrícula",
+      "tagline": "Piezas numeradas, todas en un ZIP",
       "description": "Divide una imagen en una cuadrícula de piezas numeradas. Elige filas y columnas o crea piezas cuadradas, y descarga un ZIP.",
       "answer": "Divide una imagen en una cuadrícula y obtén archivos numerados en orden de lectura. Descarga las piezas una a una o juntas en un ZIP. Con piezas cuadradas, la imagen se recorta alrededor de su centro antes de dividirse. Para una cuadrícula en redes sociales, empieza por la última pieza y publica el resto en orden inverso.",
       "steps": [

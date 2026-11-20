@@ -2,7 +2,7 @@
   "terms": {
     "slug": "terms",
     "title": "Conditions d’utilisation",
-    "description": "Conditions d’utilisation de l’outil de relevés de ZipZapKit dans le navigateur : ses limites, la vérification des résultats et les achats futurs.",
+    "description": "Conditions d’utilisation de l’outil de relevés ZipZapKit, qui fonctionne dans le navigateur : limites, vérification des résultats et achats futurs.",
     "lastUpdated": "2026-11-16",
     "introduction": "Ces conditions s’appliquent lorsque vous utilisez ZipZapKit. En utilisant le site, vous acceptez ces conditions.",
     "sections": [
@@ -17,8 +17,8 @@
         "id": "service",
         "title": "Ce que fait l’outil aujourd’hui",
         "paragraphs": [
-          "ZipZapKit propose actuellement un outil pour les relevés bancaires PDF. Il lit les PDF au texte sélectionnable, vous permet de vérifier et de modifier les opérations et les colonnes extraites, et exporte des fichiers Excel ou CSV. Les numérisations sans couche de texte ne sont pas prises en charge ; l’OCR n’est pas inclus.",
-          "Les fichiers sont traités dans votre navigateur. L’application n’envoie pas vos fichiers, leurs noms ni les valeurs qui en sont extraites à nos serveurs ni à qui que ce soit. Aucun compte ni identifiant n’est requis.",
+          "ZipZapKit propose actuellement un outil pour les relevés bancaires au format PDF. Il lit les PDF dont le texte est sélectionnable, vous permet de vérifier et de modifier les opérations et les colonnes extraites, et exporte des fichiers Excel ou CSV. Les numérisations sans couche de texte ne sont pas prises en charge ; l’OCR n’est pas inclus.",
+          "Les fichiers sont traités dans votre navigateur. L’application n’envoie ni vos fichiers, ni leurs noms, ni les valeurs qui en sont extraites, à nos serveurs ou à qui que ce soit d’autre. Aucun compte ni identifiant n’est requis.",
           "Toutes les fonctions actuellement disponibles sont gratuites. Les exports gratuits incluent la première page du relevé. Les fonctions payantes, dont l’export de toutes les pages et le masquage des coordonnées de compte et de contact, ne sont pas encore disponibles.",
           "Le relevé d’exemple est fictif. Ses identités, ses coordonnées de compte et ses opérations sont synthétiques."
         ]
@@ -27,7 +27,7 @@
         "id": "review",
         "title": "Vérifiez chaque résultat",
         "paragraphs": [
-          "L’analyseur peut se tromper. Les dates, les libellés, les montants, le sens des opérations et la détection des colonnes peuvent comporter des erreurs ou des omissions. La concordance des soldes vérifie l’arithmétique ; elle ne prouve pas que le relevé a été lu correctement.",
+          "L’analyseur peut se tromper. Les dates, les libellés, les montants, le sens des opérations et la détection des colonnes peuvent comporter des erreurs ou des omissions. La concordance des soldes vérifie les calculs ; elle ne prouve pas que le relevé a été lu correctement.",
           "Vérifiez l’aperçu et chaque export par rapport au relevé d’origine avant d’utiliser ou de partager les résultats. Il vous appartient de décider si le résultat convient à votre usage.",
           "L’outil est fourni en l’état, sans garantie d’exactitude, d’exhaustivité ou d’adéquation à un usage. Il ne constitue pas un conseil comptable, fiscal ou juridique."
         ]
@@ -70,7 +70,7 @@
         "id": "changes",
         "title": "Modifications et questions",
         "paragraphs": [
-          "Nous pouvons modifier l’outil ou ces conditions à mesure que le produit évolue. Les modifications figureront sur cette page avec une date mise à jour. Pour toute question, écrivez à support@zipzapkit.com."
+          "Nous pouvons modifier l’outil ou ces conditions à mesure que le produit évolue. Les modifications figureront sur cette page avec une date mise à jour. Pour toute question, écrivez-nous à support@zipzapkit.com."
         ]
       }
     ]
@@ -86,7 +86,7 @@
         "id": "files",
         "title": "Vos fichiers restent sur votre appareil",
         "paragraphs": [
-          "Le PDF que vous sélectionnez est lu et traité dans votre navigateur. Le traitement s’exécute dans un worker, séparé de la page. L’application n’envoie pas les octets du fichier, les noms de fichiers, les valeurs extraites du relevé ni les résultats modifiés à nos serveurs ni à qui que ce soit. Les exports sont générés localement et téléchargés sur votre appareil.",
+          "Le PDF que vous sélectionnez est lu et traité dans votre navigateur. Le traitement s’exécute dans un worker, séparé de la page. L’application n’envoie ni les octets du fichier, ni les noms de fichiers, ni les valeurs extraites du relevé, ni les résultats modifiés, à nos serveurs ou à qui que ce soit d’autre. Les exports sont générés localement et téléchargés sur votre appareil.",
           "Le site télécharge ses ressources de programme et le relevé d’exemple fictif pour préparer l’espace de travail. Après la première lecture réussie d’un relevé, il télécharge le module d’export Excel avant d’afficher l’aperçu prêt. Ces téléchargements n’envoient pas vos propres fichiers. Aucun compte ni identifiant n’est requis."
         ]
       },
@@ -129,7 +129,7 @@
         "id": "analytics",
         "title": "Statistiques d’utilisation",
         "paragraphs": [
-          "Nous comptons la façon dont le site est utilisé, sans vous identifier. Quand une page s’ouvre, et quand un outil reçoit des fichiers, termine, échoue ou vous remet un téléchargement, votre navigateur envoie un court message. Il contient le nom de l’événement, l’outil et l’action, le chemin de la page, le site qui vous a mené ici, et indique si l’appareil est un téléphone ou un ordinateur. Notre hébergeur ajoute le pays d’où provient la requête.",
+          "Nous comptons la façon dont le site est utilisé, sans vous identifier. Quand une page s’ouvre, et quand un outil reçoit des fichiers, termine, échoue ou vous remet un téléchargement, votre navigateur envoie un court message. Il contient le nom de l’événement, l’outil et l’action, le chemin de la page, le site qui vous a amené ici, et indique si l’appareil est un téléphone ou un ordinateur. Notre hébergeur ajoute le pays d’où provient la requête.",
           "Le message ne contient jamais de noms de fichiers, de contenu de fichiers, de tailles de fichiers ni rien de ce qui est lu dans vos fichiers. Nous ne déposons aucun cookie et ne conservons aucun identifiant : les comptages ne peuvent donc pas être reliés pour former un historique de ce que vous avez fait.",
           "Si votre navigateur envoie Global Privacy Control ou Do Not Track, rien n’est envoyé. Les comptages sont stockés chez Cloudflare."
         ]
@@ -162,7 +162,7 @@
         "id": "updates",
         "title": "Mises à jour de la politique et contact",
         "paragraphs": [
-          "Les modifications figureront ici avec une date mise à jour. Pour toute question sur la confidentialité, écrivez à support@zipzapkit.com."
+          "Les modifications figureront ici avec une date mise à jour. Pour toute question sur la confidentialité, écrivez-nous à support@zipzapkit.com."
         ]
       }
     ]
@@ -172,7 +172,7 @@
     "title": "Politique de remboursement",
     "description": "Politique de remboursement de ZipZapKit pour l’aperçu actuel. Le paiement est indisponible ; les conditions seront publiées avant l’ouverture des achats.",
     "lastUpdated": "2026-11-16",
-    "introduction": "ZipZapKit, exploité par un développeur indépendant. Pour toute question sur les remboursements, écrivez à support@zipzapkit.com.",
+    "introduction": "ZipZapKit, exploité par un développeur indépendant. Pour toute question sur les remboursements, écrivez-nous à support@zipzapkit.com.",
     "sections": [
       {
         "id": "today",

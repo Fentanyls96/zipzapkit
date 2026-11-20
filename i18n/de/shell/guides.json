@@ -22,7 +22,7 @@
       },
       {
         "heading": "Wenn sich ein Kontoauszug nicht umwandeln lässt",
-        "body": "Ein gescannter Kontoauszug ist ein Bild einer Seite ohne Text darin, und gescannte PDFs werden nicht unterstützt. Wenn du den Text in deinem PDF-Viewer nicht markieren kannst, lade den Auszug noch einmal als PDF bei deiner Bank herunter, statt ihn auszudrucken und einzuscannen."
+        "body": "Ein gescannter Kontoauszug ist ein Bild der Seite, in dem kein Text steckt, und gescannte PDFs werden nicht unterstützt. Wenn du den Text in deinem PDF-Viewer nicht markieren kannst, lade den Auszug noch einmal als PDF bei deiner Bank herunter, statt ihn auszudrucken und einzuscannen."
       }
     ],
     "faq": [
@@ -47,18 +47,18 @@
   {
     "slug": "merge-pdf-without-uploading",
     "title": "PDF-Dateien zusammenfügen, ohne sie hochzuladen",
-    "description": "Füge PDFs und Bilder in deinem Browser zu einem PDF zusammen. Die Dateien bleiben auf deinem Gerät; das prüfst du, indem du die Verbindung trennst.",
-    "answer": "Leg deine PDFs unten in die Box, bring sie in die gewünschte Reihenfolge und lade ein zusammengefügtes PDF herunter. Die Arbeit erledigt dein Browser auf deinem eigenen Gerät, deshalb werden die Dateien nie an einen Server gesendet. JPG- und PNG-Bilder können in denselben Stapel und werden zu Seiten.",
+    "description": "Füge PDFs und Bilder in deinem Browser zu einem PDF zusammen. Die Dateien bleiben auf deinem Gerät – das kannst du prüfen, indem du die Verbindung trennst.",
+    "answer": "Leg deine PDFs unten in die Box, bring sie in die gewünschte Reihenfolge und lade ein zusammengefügtes PDF herunter. Die Arbeit erledigt dein Browser auf deinem eigenen Gerät, deshalb werden die Dateien nie an einen Server gesendet. JPG- und PNG-Bilder kannst du mit dazulegen, sie werden zu Seiten.",
     "tool": "merge-pdf",
     "steps": [
       "Leg die PDFs und eventuelle JPG- oder PNG-Bilder in die Box.",
-      "Lege mit „Nach vorne“ und „Nach hinten“ die Reihenfolge fest.",
+      "Lege mit „Nach vorn verschieben“ und „Nach hinten verschieben“ die Reihenfolge fest.",
       "Starte das Zusammenfügen und lade dann das kombinierte PDF herunter."
     ],
     "sections": [
       {
-        "heading": "Warum der Upload eine Rolle spielt",
-        "body": "Die meisten Online-PDF-Werkzeuge senden deine Datei an ihren Server, verarbeiten sie dort und schicken das Ergebnis zurück. Bei einem Vertrag, einer Gehaltsabrechnung oder einem Ausweisdokument heißt das: Eine Kopie hat deine Hände verlassen. Hier wird die Seite einmal geladen, und das Zusammenfügen passiert in deinem Browser."
+        "heading": "Warum es aufs Hochladen ankommt",
+        "body": "Die meisten Online-PDF-Werkzeuge senden deine Datei an ihren Server, verarbeiten sie dort und schicken das Ergebnis zurück. Bei einem Vertrag, einer Gehaltsabrechnung oder einem Ausweisdokument heißt das: Du hast eine Kopie aus der Hand gegeben. Hier wird die Seite einmal geladen, und das Zusammenfügen passiert in deinem Browser."
       },
       {
         "heading": "So prüfst du es selbst",
@@ -89,7 +89,7 @@
     "slug": "merge-csv-files-different-columns",
     "title": "CSV-Dateien nach Spaltenüberschrift zusammenführen",
     "description": "Führe mehrere CSV-Tabellen zu einer zusammen. Spalten werden über ihre Überschrift zugeordnet, sodass vertauschte oder fehlende Spalten richtig stehen.",
-    "answer": "Leg die Dateien unten in die Box und wähle das Zusammenführen. Spalten werden über ihre Überschrift zugeordnet, nicht über ihre Position, deshalb steht eine Datei mit denselben Spalten in anderer Reihenfolge richtig. Eine Spalte, die einer Datei fehlt, bleibt in deren Zeilen leer, und das Ergebnis ist eine einzige Tabelle.",
+    "answer": "Leg die Dateien unten in die Box und führe sie zusammen. Spalten werden über ihre Überschrift zugeordnet, nicht über ihre Position – eine Datei mit denselben Spalten in anderer Reihenfolge landet also trotzdem richtig. Fehlt einer Datei eine Spalte, bleibt diese in ihren Zeilen leer, und am Ende steht eine einzige Tabelle.",
     "tool": "merge-csv",
     "steps": [
       "Leg zwei oder mehr CSV-Dateien ab.",
@@ -103,7 +103,7 @@
       },
       {
         "heading": "Was mit abweichenden Spalten passiert",
-        "body": "Eine Überschrift, die nur in manchen Dateien vorkommt, wird zu einer Spalte im Ergebnis, leer dort, wo eine Datei sie nicht hatte. Wiederholt eine Datei dieselbe Überschrift zweimal, hält das Werkzeug an und sagt es dir, weil es nicht wissen kann, welche der beiden du meinst."
+        "body": "Eine Überschrift, die nur in manchen Dateien vorkommt, wird im Ergebnis zu einer eigenen Spalte – leer dort, wo eine Datei sie nicht hatte. Kommt in einer Datei dieselbe Überschrift zweimal vor, hält das Werkzeug an und sagt es dir, weil es nicht wissen kann, welche der beiden du meinst."
       }
     ],
     "faq": [

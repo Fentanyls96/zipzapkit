@@ -1,12 +1,12 @@
 {
   "content": {
     "title": "Convertisseur d’images",
-    "h1": "Convertissez vos images.",
-    "tagline": "JPG, PNG ou WebP. Redimensionnez si vous le souhaitez.",
-    "description": "Convertissez, recadrez, faites pivoter ou retournez des images, passez des SVG en PNG et créez des favicons. Aperçu et téléchargement sur votre appareil.",
-    "answer": "Convertissez des images matricielles, recadrez-les, faites-les pivoter ou retournez-les, passez en PNG des SVG nettoyés ou créez des ensembles de favicons sur votre appareil. Un aperçu en direct montre le recadrage et la rotation avant l’enregistrement. Les décodeurs du navigateur déterminent les formats matriciels pris en charge ; pour les animations, seule la première image est utilisée. Les fichiers obtenus n’incluent pas les métadonnées d’origine. HEIC et HEIF ne sont pas pris en charge.",
+    "h1": "Convertissez vos images",
+    "tagline": "En JPG, PNG ou WebP, à la taille de votre choix",
+    "description": "Convertissez, recadrez, faites pivoter ou retournez vos images, passez vos SVG en PNG et créez des favicons. Aperçu et téléchargement sur votre appareil.",
+    "answer": "Convertissez des images matricielles, recadrez-les, faites-les pivoter ou retournez-les, transformez en PNG des SVG nettoyés ou créez des jeux de favicons, sur votre appareil. Un aperçu en direct montre le recadrage et la rotation avant l’enregistrement. Les décodeurs du navigateur déterminent les formats matriciels pris en charge ; pour les animations, seule la première image est utilisée. Les fichiers obtenus n’incluent pas les métadonnées d’origine. HEIC et HEIF ne sont pas pris en charge.",
     "featureList": [
-      "Toutes les fonctions gratuites",
+      "Toutes les fonctions sont gratuites",
       "Aucun fichier envoyé",
       "Métadonnées EXIF et GPS supprimées"
     ],
@@ -26,7 +26,7 @@
       },
       {
         "q": "Que deviennent les données EXIF et GPS ?",
-        "a": "Les fichiers obtenus reprennent les pixels de l’image sans copier les métadonnées d’origine. Votre navigateur peut ajouter des informations de format basiques."
+        "a": "Les fichiers obtenus reprennent les pixels de l’image sans copier les métadonnées d’origine. Votre navigateur peut ajouter des informations de format élémentaires."
       },
       {
         "q": "Le JPG peut-il garder la transparence ?",
@@ -41,8 +41,8 @@
         "a": "La taille dépend de l’image, du format, de la qualité et du navigateur ; un résultat peut être plus lourd. Le JPG et le WebP peuvent perdre des détails, alors comparez l’aperçu."
       },
       {
-        "q": "Et si une image échoue ?",
-        "a": "Les autres images continuent. Recommencer annule le lot et efface ses résultats."
+        "q": "Et si la conversion d’une image échoue ?",
+        "a": "Les autres images sont tout de même traitées. Recommencer annule le lot et efface ses résultats."
       },
       {
         "q": "Quelle taille maximale pour une image ?",
@@ -54,11 +54,11 @@
       },
       {
         "q": "Puis-je recadrer ou faire pivoter des images ?",
-        "a": "Choisissez Recadrer l’image ou Faire pivoter l’image après avoir déposé une image. L’aperçu en direct suit vos réglages avant que vous enregistriez un PNG."
+        "a": "Choisissez Recadrer l’image ou Faire pivoter l’image après avoir déposé une image. L’aperçu en direct reflète vos réglages avant l’enregistrement en PNG."
       },
       {
         "q": "Puis-je convertir des SVG en PNG ?",
-        "a": "Choisissez SVG en PNG et définissez la taille de sortie. Les scripts, les styles et les références externes sont supprimés avant le rendu ; les fonctions SVG non prises en charge peuvent être omises."
+        "a": "Choisissez SVG en PNG et définissez la taille de sortie. Les scripts, les styles et les références externes sont supprimés avant le rendu ; les fonctionnalités SVG non prises en charge peuvent être ignorées."
       },
       {
         "q": "Puis-je créer un favicon ?",
@@ -100,8 +100,8 @@
       "cropY": "Haut (%)",
       "cropWidth": "Largeur (%)",
       "cropHeight": "Hauteur (%)",
-      "ratioWidth": "Rapport : largeur",
-      "ratioHeight": "Rapport : hauteur",
+      "ratioWidth": "Rapport (largeur)",
+      "ratioHeight": "Rapport (hauteur)",
       "angle": "Rotation",
       "flipX": "Retourner horizontalement",
       "flipY": "Retourner verticalement",
@@ -175,7 +175,7 @@
     "ui": {
       "outcomeReady.convert": "Vous obtiendrez **{n} images** en {format}.",
       "outcomeReady.convertOne": "Vous obtiendrez **{n} image** en {format}.",
-      "question.convert": "Quel type d’image voulez-vous ?",
+      "question.convert": "Quel format d’image voulez-vous ?",
       "help.convert": "Choisissez JPG, PNG ou WebP. Redimensionnez si vous le souhaitez.",
       "buttonPlain.convert": "Convertir les images",
       "outcomePlain.convert": "Vous obtiendrez **des images converties**.",
@@ -195,8 +195,8 @@
       "buttonPlain.svg": "Créer le PNG",
       "outcomePlain.svg": "Vous obtiendrez **un PNG** à la taille choisie.",
       "done.svg": "Votre fichier est prêt.",
-      "question.favicon": "Prêt à créer les icônes de votre site ?",
-      "help.favicon": "Les icônes sont en cours de préparation. Téléchargez le ZIP quand il est prêt.",
+      "question.favicon": "Créer les icônes de votre site ?",
+      "help.favicon": "Les icônes se préparent. Téléchargez le ZIP dès qu’il est prêt.",
       "buttonPlain.favicon": "Créer les icônes",
       "outcomePlain.favicon": "Vous obtiendrez **un ZIP** avec ICO, icônes PNG et HTML.",
       "done.favicon": "Vos fichiers sont prêts.",
@@ -205,7 +205,7 @@
       "outcome.convert": "Vous obtiendrez **jusqu’à {n} images** en {format}.",
       "outcome.convertOne": "Vous obtiendrez **{n} image** en {format}, si ce format est pris en charge.",
       "menuBadge": "IMG",
-      "actionHint.convert": "JPG, PNG ou WebP. Redimensionner et compresser aussi",
+      "actionHint.convert": "JPG, PNG ou WebP, avec redimensionnement et compression",
       "action.convert": "Convertir des images",
       "accountRequirement": "Aucun compte requis.",
       "browserStorage": "Les fichiers temporaires utilisent le stockage du navigateur ou la mémoire de la page. Recommencer tente de les effacer ; si vous fermez l’onglet, des fichiers peuvent rester jusqu’à une visite ultérieure. L’accès payant stocke aussi des données de licence et d’achat.",
@@ -255,8 +255,8 @@
       "dimensions": "{width} × {height} px",
       "select": "Aperçu de {name}",
       "previewError": "Impossible d’afficher l’aperçu. Vous pouvez quand même télécharger le résultat.",
-      "menuLine": "Changez format et taille, puis téléchargez.",
-      "bubbleIdle": "Déposez vos images.",
+      "menuLine": "Changer le format et la taille de vos images",
+      "bubbleIdle": "Déposez vos images",
       "dropHint": "JPG, PNG, WebP, AVIF ou GIF",
       "help": "Ouvrir l’aide sur les images",
       "controls": "Commandes du fichier",
@@ -308,7 +308,7 @@
       "photoOrientation": "L’orientation d’affichage est conservée. Toutes les autres infos Exif sont supprimées.",
       "retry": "Réessayer",
       "action.watermark": "Ajouter un filigrane",
-      "actionHint.watermark": "Mettre du texte sur vos images",
+      "actionHint.watermark": "Ajouter du texte sur vos images",
       "action.grayscale": "Noir et blanc",
       "actionHint.grayscale": "Passer les couleurs en nuances de gris",
       "action.pad": "Ajuster à un format",
@@ -321,8 +321,8 @@
       "actionHint.split": "Découper une image en tuiles numérotées",
       "buttonPlain.watermark": "Appliquer le filigrane",
       "outcomePlain.watermark": "Vous obtiendrez une copie filigranée de chaque image.",
-      "buttonPlain.grayscale": "Créer les copies en gris",
-      "outcomePlain.grayscale": "Vous obtiendrez une copie en gris de chaque image.",
+      "buttonPlain.grayscale": "Passer en noir et blanc",
+      "outcomePlain.grayscale": "Vous obtiendrez une copie en noir et blanc de chaque image.",
       "buttonPlain.pad": "Appliquer la marge",
       "outcomePlain.pad": "Vous obtiendrez des copies avec l’espace ajouté pour atteindre le format.",
       "buttonPlain.border": "Appliquer la bordure",
@@ -331,7 +331,7 @@
       "outcomePlain.stitch": "Vous obtiendrez une seule image, dans l’ordre affiché.",
       "buttonPlain.split": "Découper l’image",
       "outcomePlain.split": "Vous obtiendrez des tuiles numérotées et un ZIP.",
-      "extra.lock": "Aucun envoi. Aucun compte.",
+      "extra.lock": "Aucun envoi, aucun compte",
       "extra.placeholder": "Pour vérification uniquement",
       "extra.hex": "Couleur hexadécimale",
       "extra.background": "Couleur de fond",
@@ -342,7 +342,7 @@
       "extra.remove": "Retirer {name}",
       "extra.earlier": "Monter",
       "extra.later": "Descendre",
-      "extra.reorder": "Faites glisser pour réordonner",
+      "extra.reorder": "Faites glisser pour réorganiser",
       "extra.sort": "Trier par nom",
       "extra.needTwo": "Ajoutez une autre image pour pouvoir les assembler.",
       "extra.tiles": "Tuiles",
@@ -404,8 +404,8 @@
     },
     "errorMessages": {
       "file-too-large": "Ce fichier dépasse la taille maximale. Choisissez un fichier plus petit.",
-      "too-many-files": "Trop de fichiers ont été choisis. Choisissez-en moins.",
-      "export-failed": "Impossible d’enregistrer le téléchargement. Réessayez de télécharger.",
+      "too-many-files": "Trop de fichiers sélectionnés. Choisissez-en moins.",
+      "export-failed": "Impossible d’enregistrer le téléchargement. Relancez le téléchargement.",
       "codec-unavailable": "Ce navigateur ne peut pas convertir d’images. Essayez un navigateur plus récent.",
       "decode-unsupported": "Ce navigateur ne peut pas ouvrir ce format. Choisissez une autre image.",
       "encode-unsupported": "Ce navigateur ne peut pas enregistrer dans ce format. Choisissez JPG ou PNG.",
@@ -426,10 +426,10 @@
   "presets": {
     "png-to-jpg": {
       "title": "PNG en JPG",
-      "h1": "PNG en JPG.",
-      "tagline": "Déposez vos PNG. Récupérez des JPG.",
+      "h1": "PNG en JPG",
+      "tagline": "Vos PNG deviennent des JPG",
       "description": "Convertissez des images PNG en JPEG sur votre appareil. Choisissez un fond pour les zones transparentes et réglez la qualité JPEG avant de télécharger.",
-      "answer": "PNG en JPG convertit des images PNG en JPEG sur cet appareil, sans les envoyer. Les zones transparentes sont remplies avec la couleur de fond de votre choix, car le JPEG ne gère pas la transparence. Réglez la qualité JPEG, redimensionnez si besoin et comparez l’aperçu. Plusieurs fichiers sont convertis ensemble, avec des téléchargements séparés et un ZIP. Les métadonnées d’origine ne sont pas copiées.",
+      "answer": "« PNG en JPG » convertit des images PNG en JPEG sur cet appareil, sans les envoyer. Les zones transparentes sont remplies avec la couleur de fond de votre choix, car le JPEG ne gère pas la transparence. Réglez la qualité JPEG, redimensionnez si besoin et comparez l’aperçu. Plusieurs fichiers sont convertis ensemble, avec des téléchargements séparés et un ZIP. Les métadonnées d’origine ne sont pas copiées.",
       "steps": [
         "Choisissez les images PNG à convertir.",
         "Choisissez une couleur de fond et la qualité JPEG.",
@@ -452,10 +452,10 @@
     },
     "jpg-to-png": {
       "title": "JPG en PNG",
-      "h1": "JPG en PNG.",
-      "tagline": "Déposez vos JPG. Récupérez des PNG.",
+      "h1": "JPG en PNG",
+      "tagline": "Vos JPG deviennent des PNG",
       "description": "Créez un PNG à partir d’un JPEG en local. Le PNG conserve les pixels décodés, mais ne récupère pas les détails déjà supprimés par la compression JPEG.",
-      "answer": "JPG en PNG décode les images JPEG sur cet appareil et enregistre les mêmes pixels en PNG, sans les envoyer. Le PNG stocke ces pixels à l’identique, donc aucun détail supplémentaire n’est perdu, mais les détails déjà supprimés par la compression JPEG ne reviennent pas. Les fichiers grossissent souvent. Plusieurs images sont converties ensemble, avec des téléchargements séparés et un ZIP. Les métadonnées d’origine ne sont pas copiées.",
+      "answer": "« JPG en PNG » décode les images JPEG sur cet appareil et enregistre les mêmes pixels en PNG, sans les envoyer. Le PNG stocke ces pixels à l’identique : aucun détail supplémentaire n’est perdu, mais les détails déjà supprimés par la compression JPEG ne reviennent pas. Les fichiers grossissent souvent. Plusieurs images sont converties ensemble, avec des téléchargements séparés et un ZIP. Les métadonnées d’origine ne sont pas copiées.",
       "steps": [
         "Choisissez les images JPG à convertir.",
         "Redimensionnez si vous avez besoin d’images plus petites.",
@@ -478,10 +478,10 @@
     },
     "webp-to-jpg": {
       "title": "WebP en JPG",
-      "h1": "WebP en JPG.",
-      "tagline": "Déposez vos WebP. Récupérez des JPG.",
-      "description": "Ouvrez des images WebP avec le décodeur du navigateur et enregistrez des copies JPEG pour les applis qui l’exigent. La transparence prend le fond choisi.",
-      "answer": "WebP en JPG ouvre les images WebP avec le décodeur de votre navigateur et enregistre des copies JPEG sur cet appareil, sans envoi. Les pixels transparents sont remplis avec la couleur de fond de votre choix. Réglez la qualité JPEG et, si vous le souhaitez, la taille, puis comparez l’aperçu. Pour les WebP animés, seule la première image est utilisée. Plusieurs images sont converties ensemble, avec des téléchargements séparés et un ZIP.",
+      "h1": "WebP en JPG",
+      "tagline": "Vos WebP deviennent des JPG",
+      "description": "Ouvrez vos WebP avec le décodeur du navigateur et enregistrez des copies JPEG pour les applis qui en ont besoin. La transparence prend le fond choisi.",
+      "answer": "« WebP en JPG » ouvre les images WebP avec le décodeur de votre navigateur et enregistre des copies JPEG sur cet appareil, sans envoi. Les pixels transparents sont remplis avec la couleur de fond de votre choix. Réglez la qualité JPEG et, si vous le souhaitez, la taille, puis comparez l’aperçu. Pour les WebP animés, seule la première image est utilisée. Plusieurs images sont converties ensemble, avec des téléchargements séparés et un ZIP.",
       "steps": [
         "Choisissez les images WebP à convertir.",
         "Choisissez une couleur de fond et la qualité JPEG.",
@@ -504,10 +504,10 @@
     },
     "jpg-to-webp": {
       "title": "JPG en WebP",
-      "h1": "JPG en WebP.",
-      "tagline": "Déposez vos JPG. Récupérez des WebP.",
+      "h1": "JPG en WebP",
+      "tagline": "Vos JPG deviennent des WebP",
       "description": "Convertissez des photos JPEG en WebP, qualité réglable et redimensionnement facultatif. Le WebP n’est possible que si votre navigateur sait l’encoder.",
-      "answer": "JPG en WebP réencode des photos JPEG en WebP sur cet appareil, sans les envoyer. Choisissez la qualité, redimensionnez si besoin et comparez la taille et l’aperçu avant de télécharger. La sortie WebP dépend de l’encodeur de votre navigateur, et la page vous le signale s’il n’est pas disponible. Plusieurs photos sont converties ensemble, avec des téléchargements séparés et un ZIP.",
+      "answer": "« JPG en WebP » réencode des photos JPEG en WebP sur cet appareil, sans les envoyer. Choisissez la qualité, redimensionnez si besoin et comparez la taille et l’aperçu avant de télécharger. La sortie WebP dépend de l’encodeur de votre navigateur, et la page vous le signale s’il n’est pas disponible. Plusieurs photos sont converties ensemble, avec des téléchargements séparés et un ZIP.",
       "steps": [
         "Choisissez les photos JPG à convertir.",
         "Réglez la qualité WebP et, si besoin, la taille.",
@@ -524,16 +524,16 @@
         },
         {
           "q": "Y a-t-il une perte de qualité ?",
-          "a": "Avec ces réglages, le WebP est avec perte, et le JPG d’origine était déjà compressé. Vérifiez l’aperçu avant de remplacer vos originaux."
+          "a": "Avec ces réglages, le WebP utilise une compression avec perte, et le JPG d’origine était déjà compressé. Vérifiez l’aperçu avant de remplacer vos originaux."
         }
       ]
     },
     "png-to-webp": {
       "title": "PNG en WebP",
-      "h1": "PNG en WebP.",
-      "tagline": "Déposez vos PNG. Récupérez des WebP.",
+      "h1": "PNG en WebP",
+      "tagline": "Vos PNG deviennent des WebP",
       "description": "Convertissez des illustrations PNG en WebP en gardant la transparence. Le WebP utilise la qualité choisie ; comparez le résultat avant de télécharger.",
-      "answer": "PNG en WebP convertit des illustrations et des captures d’écran PNG en WebP sur cet appareil, sans envoi, et conserve la transparence. Le WebP utilise la qualité de votre choix, donc les détails fins peuvent changer ; comparez l’aperçu et la taille avant de télécharger. Le résultat dépend de l’encodeur WebP de votre navigateur. Plusieurs images sont converties ensemble, avec des téléchargements séparés et un ZIP.",
+      "answer": "« PNG en WebP » convertit des illustrations et des captures d’écran PNG en WebP sur cet appareil, sans envoi, et conserve la transparence. Le WebP utilise la qualité de votre choix, donc les détails fins peuvent changer ; comparez l’aperçu et la taille avant de télécharger. Le résultat dépend de l’encodeur WebP de votre navigateur. Plusieurs images sont converties ensemble, avec des téléchargements séparés et un ZIP.",
       "steps": [
         "Choisissez les images PNG à convertir.",
         "Réglez la qualité WebP et, si besoin, la taille.",
@@ -549,17 +549,17 @@
           "a": "C’est possible. Le WebP utilise la qualité choisie, donc à basse qualité, les bords nets et les petits textes peuvent s’adoucir."
         },
         {
-          "q": "Pourquoi le WebP n’est-il pas disponible pour moi ?",
+          "q": "Pourquoi le WebP n’est-il pas proposé ?",
           "a": "Votre navigateur n’a pas d’encodeur WebP. Choisissez PNG ou JPG, ou ouvrez la page dans un navigateur capable de créer du WebP."
         }
       ]
     },
     "compress-jpg": {
       "title": "Compresser JPG",
-      "h1": "Compresser des JPG.",
-      "tagline": "Déposez vos JPG. Choisissez leur qualité.",
+      "h1": "Compressez vos JPG",
+      "tagline": "Vos JPG, à la qualité de votre choix",
       "description": "Réencodez des photos JPEG à la qualité de votre choix. Comparez la taille obtenue et l’aperçu ; le résultat peut être plus lourd que l’original.",
-      "answer": "Compresser JPG réencode des photos JPEG à la qualité de votre choix, sur cet appareil et sans envoi. Une qualité plus basse donne des fichiers plus légers et des artefacts plus visibles. La page affiche la nouvelle taille à côté d’un aperçu, et un résultat peut être plus lourd que l’original si celui-ci était déjà compressé. Le redimensionnement réduit encore la taille. Les métadonnées ne sont pas copiées.",
+      "answer": "« Compresser JPG » réencode des photos JPEG à la qualité de votre choix, sur cet appareil et sans envoi. Une qualité plus basse donne des fichiers plus légers et des artefacts plus visibles. La page affiche la nouvelle taille à côté d’un aperçu, et un résultat peut être plus lourd que l’original si celui-ci était déjà compressé. Le redimensionnement réduit encore la taille. Les métadonnées ne sont pas copiées.",
       "steps": [
         "Choisissez les photos JPG à compresser.",
         "Baissez la qualité ou activez le redimensionnement.",
@@ -582,10 +582,10 @@
     },
     "resize-image": {
       "title": "Redimensionner une image",
-      "h1": "Redimensionnez vos images.",
-      "tagline": "Déposez vos images. Choisissez leur taille.",
-      "description": "Redimensionnez des images pour qu’elles tiennent dans vos dimensions, proportions gardées, sans jamais les agrandir. Fixez vos limites avant de convertir.",
-      "answer": "Redimensionner une image réduit les images pour qu’elles tiennent dans la largeur et la hauteur que vous fixez, sur cet appareil et sans envoi. Les proportions sont conservées, sauf si vous désactivez cette option, et une image n’est jamais agrandie au-delà de sa taille d’origine. Enregistrez en JPG, PNG ou WebP. Plusieurs images sont redimensionnées ensemble, avec des téléchargements séparés et un ZIP.",
+      "h1": "Redimensionnez vos images",
+      "tagline": "Vos images, à la taille de votre choix",
+      "description": "Redimensionnez vos images pour qu’elles tiennent dans les dimensions choisies, en gardant leurs proportions et sans jamais les agrandir.",
+      "answer": "« Redimensionner une image » réduit les images pour qu’elles tiennent dans la largeur et la hauteur que vous fixez, sur cet appareil et sans envoi. Les proportions sont conservées, sauf si vous désactivez cette option, et une image n’est jamais agrandie au-delà de sa taille d’origine. Enregistrez en JPG, PNG ou WebP. Plusieurs images sont redimensionnées ensemble, avec des téléchargements séparés et un ZIP.",
       "steps": [
         "Choisissez les images à redimensionner.",
         "Fixez la largeur et la hauteur maximales.",
@@ -608,8 +608,8 @@
     },
     "crop-image": {
       "title": "Recadrer une image",
-      "h1": "Recadrez une image.",
-      "tagline": "Gardez la partie que vous voulez.",
+      "h1": "Recadrez votre image",
+      "tagline": "Gardez la partie qui vous intéresse",
       "description": "Recadrez une image en sélection libre, carrée, 4:3, 16:9 ou selon un rapport personnalisé. Ajustez la zone et suivez le résultat dans l’aperçu en direct.",
       "steps": [
         "Choisissez une image à recadrer.",
@@ -630,12 +630,12 @@
           "a": "Les pixels conservés sont enregistrés en PNG sans compression avec perte. L’image est plus petite uniquement parce que la zone rognée a disparu."
         }
       ],
-      "answer": "Recadrer une image rogne une image à la zone que vous sélectionnez, sur cet appareil et sans envoi. Faites glisser une sélection libre ou fixez-la en carré, 4:3, 16:9 ou selon un rapport personnalisé, et suivez l’aperçu en direct pendant vos réglages. Le résultat est enregistré en PNG, donc la zone conservée n’est pas recompressée. Les métadonnées d’origine ne sont pas copiées."
+      "answer": "« Recadrer une image » ne garde que la zone que vous sélectionnez, sur cet appareil et sans envoi. Faites glisser une sélection libre ou fixez-la en carré, 4:3, 16:9 ou selon un rapport personnalisé, et suivez l’aperçu en direct pendant vos réglages. Le résultat est enregistré en PNG, donc la zone conservée n’est pas recompressée. Les métadonnées d’origine ne sont pas copiées."
     },
     "rotate-image": {
       "title": "Faire pivoter une image",
-      "h1": "Faites pivoter une image.",
-      "tagline": "Tournez-la. Retournez-la.",
+      "h1": "Faites pivoter votre image",
+      "tagline": "Tournez-la ou retournez-la",
       "description": "Faites pivoter une image par quarts de tour ou retournez-la horizontalement et verticalement. Vérifiez l’aperçu en direct, puis enregistrez-la en PNG.",
       "steps": [
         "Choisissez l’image à tourner.",
@@ -656,13 +656,13 @@
           "a": "Le PNG enregistre les pixels tournés sans compression avec perte. Convertissez-le ensuite si vous avez besoin d’un JPG ou d’un WebP."
         }
       ],
-      "answer": "Faire pivoter une image tourne une image par quarts de tour ou la retourne horizontalement ou verticalement, sur cet appareil et sans envoi. Un aperçu en direct montre le résultat avant l’enregistrement. Le résultat est un PNG créé à partir des pixels tournés, donc rien n’est recompressé. Les métadonnées d’origine, y compris une éventuelle balise d’orientation, ne sont pas copiées."
+      "answer": "« Faire pivoter une image » tourne une image par quarts de tour ou la retourne horizontalement ou verticalement, sur cet appareil et sans envoi. Un aperçu en direct montre le résultat avant l’enregistrement. Le résultat est un PNG créé à partir des pixels tournés, donc rien n’est recompressé. Les métadonnées d’origine, y compris une éventuelle balise d’orientation, ne sont pas copiées."
     },
     "svg-to-png": {
       "title": "SVG en PNG",
-      "h1": "SVG en PNG.",
-      "tagline": "Donnez une taille en pixels à votre SVG.",
-      "description": "Convertissez un SVG en PNG à la taille choisie. Scripts, styles et références externes sont d’abord supprimés. Plusieurs SVG : PNG séparés et un ZIP.",
+      "h1": "SVG en PNG",
+      "tagline": "Donnez à votre SVG une taille en pixels",
+      "description": "Convertissez un SVG en PNG à la taille voulue, après suppression des scripts, styles et références externes. Plusieurs SVG : des PNG séparés et un ZIP.",
       "steps": [
         "Choisissez un fichier SVG simple.",
         "Définissez la largeur et la hauteur du PNG.",
@@ -679,15 +679,15 @@
         },
         {
           "q": "Un SVG défectueux bloque-t-il les autres ?",
-          "a": "Ce fichier reçoit une erreur et les autres fichiers continuent."
+          "a": "Ce fichier affiche une erreur, et les autres sont traités normalement."
         }
       ],
-      "answer": "SVG en PNG nettoie le contenu SVG sur cet appareil et crée des images PNG aux dimensions choisies. Les scripts, les gestionnaires d’événements, les images externes et les références externes sont supprimés avant le décodage. Plusieurs fichiers SVG sont traités séparément, avec des téléchargements PNG individuels et un ZIP. Les fichiers en échec n’arrêtent pas les autres. Le rendu du navigateur et la mémoire disponible peuvent limiter les dessins complexes."
+      "answer": "« SVG en PNG » nettoie le contenu SVG sur cet appareil et crée des images PNG aux dimensions choisies. Les scripts, les gestionnaires d’événements, les images externes et les références externes sont supprimés avant le décodage. Plusieurs fichiers SVG sont traités séparément, avec des téléchargements PNG individuels et un ZIP. Un fichier en échec n’arrête pas les autres. Le rendu du navigateur et la mémoire disponible peuvent limiter les dessins complexes."
     },
     "favicon-generator": {
       "title": "Créer un favicon",
-      "h1": "Créez un favicon.",
-      "tagline": "Donnez à votre site son petit visage.",
+      "h1": "Créez un favicon",
+      "tagline": "Donnez un petit visage à votre site",
       "description": "Créez un ZIP de favicon à partir d’une image : favicon.ico avec des icônes 16×16, 32×32 et 48×48, des tailles PNG et un extrait HTML prêt à l’emploi.",
       "steps": [
         "Choisissez une image pour votre icône.",
@@ -700,22 +700,22 @@
           "a": "Il contient un ICO avec des images 16×16, 32×32 et 48×48, plus des tailles PNG. L’extrait HTML relie le favicon et l’icône tactile."
         },
         {
-          "q": "Qu’y a-t-il à l’intérieur du ZIP ?",
+          "q": "Qu’y a-t-il dans le ZIP ?",
           "a": "Un favicon.ico en trois tailles, des icônes PNG et un extrait HTML. Copiez les fichiers sur votre site et collez l’extrait dans la section head de la page."
         },
         {
-          "q": "Avec quelle image commencer ?",
+          "q": "Quelle image choisir au départ ?",
           "a": "Une image carrée à la forme simple reste lisible en petite taille. Un PNG avec transparence garde les coins transparents."
         }
       ],
-      "answer": "Créer un favicon transforme une image en ensemble de favicons sur cet appareil, sans envoi. Le ZIP contient favicon.ico avec des icônes 16×16, 32×32 et 48×48, des tailles PNG dont une icône tactile, et un extrait HTML à coller dans la section head de votre page. Partez d’une image carrée ; les autres formes sont ajustées dans le carré."
+      "answer": "« Créer un favicon » transforme une image en jeu de favicons sur cet appareil, sans envoi. Le ZIP contient favicon.ico avec des icônes 16×16, 32×32 et 48×48, des tailles PNG dont une icône tactile, et un extrait HTML à coller dans la section head de votre page. Partez d’une image carrée ; les autres formes sont ajustées dans le carré."
     },
     "remove-exif": {
       "title": "Supprimer les infos de la photo",
-      "h1": "Supprimez les infos de vos photos.",
-      "tagline": "Gardez l’image. Laissez les infos de côté.",
-      "description": "Supprimez Exif, localisation, commentaires et autres métadonnées cachées des photos JPEG, PNG et WebP sans réencodage. Vérifiez d’abord ; lots en ZIP.",
-      "answer": "Supprimer les infos de la photo réécrit les conteneurs JPEG, PNG et WebP sur votre appareil sans réencoder les données d’image. Exif, XMP, commentaires et autres métadonnées prises en charge sont supprimés, tandis que les profils de couleur et l’animation sont conservés. En JPEG, l’orientation d’affichage est gardée dans un enregistrement Exif minimal. Vérifiez les infos détectées avant de les supprimer. Plusieurs photos donnent un ZIP ; les conteneurs endommagés sont refusés.",
+      "h1": "Supprimez les infos de vos photos",
+      "tagline": "La photo reste, les infos s’en vont",
+      "description": "Supprimez Exif, localisation, commentaires et autres métadonnées de vos photos JPEG, PNG et WebP, sans réencodage. Vérifiez d’abord ; lots en ZIP.",
+      "answer": "« Supprimer les infos de la photo » réécrit les conteneurs JPEG, PNG et WebP sur votre appareil, sans réencoder les données d’image. Exif, XMP, commentaires et autres métadonnées prises en charge sont supprimés, tandis que les profils de couleur et l’animation sont conservés. En JPEG, l’orientation d’affichage est gardée dans un enregistrement Exif minimal. Vérifiez les infos détectées avant de les supprimer. Plusieurs photos donnent un ZIP ; les conteneurs endommagés sont refusés.",
       "steps": [
         "Choisissez des photos JPEG, PNG ou WebP.",
         "Vérifiez les infos trouvées avant de les supprimer.",
@@ -731,7 +731,7 @@
           "a": "Un enregistrement Exif JPEG minimal préserve l’orientation d’affichage si nécessaire. Appareil photo, GPS, miniatures et MakerNotes sont supprimés."
         },
         {
-          "q": "Quelles infos sont affichées d’abord ?",
+          "q": "Quelles infos sont affichées avant la suppression ?",
           "a": "L’appareil photo, la date de prise de vue, le logiciel et les commentaires reconnus s’affichent, ainsi que la présence d’une localisation. Des métadonnées non reconnues peuvent être supprimées sans apparaître dans ce résumé."
         },
         {
@@ -742,10 +742,10 @@
     },
     "remove-photo-location": {
       "title": "Supprimer la localisation d’une photo",
-      "h1": "Supprimez la localisation de vos photos.",
-      "tagline": "Partagez l’image sans sa localisation.",
-      "description": "Vérifiez la localisation d’une photo et supprimez-la avec les infos d’appareil et commentaires. Les données d’image JPEG, PNG et WebP restent intactes.",
-      "answer": "Supprimer la localisation d’une photo vérifie les métadonnées JPEG, PNG et WebP sur votre appareil, puis supprime les conteneurs de métadonnées pris en charge sans réencoder l’image. La présence de GPS s’affiche avant la suppression, avec l’appareil photo, la date, le logiciel et les commentaires détectés. Les profils de couleur, l’animation et l’orientation d’affichage JPEG sont conservés. Plusieurs photos se téléchargent ensemble en ZIP. Les lieux visibles sur l’image restent visibles.",
+      "h1": "Supprimez la localisation de vos photos",
+      "tagline": "Partagez la photo, pas sa localisation",
+      "description": "Vérifiez si une photo contient sa localisation, puis supprimez-la avec les infos d’appareil et les commentaires. L’image JPEG, PNG ou WebP reste intacte.",
+      "answer": "« Supprimer la localisation d’une photo » vérifie les métadonnées JPEG, PNG et WebP sur votre appareil, puis supprime les conteneurs de métadonnées pris en charge sans réencoder l’image. La présence de données GPS s’affiche avant la suppression, avec l’appareil photo, la date, le logiciel et les commentaires détectés. Les profils de couleur, l’animation et l’orientation d’affichage JPEG sont conservés. Plusieurs photos se téléchargent ensemble en ZIP. Les lieux visibles sur l’image restent visibles.",
       "steps": [
         "Choisissez des photos JPEG, PNG ou WebP.",
         "Vérifiez les infos trouvées avant de les supprimer.",
@@ -772,8 +772,8 @@
     },
     "add-watermark-to-image": {
       "title": "Ajouter un filigrane à une image",
-      "h1": "Ajoutez un filigrane.",
-      "tagline": "Mettez votre texte sur une image.",
+      "h1": "Ajoutez un filigrane",
+      "tagline": "Votre texte, sur vos images",
       "description": "Ajoutez un filigrane texte à une image. Choisissez un coin ou répétez la marque sur toute l’image, puis vérifiez l’aperçu et téléchargez.",
       "answer": "Ajoutez un nom, une date ou une note sur une image avec un filigrane texte. Choisissez la taille, la couleur et la position, ou répétez la marque sur toute l’image. Vérifiez le texte dans l’aperçu avant d’enregistrer chaque image ou un ZIP. Un filigrane visible marque une copie que d’autres peuvent toujours modifier ou partager.",
       "steps": [
@@ -792,7 +792,7 @@
         },
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Puis-je modifier plusieurs images à la fois ?",
@@ -801,9 +801,9 @@
       ]
     },
     "watermark-id-copy": {
-      "title": "Filigrane sur une copie de pièce d’identité",
-      "h1": "Filigranez une copie de pièce d’identité.",
-      "tagline": "Indiquez sur votre copie à quoi elle sert.",
+      "title": "Filigraner une copie de pièce d’identité",
+      "h1": "Filigranez la copie de votre pièce d’identité",
+      "tagline": "Indiquez à quoi sert votre copie",
       "description": "Ajoutez votre propre mention sur la copie d’une pièce d’identité. Vérifiez que le document reste lisible avant de le télécharger.",
       "answer": "Ajoutez une mention sur la copie d’une pièce d’identité pour indiquer à qui elle est destinée ou pourquoi elle a été faite. L’outil commence avec une marque légère et inclinée sur toute l’image. Vous saisissez le texte et pouvez vérifier la lisibilité du document dans l’aperçu avant de télécharger la copie marquée.",
       "steps": [
@@ -822,7 +822,7 @@
         },
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Que peut indiquer la mention ?",
@@ -832,19 +832,19 @@
     },
     "black-and-white-image": {
       "title": "Mettre une image en noir et blanc",
-      "h1": "Mettez vos images en noir et blanc.",
-      "tagline": "Transformez les couleurs en nuances de gris.",
+      "h1": "Passez vos images en noir et blanc",
+      "tagline": "Des couleurs aux nuances de gris",
       "description": "Mettez une photo ou une capture d’écran en noir et blanc. Vérifiez les nuances de gris dans l’aperçu et enregistrez en JPG, PNG ou WebP.",
-      "answer": "Noir et blanc convertit les couleurs d’une image en nuances de gris. L’image garde ses dimensions, et le PNG et le WebP peuvent conserver les zones transparentes. Utilisez-le sur une seule image ou sur un lot, puis téléchargez chaque image ou rassemblez-les dans un ZIP.",
+      "answer": "« Noir et blanc » convertit les couleurs d’une image en nuances de gris. L’image garde ses dimensions, et le PNG et le WebP peuvent conserver les zones transparentes. Utilisez-le sur une seule image ou sur un lot, puis téléchargez chaque image ou rassemblez-les dans un ZIP.",
       "steps": [
         "Choisissez les images à mettre en noir et blanc.",
         "Vérifiez l’aperçu et choisissez un format de sortie.",
-        "Créez les copies en gris et téléchargez-les."
+        "Créez les copies en noir et blanc et téléchargez-les."
       ],
       "faq": [
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Puis-je modifier plusieurs images à la fois ?",
@@ -858,8 +858,8 @@
     },
     "pad-image-to-square": {
       "title": "Rendre une image carrée sans la recadrer",
-      "h1": "Rendez vos images carrées.",
-      "tagline": "Gardez toute l’image dans un carré.",
+      "h1": "Rendez vos images carrées",
+      "tagline": "L’image entière, dans un carré",
       "description": "Rendez une image carrée en ajoutant de l’espace autour. Choisissez une couleur ou une marge transparente et vérifiez toute l’image dans l’aperçu.",
       "answer": "Rendez une image carrée en ajoutant de l’espace sur son côté le plus court. L’image est centrée et garde sa taille et ses pixels d’origine avant l’encodage. Vous pouvez choisir un autre rapport ou saisir le vôtre. Remplissez l’espace ajouté avec la couleur de votre choix ou laissez-le transparent pour utiliser l’image sur un autre fond.",
       "steps": [
@@ -870,7 +870,7 @@
       "faq": [
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Puis-je modifier plusieurs images à la fois ?",
@@ -884,8 +884,8 @@
     },
     "add-border-to-image": {
       "title": "Ajouter une bordure à une image",
-      "h1": "Ajoutez une bordure à une image.",
-      "tagline": "Mettez la même bordure de chaque côté.",
+      "h1": "Ajoutez une bordure à vos images",
+      "tagline": "La même bordure de chaque côté",
       "description": "Ajoutez une bordure uniforme autour d’une photo ou d’une capture d’écran. Choisissez son épaisseur et sa couleur, puis vérifiez l’aperçu et téléchargez.",
       "answer": "Ajoutez une bordure uniforme à l’extérieur de chaque bord d’une image. L’épaisseur est un pourcentage du côté le plus court. L’image à l’intérieur de la bordure garde ses dimensions d’origine. Choisissez la couleur et vérifiez le résultat dans l’aperçu, puis téléchargez une image ou un ZIP du lot.",
       "steps": [
@@ -896,7 +896,7 @@
       "faq": [
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Puis-je modifier plusieurs images à la fois ?",
@@ -910,9 +910,9 @@
     },
     "combine-images-vertically": {
       "title": "Assembler des images verticalement",
-      "h1": "Assemblez des images verticalement.",
-      "tagline": "Empilez vos images en une seule image longue.",
-      "description": "Empilez des photos ou des captures d’écran en une seule image longue. Réordonnez-les, réglez l’écart et choisissez comment ajuster leurs largeurs.",
+      "h1": "Assemblez vos images à la verticale",
+      "tagline": "Empilez vos images en une seule longue image",
+      "description": "Empilez des photos ou des captures d’écran en une seule longue image. Réorganisez-les, réglez l’écart et choisissez comment ajuster leurs largeurs.",
       "answer": "Assemblez deux images ou plus dans l’ordre que vous choisissez. Empilez-les verticalement pour une longue capture d’écran, ou placez-les côte à côte. Vous pouvez aligner leurs largeurs ou leurs hauteurs, ou garder chaque image à sa propre taille. Ajoutez un écart pour donner de l’espace à chaque image.",
       "steps": [
         "Choisissez les images à assembler.",
@@ -922,7 +922,7 @@
       "faq": [
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Puis-je garder chaque image à sa propre taille ?",
@@ -936,8 +936,8 @@
     },
     "split-image-grid": {
       "title": "Découper une image en grille",
-      "h1": "Découpez une image en tuiles.",
-      "tagline": "Obtenez des tuiles numérotées et un ZIP.",
+      "h1": "Découpez votre image en tuiles",
+      "tagline": "Des tuiles numérotées, réunies dans un ZIP",
       "description": "Découpez une image en une grille de tuiles numérotées. Choisissez les lignes et les colonnes ou créez des tuiles carrées, puis téléchargez un ZIP.",
       "answer": "Découpez une image en grille et obtenez des fichiers numérotés dans l’ordre de lecture. Téléchargez les tuiles une par une ou ensemble dans un ZIP. Avec des tuiles carrées, l’image est recadrée autour de son centre avant le découpage. Pour une grille sur les réseaux sociaux, commencez par la dernière tuile et publiez les autres dans l’ordre inverse.",
       "steps": [
@@ -948,7 +948,7 @@
       "faq": [
         {
           "q": "Que deviennent les fichiers JPEG ?",
-          "a": "La sortie JPEG est réencodée. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
+          "a": "En sortie, le JPEG est réencodé. Choisissez PNG pour enregistrer les pixels modifiés sans nouvelle compression JPEG."
         },
         {
           "q": "Quelle tuile publier en premier ?",

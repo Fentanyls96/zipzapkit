@@ -2,8 +2,8 @@
   {
     "slug": "bank-statement-pdf-to-excel",
     "title": "Convertir un relevé bancaire PDF en Excel",
-    "description": "Convertissez un relevé bancaire PDF en Excel ou CSV sur votre appareil, puis vérifiez les lignes avec les soldes imprimés sur le relevé.",
-    "answer": "Déposez le PDF du relevé dans la boîte ci-dessous. Les opérations sont lues sur votre appareil et placées dans un tableau avec dates, libellés, débits, crédits et solde. Chaque ligne est vérifiée par rapport au solde courant imprimé sur le relevé : un montant mal lu est signalé avant l’export vers Excel ou CSV.",
+    "description": "Convertissez un relevé bancaire PDF en Excel ou CSV sur votre appareil, puis vérifiez les lignes grâce aux soldes imprimés sur le relevé.",
+    "answer": "Déposez le PDF du relevé dans la boîte ci-dessous. Les opérations sont lues sur votre appareil et rangées dans un tableau : dates, libellés, débits, crédits et solde. Chaque ligne est contrôlée par rapport au solde imprimé ligne après ligne sur le relevé, si bien qu’un montant mal lu est signalé avant l’export vers Excel ou CSV.",
     "tool": "bank-pdf-to-excel",
     "steps": [
       "Déposez un relevé PDF dont le texte est sélectionnable.",
@@ -13,16 +13,16 @@
     ],
     "sections": [
       {
-        "heading": "Comment savoir si le résultat est correct",
-        "body": "Un relevé imprime un solde après chaque opération, ou des totaux pour la période. L’outil recalcule ces montants à partir des lignes lues et les compare à ce qui est imprimé. S’ils concordent, un montant erroné ou une ligne manquante aurait rompu la chaîne. S’ils ne concordent pas, les lignes en défaut sont signalées."
+        "heading": "Comment savoir si le résultat est juste",
+        "body": "Un relevé imprime un solde après chaque opération, ou des totaux pour la période. L’outil recalcule ces montants à partir des lignes lues et les compare à ce qui est imprimé. S’ils concordent, la chaîne est intacte : un montant erroné ou une ligne manquante l’aurait rompue. Sinon, les lignes en cause sont signalées."
       },
       {
-        "heading": "Ce que la vérification ne vous dit pas",
-        "body": "Des soldes qui concordent confirment les montants et leur sens. Ils ne confirment pas qu’une date ou un libellé a été lu correctement : parcourez ces colonnes avant de vous fier au fichier."
+        "heading": "Ce que la vérification ne dit pas",
+        "body": "Des soldes qui concordent confirment les montants et leur sens. Ils ne confirment pas qu’une date ou un libellé a été bien lu : parcourez ces colonnes avant de vous fier au fichier."
       },
       {
         "heading": "Quand un relevé ne se convertit pas",
-        "body": "Un relevé numérisé est l’image d’une page, sans texte à l’intérieur, et les PDF numérisés ne sont pas pris en charge. Si vous ne pouvez pas sélectionner le texte dans votre lecteur PDF, téléchargez à nouveau le relevé en PDF depuis votre banque au lieu de l’imprimer puis de le numériser."
+        "body": "Un relevé numérisé est une image de page, sans texte à l’intérieur, et les PDF numérisés ne sont pas pris en charge. Si vous ne pouvez pas sélectionner le texte dans votre lecteur PDF, téléchargez à nouveau le relevé au format PDF depuis votre banque, plutôt que de l’imprimer puis de le numériser."
       }
     ],
     "faq": [
@@ -31,12 +31,12 @@
         "a": "Non. Le PDF est lu dans votre navigateur et rien n’est envoyé à un serveur."
       },
       {
-        "q": "Quels formats de nombres et de dates sont lus ?",
-        "a": "Les décimales avec point ou virgule, les séparateurs de milliers courants, les montants signés et les dates écrites en chiffres ou avec des noms de mois en anglais, en néerlandais ou en français."
+        "q": "Quels formats de nombres et de dates sont reconnus ?",
+        "a": "Les décimales à point ou à virgule, les séparateurs de milliers courants, les montants signés, et les dates écrites en chiffres ou avec des noms de mois en anglais, en néerlandais ou en français."
       },
       {
-        "q": "Et si mon relevé contient plusieurs comptes ?",
-        "a": "Les lignes du tableau de chaque compte sont lues dans l’ordre. Consultez la colonne du solde pour voir où un compte se termine et où le suivant commence."
+        "q": "Et si mon relevé comporte plusieurs comptes ?",
+        "a": "Les lignes du tableau de chaque compte sont lues dans l’ordre. Regardez la colonne du solde pour voir où un compte se termine et où commence le suivant."
       }
     ],
     "related": [
@@ -47,22 +47,22 @@
   {
     "slug": "merge-pdf-without-uploading",
     "title": "Fusionner des fichiers PDF sans les envoyer",
-    "description": "Combinez des PDF et des images en un seul PDF dans votre navigateur. Les fichiers restent sur votre appareil ; coupez la connexion pour le vérifier.",
-    "answer": "Déposez vos PDF dans la boîte ci-dessous, placez-les dans l’ordre voulu et téléchargez un seul PDF combiné. Le travail est fait par votre navigateur, sur votre propre appareil : les fichiers ne sont jamais envoyés à un serveur. Des images JPG et PNG peuvent rejoindre la même pile et deviennent des pages.",
+    "description": "Réunissez PDF et images en un seul PDF dans votre navigateur. Les fichiers restent sur votre appareil ; vous pouvez le vérifier en coupant votre connexion.",
+    "answer": "Déposez vos PDF dans la boîte ci-dessous, mettez-les dans l’ordre voulu et téléchargez un seul PDF combiné. Le travail est fait par votre navigateur, sur votre propre appareil : les fichiers ne sont jamais envoyés à un serveur. Des images JPG et PNG peuvent rejoindre la pile et deviennent des pages.",
     "tool": "merge-pdf",
     "steps": [
-      "Déposez les PDF, ainsi que d’éventuelles images JPG ou PNG, dans la boîte.",
+      "Déposez les PDF, et d’éventuelles images JPG ou PNG, dans la boîte.",
       "Utilisez « Déplacer avant » et « Déplacer après » pour régler l’ordre.",
       "Lancez la fusion, puis téléchargez le PDF combiné."
     ],
     "sections": [
       {
-        "heading": "Pourquoi l’envoi compte",
-        "body": "La plupart des outils PDF en ligne envoient votre fichier à leur serveur, le traitent là-bas et vous renvoient le résultat. Pour un contrat, une fiche de paie ou une pièce d’identité, cela veut dire qu’une copie vous a échappé. Ici, la page se charge une fois et la fusion se fait dans votre navigateur."
+        "heading": "Pourquoi l’envoi n’est pas anodin",
+        "body": "La plupart des outils PDF en ligne envoient votre fichier sur leur serveur, le traitent là-bas et vous renvoient le résultat. Pour un contrat, une fiche de paie ou une pièce d’identité, cela signifie qu’une copie a quitté vos mains. Ici, la page se charge une fois et la fusion se fait dans votre navigateur."
       },
       {
         "heading": "Comment le vérifier vous-même",
-        "body": "Chargez cette page, puis coupez le Wi-Fi ou débranchez le câble réseau. Déposez vos fichiers et fusionnez-les. Cela fonctionne toujours, car rien n’a besoin d’être envoyé."
+        "body": "Chargez cette page, puis coupez le Wi-Fi ou débranchez le câble réseau. Déposez vos fichiers et fusionnez-les. La fusion fonctionne toujours, car rien n’a besoin d’être envoyé."
       }
     ],
     "faq": [
@@ -72,7 +72,7 @@
       },
       {
         "q": "Puis-je fusionner un PDF protégé par mot de passe ?",
-        "a": "Déverrouillez-le d’abord avec Déverrouiller PDF, à l’aide du mot de passe que vous avez déjà. Fusionnez ensuite le fichier déverrouillé."
+        "a": "Déverrouillez-le d’abord avec l’outil Déverrouiller PDF et le mot de passe que vous avez déjà. Fusionnez ensuite le fichier déverrouillé."
       },
       {
         "q": "La fusion réduit-elle la qualité ?",
@@ -88,32 +88,32 @@
   {
     "slug": "merge-csv-files-different-columns",
     "title": "Fusionner des fichiers CSV par en-tête de colonne",
-    "description": "Combinez plusieurs tableaux CSV en un seul, en associant les colonnes par leur en-tête pour bien aligner les colonnes déplacées ou manquantes.",
-    "answer": "Déposez les fichiers dans la boîte ci-dessous et choisissez de les combiner. Les colonnes sont associées par en-tête, pas par position : un fichier qui a les mêmes colonnes dans un autre ordre s’aligne correctement. Une colonne absente d’un fichier reste vide pour ses lignes, et le résultat forme un seul tableau.",
+    "description": "Réunissez plusieurs tableaux CSV en un seul en associant les colonnes par en-tête : les colonnes déplacées ou manquantes restent bien alignées.",
+    "answer": "Déposez les fichiers dans la boîte ci-dessous et choisissez de les combiner. Les colonnes sont associées par en-tête, pas par position : un fichier qui a les mêmes colonnes dans un autre ordre s’aligne donc correctement. Une colonne absente d’un fichier reste vide pour ses lignes, et vous obtenez un seul tableau.",
     "tool": "merge-csv",
     "steps": [
-      "Déposez deux fichiers CSV ou plus.",
-      "Vérifiez l’aperçu : chaque en-tête apparaît une seule fois.",
+      "Déposez au moins deux fichiers CSV.",
+      "Vérifiez l’aperçu : chaque en-tête n’apparaît qu’une fois.",
       "Combinez-les, puis téléchargez le tableau unique."
     ],
     "sections": [
       {
-        "heading": "Pourquoi coller des fichiers bout à bout tourne mal",
-        "body": "Copier un fichier sous un autre suppose que les deux ont les mêmes colonnes dans le même ordre. Quand un export change, les montants glissent sous le mauvais en-tête et rien ne vous prévient. L’association par en-tête évite ce problème."
+        "heading": "Pourquoi mettre des fichiers bout à bout tourne mal",
+        "body": "Copier un fichier sous un autre suppose que les deux ont les mêmes colonnes dans le même ordre. Quand un export change, des montants glissent sous le mauvais en-tête sans que rien ne vous prévienne. L’association par en-tête évite ce piège."
       },
       {
-        "heading": "Ce qui arrive aux colonnes qui diffèrent",
-        "body": "Un en-tête présent dans certains fichiers seulement devient une colonne du résultat, vide là où un fichier ne l’avait pas. Si un fichier répète deux fois le même en-tête, l’outil s’arrête et vous le signale, car il ne peut pas savoir lequel des deux vous visez."
+        "heading": "Ce que deviennent les colonnes qui diffèrent",
+        "body": "Un en-tête présent dans certains fichiers seulement devient une colonne du résultat, vide là où un fichier ne l’avait pas. Si un fichier répète deux fois le même en-tête, l’outil s’arrête et vous prévient, car il ne peut pas savoir lequel des deux vous visez."
       }
     ],
     "faq": [
       {
-        "q": "Les fichiers doivent-ils utiliser le même séparateur ?",
-        "a": "Non. Les virgules, les points-virgules et les tabulations sont détectés pour chaque fichier."
+        "q": "Les fichiers doivent-ils avoir le même séparateur ?",
+        "a": "Non. Virgules, points-virgules et tabulations sont détectés pour chaque fichier."
       },
       {
         "q": "Les nombres ou les dates sont-ils modifiés ?",
-        "a": "Non. Les valeurs sont conservées telles qu’elles sont écrites ; une cellule qui ressemble à une formule est marquée pour qu’un tableur ne l’exécute pas."
+        "a": "Non. Les valeurs sont gardées telles qu’elles sont écrites ; une cellule qui ressemble à une formule est marquée pour qu’un tableur ne l’exécute pas."
       },
       {
         "q": "Mes fichiers sont-ils envoyés ?",

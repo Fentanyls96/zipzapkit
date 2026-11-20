@@ -1,44 +1,44 @@
 {
   "content": {
     "title": "Extrato bancário para Excel",
-    "h1": "Extrato bancário para Excel.",
-    "tagline": "Solte o PDF. Confira os números. Exporte.",
-    "description": "Converta um extrato bancário em PDF para Excel ou CSV. Confira os saldos, edite linhas e corrija colunas antes de baixar.",
-    "answer": "Converta extratos bancários em PDF com texto selecionável para Excel ou CSV, inclusive extratos protegidos por senha. São lidos decimais com ponto ou vírgula, separadores de milhar, valores com sinal e nomes de meses em inglês, holandês ou francês. Quando falta o ano, ele vem das datas impressas no extrato. Revise as linhas e os saldos antes de exportar. Os arquivos ficam no seu dispositivo. PDFs escaneados precisam de uma camada de texto; a conferência de saldos não verifica todos os valores.",
+    "h1": "Extrato bancário para Excel",
+    "tagline": "Solte o PDF, confira os números e exporte",
+    "description": "Converta extratos bancários em PDF para Excel ou CSV. Confira os saldos, edite linhas e ajuste colunas antes de baixar.",
+    "answer": "Converta extratos bancários em PDF com texto selecionável para Excel ou CSV, inclusive extratos protegidos por senha. A ferramenta lê decimais com ponto ou vírgula, separadores de milhar, valores com sinal e nomes de meses em inglês, holandês ou francês. Quando falta o ano, ele vem das datas impressas no extrato. Revise as linhas e os saldos antes de exportar. Os arquivos ficam no seu dispositivo. PDFs escaneados precisam de uma camada de texto, e a conferência de saldos não verifica todos os valores.",
     "featureList": [
       "Processado no seu dispositivo",
       "Sem envio de arquivos",
       "Sem login"
     ],
     "steps": [
-      "Use um PDF com texto selecionável. Digite a senha, se ela for pedida.",
+      "Use um PDF com texto selecionável. Se ele pedir senha, digite-a.",
       "Confira as linhas com o seu extrato.",
       "Baixe em Excel ou CSV. A primeira página é grátis."
     ],
     "faq": [
       {
         "q": "Extratos com senha funcionam?",
-        "a": "Sim, digite a senha do PDF neste dispositivo; ela não é armazenada nem enviada. A ferramenta não adivinha senhas nem as remove do arquivo original."
+        "a": "Sim, digite a senha do PDF neste dispositivo; ela não é armazenada nem enviada. A ferramenta não tenta descobrir senhas nem as remove do arquivo original."
       },
       {
-        "q": "Quais formatos de número são lidos?",
-        "a": "Os valores podem usar decimais com ponto ou vírgula, separadores de milhar com vírgula, ponto ou espaço e a moeda antes ou depois do número. São lidas colunas separadas de débito e crédito, valores com sinal e marcadores CR ou DR; confira a direção com o seu extrato."
+        "q": "Quais formatos de número são aceitos?",
+        "a": "Os valores podem ter decimais com ponto ou vírgula, separador de milhar com vírgula, ponto ou espaço e a moeda antes ou depois do número. São lidas colunas separadas de débito e crédito, valores com sinal e as marcações CR ou DR; confira se a direção bate com o seu extrato."
       },
       {
-        "q": "Quais formatos de data são lidos?",
-        "a": "As datas podem usar barras, pontos, o formato ISO com o ano primeiro ou nomes de meses em inglês, holandês e francês, incluindo abreviações e anos com dois dígitos. Quando falta o ano, é usado o período ou a data impressa no extrato; escolha “Ordem da data” quando as datas numéricas forem ambíguas."
+        "q": "Quais formatos de data são aceitos?",
+        "a": "As datas podem usar barras, pontos, o formato ISO com o ano primeiro ou nomes de meses em inglês, holandês e francês, inclusive abreviados e com ano de dois dígitos. Quando falta o ano, vale o período ou a data impressa no extrato; escolha “Ordem da data” quando as datas numéricas forem ambíguas."
       },
       {
         "q": "Dá para ler linhas quebradas e várias contas?",
-        "a": "Descrições quebradas em várias linhas e várias tabelas de lançamentos podem ser lidas de um mesmo PDF. Confira cada conta com o original; um primeiro saldo sem saldo inicial fica sem conferência."
+        "a": "Dá para ler descrições quebradas em várias linhas e várias tabelas de lançamentos no mesmo PDF. Confira cada conta com o original; um primeiro saldo sem saldo inicial fica sem conferência."
       },
       {
         "q": "Posso corrigir um lançamento?",
         "a": "Edite datas, descrições, débitos, créditos e saldos e depois confira os totais atualizados. Você pode adicionar, excluir ou juntar linhas e desfazer alterações."
       },
       {
-        "q": "E se as colunas parecerem erradas?",
-        "a": "Escolha “Corrigir colunas” para mover os limites e definir a função de cada coluna. Ao aplicar, todas as páginas são lidas de novo e as suas edições são substituídas."
+        "q": "E se as colunas saírem erradas?",
+        "a": "Escolha “Corrigir colunas” para mover os limites e definir a função de cada coluna. Ao aplicar, todas as páginas são lidas de novo e suas edições são substituídas."
       },
       {
         "q": "Meu extrato sai deste dispositivo?",
@@ -46,19 +46,19 @@
       },
       {
         "q": "Posso baixar em Excel?",
-        "a": "Escolha Excel ou CSV e baixe a primeira página de graça. Para exportar todas as páginas, é preciso ter a opção de todas as páginas."
+        "a": "Escolha Excel ou CSV e baixe a primeira página de graça. Para exportar todas as páginas, é preciso ter a opção “Exportar todas as páginas”."
       },
       {
         "q": "O que a conferência de saldos me diz?",
-        "a": "Ela compara as somas dos lançamentos com os saldos impressos. Se baterem, a aritmética está conferida; datas, descrições e valores deduzidos ainda precisam de revisão."
+        "a": "Ela compara a soma dos lançamentos com os saldos impressos. Se bate, a conta fecha; datas, descrições e valores deduzidos ainda precisam de revisão."
       },
       {
         "q": "O que a opção “Ocultar dados privados” cobre?",
-        "a": "Ela oculta nas descrições sequências longas de dígitos, IBANs, endereços de e-mail e números de telefone, mantendo os quatro últimos dígitos quando for o caso. Os nomes continuam, então confira a exportação antes de compartilhar."
+        "a": "Ela oculta, nas descrições, sequências longas de dígitos, IBANs, endereços de e-mail e números de telefone, mantendo os quatro últimos dígitos quando for o caso. Os nomes continuam lá, então confira a exportação antes de compartilhar."
       },
       {
         "q": "Posso usar um extrato escaneado?",
-        "a": "Não há suporte a PDFs escaneados sem texto selecionável nem a OCR. Escolha um PDF com camada de texto."
+        "a": "PDFs escaneados sem texto selecionável não são compatíveis, e não há OCR. Escolha um PDF com camada de texto."
       },
       {
         "q": "Preciso de uma conta?",
@@ -70,7 +70,7 @@
       },
       {
         "q": "Posso trabalhar sem conexão?",
-        "a": "Mantenha a conexão durante a primeira leitura de um extrato para que o módulo do Excel possa carregar. Quando a prévia estiver pronta, mantenha esta página aberta para ler e exportar sem conexão."
+        "a": "Fique conectado durante a primeira leitura de um extrato, para que o módulo do Excel carregue. Quando a prévia estiver pronta, mantenha esta página aberta para ler e exportar sem conexão."
       }
     ],
     "paramLabels": {
@@ -87,7 +87,7 @@
     },
     "ui": {
       "menuBadge": "PDF",
-      "actionHint.statement": "Confira linhas e saldos e depois exporte",
+      "actionHint.statement": "Confira linhas e saldos antes de exportar",
       "action.statement": "Extrato para Excel",
       "accountRequirement": "Não precisa de conta.",
       "browserStorage": "Os arquivos temporários usam o armazenamento do navegador ou a memória da página. “Recomeçar” tenta apagá-los; abas fechadas podem deixar arquivos até uma visita posterior. O acesso pago também guarda dados de licença e de pagamento.",
@@ -101,13 +101,13 @@
       "working": "Processando…",
       "reset": "Recomeçar",
       "progress": "Lendo páginas",
-      "previewNote": "Confira as linhas com o seu PDF. Saldos que conferem não confirmam todos os valores.",
-      "dateNote": "Mudar a ordem da data lê o PDF de novo e substitui as suas edições.",
+      "previewNote": "Confira as linhas com o seu PDF. Saldos que batem não confirmam todos os valores.",
+      "dateNote": "Mudar a ordem da data faz o PDF ser lido de novo e substitui suas edições.",
       "passed": "Os saldos conferem",
       "totals-verified": "Os totais conferem",
       "failed": "{n} linhas para revisar",
       "failedOne": "{n} linha para revisar",
-      "unavailable": "Não há saldos para conferir",
+      "unavailable": "Sem saldos para conferir",
       "ok": "conferidas",
       "mismatch": "divergências",
       "mismatchOne": "divergência",
@@ -125,14 +125,14 @@
       "accountunknown": "Desconhecida",
       "swapDirections": "Inverter valores",
       "rowOk": "OK",
-      "rowMismatch": "Confira isto",
+      "rowMismatch": "Confira",
       "rowInferred": "Deduzida",
       "rowUnchecked": "Sem conferência",
       "opening": "Saldo inicial",
       "closing": "Saldo final",
       "problemsFirst": "Marcadas primeiro",
       "grid": "Lançamentos do extrato",
-      "gridHelp": "Use as setas para se mover. Pressione Enter para editar, Tab para salvar ou Esc para cancelar; um ponto marca uma edição.",
+      "gridHelp": "Use as setas para navegar. Pressione Enter para editar, Tab para salvar ou Esc para cancelar; um ponto indica uma edição.",
       "status": "Status",
       "page": "Página",
       "actions": "Ações da linha",
@@ -145,12 +145,12 @@
       "mergeRow": "Juntar a linha {row} à anterior",
       "undo": "Desfazer",
       "redo": "Refazer",
-      "emptyRows": "Não restam linhas. Desfaça ou adicione uma linha.",
+      "emptyRows": "Não sobrou nenhuma linha. Desfaça ou adicione uma linha.",
       "addRow": "Adicionar linha",
       "invalidAmount": "Esse valor não é válido. Use o formato de número do extrato ou deixe vazio.",
       "invalidDate": "Essa data não é válida. Use AAAA-MM-DD ou deixe vazia.",
       "fixColumns": "Corrigir colunas",
-      "columnsHelp": "Mova as linhas e escolha a função de cada coluna. Aplicar este layout lê todas as páginas de novo e substitui as suas edições.",
+      "columnsHelp": "Mova as linhas e escolha a função de cada coluna. Aplicar este layout faz todas as páginas serem lidas de novo e substitui suas edições.",
       "applyColumns": "Aplicar colunas",
       "closeColumns": "Fechar editor",
       "addColumn": "Dividir coluna",
@@ -178,13 +178,13 @@
       "exportPage": "Página de origem",
       "exportCheck": "Conferência",
       "exportSheet": "Lançamentos",
-      "menuLine": "Confira as linhas e baixe o Excel.",
-      "bubbleIdle": "Solte seu extrato.",
+      "menuLine": "Confira as linhas e baixe em Excel",
+      "bubbleIdle": "Solte seu extrato",
       "dropHint": "PDF · Texto selecionável",
       "example.before": "01/02  Mercado Cedar 1         98.02   1,729.33\n01/03  Crédito de salário 2   311.53   2,040.86\n01/04  Passe de metrô 3        88.73   1,952.13",
       "example.after": "Data|Descrição|Débito|Crédito|Saldo\n2026-01-02|Mercado Cedar 1|98.02||1,729.33\n2026-01-03|Crédito de salário 2||311.53|2,040.86\n2026-01-04|Passe de metrô 3|88.73||1,952.13",
       "example.note": "Os saldos conferem",
-      "help": "Abrir ajuda do extrato",
+      "help": "Abrir a ajuda do extrato",
       "openGroup": "Abrir extrato",
       "unsupportedNext": "Escolha um PDF com texto selecionável.",
       "helpSymbol": "?",
@@ -195,7 +195,7 @@
       "exportCsv": "Baixar CSV"
     },
     "sampleLabels": {
-      "statement": "Testar um exemplo"
+      "statement": "Testar com exemplo"
     },
     "limitLabels": {
       "exportPages": "A exportação gratuita inclui a primeira página do extrato."
@@ -206,15 +206,15 @@
     },
     "errorMessages": {
       "file-too-large": "Este arquivo passa do limite de tamanho. Escolha um arquivo menor.",
-      "too-many-files": "Mais de um arquivo foi escolhido. Escolha um só PDF.",
+      "too-many-files": "Você escolheu mais de um arquivo. Escolha um só PDF.",
       "export-failed": "Não foi possível salvar o download. Tente baixar de novo.",
-      "no-text-layer": "Nenhum texto selecionável foi encontrado. Escolha um PDF com camada de texto.",
-      "no-table-found": "Nenhuma tabela foi encontrada. Use “Corrigir colunas” para marcar uma.",
+      "no-text-layer": "Não encontramos texto selecionável. Escolha um PDF com camada de texto.",
+      "no-table-found": "Não encontramos nenhuma tabela. Use “Corrigir colunas” para marcar uma.",
       "invalid-columns": "As colunas se sobrepõem ou estão sem função. Escolha uma coluna de data e colunas de valor com limites separados.",
       "invalid-table": "Não foi possível ler a tabela de lançamentos. Leia o PDF de novo.",
       "invalid-format": "Esse formato não está disponível. Escolha Excel ou CSV.",
       "feature-required": "As opções pagas ainda não estão disponíveis. Escolha uma opção gratuita.",
-      "password-required": "Este PDF precisa de senha. Digite-a para ler o seu extrato.",
+      "password-required": "Este PDF pede uma senha. Digite-a para ler seu extrato.",
       "wrong-password": "Essa senha não abriu o PDF. Tente de novo.",
       "invalid-pdf": "Não foi possível ler este PDF. Escolha um PDF válido.",
       "cancelled": "Leitura cancelada. Você pode tentar de novo.",
@@ -222,7 +222,7 @@
       "unknown-operation": "Essa ação não está disponível. Recomece.",
       "file-unavailable": "Não foi possível ler o arquivo local. Escolha-o de novo.",
       "file-not-found": "O arquivo local foi removido. Escolha-o de novo.",
-      "asset-unavailable": "Não foi possível carregar o módulo do Excel. Reconecte-se e leia o extrato de novo."
+      "asset-unavailable": "Não foi possível carregar o módulo do Excel. Conecte-se de novo e leia o extrato outra vez."
     }
   },
   "presets": {}

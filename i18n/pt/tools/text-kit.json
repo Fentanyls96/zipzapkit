@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Ferramentas de texto",
-    "h1": "Edite arquivos de texto.",
-    "tagline": "Mantenha seus dados por perto.",
+    "h1": "Edite seus arquivos de texto",
+    "tagline": "Mantenha seus dados por perto",
     "description": "Converta legendas, corrija a codificação de texto, compare arquivos e formate dados estruturados.",
     "answer": "As ferramentas de texto convertem legendas, deslocam o tempo das legendas, convertem texto para UTF-8 e comparam dois arquivos. Também formatam, validam e convertem JSON, YAML e XML. A formatação de JSON mantém os literais numéricos e as sequências de escape das strings como foram escritos. Ao formatar vários arquivos de dados, baixe os resultados individuais ou um ZIP.",
     "featureList": [
@@ -229,7 +229,7 @@
       "warning.dropped-region": "Blocos de região removidos: {count}.",
       "warning.dropped-note": "Blocos de nota removidos: {count}.",
       "warning.dropped-cue-settings": "Legendas com configurações removidas: {count}.",
-      "bubbleIdle": "Solte aqui.",
+      "bubbleIdle": "Solte aqui",
       "menuLine": "Converta e compare texto",
       "menuBadge": "TXT",
       "openGroup": "Abrir ferramentas de texto",
@@ -248,7 +248,7 @@
       "removeFile": "Remover {name}",
       "removeSymbol": "×",
       "addFiles": "Adicionar arquivos",
-      "privacyLine": "Sem envio. Sem conta.",
+      "privacyLine": "Sem envio, sem conta",
       "dropLabel": "Solte arquivos de texto",
       "dropHint": "Texto, legendas ou arquivos de dados",
       "dropHint.application/json": "Arquivos JSON",
@@ -353,10 +353,10 @@
   "presets": {
     "srt-to-vtt": {
       "title": "Converter SRT para VTT",
-      "h1": "Converta SRT para VTT.",
-      "tagline": "Faça legendas SRT funcionarem na web.",
+      "h1": "Converta SRT para VTT",
+      "tagline": "Leve suas legendas SRT para a web",
       "description": "Converta legendas SRT para WebVTT para players de vídeo no navegador, com a opção de deslocar o tempo das legendas.",
-      "answer": "Converta legendas SRT para WebVTT, com o cabeçalho WEBVTT e milissegundos separados por ponto, para players de vídeo no navegador. O conversor aceita SRT com CRLF, com BOM UTF-8 ou sem números de legenda. As tags de negrito, itálico e sublinhado são mantidas. As outras tags são removidas e informadas, enquanto as palavras da legenda continuam.",
+      "answer": "Converta legendas SRT para WebVTT, com o cabeçalho WEBVTT e milissegundos separados por ponto, para players de vídeo no navegador. O conversor aceita SRT com CRLF, com BOM UTF-8 ou sem números de legenda. As tags de negrito, itálico e sublinhado são mantidas. As outras tags são removidas e informadas, mas as palavras da legenda continuam.",
       "steps": [
         "Escolha um arquivo SRT.",
         "Converta para WebVTT.",
@@ -379,10 +379,10 @@
     },
     "vtt-to-srt": {
       "title": "Converter VTT para SRT",
-      "h1": "Converta VTT para SRT.",
-      "tagline": "Use legendas WebVTT como SRT.",
+      "h1": "Converta VTT para SRT",
+      "tagline": "Suas legendas WebVTT, agora em SRT",
       "description": "Converta WebVTT em legendas SRT numeradas, com milissegundos separados por vírgula e o texto das legendas legível.",
-      "answer": "Converta legendas WebVTT para SRT, incluindo legendas com tempos escritos sem as horas. O conversor numera as legendas a partir de um e separa os milissegundos com vírgula para que os players leiam o resultado como SRT. Ele informa os blocos de estilo, região e nota removidos, e as configurações de legenda removidas. As falas continuam quando as tags de quem fala são removidas.",
+      "answer": "Converta legendas WebVTT para SRT, incluindo legendas com tempos escritos sem as horas. O conversor numera as legendas a partir de um e separa os milissegundos com vírgula para que os players leiam o resultado como SRT. Ele informa quais blocos de estilo, região e nota e quais configurações de legenda foram removidos. As falas continuam quando as tags de quem fala são removidas.",
       "steps": [
         "Escolha um arquivo VTT.",
         "Converta para SRT.",
@@ -405,8 +405,8 @@
     },
     "shift-subtitle-timing": {
       "title": "Sincronizar legendas",
-      "h1": "Sincronize o tempo das legendas.",
-      "tagline": "Adiante ou atrase legendas SRT ou VTT.",
+      "h1": "Sincronize suas legendas",
+      "tagline": "Adiante ou atrase legendas SRT ou VTT",
       "description": "Sincronize legendas SRT ou WebVTT deslocando os tempos em milissegundos. Comece em qualquer legenda e mantenha o formato original.",
       "answer": "Desloque os tempos das legendas SRT ou WebVTT por um número positivo ou negativo de milissegundos. A legenda inicial e todas as seguintes se movem juntas. Legendas que terminam em zero ou antes são removidas, e qualquer início negativo restante passa a ser zero. Por padrão, o download mantém o formato da sua legenda.",
       "steps": [
@@ -431,8 +431,8 @@
     },
     "convert-to-utf8": {
       "title": "Converter texto para UTF-8",
-      "h1": "Converta texto para UTF-8.",
-      "tagline": "Corrija caracteres estranhos em arquivos de texto simples.",
+      "h1": "Converta texto para UTF-8",
+      "tagline": "Corrija caracteres estranhos em arquivos de texto",
       "description": "Corrija caracteres estranhos convertendo GBK, Shift_JIS ou outra codificação de texto para UTF-8. Confira a prévia antes de baixar.",
       "answer": "Converta textos em GBK, Shift_JIS ou Windows-1251 para UTF-8. A detecção automática da codificação é estatística e pode errar em arquivos curtos. Confira a prévia e escolha outra codificação de origem se precisar. O download mantém o nome e a extensão do arquivo, com a opção de manter ou mudar os finais de linha.",
       "steps": [
@@ -457,8 +457,8 @@
     },
     "csv-utf8-for-excel": {
       "title": "CSV em UTF-8 para Excel",
-      "h1": "Corrija o texto do CSV para o Excel.",
-      "tagline": "Mantenha acentos e chinês legíveis no Excel.",
+      "h1": "Corrija o texto do CSV para o Excel",
+      "tagline": "Acentos e chinês legíveis no Excel",
       "description": "Converta um CSV para UTF-8 com BOM para que o Excel leia corretamente letras acentuadas e caracteres chineses.",
       "answer": "Converta um CSV para UTF-8 com uma marca de ordem de bytes (BOM) que ajuda o Excel a reconhecer a codificação. Os dados continuam em CSV, com o mesmo nome. Confira na prévia se os acentos e os caracteres chineses estão corretos antes de baixar e escolha outra codificação de origem se a prévia parecer errada.",
       "steps": [
@@ -483,8 +483,8 @@
     },
     "compare-text-files": {
       "title": "Comparar arquivos de texto",
-      "h1": "Compare dois arquivos de texto.",
-      "tagline": "Veja o que mudou entre as versões.",
+      "h1": "Compare dois arquivos de texto",
+      "tagline": "Veja o que mudou entre as versões",
       "description": "Compare dois arquivos de texto e baixe um relatório HTML e um patch unificado. Escolha se quer ignorar maiúsculas, espaços ou finais de linha.",
       "answer": "Compare dois arquivos, com o original primeiro e o revisado em segundo. Baixe um relatório HTML independente e um patch unificado que pode transformar o texto original no texto revisado. Se os arquivos forem iguais com os seus ajustes, não é preciso baixar nada. O relatório abre sem conexão com a rede.",
       "steps": [
@@ -509,8 +509,8 @@
     },
     "json-formatter": {
       "title": "Formatar JSON",
-      "h1": "Formatar JSON.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "Formatar JSON",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Formate arquivos JSON no seu dispositivo. Literais numéricos e sequências de escape ficam como foram escritos.",
       "answer": "O formatador de JSON adiciona indentação legível a JSON estrito. Os literais numéricos, incluindo inteiros grandes e a grafia original dos decimais, e as sequências de escape das strings ficam como foram escritos. Escolha espaços ou tabulações e baixe um arquivo JSON. Chaves duplicadas geram um aviso. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
@@ -539,8 +539,8 @@
     },
     "json-validator": {
       "title": "Validar JSON",
-      "h1": "Validar JSON.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "Validar JSON",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Verifique JSON estrito no seu dispositivo. Veja erros de sintaxe com linha e coluna, sem baixar nenhum arquivo.",
       "answer": "O validador de JSON verifica JSON estrito neste dispositivo e mostra se ele é válido. O primeiro token com problema é informado com a linha e a coluna, contando a partir de um. Chaves duplicadas são contadas à parte, como aviso. A validação não cria arquivo nem ZIP, não corrige a entrada e aceita um único valor escalar.",
       "steps": [
@@ -555,7 +555,7 @@
         },
         {
           "q": "Chaves duplicadas são válidas?",
-          "a": "Esta verificação de sintaxe as permite, mas as conta em um aviso. Revise as chaves repetidas antes de usar os dados."
+          "a": "A verificação de sintaxe aceita chaves duplicadas, mas as conta em um aviso. Revise as chaves repetidas antes de usar os dados."
         },
         {
           "q": "Os arquivos saem do meu dispositivo?",
@@ -569,8 +569,8 @@
     },
     "minify-json": {
       "title": "Minificar JSON",
-      "h1": "Minificar JSON.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "Minificar JSON",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Remova os espaços em branco entre tokens JSON no seu dispositivo. Literais numéricos e espaços dentro das strings são mantidos.",
       "answer": "Minificar JSON remove os espaços em branco entre tokens neste dispositivo e baixa um JSON compacto. Espaços dentro das strings, sequências de escape, inteiros grandes e a grafia dos decimais ficam como foram escritos. A entrada precisa ser JSON estrito, sem comentários nem vírgulas finais. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
@@ -585,7 +585,7 @@
         },
         {
           "q": "Corrige JSON com erro?",
-          "a": "Nenhuma correção é tentada. Corrija a linha e a coluna indicadas e tente de novo."
+          "a": "A ferramenta não tenta corrigir nada. Corrija a linha e a coluna indicadas e tente de novo."
         },
         {
           "q": "Os arquivos saem do meu dispositivo?",
@@ -599,8 +599,8 @@
     },
     "yaml-to-json": {
       "title": "Converter YAML para JSON",
-      "h1": "YAML para JSON.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "YAML para JSON",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Converta YAML para JSON no seu dispositivo. Escolha YAML 1.2 ou 1.1 e mantenha os inteiros grandes.",
       "answer": "YAML para JSON converte arquivos de configuração usando YAML 1.2 por padrão. Palavras como NO continuam como strings, a menos que você escolha YAML 1.1. Inteiros grandes são preservados. Vários documentos viram um array JSON, e tags desconhecidas viram valores simples, com avisos. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
@@ -633,8 +633,8 @@
     },
     "json-to-yaml": {
       "title": "JSON para YAML",
-      "h1": "JSON para YAML.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "JSON para YAML",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Converta JSON estrito em YAML legível no seu dispositivo. Inteiros grandes são mantidos e strings ambíguas ficam entre aspas.",
       "answer": "JSON para YAML converte JSON estrito, preservando inteiros além do intervalo seguro de números do JavaScript. Strings que poderiam virar booleanos, números ou null ficam entre aspas para manter a compatibilidade com YAML. Linhas longas não são quebradas. Escolha a indentação e baixe o YAML. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
@@ -667,8 +667,8 @@
     },
     "xml-formatter": {
       "title": "Formatar XML",
-      "h1": "Formatar XML.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "Formatar XML",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Formate, minifique ou valide XML no seu dispositivo. Conteúdo misto e espaços preservados são mantidos.",
       "answer": "O formatador de XML verifica os documentos antes de adicionar indentação ou remover espaços em branco entre elementos. Conteúdo misto, CDATA, instruções de processamento e espaços preservados mantêm o layout. Atributos usam aspas duplas, e referências de caracteres viram caracteres, com escape XML quando necessário. Declarações de entidades e entidades não definidas são recusadas. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
@@ -701,8 +701,8 @@
     },
     "xml-to-json": {
       "title": "XML para JSON",
-      "h1": "XML para JSON.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "XML para JSON",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Converta XML para JSON no seu dispositivo. Escolha objetos simples ou JsonML para manter a ordem do conteúdo.",
       "answer": "XML para JSON converte documentos sem adivinhar tipos de dados. O estilo simples mantém o nome da raiz, coloca o prefixo @ nos atributos e agrupa filhos repetidos em arrays. O texto continua como string, incluindo identificadores numéricos. O JsonML mantém elementos, atributos, texto e a ordem entre eles. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
@@ -739,8 +739,8 @@
     },
     "json-to-xml": {
       "title": "JSON para XML",
-      "h1": "JSON para XML.",
-      "tagline": "Mantenha seus dados por perto.",
+      "h1": "JSON para XML",
+      "tagline": "Mantenha seus dados por perto",
       "description": "Converta JSON para XML no seu dispositivo. Use objetos simples com atributos @ ou arrays JsonML.",
       "answer": "JSON para XML converte objetos simples ou arrays JsonML. O estilo simples lê chaves com prefixo @ como atributos, arrays como filhos repetidos e #text como conteúdo de texto. Várias chaves de primeiro nível recebem um elemento raiz em volta. O JsonML preserva a ordem de elementos e texto. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [

@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "File ZIP",
-    "h1": "Comprimi i tuoi file in ZIP.",
-    "tagline": "Raccogli i file insieme. Guarda dentro uno ZIP.",
+    "h1": "Comprimi i tuoi file in ZIP",
+    "tagline": "Raccogli più file in uno ZIP o guarda cosa c’è dentro",
     "description": "Crea archivi ZIP o esamina ed estrai i loro file sul tuo dispositivo. Scegli la compressione, mantieni le cartelle e scarica gli elementi scelti.",
-    "answer": "Crea archivi ZIP o estrai i file selezionati sul tuo dispositivo, senza caricamenti. Scegli la compressione e mantieni le cartelle quando crei l’archivio. La decompressione salta i percorsi non sicuri, i link simbolici e i nomi duplicati successivi, e mostra quanti elementi ha saltato. I limiti di dimensione decompressa e di compressione rifiutano l’intero archivio. Archivi bloccati, ZIP64 e altri formati non sono supportati.",
+    "answer": "Crea archivi ZIP o estrai i file selezionati sul tuo dispositivo, senza caricamenti. Scegli la compressione e mantieni le cartelle quando crei l’archivio. La decompressione salta i percorsi non sicuri, i link simbolici e i nomi duplicati successivi, e mostra quanti elementi ha saltato. Se si superano i limiti di dimensione decompressa o di compressione, l’intero archivio viene rifiutato. Archivi bloccati, ZIP64 e altri formati non sono supportati.",
     "featureList": [
       "Tutte le funzioni gratuite",
       "Nessun file caricato"
@@ -73,17 +73,17 @@
       "ready": "Pronto",
       "complete": "Fatto.",
       "cancel": "Annulla",
-      "accountRequirement": "Nessun account necessario.",
+      "accountRequirement": "Non serve un account.",
       "browserStorage": "I file temporanei usano l’archiviazione del browser. «Ricomincia» cancella questa sessione.",
-      "menuLine": "Comprimi file, apri archivi ZIP.",
-      "bubbleIdle": "Trascina i tuoi file.",
+      "menuLine": "Crea e apri archivi ZIP",
+      "bubbleIdle": "Trascina qui i tuoi file",
       "dropHint": "File o un archivio ZIP",
       "openGroup": "File ZIP",
       "unsupportedNext": "Scegli un altro file.",
       "menuBadge": "ZIP",
       "actionHint.zip": "Raccogli i file in un unico archivio",
       "action.zip": "Crea uno ZIP",
-      "actionHint.unzip": "Guarda cosa c’è dentro, prendi ciò che ti serve",
+      "actionHint.unzip": "Guarda cosa c’è dentro e prendi quello che ti serve",
       "action.unzip": "Guarda dentro",
       "zip": "Comprimi i file",
       "unzip": "Guarda il contenuto",
@@ -137,8 +137,8 @@
   "presets": {
     "zip-files": {
       "title": "Comprimere file in ZIP",
-      "h1": "Comprimi file in ZIP.",
-      "tagline": "Metti i tuoi file in un unico ZIP.",
+      "h1": "Comprimi file in ZIP",
+      "tagline": "Tutti i tuoi file in un unico ZIP",
       "description": "Raccogli fino a 500 file in uno ZIP standard. Scegli la compressione e mantieni i nomi delle cartelle trascinate o riuniscili in un’unica cartella.",
       "steps": [
         "Scegli i file da comprimere.",
@@ -159,13 +159,13 @@
           "a": "Una compressione più forte richiede più tempo ed è più utile con testi e documenti. Foto, video e archivi già compressi si riducono appena, a qualsiasi livello."
         }
       ],
-      "answer": "«Comprimere file in ZIP» raccoglie i file che scegli in un unico archivio ZIP standard su questo dispositivo, senza caricarli. Scegli un livello di compressione e mantieni i nomi delle cartelle di una cartella trascinata, oppure porta tutto su un unico livello. I nomi ripetuti vengono mantenuti aggiungendo dei numeri. L’archivio si apre con gli strumenti integrati di Windows, macOS e Linux."
+      "answer": "«Comprimere file in ZIP» raccoglie i file che scegli in un unico archivio ZIP standard su questo dispositivo, senza caricarli. Scegli un livello di compressione e mantieni i nomi delle cartelle trascinate, oppure porta tutto su un unico livello. I nomi ripetuti vengono mantenuti aggiungendo dei numeri. L’archivio si apre con gli strumenti integrati di Windows, macOS e Linux."
     },
     "unzip-files": {
       "title": "Decomprimere file ZIP",
-      "h1": "Decomprimi file ZIP.",
-      "tagline": "Guarda dentro. Prendi ciò che ti serve.",
-      "description": "Vedi il contenuto di uno ZIP e scarica uno, alcuni o tutti i file sicuri. Salta gli elementi non sicuri; i limiti di dimensione e compressione lo fermano.",
+      "h1": "Decomprimi file ZIP",
+      "tagline": "Guarda cosa c’è dentro e prendi quello che ti serve",
+      "description": "Apri uno ZIP, vedi le dimensioni e scarica uno, alcuni o tutti i file sicuri. Quelli non sicuri vengono saltati e contati; i limiti fermano l’archivio.",
       "steps": [
         "Apri un archivio ZIP standard.",
         "Controlla nomi e dimensioni dei file sicuri e l’eventuale numero di elementi saltati.",
@@ -185,7 +185,7 @@
           "a": "Percorsi non sicuri, link simbolici e nomi duplicati successivi vengono saltati e contati, e i file sicuri restano disponibili per il download. Più di 2 GB di dati decompressi o un elemento con un rapporto superiore a 200:1 fanno rifiutare l’intero archivio prima dell’estrazione."
         }
       ],
-      "answer": "«Decomprimere file ZIP» elenca il contenuto di uno ZIP ed estrae i file selezionati su questo dispositivo, senza caricamenti. Controlla le dimensioni compresse e decompresse, poi scarica i file sicuri. Percorsi non sicuri, link simbolici e nomi duplicati successivi vengono saltati e contati. I limiti di dimensione decompressa e di compressione rifiutano comunque l’intero archivio prima dell’estrazione. Gli archivi bloccati e ZIP64 non sono supportati."
+      "answer": "«Decomprimere file ZIP» elenca il contenuto di uno ZIP ed estrae i file selezionati su questo dispositivo, senza caricamenti. Controlla le dimensioni compresse e decompresse, poi scarica i file sicuri. Percorsi non sicuri, link simbolici e nomi duplicati successivi vengono saltati e contati. Se si superano i limiti di dimensione decompressa o di compressione, l’intero archivio viene comunque rifiutato prima dell’estrazione. Gli archivi bloccati e ZIP64 non sono supportati."
     }
   }
 }

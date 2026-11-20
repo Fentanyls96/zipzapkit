@@ -12,7 +12,7 @@ decoration and it only moves when the user does something.
 
 Written for the person holding the file, not for an engineer.
 
-- Say what the user gets, in their words. "Bank statement to Excel." not
+- Say what the user gets, in their words. "Bank statement to Excel" not
   "This tool reads bank statement PDFs with selectable text…".
 - Short. Headlines up to 6 words. Supporting lines up to 12. Buttons 1–3 words, verb first.
 - One idea per line. No stacked reassurances.
@@ -21,28 +21,35 @@ Written for the person holding the file, not for an engineer.
   Privacy and the llms files.
 - The privacy promise has three fixed places on the home page and no others
   (owner decision, 2026-11-17): the slogan says it ("on your device"), the
-  line under it states the fact ("Your files are never uploaded."), and the
-  foot of the drop box carries the lock line "No upload. No account.". Tool
+  line under it states the fact ("your files are never uploaded"), and the
+  foot of the drop box carries the lock line "No upload, no account". Tool
   pages carry only the lock line in the box. Do not add a fourth.
 - No exclamation marks. No "simply", "just", "easily", "powerful", "seamless".
 - Errors say what happened and the next step, in one sentence each.
+- Display lines end without a full stop, in every language (owner decision,
+  2026-11-20): headlines, the line under them, menu lines, the drop box title
+  and hint, the lock line, home-page lines and the footer line. A display line
+  holds one sentence; join two ideas with a comma or a dash instead of a
+  second sentence. Sentences in body text, FAQ answers, errors and steps keep
+  their full stops. Translations are written the way Apple's site for that
+  language would say it, not word for word (see `i18n/README.md`).
 
 ### Copy deck (final wording; use exactly)
 
 | Place | Text |
 | --- | --- |
 | Site name | ZipZapKit |
-| Home H1 (slogan) | Zip-zap your files, on your device. |
-| Home line (explains the slogan) | Convert, merge, compress and more. Your files are never uploaded. |
+| Home H1 (slogan) | Zip-zap your files, on your device |
+| Home line (explains the slogan) | Convert, merge, compress and more — your files are never uploaded |
 | Home dropzone | Drop files here |
-| Home dropzone hint | One or many. We'll suggest the next step. |
+| Home dropzone hint | One or many — we'll suggest the next step |
 | Dropzone button | Choose files (Choose a file where only one is taken) |
-| Dropzone lock line | No upload. No account. |
-| Tool dropzone hint | The file kind, then the limit from the manifest: "Up to {n} at once." or "One at a time." |
+| Dropzone lock line | No upload, no account |
+| Tool dropzone hint | The file kind, then the limit from the manifest: "Up to {n} at once" or "One at a time" |
 | Home section title | In the box |
 | Privacy chip | Stays on your device |
-| Bank tool H1 | Bank statement to Excel. |
-| Bank tool line | Drop the PDF. Check the numbers. Export. |
+| Bank tool H1 | Bank statement to Excel |
+| Bank tool line | Drop the PDF, check the numbers, export |
 | Bank dropzone | Drop your statement |
 | Bank sample button | Try a sample |
 | Bank status: passed | Balances add up |
@@ -50,8 +57,8 @@ Written for the person holding the file, not for an engineer.
 | Bank status: totals only | Totals add up |
 | Bank status: unavailable | No balances to check |
 | Bank export button | Download Excel |
-| Image tool H1 | Convert images. |
-| Image tool line | JPG, PNG or WebP. Resize if you like. |
+| Image tool H1 | Convert images |
+| Image tool line | JPG, PNG or WebP, resized if you like |
 | Image dropzone | Drop your images |
 | Image run button | Convert |
 | Image download all | Download all |
@@ -59,7 +66,7 @@ Written for the person holding the file, not for an engineer.
 | Done | Done in {time} |
 | Reset | Start over |
 | Unsupported file | Can't open that one yet. |
-| Footer line | Made for files you'd rather not upload. |
+| Footer line | Made for files you'd rather not upload |
 
 `{time}` is the duration measured for that run on that device, formatted as
 "0.4 s" or "38 ms". It is shown only in the done state, never on static pages.
@@ -386,7 +393,7 @@ give files back, once files are in. The statement tool keeps its table view.
   A choice that needs text or a number (page ranges, watermark text, a password) is a labelled field in the panel.
   Nothing opens a second screen.
 - **Panel foot**, always in the same place: one sentence saying what you will get, the single primary button at full
-  width, then the lock line "No upload. No account.". On phone the foot sticks to the bottom of the screen.
+  width, then the lock line "No upload, no account". On phone the foot sticks to the bottom of the screen.
 - **When the work is done**, the top of the panel shows the status (bolt, "All yours.", the measured time) and, where
   the tool has one, a headline result in large type (for example "76% smaller" with the sizes under it). The button
   becomes Download in the same place. Changing a choice runs the work again.

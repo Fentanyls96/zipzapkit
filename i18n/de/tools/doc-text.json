@@ -1,18 +1,18 @@
 {
   "content": {
     "title": "Dokumenttext",
-    "h1": "Hol dir den Text.",
-    "tagline": "Dokumente in Markdown, Text oder HTML.",
+    "h1": "Hol dir den Text",
+    "tagline": "Dokumente in Markdown, Text oder HTML",
     "description": "Exportiere DOCX als Text, Markdown oder HTML mit extrahierten Bildern. Wandle Markdown in sauberes HTML um oder lass es vom Browser als PDF drucken.",
     "answer": "Dieses Werkzeug liest DOCX-Dokumente auf deinem Gerät und macht daraus Text, Markdown oder HTML. Überschriften, Listen, Tabellen, Links und Hervorhebungen werden in strukturierte Exporte übernommen, Bilder werden daneben in einer ZIP-Datei gespeichert. Seitenlayout, Kopf- und Fußzeilen und Schriftarten werden nicht übernommen. Markdown wird zu HTML; dein Browser erstellt das PDF beim Drucken.",
     "featureList": [
       "Alle Funktionen kostenlos",
-      "Kein Datei-Upload"
+      "Kein Upload deiner Dateien"
     ],
     "steps": [
       "Wähle eine DOCX- oder Markdown-Datei.",
       "Wähle die Text- oder HTML-Ausgabe, die du brauchst.",
-      "Lade sie herunter oder drucke Markdown über deinen Browser."
+      "Lade das Ergebnis herunter oder drucke Markdown über deinen Browser."
     ],
     "faq": [
       {
@@ -53,19 +53,19 @@
     },
     "ui": {
       "question.text": "Möchtest du den Text aus diesem Dokument?",
-      "help.text": "Der Text wird vorbereitet. Lade ihn herunter, sobald er fertig ist.",
+      "help.text": "Der Text wird vorbereitet. Sobald er fertig ist, kannst du ihn herunterladen.",
       "buttonPlain.text": "Text erstellen",
-      "outcomePlain.text": "Du erhältst **eine Textdatei**. Bilder, falls vorhanden, kommen in einer ZIP-Datei.",
+      "outcomePlain.text": "Du erhältst **eine Textdatei**. Enthält das Dokument Bilder, kommen sie in eine ZIP-Datei.",
       "done.text": "Dein Text ist fertig.",
       "question.md": "Möchtest du eine Markdown-Kopie?",
       "help.md": "Überschriften, Listen und Tabellen werden für Markdown vorbereitet.",
       "buttonPlain.md": "Markdown erstellen",
-      "outcomePlain.md": "Du erhältst **eine Markdown-Datei**. Bilder, falls vorhanden, kommen in einer ZIP-Datei.",
+      "outcomePlain.md": "Du erhältst **eine Markdown-Datei**. Enthält das Dokument Bilder, kommen sie in eine ZIP-Datei.",
       "done.md": "Deine Datei ist fertig.",
       "question.html": "Möchtest du eine HTML-Kopie?",
       "help.html": "Aus deinem Dokument wird eine Webseite vorbereitet.",
       "buttonPlain.html": "HTML erstellen",
-      "outcomePlain.html": "Du erhältst **eine HTML-Datei**. Bilder, falls vorhanden, kommen in einer ZIP-Datei.",
+      "outcomePlain.html": "Du erhältst **eine HTML-Datei**. Enthält das Dokument Bilder, kommen sie in eine ZIP-Datei.",
       "done.html": "Deine Datei ist fertig.",
       "question.markdown": "Möchtest du eine HTML-Kopie?",
       "help.markdown": "Aus deinem Markdown wird eine Webseite vorbereitet.",
@@ -90,8 +90,8 @@
       "cancel": "Abbrechen",
       "accountRequirement": "Kein Konto nötig.",
       "browserStorage": "Temporäre Dateien nutzen den Browserspeicher. „Neu beginnen“ leert diese Sitzung.",
-      "menuLine": "Dokumente in Markdown oder Text.",
-      "bubbleIdle": "Leg dein Dokument hier ab.",
+      "menuLine": "Dokumente in Markdown oder Text",
+      "bubbleIdle": "Leg dein Dokument hier ab",
       "dropHint": "DOCX oder Markdown",
       "openGroup": "Dokumenttext",
       "unsupportedNext": "Wähle eine andere Datei.",
@@ -174,7 +174,7 @@
       "action.mixed-md": "In Markdown umwandeln",
       "actionHint.mixed-md": "Beliebige Dokumente gemischt, dazu eine ZIP-Datei",
       "question.mixed-md": "Möchtest du diese Dokumente als Markdown?",
-      "help.mixed-md": "Jede Datei wird mit dem Leser für ihren Typ umgewandelt. Prüfe die Vorschau und lade dann herunter.",
+      "help.mixed-md": "Jede Datei wird passend zu ihrem Typ gelesen und umgewandelt. Prüfe die Vorschau und lade dann herunter.",
       "buttonPlain.mixed-md": "Markdown erstellen",
       "outcomePlain.mixed-md": "Du erhältst **eine Markdown-Datei**.",
       "done.mixed-md": "Dein Markdown ist fertig.",
@@ -187,7 +187,7 @@
       "outcomePlain.rtf-md": "Du erhältst **eine Markdown-Datei**.",
       "done.rtf-md": "Dein Markdown ist fertig.",
       "action.text-md": "Text in Markdown",
-      "actionHint.text-md": "Absätze behalten oder Code einfassen, dazu eine ZIP-Datei",
+      "actionHint.text-md": "Absätze behalten oder Code in Blöcke setzen, dazu eine ZIP-Datei",
       "question.text-md": "Möchtest du diesen Text als Markdown?",
       "help.text-md": "Absätze bleiben, wie sie geschrieben sind. Code kommt in beschriftete Blöcke. Prüfe die Vorschau und lade dann herunter.",
       "buttonPlain.text-md": "Markdown erstellen",
@@ -226,15 +226,15 @@
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "cancelled": "Verarbeitung gestoppt. Beginne neu, wenn du bereit bist.",
+      "cancelled": "Verarbeitung gestoppt. Beginne neu, wenn du so weit bist.",
       "intake-invalid": "Diese Dateien lassen sich nicht öffnen. Wähle weniger oder kleinere Dateien.",
       "file-too-large": "Diese Datei überschreitet die Größengrenze. Wähle eine kleinere Datei.",
       "too-many-files": "Zu viele Dateien ausgewählt. Wähle weniger Dateien.",
       "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie erneut.",
-      "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuche es mit einer anderen Datei.",
+      "internal-error": "Die Datei konnte nicht verarbeitet werden. Probier es mit einer anderen Datei.",
       "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
-      "export-failed": "Der Download konnte nicht gespeichert werden. Versuche den Download erneut.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Lade ihn noch einmal herunter.",
       "invalid-options": "Diese Einstellungen sind ungültig. Prüfe deine Auswahl.",
       "storage-required": "Dieses Ergebnis braucht Browserspeicher. Nutze einen Browser mit aktiviertem lokalem Speicher.",
       "archive-invalid": "Diese ZIP-Datei konnte nicht gelesen werden. Wähle ein anderes Archiv.",
@@ -252,10 +252,10 @@
   },
   "presets": {
     "docx-to-text": {
-      "answer": "Word in Text liest DOCX-Dokumente auf diesem Gerät und exportiert ihre Wörter als reinen Text. Mehrere Dokumente werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei mit allen Ergebnissen. Eingebettete Bilder werden neben jedem Dokumentergebnis verpackt. Formatierung und Seitenlayout bleiben nicht erhalten. Ein fehlgeschlagenes Dokument hält die anderen nicht auf; alte DOC-Dateien können nicht gelesen werden.",
+      "answer": "Word in Text liest DOCX-Dokumente auf diesem Gerät und exportiert ihre Wörter als reinen Text. Mehrere Dokumente werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei mit allen Ergebnissen. Eingebettete Bilder werden neben jedem Dokumentergebnis verpackt. Formatierung und Seitenlayout bleiben nicht erhalten. Schlägt ein Dokument fehl, laufen die anderen weiter; alte DOC-Dateien können nicht gelesen werden.",
       "title": "Word in Text",
-      "h1": "Word in Text.",
-      "tagline": "Behalte die Wörter. Wähle Text.",
+      "h1": "Word in Text",
+      "tagline": "Die Worte bleiben, als reiner Text",
       "description": "Lies die Wörter aus einer DOCX-Datei als reinen Text aus. Bilder kommen in eine ZIP-Datei; Seitenlayout und Schriftarten bleiben außen vor.",
       "steps": [
         "Öffne deine DOCX-Datei.",
@@ -265,11 +265,11 @@
       "faq": [
         {
           "q": "Kann ich mehrere Dateien auswählen?",
-          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander verarbeitet. Lade die Ergebnisse einzeln oder als ZIP-Datei herunter."
         },
         {
           "q": "Was, wenn eine Datei nicht gelesen werden kann?",
-          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+          "a": "Für diese Datei erscheint eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
         },
         {
           "q": "Passt der Text zu jeder Seite?",
@@ -280,8 +280,8 @@
     "docx-to-markdown": {
       "answer": "Word in Markdown liest DOCX-Dokumente auf diesem Gerät und übernimmt unterstützte Überschriften, Listen, Tabellen, Links und Hervorhebungen als Markdown. Eingebettete Bilder werden neben jedem Ergebnis verpackt. Wähle mehrere Dokumente für Einzeldownloads und eine ZIP-Datei mit allen Ergebnissen; Fehler werden pro Datei gemeldet. Das Office-Seitenlayout bleibt nicht erhalten, und alte DOC-Dateien können nicht gelesen werden.",
       "title": "Word in Markdown",
-      "h1": "Word in Markdown.",
-      "tagline": "Behalte die Wörter. Wähle Markdown.",
+      "h1": "Word in Markdown",
+      "tagline": "Die Worte bleiben, als Markdown",
       "description": "Wandle DOCX-Inhalte in Markdown mit Überschriften, Hervorhebungen, Listen, Links und Tabellen um. Extrahierte Bilder liegen daneben in einer ZIP-Datei.",
       "steps": [
         "Wähle dein DOCX-Dokument.",
@@ -291,11 +291,11 @@
       "faq": [
         {
           "q": "Kann ich mehrere Dateien auswählen?",
-          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander verarbeitet. Lade die Ergebnisse einzeln oder als ZIP-Datei herunter."
         },
         {
           "q": "Was, wenn eine Datei nicht gelesen werden kann?",
-          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+          "a": "Für diese Datei erscheint eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
         },
         {
           "q": "Werden Tabellen übernommen?",
@@ -304,10 +304,10 @@
       ]
     },
     "docx-to-html": {
-      "answer": "Word in HTML wandelt unterstützte DOCX-Inhalte auf diesem Gerät in bereinigtes HTML um. Überschriften, Listen, Tabellen, Links und Hervorhebungen bleiben erhalten; eingebettete Bilder werden neben dem HTML verpackt. Mehrere Dokumente werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei mit allen Ergebnissen. Fehlgeschlagene Dateien halten die anderen nicht auf. Office-Seitenlayout und alte DOC-Dateien werden nicht unterstützt.",
+      "answer": "Word in HTML wandelt unterstützte DOCX-Inhalte auf diesem Gerät in bereinigtes HTML um. Überschriften, Listen, Tabellen, Links und Hervorhebungen bleiben erhalten; eingebettete Bilder werden neben dem HTML verpackt. Mehrere Dokumente werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei mit allen Ergebnissen. Schlägt eine Datei fehl, laufen die anderen weiter. Office-Seitenlayout und alte DOC-Dateien werden nicht unterstützt.",
       "title": "Word in HTML",
-      "h1": "Word in HTML.",
-      "tagline": "Behalte die Wörter. Wähle HTML.",
+      "h1": "Word in HTML",
+      "tagline": "Die Worte bleiben, als HTML",
       "description": "Exportiere DOCX als sauberes HTML-Dokument. Überschriften, Listen, Tabellen, Links und Hervorhebungen bleiben; extrahierte Bilder liegen daneben.",
       "steps": [
         "Wähle eine DOCX-Datei.",
@@ -317,11 +317,11 @@
       "faq": [
         {
           "q": "Kann ich mehrere Dateien auswählen?",
-          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander verarbeitet. Lade die Ergebnisse einzeln oder als ZIP-Datei herunter."
         },
         {
           "q": "Was, wenn eine Datei nicht gelesen werden kann?",
-          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+          "a": "Für diese Datei erscheint eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
         },
         {
           "q": "Kann das HTML Skripte aus dem Dokument ausführen?",
@@ -331,8 +331,8 @@
     },
     "markdown-to-pdf": {
       "title": "Markdown in PDF",
-      "h1": "Markdown in PDF.",
-      "tagline": "Drucke den Text. Behalte ein PDF.",
+      "h1": "Markdown in PDF",
+      "tagline": "Drucken und als PDF behalten",
       "description": "Wandle Markdown in sauberes HTML mit Druckstil um. Öffne den Druckdialog deines Browsers und wähle „Als PDF speichern“; der Browser erstellt das PDF.",
       "steps": [
         "Wähle eine Markdown-Datei.",
@@ -357,9 +357,9 @@
     },
     "html-to-markdown": {
       "title": "HTML in Markdown",
-      "h1": "HTML in Markdown.",
-      "tagline": "Den Artikel behalten. Das Markup weglassen.",
-      "description": "Gespeicherte Webseite oder HTML-Datei auf deinem Gerät in Markdown. Überschriften, Links, Listen, Tabellen und Code bleiben; Skripte und Bilder nicht.",
+      "h1": "HTML in Markdown",
+      "tagline": "Der Artikel bleibt, das Markup geht",
+      "description": "Mach gespeicherte Webseiten oder HTML-Dateien auf deinem Gerät zu Markdown. Überschriften, Links, Listen, Tabellen, Code bleiben; Skripte und Bilder nicht.",
       "answer": "HTML in Markdown wandelt eine gespeicherte Webseite oder HTML-Datei auf diesem Gerät in Markdown um, ohne sie hochzuladen. Überschriften, Hervorhebungen, Links, Listen, Tabellen, Zitate und Codeblöcke bleiben erhalten. Skripte, Stile, Navigation, Fußzeilen, Formulare und Bilder werden weggelassen, und nur Web- und E-Mail-Links bleiben. Mehrere Dateien werden einzeln umgewandelt, mit Einzeldownloads und einer ZIP-Datei.",
       "steps": [
         "Wähle gespeicherte Webseiten oder HTML-Dateien.",
@@ -377,18 +377,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "epub-to-markdown": {
       "title": "EPUB in Markdown",
-      "h1": "EPUB in Markdown.",
-      "tagline": "Ein ganzes Buch in einer Textdatei.",
+      "h1": "EPUB in Markdown",
+      "tagline": "Ein ganzes Buch in einer Textdatei",
       "description": "Wandle ein EPUB-E-Book auf deinem Gerät in eine Markdown-Datei um. Kapitel in Lesereihenfolge, mit Überschriften, Listen und Links; ohne Bilder und Stile.",
       "answer": "EPUB in Markdown wandelt ein E-Book auf diesem Gerät in eine Markdown-Datei um, ohne es hochzuladen. Die Kapitel folgen seiner Lesereihenfolge, beginnend mit dem Titel. Überschriften, Hervorhebungen, Listen, Tabellen und Weblinks bleiben erhalten; Bilder, Stile und das Inhaltsverzeichnis werden weggelassen. Bücher mit Kopierschutz können nicht gelesen werden. Mehrere Bücher ergeben getrennte Dateien und eine ZIP-Datei.",
       "steps": [
@@ -407,18 +407,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "pptx-to-markdown": {
       "title": "PowerPoint in Markdown",
-      "h1": "PowerPoint in Markdown.",
-      "tagline": "Folien als Gliederung, die du bearbeiten kannst.",
+      "h1": "PowerPoint in Markdown",
+      "tagline": "Folien als Gliederung, die du bearbeiten kannst",
       "description": "PowerPoint-PPTX auf deinem Gerät in Markdown: ein Abschnitt pro Folie mit Titel, Listen, Tabellen und Notizen. Bilder, Diagramme und Layout entfallen.",
       "answer": "PowerPoint in Markdown wandelt eine PPTX-Präsentation auf diesem Gerät in eine Markdown-Datei um, ohne sie hochzuladen. Jede Folie wird zu einem Abschnitt mit ihrem Titel als Überschrift, in der Reihenfolge der Präsentation. Aufzählungsebenen, fetter und kursiver Text, Tabellen und Sprechernotizen bleiben erhalten. Bilder, Diagramme und Layout werden weggelassen. Mehrere Dateien ergeben getrennte Ergebnisse und eine ZIP-Datei.",
       "steps": [
@@ -437,18 +437,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "odt-to-markdown": {
       "title": "ODT in Markdown",
-      "h1": "ODT in Markdown.",
-      "tagline": "Dein Dokument als schlichter, aufgeräumter Text.",
+      "h1": "ODT in Markdown",
+      "tagline": "Dein Dokument als schlichter, aufgeräumter Text",
       "description": "ODT aus LibreOffice oder OpenOffice auf deinem Gerät in Markdown. Überschriften, Listen, Tabellen und Links bleiben; Bilder, Kommentare, Layout nicht.",
       "answer": "ODT in Markdown wandelt eine OpenDocument-Textdatei, wie sie LibreOffice oder OpenOffice speichern, auf diesem Gerät in Markdown um, ohne sie hochzuladen. Überschriftenebenen, fetter und kursiver Text, verschachtelte Listen, Tabellen und Weblinks bleiben erhalten. Bilder, Kommentare, Fußnoten, Änderungsverfolgung und Seitenlayout werden weggelassen. Nummerierte Listen werden zu Aufzählungslisten. Mehrere Dokumente ergeben getrennte Dateien und eine ZIP-Datei.",
       "steps": [
@@ -467,18 +467,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "ipynb-to-markdown": {
       "title": "Jupyter-Notebook in Markdown",
-      "h1": "Notebook in Markdown.",
-      "tagline": "Text, Code und Ergebnisse in einer Datei.",
+      "h1": "Notebook in Markdown",
+      "tagline": "Text, Code und Ergebnisse in einer Datei",
       "description": "Jupyter-Notebook auf deinem Gerät in Markdown: Markdown-Zellen bleiben, Codezellen werden zu Codeblöcken mit Textausgabe. Nichts wird ausgeführt.",
       "answer": "Notebook in Markdown wandelt eine Jupyter-.ipynb-Datei auf diesem Gerät in eine Markdown-Datei um, ohne sie hochzuladen. Markdown-Zellen bleiben, wie sie geschrieben sind. Codezellen werden zu abgegrenzten Codeblöcken, beschriftet mit der Sprache des Notebooks, gefolgt von ihrer gespeicherten Textausgabe und ihren Fehlern. Bilder werden weggelassen, und nichts wird ausgeführt. Mehrere Notebooks ergeben getrennte Dateien und eine ZIP-Datei.",
       "steps": [
@@ -497,18 +497,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "excel-to-markdown": {
       "title": "Excel in Markdown",
-      "h1": "Excel in Markdown.",
-      "tagline": "Tabellenblätter als Tabellen, die du überall einfügen kannst.",
+      "h1": "Excel in Markdown",
+      "tagline": "Tabellenblätter als Tabellen, die du überall einfügen kannst",
       "description": "Excel-Arbeitsmappe auf deinem Gerät in Markdown-Tabellen: ein Abschnitt pro sichtbarem Blatt, Datumsangaben als Datum, gespeicherte Formelergebnisse.",
       "answer": "Excel in Markdown wandelt eine XLSX-Arbeitsmappe auf diesem Gerät in Markdown-Tabellen um, ohne sie hochzuladen. Jedes sichtbare Tabellenblatt wird zu einem Abschnitt mit dem Namen des Blatts, und die erste Zeile wird zur Kopfzeile. Datumsangaben werden als Datum geschrieben, und Formeln zeigen ihre gespeicherten Ergebnisse. Ausgeblendete Tabellenblätter, Formatierung und Diagramme werden weggelassen. Mehrere Arbeitsmappen ergeben getrennte Dateien und eine ZIP-Datei.",
       "steps": [
@@ -527,18 +527,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "csv-to-markdown": {
       "title": "CSV in Markdown",
-      "h1": "CSV in Markdown.",
-      "tagline": "Zeilen und Spalten, bereit zum Einfügen.",
+      "h1": "CSV in Markdown",
+      "tagline": "Zeilen und Spalten, bereit zum Einfügen",
       "description": "Wandle eine CSV- oder TSV-Datei auf deinem Gerät in eine Markdown-Tabelle um. Die erste Zeile wird zur Kopfzeile, das Trennzeichen wird erkannt.",
       "answer": "CSV in Markdown wandelt eine CSV- oder TSV-Datei auf diesem Gerät in eine Markdown-Tabelle um, ohne sie hochzuladen. Die erste Zeile wird zur Kopfzeile der Tabelle. Kommas, Anführungszeichen und Zeilenumbrüche in Zellen mit Anführungszeichen bleiben in ihren Zellen, und Komma, Semikolon, Tabulator oder senkrechter Strich werden als Trennzeichen erkannt. Werte bleiben Text, genau wie eingegeben.",
       "steps": [
@@ -557,18 +557,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "convert-to-markdown": {
       "title": "In Markdown umwandeln",
-      "h1": "In Markdown umwandeln.",
-      "tagline": "Gemischte Dokumente rein. Markdown raus.",
+      "h1": "In Markdown umwandeln",
+      "tagline": "Gemischte Dokumente rein, Markdown raus",
       "description": "Wandle Dokumente, reinen Text, JSON, YAML und Quellcode in Markdown um. Leg verschiedene Typen zusammen ab: eine Markdown-Datei pro Datei, dazu ein ZIP.",
       "answer": "In Markdown umwandeln macht aus Word, RTF, Tabellenkalkulationen, Webseiten, Büchern, Folien, Notebooks, Text, JSON, YAML und Quellcode Markdown auf deinem Gerät. Jede Datei erhält ein Markdown-Ergebnis, dazu eine ZIP-Datei für alle zusammen. Text behält seine Absätze; Code wird zu beschrifteten Blöcken. Nichts wird hochgeladen oder ausgeführt, und Bilder werden weggelassen. Für PDFs gibt es eine eigene Seite „PDF in Markdown“.",
       "steps": [
@@ -587,7 +587,7 @@
         },
         {
           "q": "Was, wenn eine Datei nicht gelesen werden kann?",
-          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+          "a": "Für diese Datei erscheint eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
         },
         {
           "q": "Werden meine Dateien hochgeladen?",
@@ -595,15 +595,15 @@
         },
         {
           "q": "Warum Dokumente in Markdown umwandeln?",
-          "a": "Markdown ist reiner Text, den Notiz-Apps, Wikis und KI-Assistenten gut lesen. Es behält Überschriften, Listen, Tabellen und Links ohne schweres Dateiformat."
+          "a": "Markdown ist reiner Text, den Notiz-Apps, Wikis und KI-Assistenten gut lesen. Überschriften, Listen, Tabellen und Links bleiben erhalten – ohne schweres Dateiformat."
         }
       ]
     },
     "rtf-to-markdown": {
       "title": "RTF in Markdown",
-      "h1": "RTF in Markdown.",
-      "tagline": "Rich Text rein. Schlichtes Markdown raus.",
-      "description": "RTF aus Word, WordPad oder TextEdit auf deinem Gerät in Markdown umwandeln. Überschriften, Listen, Tabellen und Links bleiben; Bilder und Layout nicht.",
+      "h1": "RTF in Markdown",
+      "tagline": "Rich Text rein, schlichtes Markdown raus",
+      "description": "Wandle RTF aus Word, WordPad oder TextEdit auf deinem Gerät in Markdown um. Überschriften, Listen, Tabellen und Links bleiben; Bilder und Layout nicht.",
       "answer": "RTF in Markdown wandelt eine Rich-Text-Format-Datei, wie sie Word, WordPad oder TextEdit speichern, auf diesem Gerät in Markdown um, ohne sie hochzuladen. Überschriftenformate, fetter und kursiver Text, Listen, Tabellen und Weblinks bleiben erhalten. Bilder, Kopf- und Fußzeilen, Fußnoten und Seitenlayout werden weggelassen. Mehrere Dokumente werden einzeln umgewandelt, mit Einzeldownloads und einer ZIP-Datei.",
       "steps": [
         "Wähle RTF-Dokumente.",
@@ -625,18 +625,18 @@
         },
         {
           "q": "Kann ich mehrere Dateien auf einmal umwandeln?",
-          "a": "Jede Datei wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen in einer ZIP-Datei herunter."
+          "a": "Die Dateien werden einzeln nacheinander umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
           "q": "Wird meine Datei hochgeladen?",
-          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, und nichts wird an einen Server gesendet."
+          "a": "Nein. Die Datei wird in deinem Browser gelesen und umgewandelt, an einen Server wird nichts gesendet."
         }
       ]
     },
     "text-to-markdown": {
       "title": "Text in Markdown",
-      "h1": "Text in Markdown.",
-      "tagline": "Notizen und Code, bereit zum Einfügen.",
+      "h1": "Text in Markdown",
+      "tagline": "Notizen und Code, bereit zum Einfügen",
       "description": "Wandle reinen Text, JSON, YAML und Quellcode in Markdown um. Absätze bleiben, Code kommt in beschriftete Blöcke, mit einem eigenen Ergebnis pro Datei.",
       "answer": "Text in Markdown wandelt reinen Text, JSON, YAML und Quellcodedateien auf deinem Gerät um. Reiner Text behält Absätze, Leerzeilen und Einrückungen. JSON, YAML und Code werden zu beschrifteten Blöcken, deren Begrenzung länger ist als jede Folge von Backticks darin. Nichts wird ausgeführt oder hochgeladen. Wähle eine Datei oder eine gemischte Auswahl für getrennte Markdown-Dateien und eine ZIP-Datei.",
       "steps": [

@@ -1,9 +1,9 @@
 {
   "content": {
     "title": "Extracto bancario a Excel",
-    "h1": "Extracto bancario a Excel.",
-    "tagline": "Suelta el PDF. Revisa las cifras. Exporta.",
-    "description": "Convierte un extracto bancario en PDF a Excel o CSV. Comprueba los saldos, edita filas y corrige columnas antes de descargar.",
+    "h1": "Extracto bancario a Excel",
+    "tagline": "Suelta el PDF, revisa las cifras y exporta",
+    "description": "Convierte un extracto bancario en PDF a Excel o CSV. Revisa los saldos, edita filas y corrige columnas antes de descargarlo.",
     "answer": "Convierte extractos bancarios en PDF con texto seleccionable a Excel o CSV, incluidos los extractos protegidos con contraseña. Lee decimales con punto o coma, separadores de miles, importes con signo y nombres de mes en inglés, neerlandés o francés. Si falta el año, se toma de las fechas impresas en el extracto. Revisa las filas y los saldos antes de exportar. Los archivos se quedan en tu dispositivo. Los escaneos necesitan una capa de texto; la comprobación de saldos no verifica todos los valores.",
     "featureList": [
       "Se procesa en tu dispositivo",
@@ -12,7 +12,7 @@
     ],
     "steps": [
       "Usa un PDF con texto seleccionable. Escribe su contraseña si te la pide.",
-      "Revisa las filas con tu extracto.",
+      "Compara las filas con tu extracto.",
       "Descarga en Excel o CSV. La primera página es gratis."
     ],
     "faq": [
@@ -46,11 +46,11 @@
       },
       {
         "q": "¿Puedo descargar en Excel?",
-        "a": "Elige Excel o CSV y descarga gratis la primera página. Para exportar todas las páginas hace falta la opción de todas las páginas."
+        "a": "Elige Excel o CSV y descarga gratis la primera página. Para exportar todas las páginas necesitas la opción «Exportar todas las páginas»."
       },
       {
         "q": "¿Qué me dice la comprobación de saldos?",
-        "a": "Compara la suma de los movimientos con los saldos impresos. Una coincidencia confirma los cálculos; las fechas, las descripciones y los importes deducidos aún necesitan revisión."
+        "a": "Compara la suma de los movimientos con los saldos impresos. Una coincidencia confirma los cálculos; aun así, revisa las fechas, las descripciones y los importes deducidos."
       },
       {
         "q": "¿Qué oculta la opción «Ocultar datos privados»?",
@@ -87,7 +87,7 @@
     },
     "ui": {
       "menuBadge": "PDF",
-      "actionHint.statement": "Revisa filas y saldos, y exporta",
+      "actionHint.statement": "Revisa filas y saldos antes de exportar",
       "action.statement": "Extracto a Excel",
       "accountRequirement": "No necesitas cuenta.",
       "browserStorage": "Los archivos temporales usan el almacenamiento del navegador o la memoria de la página. «Empezar de nuevo» intenta borrarlos; las pestañas cerradas pueden dejar archivos hasta una visita posterior. El acceso de pago también guarda datos de licencia y de pago.",
@@ -130,7 +130,7 @@
       "rowUnchecked": "Sin comprobar",
       "opening": "Saldo inicial",
       "closing": "Saldo final",
-      "problemsFirst": "Marcadas primero",
+      "problemsFirst": "Primero las marcadas",
       "grid": "Movimientos del extracto",
       "gridHelp": "Usa las flechas para moverte. Pulsa Enter para editar, Tab para guardar o Escape para cancelar; un punto marca una edición.",
       "status": "Estado",
@@ -178,8 +178,8 @@
       "exportPage": "Página de origen",
       "exportCheck": "Comprobación",
       "exportSheet": "Movimientos",
-      "menuLine": "Revisa las filas y descarga en Excel.",
-      "bubbleIdle": "Suelta tu extracto.",
+      "menuLine": "Revisa las filas y descarga tu Excel",
+      "bubbleIdle": "Suelta aquí tu extracto",
       "dropHint": "PDF · Texto seleccionable",
       "example.before": "01/02  Mercado Cedar 1      98.02   1,729.33\n01/03  Depósito nómina 2   311.53   2,040.86\n01/04  Pase de metro 3      88.73   1,952.13",
       "example.after": "Fecha|Descripción|Cargo|Abono|Saldo\n2026-01-02|Mercado Cedar 1|98.02||1,729.33\n2026-01-03|Depósito nómina 2||311.53|2,040.86\n2026-01-04|Pase de metro 3|88.73||1,952.13",
@@ -207,7 +207,7 @@
     "errorMessages": {
       "file-too-large": "Este archivo supera el límite de tamaño. Elige un archivo más pequeño.",
       "too-many-files": "Se eligió más de un archivo. Elige un solo PDF.",
-      "export-failed": "No se pudo guardar la descarga. Intenta descargarlo de nuevo.",
+      "export-failed": "No se pudo guardar la descarga. Vuelve a descargarlo.",
       "no-text-layer": "No se encontró texto seleccionable. Elige un PDF con capa de texto.",
       "no-table-found": "No se encontró ninguna tabla. Usa «Corregir columnas» para marcar una.",
       "invalid-columns": "Las columnas se solapan o les falta una función. Elige una columna de fecha y columnas de importe con límites separados.",

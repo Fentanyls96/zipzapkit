@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "QR Codes e códigos de barras",
-    "h1": "Leia e crie QR Codes.",
-    "tagline": "Leia códigos em imagens ou crie os seus.",
-    "description": "Leia QR Codes e códigos de barras em imagens. Crie uma única imagem de QR Code ou um ZIP a partir de uma lista.",
-    "answer": "Use as ferramentas de códigos para ler QR Codes e códigos de barras em fotos e capturas de tela e depois salve os resultados como CSV. Para criar um QR Code, digite um texto ou um link e escolha PNG ou SVG. Para criar vários códigos de uma vez, adicione uma lista com um valor por linha.",
+    "h1": "Leia e crie QR Codes",
+    "tagline": "Leia códigos em imagens ou crie os seus",
+    "description": "Leia QR Codes e códigos de barras em imagens. Crie uma imagem de QR Code ou um ZIP a partir de uma lista.",
+    "answer": "Use as ferramentas de códigos para ler QR Codes e códigos de barras em fotos e capturas de tela e salve os resultados em CSV. Para criar um QR Code, digite um texto ou link e escolha PNG ou SVG. Para criar vários códigos de uma vez, adicione uma lista com um valor por linha.",
     "featureList": [
       "Lê códigos em imagens",
       "Cria códigos em PNG ou SVG",
@@ -13,12 +13,12 @@
     "steps": [
       "Escolha uma ferramenta de códigos.",
       "Adicione imagens, uma lista ou um texto.",
-      "Confira o resultado e baixe-o."
+      "Confira o resultado e baixe."
     ],
     "faq": [
       {
-        "q": "O leitor vai abrir um link?",
-        "a": "Ele mostra o endereço completo como texto simples para você conferir antes."
+        "q": "O leitor abre o link?",
+        "a": "Ele mostra o endereço completo como texto simples, para você conferir antes."
       },
       {
         "q": "Uma imagem pode ter vários códigos?",
@@ -52,7 +52,7 @@
       "svg": "SVG"
     },
     "ui": {
-      "menuLine": "Leia e crie códigos.",
+      "menuLine": "Leia e crie códigos",
       "menuBadge": "IMG",
       "openGroup": "Abrir ferramentas de códigos",
       "image/png": "PNG",
@@ -71,8 +71,8 @@
       "action.read-barcode": "Ler códigos de barras",
       "action.generate": "Criar QR Code",
       "action.generate-list": "Criar QR Codes",
-      "actionHint.read-qr": "Obtenha o texto de imagens de QR Codes.",
-      "actionHint.read-barcode": "Obtenha os valores de imagens de códigos de barras.",
+      "actionHint.read-qr": "Veja o texto de QR Codes em imagens.",
+      "actionHint.read-barcode": "Veja os valores de códigos de barras em imagens.",
       "actionHint.generate": "Transforme um texto ou link em QR Code.",
       "actionHint.generate-list": "Crie uma imagem de QR Code por linha.",
       "readButton": "Ler códigos",
@@ -87,10 +87,10 @@
       "readEmpty": "Leia as imagens para ver os códigos aqui.",
       "noCodes": "Nenhum código encontrado. Tente uma imagem mais nítida.",
       "linkWarning": "Confira o endereço antes de abri-lo.",
-      "listOutcome": "Receba um ZIP com imagens de QR Code numeradas.",
+      "listOutcome": "Receba um ZIP com as imagens de QR Code numeradas.",
       "skipped": "{skipped} linhas em branco ignoradas.",
       "skippedOne": "{skipped} linha em branco ignorada.",
-      "privacy": "Sem envio. Sem conta.",
+      "privacy": "Sem envio, sem conta",
       "downloadError": "Falha no download. Tente de novo."
     },
     "sampleLabels": {},
@@ -104,9 +104,9 @@
       "invalid-options": "Confira as opções e tente de novo.",
       "image-invalid": "Não foi possível abrir esta imagem. Tente outra cópia.",
       "reader-unavailable": "Não foi possível iniciar o leitor. Recarregue a página.",
-      "too-long": "Este texto é longo demais. Encurte-o ou diminua a correção de erros.",
-      "low-contrast": "Estas cores são parecidas demais. Escolha uma cor de frente mais escura ou um fundo mais claro.",
-      "size-too-small": "Este tamanho é pequeno demais. Aumente o tamanho ou escolha SVG.",
+      "too-long": "Este texto é longo demais. Encurte o texto ou diminua a correção de erros.",
+      "low-contrast": "Essas cores são parecidas demais. Escolha uma cor de primeiro plano mais escura ou um fundo mais claro.",
+      "size-too-small": "Esse tamanho é pequeno demais. Aumente o tamanho ou escolha SVG.",
       "empty-list": "A lista está vazia. Adicione um valor e tente de novo.",
       "too-many-lines": "A lista tem valores demais. Use 500 ou menos.",
       "cancelled": "A ação foi interrompida. Tente de novo."
@@ -114,11 +114,11 @@
   },
   "presets": {
     "qr-code-reader": {
-      "title": "Ler QR Code de uma imagem",
-      "h1": "Leia QR Codes em imagens.",
-      "tagline": "Veja o texto que está por trás de um QR Code.",
+      "title": "Leitor de QR Code por imagem",
+      "h1": "Leia QR Codes em imagens",
+      "tagline": "Veja o texto por trás de um QR Code",
       "description": "Leia QR Codes em capturas de tela e fotos. Confira o texto e baixe um CSV.",
-      "answer": "O leitor de QR Code extrai o texto de QR Codes em fotos e capturas de tela. Adicione imagens, leia os códigos e confira o texto completo antes de decidir o que fazer com ele. O resultado mostra cada código separadamente. Você também pode baixar um CSV com o nome do arquivo, o formato e o texto.",
+      "answer": "O leitor de QR Code extrai o texto de QR Codes em fotos e capturas de tela. Adicione as imagens, leia os códigos e confira o texto completo antes de decidir o que fazer com ele. O resultado mostra cada código separadamente. Você também pode baixar um CSV com o nome do arquivo, o formato e o texto.",
       "steps": [
         "Adicione capturas de tela ou fotos.",
         "Leia os QR Codes.",
@@ -126,8 +126,8 @@
       ],
       "faq": [
         {
-          "q": "O leitor vai abrir um link?",
-          "a": "Ele mostra o endereço completo como texto simples para você conferir antes."
+          "q": "O leitor abre o link?",
+          "a": "Ele mostra o endereço completo como texto simples, para você conferir antes."
         },
         {
           "q": "Uma imagem pode ter vários códigos?",
@@ -148,13 +148,13 @@
       }
     },
     "barcode-reader": {
-      "title": "Leitor de código de barras em imagens",
-      "h1": "Leia códigos de barras em imagens.",
-      "tagline": "Obtenha os números e o texto dos códigos de barras.",
+      "title": "Leitor de código de barras por imagem",
+      "h1": "Leia códigos de barras em imagens",
+      "tagline": "Extraia números e texto de códigos de barras",
       "description": "Leia códigos de barras como EAN e Code 128 em imagens. Confira os valores e salve-os como CSV.",
-      "answer": "O leitor de código de barras extrai valores de imagens de códigos de barras, como etiquetas de produtos EAN e Code 128. Adicione imagens das etiquetas que quer ler e confira os valores mostrados ao lado de cada formato. Baixe o CSV para guardar uma lista com o nome do arquivo de origem de cada código.",
+      "answer": "O leitor de código de barras extrai os valores de imagens de códigos de barras, como etiquetas de produtos com EAN e Code 128. Adicione imagens das etiquetas que quer ler e confira os valores mostrados ao lado de cada formato. Baixe o CSV para guardar uma lista com o nome do arquivo de origem de cada código.",
       "steps": [
-        "Adicione as suas imagens de códigos de barras.",
+        "Adicione as imagens dos códigos de barras.",
         "Leia os códigos de barras.",
         "Confira os valores e baixe o CSV."
       ],
@@ -164,8 +164,8 @@
           "a": "Os formatos compatíveis incluem EAN, UPC, Code 39 e Code 128."
         },
         {
-          "q": "O leitor vai abrir um link?",
-          "a": "Ele mostra o endereço completo como texto simples para você conferir antes."
+          "q": "O leitor abre o link?",
+          "a": "Ele mostra o endereço completo como texto simples, para você conferir antes."
         },
         {
           "q": "Uma imagem pode ter vários códigos?",
@@ -187,10 +187,10 @@
     },
     "qr-code-generator": {
       "title": "Gerador de QR Code para textos e links",
-      "h1": "Crie um QR Code.",
-      "tagline": "Transforme um texto ou link em QR Code.",
+      "h1": "Crie um QR Code",
+      "tagline": "Transforme um texto ou link em QR Code",
       "description": "Crie um QR Code a partir de um texto ou link. Veja as cores na prévia e baixe um PNG ou SVG.",
-      "answer": "O gerador de QR Code transforma um texto ou link em uma imagem que pode ser escaneada. Digite o conteúdo exato que o código deve guardar e ajuste as cores, o tamanho e a correção de erros. Confira a prévia ao vivo e baixe um PNG para compartilhar ou um SVG para redimensionar e imprimir.",
+      "answer": "O gerador de QR Code transforma um texto ou link em uma imagem que pode ser escaneada. Digite exatamente o conteúdo que o código deve guardar e ajuste as cores, o tamanho e a correção de erros. Confira a prévia em tempo real e baixe um PNG para compartilhar ou um SVG para redimensionar e imprimir.",
       "steps": [
         "Digite um texto ou link.",
         "Confira a prévia e escolha um formato.",
@@ -199,15 +199,15 @@
       "faq": [
         {
           "q": "Qual formato devo escolher?",
-          "a": "PNG é útil para compartilhar como imagem. SVG pode ser redimensionado para impressão."
+          "a": "PNG é prático para compartilhar como imagem. SVG pode ser redimensionado para impressão."
         },
         {
           "q": "O que é correção de erros?",
-          "a": "Ela ajuda um leitor a recuperar o texto se parte do código estiver danificada. Níveis mais altos deixam menos espaço para texto."
+          "a": "Ela ajuda o leitor a recuperar o texto se parte do código estiver danificada. Níveis mais altos deixam menos espaço para texto."
         },
         {
           "q": "Posso usar cores personalizadas?",
-          "a": "Sim. Escolha uma cor de frente escura e um fundo claro, com bom contraste."
+          "a": "Sim. Escolha uma cor de primeiro plano escura e um fundo claro, com bom contraste."
         },
         {
           "q": "De quem é a marca QR Code?",
@@ -220,11 +220,11 @@
       }
     },
     "bulk-qr-code-generator": {
-      "title": "Gerar QR Codes em lote de uma lista",
-      "h1": "Crie QR Codes em lote.",
-      "tagline": "Transforme uma lista em um ZIP de QR Codes.",
+      "title": "Gerador de QR Code em lote a partir de uma lista",
+      "h1": "Crie QR Codes em lote",
+      "tagline": "Transforme uma lista em um ZIP de QR Codes",
       "description": "Crie um QR Code por linha a partir de uma lista em TXT ou CSV. Baixe arquivos PNG ou SVG numerados em um ZIP.",
-      "answer": "O gerador de QR Codes em lote cria um código separado para cada linha não vazia de um arquivo TXT ou CSV. Coloque um valor em cada linha, escolha PNG ou SVG e baixe o ZIP. As imagens são numeradas na ordem da lista, para você relacioná-las aos valores originais.",
+      "answer": "O gerador de QR Code em lote cria um código separado para cada linha não vazia de um arquivo TXT ou CSV. Coloque um valor em cada linha, escolha PNG ou SVG e baixe o ZIP. As imagens são numeradas na ordem da lista, para você relacioná-las aos valores originais.",
       "steps": [
         "Coloque um valor em cada linha.",
         "Adicione a lista e escolha um formato.",
@@ -249,7 +249,7 @@
         }
       ],
       "ui": {
-        "bubbleIdle": "Solte a sua lista de códigos",
+        "bubbleIdle": "Solte sua lista de códigos",
         "dropHint": "TXT ou CSV"
       }
     }

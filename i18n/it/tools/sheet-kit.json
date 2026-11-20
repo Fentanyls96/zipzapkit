@@ -1,10 +1,10 @@
 {
   "content": {
-    "title": "Kit dati",
-    "h1": "Fai spazio ai tuoi dati.",
-    "tagline": "Converti, unisci e pulisci le tue tabelle.",
-    "description": "Converti Excel, CSV e JSON, unisci tabelle con le stesse colonne, pulisci righe o dividi file. Controlla i tuoi dati sul tuo dispositivo.",
-    "answer": "Il kit dati converte, ordina, filtra, confronta e collega tabelle CSV, TSV ed Excel sul tuo dispositivo. Puoi anche convertire JSON, pulire righe, unire e dividere tabelle. I dati delimitati vengono letti a blocchi; per i file Excel c’è un limite di dimensione della cartella di lavoro. Per impostazione predefinita il testo resta testo. Le esportazioni CSV proteggono per impostazione predefinita le celle che iniziano come una formula. Lo strumento usa i valori salvati delle formule di origine.",
+    "title": "Strumenti per i dati",
+    "h1": "Il posto giusto per i tuoi dati",
+    "tagline": "Converti, unisci e pulisci le tue tabelle",
+    "description": "Converti Excel, CSV e JSON, unisci tabelle con le stesse colonne, pulisci righe o dividi file. Controlla i dati sul tuo dispositivo.",
+    "answer": "Questi strumenti convertono, ordinano, filtrano, confrontano e collegano tabelle CSV, TSV ed Excel sul tuo dispositivo. Puoi anche convertire JSON, pulire righe, unire e dividere tabelle. I dati delimitati vengono letti a blocchi; per i file Excel c’è un limite di dimensione della cartella di lavoro. Per impostazione predefinita il testo resta testo. Le esportazioni CSV proteggono per impostazione predefinita le celle che iniziano come una formula. Lo strumento usa i valori salvati delle formule di origine.",
     "featureList": [
       "Tutte le azioni gratis",
       "Nessun caricamento di file",
@@ -13,7 +13,7 @@
     "steps": [
       "Scegli una tabella e un’azione.",
       "Controlla le righe e le impostazioni.",
-      "Salva una copia. Conserva i tuoi originali."
+      "Salva una copia e conserva gli originali."
     ],
     "faq": [
       {
@@ -88,7 +88,7 @@
       "combine": "Unisci file CSV",
       "split": "Dividi CSV",
       "clean": "Rimuovi righe duplicate",
-      "inspect": "Vedi contenuto",
+      "inspect": "Dai un’occhiata",
       "sortKeys": "Colonne di ordinamento",
       "filters": "Filtri sulle righe",
       "header": "Prima riga",
@@ -126,22 +126,22 @@
       "buttonPlain.xlsx-csv": "Crea file CSV",
       "outcomePlain.xlsx-csv": "Otterrai **file CSV** per i fogli scelti.",
       "done.xlsx-csv": "I tuoi file sono pronti.",
-      "question.csv-xlsx": "Ti sembra corretto?",
+      "question.csv-xlsx": "Ti sembra tutto a posto?",
       "help.csv-xlsx": "Controlla le impostazioni rilevate e l’anteprima prima di creare il file Excel.",
       "buttonPlain.csv-xlsx": "Converti in Excel",
       "outcomePlain.csv-xlsx": "Otterrai **un file Excel**.",
       "done.csv-xlsx": "Il tuo file Excel è pronto.",
-      "question.csv-json": "Ti sembra corretto?",
+      "question.csv-json": "Ti sembra tutto a posto?",
       "help.csv-json": "Controlla l’anteprima. Ogni riga diventa un oggetto.",
       "buttonPlain.csv-json": "Converti in JSON",
       "outcomePlain.csv-json": "Otterrai **un file JSON**.",
       "done.csv-json": "Il tuo file è pronto.",
-      "question.json-csv": "Ti sembra corretto?",
+      "question.json-csv": "Ti sembra tutto a posto?",
       "help.json-csv": "Controlla l’anteprima. Gli oggetti diventano righe e colonne.",
       "buttonPlain.json-csv": "Converti in CSV",
       "outcomePlain.json-csv": "Otterrai **un file CSV**.",
       "done.json-csv": "Il tuo file è pronto.",
-      "question.table-csv": "Ti sembra corretto?",
+      "question.table-csv": "Ti sembra tutto a posto?",
       "help.table-csv": "Controlla l’anteprima. Nel file salvato le tabulazioni diventano virgole.",
       "buttonPlain.table-csv": "Converti in CSV",
       "outcomePlain.table-csv": "Otterrai **un file CSV**.",
@@ -192,9 +192,9 @@
       "application/x-ndjson": "NDJSON",
       "application/zip": "ZIP",
       "workspace": "I tuoi dati",
-      "bubbleIdle": "Trascina qui le tabelle.",
+      "bubbleIdle": "Trascina qui le tue tabelle",
       "dropHint": "Excel, CSV, TSV o JSON",
-      "menuLine": "Converti, unisci e pulisci tabelle.",
+      "menuLine": "Converti, unisci e pulisci le tabelle",
       "openGroup": "Apri dati",
       "unsupportedNext": "Scegli una tabella o una cartella di lavoro.",
       "accountRequirement": "Non serve un account.",
@@ -202,14 +202,14 @@
       "loading": "Apertura delle righe…",
       "working": "Elaborazione…",
       "ready": "Scegli la tabella",
-      "inBox": "{n} tabelle caricate",
-      "inBoxOne": "{n} tabella caricata",
+      "inBox": "{n} tabelle aggiunte",
+      "inBoxOne": "{n} tabella aggiunta",
       "counting": "Conteggio delle righe…",
       "partial": "{rows} righe mostrate",
       "partialOne": "{rows} riga mostrata",
       "previewColumns": "Colonne da {first} a {last}",
       "refresh": "Aggiorna",
-      "noSelection": "Lascia almeno una scelta.",
+      "noSelection": "Tieni almeno un’opzione selezionata.",
       "status": "{rows} righe, {columns} colonne",
       "statusOneRow": "{rows} riga, {columns} colonne",
       "statusOneColumn": "{rows} righe, {columns} colonna",
@@ -228,7 +228,7 @@
       "combine": "Unisci",
       "clean": "Pulisci",
       "split": "Dividi",
-      "inspect": "Vedi contenuto",
+      "inspect": "Dai un’occhiata",
       "download": "Scarica",
       "reset": "Ricomincia",
       "cancel": "Annulla",
@@ -312,7 +312,7 @@
       "actionHint.clean": "Togli spazi superflui, righe vuote e duplicate",
       "action.clean": "Pulisci",
       "actionHint.inspect": "Anteprima di righe e colonne",
-      "action.inspect": "Vedi contenuto",
+      "action.inspect": "Dai un’occhiata",
       "actionHint.combine-sheets": "Impila i fogli in un’unica tabella",
       "action.combine-sheets": "Unisci fogli",
       "sortType": "Leggi come",
@@ -368,7 +368,7 @@
       "joinCounts": "Senza corrispondenza nella prima: {left}. Senza corrispondenza nella seconda: {right}. Duplicati nella prima: {duplicateLeft}. Duplicati nella seconda: {duplicateRight}.",
       "downloadReport": "Scarica il report",
       "action.sort": "Ordina tabella",
-      "actionHint.sort": "Ordina per più colonne; i pari merito restano in ordine",
+      "actionHint.sort": "Ordina per più colonne, i valori uguali restano in ordine",
       "question.sort": "Quali colonne stabiliscono l’ordine?",
       "help.sort": "Aggiungi le colonne in ordine di priorità. Nel risultato il testo resta testo.",
       "done.sort": "La tua tabella è pronta.",
@@ -436,12 +436,12 @@
   "presets": {
     "xlsx-to-csv": {
       "title": "Excel in CSV",
-      "h1": "Excel in CSV.",
-      "tagline": "Trasforma i fogli di una cartella di lavoro in file CSV.",
+      "h1": "Excel in CSV",
+      "tagline": "Trasforma i fogli di Excel in file CSV",
       "description": "Scegli i fogli della cartella di lavoro: ognuno diventa un CSV, più fogli arrivano in uno ZIP. Usa i valori salvati; le formule non vengono ricalcolate.",
       "answer": "Excel in CSV legge cartelle di lavoro XLSX su questo dispositivo ed esporta i fogli come CSV. Più cartelle di lavoro vengono elaborate separatamente, con risultati singoli e un unico ZIP; più fogli della stessa cartella di lavoro vengono raccolti insieme. Le celle usano i valori salvati e le formule non vengono ricalcolate. Controlla le date e i risultati delle formule. Se una cartella di lavoro non riesce, le altre proseguono.",
       "steps": [
-        "Trasforma i fogli di una cartella di lavoro in file CSV.",
+        "Trasforma i fogli di Excel in file CSV.",
         "Controlla l’anteprima e le tue scelte.",
         "Scarica una copia da conservare."
       ],
@@ -470,12 +470,12 @@
     },
     "csv-to-xlsx": {
       "title": "CSV in Excel",
-      "h1": "CSV in Excel.",
-      "tagline": "Riunisci le tue tabelle in una cartella di lavoro.",
+      "h1": "CSV in Excel",
+      "tagline": "Le tue tabelle in un unico file Excel",
       "description": "Riunisci file CSV o TSV in una cartella di lavoro Excel, un foglio per file. Il testo resta testo se non attivi il rilevamento di numeri e date.",
       "answer": "Riunisci file CSV o TSV in una cartella di lavoro Excel, con un foglio per ogni file. Il testo resta testo, a meno che tu non scelga il rilevamento di numeri e date. CAP, numeri di telefono e ID lunghi mantengono i loro caratteri. Le tabelle che superano il limite di righe di un foglio continuano in un altro foglio, senza perdere righe.",
       "steps": [
-        "Riunisci le tue tabelle in una cartella di lavoro.",
+        "Riunisci le tue tabelle in un unico file Excel.",
         "Controlla l’anteprima e le tue scelte.",
         "Scarica una copia da conservare."
       ],
@@ -496,12 +496,12 @@
     },
     "csv-to-json": {
       "title": "CSV in JSON",
-      "h1": "CSV in JSON.",
-      "tagline": "Trasforma le righe di una tabella in oggetti JSON.",
+      "h1": "CSV in JSON",
+      "tagline": "Ogni riga diventa un oggetto JSON",
       "description": "Converti righe CSV in un array JSON di oggetti su questo dispositivo. La prima riga fornisce le chiavi e i valori delle celle restano stringhe.",
       "answer": "CSV in JSON legge tabelle su questo dispositivo e scrive array di oggetti. La prima riga fornisce le chiavi e i valori delle celle restano stringhe; i nomi di colonna ripetuti o vuoti vengono rifiutati. Più file vengono elaborati separatamente, con download singoli e un unico ZIP. Il rilevamento usa codifica e delimitatore predefiniti; controlla a parte i file incerti. I file non riusciti non fermano gli altri.",
       "steps": [
-        "Trasforma le righe di una tabella in oggetti JSON.",
+        "Trasforma le righe della tabella in oggetti JSON.",
         "Controlla l’anteprima e le tue scelte.",
         "Scarica una copia da conservare."
       ],
@@ -526,8 +526,8 @@
     },
     "json-to-csv": {
       "title": "JSON in CSV",
-      "h1": "JSON in CSV.",
-      "tagline": "Dai al tuo JSON la forma di una tabella.",
+      "h1": "JSON in CSV",
+      "tagline": "Dai al tuo JSON la forma di una tabella",
       "description": "Trasforma in CSV un array di oggetti o JSON con un oggetto per riga. I campi annidati diventano colonne con punti; gli array mantengono il testo JSON.",
       "answer": "JSON in CSV legge array di oggetti o JSON con un oggetto per riga su questo dispositivo. I campi annidati diventano colonne con punti; gli array mantengono il testo JSON e i valori mancanti diventano celle vuote. I nomi con punti in conflitto vengono rifiutati e, per impostazione predefinita, le celle che iniziano come una formula vengono protette. Più file danno risultati indipendenti e un unico ZIP. Un file non riuscito non ferma gli altri.",
       "steps": [
@@ -560,12 +560,12 @@
     },
     "tsv-to-csv": {
       "title": "TSV in CSV",
-      "h1": "TSV in CSV.",
-      "tagline": "Virgole al posto delle tabulazioni. Il testo resta intatto.",
+      "h1": "TSV in CSV",
+      "tagline": "Virgole al posto delle tabulazioni, testo intatto",
       "description": "Converti una tabella separata da tabulazioni in CSV separato da virgole su questo dispositivo. Tabulazioni e a capo tra virgolette restano nelle celle.",
       "answer": "TSV in CSV legge tabelle separate da tabulazioni su questo dispositivo. Tabulazioni e a capo tra virgolette restano nelle celle; i valori di testo mantengono i loro caratteri e, per impostazione predefinita, le celle che iniziano come una formula vengono protette. Le righe con un numero di colonne incoerente vengono rifiutate. Più file vengono elaborati separatamente, con download singoli e un unico ZIP. Controlla a parte le codifiche incerte; un file non riuscito non ferma gli altri.",
       "steps": [
-        "Virgole al posto delle tabulazioni. Il testo resta intatto.",
+        "Virgole al posto delle tabulazioni, il testo resta intatto.",
         "Controlla l’anteprima e le tue scelte.",
         "Scarica una copia da conservare."
       ],
@@ -594,12 +594,12 @@
     },
     "merge-csv": {
       "title": "Unire file CSV",
-      "h1": "Unire file CSV.",
-      "tagline": "Riunisci tabelle corrispondenti in un unico file.",
+      "h1": "Unisci file CSV",
+      "tagline": "Tabelle con le stesse colonne, in un unico file",
       "description": "Unisci CSV, TSV o fogli di lavoro in un’unica tabella CSV su questo dispositivo. Le colonne si abbinano per intestazione, anche in ordine diverso.",
       "answer": "Unisci file CSV, TSV o fogli di una cartella di lavoro in un’unica tabella CSV su questo dispositivo. Le colonne vengono abbinate per intestazione, quindi anche le tabelle con un ordine di colonne diverso si allineano. Un’intestazione presente solo in alcune tabelle riceve celle vuote nelle altre. Le intestazioni compaiono una sola volta nel risultato e le righe seguono l’ordine dei file scelto.",
       "steps": [
-        "Riunisci tabelle corrispondenti in un unico file.",
+        "Riunisci in un unico file le tabelle con le stesse colonne.",
         "Controlla l’anteprima e le tue scelte.",
         "Scarica una copia da conservare."
       ],
@@ -624,8 +624,8 @@
     },
     "split-csv": {
       "title": "Dividere CSV",
-      "h1": "Dividere CSV.",
-      "tagline": "Ogni parte nel suo CSV.",
+      "h1": "Dividi un CSV",
+      "tagline": "Ogni parte nel suo CSV",
       "description": "Dividi un CSV, un TSV o un foglio in più file CSV dentro uno ZIP, per numero di righe o per valore di una colonna. Ogni file mantiene l’intestazione.",
       "answer": "Dividi un CSV, un TSV o un foglio di una cartella di lavoro in più file CSV dentro uno ZIP. Scegli un numero di righe per ogni parte oppure raggruppa le righe in base al valore di una colonna. Ogni file mantiene l’intestazione. I valori di gruppo restano nei dati, mentre nomi di file numerati e sicuri evitano conflitti e caratteri di percorso.",
       "steps": [
@@ -654,8 +654,8 @@
     },
     "remove-duplicate-rows": {
       "title": "Rimuovere righe duplicate",
-      "h1": "Rimuovere righe duplicate.",
-      "tagline": "Tieni una sola copia di ogni riga.",
+      "h1": "Rimuovi le righe duplicate",
+      "tagline": "Una sola copia di ogni riga",
       "description": "Rimuovi le righe duplicate esatte da un CSV, un TSV o un foglio su questo dispositivo. Puoi anche togliere spazi superflui, righe vuote e colonne.",
       "answer": "Rimuovi le righe duplicate esatte da un CSV, un TSV o un foglio di una cartella di lavoro su questo dispositivo. Scegli se togliere prima gli spazi superflui e le righe vuote, poi seleziona le colonne da mantenere. L’area di lavoro mostra quante righe ha rimosso ogni passaggio. Il controllo dei duplicati confronta righe complete prima che le colonne scelte vengano salvate.",
       "steps": [
@@ -684,10 +684,10 @@
     },
     "sort-csv": {
       "title": "Ordinare CSV",
-      "h1": "Metti in ordine le righe.",
-      "tagline": "Scegli le colonne. Tieni insieme le righe uguali.",
+      "h1": "Metti in ordine le righe",
+      "tagline": "Scegli le colonne, le righe uguali restano insieme",
       "description": "Ordina CSV da file CSV, TSV o Excel sul tuo dispositivo. Aggiungi le colonne in ordine di priorità. Nel risultato il testo resta testo.",
-      "answer": "Ordinare CSV mette in ordine tabelle CSV, TSV ed Excel sul tuo dispositivo in base a una o più colonne. Per ogni colonna scegli l’ordinamento come testo, numero, data ISO o valore rilevato, in entrambe le direzioni. I valori uguali mantengono il loro ordine originale. Il rilevamento delle intestazioni si può correggere. Nell’output CSV i valori restano testo, con le celle che iniziano come una formula protette. Più tabelle si scaricano in uno ZIP.",
+      "answer": "Questo strumento ordina tabelle CSV, TSV ed Excel sul tuo dispositivo in base a una o più colonne. Per ogni colonna scegli l’ordinamento come testo, numero, data ISO o valore rilevato, in entrambe le direzioni. I valori uguali mantengono il loro ordine originale. Il rilevamento delle intestazioni si può correggere. Nell’output CSV i valori restano testo, con le celle che iniziano come una formula protette. Più tabelle si scaricano in uno ZIP.",
       "steps": [
         "Scegli le tue tabelle.",
         "Aggiungi le colonne in ordine di priorità. Nel risultato il testo resta testo.",
@@ -714,10 +714,10 @@
     },
     "filter-csv": {
       "title": "Filtrare CSV",
-      "h1": "Tieni le righe che ti servono.",
-      "tagline": "Scegli le colonne. Filtra le righe. Sostituisci il testo.",
+      "h1": "Tieni le righe che ti servono",
+      "tagline": "Scegli le colonne, filtra le righe, sostituisci il testo",
       "description": "Filtra CSV da file CSV, TSV o Excel sul tuo dispositivo. Devono valere tutti i filtri. Scegli e riordina le colonne, poi le sostituzioni.",
-      "answer": "Filtrare CSV mantiene le righe corrispondenti e le colonne scelte da tabelle CSV, TSV ed Excel sul tuo dispositivo. Mantieni o escludi colonne, riordina l’output e combina confronti «contiene», «è uguale a», «vuoto» e numerici. Trova e sostituisci letterale si applica a una colonna scelta dopo il filtro. I valori restano testo e, per impostazione predefinita, le celle CSV che iniziano come una formula vengono protette. Più tabelle si scaricano in uno ZIP.",
+      "answer": "Questo strumento tiene le righe corrispondenti e le colonne scelte da tabelle CSV, TSV ed Excel, sul tuo dispositivo. Mantieni o escludi colonne, riordina l’output e combina confronti «contiene», «è uguale a», «vuoto» e numerici. Dopo il filtro, puoi cercare e sostituire testo letterale in una colonna a scelta. I valori restano testo e, per impostazione predefinita, le celle CSV che iniziano come una formula vengono protette. Più tabelle si scaricano in uno ZIP.",
       "steps": [
         "Scegli le tue tabelle.",
         "Devono valere tutti i filtri. Scegli e riordina le colonne, poi scegli le sostituzioni.",
@@ -744,10 +744,10 @@
     },
     "compare-csv": {
       "title": "Confrontare tabelle",
-      "h1": "Guarda cosa è cambiato.",
-      "tagline": "Due tabelle. Un report chiaro delle modifiche.",
+      "h1": "Scopri cosa è cambiato",
+      "tagline": "Due tabelle, un report chiaro delle modifiche",
       "description": "Confronta tabelle CSV, TSV o Excel sul tuo dispositivo. Scegli le chiavi o la posizione della riga. Il report indica ogni colonna modificata.",
-      "answer": "Confrontare tabelle controlla due tabelle CSV, TSV o Excel sul tuo dispositivo usando una colonna chiave o la posizione della riga. Le intestazioni di colonna devono corrispondere. L’anteprima e il report scaricabile in CSV o Excel indicano righe aggiunte, righe rimosse e celle modificate, con il nome della colonna e i valori prima e dopo. Le chiavi duplicate vanno corrette oppure confrontate per posizione.",
+      "answer": "Questo strumento confronta due tabelle CSV, TSV o Excel sul tuo dispositivo, usando una colonna chiave o la posizione della riga. Le intestazioni di colonna devono corrispondere. L’anteprima e il report scaricabile in CSV o Excel indicano righe aggiunte, righe rimosse e celle modificate, con il nome della colonna e i valori prima e dopo. Le chiavi duplicate vanno corrette, oppure confronta per posizione.",
       "steps": [
         "Scegli due tabelle.",
         "Scegli le chiavi o la posizione della riga. Il report indica ogni colonna modificata.",
@@ -774,10 +774,10 @@
     },
     "merge-csv-by-column": {
       "title": "Collegare tabelle",
-      "h1": "Metti insieme due tabelle.",
-      "tagline": "Abbina una colonna. Riporta i dettagli.",
+      "h1": "Metti insieme due tabelle",
+      "tagline": "Abbina una colonna e riporta i dettagli",
       "description": "Collega tabelle CSV, TSV o Excel sul tuo dispositivo. Scegli ogni chiave e le colonne da riportare dalla seconda tabella.",
-      "answer": "Collegare tabelle abbina due tabelle CSV, TSV o Excel in base alle colonne chiave scelte, sul tuo dispositivo. Mantiene ogni riga della prima tabella e riporta le colonne scelte dalla seconda. L’abbinamento usa il testo esatto, compresi spazi e maiuscole o minuscole. Le chiavi di ricerca duplicate usano la loro prima riga di origine. Uno ZIP contiene il CSV collegato e un report delle chiavi senza corrispondenza e duplicate.",
+      "answer": "Questo strumento abbina due tabelle CSV, TSV o Excel in base alle colonne chiave scelte, sul tuo dispositivo. Mantiene ogni riga della prima tabella e riporta le colonne scelte dalla seconda. L’abbinamento usa il testo esatto, compresi spazi e maiuscole o minuscole. Per le chiavi di ricerca duplicate vale la prima riga di origine. Uno ZIP contiene il CSV collegato e un report delle chiavi senza corrispondenza e duplicate.",
       "steps": [
         "Scegli due tabelle.",
         "Scegli ogni chiave e le colonne da riportare dalla seconda tabella.",

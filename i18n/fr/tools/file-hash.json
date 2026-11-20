@@ -1,28 +1,28 @@
 {
   "content": {
-    "title": "Somme de contrôle de fichier",
-    "h1": "Vérifiez votre fichier.",
-    "tagline": "Calculez une somme de contrôle. Comparez-la avec l’originale.",
-    "description": "Calculez les sommes de contrôle SHA-256, SHA-1 ou SHA-512 de vos fichiers sur votre appareil. Comparez une valeur attendue et téléchargez une liste.",
-    "answer": "« Somme de contrôle de fichier » calcule le SHA-256, le SHA-1 ou le SHA-512 de n’importe quel fichier sur votre appareil. Les fichiers sont lus par morceaux dans un worker, sans que leur contenu soit envoyé. Collez une valeur hexadécimale attendue pour vérifier la correspondance. Plusieurs fichiers s’affichent dans un tableau de résultats et une liste de sommes de contrôle téléchargeable. Une somme de contrôle identique ne prouve pas qu’un fichier est sûr.",
+    "title": "Somme de contrôle d’un fichier",
+    "h1": "Vérifiez votre fichier",
+    "tagline": "Calculez sa somme de contrôle et comparez-la à l’original",
+    "description": "Calculez les sommes de contrôle SHA-256, SHA-1 ou SHA-512 sur votre appareil, comparez-les à une valeur attendue et téléchargez la liste.",
+    "answer": "La somme de contrôle d’un fichier se calcule ici en SHA-256, SHA-1 ou SHA-512, sur votre appareil. Les fichiers sont lus par morceaux dans un worker, sans que leur contenu soit envoyé. Collez une valeur hexadécimale attendue pour vérifier qu’elle correspond. Avec plusieurs fichiers, vous obtenez un tableau de résultats et une liste de sommes de contrôle à télécharger. Une somme de contrôle identique ne prouve pas qu’un fichier est sûr.",
     "featureList": [
       "Tout type de fichier",
-      "Lecture du fichier par morceaux",
+      "Lecture par morceaux",
       "Aucun envoi de fichier"
     ],
     "steps": [
       "Choisissez les fichiers à vérifier.",
-      "Choisissez une somme de contrôle et comparez une valeur attendue.",
+      "Choisissez un type de somme de contrôle et comparez une valeur attendue.",
       "Téléchargez la liste des sommes de contrôle."
     ],
     "faq": [
       {
         "q": "Quelle somme de contrôle choisir ?",
-        "a": "SHA-256 est l’option par défaut. Choisissez SHA-1 ou SHA-512 pour correspondre à la valeur fournie avec votre fichier."
+        "a": "SHA-256 est proposé par défaut. Prenez SHA-1 ou SHA-512 si c’est le type de valeur fourni avec votre fichier."
       },
       {
         "q": "Une correspondance signifie-t-elle que le fichier est sûr ?",
-        "a": "Une correspondance confirme l’accord avec la somme de contrôle fournie. La confiance dépend de la provenance de cette valeur attendue."
+        "a": "Une correspondance confirme que le fichier concorde avec la somme de contrôle fournie. La confiance dépend de la provenance de cette valeur."
       },
       {
         "q": "Puis-je vérifier plusieurs fichiers ?",
@@ -38,18 +38,18 @@
     },
     "ui": {
       "action.checksum": "Somme de contrôle",
-      "actionHint.checksum": "Comparer à une somme de contrôle attendue",
+      "actionHint.checksum": "Comparer le fichier à une somme de contrôle attendue",
       "menuBadge": "FILE",
-      "menuLine": "Créez et comparez des sommes de contrôle.",
+      "menuLine": "Calculez et comparez des sommes de contrôle",
       "openGroup": "Ouvrir les sommes de contrôle",
-      "bubbleIdle": "Déposez vos fichiers.",
+      "bubbleIdle": "Déposez vos fichiers",
       "dropHint": "Tout type de fichier",
       "unsupportedNext": "Choisissez un fichier à vérifier.",
       "workspace": "Sommes de contrôle",
       "working": "Vérification…",
       "ready": "Vos sommes de contrôle sont prêtes.",
       "reset": "Recommencer",
-      "download": "Télécharger les sommes",
+      "download": "Télécharger la liste",
       "retry": "Réessayer",
       "file": "Fichier",
       "value": "Somme de contrôle",
@@ -62,7 +62,7 @@
       "help.checksum": "Collez une somme de contrôle attendue pour comparer. Chaque fichier a son propre résultat.",
       "done.checksum": "Vos sommes de contrôle sont prêtes.",
       "button.checksum": "Calculer les sommes",
-      "outcome.checksum": "Vous obtiendrez **une somme de contrôle par fichier** et une liste téléchargeable.",
+      "outcome.checksum": "Vous obtiendrez **une somme de contrôle par fichier** et une liste à télécharger.",
       "*": "Tout fichier",
       "text/plain": "Liste des sommes de contrôle"
     },
@@ -71,7 +71,7 @@
     "limitLabels": {},
     "errorMessages": {
       "invalid-options": "Ce choix de somme de contrôle n’est pas valide. Choisissez SHA-256, SHA-1 ou SHA-512.",
-      "intake-invalid": "Ces fichiers ne peuvent pas être vérifiés. Choisissez moins de fichiers.",
+      "intake-invalid": "Impossible de vérifier ces fichiers. Choisissez-en moins.",
       "file-unavailable": "Le fichier local n’est pas disponible. Choisissez-le à nouveau.",
       "file-not-found": "Le fichier local a été supprimé. Choisissez-le à nouveau.",
       "cancelled": "Vérification arrêtée. Recommencez quand vous voulez.",
@@ -84,10 +84,10 @@
   "presets": {
     "file-checksum": {
       "title": "Calculer la somme de contrôle d’un fichier",
-      "h1": "Calculez la somme de contrôle d’un fichier.",
-      "tagline": "Vérifiez vos fichiers avant de les utiliser.",
-      "description": "Calculez la somme de contrôle d’un fichier. Lisez tout fichier par morceaux sur votre appareil, comparez une valeur attendue et enregistrez une liste.",
-      "answer": "« Calculer la somme de contrôle d’un fichier » lit n’importe quel fichier par morceaux et calcule le SHA-256, le SHA-1 ou le SHA-512 sur votre appareil. Chaque fichier reçoit une somme de contrôle hexadécimale dans un tableau. Collez une valeur attendue pour la comparer à chaque résultat, puis téléchargez une liste des sommes de contrôle. Aucun fichier n’est envoyé. Une correspondance seule ne suffit pas à établir la confiance ni la sécurité.",
+      "h1": "Calculez une somme de contrôle",
+      "tagline": "Vérifiez vos fichiers avant de vous en servir",
+      "description": "Calculez la somme de contrôle d’un fichier, lu par morceaux sur votre appareil. Comparez-la à une valeur attendue et enregistrez la liste.",
+      "answer": "Cet outil lit n’importe quel fichier par morceaux et calcule son SHA-256, SHA-1 ou SHA-512 sur votre appareil. Chaque fichier reçoit une somme de contrôle hexadécimale dans un tableau. Collez une valeur attendue pour la comparer à chaque résultat, puis téléchargez la liste des sommes de contrôle. Aucun fichier n’est envoyé. Une correspondance ne suffit pas, à elle seule, à établir la confiance ni la sécurité.",
       "steps": [
         "Choisissez un fichier ou un lot.",
         "Collez la somme de contrôle hexadécimale attendue.",
@@ -96,7 +96,7 @@
       "faq": [
         {
           "q": "Le nom du fichier change-t-il la somme de contrôle ?",
-          "a": "Seul le contenu du fichier influe sur la somme de contrôle. Renommer un fichier ne change pas sa valeur."
+          "a": "Seul le contenu du fichier compte pour la somme de contrôle. Renommer un fichier ne change pas sa valeur."
         },
         {
           "q": "Que se passe-t-il avec un fichier vide ?",
@@ -104,16 +104,16 @@
         },
         {
           "q": "Les noms de fichiers peuvent-ils casser la liste ?",
-          "a": "Les caractères de contrôle et les séparateurs de chemin sont remplacés dans les noms de fichiers de la liste. Les noms d’origine restent visibles dans le tableau."
+          "a": "Les caractères de contrôle et les séparateurs de chemin sont remplacés dans les noms de la liste. Les noms d’origine restent visibles dans le tableau."
         }
       ]
     },
     "sha256-checksum": {
       "title": "Somme de contrôle SHA-256",
-      "h1": "Vérifiez une somme de contrôle SHA-256.",
-      "tagline": "Comparez votre copie avec la valeur attendue.",
-      "description": "Somme de contrôle SHA-256. Lisez tout fichier par morceaux sur votre appareil, comparez une valeur attendue et enregistrez une liste.",
-      "answer": "« Somme de contrôle SHA-256 » calcule l’empreinte SHA-256 de n’importe quel fichier par lecture incrémentale dans un worker sur votre appareil. Collez une valeur attendue en hexadécimal pour voir si elle correspond. Plusieurs fichiers sont vérifiés séparément et partagent une liste de sommes de contrôle téléchargeable. SHA-1 et SHA-512 sont aussi disponibles. Des sommes identiques confirment l’accord avec la valeur attendue, pas la sûreté de sa source.",
+      "h1": "Vérifiez une somme de contrôle SHA-256",
+      "tagline": "Comparez votre copie à la valeur attendue",
+      "description": "Somme de contrôle SHA-256 de tout fichier, lu par morceaux sur votre appareil. Comparez-la à une valeur attendue et enregistrez la liste.",
+      "answer": "« Somme de contrôle SHA-256 » calcule l’empreinte SHA-256 de n’importe quel fichier, par lecture progressive dans un worker sur votre appareil. Collez une valeur attendue en hexadécimal pour voir si elle correspond. Plusieurs fichiers sont vérifiés séparément et partagent une liste de sommes de contrôle à télécharger. SHA-1 et SHA-512 sont aussi disponibles. Des sommes identiques confirment l’accord avec la valeur attendue, pas que sa source soit sûre.",
       "steps": [
         "Choisissez un fichier ou un lot.",
         "Collez la somme de contrôle hexadécimale attendue.",
@@ -121,12 +121,12 @@
       ],
       "faq": [
         {
-          "q": "SHA-256 nécessite-t-il le fichier entier en mémoire ?",
-          "a": "Le worker calcule l’empreinte par morceaux de taille limitée, de façon incrémentale. Il ne charge pas une seconde copie complète pour Web Crypto."
+          "q": "SHA-256 a-t-il besoin du fichier entier en mémoire ?",
+          "a": "Le worker calcule l’empreinte progressivement, par morceaux de taille limitée. Il ne charge pas de seconde copie complète pour Web Crypto."
         },
         {
           "q": "Puis-je coller de l’hexadécimal en majuscules ?",
-          "a": "L’hexadécimal en majuscules et en minuscules est comparé de la même façon. Les espaces au début et à la fin sont ignorés."
+          "a": "Majuscules et minuscules sont comparées de la même façon. Les espaces au début et à la fin sont ignorés."
         },
         {
           "q": "Cet outil détecte-t-il les virus ?",

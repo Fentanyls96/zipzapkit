@@ -18,9 +18,9 @@
         "title": "Was das Werkzeug heute kann",
         "paragraphs": [
           "ZipZapKit bietet derzeit ein Werkzeug für Kontoauszüge im PDF-Format an. Es liest PDFs mit markierbarem Text, lässt dich die ausgelesenen Buchungen und Spalten prüfen und bearbeiten und exportiert Excel- oder CSV-Dateien. Scans ohne Textebene werden nicht unterstützt; OCR ist nicht enthalten.",
-          "Dateien werden in deinem Browser verarbeitet. Die Anwendung lädt weder deine Dateien noch Dateinamen noch daraus ausgelesene Werte auf unsere Server oder zu anderen hoch. Es ist weder ein Konto noch eine Anmeldung erforderlich.",
+          "Dateien werden in deinem Browser verarbeitet. Die Anwendung lädt weder deine Dateien noch Dateinamen oder daraus ausgelesene Werte auf unsere Server oder zu Dritten hoch. Es ist weder ein Konto noch eine Anmeldung erforderlich.",
           "Alle derzeit verfügbaren Funktionen sind kostenlos. Kostenlose Exporte umfassen die erste Seite des Kontoauszugs. Kostenpflichtige Funktionen, darunter der Export aller Seiten und das Verdecken von Konto- und Kontaktdaten, sind noch nicht verfügbar.",
-          "Der Beispiel-Kontoauszug ist fiktiv. Seine Identitäten, Kontodaten und Buchungen sind künstlich erzeugt."
+          "Der Beispiel-Kontoauszug ist fiktiv. Die darin enthaltenen Identitäten, Kontodaten und Buchungen sind künstlich erzeugt."
         ]
       },
       {
@@ -28,8 +28,8 @@
         "title": "Prüfe jedes Ergebnis",
         "paragraphs": [
           "Der Parser kann sich irren. Datumsangaben, Beschreibungen, Beträge, Buchungsrichtungen und die Spaltenerkennung können Fehler oder Auslassungen enthalten. Ein übereinstimmender Saldo prüft die Rechnung; er beweist nicht, dass der Kontoauszug richtig gelesen wurde.",
-          "Prüfe die Vorschau und jeden Export anhand des ursprünglichen Kontoauszugs, bevor du die Ergebnisse verwendest oder weitergibst. Du bist dafür verantwortlich zu entscheiden, ob das Ergebnis für deinen Zweck geeignet ist.",
-          "Das Werkzeug wird so bereitgestellt, wie es ist, ohne Gewähr für Richtigkeit, Vollständigkeit oder Eignung. Es ist keine Buchhaltungs-, Steuer- oder Rechtsberatung."
+          "Prüfe die Vorschau und jeden Export anhand des ursprünglichen Kontoauszugs, bevor du die Ergebnisse verwendest oder weitergibst. Ob das Ergebnis für deinen Zweck geeignet ist, entscheidest du in eigener Verantwortung.",
+          "Das Werkzeug wird im vorliegenden Zustand bereitgestellt, ohne Gewähr für Richtigkeit, Vollständigkeit oder Eignung. Es ist keine Buchhaltungs-, Steuer- oder Rechtsberatung."
         ]
       },
       {
@@ -86,7 +86,7 @@
         "id": "files",
         "title": "Deine Dateien bleiben auf deinem Gerät",
         "paragraphs": [
-          "Das ausgewählte PDF wird in deinem Browser gelesen und verarbeitet. Die Verarbeitung läuft in einem Worker, getrennt von der Seite. Die Anwendung sendet weder Dateibytes noch Dateinamen, aus dem Kontoauszug ausgelesene Werte oder bearbeitete Ergebnisse an unsere Server oder an andere. Exporte werden lokal erzeugt und auf dein Gerät heruntergeladen.",
+          "Das ausgewählte PDF wird in deinem Browser gelesen und verarbeitet. Die Verarbeitung läuft in einem Worker, getrennt von der Seite. Die Anwendung sendet weder Dateibytes noch Dateinamen, aus dem Kontoauszug ausgelesene Werte oder bearbeitete Ergebnisse an unsere Server oder an Dritte. Exporte werden lokal erzeugt und auf dein Gerät heruntergeladen.",
           "Die Website lädt ihre Programmressourcen und den fiktiven Beispiel-Kontoauszug herunter, um den Arbeitsbereich vorzubereiten. Nach dem ersten erfolgreichen Einlesen eines Kontoauszugs lädt sie das Excel-Exportmodul herunter, bevor die fertige Vorschau angezeigt wird. Bei diesen Downloads werden deine eigenen Dateien nicht hochgeladen. Es ist weder ein Konto noch eine Anmeldung erforderlich."
         ]
       },
@@ -122,7 +122,7 @@
         "id": "removing-licence",
         "title": "Gespeicherten Lizenzzugang entfernen",
         "paragraphs": [
-          "„Lizenz verwalten“ in der Kopfzeile bietet „Aus diesem Browser entfernen“ an. Dadurch werden das lokal gespeicherte Lizenztoken, die Installations-ID und der Checkout-Beleg entfernt und der kostenpflichtige Zugang hier deaktiviert. Ein Kauf wird dadurch nicht erstattet, die Lizenz auf dem Server nicht widerrufen und es werden keine Dateien im Arbeitsbereich gelöscht. Andere offene Tabs heben den Zugang auf, sobald sie die Aktualisierung des Browserspeichers erhalten. Auch das Löschen der Websitedaten entfernt die gespeicherte Lizenz; du brauchst dann deinen Code, um sie wieder zu aktivieren."
+          "„Lizenz verwalten“ in der Kopfzeile bietet „Aus diesem Browser entfernen“ an. Dadurch werden das lokal gespeicherte Lizenztoken, die Installations-ID und der Checkout-Beleg entfernt und der kostenpflichtige Zugang hier deaktiviert. Das erstattet keinen Kauf, widerruft die Lizenz nicht auf dem Server und löscht keine Dateien im Arbeitsbereich. In anderen offenen Tabs endet der Zugang, sobald sie die Aktualisierung des Browserspeichers erhalten. Auch das Löschen der Websitedaten entfernt die gespeicherte Lizenz; du brauchst dann deinen Code, um sie wieder zu aktivieren."
         ]
       },
       {

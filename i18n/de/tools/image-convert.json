@@ -1,19 +1,19 @@
 {
   "content": {
     "title": "Bildkonverter",
-    "h1": "Bilder konvertieren.",
-    "tagline": "JPG, PNG oder WebP. Ändere die Größe, wenn du magst.",
-    "description": "Bilder konvertieren, zuschneiden, drehen oder spiegeln, SVG in PNG umwandeln und Favicons erstellen. Vorschau und Download auf deinem Gerät.",
-    "answer": "Konvertiere Rastergrafiken, schneide sie zu, drehe oder spiegle sie, wandle bereinigte SVGs in PNG um oder erstelle Favicon-Pakete auf deinem Gerät. Eine Live-Vorschau zeigt Zuschnitt und Drehung vor dem Speichern. Welche Rasterformate unterstützt werden, hängt von den Decodern des Browsers ab; von Animationen wird das erste Einzelbild verwendet. Die Ergebnisse enthalten keine Metadaten der Quelle. HEIC und HEIF werden nicht unterstützt.",
+    "h1": "Bilder konvertieren",
+    "tagline": "JPG, PNG oder WebP – auf Wunsch in neuer Größe",
+    "description": "Bilder konvertieren, zuschneiden, drehen oder spiegeln, SVG in PNG umwandeln und Favicons erstellen – mit Vorschau und Download auf deinem Gerät.",
+    "answer": "Konvertiere Rastergrafiken, schneide sie zu, dreh oder spiegle sie, wandle bereinigte SVGs in PNG um oder erstelle Favicon-Pakete – alles auf deinem Gerät. Eine Live-Vorschau zeigt Zuschnitt und Drehung, bevor du speicherst. Welche Rasterformate unterstützt werden, hängt von den Decodern des Browsers ab; von Animationen wird das erste Einzelbild verwendet. Die Ergebnisse enthalten keine Metadaten der Quelle. HEIC und HEIF werden nicht unterstützt.",
     "featureList": [
       "Alle Funktionen kostenlos",
-      "Keine Datei-Uploads",
+      "Kein Upload deiner Dateien",
       "EXIF- und GPS-Metadaten werden entfernt"
     ],
     "steps": [
       "Öffne JPG, PNG oder WebP; andere Formate hängen von deinem Browser ab.",
-      "Wähle Format und Größe und konvertiere dann.",
-      "Vergleiche die Vorschau vor dem Herunterladen. Dateien können größer werden oder Details verlieren."
+      "Wähle Format und Größe und starte die Konvertierung.",
+      "Vergleiche vor dem Download die Vorschau. Dateien können größer werden oder Details verlieren."
     ],
     "faq": [
       {
@@ -41,20 +41,20 @@
         "a": "Die Größe hängt von Bild, Format, Qualität und Browser ab; ein Ergebnis kann größer sein. JPG und WebP können Details verlieren, also vergleiche die Vorschau."
       },
       {
-        "q": "Was passiert, wenn ein Bild fehlschlägt?",
-        "a": "Die anderen Bilder werden weiter verarbeitet. „Neu beginnen“ bricht den Stapel ab und löscht seine Ergebnisse."
+        "q": "Was passiert, wenn ein Bild nicht konvertiert werden kann?",
+        "a": "Die anderen Bilder werden weiter verarbeitet. „Neu beginnen“ bricht den Vorgang ab und löscht seine Ergebnisse."
       },
       {
         "q": "Wie groß darf ein Bild sein?",
-        "a": "Die Grenze liegt bei 40 Millionen Pixeln, doch der Browserspeicher kann schon früher knapp werden. Verkleinere größere Bilder zuerst in einer anderen App."
+        "a": "Die Grenze liegt bei 40 Millionen Pixeln, der Arbeitsspeicher des Browsers kann aber auch früher knapp werden. Verkleinere größere Bilder vorher in einer anderen App."
       },
       {
         "q": "Kann ich offline arbeiten?",
-        "a": "Sobald das Werkzeug bereit ist, brauchen das Konvertieren und das Erstellen einer ZIP-Datei keine Verbindung. Lass diese Seite geöffnet."
+        "a": "Sobald das Werkzeug bereit ist, funktionieren Konvertieren und ZIP-Erstellung ohne Internetverbindung. Lass diese Seite dabei geöffnet."
       },
       {
         "q": "Kann ich Bilder zuschneiden oder drehen?",
-        "a": "Wähle „Bild zuschneiden“ oder „Bild drehen“, nachdem du ein Bild abgelegt hast. Die Live-Vorschau folgt deinen Einstellungen, bevor du ein PNG speicherst."
+        "a": "Wähle „Bild zuschneiden“ oder „Bild drehen“, nachdem du ein Bild abgelegt hast. Die Live-Vorschau zeigt deine Einstellungen, bevor du ein PNG speicherst."
       },
       {
         "q": "Kann ich SVG in PNG umwandeln?",
@@ -176,7 +176,7 @@
       "outcomeReady.convert": "Du erhältst **{n} Bilder** als {format}.",
       "outcomeReady.convertOne": "Du erhältst **{n} Bild** als {format}.",
       "question.convert": "Welchen Bildtyp möchtest du?",
-      "help.convert": "Wähle JPG, PNG oder WebP. Ändere die Größe, wenn du magst.",
+      "help.convert": "Wähle JPG, PNG oder WebP – und auf Wunsch eine neue Größe.",
       "buttonPlain.convert": "Bilder konvertieren",
       "outcomePlain.convert": "Du erhältst **konvertierte Bilder**.",
       "done.convert": "Deine Dateien sind fertig.",
@@ -185,7 +185,7 @@
       "buttonPlain.crop": "Zuschnitt speichern",
       "outcomePlain.crop": "Du erhältst **ein PNG** des Bereichs, den du behältst.",
       "done.crop": "Deine Datei ist fertig.",
-      "question.rotate": "In welche Richtung soll es zeigen?",
+      "question.rotate": "Wie soll das Bild ausgerichtet sein?",
       "help.rotate": "Drehe oder spiegle das Bild. Prüfe die Vorschau vor dem Speichern.",
       "buttonPlain.rotate": "Gedrehtes Bild speichern",
       "outcomePlain.rotate": "Du erhältst **ein PNG** mit deinen Änderungen.",
@@ -205,7 +205,7 @@
       "outcome.convert": "Du erhältst **bis zu {n} Bilder** als {format}.",
       "outcome.convertOne": "Du erhältst **{n} Bild** als {format}, falls unterstützt.",
       "menuBadge": "IMG",
-      "actionHint.convert": "JPG, PNG oder WebP. Auch Größe ändern und komprimieren",
+      "actionHint.convert": "JPG, PNG oder WebP – auch Größe ändern und komprimieren",
       "action.convert": "Bilder konvertieren",
       "accountRequirement": "Kein Konto nötig.",
       "browserStorage": "Temporäre Dateien liegen im Browserspeicher oder im Arbeitsspeicher der Seite. „Neu beginnen“ versucht, sie zu löschen; nach dem Schließen eines Tabs können Dateien bis zu einem späteren Besuch erhalten bleiben. Bezahlter Zugang speichert außerdem Lizenz- und Kaufdaten.",
@@ -255,8 +255,8 @@
       "dimensions": "{width} × {height} px",
       "select": "Vorschau von {name}",
       "previewError": "Die Vorschau konnte nicht angezeigt werden. Du kannst das Ergebnis trotzdem herunterladen.",
-      "menuLine": "Format und Größe ändern, Bilder herunterladen.",
-      "bubbleIdle": "Leg deine Bilder ab.",
+      "menuLine": "Format und Größe ändern, Bilder herunterladen",
+      "bubbleIdle": "Leg deine Bilder hier ab",
       "dropHint": "JPG, PNG, WebP, AVIF oder GIF",
       "help": "Hilfe zu Bildern öffnen",
       "controls": "Dateisteuerung",
@@ -319,19 +319,19 @@
       "actionHint.stitch": "Bilder zu einem verbinden",
       "action.split": "Bild aufteilen",
       "actionHint.split": "Bild in nummerierte Kacheln schneiden",
-      "buttonPlain.watermark": "Wasserzeichen anwenden",
-      "outcomePlain.watermark": "Du erhältst von jedem Bild eine markierte Kopie.",
-      "buttonPlain.grayscale": "Graue Kopien erstellen",
+      "buttonPlain.watermark": "Wasserzeichen setzen",
+      "outcomePlain.watermark": "Du erhältst von jedem Bild eine Kopie mit Wasserzeichen.",
+      "buttonPlain.grayscale": "In Graustufen umwandeln",
       "outcomePlain.grayscale": "Du erhältst von jedem Bild eine Kopie in Grautönen.",
       "buttonPlain.pad": "Fläche ergänzen",
       "outcomePlain.pad": "Du erhältst Kopien mit zusätzlicher Fläche, passend zur Form.",
-      "buttonPlain.border": "Rahmen anwenden",
+      "buttonPlain.border": "Rahmen hinzufügen",
       "outcomePlain.border": "Du erhältst von jedem Bild eine gerahmte Kopie.",
       "buttonPlain.stitch": "Bilder zusammenfügen",
       "outcomePlain.stitch": "Du erhältst ein Bild in der angezeigten Reihenfolge.",
       "buttonPlain.split": "Bild aufteilen",
       "outcomePlain.split": "Du erhältst nummerierte Kacheln und eine ZIP-Datei.",
-      "extra.lock": "Kein Upload. Kein Konto.",
+      "extra.lock": "Kein Upload, kein Konto",
       "extra.placeholder": "Nur zur Verifizierung",
       "extra.hex": "Hex-Farbe",
       "extra.background": "Hintergrundfarbe",
@@ -344,17 +344,17 @@
       "extra.later": "Nach unten",
       "extra.reorder": "Zum Sortieren ziehen",
       "extra.sort": "Nach Name sortieren",
-      "extra.needTwo": "Füge zum Zusammenfügen ein weiteres Bild hinzu.",
+      "extra.needTwo": "Füge noch ein Bild hinzu, um sie zusammenzufügen.",
       "extra.tiles": "Kacheln",
       "extra.edited": "Deine bearbeiteten Bilder sind fertig.",
       "extra.batchSummary": "{converted} fertig, {skipped} übersprungen.",
       "extra.previewFailed": "Die Vorschau konnte nicht angezeigt werden. Prüfe das Bild und die Einstellungen.",
       "extra.scaled": "Das zusammengefügte Bild wurde verkleinert, damit es passt.",
-      "extra.jpegClear": "Wähle „Automatisch“, PNG oder WebP für eine transparente Füllung.",
-      "option.outputFormat.auto": "Behalte nach Möglichkeit das Quellformat bei.",
-      "option.outputFormat.image/jpeg": "Speichere als JPEG mit weißem Hintergrund.",
-      "option.outputFormat.image/png": "Behalte transparente Bereiche und speichere ohne Qualitätsverlust.",
-      "option.outputFormat.image/webp": "Behalte transparente Bereiche und lege die Qualität fest.",
+      "extra.jpegClear": "Für eine transparente Füllung wähle „Automatisch“, PNG oder WebP.",
+      "option.outputFormat.auto": "Behält wenn möglich das Quellformat.",
+      "option.outputFormat.image/jpeg": "Speichert als JPEG mit weißem Hintergrund.",
+      "option.outputFormat.image/png": "Behält transparente Bereiche und speichert ohne Qualitätsverlust.",
+      "option.outputFormat.image/webp": "Behält transparente Bereiche, die Qualität legst du fest.",
       "option.markPosition.top-left": "Platziere den Text in der oberen linken Ecke.",
       "option.markPosition.top": "Zentriere den Text am oberen Rand.",
       "option.markPosition.top-right": "Platziere den Text in der oberen rechten Ecke.",
@@ -372,12 +372,12 @@
       "option.markSpacing.normal": "Lass einen mittleren Abstand zwischen den Markierungen.",
       "option.markSpacing.dense": "Setze die Markierungen näher zusammen.",
       "option.padMode.ratio": "Ergänze Fläche, bis die gewählte Form erreicht ist.",
-      "option.padMode.border": "Ergänze an jedem Rand die gleiche Stärke.",
+      "option.padMode.border": "Füge an jedem Rand die gleiche Stärke hinzu.",
       "option.padRatio.1:1": "Mach Breite und Höhe gleich.",
       "option.padRatio.4:5": "Erstelle ein leicht hochformatiges Bild.",
       "option.padRatio.3:4": "Nutze ein klassisches Hochformat.",
       "option.padRatio.2:3": "Nutze ein hohes Fotoformat.",
-      "option.padRatio.9:16": "Nutze die Form eines hochkant gehaltenen Smartphone-Bildschirms.",
+      "option.padRatio.9:16": "Nutze das Hochformat eines Smartphone-Bildschirms.",
       "option.padRatio.16:9": "Nutze ein Breitbildformat.",
       "option.padRatio.4:3": "Nutze ein klassisches Querformat.",
       "option.padRatio.3:2": "Nutze ein breites Fotoformat.",
@@ -386,8 +386,8 @@
       "option.padFill.transparent": "Lass die neue Fläche transparent.",
       "option.stitchDirection.vertical": "Staple die Bilder von oben nach unten.",
       "option.stitchDirection.horizontal": "Reihe die Bilder von links nach rechts aneinander.",
-      "option.stitchFit.smallest": "Gleiche an die schmalste Breite oder geringste Höhe an.",
-      "option.stitchFit.largest": "Gleiche an die größte Breite oder größte Höhe an.",
+      "option.stitchFit.smallest": "Pass alle Bilder an die schmalste Breite oder geringste Höhe an.",
+      "option.stitchFit.largest": "Pass alle Bilder an die größte Breite oder Höhe an.",
       "option.stitchFit.none": "Zentriere jedes Bild in seiner eigenen Größe.",
       "option.grid.1x2": "Schneide eine Zeile mit zwei Kacheln.",
       "option.grid.2x1": "Schneide zwei Zeilen mit je einer Kachel.",
@@ -405,8 +405,8 @@
     "errorMessages": {
       "file-too-large": "Diese Datei überschreitet die Größengrenze. Wähle eine kleinere Datei.",
       "too-many-files": "Es wurden zu viele Dateien ausgewählt. Wähle weniger Dateien.",
-      "export-failed": "Der Download konnte nicht gespeichert werden. Versuche erneut, ihn herunterzuladen.",
-      "codec-unavailable": "Dieser Browser kann keine Bilder konvertieren. Versuche es mit einem neueren Browser.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Lade ihn noch einmal herunter.",
+      "codec-unavailable": "Dieser Browser kann keine Bilder konvertieren. Probier es mit einem neueren Browser.",
       "decode-unsupported": "Dieser Browser kann dieses Format nicht öffnen. Wähle ein anderes Bild.",
       "encode-unsupported": "Dieser Browser kann in diesem Format nicht speichern. Wähle JPG oder PNG.",
       "image-invalid": "Dieses Bild konnte nicht gelesen werden. Wähle eine andere Datei.",
@@ -416,19 +416,19 @@
       "cancelled": "Konvertierung angehalten. Beginne neu, wenn du so weit bist.",
       "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut aus.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie erneut aus.",
-      "internal-error": "Die Bilder konnten nicht verarbeitet werden. Versuche es erneut.",
+      "internal-error": "Die Bilder konnten nicht verarbeitet werden. Versuch es noch einmal.",
       "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
       "svg-invalid": "Diese SVG-Datei konnte nicht gelesen werden. Speichere zuerst eine kleinere, schlichte SVG-Datei.",
       "photo-invalid": "Dieses Foto konnte nicht sicher gelesen werden. Wähle eine intakte JPEG-, PNG- oder WebP-Datei.",
-      "storage-required": "Der lokale Speicher ist nicht verfügbar oder voll. Gib Speicherplatz frei und versuche es erneut."
+      "storage-required": "Der lokale Speicher ist nicht verfügbar oder voll. Gib Speicherplatz frei und versuch es noch einmal."
     }
   },
   "presets": {
     "png-to-jpg": {
       "title": "PNG in JPG umwandeln",
-      "h1": "PNG in JPG umwandeln.",
-      "tagline": "Leg deine PNGs ab. Erhalte JPGs.",
-      "description": "Wandle PNG-Bilder auf deinem Gerät in JPEG um. Wähle einen Hintergrund für transparente Bereiche und stelle die JPEG-Qualität vor dem Download ein.",
+      "h1": "PNG in JPG",
+      "tagline": "PNGs rein, JPGs raus",
+      "description": "Wandle PNG-Bilder auf deinem Gerät in JPEG um. Wähle einen Hintergrund für transparente Bereiche und stell vor dem Download die JPEG-Qualität ein.",
       "answer": "Hier wandelst du PNG-Bilder auf diesem Gerät in JPEG um, ohne sie hochzuladen. Transparente Bereiche werden mit der Hintergrundfarbe gefüllt, die du wählst, weil JPEG keine Transparenz kennt. Stelle die JPEG-Qualität ein, ändere bei Bedarf die Größe und vergleiche die Vorschau. Mehrere Dateien werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei. Metadaten der Quelle werden nicht übernommen.",
       "steps": [
         "Wähle die PNG-Bilder, die du konvertieren willst.",
@@ -438,11 +438,11 @@
       "faq": [
         {
           "q": "Was passiert mit transparenten Bereichen?",
-          "a": "JPEG kennt keine Transparenz, daher erhalten transparente Bereiche die Hintergrundfarbe, die du wählst. Voreingestellt ist Weiß."
+          "a": "JPEG kennt keine Transparenz, daher bekommen transparente Bereiche die Hintergrundfarbe, die du wählst. Voreingestellt ist Weiß."
         },
         {
           "q": "Wird das JPG kleiner als das PNG?",
-          "a": "Fotos werden meist kleiner, während flache Grafiken und Screenshots größer werden oder Artefakte zeigen können. Vergleiche Größe und Vorschau vor dem Herunterladen."
+          "a": "Fotos werden meist kleiner, Grafiken mit einfarbigen Flächen und Screenshots dagegen können größer werden oder Artefakte zeigen. Vergleiche Größe und Vorschau vor dem Download."
         },
         {
           "q": "Kann ich mehrere PNGs auf einmal konvertieren?",
@@ -452,10 +452,10 @@
     },
     "jpg-to-png": {
       "title": "JPG in PNG umwandeln",
-      "h1": "JPG in PNG umwandeln.",
-      "tagline": "Leg deine JPGs ab. Erhalte PNGs.",
+      "h1": "JPG in PNG",
+      "tagline": "JPGs rein, PNGs raus",
       "description": "Erstelle lokal ein PNG aus einem JPEG. PNG bewahrt die dekodierten Pixel, holt aber keine Details zurück, die die JPEG-Kompression entfernt hat.",
-      "answer": "Der Konverter dekodiert JPEG-Bilder auf diesem Gerät und speichert dieselben Pixel als PNG, ohne sie hochzuladen. PNG speichert diese Pixel exakt, es gehen also keine weiteren Details verloren, doch Details, die die JPEG-Kompression bereits entfernt hat, kommen nicht zurück. Dateien werden oft größer. Mehrere Bilder werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei. Metadaten der Quelle werden nicht übernommen.",
+      "answer": "Der Konverter dekodiert JPEG-Bilder auf diesem Gerät und speichert dieselben Pixel als PNG, ohne sie hochzuladen. PNG speichert diese Pixel exakt, es gehen also keine weiteren Details verloren – was die JPEG-Kompression schon entfernt hat, kommt aber nicht zurück. Dateien werden oft größer. Mehrere Bilder werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei. Metadaten der Quelle werden nicht übernommen.",
       "steps": [
         "Wähle die JPG-Bilder, die du konvertieren willst.",
         "Ändere die Größe, wenn du kleinere Bilder brauchst.",
@@ -472,15 +472,15 @@
         },
         {
           "q": "Bekommt das PNG einen transparenten Hintergrund?",
-          "a": "Nein. Ein JPG hat keine Transparenz, die erhalten bleiben könnte, daher ist das PNG vollständig deckend."
+          "a": "Nein. Ein JPG hat keine Transparenz, die erhalten bleiben könnte, daher ist das PNG komplett deckend."
         }
       ]
     },
     "webp-to-jpg": {
       "title": "WebP in JPG umwandeln",
-      "h1": "WebP in JPG umwandeln.",
-      "tagline": "Leg deine WebPs ab. Erhalte JPGs.",
-      "description": "Öffne WebP-Bilder mit dem Decoder deines Browsers und speichere JPEG-Kopien für Apps, die JPEG brauchen. Transparenz erhält deinen Hintergrund.",
+      "h1": "WebP in JPG",
+      "tagline": "WebPs rein, JPGs raus",
+      "description": "Öffne WebP-Bilder mit dem Decoder deines Browsers und speichere JPEG-Kopien für Apps, die JPEG brauchen. Transparente Pixel bekommen deinen Hintergrund.",
       "answer": "Der Konverter öffnet WebP-Bilder mit dem Decoder deines Browsers und speichert JPEG-Kopien auf diesem Gerät, ohne Upload. Transparente Pixel werden mit der Hintergrundfarbe gefüllt, die du wählst. Stelle die JPEG-Qualität und optional die Größe ein und vergleiche dann die Vorschau. Von animierten WebP-Dateien wird das erste Einzelbild verwendet. Mehrere Bilder werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei.",
       "steps": [
         "Wähle die WebP-Bilder, die du konvertieren willst.",
@@ -498,16 +498,16 @@
         },
         {
           "q": "Was passiert mit der Transparenz?",
-          "a": "Transparente Bereiche erhalten die Hintergrundfarbe, die du wählst, weil JPEG keine Transparenz kennt."
+          "a": "Transparente Bereiche bekommen die Hintergrundfarbe, die du wählst, weil JPEG keine Transparenz kennt."
         }
       ]
     },
     "jpg-to-webp": {
       "title": "JPG in WebP umwandeln",
-      "h1": "JPG in WebP umwandeln.",
-      "tagline": "Leg deine JPGs ab. Erhalte WebPs.",
+      "h1": "JPG in WebP",
+      "tagline": "JPGs rein, WebPs raus",
       "description": "Wandle JPEG-Fotos in WebP um, mit einstellbarer Qualität und optionaler Größenänderung. WebP gibt es nur, wenn dein Browser es kodieren kann.",
-      "answer": "Der Konverter kodiert JPEG-Fotos auf diesem Gerät neu als WebP, ohne sie hochzuladen. Wähle die Qualität, ändere bei Bedarf die Größe und vergleiche Größe und Vorschau vor dem Herunterladen. Die WebP-Ausgabe hängt vom Encoder deines Browsers ab, und die Seite sagt es dir, wenn er nicht verfügbar ist. Mehrere Fotos werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei.",
+      "answer": "Der Konverter kodiert JPEG-Fotos auf diesem Gerät neu als WebP, ohne sie hochzuladen. Wähle die Qualität, ändere bei Bedarf die Größe und vergleiche Größe und Vorschau vor dem Download. Die WebP-Ausgabe hängt vom Encoder deines Browsers ab; ist er nicht verfügbar, sagt dir die Seite das. Mehrere Fotos werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei.",
       "steps": [
         "Wähle die JPG-Fotos, die du konvertieren willst.",
         "Stelle die WebP-Qualität und optional die Größe ein.",
@@ -516,7 +516,7 @@
       "faq": [
         {
           "q": "Wird WebP kleiner als JPG?",
-          "a": "Oft, aber nicht immer. Es hängt vom Foto, von der gewählten Qualität und vom Encoder deines Browsers ab, also vergleiche die angezeigten Größen."
+          "a": "Oft, aber nicht immer. Das hängt vom Foto, von der gewählten Qualität und vom Encoder deines Browsers ab – vergleiche also die angezeigten Größen."
         },
         {
           "q": "Kann jeder Browser WebP erstellen?",
@@ -530,8 +530,8 @@
     },
     "png-to-webp": {
       "title": "PNG in WebP umwandeln",
-      "h1": "PNG in WebP umwandeln.",
-      "tagline": "Leg deine PNGs ab. Erhalte WebPs.",
+      "h1": "PNG in WebP",
+      "tagline": "PNGs rein, WebPs raus",
       "description": "Wandle PNG-Grafiken in WebP um und behalte die Transparenz. WebP nutzt die gewählte Qualität; vergleiche das Ergebnis vor dem Herunterladen.",
       "answer": "Der Konverter wandelt PNG-Grafiken und Screenshots auf diesem Gerät in WebP um, ohne Upload, und behält die Transparenz. WebP nutzt die Qualität, die du wählst, daher können sich feine Details ändern; vergleiche Vorschau und Größe vor dem Herunterladen. Die Ausgabe hängt vom WebP-Encoder deines Browsers ab. Mehrere Bilder werden gemeinsam konvertiert, mit einzelnen Downloads und einer ZIP-Datei.",
       "steps": [
@@ -556,10 +556,10 @@
     },
     "compress-jpg": {
       "title": "JPG komprimieren",
-      "h1": "JPG komprimieren.",
-      "tagline": "Leg deine JPGs ab. Wähle ihre Qualität.",
+      "h1": "JPG komprimieren",
+      "tagline": "JPGs ablegen, Qualität wählen",
       "description": "Kodiere JPEG-Fotos mit der gewählten Qualität neu. Vergleiche Größe und Vorschau; das Ergebnis kann größer sein als das Original.",
-      "answer": "Das Werkzeug kodiert JPEG-Fotos auf diesem Gerät und ohne Upload mit der Qualität neu, die du wählst. Niedrigere Qualität ergibt kleinere Dateien und sichtbarere Artefakte. Die Seite zeigt die neue Größe neben einer Vorschau, und ein Ergebnis kann größer als das Original sein, wenn die Quelle schon komprimiert war. Eine Größenänderung verkleinert die Datei weiter. Metadaten werden nicht übernommen.",
+      "answer": "Das Werkzeug kodiert JPEG-Fotos auf diesem Gerät und ohne Upload mit der Qualität neu, die du wählst. Niedrigere Qualität ergibt kleinere Dateien und sichtbarere Artefakte. Die Seite zeigt die neue Größe neben einer Vorschau; war die Quelle schon stark komprimiert, kann ein Ergebnis auch größer als das Original sein. Eine Größenänderung macht die Datei noch kleiner. Metadaten werden nicht übernommen.",
       "steps": [
         "Wähle die JPG-Fotos, die du komprimieren willst.",
         "Senke die Qualität oder schalte die Größenänderung ein.",
@@ -582,8 +582,8 @@
     },
     "resize-image": {
       "title": "Bildgröße ändern",
-      "h1": "Bildgröße ändern.",
-      "tagline": "Leg deine Bilder ab. Wähle ihre Größe.",
+      "h1": "Bildgröße ändern",
+      "tagline": "Bilder ablegen, Größe wählen",
       "description": "Passe Bilder in deine Abmessungen ein, mit gleichem Seitenverhältnis und ohne das Original je zu vergrößern. Lege die Grenzen vor dem Konvertieren fest.",
       "answer": "Das Werkzeug verkleinert Bilder auf diesem Gerät und ohne Upload, bis sie in die Breite und Höhe passen, die du festlegst. Die Proportionen bleiben erhalten, solange du das nicht ausschaltest, und ein Bild wird nie über seine Originalgröße hinaus vergrößert. Speichere als JPG, PNG oder WebP. Mehrere Bilder werden gemeinsam verkleinert, mit einzelnen Downloads und einer ZIP-Datei.",
       "steps": [
@@ -601,15 +601,15 @@
           "a": "Nein. Die Größenänderung verkleinert nur; ein Bild, das schon in deine Grenzen passt, behält seine Größe."
         },
         {
-          "q": "Kann ich die Größe eines ganzen Ordners voller Bilder ändern?",
-          "a": "Leg die Bilder zusammen ab. Für jedes gelten dieselben Grenzen, und du kannst es einzeln oder als ZIP-Datei herunterladen."
+          "q": "Kann ich die Bildgröße für einen ganzen Ordner ändern?",
+          "a": "Leg die Bilder zusammen ab. Für alle gelten dieselben Grenzen; lade sie einzeln oder als ZIP-Datei herunter."
         }
       ]
     },
     "crop-image": {
       "title": "Bild zuschneiden",
-      "h1": "Bild zuschneiden.",
-      "tagline": "Behalte den Teil, den du willst.",
+      "h1": "Bild zuschneiden",
+      "tagline": "Behalte den Ausschnitt, den du willst",
       "description": "Schneide ein Bild frei, quadratisch, in 4:3, 16:9 oder einem eigenen Verhältnis zu. Die Live-Vorschau zeigt das Ergebnis, während du den Bereich anpasst.",
       "steps": [
         "Wähle ein Bild zum Zuschneiden.",
@@ -630,12 +630,12 @@
           "a": "Die behaltenen Pixel werden als PNG ohne verlustbehaftete Kompression gespeichert. Das Bild ist nur kleiner, weil der abgeschnittene Bereich fehlt."
         }
       ],
-      "answer": "Das Werkzeug schneidet ein Bild auf den Bereich zu, den du auswählst, auf diesem Gerät und ohne Upload. Ziehe eine freie Auswahl auf oder fixiere sie auf quadratisch, 4:3, 16:9 oder ein eigenes Verhältnis, und verfolge die Live-Vorschau beim Anpassen. Das Ergebnis wird als PNG gespeichert, daher wird der behaltene Bereich nicht erneut komprimiert. Metadaten der Quelle werden nicht übernommen."
+      "answer": "Das Werkzeug schneidet ein Bild auf den Bereich zu, den du auswählst – auf diesem Gerät und ohne Upload. Zieh eine freie Auswahl auf oder leg sie auf Quadrat, 4:3, 16:9 oder ein eigenes Verhältnis fest und verfolge beim Anpassen die Live-Vorschau. Das Ergebnis wird als PNG gespeichert, daher wird der behaltene Bereich nicht erneut komprimiert. Metadaten der Quelle werden nicht übernommen."
     },
     "rotate-image": {
       "title": "Bild drehen",
-      "h1": "Bild drehen.",
-      "tagline": "Dreh es. Spiegle es.",
+      "h1": "Bild drehen",
+      "tagline": "Dreh es um oder spiegle es",
       "description": "Drehe ein Bild in Vierteldrehungen oder spiegle es horizontal und vertikal. Prüfe die Live-Vorschau und speichere das Ergebnis als PNG.",
       "steps": [
         "Wähle das Bild, das du drehen willst.",
@@ -660,9 +660,9 @@
     },
     "svg-to-png": {
       "title": "SVG in PNG umwandeln",
-      "h1": "SVG in PNG umwandeln.",
-      "tagline": "Gib deinem SVG eine Pixelgröße.",
-      "description": "Wandle SVG mit der gewünschten Breite und Höhe in PNG um. Skripte, Stile und externe Verweise werden vorher entfernt. Mehrere SVGs: einzelne PNGs und ZIP.",
+      "h1": "SVG in PNG",
+      "tagline": "Gib deinem SVG eine Pixelgröße",
+      "description": "Wandle SVG in der gewünschten Breite und Höhe in PNG um. Skripte, Stile und externe Verweise werden vorher entfernt. Mehrere SVGs: einzelne PNGs plus ZIP.",
       "steps": [
         "Wähle eine schlichte SVG-Datei.",
         "Lege Breite und Höhe des PNG fest.",
@@ -678,16 +678,16 @@
           "a": "Jede SVG-Datei wird einzeln und der Reihe nach verarbeitet. Lade die PNGs einzeln oder zusammen als ZIP-Datei herunter."
         },
         {
-          "q": "Stoppt ein fehlerhaftes SVG die übrigen?",
+          "q": "Stoppt ein fehlerhaftes SVG die anderen?",
           "a": "Diese Datei erhält eine Fehlermeldung, und die übrigen Dateien laufen weiter."
         }
       ],
-      "answer": "Der Konverter bereinigt SVG-Inhalte auf diesem Gerät und rendert PNG-Bilder in den gewählten Abmessungen. Skripte, Event-Handler, externe Bilder und externe Verweise werden vor dem Dekodieren entfernt. Mehrere SVG-Dateien laufen getrennt und ergeben einzelne PNG-Downloads und eine ZIP-Datei. Fehlgeschlagene Dateien stoppen die anderen nicht. Die Darstellung im Browser und der verfügbare Speicher können komplexe Zeichnungen einschränken."
+      "answer": "Der Konverter bereinigt SVG-Inhalte auf diesem Gerät und rendert PNG-Bilder in den gewählten Abmessungen. Skripte, Event-Handler, externe Bilder und externe Verweise werden vor dem Dekodieren entfernt. Mehrere SVG-Dateien laufen getrennt und ergeben einzelne PNG-Downloads und eine ZIP-Datei. Schlägt eine Datei fehl, laufen die anderen weiter. Die Darstellung im Browser und der verfügbare Speicher können komplexe Zeichnungen einschränken."
     },
     "favicon-generator": {
       "title": "Favicon erstellen",
-      "h1": "Favicon erstellen.",
-      "tagline": "Gib deiner Website ihr kleines Gesicht.",
+      "h1": "Favicon erstellen",
+      "tagline": "Ein kleines Gesicht für deine Website",
       "description": "Erstelle aus einem Bild eine Favicon-ZIP. Du erhältst favicon.ico mit Icons in 16×16, 32×32 und 48×48, PNG-Größen und ein fertiges HTML-Snippet.",
       "steps": [
         "Wähle ein Bild für dein Icon.",
@@ -712,8 +712,8 @@
     },
     "remove-exif": {
       "title": "Fotoinfos entfernen",
-      "h1": "Fotoinfos entfernen.",
-      "tagline": "Behalte das Bild. Lass die Infos zurück.",
+      "h1": "Fotoinfos entfernen",
+      "tagline": "Das Bild bleibt, die Infos gehen",
       "description": "Entferne Exif, Standort, Kommentare und andere Metadaten aus JPEG, PNG und WebP ohne Neukodierung. Prüfe die Infos vorab; mehrere Fotos als ZIP.",
       "answer": "Das Werkzeug schreibt JPEG-, PNG- und WebP-Container auf deinem Gerät neu, ohne die Bilddaten neu zu kodieren. Es entfernt Exif, XMP, Kommentare und andere unterstützte Metadaten und behält Farbprofile und Animationen bei. Die Anzeigeausrichtung von JPEGs bleibt in einem minimalen Exif-Eintrag erhalten. Prüfe die erkannten Infos vor dem Entfernen. Mehrere Fotos ergeben eine ZIP-Datei; beschädigte Container werden abgelehnt.",
       "steps": [
@@ -727,7 +727,7 @@
           "a": "Die Bilddaten werden ohne Neukodierung kopiert. Farbprofile und Animationsdaten bleiben erhalten."
         },
         {
-          "q": "Warum können Exif-Daten übrig bleiben?",
+          "q": "Warum bleiben manchmal Exif-Daten übrig?",
           "a": "Ein minimaler JPEG-Exif-Eintrag bewahrt bei Bedarf die Anzeigeausrichtung. Kameradaten, GPS, Vorschaubilder und MakerNotes werden entfernt."
         },
         {
@@ -742,8 +742,8 @@
     },
     "remove-photo-location": {
       "title": "Standort aus Foto entfernen",
-      "h1": "Standort aus Fotos entfernen.",
-      "tagline": "Teile das Bild ohne seinen Standort.",
+      "h1": "Standort aus Fotos entfernen",
+      "tagline": "Teile das Bild – ohne seinen Standort",
       "description": "Prüfe Fotos auf Standortdaten und entferne sie samt Kameradaten und Kommentaren. Die Bilddaten von JPEG, PNG und WebP bleiben unverändert.",
       "answer": "Das Werkzeug prüft die Metadaten von JPEG, PNG und WebP auf deinem Gerät und entfernt dann unterstützte Metadaten-Container, ohne das Bild neu zu kodieren. Vor dem Entfernen siehst du, ob GPS-Daten vorhanden sind, dazu erkannte Kamera, Datum, Software und Kommentare. Farbprofile, Animationen und die JPEG-Anzeigeausrichtung bleiben erhalten. Mehrere Fotos werden zusammen als ZIP-Datei heruntergeladen. Orte, die im Bild zu sehen sind, bleiben sichtbar.",
       "steps": [
@@ -771,15 +771,15 @@
       ]
     },
     "add-watermark-to-image": {
-      "title": "Wasserzeichen zu einem Bild hinzufügen",
-      "h1": "Wasserzeichen hinzufügen.",
-      "tagline": "Setze deinen Text auf ein Bild.",
+      "title": "Wasserzeichen in Bild einfügen",
+      "h1": "Wasserzeichen hinzufügen",
+      "tagline": "Dein Text auf deinem Bild",
       "description": "Füge einem Bild ein Text-Wasserzeichen hinzu. Wähle eine Ecke oder wiederhole es über das ganze Bild, prüfe die Vorschau und lade herunter.",
       "answer": "Setze mit einem Text-Wasserzeichen einen Namen, ein Datum oder eine Notiz auf ein Bild. Wähle Größe, Farbe und Position oder wiederhole die Markierung über das ganze Bild. Prüfe den Text in der Vorschau, bevor du jedes Bild oder eine ZIP-Datei speicherst. Ein sichtbares Wasserzeichen kennzeichnet eine Kopie, die andere trotzdem bearbeiten oder weitergeben können.",
       "steps": [
         "Wähle die Bilder, die du markieren willst.",
         "Gib deinen Text ein und prüfe seine Position in der Vorschau.",
-        "Wende das Wasserzeichen an und lade die Bilder herunter."
+        "Setz das Wasserzeichen und lade die Bilder herunter."
       ],
       "faq": [
         {
@@ -802,14 +802,14 @@
     },
     "watermark-id-copy": {
       "title": "Ausweiskopie mit Wasserzeichen versehen",
-      "h1": "Ausweiskopie mit Wasserzeichen versehen.",
-      "tagline": "Kennzeichne deine Kopie mit ihrem Zweck.",
+      "h1": "Ausweiskopie mit Wasserzeichen",
+      "tagline": "Zeig, wofür deine Kopie gedacht ist",
       "description": "Setze eine eigene Notiz quer über eine Ausweiskopie. Prüfe vor dem Herunterladen, ob das Dokument lesbar bleibt.",
-      "answer": "Setze eine Notiz auf eine Ausweiskopie, um zu zeigen, für wen sie ist oder wozu sie erstellt wurde. Das Werkzeug beginnt mit einer hellen, schrägen Markierung quer über das Bild. Den Text gibst du selbst ein, und in der Vorschau prüfst du, ob das Dokument lesbar bleibt, bevor du die markierte Kopie herunterlädst.",
+      "answer": "Setz eine Notiz auf eine Ausweiskopie, um zu zeigen, für wen sie ist oder wozu sie gemacht wurde. Das Werkzeug startet mit einer hellen, schrägen Markierung quer über das Bild. Den Text gibst du selbst ein, und in der Vorschau prüfst du, ob das Dokument lesbar bleibt, bevor du die markierte Kopie herunterlädst.",
       "steps": [
         "Wähle ein Bild deiner Ausweiskopie.",
         "Gib den Zweck ein und prüfe, ob die Kopie lesbar bleibt.",
-        "Wende das Wasserzeichen an und lade die markierte Kopie herunter."
+        "Setz das Wasserzeichen und lade die markierte Kopie herunter."
       ],
       "faq": [
         {
@@ -832,14 +832,14 @@
     },
     "black-and-white-image": {
       "title": "Bild schwarz-weiß machen",
-      "h1": "Bilder schwarz-weiß machen.",
-      "tagline": "Verwandle Farben in Grautöne.",
+      "h1": "Bilder in Schwarz-Weiß",
+      "tagline": "Aus Farben werden Grautöne",
       "description": "Mach ein Foto oder einen Screenshot schwarz-weiß. Prüfe die Grautöne in der Vorschau und speichere als JPG, PNG oder WebP.",
-      "answer": "„Schwarz-Weiß“ wandelt die Farben eines Bildes in Grautöne um. Das Bild behält seine Abmessungen, und PNG und WebP können transparente Bereiche behalten. Nutze es für ein einzelnes Bild oder einen ganzen Stapel und lade dann jedes Bild herunter oder sammle alle in einer ZIP-Datei.",
+      "answer": "„Schwarz-Weiß“ wandelt die Farben eines Bildes in Grautöne um. Das Bild behält seine Abmessungen, und PNG und WebP können transparente Bereiche behalten. Nutze es für ein einzelnes Bild oder für mehrere auf einmal und lade dann jedes Bild einzeln oder alle als ZIP-Datei herunter.",
       "steps": [
         "Wähle die Bilder, die schwarz-weiß werden sollen.",
         "Prüfe die Vorschau und wähle ein Ausgabeformat.",
-        "Erstelle die grauen Kopien und lade sie herunter."
+        "Erstelle die Schwarz-Weiß-Kopien und lade sie herunter."
       ],
       "faq": [
         {
@@ -858,9 +858,9 @@
     },
     "pad-image-to-square": {
       "title": "Bild quadratisch machen, ohne zuzuschneiden",
-      "h1": "Bilder quadratisch machen, ohne zuzuschneiden.",
-      "tagline": "Behalte das ganze Bild in einem Quadrat.",
-      "description": "Mach ein Bild quadratisch, indem du Fläche drumherum ergänzt. Wähle eine Farbe oder transparente Füllung und sieh das ganze Bild in der Vorschau.",
+      "h1": "Bilder quadratisch machen",
+      "tagline": "Das ganze Bild, im Quadrat",
+      "description": "Mach ein Bild quadratisch, indem du Fläche drumherum ergänzt. Wähle eine Farbe oder transparente Füllung und sieh dir das ganze Bild in der Vorschau an.",
       "answer": "Mach ein Bild quadratisch, indem du an der kürzeren Seite Fläche ergänzt. Das Bild wird zentriert und behält vor dem Kodieren seine Originalgröße und seine Pixel. Du kannst ein anderes Seitenverhältnis wählen oder ein eigenes eingeben. Fülle die zusätzliche Fläche mit einer beliebigen Farbe oder lass sie transparent, um das Bild auf einem anderen Hintergrund zu nutzen.",
       "steps": [
         "Wähle die Bilder, die du anpassen willst.",
@@ -883,11 +883,11 @@
       ]
     },
     "add-border-to-image": {
-      "title": "Rahmen zu einem Bild hinzufügen",
-      "h1": "Bildrahmen hinzufügen.",
-      "tagline": "Setze an jeder Seite den gleichen Rahmen.",
+      "title": "Bildrahmen hinzufügen",
+      "h1": "Ein Rahmen für dein Bild",
+      "tagline": "Gleich breit an jeder Seite",
       "description": "Füge einem Foto oder Screenshot einen gleichmäßigen Rahmen hinzu. Wähle Stärke und Farbe, prüfe die Vorschau und lade herunter.",
-      "answer": "Füge außen an jeder Kante eines Bildes einen gleichmäßigen Rahmen hinzu. Die Stärke ist ein Prozentsatz der kürzeren Seite. Das Bild innerhalb des Rahmens behält seine Originalabmessungen. Lege die Farbe fest und prüfe das Ergebnis in der Vorschau; lade dann ein Bild oder eine ZIP-Datei des ganzen Stapels herunter.",
+      "answer": "Füge außen an jeder Kante eines Bildes einen gleichmäßigen Rahmen hinzu. Die Stärke ist ein Prozentsatz der kürzeren Seite. Das Bild innerhalb des Rahmens behält seine Originalabmessungen. Lege die Farbe fest, prüfe das Ergebnis in der Vorschau und lade dann ein Bild oder alle als ZIP-Datei herunter.",
       "steps": [
         "Wähle die Bilder, die du einrahmen willst.",
         "Lege Stärke und Füllung des Rahmens fest.",
@@ -904,14 +904,14 @@
         },
         {
           "q": "Verdeckt der Rahmen das Bild?",
-          "a": "Der Rahmen ergänzt Fläche außerhalb deines Bildes. Jede Seite erhält die gleiche Stärke."
+          "a": "Der Rahmen kommt außen um dein Bild herum. Jede Seite bekommt die gleiche Stärke."
         }
       ]
     },
     "combine-images-vertically": {
       "title": "Bilder untereinander zusammenfügen",
-      "h1": "Bilder untereinander zusammenfügen.",
-      "tagline": "Staple deine Bilder zu einem langen Bild.",
+      "h1": "Bilder untereinander zusammenfügen",
+      "tagline": "Staple deine Bilder zu einem langen Bild",
       "description": "Staple Fotos oder Screenshots zu einem langen Bild. Ändere die Reihenfolge, lege einen Abstand fest und wähle, wie die Breiten angepasst werden.",
       "answer": "Füge zwei oder mehr Bilder in der Reihenfolge zusammen, die du festlegst. Staple sie für einen langen Screenshot untereinander oder setze sie nebeneinander. Du kannst ihre Breiten oder Höhen angleichen oder jedes Bild in seiner eigenen Größe lassen. Füge einen Abstand hinzu, damit jedes Bild Raum bekommt.",
       "steps": [
@@ -936,10 +936,10 @@
     },
     "split-image-grid": {
       "title": "Bild in ein Raster aufteilen",
-      "h1": "Bild in Kacheln aufteilen.",
-      "tagline": "Erhalte nummerierte Kacheln und eine ZIP-Datei.",
+      "h1": "Bild in Kacheln aufteilen",
+      "tagline": "Nummerierte Kacheln, dazu ein ZIP",
       "description": "Schneide ein Bild in ein Raster aus nummerierten Kacheln. Wähle Zeilen und Spalten oder erstelle quadratische Kacheln und lade eine ZIP-Datei herunter.",
-      "answer": "Teile ein Bild in ein Raster auf und erhalte nummerierte Dateien in Leserichtung. Lade die Kacheln einzeln oder zusammen als ZIP-Datei herunter. Bei quadratischen Kacheln wird das Bild vor dem Aufteilen um seine Mitte zugeschnitten. Für ein Raster in sozialen Netzwerken beginnst du mit der letzten Kachel und postest den Rest in umgekehrter Reihenfolge.",
+      "answer": "Teile ein Bild in ein Raster auf – die Dateien sind in Leserichtung nummeriert. Lade die Kacheln einzeln oder zusammen als ZIP-Datei herunter. Bei quadratischen Kacheln wird das Bild vor dem Aufteilen um seine Mitte zugeschnitten. Für ein Raster in sozialen Netzwerken beginnst du mit der letzten Kachel und postest den Rest in umgekehrter Reihenfolge.",
       "steps": [
         "Wähle das Bild, das du aufteilen willst.",
         "Wähle das Raster oder gib Zeilen und Spalten ein.",
@@ -952,11 +952,11 @@
         },
         {
           "q": "Welche Kachel sollte ich zuerst posten?",
-          "a": "Raster in sozialen Netzwerken zeigen den neuesten Beitrag zuerst. Poste zuerst die letzte nummerierte Kachel und arbeite dich rückwärts vor."
+          "a": "In sozialen Netzwerken steht der neueste Beitrag im Raster ganz vorn. Poste zuerst die letzte nummerierte Kachel und arbeite dich rückwärts vor."
         },
         {
-          "q": "Wohin gehen überzählige Pixel?",
-          "a": "Überzählige Pixel gehen an die ersten Zeilen und Spalten. Wähle „Quadratische Kacheln erstellen“ für gleich große Quadrate, die aus der Mitte geschnitten werden."
+          "q": "Was passiert mit überzähligen Pixeln?",
+          "a": "Überzählige Pixel kommen zu den ersten Zeilen und Spalten. Wähle „Quadratische Kacheln erstellen“ für gleich große Quadrate aus der Mitte."
         }
       ]
     }

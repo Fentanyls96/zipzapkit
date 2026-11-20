@@ -1,14 +1,14 @@
 {
   "content": {
     "title": "Estratto conto in Excel",
-    "h1": "Estratto conto in Excel.",
-    "tagline": "Trascina il PDF. Controlla le cifre. Esporta.",
-    "description": "Converti un estratto conto PDF in Excel o CSV. Controlla i saldi, modifica le righe e correggi le colonne prima di scaricare.",
-    "answer": "Converti in Excel o CSV gli estratti conto PDF con testo selezionabile, anche quelli protetti da password. Legge decimali con punto o virgola, separatori delle migliaia, importi con segno e nomi dei mesi in inglese, olandese o francese. Se manca l’anno, si usano le date stampate sull’estratto conto. Controlla righe e saldi prima di esportare. I file restano sul tuo dispositivo. Le scansioni richiedono un livello di testo; il controllo dei saldi non verifica ogni valore.",
+    "h1": "Estratto conto in Excel",
+    "tagline": "Trascina il PDF, controlla le cifre, esporta",
+    "description": "Converti un estratto conto PDF in Excel o CSV. Controlla i saldi, modifica le righe e sistema le colonne prima di scaricarlo.",
+    "answer": "Converti in Excel o CSV gli estratti conto PDF con testo selezionabile, anche quelli protetti da password. Vengono letti decimali con punto o virgola, separatori delle migliaia, importi con segno e nomi dei mesi in inglese, olandese o francese. Se manca l’anno, vengono usate le date stampate sull’estratto conto. Controlla righe e saldi prima di esportare. I file restano sul tuo dispositivo. Le scansioni richiedono un livello di testo e il controllo dei saldi non verifica ogni valore.",
     "featureList": [
-      "Elaborato sul tuo dispositivo",
-      "Nessun file caricato",
-      "Nessun accesso richiesto"
+      "Elaborazione sul tuo dispositivo",
+      "Nessun caricamento di file",
+      "Non serve accedere"
     ],
     "steps": [
       "Usa un PDF con testo selezionabile. Inserisci la password, se richiesta.",
@@ -26,7 +26,7 @@
       },
       {
         "q": "Quali formati di data posso leggere?",
-        "a": "Le date possono usare barre, punti, il formato ISO con l’anno all’inizio o i nomi dei mesi in inglese, olandese e francese, comprese abbreviazioni e anni a due cifre. Se manca l’anno, si usa il periodo o la data stampati sull’estratto conto; scegli «Ordine della data» quando le date numeriche sono ambigue."
+        "a": "Le date possono usare barre, punti, il formato ISO con l’anno all’inizio o i nomi dei mesi in inglese, olandese e francese, comprese abbreviazioni e anni a due cifre. Se manca l’anno, si usa il periodo o la data stampati sull’estratto conto; scegli «Formato data» quando le date numeriche sono ambigue."
       },
       {
         "q": "Posso leggere descrizioni su più righe e più conti?",
@@ -38,10 +38,10 @@
       },
       {
         "q": "E se le colonne sembrano sbagliate?",
-        "a": "Scegli «Correggi colonne» per spostare i confini e assegnare un ruolo a ogni colonna. Applicandoli, tutte le pagine vengono rilette e le tue modifiche vengono sostituite."
+        "a": "Scegli «Correggi colonne» per spostare i confini e assegnare un ruolo a ogni colonna. Quando li applichi, tutte le pagine vengono rilette e le tue modifiche sostituite."
       },
       {
-        "q": "Il mio estratto conto lascia questo dispositivo?",
+        "q": "Il mio estratto conto esce da questo dispositivo?",
         "a": "Il tuo PDF viene letto nel tuo browser. Il contenuto dei file non viene caricato."
       },
       {
@@ -75,7 +75,7 @@
     ],
     "paramLabels": {
       "password": "Password del PDF",
-      "dateOrder": "Ordine della data",
+      "dateOrder": "Formato data",
       "auto": "Automatico",
       "mdy": "Mese / giorno / anno",
       "dmy": "Giorno / mese / anno",
@@ -89,7 +89,7 @@
       "menuBadge": "PDF",
       "actionHint.statement": "Righe e saldi da controllare, poi esporta",
       "action.statement": "Estratto conto in Excel",
-      "accountRequirement": "Nessun account necessario.",
+      "accountRequirement": "Non serve un account.",
       "browserStorage": "I file temporanei usano l’archiviazione del browser o la memoria della pagina. «Ricomincia» prova a cancellarli; le schede chiuse possono lasciare file fino a una visita successiva. L’accesso a pagamento salva anche dati di licenza e di pagamento.",
       "application/pdf": "PDF",
       "text/csv": "CSV",
@@ -101,8 +101,8 @@
       "working": "Elaborazione…",
       "reset": "Ricomincia",
       "progress": "Lettura delle pagine",
-      "previewNote": "Confronta le righe con il tuo PDF. Saldi coincidenti non confermano ogni valore.",
-      "dateNote": "Cambiare l’ordine della data rilegge il PDF e sostituisce le tue modifiche.",
+      "previewNote": "Confronta le righe con il tuo PDF. Anche se i saldi coincidono, non tutti i valori sono confermati.",
+      "dateNote": "Se cambi il formato data, il PDF viene riletto e le tue modifiche sostituite.",
       "passed": "I saldi tornano",
       "totals-verified": "I totali tornano",
       "failed": "{n} righe da controllare",
@@ -130,7 +130,7 @@
       "rowUnchecked": "Non verificato",
       "opening": "Saldo iniziale",
       "closing": "Saldo finale",
-      "problemsFirst": "Prima le segnalate",
+      "problemsFirst": "Prima le righe segnalate",
       "grid": "Movimenti dell’estratto conto",
       "gridHelp": "Usa le frecce per spostarti. Premi Invio per modificare, Tab per salvare o Esc per annullare; un punto indica una modifica.",
       "status": "Stato",
@@ -150,7 +150,7 @@
       "invalidAmount": "Questo importo non è valido. Usa il formato numerico dell’estratto conto o lascialo vuoto.",
       "invalidDate": "Questa data non è valida. Usa AAAA-MM-GG o lasciala vuota.",
       "fixColumns": "Correggi colonne",
-      "columnsHelp": "Sposta le linee e scegli il ruolo di ogni colonna. Applicando questa disposizione, tutte le pagine vengono rilette e le tue modifiche vengono sostituite.",
+      "columnsHelp": "Sposta le linee e scegli il ruolo di ogni colonna. Se applichi questa disposizione, tutte le pagine vengono rilette e le tue modifiche sostituite.",
       "applyColumns": "Applica colonne",
       "closeColumns": "Chiudi l’editor",
       "addColumn": "Dividi colonna",
@@ -178,8 +178,8 @@
       "exportPage": "Pagina di origine",
       "exportCheck": "Controllo",
       "exportSheet": "Movimenti",
-      "menuLine": "Controlla le righe, poi scarica Excel.",
-      "bubbleIdle": "Trascina il tuo estratto conto.",
+      "menuLine": "Controlla le righe e scarica in Excel",
+      "bubbleIdle": "Trascina qui l’estratto conto",
       "dropHint": "PDF · Testo selezionabile",
       "example.before": "01/02  Mercato Cedar 1          98.02   1,729.33\n01/03  Accredito stipendio 2   311.53   2,040.86\n01/04  Abbonamento metro 3      88.73   1,952.13",
       "example.after": "Data|Descrizione|Addebito|Accredito|Saldo\n2026-01-02|Mercato Cedar 1|98.02||1,729.33\n2026-01-03|Accredito stipendio 2||311.53|2,040.86\n2026-01-04|Abbonamento metro 3|88.73||1,952.13",

@@ -1,13 +1,13 @@
 {
   "content": {
     "title": "QR codes et codes-barres",
-    "h1": "Lisez et créez des QR codes.",
-    "tagline": "Lisez les codes de vos images ou créez les vôtres.",
-    "description": "Lisez les QR codes et les codes-barres de vos images. Créez une image QR unique ou un ZIP à partir d’une liste.",
-    "answer": "Utilisez les outils de codes pour lire les QR codes et les codes-barres de photos et de captures d’écran, puis enregistrez les résultats en CSV. Pour créer un QR code, saisissez un texte ou un lien et choisissez PNG ou SVG. Pour créer plusieurs codes à la fois, ajoutez une liste avec une valeur par ligne.",
+    "h1": "Lisez et créez des QR codes",
+    "tagline": "Lisez les codes de vos images, ou créez les vôtres",
+    "description": "Lisez les QR codes et les codes-barres de vos images. Créez une seule image QR ou un ZIP à partir d’une liste.",
+    "answer": "Les outils de codes lisent les QR codes et les codes-barres de vos photos et captures d’écran, puis enregistrent les résultats en CSV. Pour créer un QR code, saisissez un texte ou un lien et choisissez PNG ou SVG. Pour en créer plusieurs à la fois, ajoutez une liste avec une valeur par ligne.",
     "featureList": [
       "Lisez les codes de vos images",
-      "Créez des codes PNG ou SVG",
+      "Créez des codes en PNG ou SVG",
       "Enregistrez un lot en ZIP"
     ],
     "steps": [
@@ -17,16 +17,16 @@
     ],
     "faq": [
       {
-        "q": "Le lecteur ouvre-t-il un lien ?",
-        "a": "Il affiche l’adresse complète en texte brut pour que vous puissiez d’abord la vérifier."
+        "q": "Le lecteur ouvre-t-il les liens ?",
+        "a": "Il affiche l’adresse complète en texte brut, pour que vous puissiez d’abord la vérifier."
       },
       {
         "q": "Une image peut-elle contenir plusieurs codes ?",
-        "a": "Le lecteur cherche jusqu’à 20 codes dans chaque image."
+        "a": "Le lecteur cherche jusqu’à 20 codes par image."
       },
       {
         "q": "Et si aucun code n’est trouvé ?",
-        "a": "Essayez une image plus nette où le code apparaît en entier."
+        "a": "Essayez une image plus nette, où le code est visible en entier."
       },
       {
         "q": "À qui appartient la marque QR Code ?",
@@ -52,7 +52,7 @@
       "svg": "SVG"
     },
     "ui": {
-      "menuLine": "Lisez et créez des codes.",
+      "menuLine": "Lisez et créez des codes",
       "menuBadge": "IMG",
       "openGroup": "Ouvrir les outils de codes",
       "image/png": "PNG",
@@ -66,15 +66,15 @@
       "application/zip": "ZIP",
       "bubbleIdle": "Déposez des images ou une liste",
       "dropHint": "Images, TXT ou CSV",
-      "unsupportedNext": "Choisissez une image ou une liste TXT ou CSV.",
+      "unsupportedNext": "Choisissez une image, ou une liste TXT ou CSV.",
       "action.read-qr": "Lire des QR codes",
       "action.read-barcode": "Lire des codes-barres",
       "action.generate": "Créer un QR code",
       "action.generate-list": "Créer des QR codes",
-      "actionHint.read-qr": "Obtenir le texte d’images de QR codes.",
-      "actionHint.read-barcode": "Obtenir les valeurs d’images de codes-barres.",
-      "actionHint.generate": "Transformer texte ou lien en QR code.",
-      "actionHint.generate-list": "Créer une image QR par ligne.",
+      "actionHint.read-qr": "Extraire le texte d’images de QR codes",
+      "actionHint.read-barcode": "Extraire les valeurs d’images de codes-barres",
+      "actionHint.generate": "Transformer un texte ou un lien en QR code",
+      "actionHint.generate-list": "Créer une image QR par ligne",
       "readButton": "Lire les codes",
       "listButton": "Créer les QR codes",
       "downloadCsv": "Télécharger le CSV",
@@ -84,14 +84,14 @@
       "working": "Traitement…",
       "preview": "Aperçu du QR code",
       "previewEmpty": "Saisissez un texte ou un lien pour voir l’aperçu.",
-      "readEmpty": "Lisez les images pour voir leurs codes ici.",
+      "readEmpty": "Lisez les images pour afficher leurs codes ici.",
       "noCodes": "Aucun code trouvé. Essayez une image plus nette.",
       "linkWarning": "Vérifiez l’adresse avant de l’ouvrir.",
-      "listOutcome": "Obtenez un ZIP d’images QR numérotées.",
+      "listOutcome": "Vous obtiendrez un ZIP d’images QR numérotées.",
       "skipped": "{skipped} lignes vides ignorées.",
       "skippedOne": "{skipped} ligne vide ignorée.",
-      "privacy": "Aucun envoi. Aucun compte.",
-      "downloadError": "Échec du téléchargement. Réessayez."
+      "privacy": "Aucun envoi, aucun compte",
+      "downloadError": "Le téléchargement a échoué. Réessayez."
     },
     "sampleLabels": {},
     "featureLabels": {},
@@ -100,25 +100,25 @@
       "listValues": "Valeurs par liste"
     },
     "errorMessages": {
-      "invalid-input": "Choisissez les fichiers prévus pour cette action et réessayez.",
-      "invalid-options": "Vérifiez les options et réessayez.",
-      "image-invalid": "Cette image n’a pas pu être ouverte. Essayez une autre copie.",
+      "invalid-input": "Choisissez les fichiers prévus pour cette action, puis réessayez.",
+      "invalid-options": "Vérifiez les options, puis réessayez.",
+      "image-invalid": "Impossible d’ouvrir cette image. Essayez une autre copie.",
       "reader-unavailable": "Le lecteur n’a pas pu démarrer. Rechargez la page.",
       "too-long": "Ce texte est trop long. Raccourcissez-le ou baissez la correction d’erreurs.",
       "low-contrast": "Ces couleurs sont trop proches. Choisissez un premier plan plus foncé ou un fond plus clair.",
       "size-too-small": "Cette taille est trop petite. Augmentez-la ou choisissez SVG.",
-      "empty-list": "La liste est vide. Ajoutez une valeur et réessayez.",
-      "too-many-lines": "La liste contient trop de valeurs. Utilisez-en 500 au maximum.",
-      "cancelled": "L’action s’est arrêtée. Réessayez."
+      "empty-list": "La liste est vide. Ajoutez une valeur, puis réessayez.",
+      "too-many-lines": "La liste contient trop de valeurs. Gardez-en 500 au maximum.",
+      "cancelled": "L’action a été interrompue. Réessayez."
     }
   },
   "presets": {
     "qr-code-reader": {
-      "title": "Lecteur de QR code à partir d’images",
-      "h1": "Lisez les QR codes de vos images.",
-      "tagline": "Voyez le texte derrière un QR code.",
-      "description": "Lisez les QR codes de captures d’écran et de photos. Vérifiez le texte et téléchargez un CSV.",
-      "answer": "Le lecteur de QR code extrait le texte des QR codes présents sur des photos et des captures d’écran. Ajoutez des images, lisez les codes et vérifiez le texte complet avant de décider quoi en faire. Le résultat affiche chaque code séparément. Vous pouvez aussi télécharger un CSV avec le nom du fichier, le format et le texte.",
+      "title": "Lecteur de QR code depuis une image",
+      "h1": "Lisez les QR codes de vos images",
+      "tagline": "Voyez ce que contient un QR code",
+      "description": "Lisez les QR codes de vos captures d’écran et de vos photos. Vérifiez le texte et téléchargez un CSV.",
+      "answer": "Le lecteur de QR code extrait le texte des QR codes présents sur vos photos et captures d’écran. Ajoutez des images, lisez les codes et vérifiez le texte complet avant de décider quoi en faire. Chaque code s’affiche séparément dans le résultat. Vous pouvez aussi télécharger un CSV avec le nom du fichier, le format et le texte.",
       "steps": [
         "Ajoutez des captures d’écran ou des photos.",
         "Lisez les QR codes.",
@@ -126,16 +126,16 @@
       ],
       "faq": [
         {
-          "q": "Le lecteur ouvre-t-il un lien ?",
-          "a": "Il affiche l’adresse complète en texte brut pour que vous puissiez d’abord la vérifier."
+          "q": "Le lecteur ouvre-t-il les liens ?",
+          "a": "Il affiche l’adresse complète en texte brut, pour que vous puissiez d’abord la vérifier."
         },
         {
           "q": "Une image peut-elle contenir plusieurs codes ?",
-          "a": "Le lecteur cherche jusqu’à 20 codes dans chaque image."
+          "a": "Le lecteur cherche jusqu’à 20 codes par image."
         },
         {
           "q": "Et si aucun code n’est trouvé ?",
-          "a": "Essayez une image plus nette où le code apparaît en entier."
+          "a": "Essayez une image plus nette, où le code est visible en entier."
         },
         {
           "q": "À qui appartient la marque QR Code ?",
@@ -148,11 +148,11 @@
       }
     },
     "barcode-reader": {
-      "title": "Lecteur de codes-barres à partir d’images",
-      "h1": "Lisez les codes-barres de vos images.",
-      "tagline": "Obtenez les chiffres et le texte des codes-barres.",
-      "description": "Lisez des codes-barres comme EAN et Code 128 dans des images. Vérifiez les valeurs et enregistrez-les en CSV.",
-      "answer": "Le lecteur de codes-barres extrait les valeurs d’images de codes-barres, comme les étiquettes produit EAN et le Code 128. Ajoutez des images des étiquettes à lire et vérifiez les valeurs affichées à côté de chaque format. Téléchargez le CSV pour garder une liste avec le nom du fichier source de chaque code.",
+      "title": "Lecteur de codes-barres depuis une image",
+      "h1": "Lisez les codes-barres de vos images",
+      "tagline": "Récupérez les chiffres et le texte des codes-barres",
+      "description": "Lisez des codes-barres comme EAN et Code 128 dans vos images. Vérifiez les valeurs et enregistrez-les en CSV.",
+      "answer": "Le lecteur de codes-barres extrait les valeurs des codes-barres en image, comme les étiquettes produit EAN ou le Code 128. Ajoutez des images des étiquettes à lire, puis vérifiez les valeurs affichées à côté de chaque format. Téléchargez le CSV pour garder une liste avec le nom du fichier source de chaque code.",
       "steps": [
         "Ajoutez vos images de codes-barres.",
         "Lisez les codes-barres.",
@@ -164,16 +164,16 @@
           "a": "Les formats pris en charge incluent EAN, UPC, Code 39 et Code 128."
         },
         {
-          "q": "Le lecteur ouvre-t-il un lien ?",
-          "a": "Il affiche l’adresse complète en texte brut pour que vous puissiez d’abord la vérifier."
+          "q": "Le lecteur ouvre-t-il les liens ?",
+          "a": "Il affiche l’adresse complète en texte brut, pour que vous puissiez d’abord la vérifier."
         },
         {
           "q": "Une image peut-elle contenir plusieurs codes ?",
-          "a": "Le lecteur cherche jusqu’à 20 codes dans chaque image."
+          "a": "Le lecteur cherche jusqu’à 20 codes par image."
         },
         {
           "q": "Et si aucun code n’est trouvé ?",
-          "a": "Essayez une image plus nette où le code apparaît en entier."
+          "a": "Essayez une image plus nette, où le code est visible en entier."
         },
         {
           "q": "À qui appartient la marque QR Code ?",
@@ -187,10 +187,10 @@
     },
     "qr-code-generator": {
       "title": "Générateur de QR code pour textes et liens",
-      "h1": "Créez un QR code.",
-      "tagline": "Transformez un texte ou un lien en QR code.",
+      "h1": "Créez un QR code",
+      "tagline": "Transformez un texte ou un lien en QR code",
       "description": "Créez un QR code à partir d’un texte ou d’un lien. Prévisualisez les couleurs et téléchargez un PNG ou un SVG.",
-      "answer": "Le générateur de QR code transforme un texte ou un lien en image scannable. Saisissez le contenu exact que le code doit contenir, puis réglez les couleurs, la taille et la correction d’erreurs. Vérifiez l’aperçu en direct et téléchargez un PNG à partager ou un SVG à redimensionner et à imprimer.",
+      "answer": "Le générateur de QR code transforme un texte ou un lien en image scannable. Saisissez exactement le contenu que le code doit porter, puis réglez les couleurs, la taille et la correction d’erreurs. Vérifiez l’aperçu en direct et téléchargez un PNG à partager, ou un SVG à redimensionner et à imprimer.",
       "steps": [
         "Saisissez un texte ou un lien.",
         "Vérifiez l’aperçu et choisissez un format.",
@@ -203,11 +203,11 @@
         },
         {
           "q": "Qu’est-ce que la correction d’erreurs ?",
-          "a": "Elle aide un lecteur à retrouver le texte si une partie du code est abîmée. Les niveaux plus élevés laissent moins de place pour le texte."
+          "a": "Elle aide un lecteur à retrouver le texte si une partie du code est abîmée. Plus le niveau est élevé, moins il reste de place pour le texte."
         },
         {
-          "q": "Puis-je utiliser des couleurs personnalisées ?",
-          "a": "Oui. Choisissez un premier plan foncé et un fond clair bien contrastés."
+          "q": "Puis-je utiliser mes propres couleurs ?",
+          "a": "Oui. Choisissez un premier plan foncé et un fond clair, bien contrastés."
         },
         {
           "q": "À qui appartient la marque QR Code ?",
@@ -221,19 +221,19 @@
     },
     "bulk-qr-code-generator": {
       "title": "Générateur de QR codes en masse depuis une liste",
-      "h1": "Créez des QR codes en masse.",
-      "tagline": "Transformez une liste en ZIP de QR codes.",
-      "description": "Créez un QR code par ligne à partir d’une liste TXT ou CSV. Téléchargez des fichiers PNG ou SVG numérotés dans un ZIP.",
-      "answer": "Le générateur de QR codes en masse crée un code distinct pour chaque ligne non vide d’un fichier TXT ou CSV. Placez une valeur sur chaque ligne, choisissez PNG ou SVG et téléchargez le ZIP. Les images sont numérotées dans l’ordre de la liste : vous pouvez ainsi les rapprocher des valeurs d’origine.",
+      "h1": "Créez des QR codes en masse",
+      "tagline": "Transformez une liste en un ZIP de QR codes",
+      "description": "Créez un QR code par ligne à partir d’une liste TXT ou CSV. Téléchargez des fichiers PNG ou SVG numérotés, réunis dans un ZIP.",
+      "answer": "Le générateur de QR codes en masse crée un code distinct pour chaque ligne non vide d’un fichier TXT ou CSV. Placez une valeur par ligne, choisissez PNG ou SVG et téléchargez le ZIP. Les images sont numérotées dans l’ordre de la liste : vous pouvez ainsi les faire correspondre aux valeurs d’origine.",
       "steps": [
-        "Placez une valeur sur chaque ligne.",
+        "Placez une valeur par ligne.",
         "Ajoutez la liste et choisissez un format.",
         "Téléchargez le ZIP de codes numérotés."
       ],
       "faq": [
         {
-          "q": "Comment organiser la liste ?",
-          "a": "Placez une valeur sur chaque ligne, sans en-tête."
+          "q": "Comment présenter la liste ?",
+          "a": "Placez une valeur par ligne, sans en-tête."
         },
         {
           "q": "Que deviennent les lignes vides ?",
@@ -249,7 +249,7 @@
         }
       ],
       "ui": {
-        "bubbleIdle": "Déposez votre liste de codes",
+        "bubbleIdle": "Déposez votre liste",
         "dropHint": "TXT ou CSV"
       }
     }

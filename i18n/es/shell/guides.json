@@ -1,14 +1,14 @@
 [
   {
     "slug": "bank-statement-pdf-to-excel",
-    "title": "Convertir un extracto bancario PDF a Excel",
+    "title": "Convertir un extracto bancario en PDF a Excel",
     "description": "Convierte un extracto bancario en PDF a Excel o CSV en tu propio dispositivo y comprueba las filas con los saldos impresos en el extracto.",
-    "answer": "Suelta el PDF del extracto en la caja de abajo. Los movimientos se leen en tu dispositivo y pasan a una tabla con fechas, descripciones, cargos, abonos y saldo. Cada fila se comprueba con el saldo acumulado impreso en el extracto, así que un importe mal leído queda marcado antes de que exportes a Excel o CSV.",
+    "answer": "Suelta el PDF del extracto en la caja de abajo. Los movimientos se leen en tu dispositivo y pasan a una tabla con fechas, descripciones, cargos, abonos y saldo. Cada fila se compara con el saldo acumulado impreso en el extracto, así que un importe mal leído queda marcado antes de que exportes a Excel o CSV.",
     "tool": "bank-pdf-to-excel",
     "steps": [
       "Suelta un PDF de extracto con texto seleccionable.",
       "Mira la línea de estado: indica si los saldos cuadran.",
-      "Abre cualquier fila marcada y corrígela según tu PDF.",
+      "Abre cualquier fila marcada y corrígela con tu PDF delante.",
       "Descarga en Excel o CSV."
     ],
     "sections": [
@@ -47,8 +47,8 @@
   {
     "slug": "merge-pdf-without-uploading",
     "title": "Unir archivos PDF sin subirlos",
-    "description": "Combina PDF e imágenes en un solo PDF en tu navegador. Los archivos se quedan en tu dispositivo; puedes comprobarlo si te desconectas de internet.",
-    "answer": "Suelta tus PDF en la caja de abajo, ponlos en el orden que quieras y descarga un único PDF combinado. El trabajo lo hace tu navegador en tu propio dispositivo, así que los archivos nunca se envían a un servidor. Las imágenes JPG y PNG pueden ir en el mismo montón y se convierten en páginas.",
+    "description": "Combina PDF e imágenes en un solo PDF desde tu navegador. Los archivos no salen de tu dispositivo, y puedes comprobarlo desconectándote de internet.",
+    "answer": "Suelta tus PDF en la caja de abajo, ponlos en el orden que quieras y descarga un único PDF combinado. El trabajo lo hace tu navegador en tu propio dispositivo, así que los archivos nunca se envían a un servidor. También puedes incluir imágenes JPG y PNG, que se convierten en páginas.",
     "tool": "merge-pdf",
     "steps": [
       "Suelta los PDF, y cualquier imagen JPG o PNG, en la caja.",
@@ -72,7 +72,7 @@
       },
       {
         "q": "¿Puedo unir un PDF protegido con contraseña?",
-        "a": "Desbloquéalo primero con Desbloquear PDF, usando la contraseña que ya tienes. Después une el archivo desbloqueado."
+        "a": "Primero desbloquéalo con Desbloquear PDF, usando la contraseña que ya tienes. Después une el archivo desbloqueado."
       },
       {
         "q": "¿Unir PDF reduce la calidad?",
@@ -94,7 +94,7 @@
     "steps": [
       "Suelta dos o más archivos CSV.",
       "Revisa la vista previa: cada encabezado aparece una vez.",
-      "Combínalos y descarga la tabla única."
+      "Combínalos y descarga la tabla resultante."
     ],
     "sections": [
       {

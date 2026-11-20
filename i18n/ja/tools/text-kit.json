@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "テキストツール",
-    "h1": "テキストファイルを編集。",
-    "tagline": "データは手元に。",
+    "h1": "テキストファイルを編集",
+    "tagline": "データは、手元に",
     "description": "字幕の変換、文字化けの修正、ファイルの比較、構造化データの整形ができます。",
     "answer": "テキストツールでは、字幕の変換、字幕のタイミング調整、テキストのUTF-8への変換、二つのファイルの比較ができます。JSON、YAML、XMLの整形、検証、変換にも対応しています。JSONの整形では、数値リテラルと文字列のエスケープを元の書き方のまま残します。複数のデータファイルを整形した場合は、個別の結果かZIPでダウンロードできます。",
     "featureList": [
@@ -23,7 +23,7 @@
       },
       {
         "q": "複数のファイルを選べますか？",
-        "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+        "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
       },
       {
         "q": "ファイルの上限はどれくらいですか？",
@@ -125,27 +125,27 @@
       "action.srt-to-vtt": "SRTをVTTに変換",
       "actionHint.srt-to-vtt": "WebVTTの字幕ファイルを作成します。",
       "button.srt-to-vtt": "字幕を変換",
-      "outcome.srt-to-vtt": "VTTファイルを作成します。",
+      "outcome.srt-to-vtt": "VTTファイルができます。",
       "action.vtt-to-srt": "VTTをSRTに変換",
       "actionHint.vtt-to-srt": "字幕番号付きのSRTファイルを作成します。",
       "button.vtt-to-srt": "字幕を変換",
-      "outcome.vtt-to-srt": "SRTファイルを作成します。",
+      "outcome.vtt-to-srt": "SRTファイルができます。",
       "action.shift-subtitle-timing": "字幕のタイミングをずらす",
       "actionHint.shift-subtitle-timing": "字幕を早めたり遅らせたりします。",
       "button.shift-subtitle-timing": "字幕をずらす",
-      "outcome.shift-subtitle-timing": "タイミングを変えた字幕ファイルを作成します。",
+      "outcome.shift-subtitle-timing": "タイミングを変えた字幕ファイルができます。",
       "action.convert-to-utf8": "UTF-8に変換",
       "actionHint.convert-to-utf8": "文字化けしたテキストを読み取り、UTF-8で保存します。",
       "button.convert-to-utf8": "文字コードを変換",
-      "outcome.convert-to-utf8": "UTF-8に変換したファイルを作成します。",
+      "outcome.convert-to-utf8": "UTF-8に変換したコピーができます。",
       "action.csv-utf8-for-excel": "ExcelのCSV文字化けを修正",
       "actionHint.csv-utf8-for-excel": "Excelで読めるUTF-8のCSVを保存します。",
       "button.csv-utf8-for-excel": "CSVを修正",
-      "outcome.csv-utf8-for-excel": "UTF-8のCSVファイルを作成します。",
+      "outcome.csv-utf8-for-excel": "UTF-8のCSVファイルができます。",
       "action.compare-text-files": "テキストファイルを比較",
       "actionHint.compare-text-files": "変更点をパッチとHTMLレポートで確認します。",
       "button.compare-text-files": "ファイルを比較",
-      "outcome.compare-text-files": "変更点はパッチとHTMLレポートで受け取れます。",
+      "outcome.compare-text-files": "変更点は、パッチとHTMLレポートで確認できます。",
       "text/plain": "テキスト",
       "application/json": "JSON",
       "application/x-ndjson": "JSONL",
@@ -229,13 +229,13 @@
       "warning.dropped-region": "削除したREGIONブロック：{count}件。",
       "warning.dropped-note": "削除したNOTEブロック：{count}件。",
       "warning.dropped-cue-settings": "配置設定を削除した字幕：{count}件。",
-      "bubbleIdle": "ここにどうぞ。",
+      "bubbleIdle": "ここにどうぞ",
       "menuLine": "テキストの変換と比較",
       "menuBadge": "TXT",
       "openGroup": "テキストツールを開く",
       "workspace": "テキストツール",
       "working": "処理中…",
-      "ready": "準備ができたらどうぞ。",
+      "ready": "いつでもどうぞ。",
       "complete": "できあがり。",
       "reset": "最初からやり直す",
       "download": "ダウンロード",
@@ -248,14 +248,14 @@
       "removeFile": "{name}を取り除く",
       "removeSymbol": "×",
       "addFiles": "ファイルを追加",
-      "privacyLine": "アップロードなし。登録不要。",
+      "privacyLine": "アップロードなし、登録不要",
       "dropLabel": "テキストファイルをドロップ",
       "dropHint": "テキスト、字幕、データのファイル",
       "dropHint.application/json": "JSONファイル",
       "dropHint.application/yaml": "YAMLファイル",
       "dropHint.application/xml": "XMLファイル",
       "unsupportedNext": "対応しているテキストか字幕のファイルを選んでください。",
-      "valid": "有効です。",
+      "valid": "問題ありません。",
       "invalid": "確認が必要です。",
       "errorLocation": "{line}行目、{col}列目。",
       "errorPath": "JSONパス：{path}。",
@@ -286,37 +286,37 @@
       "optionLabel.keepComments.false": "コメントを削除",
       "yamlIndentNote": "タブを選んでいても、YAMLの字下げにはスペースを使います。",
       "action.json-formatter": "JSONを整形",
-      "actionHint.json-formatter": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.json-formatter": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.json-formatter": "JSONを整形",
-      "outcome.json-formatter": "JSONファイルを作成します。",
+      "outcome.json-formatter": "JSONファイルができます。",
       "action.json-validator": "JSONを検証",
-      "actionHint.json-validator": "ファイルごとに検証します。ダウンロードやZIPはありません。",
+      "actionHint.json-validator": "ファイルごとに検証します。ダウンロードやZIPは作成しません。",
       "button.json-validator": "JSONを検証",
       "outcome.json-validator": "検証では、ダウンロード用のファイルは作成しません。",
       "action.minify-json": "JSONを圧縮",
-      "actionHint.minify-json": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.minify-json": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.minify-json": "JSONを圧縮",
-      "outcome.minify-json": "JSONファイルを作成します。",
+      "outcome.minify-json": "JSONファイルができます。",
       "action.yaml-to-json": "YAMLをJSONに変換",
-      "actionHint.yaml-to-json": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.yaml-to-json": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.yaml-to-json": "YAMLをJSONに変換",
-      "outcome.yaml-to-json": "JSONファイルを作成します。",
+      "outcome.yaml-to-json": "JSONファイルができます。",
       "action.json-to-yaml": "JSONをYAMLに変換",
-      "actionHint.json-to-yaml": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.json-to-yaml": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.json-to-yaml": "JSONをYAMLに変換",
-      "outcome.json-to-yaml": "YAMLファイルを作成します。",
+      "outcome.json-to-yaml": "YAMLファイルができます。",
       "action.xml-formatter": "XMLを整形",
-      "actionHint.xml-formatter": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.xml-formatter": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.xml-formatter": "XMLを整形",
-      "outcome.xml-formatter": "XMLファイルを作成します。",
+      "outcome.xml-formatter": "XMLファイルができます。",
       "action.xml-to-json": "XMLをJSONに変換",
-      "actionHint.xml-to-json": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.xml-to-json": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.xml-to-json": "XMLをJSONに変換",
-      "outcome.xml-to-json": "JSONファイルを作成します。",
+      "outcome.xml-to-json": "JSONファイルができます。",
       "action.json-to-xml": "JSONをXMLに変換",
-      "actionHint.json-to-xml": "複数のファイルは、個別の結果とZIPで受け取れます。",
+      "actionHint.json-to-xml": "複数のファイルは、個別の結果とZIPで保存できます。",
       "button.json-to-xml": "JSONをXMLに変換",
-      "outcome.json-to-xml": "XMLファイルを作成します。"
+      "outcome.json-to-xml": "XMLファイルができます。"
     },
     "sampleLabels": {},
     "featureLabels": {},
@@ -353,8 +353,8 @@
   "presets": {
     "srt-to-vtt": {
       "title": "SRTをVTTに変換",
-      "h1": "SRTをVTTに。",
-      "tagline": "SRT字幕をWebで使えるように。",
+      "h1": "SRTをVTTに変換",
+      "tagline": "SRT字幕を、Webで使える形に",
       "description": "SRT字幕を、ブラウザの動画プレーヤー用のWebVTTに変換。字幕のタイミングもずらせます。",
       "answer": "「SRTをVTTに変換」は、SRT字幕を、ブラウザの動画プレーヤー向けのWebVTTに変換します。WEBVTTヘッダーを付け、ミリ秒の前はドットにします。CRLFの改行、UTF-8のBOM、字幕番号の抜けがあるSRTも読み込めます。太字、斜体、下線のタグは残ります。それ以外のタグは削除して件数を表示し、字幕の文字はそのまま残します。",
       "steps": [
@@ -379,8 +379,8 @@
     },
     "vtt-to-srt": {
       "title": "VTTをSRTに変換",
-      "h1": "VTTをSRTに。",
-      "tagline": "WebVTT字幕をSRTとして使えるように。",
+      "h1": "VTTをSRTに変換",
+      "tagline": "WebVTT字幕を、SRTとして使える形に",
       "description": "WebVTTを、字幕番号とカンマ区切りのミリ秒を使うSRT字幕に変換。字幕の文字は読みやすく残します。",
       "answer": "「VTTをSRTに変換」は、時刻の「時」を省いた字幕も含めて、WebVTT字幕をSRTに変換します。字幕に一から番号を振り、ミリ秒の前をカンマにするので、プレーヤーでSRTとして読み込めます。削除したSTYLE・REGION・NOTEブロックと配置設定は、件数を表示します。話者タグを削除しても、せりふは残ります。",
       "steps": [
@@ -405,8 +405,8 @@
     },
     "shift-subtitle-timing": {
       "title": "字幕のタイミングをずらす",
-      "h1": "字幕のタイミングをずらす。",
-      "tagline": "SRTやVTTの字幕を、早めたり遅らせたり。",
+      "h1": "字幕のタイミングをずらす",
+      "tagline": "SRTやVTTの字幕を、早めたり遅らせたり",
       "description": "SRTやWebVTTの字幕のタイミングをミリ秒単位でずらして同期。開始する字幕を選べ、形式はそのままです。",
       "answer": "「字幕のタイミングをずらす」は、SRTやWebVTTの字幕の時刻を、正または負のミリ秒数でずらします。開始する字幕とそれ以降の字幕は、すべて一緒に動きます。終了時刻がゼロ以前になる字幕は削除し、開始時刻が負のまま残った字幕はゼロから始めます。初期設定では、ダウンロードは元の字幕形式のままです。",
       "steps": [
@@ -431,8 +431,8 @@
     },
     "convert-to-utf8": {
       "title": "文字化けテキストをUTF-8に変換",
-      "h1": "テキストをUTF-8に。",
-      "tagline": "テキストファイルの文字化けを解消。",
+      "h1": "テキストをUTF-8に",
+      "tagline": "テキストファイルの文字化けを解消",
       "description": "Shift_JIS、GBKなどの文字コードをUTF-8に変換して文字化けを修正。ダウンロード前にプレビューで確認できます。",
       "answer": "GBK、Shift_JIS、Windows-1251などのテキストをUTF-8に変換します。文字コードの自動判定は統計的な推定なので、短いファイルでは誤ることがあります。プレビューを確認し、必要なら元の文字コードを選び直してください。ダウンロードではファイル名と拡張子は変わらず、改行コードはそのまま残すか変更するかを選べます。",
       "steps": [
@@ -457,8 +457,8 @@
     },
     "csv-utf8-for-excel": {
       "title": "ExcelのCSV文字化けをUTF-8で修正",
-      "h1": "Excel用にCSVの文字化けを修正。",
-      "tagline": "アクセント付きの文字や中国語も、Excelで読めるように。",
+      "h1": "ExcelのCSV文字化けを解消",
+      "tagline": "アクセント付きの文字も中国語も、Excelで読めるように",
       "description": "CSVをBOM付きのUTF-8に変換。アクセント付きの文字や中国語の文字を、Excelで正しく読めるようにします。",
       "answer": "Excelが文字コードを認識しやすくなるバイトオーダーマーク（BOM）を付けて、CSVをUTF-8に変換します。データはCSVのままで、ファイル名も変わりません。ダウンロードの前に、アクセント付きの文字や中国語の文字が正しいかをプレビューで確認し、おかしい場合は元の文字コードを選び直してください。",
       "steps": [
@@ -483,8 +483,8 @@
     },
     "compare-text-files": {
       "title": "テキストファイルを比較",
-      "h1": "二つのテキストファイルを比較。",
-      "tagline": "変更前と変更後の違いを確認。",
+      "h1": "二つのテキストファイルを比較",
+      "tagline": "変更前と変更後の違いを確認",
       "description": "二つのテキストファイルを比較し、HTMLレポートとunified形式のパッチを保存。大文字・小文字、空白、改行コードの違いを無視するかも選べます。",
       "answer": "「テキストファイルを比較」では、一つ目に元のファイル、二つ目に変更後のファイルを選んで比較します。単体で開けるHTMLレポートと、元のテキストを変更後のテキストに変換できるunified形式のパッチをダウンロードできます。設定した条件でファイルが一致する場合、ダウンロードは不要です。レポートはネットワークに接続しなくても開けます。",
       "steps": [
@@ -509,8 +509,8 @@
     },
     "json-formatter": {
       "title": "JSON整形",
-      "h1": "JSONを整形。",
-      "tagline": "データは手元に。",
+      "h1": "JSONを整形",
+      "tagline": "データは、手元に",
       "description": "JSONファイルをこの端末で整形。数値リテラルと文字列のエスケープは元の書き方のまま残します。",
       "answer": "「JSON整形」は、厳密なJSONに読みやすい字下げを加えます。大きな整数や元の小数の書き方を含む数値リテラルと、文字列のエスケープは、元の書き方のまま残ります。スペースかタブを選んで、JSONファイルをダウンロードしてください。キーが重複している場合は警告を表示します。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
@@ -533,14 +533,14 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "json-validator": {
       "title": "JSON検証",
-      "h1": "JSONを検証。",
-      "tagline": "データは手元に。",
+      "h1": "JSONを検証",
+      "tagline": "データは、手元に",
       "description": "厳密なJSONをこの端末で検証。構文エラーの行と列を、ファイルをダウンロードせずに確認できます。",
       "answer": "「JSON検証」は、厳密なJSONをこの端末で確認し、有効かどうかを表示します。問題のある最初のトークンを、一から数えた行番号と列番号で示します。重複したキーは、警告として別に数えます。検証ではファイルやZIPは作成せず、入力の修復も行いません。単独のスカラー値も受け付けます。",
       "steps": [
@@ -563,16 +563,16 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "minify-json": {
       "title": "JSON圧縮",
-      "h1": "JSONを圧縮。",
-      "tagline": "データは手元に。",
+      "h1": "JSONを圧縮",
+      "tagline": "データは、手元に",
       "description": "JSONのトークン間の空白をこの端末で削除。数値リテラルと文字列内のスペースはそのまま残します。",
-      "answer": "「JSON圧縮」は、この端末でトークン間の空白を削除し、圧縮したJSONをダウンロードできるようにします。文字列内のスペース、文字列のエスケープ、大きな整数、小数の書き方は元のまま残ります。入力は厳密なJSONである必要があり、コメントや末尾のカンマは使えません。複数のファイルでは、個別の結果とZIPを用意します。",
+      "answer": "「JSON圧縮」は、この端末でトークン間の空白を削除し、コンパクトなJSONとしてダウンロードできます。文字列内のスペース、文字列のエスケープ、大きな整数、小数の書き方は元のまま残ります。入力は厳密なJSONである必要があり、コメントや末尾のカンマは使えません。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
         "JSONファイルを選びます。",
         "JSONを圧縮します。",
@@ -593,14 +593,14 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "yaml-to-json": {
       "title": "YAMLをJSONに変換",
-      "h1": "YAMLをJSONに。",
-      "tagline": "データは手元に。",
+      "h1": "YAMLをJSONに",
+      "tagline": "データは、手元に",
       "description": "YAMLをこの端末でJSONに変換。YAML 1.2か1.1を選べて、大きな整数もそのまま残します。",
       "answer": "「YAMLをJSONに変換」は、設定ファイルを初期設定のYAML 1.2で変換します。YAML 1.1を選ばない限り、NOのような語は文字列のままです。大きな整数はそのまま保たれます。複数の文書はJSON配列になり、不明なタグは警告付きで通常の値になります。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
@@ -627,14 +627,14 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "json-to-yaml": {
       "title": "JSONをYAMLに変換",
-      "h1": "JSONをYAMLに。",
-      "tagline": "データは手元に。",
+      "h1": "JSONをYAMLに",
+      "tagline": "データは、手元に",
       "description": "厳密なJSONを、この端末で読みやすいYAMLに変換。大きな整数はそのまま残し、紛らわしい文字列は引用符で囲みます。",
       "answer": "「JSONをYAMLに変換」は厳密なJSONを変換し、JavaScriptで安全に扱える数値の範囲を超える整数も保ちます。真偽値、数値、nullとして読まれうる文字列は、YAMLとの互換性のために引用符で囲みます。長い行は折り返しません。字下げを選んで、YAMLをダウンロードしてください。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
@@ -661,14 +661,14 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "xml-formatter": {
       "title": "XML整形",
-      "h1": "XMLを整形。",
-      "tagline": "データは手元に。",
+      "h1": "XMLを整形",
+      "tagline": "データは、手元に",
       "description": "XMLをこの端末で整形、圧縮、検証。混在内容と保持指定された空白はそのまま残します。",
       "answer": "「XML整形」は、字下げを加えたり要素間の空白を削除したりする前に、文書を検証します。混在内容、CDATA、処理命令、保持指定された空白は、元の配置を保ちます。属性は二重引用符で囲み、文字参照は文字にして、必要な箇所はXMLのエスケープを行います。実体宣言と未定義の実体は受け付けません。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
@@ -695,14 +695,14 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "xml-to-json": {
       "title": "XMLをJSONに変換",
-      "h1": "XMLをJSONに。",
-      "tagline": "データは手元に。",
+      "h1": "XMLをJSONに",
+      "tagline": "データは、手元に",
       "description": "XMLをこの端末でJSONに変換。簡易形式のオブジェクトか、内容の順番を保つJsonMLを選べます。",
       "answer": "「XMLをJSONに変換」は、データ型を推測せずに文書を変換します。簡易形式では、ルート要素の名前を残し、属性名の先頭に@を付け、繰り返される子要素を配列にまとめます。数字のIDも含め、テキストは文字列のままです。JsonMLは要素、属性、テキストとその順番を保ちます。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
@@ -733,14 +733,14 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     },
     "json-to-xml": {
       "title": "JSONをXMLに変換",
-      "h1": "JSONをXMLに。",
-      "tagline": "データは手元に。",
+      "h1": "JSONをXMLに",
+      "tagline": "データは、手元に",
       "description": "JSONをこの端末でXMLに変換。@付きの属性を持つ簡易形式のオブジェクトか、JsonMLの配列を読み込みます。",
       "answer": "「JSONをXMLに変換」は、簡易形式のオブジェクトかJsonMLの配列を変換します。簡易形式では、@で始まるキーを属性、配列を繰り返しの子要素、#textをテキスト内容として読み込みます。最上位のキーが複数ある場合は、ルート要素で包みます。JsonMLは要素とテキストの順番を保ちます。複数のファイルでは、個別の結果とZIPを用意します。",
       "steps": [
@@ -767,7 +767,7 @@
         },
         {
           "q": "複数のファイルを選べますか？",
-          "a": "ファイルはひとつずつ別々に処理し、失敗したファイルはメッセージを表示して飛ばします。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルはひとつずつ処理し、失敗したファイルはメッセージを表示してスキップします。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         }
       ]
     }

@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "文档转文本",
-    "h1": "把文字取出来。",
-    "tagline": "文档转 Markdown、文本或 HTML。",
-    "description": "把 DOCX 导出为文本、Markdown 或 HTML，并提取图片。Markdown 可转为整洁的 HTML，或由浏览器打印成 PDF。",
-    "answer": "这个工具在你的设备上把 DOCX 文档读取为文本、Markdown 或 HTML。标题、列表、表格、链接和强调格式会带入结构化导出，图片另存在 ZIP 中。页面布局、页眉、页脚和字体不会保留。Markdown 可转为 HTML；PDF 由你的浏览器通过打印生成。",
+    "h1": "把文字取出来",
+    "tagline": "文档转成 Markdown、文本或 HTML",
+    "description": "把 DOCX 导出为文本、Markdown 或 HTML，图片一并提取。Markdown 可以转成整洁的 HTML，也可以交给浏览器打印成 PDF。",
+    "answer": "这个工具在你的设备上把 DOCX 文档读成文本、Markdown 或 HTML。标题、列表、表格、链接和强调格式会带入结构化导出，图片另存在 ZIP 中。页面布局、页眉、页脚和字体不会保留。Markdown 可以转成 HTML；PDF 则由你的浏览器通过打印生成。",
     "featureList": [
       "所有功能免费",
       "不上传文件"
@@ -17,19 +17,19 @@
     "faq": [
       {
         "q": "Word 的页面布局会保留吗？",
-        "a": "页面布局、页眉、页脚和字体不会保留。这个工具导出的是内容，而不是与 Word 一致的页面。"
+        "a": "页面布局、页眉、页脚和字体不会保留。这个工具导出的是内容，不是和 Word 一模一样的页面。"
       },
       {
         "q": "可以用旧版 .doc 文件吗？",
         "a": "不支持旧版 .doc 文件。请先另存为 .docx。"
       },
       {
-        "q": "Markdown 转 PDF 由谁生成？",
+        "q": "Markdown 转 PDF，PDF 是谁生成的？",
         "a": "PDF 由你的浏览器通过打印对话框生成。请在其中选择“另存为 PDF”。"
       },
       {
-        "q": "文档里的图片去哪了？",
-        "a": "图片会被提取出来，与文档一起放在 ZIP 中。纯文本里不含图片。"
+        "q": "文档里的图片去哪儿了？",
+        "a": "图片会提取出来，和文档一起放在 ZIP 中。纯文本里不含图片。"
       }
     ],
     "paramLabels": {
@@ -53,33 +53,33 @@
     },
     "ui": {
       "question.text": "要提取这份文档的文字吗？",
-      "help.text": "正在准备文本，准备好后即可下载。",
+      "help.text": "正在准备文本，完成后即可下载。",
       "buttonPlain.text": "生成文本",
-      "outcomePlain.text": "你将得到 **一个文本文件**。如有图片，会放在 ZIP 中。",
+      "outcomePlain.text": "你会得到**一个文本文件**。如有图片，会放在 ZIP 中。",
       "done.text": "文本已准备好。",
       "question.md": "要一份 Markdown 版本吗？",
       "help.md": "正在把标题、列表和表格整理为 Markdown。",
       "buttonPlain.md": "生成 Markdown",
-      "outcomePlain.md": "你将得到 **一个 Markdown 文件**。如有图片，会放在 ZIP 中。",
+      "outcomePlain.md": "你会得到**一个 Markdown 文件**。如有图片，会放在 ZIP 中。",
       "done.md": "文件已准备好。",
       "question.html": "要一份 HTML 版本吗？",
-      "help.html": "正在根据你的文档生成网页。",
+      "help.html": "正在用你的文档生成网页。",
       "buttonPlain.html": "生成 HTML",
-      "outcomePlain.html": "你将得到 **一个 HTML 文件**。如有图片，会放在 ZIP 中。",
+      "outcomePlain.html": "你会得到**一个 HTML 文件**。如有图片，会放在 ZIP 中。",
       "done.html": "文件已准备好。",
       "question.markdown": "要一份 HTML 版本吗？",
-      "help.markdown": "正在根据你的 Markdown 生成网页。",
+      "help.markdown": "正在用你的 Markdown 生成网页。",
       "buttonPlain.markdown": "生成 HTML",
-      "outcomePlain.markdown": "你将得到 **一个 HTML 文件**。",
+      "outcomePlain.markdown": "你会得到**一个 HTML 文件**。",
       "done.markdown": "文件已准备好。",
       "question.print": "准备好生成 PDF 了吗？",
       "help.print": "先准备页面，打印时选择“另存为 PDF”。",
       "buttonPlain.print": "准备 PDF",
-      "outcomePlain.print": "你将得到 **一个可打印的页面**，可另存为 PDF。",
+      "outcomePlain.print": "你会得到**一个可打印的页面**，可以另存为 PDF。",
       "done.print": "文件已准备好。",
       "workspace": "文档转文本",
       "controls": "文件操作",
-      "help": "打开帮助",
+      "help": "查看帮助",
       "helpSymbol": "?",
       "reset": "重新开始",
       "working": "处理中…",
@@ -89,18 +89,18 @@
       "complete": "好了，拿去吧。",
       "cancel": "取消",
       "accountRequirement": "无需注册。",
-      "browserStorage": "临时文件使用浏览器存储。点击“重新开始”会清空本次会话。",
-      "menuLine": "文档转 Markdown 或文本。",
-      "bubbleIdle": "把文档拖进来。",
+      "browserStorage": "临时文件使用浏览器存储。点“重新开始”会清空本次会话。",
+      "menuLine": "文档转 Markdown 或文本",
+      "bubbleIdle": "把文档拖到这里",
       "dropHint": "DOCX 或 Markdown",
       "openGroup": "文档转文本",
       "unsupportedNext": "请选择其他文件。",
       "menuBadge": "DOC",
-      "actionHint.text": "每个文件一个结果，另附 ZIP",
+      "actionHint.text": "每个文件各出一份，另附 ZIP",
       "action.text": "Word 转文本",
-      "actionHint.md": "每个文件一个结果，另附 ZIP",
+      "actionHint.md": "每个文件各出一份，另附 ZIP",
       "action.md": "Word 转 Markdown",
-      "actionHint.html": "每个文件一个结果，另附 ZIP",
+      "actionHint.html": "每个文件各出一份，另附 ZIP",
       "action.html": "Word 转 HTML",
       "actionHint.markdown": "一个整洁的网页",
       "action.markdown": "Markdown 转 HTML",
@@ -108,8 +108,8 @@
       "action.print": "Markdown 转 PDF",
       "run": "导出文档",
       "print": "打印 PDF",
-      "printNote": "PDF 由你的浏览器生成。请选择“另存为 PDF”。",
-      "helpText": "页面布局、页眉、页脚和字体不会保留。不支持旧版 .doc，请先另存为 .docx。图片会放在 ZIP 中，与文本一起提供。链接引用的图片不包含在内。",
+      "printNote": "PDF 由你的浏览器生成，请选择“另存为 PDF”。",
+      "helpText": "页面布局、页眉、页脚和字体不会保留。不支持旧版 .doc，请先另存为 .docx。图片会放在 ZIP 中，随文本一起提供。以链接方式引用的图片不包含在内。",
       "preview": "文档预览",
       "previewEmpty": "导出后即可看到文字。",
       "htmlNote": "下载的文件是 HTML 格式。",
@@ -125,42 +125,42 @@
       "question.html-md": "要把这个网页转成 Markdown 吗？",
       "help.html-md": "文字、链接、列表、表格和代码都会保留。先检查预览，再下载。",
       "buttonPlain.html-md": "生成 Markdown",
-      "outcomePlain.html-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.html-md": "你会得到**一个 Markdown 文件**。",
       "done.html-md": "Markdown 已准备好。",
       "action.epub-md": "EPUB 转 Markdown",
       "actionHint.epub-md": "每本书一个 Markdown 文件，另附 ZIP",
       "question.epub-md": "要把这本书转成 Markdown 吗？",
       "help.epub-md": "章节按书中设定的阅读顺序排列。先检查预览，再下载。",
       "buttonPlain.epub-md": "生成 Markdown",
-      "outcomePlain.epub-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.epub-md": "你会得到**一个 Markdown 文件**。",
       "done.epub-md": "Markdown 已准备好。",
       "action.pptx-md": "PowerPoint 转 Markdown",
       "actionHint.pptx-md": "每张幻灯片一节，含备注，另附 ZIP",
       "question.pptx-md": "要把这些幻灯片转成 Markdown 吗？",
-      "help.pptx-md": "每张幻灯片成为一节，附带其备注。先检查预览，再下载。",
+      "help.pptx-md": "每张幻灯片成为一节，备注一并附上。先检查预览，再下载。",
       "buttonPlain.pptx-md": "生成 Markdown",
-      "outcomePlain.pptx-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.pptx-md": "你会得到**一个 Markdown 文件**。",
       "done.pptx-md": "Markdown 已准备好。",
       "action.odt-md": "OpenDocument 转 Markdown",
       "actionHint.odt-md": "每个文档一个 Markdown 文件，另附 ZIP",
       "question.odt-md": "要把这份文档转成 Markdown 吗？",
       "help.odt-md": "标题、列表和表格都会保留。先检查预览，再下载。",
       "buttonPlain.odt-md": "生成 Markdown",
-      "outcomePlain.odt-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.odt-md": "你会得到**一个 Markdown 文件**。",
       "done.odt-md": "Markdown 已准备好。",
       "action.ipynb-md": "Notebook 转 Markdown",
       "actionHint.ipynb-md": "代码和输出放进代码块，另附 ZIP",
       "question.ipynb-md": "要把这个 Notebook 转成 Markdown 吗？",
       "help.ipynb-md": "代码和已保存的输出会放进代码块。先检查预览，再下载。",
       "buttonPlain.ipynb-md": "生成 Markdown",
-      "outcomePlain.ipynb-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.ipynb-md": "你会得到**一个 Markdown 文件**。",
       "done.ipynb-md": "Markdown 已准备好。",
       "action.sheet-md": "表格转 Markdown",
       "actionHint.sheet-md": "每个工作表一个 Markdown 表格，另附 ZIP",
       "question.sheet-md": "要把这个表格转成 Markdown 吗？",
       "help.sheet-md": "首行会成为表头。先检查预览，再下载。",
       "buttonPlain.sheet-md": "生成 Markdown",
-      "outcomePlain.sheet-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.sheet-md": "你会得到**一个 Markdown 文件**。",
       "done.sheet-md": "Markdown 已准备好。",
       "slideHeading": "幻灯片 {n}",
       "notesHeading": "备注",
@@ -172,11 +172,11 @@
       "text/tab-separated-values": "TSV",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
       "action.mixed-md": "转为 Markdown",
-      "actionHint.mixed-md": "任意混合的文档，另附 ZIP",
+      "actionHint.mixed-md": "各种文档混着放都行，另附 ZIP",
       "question.mixed-md": "要把这些文档转成 Markdown 吗？",
       "help.mixed-md": "每个文件由对应类型的读取器转换。先检查预览，再下载。",
       "buttonPlain.mixed-md": "生成 Markdown",
-      "outcomePlain.mixed-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.mixed-md": "你会得到**一个 Markdown 文件**。",
       "done.mixed-md": "Markdown 已准备好。",
       "application/rtf": "RTF",
       "action.rtf-md": "RTF 转 Markdown",
@@ -184,14 +184,14 @@
       "question.rtf-md": "要把这份文档转成 Markdown 吗？",
       "help.rtf-md": "标题、列表和表格都会保留。先检查预览，再下载。",
       "buttonPlain.rtf-md": "生成 Markdown",
-      "outcomePlain.rtf-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.rtf-md": "你会得到**一个 Markdown 文件**。",
       "done.rtf-md": "Markdown 已准备好。",
       "action.text-md": "文本转 Markdown",
-      "actionHint.text-md": "保留段落或包裹代码，另附 ZIP",
+      "actionHint.text-md": "段落保留，代码放进代码块，另附 ZIP",
       "question.text-md": "要把这段文本转成 Markdown 吗？",
       "help.text-md": "段落保持原样。代码放进带语言标注的代码块。先检查预览，再下载。",
       "buttonPlain.text-md": "生成 Markdown",
-      "outcomePlain.text-md": "你将得到 **一个 Markdown 文件**。",
+      "outcomePlain.text-md": "你会得到**一个 Markdown 文件**。",
       "done.text-md": "Markdown 已准备好。",
       "application/json": "JSON",
       "application/x-ndjson": "JSONL",
@@ -234,7 +234,7 @@
       "file-not-found": "本地文件已被移除。请重新选择。",
       "internal-error": "无法处理这个文件。请换一个文件试试。",
       "unknown-operation": "该操作不可用。请重新开始。",
-      "export-failed": "无法保存下载文件。请再次下载。",
+      "export-failed": "无法保存下载文件。请重新下载。",
       "invalid-options": "这些设置无效。请检查你的选择。",
       "storage-required": "这个结果需要浏览器存储。请使用已启用本地存储的浏览器。",
       "archive-invalid": "无法读取这个 ZIP。请选择其他压缩包。",
@@ -252,20 +252,20 @@
   },
   "presets": {
     "docx-to-text": {
-      "answer": "Word 转文本在本设备上读取 DOCX 文档，把其中的文字导出为纯文本。多个文档分别处理，可单独下载，另附一个结果 ZIP。内嵌图片会打包在每个文档的结果旁。格式和页面布局不会保留。某个文档失败不影响其他文档；无法读取旧版 DOC 文件。",
+      "answer": "Word 转文本在本设备上读取 DOCX 文档，把其中的文字导出为纯文本。多个文档分别处理，结果可以逐个下载，另附一个结果 ZIP。内嵌图片会和各文档的结果打包在一起。格式和页面布局不会保留。某个文档失败，不影响其他文档；旧版 DOC 文件无法读取。",
       "title": "Word 转文本",
-      "h1": "Word 转文本。",
-      "tagline": "保留文字，输出纯文本。",
+      "h1": "Word 转文本",
+      "tagline": "文字留下，存成纯文本",
       "description": "把 DOCX 中的文字读取为纯文本。文档图片提取到 ZIP 中，页面布局和字体不保留。可选一个或多个文件，分别得到结果并附 ZIP。",
       "steps": [
-        "打开你的 DOCX 文件。",
+        "打开 DOCX 文件。",
         "把文档导出为纯文本。",
         "下载文本和提取出的图片。"
       ],
       "faq": [
         {
           "q": "可以一次选多个文件吗？",
-          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+          "a": "每个文件按顺序分别处理。结果可以逐个下载，也可以下载一个 ZIP。"
         },
         {
           "q": "某个文件读取失败怎么办？",
@@ -278,20 +278,20 @@
       ]
     },
     "docx-to-markdown": {
-      "answer": "Word 转 Markdown 在本设备上读取 DOCX 文档，把支持的标题、列表、表格、链接和强调格式保留为 Markdown。内嵌图片会打包在每个结果旁。选择多个文档时，可单独下载，另附一个结果 ZIP；失败会按文件分别提示。Office 页面布局不会保留，无法读取旧版 DOC 文件。",
+      "answer": "Word 转 Markdown 在本设备上读取 DOCX 文档，把受支持的标题、列表、表格、链接和强调格式保留为 Markdown。内嵌图片会和各自的结果打包在一起。选择多个文档时，结果可以逐个下载，另附一个结果 ZIP；失败会按文件分别提示。Office 页面布局不会保留，旧版 DOC 文件无法读取。",
       "title": "Word 转 Markdown",
-      "h1": "Word 转 Markdown。",
-      "tagline": "保留文字，输出 Markdown。",
+      "h1": "Word 转 Markdown",
+      "tagline": "文字留下，存成 Markdown",
       "description": "把 DOCX 内容转为 Markdown，保留标题、强调、列表、链接和表格。提取的图片与 Markdown 一起放在 ZIP 中。可选一个或多个文件。",
       "steps": [
-        "选择你的 DOCX 文档。",
+        "选择 DOCX 文档。",
         "把内容导出为 Markdown。",
         "把图片解压到 Markdown 文件旁边。"
       ],
       "faq": [
         {
           "q": "可以一次选多个文件吗？",
-          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+          "a": "每个文件按顺序分别处理。结果可以逐个下载，也可以下载一个 ZIP。"
         },
         {
           "q": "某个文件读取失败怎么办？",
@@ -304,20 +304,20 @@
       ]
     },
     "docx-to-html": {
-      "answer": "Word 转 HTML 在本设备上把支持的 DOCX 内容转换为经过安全清理的 HTML。标题、列表、表格、链接和强调格式都会保留；内嵌图片打包在 HTML 旁。多个文档分别处理，可单独下载，另附一个结果 ZIP。失败的文件不影响其他文件。不支持 Office 页面布局和旧版 DOC 文件。",
+      "answer": "Word 转 HTML 在本设备上把受支持的 DOCX 内容转成经过安全清理的 HTML。标题、列表、表格、链接和强调格式都会保留；内嵌图片会和 HTML 打包在一起。多个文档分别处理，结果可以逐个下载，另附一个结果 ZIP。某个文件失败，不影响其他文件。不支持 Office 页面布局和旧版 DOC 文件。",
       "title": "Word 转 HTML",
-      "h1": "Word 转 HTML。",
-      "tagline": "保留文字，输出 HTML。",
+      "h1": "Word 转 HTML",
+      "tagline": "文字留下，存成 HTML",
       "description": "把 DOCX 导出为整洁的 HTML 文档，保留标题、列表、表格、链接和强调，提取的图片打包在旁。可选一个或多个文件，另附 ZIP。",
       "steps": [
         "选择一个 DOCX 文件。",
         "把它导出为 HTML。",
-        "打开 HTML，图片放在它旁边。"
+        "打开 HTML，图片就在它旁边。"
       ],
       "faq": [
         {
           "q": "可以一次选多个文件吗？",
-          "a": "每个文件按顺序分别处理。可以单独下载各个结果，也可以下载一个 ZIP。"
+          "a": "每个文件按顺序分别处理。结果可以逐个下载，也可以下载一个 ZIP。"
         },
         {
           "q": "某个文件读取失败怎么办？",
@@ -331,8 +331,8 @@
     },
     "markdown-to-pdf": {
       "title": "Markdown 转 PDF",
-      "h1": "Markdown 转 PDF。",
-      "tagline": "打印文字，留一份 PDF。",
+      "h1": "Markdown 转 PDF",
+      "tagline": "打印一下，留一份 PDF",
       "description": "把 Markdown 转为带打印样式的整洁 HTML。打开浏览器的打印对话框，选择“另存为 PDF”，由浏览器生成 PDF。",
       "steps": [
         "选择一个 Markdown 文件。",
@@ -341,7 +341,7 @@
       ],
       "faq": [
         {
-          "q": "这个工具会自己生成 PDF 吗？",
+          "q": "PDF 是这个工具生成的吗？",
           "a": "PDF 由你的浏览器通过打印生成。纸张大小和页边距在打印对话框中选择。"
         },
         {
@@ -353,17 +353,17 @@
           "a": "标题、列表、表格、链接和代码块都会按打印排版。页面显示前，原始 HTML 会先经过安全清理。"
         }
       ],
-      "answer": "Markdown 转 PDF 在本设备上把 Markdown 文件转为带打印样式的整洁 HTML，无需上传。打开浏览器的打印对话框并选择“另存为 PDF”；PDF 由浏览器写出，所以纸张大小、页边距和页码都取决于该对话框。Markdown 中的原始 HTML 会先经过安全清理。"
+      "answer": "Markdown 转 PDF 在本设备上把 Markdown 文件转成带打印样式的整洁 HTML，无需上传。打开浏览器的打印对话框，选择“另存为 PDF”；PDF 由浏览器写出，所以纸张大小、页边距和页码都在那个对话框里设置。Markdown 中的原始 HTML 会先经过安全清理。"
     },
     "html-to-markdown": {
       "title": "HTML 转 Markdown",
-      "h1": "HTML 转 Markdown。",
-      "tagline": "留下正文，去掉标记。",
+      "h1": "HTML 转 Markdown",
+      "tagline": "正文留下，标记去掉",
       "description": "在你的设备上把保存的网页或 HTML 文件转为 Markdown。保留标题、链接、列表、表格、引用和代码块；去掉脚本、样式、导航、表单和图片。",
-      "answer": "HTML 转 Markdown 在本设备上把保存的网页或 HTML 文件转为 Markdown，不会上传。标题、强调、链接、列表、表格、引用和代码块都会保留。脚本、样式、导航、页脚、表单和图片会被去掉，只保留网页链接和邮件链接。多个文件分别转换，可单独下载，另附一个 ZIP。",
+      "answer": "HTML 转 Markdown 在本设备上把保存的网页或 HTML 文件转成 Markdown，文件不会上传。标题、强调、链接、列表、表格、引用和代码块都会保留。脚本、样式、导航、页脚、表单和图片会被去掉，链接只保留网页链接和邮件链接。多个文件分别转换，结果可以逐个下载，另附一个 ZIP。",
       "steps": [
         "选择保存的网页或 HTML 文件。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
@@ -377,23 +377,23 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "epub-to-markdown": {
       "title": "EPUB 转 Markdown",
-      "h1": "EPUB 转 Markdown。",
-      "tagline": "整本书，一个文本文件。",
+      "h1": "EPUB 转 Markdown",
+      "tagline": "一整本书，一个文本文件",
       "description": "在你的设备上把 EPUB 电子书转为一个 Markdown 文件。章节按书中设定的阅读顺序排列，保留标题、强调、列表、表格和链接；不含图片和样式。",
-      "answer": "EPUB 转 Markdown 在本设备上把电子书转为一个 Markdown 文件，不会上传。章节按阅读顺序排列，从书名开始。标题、强调、列表、表格和网页链接会保留；图片、样式和目录页会被去掉。有版权保护的书无法读取。多本书会生成各自的文件，另附一个 ZIP。",
+      "answer": "EPUB 转 Markdown 在本设备上把电子书转成一个 Markdown 文件，文件不会上传。章节按阅读顺序排列，从书名开始。标题、强调、列表、表格和网页链接会保留；图片、样式和目录页会被去掉。有版权保护的书无法读取。多本书会各自生成文件，另附一个 ZIP。",
       "steps": [
         "选择 EPUB 文件。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
@@ -407,23 +407,23 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "pptx-to-markdown": {
       "title": "PowerPoint 转 Markdown",
-      "h1": "PowerPoint 转 Markdown。",
-      "tagline": "把幻灯片变成可编辑的大纲。",
+      "h1": "PowerPoint 转 Markdown",
+      "tagline": "幻灯片，变成能编辑的大纲",
       "description": "在你的设备上把 PowerPoint PPTX 转为 Markdown。每张幻灯片以标题成节，保留分级要点、表格和演讲者备注；不含图片、图表和版式。",
-      "answer": "PowerPoint 转 Markdown 在本设备上把 PPTX 演示文稿转为一个 Markdown 文件，不会上传。每张幻灯片按演示顺序成为一节，以其标题为小标题。要点层级、粗体和斜体文字、表格和演讲者备注都会保留。图片、图表和版式会被去掉。多个文件会生成各自的结果，另附一个 ZIP。",
+      "answer": "PowerPoint 转 Markdown 在本设备上把 PPTX 演示文稿转成一个 Markdown 文件，文件不会上传。每张幻灯片按演示顺序成为一节，以它的标题作小标题。要点层级、粗体和斜体文字、表格和演讲者备注都会保留。图片、图表和版式会被去掉。多个文件会各自生成结果，另附一个 ZIP。",
       "steps": [
         "选择 PPTX 演示文稿。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
@@ -437,23 +437,23 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "odt-to-markdown": {
       "title": "ODT 转 Markdown",
-      "h1": "ODT 转 Markdown。",
-      "tagline": "把文档变成整洁的纯文本。",
+      "h1": "ODT 转 Markdown",
+      "tagline": "文档变成干净的纯文本",
       "description": "在本设备上把 LibreOffice 等保存的 ODT 文档转为 Markdown。保留标题、粗斜体、列表、表格和网页链接；不含图片、批注和版面。",
-      "answer": "ODT 转 Markdown 在本设备上把 LibreOffice 或 OpenOffice 保存的 OpenDocument 文本文件转为 Markdown，不会上传。标题层级、粗体和斜体文字、嵌套列表、表格和网页链接都会保留。图片、批注、脚注、修订记录和页面布局会被去掉。编号列表会变成项目符号列表。多个文档会生成各自的文件，另附一个 ZIP。",
+      "answer": "ODT 转 Markdown 在本设备上把 LibreOffice 或 OpenOffice 保存的 OpenDocument 文本文件转成 Markdown，文件不会上传。标题层级、粗体和斜体文字、嵌套列表、表格和网页链接都会保留。图片、批注、脚注、修订记录和页面布局会被去掉。编号列表会变成项目符号列表。多个文档会各自生成文件，另附一个 ZIP。",
       "steps": [
         "选择 ODT 文档。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
@@ -467,29 +467,29 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "ipynb-to-markdown": {
       "title": "Jupyter Notebook 转 Markdown",
-      "h1": "Notebook 转 Markdown。",
-      "tagline": "文字、代码和结果，都在一个文件里。",
+      "h1": "Notebook 转 Markdown",
+      "tagline": "文字、代码和结果，同在一个文件",
       "description": "在本设备上把 Jupyter Notebook 转为 Markdown。Markdown 单元格不变，代码转为标注语言的代码块，附文本输出。不运行任何内容。",
-      "answer": "Notebook 转 Markdown 在本设备上把 Jupyter .ipynb 文件转为一个 Markdown 文件，不会上传。Markdown 单元格原样保留。代码单元格变成标注 Notebook 语言的围栏代码块，后面跟着已保存的文本输出和错误信息。图片会被去掉，也不会运行任何内容。多个 Notebook 会生成各自的文件，另附一个 ZIP。",
+      "answer": "Notebook 转 Markdown 在本设备上把 Jupyter .ipynb 文件转成一个 Markdown 文件，文件不会上传。Markdown 单元格原样保留。代码单元格变成标注了 Notebook 语言的围栏代码块，后面跟着已保存的文本输出和错误信息。图片会被去掉，也不会运行任何内容。多个 Notebook 会各自生成文件，另附一个 ZIP。",
       "steps": [
         "选择 Notebook 文件。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
         {
           "q": "会运行代码吗？",
-          "a": "不会。工具只读取 Notebook 中已有的内容（包括已保存的输出），不运行任何东西。"
+          "a": "不会。工具只读取 Notebook 里已有的内容（包括已保存的输出），什么都不运行。"
         },
         {
           "q": "图表和图片会保留吗？",
@@ -497,23 +497,23 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "excel-to-markdown": {
       "title": "Excel 转 Markdown",
-      "h1": "Excel 转 Markdown。",
-      "tagline": "把工作表变成随处可贴的表格。",
+      "h1": "Excel 转 Markdown",
+      "tagline": "工作表，变成随处可贴的表格",
       "description": "在你的设备上把 Excel 工作簿转为 Markdown 表格。每个可见工作表成为一节，各有一个表格。日期按日期写出，公式使用已保存的结果。",
-      "answer": "Excel 转 Markdown 在本设备上把 XLSX 工作簿转为 Markdown 表格，不会上传。每个可见工作表成为一节，以工作表名命名，首行作为表头。日期按日期写出，公式显示已保存的结果。隐藏工作表、格式和图表会被去掉。多个工作簿会生成各自的文件，另附一个 ZIP。",
+      "answer": "Excel 转 Markdown 在本设备上把 XLSX 工作簿转成 Markdown 表格，文件不会上传。每个可见的工作表成为一节，以工作表名命名，首行作表头。日期按日期写出，公式显示已保存的结果。隐藏的工作表、格式和图表会被去掉。多个工作簿会各自生成文件，另附一个 ZIP。",
       "steps": [
         "选择 Excel 工作簿。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
@@ -527,23 +527,23 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "csv-to-markdown": {
       "title": "CSV 转 Markdown",
-      "h1": "CSV 转 Markdown。",
-      "tagline": "行列整齐，拿来就能粘贴。",
+      "h1": "CSV 转 Markdown",
+      "tagline": "行列整齐，拿去就能粘贴",
       "description": "在你的设备上把 CSV 或 TSV 文件转为 Markdown 表格。首行作为表头，引号内的逗号和换行留在单元格内，并自动识别分隔符。",
-      "answer": "CSV 转 Markdown 在本设备上把 CSV 或 TSV 文件转为 Markdown 表格，不会上传。首行作为表头。带引号单元格内的逗号、引号和换行都留在单元格内，并会识别逗号、分号、制表符或竖线分隔符。所有值都按文本保留，与原文完全一致。",
+      "answer": "CSV 转 Markdown 在本设备上把 CSV 或 TSV 文件转成 Markdown 表格，文件不会上传。首行作表头。带引号单元格里的逗号、引号和换行都留在单元格内，逗号、分号、制表符或竖线分隔符会自动识别。所有值都按文本保留，和原文完全一致。",
       "steps": [
         "选择 CSV 或 TSV 文件。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
@@ -557,20 +557,20 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "convert-to-markdown": {
       "title": "文件转 Markdown",
-      "h1": "转换为 Markdown。",
-      "tagline": "各种文档放进来，得到 Markdown。",
+      "h1": "转成 Markdown",
+      "tagline": "各种文档放进来，Markdown 拿出去",
       "description": "把文档、纯文本、JSON、YAML 和源代码文件转为 Markdown。可混合放入不同类型，每个文件得到一个 Markdown 文件，另附 ZIP。",
-      "answer": "文件转 Markdown 在你的设备上把 Word、RTF、电子表格、网页、电子书、幻灯片、Notebook、文本、JSON、YAML 和源代码文件转为 Markdown。每个文件得到一个 Markdown 结果，整批另附一个 ZIP。文本保留段落；代码变成带语言标注的代码块。不上传也不运行任何内容，图片会被去掉。PDF 有单独的“PDF 转 Markdown”页面。",
+      "answer": "文件转 Markdown 在你的设备上把 Word、RTF、电子表格、网页、电子书、幻灯片、Notebook、文本、JSON、YAML 和源代码文件转成 Markdown。每个文件各出一份 Markdown 结果，整批另附一个 ZIP。文本保留段落；代码变成带语言标注的代码块。不上传，也不运行任何内容，图片会被去掉。PDF 有单独的“PDF 转 Markdown”页面。",
       "steps": [
         "选择任意支持类型的文档。",
         "等待每个文件转换完成。",
@@ -590,30 +590,30 @@
           "a": "该文件会单独显示错误，其他文件继续处理。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。每个文件都在你的浏览器中读取和转换，不会发送到任何服务器。"
         },
         {
           "q": "为什么要把文档转成 Markdown？",
-          "a": "Markdown 是纯文本，笔记应用、Wiki 和 AI 助手都能很好地读取。它保留标题、列表、表格和链接，又没有笨重的文件格式。"
+          "a": "Markdown 是纯文本，笔记应用、Wiki 和 AI 助手读起来都很顺。它能保留标题、列表、表格和链接，文件格式却不笨重。"
         }
       ]
     },
     "rtf-to-markdown": {
       "title": "RTF 转 Markdown",
-      "h1": "RTF 转 Markdown。",
-      "tagline": "富文本进来，Markdown 出去。",
+      "h1": "RTF 转 Markdown",
+      "tagline": "富文本进来，Markdown 出去",
       "description": "在本设备上把 Word、写字板或 TextEdit 保存的 RTF 转为 Markdown。保留标题、粗斜体、列表、表格和网页链接；不含图片、页眉页脚和版面。",
-      "answer": "RTF 转 Markdown 在本设备上把 Word、写字板或 TextEdit 保存的 RTF（富文本格式）文件转为 Markdown，不会上传。标题样式、粗体和斜体文字、列表、表格和网页链接都会保留。图片、页眉、页脚、脚注和页面布局会被去掉。多个文档分别转换，可单独下载，另附一个 ZIP。",
+      "answer": "RTF 转 Markdown 在本设备上把 Word、写字板或 TextEdit 保存的 RTF（富文本格式）文件转成 Markdown，文件不会上传。标题样式、粗体和斜体文字、列表、表格和网页链接都会保留。图片、页眉、页脚、脚注和页面布局会被去掉。多个文档分别转换，结果可以逐个下载，另附一个 ZIP。",
       "steps": [
         "选择 RTF 文档。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件。"
       ],
       "faq": [
         {
           "q": "标题是怎么识别的？",
-          "a": "Word 标题样式和大纲级别会变成标题。没有这些信息的文件中，字号明显更大的短行会变成标题。"
+          "a": "Word 标题样式和大纲级别会变成标题。文件里没有这些信息时，字号明显更大的短行会变成标题。"
         },
         {
           "q": "编号列表还会保留编号吗？",
@@ -625,23 +625,23 @@
         },
         {
           "q": "可以一次转换多个文件吗？",
-          "a": "每个文件按顺序分别转换。可以逐个下载 Markdown 文件，也可以打包成一个 ZIP 一起下载。"
+          "a": "每个文件按顺序分别转换。Markdown 文件可以逐个下载，也可以打包成一个 ZIP 一起下载。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。文件在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]
     },
     "text-to-markdown": {
       "title": "文本转 Markdown",
-      "h1": "文本转 Markdown。",
-      "tagline": "笔记和代码，粘贴即用。",
+      "h1": "文本转 Markdown",
+      "tagline": "笔记和代码，拿去就能粘贴",
       "description": "把纯文本、JSON、YAML 和源代码文件转为 Markdown。文本保留段落，代码放进带语言标注的代码块，每个文件单独输出。",
-      "answer": "文本转 Markdown 在你的设备上转换纯文本、JSON、YAML 和源代码文件。纯文本保留段落、空行和缩进。JSON、YAML 和代码会变成带语言标注的代码块，围栏比文件中任何一串反引号都长。不运行也不上传任何内容。选择一个文件或混合的一组文件，得到各自的 Markdown 文件和一个 ZIP。",
+      "answer": "文本转 Markdown 在你的设备上转换纯文本、JSON、YAML 和源代码文件。纯文本保留段落、空行和缩进。JSON、YAML 和代码会变成带语言标注的代码块，围栏比文件里任何一串反引号都长。不运行，也不上传任何内容。选一个文件或混合的一组文件，就会得到各自的 Markdown 文件和一个 ZIP。",
       "steps": [
         "选择文本、JSON、YAML 或源代码文件。",
-        "检查 Markdown 预览。",
+        "查看 Markdown 预览。",
         "下载 Markdown 文件或 ZIP。"
       ],
       "faq": [
@@ -655,7 +655,7 @@
         },
         {
           "q": "代码里有反引号怎么办？",
-          "a": "外层围栏比文件中每一串反引号都长。代码会完整保留在一个代码块中。"
+          "a": "外层围栏比文件里每一串反引号都长，代码会完整地留在同一个代码块中。"
         },
         {
           "q": "会运行代码或重新格式化 JSON 吗？",
@@ -674,7 +674,7 @@
           "a": "可以。如果还包含 Word、电子表格、网页或其他支持的文档，请使用“文件转 Markdown”。"
         },
         {
-          "q": "我的文件会被上传吗？",
+          "q": "文件会被上传吗？",
           "a": "不会。每个文件都在你的浏览器中读取和转换，不会发送到任何服务器。"
         }
       ]

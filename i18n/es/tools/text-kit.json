@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Herramientas de texto",
-    "h1": "Edita archivos de texto.",
-    "tagline": "Mantén tus datos cerca.",
+    "h1": "Edita tus archivos de texto",
+    "tagline": "Tus datos, cerca de ti",
     "description": "Convierte subtítulos, corrige la codificación de texto, compara archivos y formatea datos estructurados.",
     "answer": "Las herramientas de texto convierten subtítulos, desplazan los tiempos de los subtítulos, convierten texto a UTF-8 y comparan dos archivos. También formatean, validan y convierten JSON, YAML y XML. Al formatear JSON, los literales numéricos y las secuencias de escape de las cadenas se quedan como se escribieron. Si formateas varios archivos de datos, descarga cada resultado o un ZIP.",
     "featureList": [
@@ -139,11 +139,11 @@
       "button.convert-to-utf8": "Convertir codificación",
       "outcome.convert-to-utf8": "Obtendrás una copia en UTF-8 de tu archivo.",
       "action.csv-utf8-for-excel": "Arreglar CSV para Excel",
-      "actionHint.csv-utf8-for-excel": "Guarda un CSV en UTF-8 que Excel lee bien.",
-      "button.csv-utf8-for-excel": "Arreglar texto CSV",
+      "actionHint.csv-utf8-for-excel": "Guarda un CSV en UTF-8 que Excel lea bien.",
+      "button.csv-utf8-for-excel": "Arreglar CSV",
       "outcome.csv-utf8-for-excel": "Obtendrás un archivo CSV en UTF-8.",
       "action.compare-text-files": "Comparar archivos de texto",
-      "actionHint.compare-text-files": "Ve los cambios en un parche y un informe HTML.",
+      "actionHint.compare-text-files": "Mira los cambios en un parche y un informe HTML.",
       "button.compare-text-files": "Comparar archivos",
       "outcome.compare-text-files": "Obtendrás los cambios en un parche y un informe HTML.",
       "text/plain": "Texto plano",
@@ -229,7 +229,7 @@
       "warning.dropped-region": "Bloques de región eliminados: {count}.",
       "warning.dropped-note": "Bloques de nota eliminados: {count}.",
       "warning.dropped-cue-settings": "Subtítulos con ajustes eliminados: {count}.",
-      "bubbleIdle": "Suéltalo aquí.",
+      "bubbleIdle": "Suéltalo aquí",
       "menuLine": "Convierte y compara texto",
       "menuBadge": "TXT",
       "openGroup": "Abrir herramientas de texto",
@@ -248,15 +248,15 @@
       "removeFile": "Quitar {name}",
       "removeSymbol": "×",
       "addFiles": "Añadir archivos",
-      "privacyLine": "Sin subidas. Sin cuenta.",
-      "dropLabel": "Suelta tus archivos de texto",
+      "privacyLine": "Sin subir archivos ni crear cuenta",
+      "dropLabel": "Suelta aquí tus archivos de texto",
       "dropHint": "Texto, subtítulos o archivos de datos",
       "dropHint.application/json": "Archivos JSON",
       "dropHint.application/yaml": "Archivos YAML",
       "dropHint.application/xml": "Archivos XML",
       "unsupportedNext": "Elige un archivo de texto o de subtítulos compatible.",
       "valid": "Válido.",
-      "invalid": "Necesita una revisión.",
+      "invalid": "Hay que revisarlo.",
       "errorLocation": "Línea {line}, columna {col}.",
       "errorPath": "Ruta JSON: {path}.",
       "validationResult": "Resultado de la validación",
@@ -353,8 +353,8 @@
   "presets": {
     "srt-to-vtt": {
       "title": "Convertir SRT a VTT",
-      "h1": "Convierte SRT a VTT.",
-      "tagline": "Haz que tus subtítulos SRT funcionen en la web.",
+      "h1": "Convierte SRT a VTT",
+      "tagline": "Tus subtítulos SRT, listos para la web",
       "description": "Convierte subtítulos SRT a WebVTT para reproductores de video del navegador, con la opción de desplazar los tiempos.",
       "answer": "Convierte subtítulos SRT a WebVTT, con la cabecera WEBVTT y los milisegundos separados por punto, para reproductores de video del navegador. El conversor acepta SRT con CRLF, con BOM de UTF-8 o sin números de subtítulo. Se conservan las etiquetas de negrita, cursiva y subrayado. Las demás etiquetas se quitan y se avisa de ellas, pero las palabras del subtítulo se quedan.",
       "steps": [
@@ -379,8 +379,8 @@
     },
     "vtt-to-srt": {
       "title": "Convertir VTT a SRT",
-      "h1": "Convierte VTT a SRT.",
-      "tagline": "Usa tus subtítulos WebVTT como SRT.",
+      "h1": "Convierte VTT a SRT",
+      "tagline": "Usa tus subtítulos WebVTT como SRT",
       "description": "Convierte WebVTT a subtítulos SRT numerados, con los milisegundos separados por coma y el texto de cada subtítulo legible.",
       "answer": "Convierte subtítulos WebVTT a SRT, incluidos los subtítulos con tiempos escritos sin horas. El conversor numera los subtítulos desde uno y separa los milisegundos con coma para que los reproductores lean el resultado como SRT. Avisa de los bloques de estilo, región y nota quitados, y de los ajustes de subtítulo quitados. El diálogo se queda cuando se quitan las etiquetas de hablante.",
       "steps": [
@@ -405,8 +405,8 @@
     },
     "shift-subtitle-timing": {
       "title": "Sincronizar subtítulos",
-      "h1": "Sincroniza los tiempos de tus subtítulos.",
-      "tagline": "Adelanta o atrasa los subtítulos SRT o VTT.",
+      "h1": "Sincroniza tus subtítulos",
+      "tagline": "Adelanta o atrasa subtítulos SRT o VTT",
       "description": "Sincroniza subtítulos SRT o WebVTT desplazando sus tiempos en milisegundos. Empieza en cualquier subtítulo y conserva el formato original.",
       "answer": "Desplaza los tiempos de los subtítulos SRT o WebVTT un número positivo o negativo de milisegundos. El subtítulo inicial y todos los siguientes se mueven juntos. Los subtítulos que terminan en cero o antes se quitan, y cualquier inicio negativo que quede pasa a cero. Por defecto, la descarga conserva el formato de tus subtítulos.",
       "steps": [
@@ -431,8 +431,8 @@
     },
     "convert-to-utf8": {
       "title": "Convertir texto a UTF-8",
-      "h1": "Convierte texto a UTF-8.",
-      "tagline": "Arregla los caracteres extraños en archivos de texto plano.",
+      "h1": "Convierte texto a UTF-8",
+      "tagline": "Arregla los caracteres extraños de tus archivos de texto",
       "description": "Arregla los caracteres extraños: convierte GBK, Shift_JIS u otra codificación de texto a UTF-8. Revisa la vista previa antes de descargar.",
       "answer": "Convierte texto en GBK, Shift_JIS o Windows-1251 a UTF-8. La detección automática de la codificación es estadística y puede fallar con archivos cortos. Revisa la vista previa y, si hace falta, elige otra codificación de origen. La descarga conserva el nombre y la extensión del archivo, con la opción de conservar o cambiar los finales de línea.",
       "steps": [
@@ -457,8 +457,8 @@
     },
     "csv-utf8-for-excel": {
       "title": "CSV UTF-8 para Excel sin caracteres extraños",
-      "h1": "Arregla los caracteres extraños del CSV en Excel.",
-      "tagline": "Mantén legibles en Excel los acentos y el chino.",
+      "h1": "Arregla los caracteres extraños de tu CSV en Excel",
+      "tagline": "Acentos y caracteres chinos, legibles en Excel",
       "description": "Convierte un CSV a UTF-8 con BOM para que Excel lea bien las letras acentuadas y los caracteres chinos.",
       "answer": "Convierte un CSV a UTF-8 con una marca de orden de bytes (BOM) que ayuda a Excel a reconocer la codificación. Los datos siguen en CSV, con el mismo nombre. Antes de descargar, revisa en la vista previa que los acentos y los caracteres chinos se vean bien, y elige otra codificación de origen si la vista previa se ve mal.",
       "steps": [
@@ -483,8 +483,8 @@
     },
     "compare-text-files": {
       "title": "Comparar dos archivos de texto",
-      "h1": "Compara dos archivos de texto.",
-      "tagline": "Mira qué cambió entre versiones.",
+      "h1": "Compara dos archivos de texto",
+      "tagline": "Mira qué cambió de una versión a otra",
       "description": "Compara dos archivos de texto y descarga un informe HTML y un parche unificado. Elige si ignorar mayúsculas, espacios o finales de línea.",
       "answer": "Compara dos archivos: primero el original y después el revisado. Descarga un informe HTML independiente y un parche unificado que puede convertir el texto original en el revisado. Si los archivos coinciden con tus ajustes, no hace falta descargar nada. El informe se abre sin conexión a la red.",
       "steps": [
@@ -509,8 +509,8 @@
     },
     "json-formatter": {
       "title": "Formatear JSON",
-      "h1": "Formatear JSON.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "Formatear JSON",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Formatea archivos JSON en tu dispositivo. Los literales numéricos y las secuencias de escape se quedan como se escribieron.",
       "answer": "El formateador de JSON añade una sangría legible al JSON estricto. Los literales numéricos, incluidos los enteros grandes y la forma original de escribir los decimales, y las secuencias de escape de las cadenas se quedan como se escribieron. Elige espacios o tabulaciones y descarga un archivo JSON. Las claves duplicadas generan un aviso. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [
@@ -539,13 +539,13 @@
     },
     "json-validator": {
       "title": "Validar JSON",
-      "h1": "Validar JSON.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "Validar JSON",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Valida JSON estricto en tu dispositivo. Ve los errores de sintaxis con su línea y columna, sin descargar ningún archivo.",
       "answer": "El validador de JSON comprueba JSON estricto en este dispositivo y muestra si es válido. Indica el primer token incorrecto con su línea y su columna, contando desde uno. Las claves duplicadas se cuentan aparte, como aviso. La validación no crea ningún archivo ni ZIP, no repara la entrada y admite un valor escalar suelto.",
       "steps": [
         "Elige tu archivo JSON.",
-        "Ejecuta la comprobación del JSON.",
+        "Comprueba el JSON.",
         "Lee el resultado y la ubicación del error."
       ],
       "faq": [
@@ -569,8 +569,8 @@
     },
     "minify-json": {
       "title": "Minificar JSON",
-      "h1": "Minificar JSON.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "Minificar JSON",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Quita los espacios en blanco entre tokens JSON en tu dispositivo. Conserva los literales numéricos y los espacios dentro de las cadenas.",
       "answer": "Minificar JSON quita los espacios en blanco entre tokens en este dispositivo y te da un JSON compacto para descargar. Los espacios dentro de las cadenas, las secuencias de escape, los enteros grandes y la forma de escribir los decimales se quedan como se escribieron. La entrada debe ser JSON estricto, sin comentarios ni comas finales. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [
@@ -599,8 +599,8 @@
     },
     "yaml-to-json": {
       "title": "Convertir YAML a JSON",
-      "h1": "YAML a JSON.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "YAML a JSON",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Convierte YAML a JSON en tu dispositivo. Elige YAML 1.2 o 1.1 y conserva los enteros grandes.",
       "answer": "YAML a JSON convierte archivos de configuración con YAML 1.2 por defecto. Palabras como NO siguen siendo cadenas salvo que elijas YAML 1.1. Los enteros grandes se conservan. Varios documentos pasan a ser un array JSON, y las etiquetas desconocidas pasan a ser valores simples, con avisos. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [
@@ -633,8 +633,8 @@
     },
     "json-to-yaml": {
       "title": "JSON a YAML",
-      "h1": "JSON a YAML.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "JSON a YAML",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Convierte JSON estricto a YAML legible en tu dispositivo. Conserva los enteros grandes y pone entre comillas las cadenas ambiguas.",
       "answer": "JSON a YAML convierte JSON estricto y conserva los enteros que superan el rango seguro de los números de JavaScript. Las cadenas que podrían leerse como booleanos, números o null van entre comillas para que sean compatibles con YAML. Las líneas largas no se pliegan. Elige la sangría y descarga el YAML. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [
@@ -667,8 +667,8 @@
     },
     "xml-formatter": {
       "title": "Formatear XML",
-      "h1": "Formatear XML.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "Formatear XML",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Formatea, minifica o valida XML en tu dispositivo. Conserva el contenido mixto y los espacios preservados.",
       "answer": "El formateador de XML comprueba los documentos antes de añadir sangría o quitar los espacios en blanco entre elementos. El contenido mixto, las secciones CDATA, las instrucciones de procesamiento y los espacios preservados mantienen su disposición. Los atributos usan comillas dobles, y las referencias de caracteres pasan a ser caracteres, con escape XML donde haga falta. Se rechazan las declaraciones de entidades y las entidades sin definir. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [
@@ -701,8 +701,8 @@
     },
     "xml-to-json": {
       "title": "XML a JSON",
-      "h1": "XML a JSON.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "XML a JSON",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Convierte XML a JSON en tu dispositivo. Elige objetos simples o JsonML para conservar el orden del contenido.",
       "answer": "XML a JSON convierte documentos sin adivinar tipos de datos. El estilo simple conserva el nombre de la raíz, añade el prefijo @ a los atributos y agrupa en arrays los hijos repetidos. El texto sigue siendo una cadena, incluidos los identificadores numéricos. JsonML conserva los elementos, los atributos, el texto y su orden. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [
@@ -739,8 +739,8 @@
     },
     "json-to-xml": {
       "title": "JSON a XML",
-      "h1": "JSON a XML.",
-      "tagline": "Mantén tus datos cerca.",
+      "h1": "JSON a XML",
+      "tagline": "Tus datos, cerca de ti",
       "description": "Convierte JSON a XML en tu dispositivo. Lee objetos simples con atributos @ o arrays JsonML.",
       "answer": "JSON a XML convierte objetos simples o arrays JsonML. El estilo simple lee como atributos las claves con prefijo @, como hijos repetidos los arrays y #text como contenido de texto. Si hay varias claves de primer nivel, se añade un elemento raíz que las envuelve. JsonML conserva el orden de los elementos y el texto. Con varios archivos, obtienes resultados separados y un ZIP.",
       "steps": [

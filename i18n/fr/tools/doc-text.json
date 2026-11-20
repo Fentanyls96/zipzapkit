@@ -1,17 +1,17 @@
 {
   "content": {
     "title": "Texte de documents",
-    "h1": "Récupérez le texte.",
-    "tagline": "Documents en Markdown, texte ou HTML.",
-    "description": "Exportez un DOCX en texte, Markdown ou HTML avec les images extraites. Convertissez Markdown en HTML propre, ou laissez votre navigateur l’imprimer en PDF.",
-    "answer": "Cet outil convertit des documents DOCX en texte, Markdown ou HTML sur votre appareil. Les titres, listes, tableaux, liens et l’emphase passent dans les exports structurés, et les images sont enregistrées à côté, dans un ZIP. La mise en page, les en-têtes, les pieds de page et les polices ne sont pas conservés. Markdown devient du HTML ; votre navigateur crée le PDF par l’impression.",
+    "h1": "Récupérez le texte",
+    "tagline": "Vos documents en Markdown, en texte ou en HTML",
+    "description": "Exportez un DOCX en texte, Markdown ou HTML, images extraites à part. Convertissez du Markdown en HTML propre, ou laissez le navigateur l’imprimer en PDF.",
+    "answer": "Cet outil convertit des documents DOCX en texte, Markdown ou HTML sur votre appareil. Les titres, les listes, les tableaux, les liens et l’emphase se retrouvent dans les exports structurés, et les images sont enregistrées à côté, dans un ZIP. La mise en page, les en-têtes, les pieds de page et les polices ne sont pas conservés. Le Markdown devient du HTML ; c’est votre navigateur qui crée le PDF, à l’impression.",
     "featureList": [
-      "Toutes les fonctions gratuites",
+      "Toutes les fonctions sont gratuites",
       "Aucun envoi de fichier"
     ],
     "steps": [
       "Choisissez un fichier DOCX ou Markdown.",
-      "Choisissez la sortie texte ou HTML dont vous avez besoin.",
+      "Choisissez la sortie qu’il vous faut : texte ou HTML.",
       "Téléchargez-la, ou imprimez le Markdown depuis votre navigateur."
     ],
     "faq": [
@@ -53,26 +53,26 @@
     },
     "ui": {
       "question.text": "Voulez-vous le texte de ce document ?",
-      "help.text": "Le texte est en préparation. Téléchargez-le quand il est prêt.",
+      "help.text": "Le texte se prépare. Téléchargez-le dès qu’il est prêt.",
       "buttonPlain.text": "Créer le texte",
       "outcomePlain.text": "Vous obtiendrez **un fichier texte**. S’il y a des images, elles arrivent dans un ZIP.",
       "done.text": "Votre texte est prêt.",
       "question.md": "Voulez-vous une copie en Markdown ?",
-      "help.md": "Les titres, listes et tableaux sont préparés pour Markdown.",
+      "help.md": "Les titres, listes et tableaux se préparent pour le Markdown.",
       "buttonPlain.md": "Créer le Markdown",
       "outcomePlain.md": "Vous obtiendrez **un fichier Markdown**. S’il y a des images, elles arrivent dans un ZIP.",
       "done.md": "Votre fichier est prêt.",
       "question.html": "Voulez-vous une copie en HTML ?",
-      "help.html": "Une page web est préparée à partir de votre document.",
+      "help.html": "Une page web se prépare à partir de votre document.",
       "buttonPlain.html": "Créer le HTML",
       "outcomePlain.html": "Vous obtiendrez **un fichier HTML**. S’il y a des images, elles arrivent dans un ZIP.",
       "done.html": "Votre fichier est prêt.",
       "question.markdown": "Voulez-vous une copie en HTML ?",
-      "help.markdown": "Une page web est préparée à partir de votre Markdown.",
+      "help.markdown": "Une page web se prépare à partir de votre Markdown.",
       "buttonPlain.markdown": "Créer le HTML",
       "outcomePlain.markdown": "Vous obtiendrez **un fichier HTML**.",
       "done.markdown": "Votre fichier est prêt.",
-      "question.print": "Tout est prêt pour créer un PDF ?",
+      "question.print": "Créer le PDF ?",
       "help.print": "Préparez la page, puis choisissez « Enregistrer au format PDF » à l’impression.",
       "buttonPlain.print": "Préparer le PDF",
       "outcomePlain.print": "Vous obtiendrez **une page imprimable** à enregistrer en PDF.",
@@ -90,8 +90,8 @@
       "cancel": "Annuler",
       "accountRequirement": "Aucun compte requis.",
       "browserStorage": "Les fichiers temporaires utilisent le stockage du navigateur. « Recommencer » efface cette session.",
-      "menuLine": "Documents en Markdown ou en texte.",
-      "bubbleIdle": "Déposez votre document.",
+      "menuLine": "Vos documents en Markdown ou en texte",
+      "bubbleIdle": "Déposez votre document",
       "dropHint": "DOCX ou Markdown",
       "openGroup": "Texte de documents",
       "unsupportedNext": "Choisissez un autre fichier.",
@@ -172,7 +172,7 @@
       "text/tab-separated-values": "TSV",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
       "action.mixed-md": "Convertir en Markdown",
-      "actionHint.mixed-md": "Tout mélange de documents, plus un ZIP",
+      "actionHint.mixed-md": "Des documents de tous types, plus un ZIP",
       "question.mixed-md": "Voulez-vous ces documents en Markdown ?",
       "help.mixed-md": "Chaque fichier est converti par le lecteur adapté à son type. Vérifiez l’aperçu, puis téléchargez.",
       "buttonPlain.mixed-md": "Créer le Markdown",
@@ -229,12 +229,12 @@
       "cancelled": "Traitement arrêté. Recommencez quand vous voulez.",
       "intake-invalid": "Impossible d’ouvrir ces fichiers. Choisissez moins de fichiers ou des fichiers plus petits.",
       "file-too-large": "Ce fichier dépasse la limite de taille. Choisissez un fichier plus petit.",
-      "too-many-files": "Trop de fichiers ont été choisis. Choisissez-en moins.",
+      "too-many-files": "Trop de fichiers sélectionnés. Choisissez-en moins.",
       "file-unavailable": "Le fichier local est indisponible. Choisissez-le à nouveau.",
       "file-not-found": "Le fichier local a été supprimé. Choisissez-le à nouveau.",
       "internal-error": "Impossible de traiter le fichier. Essayez un autre fichier.",
       "unknown-operation": "Cette action n’est pas disponible. Recommencez.",
-      "export-failed": "Impossible d’enregistrer le téléchargement. Téléchargez à nouveau.",
+      "export-failed": "Impossible d’enregistrer le téléchargement. Relancez le téléchargement.",
       "invalid-options": "Ces réglages ne sont pas valides. Vérifiez vos choix.",
       "storage-required": "Ce résultat nécessite le stockage du navigateur. Utilisez un navigateur où le stockage local est activé.",
       "archive-invalid": "Impossible de lire ce ZIP. Choisissez une autre archive.",
@@ -252,11 +252,11 @@
   },
   "presets": {
     "docx-to-text": {
-      "answer": "Word en texte lit des documents DOCX sur cet appareil et exporte leurs mots en texte brut. Plusieurs documents sont traités séparément, avec des téléchargements individuels et un ZIP de résultats. Les images intégrées sont regroupées à côté du résultat de chaque document. La mise en forme et la mise en page ne sont pas conservées. Un document en échec n’arrête pas les autres ; les anciens fichiers DOC ne peuvent pas être lus.",
+      "answer": "« Word en texte » lit des documents DOCX sur cet appareil et exporte leurs mots en texte brut. Plusieurs documents sont traités séparément, avec des téléchargements individuels et un ZIP de résultats. Les images intégrées sont regroupées à côté du résultat de chaque document. La mise en forme et la mise en page ne sont pas conservées. Un document en échec n’arrête pas les autres ; les anciens fichiers DOC ne peuvent pas être lus.",
       "title": "Word en texte",
-      "h1": "Word en texte.",
-      "tagline": "Gardez les mots. Choisissez le texte.",
-      "description": "Les mots d’un DOCX en texte brut. Images extraites dans un ZIP ; mise en page et polices non conservées. Un ou plusieurs fichiers, plus un ZIP.",
+      "h1": "Word en texte",
+      "tagline": "Gardez les mots, en texte brut",
+      "description": "Récupérez le texte brut d’un DOCX. Les images sont extraites dans un ZIP ; la mise en page et les polices ne sont pas conservées.",
       "steps": [
         "Ouvrez votre fichier DOCX.",
         "Exportez le document en texte brut.",
@@ -269,7 +269,7 @@
         },
         {
           "q": "Et si un fichier ne peut pas être lu ?",
-          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+          "a": "Ce fichier affiche sa propre erreur. Les autres sont traités normalement."
         },
         {
           "q": "Le texte suivra-t-il chaque page ?",
@@ -278,11 +278,11 @@
       ]
     },
     "docx-to-markdown": {
-      "answer": "Word en Markdown lit des documents DOCX sur cet appareil et garde en Markdown les titres, listes, tableaux, liens et l’emphase pris en charge. Les images intégrées sont regroupées à côté de chaque résultat. Choisissez plusieurs documents pour obtenir des téléchargements individuels et un ZIP de résultats ; les erreurs sont signalées fichier par fichier. La mise en page Office n’est pas conservée et les anciens fichiers DOC ne peuvent pas être lus.",
+      "answer": "« Word en Markdown » lit des documents DOCX sur cet appareil et garde en Markdown les titres, listes, tableaux, liens et l’emphase pris en charge. Les images intégrées sont regroupées à côté de chaque résultat. Choisissez plusieurs documents pour obtenir des téléchargements individuels et un ZIP de résultats ; les erreurs sont signalées fichier par fichier. La mise en page Office n’est pas conservée et les anciens fichiers DOC ne peuvent pas être lus.",
       "title": "Word en Markdown",
-      "h1": "Word en Markdown.",
-      "tagline": "Gardez les mots. Choisissez Markdown.",
-      "description": "Un DOCX en Markdown avec titres, emphase, listes, liens et tableaux. Images extraites à côté, dans un ZIP. Un ou plusieurs fichiers, plus un ZIP.",
+      "h1": "Word en Markdown",
+      "tagline": "Gardez les mots, en Markdown",
+      "description": "Convertissez un DOCX en Markdown, avec ses titres, son emphase, ses listes, ses liens et ses tableaux. Les images sont extraites à côté, dans un ZIP.",
       "steps": [
         "Choisissez votre document DOCX.",
         "Exportez le contenu en Markdown.",
@@ -295,7 +295,7 @@
         },
         {
           "q": "Et si un fichier ne peut pas être lu ?",
-          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+          "a": "Ce fichier affiche sa propre erreur. Les autres sont traités normalement."
         },
         {
           "q": "Les tableaux sont-ils inclus ?",
@@ -304,11 +304,11 @@
       ]
     },
     "docx-to-html": {
-      "answer": "Word en HTML convertit le contenu DOCX pris en charge en HTML assaini sur cet appareil. Les titres, listes, tableaux, liens et l’emphase sont conservés ; les images intégrées sont regroupées à côté du HTML. Plusieurs documents sont traités séparément, avec des téléchargements individuels et un ZIP de résultats. Un fichier en échec n’arrête pas les autres. La mise en page Office et les anciens fichiers DOC ne sont pas pris en charge.",
+      "answer": "« Word en HTML » convertit le contenu DOCX pris en charge en HTML assaini sur cet appareil. Les titres, listes, tableaux, liens et l’emphase sont conservés ; les images intégrées sont regroupées à côté du HTML. Plusieurs documents sont traités séparément, avec des téléchargements individuels et un ZIP de résultats. Un fichier en échec n’arrête pas les autres. La mise en page Office et les anciens fichiers DOC ne sont pas pris en charge.",
       "title": "Word en HTML",
-      "h1": "Word en HTML.",
-      "tagline": "Gardez les mots. Choisissez HTML.",
-      "description": "Un DOCX en document HTML propre. Titres, listes, tableaux, liens et emphase conservés ; images extraites à côté. Un ou plusieurs fichiers, plus un ZIP.",
+      "h1": "Word en HTML",
+      "tagline": "Gardez les mots, en HTML",
+      "description": "Convertissez un DOCX en HTML propre. Titres, listes, tableaux, liens et emphase sont conservés ; les images sont extraites à côté, dans un ZIP.",
       "steps": [
         "Choisissez un fichier DOCX.",
         "Exportez-le en HTML.",
@@ -321,7 +321,7 @@
         },
         {
           "q": "Et si un fichier ne peut pas être lu ?",
-          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+          "a": "Ce fichier affiche sa propre erreur. Les autres sont traités normalement."
         },
         {
           "q": "Le HTML peut-il exécuter les scripts du document ?",
@@ -331,9 +331,9 @@
     },
     "markdown-to-pdf": {
       "title": "Markdown en PDF",
-      "h1": "Markdown en PDF.",
-      "tagline": "Imprimez le texte. Gardez un PDF.",
-      "description": "Markdown en HTML propre, avec une feuille de style d’impression. Choisissez « Enregistrer au format PDF » à l’impression : votre navigateur crée le PDF.",
+      "h1": "Markdown en PDF",
+      "tagline": "Imprimez votre texte, gardez un PDF",
+      "description": "Votre Markdown devient un HTML propre, prêt à imprimer. Choisissez « Enregistrer au format PDF » à l’impression : votre navigateur crée le PDF.",
       "steps": [
         "Choisissez un fichier Markdown.",
         "Préparez la vue d’impression.",
@@ -342,7 +342,7 @@
       "faq": [
         {
           "q": "Cet outil crée-t-il le PDF ?",
-          "a": "Votre navigateur crée le PDF par l’impression. Le format du papier et les marges se choisissent dans sa fenêtre d’impression."
+          "a": "Votre navigateur crée le PDF à l’impression. Le format du papier et les marges se choisissent dans sa fenêtre d’impression."
         },
         {
           "q": "Comment régler le format du papier et les marges ?",
@@ -353,14 +353,14 @@
           "a": "Les titres, listes, tableaux, liens et blocs de code sont mis en page pour l’impression. Le HTML brut est assaini avant l’affichage de la page."
         }
       ],
-      "answer": "Markdown en PDF convertit un fichier Markdown en HTML propre avec une feuille de style d’impression, sur cet appareil et sans envoi. Ouvrez la fenêtre d’impression du navigateur et choisissez « Enregistrer au format PDF » ; le navigateur écrit le PDF, donc le format du papier, les marges et les numéros de page dépendent de cette fenêtre. Le HTML brut présent dans le Markdown est d’abord assaini."
+      "answer": "« Markdown en PDF » convertit un fichier Markdown en HTML propre avec une feuille de style d’impression, sur cet appareil et sans envoi. Ouvrez la fenêtre d’impression du navigateur et choisissez « Enregistrer au format PDF » ; le navigateur écrit le PDF, donc le format du papier, les marges et les numéros de page dépendent de cette fenêtre. Le HTML brut présent dans le Markdown est d’abord assaini."
     },
     "html-to-markdown": {
       "title": "HTML en Markdown",
-      "h1": "HTML en Markdown.",
-      "tagline": "Gardez l’article. Laissez le balisage.",
-      "description": "Page web enregistrée ou HTML en Markdown, sur votre appareil. Titres, liens, listes, tableaux, code gardés ; scripts, styles, menus et images retirés.",
-      "answer": "HTML en Markdown convertit une page web enregistrée ou un fichier HTML en Markdown sur cet appareil, sans l’envoyer. Les titres, l’emphase, les liens, les listes, les tableaux, les citations et les blocs de code sont conservés. Les scripts, styles, menus de navigation, pieds de page, formulaires et images sont exclus, et seuls les liens web et e-mail restent. Plusieurs fichiers sont convertis séparément, avec des téléchargements individuels et un ZIP.",
+      "h1": "HTML en Markdown",
+      "tagline": "L’article reste, le balisage s’en va",
+      "description": "Convertissez une page web enregistrée ou un fichier HTML en Markdown, sur votre appareil. Scripts, styles, menus et images sont retirés.",
+      "answer": "« HTML en Markdown » convertit une page web enregistrée ou un fichier HTML en Markdown sur cet appareil, sans l’envoyer. Les titres, l’emphase, les liens, les listes, les tableaux, les citations et les blocs de code sont conservés. Les scripts, styles, menus de navigation, pieds de page, formulaires et images sont exclus, et seuls les liens web et e-mail restent. Plusieurs fichiers sont convertis séparément, avec des téléchargements individuels et un ZIP.",
       "steps": [
         "Choisissez des pages web enregistrées ou des fichiers HTML.",
         "Vérifiez l’aperçu Markdown.",
@@ -387,10 +387,10 @@
     },
     "epub-to-markdown": {
       "title": "EPUB en Markdown",
-      "h1": "EPUB en Markdown.",
-      "tagline": "Un livre entier dans un seul fichier texte.",
-      "description": "Un EPUB en un fichier Markdown, sur votre appareil. Chapitres dans l’ordre de lecture ; titres, listes, tableaux, liens gardés ; images et styles exclus.",
-      "answer": "EPUB en Markdown convertit un livre numérique en un seul fichier Markdown sur cet appareil, sans l’envoyer. Les chapitres suivent son ordre de lecture, en commençant par le titre. Les titres, l’emphase, les listes, les tableaux et les liens web sont conservés ; les images, les styles et la table des matières sont exclus. Les livres protégés contre la copie ne peuvent pas être lus. Plusieurs livres donnent des fichiers séparés et un ZIP.",
+      "h1": "EPUB en Markdown",
+      "tagline": "Un livre entier dans un seul fichier texte",
+      "description": "Convertissez un EPUB en un seul fichier Markdown, sur votre appareil. Les chapitres suivent l’ordre de lecture ; images et styles sont exclus.",
+      "answer": "« EPUB en Markdown » convertit un livre numérique en un seul fichier Markdown sur cet appareil, sans l’envoyer. Les chapitres suivent son ordre de lecture, en commençant par le titre. Les titres, l’emphase, les listes, les tableaux et les liens web sont conservés ; les images, les styles et la table des matières sont exclus. Les livres protégés contre la copie ne peuvent pas être lus. Plusieurs livres donnent des fichiers séparés et un ZIP.",
       "steps": [
         "Choisissez des fichiers EPUB.",
         "Vérifiez l’aperçu Markdown.",
@@ -417,10 +417,10 @@
     },
     "pptx-to-markdown": {
       "title": "PowerPoint en Markdown",
-      "h1": "PowerPoint en Markdown.",
-      "tagline": "Vos diapositives en plan modifiable.",
-      "description": "Un PPTX en Markdown sur votre appareil. Une section par diapositive, puces, tableaux et notes du présentateur. Images, graphiques et mise en page exclus.",
-      "answer": "PowerPoint en Markdown convertit une présentation PPTX en un seul fichier Markdown sur cet appareil, sans l’envoyer. Chaque diapositive devient une section qui porte son titre, dans l’ordre de la présentation. Les niveaux de puces, le gras et l’italique, les tableaux et les notes du présentateur sont conservés. Les images, les graphiques et la mise en page sont exclus. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "h1": "PowerPoint en Markdown",
+      "tagline": "Vos diapositives, en plan modifiable",
+      "description": "Convertissez un PPTX en Markdown, sur votre appareil : une section par diapositive, avec puces, tableaux et notes. Images et graphiques sont exclus.",
+      "answer": "« PowerPoint en Markdown » convertit une présentation PPTX en un seul fichier Markdown sur cet appareil, sans l’envoyer. Chaque diapositive devient une section qui porte son titre, dans l’ordre de la présentation. Les niveaux de puces, le gras et l’italique, les tableaux et les notes du présentateur sont conservés. Les images, les graphiques et la mise en page sont exclus. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
       "steps": [
         "Choisissez des présentations PPTX.",
         "Vérifiez l’aperçu Markdown.",
@@ -447,10 +447,10 @@
     },
     "odt-to-markdown": {
       "title": "ODT en Markdown",
-      "h1": "ODT en Markdown.",
-      "tagline": "Votre document en texte brut et net.",
-      "description": "ODT (LibreOffice, OpenOffice) en Markdown sur votre appareil. Titres, emphase, listes, tableaux, liens gardés ; images, commentaires, mise en page exclus.",
-      "answer": "ODT en Markdown convertit un document texte OpenDocument, tel qu’enregistré par LibreOffice ou OpenOffice, en Markdown sur cet appareil, sans l’envoyer. Les niveaux de titre, le gras et l’italique, les listes imbriquées, les tableaux et les liens web sont conservés. Les images, les commentaires, les notes de bas de page, le suivi des modifications et la mise en page sont exclus. Les listes numérotées deviennent des listes à puces. Plusieurs documents donnent des fichiers séparés et un ZIP.",
+      "h1": "ODT en Markdown",
+      "tagline": "Votre document, en texte simple et net",
+      "description": "Convertissez un ODT (LibreOffice, OpenOffice) en Markdown, sur votre appareil. Titres, listes, tableaux et liens sont gardés ; les images sont exclues.",
+      "answer": "« ODT en Markdown » convertit un document texte OpenDocument, tel qu’enregistré par LibreOffice ou OpenOffice, en Markdown sur cet appareil, sans l’envoyer. Les niveaux de titre, le gras et l’italique, les listes imbriquées, les tableaux et les liens web sont conservés. Les images, les commentaires, les notes de bas de page, le suivi des modifications et la mise en page sont exclus. Les listes numérotées deviennent des listes à puces. Plusieurs documents donnent des fichiers séparés et un ZIP.",
       "steps": [
         "Choisissez des documents ODT.",
         "Vérifiez l’aperçu Markdown.",
@@ -477,10 +477,10 @@
     },
     "ipynb-to-markdown": {
       "title": "Notebook Jupyter en Markdown",
-      "h1": "Notebook en Markdown.",
-      "tagline": "Texte, code et résultats dans un seul fichier.",
-      "description": "Notebook Jupyter en Markdown, sur votre appareil. Cellules Markdown intactes, code en blocs avec son langage, sorties texte ensuite. Rien n’est exécuté.",
-      "answer": "Notebook en Markdown convertit un fichier .ipynb Jupyter en un seul fichier Markdown sur cet appareil, sans l’envoyer. Les cellules Markdown restent telles qu’écrites. Les cellules de code deviennent des blocs de code délimités, étiquetés avec le langage du notebook, suivis de leurs sorties texte et erreurs enregistrées. Les images sont exclues et rien n’est exécuté. Plusieurs notebooks donnent des fichiers séparés et un ZIP.",
+      "h1": "Notebook en Markdown",
+      "tagline": "Texte, code et résultats dans un seul fichier",
+      "description": "Convertissez un notebook Jupyter en Markdown, sur votre appareil. Le code passe en blocs, suivis de leurs sorties texte. Rien n’est exécuté.",
+      "answer": "« Notebook en Markdown » convertit un fichier .ipynb Jupyter en un seul fichier Markdown sur cet appareil, sans l’envoyer. Les cellules Markdown restent telles qu’écrites. Les cellules de code deviennent des blocs de code délimités, étiquetés avec le langage du notebook, suivis de leurs sorties texte et erreurs enregistrées. Les images sont exclues et rien n’est exécuté. Plusieurs notebooks donnent des fichiers séparés et un ZIP.",
       "steps": [
         "Choisissez des fichiers notebook.",
         "Vérifiez l’aperçu Markdown.",
@@ -507,10 +507,10 @@
     },
     "excel-to-markdown": {
       "title": "Excel en Markdown",
-      "h1": "Excel en Markdown.",
-      "tagline": "Des feuilles en tableaux à coller partout.",
-      "description": "Classeur Excel en tableaux Markdown, sur votre appareil, une section par feuille visible. Dates conservées, formules réduites à leur résultat enregistré.",
-      "answer": "Excel en Markdown convertit un classeur XLSX en tableaux Markdown sur cet appareil, sans l’envoyer. Chaque feuille visible devient une section qui porte son nom, avec la première ligne comme en-tête. Les dates sont écrites comme des dates et les formules affichent leur résultat enregistré. Les feuilles masquées, la mise en forme et les graphiques sont exclus. Plusieurs classeurs donnent des fichiers séparés et un ZIP.",
+      "h1": "Excel en Markdown",
+      "tagline": "Vos feuilles, en tableaux à coller partout",
+      "description": "Convertissez un classeur Excel en tableaux Markdown, sur votre appareil, une section par feuille visible. Les formules affichent leur résultat enregistré.",
+      "answer": "« Excel en Markdown » convertit un classeur XLSX en tableaux Markdown sur cet appareil, sans l’envoyer. Chaque feuille visible devient une section qui porte son nom, avec la première ligne comme en-tête. Les dates sont écrites comme des dates et les formules affichent leur résultat enregistré. Les feuilles masquées, la mise en forme et les graphiques sont exclus. Plusieurs classeurs donnent des fichiers séparés et un ZIP.",
       "steps": [
         "Choisissez des classeurs Excel.",
         "Vérifiez l’aperçu Markdown.",
@@ -537,10 +537,10 @@
     },
     "csv-to-markdown": {
       "title": "CSV en Markdown",
-      "h1": "CSV en Markdown.",
-      "tagline": "Lignes et colonnes, prêtes à coller.",
-      "description": "Un CSV ou TSV en tableau Markdown, sur votre appareil. Première ligne en en-tête, séparateur détecté, contenu entre guillemets gardé dans sa cellule.",
-      "answer": "CSV en Markdown convertit un fichier CSV ou TSV en tableau Markdown sur cet appareil, sans l’envoyer. La première ligne devient l’en-tête du tableau. Les virgules, guillemets et sauts de ligne placés dans des cellules entre guillemets restent dans leur cellule, et les séparateurs virgule, point-virgule, tabulation ou barre verticale sont détectés. Les valeurs restent du texte, exactement telles que saisies.",
+      "h1": "CSV en Markdown",
+      "tagline": "Lignes et colonnes, prêtes à coller",
+      "description": "Convertissez un CSV ou un TSV en tableau Markdown, sur votre appareil. La première ligne devient l’en-tête et le séparateur est détecté.",
+      "answer": "« CSV en Markdown » convertit un fichier CSV ou TSV en tableau Markdown sur cet appareil, sans l’envoyer. La première ligne devient l’en-tête du tableau. Les virgules, guillemets et sauts de ligne placés dans des cellules entre guillemets restent dans leur cellule, et les séparateurs virgule, point-virgule, tabulation ou barre verticale sont détectés. Les valeurs restent du texte, exactement telles que saisies.",
       "steps": [
         "Choisissez des fichiers CSV ou TSV.",
         "Vérifiez l’aperçu Markdown.",
@@ -567,10 +567,10 @@
     },
     "convert-to-markdown": {
       "title": "Convertir en Markdown",
-      "h1": "Convertir en Markdown.",
-      "tagline": "Des documents variés en entrée. Du Markdown en sortie.",
-      "description": "Documents, texte brut, JSON, YAML et code source en Markdown. Déposez des types différents ensemble : un Markdown par fichier, plus un ZIP.",
-      "answer": "Convertir en Markdown transforme en Markdown des fichiers Word, RTF, tableurs, pages web, livres, diapositives, notebooks, texte, JSON, YAML et code source, sur votre appareil. Chaque fichier donne un résultat Markdown, plus un ZIP pour l’ensemble. Le texte garde ses paragraphes ; le code devient des blocs étiquetés. Rien n’est envoyé ni exécuté, et les images sont exclues. Les PDF ont leur propre page, PDF en Markdown.",
+      "h1": "Convertissez en Markdown",
+      "tagline": "Toutes sortes de documents en entrée, du Markdown en sortie",
+      "description": "Convertissez documents, texte brut, JSON, YAML et code source en Markdown. Déposez des types différents ensemble : un Markdown par fichier, plus un ZIP.",
+      "answer": "« Convertir en Markdown » transforme en Markdown des fichiers Word, RTF, tableurs, pages web, livres, diapositives, notebooks, texte, JSON, YAML et code source, sur votre appareil. Chaque fichier donne un résultat Markdown, plus un ZIP pour l’ensemble. Le texte garde ses paragraphes ; le code devient des blocs étiquetés. Rien n’est envoyé ni exécuté, et les images sont exclues. Les PDF ont leur propre page, « PDF en Markdown ».",
       "steps": [
         "Choisissez des documents de tout type pris en charge.",
         "Patientez pendant la conversion de chaque fichier.",
@@ -587,7 +587,7 @@
         },
         {
           "q": "Et si un fichier ne peut pas être lu ?",
-          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+          "a": "Ce fichier affiche sa propre erreur. Les autres sont traités normalement."
         },
         {
           "q": "Mes fichiers sont-ils envoyés ?",
@@ -601,10 +601,10 @@
     },
     "rtf-to-markdown": {
       "title": "RTF en Markdown",
-      "h1": "RTF en Markdown.",
-      "tagline": "Du texte enrichi en entrée. Du Markdown simple en sortie.",
-      "description": "RTF (Word, WordPad, TextEdit) en Markdown, sur votre appareil. Titres, emphase, listes, tableaux, liens gardés ; images, en-têtes, pieds de page exclus.",
-      "answer": "RTF en Markdown convertit un fichier RTF (texte enrichi), tel qu’enregistré par Word, WordPad ou TextEdit, en Markdown sur cet appareil, sans l’envoyer. Les styles de titre, le gras et l’italique, les listes, les tableaux et les liens web sont conservés. Les images, les en-têtes, les pieds de page, les notes de bas de page et la mise en page sont exclus. Plusieurs documents sont convertis séparément, avec des téléchargements individuels et un ZIP.",
+      "h1": "RTF en Markdown",
+      "tagline": "Du texte enrichi en entrée, du Markdown simple en sortie",
+      "description": "Convertissez un RTF (Word, WordPad, TextEdit) en Markdown, sur votre appareil. Titres, listes, tableaux et liens sont gardés ; les images sont exclues.",
+      "answer": "« RTF en Markdown » convertit un fichier RTF (texte enrichi), tel qu’enregistré par Word, WordPad ou TextEdit, en Markdown sur cet appareil, sans l’envoyer. Les styles de titre, le gras et l’italique, les listes, les tableaux et les liens web sont conservés. Les images, les en-têtes, les pieds de page, les notes de bas de page et la mise en page sont exclus. Plusieurs documents sont convertis séparément, avec des téléchargements individuels et un ZIP.",
       "steps": [
         "Choisissez des documents RTF.",
         "Vérifiez l’aperçu Markdown.",
@@ -635,10 +635,10 @@
     },
     "text-to-markdown": {
       "title": "Texte en Markdown",
-      "h1": "Texte en Markdown.",
-      "tagline": "Notes et code, prêts à coller.",
-      "description": "Texte brut, JSON, YAML et code source en Markdown. Paragraphes gardés pour le texte, code en blocs étiquetés, un résultat distinct par fichier.",
-      "answer": "Texte en Markdown convertit du texte brut, du JSON, du YAML et des fichiers de code source sur votre appareil. Le texte brut garde ses paragraphes, ses lignes vides et ses retraits. JSON, YAML et le code deviennent des blocs étiquetés, avec des délimiteurs plus longs que toute suite d’accents graves qu’ils contiennent. Rien n’est exécuté ni envoyé. Choisissez un fichier ou un ensemble varié pour obtenir des fichiers Markdown séparés et un ZIP.",
+      "h1": "Texte en Markdown",
+      "tagline": "Notes et code, prêts à coller",
+      "description": "Convertissez texte brut, JSON, YAML et code source en Markdown. Le texte garde ses paragraphes, le code passe en blocs étiquetés, un résultat par fichier.",
+      "answer": "« Texte en Markdown » convertit du texte brut, du JSON, du YAML et des fichiers de code source sur votre appareil. Le texte brut garde ses paragraphes, ses lignes vides et ses retraits. JSON, YAML et le code deviennent des blocs étiquetés, avec des délimiteurs plus longs que toute suite d’accents graves qu’ils contiennent. Rien n’est exécuté ni envoyé. Choisissez un fichier ou un ensemble varié pour obtenir des fichiers Markdown séparés et un ZIP.",
       "steps": [
         "Choisissez des fichiers texte, JSON, YAML ou de code source.",
         "Vérifiez l’aperçu Markdown.",

@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "Outils audio et vidéo",
-    "h1": "Modifiez vos fichiers audio et vidéo.",
-    "tagline": "Changez le type de fichier, coupez un extrait ou récupérez le son.",
-    "description": "Convertissez, compressez ou coupez une vidéo, créez un GIF ou enregistrez l’audio sur votre appareil.",
-    "answer": "Convertissez une vidéo en MP4 ou en WebM, compressez-la, coupez un extrait ou créez un GIF. Vous pouvez aussi extraire le son ou le convertir en WAV, FLAC, AAC ou Opus. Les formats disponibles dépendent des codecs pris en charge par votre navigateur. L’outil supprime les sous-titres et les balises descriptives.",
+    "h1": "Modifiez vos fichiers audio et vidéo",
+    "tagline": "Changez de format, coupez un extrait ou récupérez le son",
+    "description": "Convertissez, compressez ou coupez une vidéo, créez un GIF ou enregistrez l’audio, sur votre appareil.",
+    "answer": "Convertissez une vidéo en MP4 ou en WebM, compressez-la, coupez un extrait ou créez un GIF. Vous pouvez aussi extraire le son ou le convertir en WAV, FLAC, AAC ou Opus. Les formats disponibles dépendent des codecs pris en charge par votre navigateur. Les sous-titres et les balises descriptives sont supprimés.",
     "featureList": [
       "Traitement sur votre appareil",
       "Copie des pistes",
@@ -22,24 +22,24 @@
       },
       {
         "q": "Que deviennent les informations du fichier ?",
-        "a": "Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
+        "a": "Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
       },
       {
         "q": "Puis-je enregistrer en MP3 ?",
-        "a": "Le MP3 n’est pas disponible comme format de conversion. Vous pouvez extraire une piste MP3 existante dans son format d’origine."
+        "a": "La conversion en MP3 n’est pas disponible. Vous pouvez en revanche extraire une piste MP3 existante dans son format d’origine."
       },
       {
         "q": "Quels navigateurs puis-je utiliser ?",
-        "a": "Utilisez un navigateur de bureau récent ou Safari à partir de la version 26. Gardez l’onglet ouvert pendant le traitement de votre fichier."
+        "a": "Utilisez un navigateur de bureau récent, ou Safari 26 ou version ultérieure. Gardez l’onglet ouvert pendant le traitement de votre fichier."
       }
     ],
     "paramLabels": {
-      "480": "480 px",
-      "720": "720 px",
-      "1080": "1080 px",
-      "16000": "16 kHz",
-      "44100": "44,1 kHz",
-      "48000": "48 kHz",
+      "480": "480 px",
+      "720": "720 px",
+      "1080": "1080 px",
+      "16000": "16 kHz",
+      "44100": "44,1 kHz",
+      "48000": "48 kHz",
       "container": "Type de fichier",
       "mp4": "MP4",
       "mov": "MOV",
@@ -47,7 +47,7 @@
       "webm": "WebM",
       "mode": "Mode de découpe",
       "fast": "Découpe rapide",
-      "exact": "Découpe exacte",
+      "exact": "Découpe précise",
       "start": "Début",
       "end": "Fin",
       "audioFormat": "Format audio",
@@ -85,53 +85,53 @@
       "audio/x-matroska": "Audio Matroska",
       "audio/webm": "Audio WebM",
       "menuBadge": "AV",
-      "menuLine": "Coupez une vidéo, enregistrez le son.",
+      "menuLine": "Coupez une vidéo, récupérez le son",
       "openGroup": "Ouvrir les outils audio et vidéo",
-      "bubbleIdle": "Déposez votre audio ou votre vidéo.",
+      "bubbleIdle": "Déposez un fichier audio ou vidéo",
       "dropHint": "MP4, MOV, MKV, WebM et audio",
       "unsupportedNext": "Choisissez un fichier audio ou vidéo pris en charge.",
-      "action.remux": "Changer le conteneur vidéo",
-      "actionHint.remux": "Enregistrez les mêmes pistes dans un autre type de fichier",
+      "action.remux": "Changer de conteneur",
+      "actionHint.remux": "Enregistrer les mêmes pistes dans un autre type de fichier",
       "action.trim": "Couper la vidéo",
-      "actionHint.trim": "Gardez la partie de la vidéo que vous voulez",
-      "action.remove-audio": "Supprimer l’audio",
-      "actionHint.remove-audio": "Enregistrez l’image sans le son",
+      "actionHint.trim": "Garder le passage qui vous intéresse",
+      "action.remove-audio": "Supprimer le son",
+      "actionHint.remove-audio": "Enregistrer l’image sans le son",
       "action.extract-audio": "Extraire l’audio",
-      "actionHint.extract-audio": "Enregistrez le son dans un fichier séparé",
+      "actionHint.extract-audio": "Enregistrer le son dans un fichier à part",
       "action.audio-convert": "Convertir l’audio",
-      "actionHint.audio-convert": "Changez le format audio ou les réglages d’échantillonnage",
+      "actionHint.audio-convert": "Changer le format audio ou l’échantillonnage",
       "action.convert": "Convertir la vidéo",
-      "actionHint.convert": "Créez un MP4 ou un WebM avec des codecs compatibles",
+      "actionHint.convert": "Créer un MP4 ou un WebM aux codecs compatibles",
       "action.convert-video-to-mp4": "Vidéo en MP4",
-      "actionHint.convert-video-to-mp4": "Créez un MP4 avec image H.264 et son AAC",
+      "actionHint.convert-video-to-mp4": "Créer un MP4 avec image H.264 et son AAC",
       "action.convert-video-to-webm": "Vidéo en WebM",
-      "actionHint.convert-video-to-webm": "Créez un WebM avec image VP9 et son Opus",
+      "actionHint.convert-video-to-webm": "Créer un WebM avec image VP9 et son Opus",
       "action.compress": "Compresser la vidéo",
-      "actionHint.compress": "Fixez une hauteur maximale et comparez les tailles de fichier",
+      "actionHint.compress": "Fixer une hauteur maximale et comparer les tailles",
       "action.gif": "Créer un GIF",
-      "actionHint.gif": "Transformez un court extrait en boucle sans son",
+      "actionHint.gif": "Transformer un court extrait en boucle sans son",
       "button.convert": "Convertir la vidéo",
       "button.compress": "Compresser la vidéo",
       "button.gif": "Créer le GIF",
       "outcome.convert": "Une vidéo au format choisi.",
-      "outcome.compress": "Une vidéo avec la hauteur maximale et la qualité choisies.",
-      "outcome.gif": "Un GIF sans son qui tourne en boucle.",
-      "button.remux": "Changer le conteneur",
+      "outcome.compress": "Une vidéo à la hauteur maximale et à la qualité choisies.",
+      "outcome.gif": "Un GIF sans son, qui tourne en boucle.",
+      "button.remux": "Changer de conteneur",
       "button.trim": "Couper la vidéo",
-      "button.remove-audio": "Supprimer l’audio",
+      "button.remove-audio": "Supprimer le son",
       "button.extract-audio": "Extraire l’audio",
       "button.audio-convert": "Convertir l’audio",
-      "outcome.remux": "Les pistes d’origine dans le type de fichier choisi.",
-      "outcome.trim": "Un extrait avec ses temps réels de début et de fin.",
+      "outcome.remux": "Les pistes d’origine, dans le type de fichier choisi.",
+      "outcome.trim": "Un extrait, avec ses temps réels de début et de fin.",
       "outcome.remove-audio": "Une vidéo sans le son.",
-      "outcome.extract-audio": "La piste audio principale dans un fichier séparé.",
-      "outcome.audio-convert": "La piste audio principale au format choisi.",
+      "outcome.extract-audio": "La piste audio principale, dans un fichier à part.",
+      "outcome.audio-convert": "La piste audio principale, au format choisi.",
       "option.mp4": "Un format courant pour partager des vidéos.",
       "option.mov": "Un fichier QuickTime.",
-      "option.mkv": "Un fichier Matroska qui peut contenir de nombreux types de pistes.",
+      "option.mkv": "Un fichier Matroska, qui peut contenir de nombreux types de pistes.",
       "option.webm": "Un fichier vidéo pour le web, pour les pistes compatibles.",
       "option.wav": "Son non compressé.",
-      "option.flac": "Compresse l’audio en préservant les échantillons aux réglages choisis.",
+      "option.flac": "Compresse l’audio en préservant les échantillons, aux réglages choisis.",
       "option.aac": "Audio compressé dans un fichier M4A.",
       "option.opus": "Audio compressé dans un fichier Ogg.",
       "option.original": "Copie la piste dans son encodage actuel.",
@@ -141,17 +141,17 @@
       "option.medium": "Équilibre le détail de l’image et la taille du fichier.",
       "option.high": "Garde plus de détails dans l’image.",
       "hint.maxHeight": "Limite la hauteur de l’image sans la déformer.",
-      "videoOption.mp4": "Image H.264, avec son AAC s’il y en a.",
-      "videoOption.webm": "Image VP9, avec son Opus s’il y en a.",
+      "videoOption.mp4": "Image H.264, avec son AAC le cas échéant.",
+      "videoOption.webm": "Image VP9, avec son Opus le cas échéant.",
       "missing.mp4Audio": "Le MP4 a besoin d’un encodeur AAC pour cette piste audio. Choisissez WebM s’il est disponible.",
       "missing.video": "{format} n’est pas disponible. {reason}",
       "missing.heights": "Certaines hauteurs ne sont pas disponibles avec ce réglage de qualité.",
-      "missing.audioFormats": "Certains formats ne sont pas disponibles pour ces pistes audio ou avec ces réglages du navigateur.",
-      "missing.trim": "La découpe exacte n’est pas disponible pour cette vidéo. Vous pouvez toujours choisir la découpe rapide si elle est disponible.",
+      "missing.audioFormats": "Certains formats ne sont pas disponibles pour ces pistes audio ou avec les réglages de ce navigateur.",
+      "missing.trim": "La découpe précise n’est pas disponible pour cette vidéo. Vous pouvez toujours choisir la découpe rapide si elle est disponible.",
       "progress": "Progression de la conversion",
       "gifHint": "Choisissez jusqu’à 15 secondes, une largeur de 120 à 640 pixels et de 5 à 15 images par seconde.",
       "compressedSizes": "Avant {before} · Après {after}",
-      "hint.sampleRate": "Choisissez à quelle fréquence l’audio est échantillonné.",
+      "hint.sampleRate": "Choisissez la fréquence à laquelle l’audio est échantillonné.",
       "hint.channels": "Gardez les canaux ou mixez-les en mono ou en stéréo.",
       "missing.containers": "Certains types de fichier sont masqués, car ils ne peuvent pas contenir ces pistes.",
       "missing.encoders": "Certains formats audio sont masqués, car votre navigateur ne peut pas les encoder avec ces réglages.",
@@ -175,10 +175,10 @@
       "unknown": "Inconnu",
       "dimensions": "{width} × {height}",
       "audioDetails": "{channels} can. · {rate} Hz",
-      "timeHint": "Utilisez les minutes et les secondes, par exemple 01:23.4.",
+      "timeHint": "Indiquez les minutes et les secondes, par exemple 01:23.4.",
       "invalidTrim": "Saisissez un début et une fin compris dans la durée de la vidéo.",
       "actualTrim": "Extrait réel : de {start} à {end}",
-      "privacy": "Aucun envoi. Aucun compte.",
+      "privacy": "Aucun envoi, aucun compte",
       "pcm-audio": "Certains lecteurs ne peuvent pas lire l’audio PCM de ce MP4.",
       "codec.avc": "H.264",
       "codec.hevc": "H.265",
@@ -199,39 +199,39 @@
     "errorMessages": {
       "input-unsupported": "Impossible d’ouvrir ce fichier ou cette piste. Essayez un fichier pris en charge.",
       "decode-unavailable": "Votre navigateur n’a pas pu décoder une piste de ce fichier.",
-      "codec-not-allowed-in-container": "Le type de fichier choisi ne peut pas contenir ces pistes. Choisissez un autre type de fichier.",
+      "codec-not-allowed-in-container": "Le type de fichier choisi ne peut pas contenir ces pistes. Choisissez-en un autre.",
       "audio-encode-unavailable": "Votre navigateur ne peut pas créer ce format audio avec ces réglages.",
       "video-encode-unavailable": "Votre navigateur ne peut pas encoder la vidéo avec ces réglages.",
       "codec-unavailable": "Votre navigateur ne peut pas traiter ce fichier avec ces réglages.",
       "gif-limit": "Choisissez une plage comprise dans la vidéo et respectez les limites indiquées pour le GIF.",
-      "storage-required": "Le stockage local est indisponible ou plein. Libérez de l’espace ou choisissez un fichier plus petit.",
+      "storage-required": "Le stockage local est indisponible ou plein. Libérez de l’espace ou choisissez un fichier plus léger.",
       "cancelled": "Traitement arrêté.",
-      "invalid-options": "Vérifiez les réglages et réessayez.",
-      "internal-error": "Impossible de terminer ce fichier. Réessayez.",
-      "file-unavailable": "Le fichier local n’est pas disponible. Choisissez-le de nouveau.",
+      "invalid-options": "Vérifiez les réglages, puis réessayez.",
+      "internal-error": "Le traitement de ce fichier n’a pas abouti. Réessayez.",
+      "file-unavailable": "Le fichier local n’est pas disponible. Choisissez-le à nouveau.",
       "export-failed": "Impossible d’enregistrer le téléchargement. Réessayez."
     }
   },
   "presets": {
     "mov-to-mp4": {
       "title": "Convertir MOV en MP4",
-      "h1": "Convertissez un MOV en MP4.",
-      "tagline": "Gardez l’image et le son d’origine.",
-      "description": "Copiez une vidéo MOV dans un MP4 sur votre appareil et enregistrez le son PCM en AAC si votre navigateur le permet.",
-      "answer": "MOV en MP4 copie l’image et les pistes audio compatibles dans un MP4 sur votre appareil. Si votre navigateur peut créer de l’AAC, l’outil convertit le son PCM en AAC. Sinon, il garde la piste PCM, que certains lecteurs ne peuvent pas lire en MP4. Les sous-titres et les balises descriptives sont supprimés.",
+      "h1": "Convertissez un MOV en MP4",
+      "tagline": "Gardez l’image et le son d’origine",
+      "description": "Copiez une vidéo MOV dans un MP4 sur votre appareil, et enregistrez le son PCM en AAC si votre navigateur le permet.",
+      "answer": "La conversion MOV en MP4 copie l’image et les pistes audio compatibles dans un MP4, sur votre appareil. Si votre navigateur sait créer de l’AAC, le son PCM est converti en AAC. Sinon, la piste PCM est gardée, et certains lecteurs ne peuvent pas la lire dans un MP4. Les sous-titres et les balises descriptives sont supprimés.",
       "steps": [
         "Choisissez un fichier MOV.",
         "Confirmez MP4 comme type de fichier.",
-        "Changez le conteneur et téléchargez le MP4."
+        "Changez de conteneur et téléchargez le MP4."
       ],
       "faq": [
         {
           "q": "La qualité va-t-elle changer ?",
-          "a": "L’image reste identique. Le son PCM peut être réencodé en AAC, ce qui baisse légèrement la qualité du son."
+          "a": "L’image reste identique. Le son PCM peut être réencodé en AAC, ce qui réduit légèrement sa qualité."
         },
         {
           "q": "Que deviennent les informations du fichier ?",
-          "a": "Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
+          "a": "Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
         },
         {
           "q": "Puis-je ouvrir des fichiers AVI, WMV ou FLV ?",
@@ -239,16 +239,16 @@
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez un navigateur de bureau récent ou Safari à partir de la version 26. Gardez l’onglet ouvert pendant le traitement de votre fichier."
+          "a": "Utilisez un navigateur de bureau récent, ou Safari 26 ou version ultérieure. Gardez l’onglet ouvert pendant le traitement de votre fichier."
         }
       ]
     },
     "trim-video": {
       "title": "Couper une vidéo sans réencoder",
-      "h1": "Coupez une vidéo.",
-      "tagline": "Gardez la partie que vous voulez.",
-      "description": "Coupez une vidéo sur une image clé ou choisissez la découpe exacte, et voyez où l’extrait enregistré commence et se termine.",
-      "answer": "La découpe rapide enregistre un extrait sans réencodage, donc la qualité d’origine de l’image et du son reste identique. Elle commence à l’image clé la plus proche, au début choisi ou avant, et affiche la plage réelle. Choisissez la découpe exacte pour réencoder l’extrait aux temps saisis. Les sous-titres et les balises descriptives sont supprimés.",
+      "h1": "Coupez une vidéo",
+      "tagline": "Gardez le passage qui vous intéresse",
+      "description": "Coupez une vidéo sur une image clé, ou choisissez la découpe précise, et voyez où l’extrait enregistré commence et se termine.",
+      "answer": "La découpe rapide enregistre un extrait sans réencodage : la qualité d’origine de l’image et du son reste identique. Elle commence à l’image clé la plus proche, au début choisi ou juste avant, et affiche la plage réelle. Choisissez la découpe précise pour réencoder l’extrait aux temps saisis. Les sous-titres et les balises descriptives sont supprimés.",
       "steps": [
         "Choisissez une vidéo.",
         "Saisissez le début et la fin.",
@@ -257,11 +257,11 @@
       "faq": [
         {
           "q": "Pourquoi le début a-t-il bougé ?",
-          "a": "Une image clé peut lancer la lecture à elle seule. La découpe rapide utilise l’image clé la plus proche, au début choisi ou avant."
+          "a": "Une image clé peut lancer la lecture à elle seule. La découpe rapide part de l’image clé la plus proche, au début choisi ou juste avant."
         },
         {
           "q": "Que deviennent les informations du fichier ?",
-          "a": "Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
+          "a": "Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
         },
         {
           "q": "Puis-je ouvrir des fichiers AVI, WMV ou FLV ?",
@@ -269,20 +269,20 @@
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez un navigateur de bureau récent ou Safari à partir de la version 26. Gardez l’onglet ouvert pendant le traitement de votre fichier."
+          "a": "Utilisez un navigateur de bureau récent, ou Safari 26 ou version ultérieure. Gardez l’onglet ouvert pendant le traitement de votre fichier."
         }
       ]
     },
     "remove-audio-from-video": {
       "title": "Supprimer le son d’une vidéo",
-      "h1": "Supprimez le son d’une vidéo.",
-      "tagline": "Enregistrez une copie sans son.",
-      "description": "Supprimez tout le son d’une vidéo sur votre appareil en gardant la qualité d’image d’origine.",
-      "answer": "Supprimer le son d’une vidéo enregistre un fichier sans son en copiant ses pistes vidéo et en laissant de côté toutes les pistes audio. La qualité d’image reste identique, car il n’y a aucun réencodage. Le résultat garde le conteneur du fichier d’entrée. Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés à l’export.",
+      "h1": "Supprimez le son d’une vidéo",
+      "tagline": "Enregistrez une copie muette",
+      "description": "Supprimez tout le son d’une vidéo sur votre appareil, en gardant la qualité d’image d’origine.",
+      "answer": "Cet outil enregistre un fichier sans son : il copie les pistes vidéo et laisse de côté toutes les pistes audio. La qualité d’image reste identique, car rien n’est réencodé. Le résultat garde le conteneur du fichier d’origine. Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés à l’export.",
       "steps": [
         "Choisissez une vidéo avec du son.",
-        "Sélectionnez Supprimer l’audio.",
-        "Téléchargez la copie sans son."
+        "Sélectionnez « Supprimer le son ».",
+        "Téléchargez la copie muette."
       ],
       "faq": [
         {
@@ -291,7 +291,7 @@
         },
         {
           "q": "Que deviennent les informations du fichier ?",
-          "a": "Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
+          "a": "Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
         },
         {
           "q": "Puis-je ouvrir des fichiers AVI, WMV ou FLV ?",
@@ -299,16 +299,16 @@
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez un navigateur de bureau récent ou Safari à partir de la version 26. Gardez l’onglet ouvert pendant le traitement de votre fichier."
+          "a": "Utilisez un navigateur de bureau récent, ou Safari 26 ou version ultérieure. Gardez l’onglet ouvert pendant le traitement de votre fichier."
         }
       ]
     },
     "extract-audio": {
       "title": "Extraire l’audio d’une vidéo",
-      "h1": "Extrayez l’audio d’une vidéo.",
-      "tagline": "Enregistrez le son d’origine.",
-      "description": "Enregistrez la piste audio principale sur votre appareil dans son encodage d’origine, en AAC ou en Opus.",
-      "answer": "Extraire l’audio enregistre la piste audio principale dans un fichier séparé sur votre appareil. Copiez la piste d’origine pour garder sa qualité, ou choisissez AAC ou Opus si votre navigateur les prend en charge. Le résultat ne contient ni image, ni sous-titres, ni balises descriptives. Vérifiez les options de format avant d’extraire.",
+      "h1": "Extrayez l’audio d’une vidéo",
+      "tagline": "Récupérez le son d’origine",
+      "description": "Enregistrez la piste audio principale sur votre appareil, dans son encodage d’origine, en AAC ou en Opus.",
+      "answer": "L’extraction audio enregistre la piste audio principale dans un fichier à part, sur votre appareil. Copiez la piste d’origine pour garder sa qualité, ou choisissez AAC ou Opus si votre navigateur les prend en charge. Le résultat ne contient ni image, ni sous-titres, ni balises descriptives. Vérifiez les options de format avant d’extraire.",
       "steps": [
         "Choisissez un fichier avec du son.",
         "Choisissez l’encodage d’origine ou un format disponible.",
@@ -317,15 +317,15 @@
       "faq": [
         {
           "q": "Quel fichier audio vais-je obtenir ?",
-          "a": "L’AAC devient un M4A, l’Opus un fichier Opus et le MP3 reste en MP3. Le PCM devient un WAV, le FLAC reste en FLAC et le Vorbis devient un Ogg."
+          "a": "L’AAC devient un M4A, l’Opus un fichier Opus, et le MP3 reste un MP3. Le PCM devient un WAV, le FLAC reste un FLAC, et le Vorbis devient un Ogg."
         },
         {
           "q": "Puis-je enregistrer en MP3 ?",
-          "a": "Le MP3 n’est pas disponible comme format de conversion. Vous pouvez extraire une piste MP3 existante dans son format d’origine."
+          "a": "La conversion en MP3 n’est pas disponible. Vous pouvez en revanche extraire une piste MP3 existante dans son format d’origine."
         },
         {
           "q": "Que deviennent les informations du fichier ?",
-          "a": "Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
+          "a": "Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
         },
         {
           "q": "Puis-je ouvrir des fichiers AVI, WMV ou FLV ?",
@@ -333,16 +333,16 @@
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez un navigateur de bureau récent ou Safari à partir de la version 26. Gardez l’onglet ouvert pendant le traitement de votre fichier."
+          "a": "Utilisez un navigateur de bureau récent, ou Safari 26 ou version ultérieure. Gardez l’onglet ouvert pendant le traitement de votre fichier."
         }
       ]
     },
     "wav-to-flac": {
       "title": "Convertir WAV en FLAC",
-      "h1": "Convertissez un WAV en FLAC.",
-      "tagline": "Gardez vos échantillons dans un fichier FLAC.",
-      "description": "Convertissez un WAV en FLAC sur votre appareil en gardant la fréquence d’échantillonnage et les canaux d’origine.",
-      "answer": "WAV en FLAC compresse l’audio WAV non compressé sur votre appareil. Avec un audio PCM compatible et les réglages de fréquence et de canaux d’origine, le FLAC préserve les échantillons. Vous pouvez aussi changer la fréquence d’échantillonnage ou mixer les canaux avant d’enregistrer. Les balises descriptives sont supprimées, et le fichier d’origine reste sur votre appareil.",
+      "h1": "Convertissez un WAV en FLAC",
+      "tagline": "Gardez vos échantillons dans un fichier FLAC",
+      "description": "Convertissez un WAV en FLAC sur votre appareil, en gardant la fréquence d’échantillonnage et les canaux d’origine.",
+      "answer": "La conversion WAV en FLAC compresse l’audio WAV non compressé, sur votre appareil. Avec un audio PCM compatible et les réglages de fréquence et de canaux d’origine, le FLAC préserve les échantillons. Vous pouvez aussi changer la fréquence d’échantillonnage ou mixer les canaux avant d’enregistrer. Les balises descriptives sont supprimées, et le fichier d’origine reste sur votre appareil.",
       "steps": [
         "Choisissez un fichier WAV.",
         "Confirmez FLAC et vos réglages d’échantillonnage.",
@@ -351,15 +351,15 @@
       "faq": [
         {
           "q": "Le FLAC modifie-t-il le son ?",
-          "a": "Le FLAC préserve les échantillons d’un audio PCM compatible. Gardez la fréquence et les canaux d’origine pour éviter le rééchantillonnage ou le mixage."
+          "a": "Le FLAC préserve les échantillons d’un audio PCM compatible. Gardez la fréquence et les canaux d’origine pour éviter tout rééchantillonnage ou mixage."
         },
         {
           "q": "Puis-je enregistrer en MP3 ?",
-          "a": "Le MP3 n’est pas disponible comme format de conversion. Vous pouvez extraire une piste MP3 existante dans son format d’origine."
+          "a": "La conversion en MP3 n’est pas disponible. Vous pouvez en revanche extraire une piste MP3 existante dans son format d’origine."
         },
         {
           "q": "Que deviennent les informations du fichier ?",
-          "a": "Les sous-titres et les balises descriptives, comme le titre et le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
+          "a": "Les sous-titres et les balises descriptives, comme le titre ou le lieu, sont supprimés. Votre fichier est traité sur cet appareil."
         },
         {
           "q": "Puis-je ouvrir des fichiers AVI, WMV ou FLV ?",
@@ -367,16 +367,16 @@
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez un navigateur de bureau récent ou Safari à partir de la version 26. Gardez l’onglet ouvert pendant le traitement de votre fichier."
+          "a": "Utilisez un navigateur de bureau récent, ou Safari 26 ou version ultérieure. Gardez l’onglet ouvert pendant le traitement de votre fichier."
         }
       ]
     },
     "convert-video-to-mp4": {
       "title": "Convertir une vidéo en MP4",
-      "h1": "Convertissez une vidéo en MP4.",
-      "tagline": "Enregistrez un MP4 à partager.",
-      "description": "Convertissez une vidéo en MP4 avec image H.264 et son AAC sur votre appareil.",
-      "answer": "Convertissez une vidéo en MP4 sur votre appareil, avec image H.264 et son AAC. Les pistes AAC compatibles sont copiées. Si votre navigateur ne peut pas créer l’audio AAC dont votre fichier a besoin, choisissez WebM s’il est disponible. Le réencodage baisse légèrement la qualité, et le fichier d’origine reste sur votre appareil. Gardez cet onglet ouvert jusqu’à ce que le téléchargement soit prêt.",
+      "h1": "Convertissez une vidéo en MP4",
+      "tagline": "Un MP4 prêt à partager",
+      "description": "Convertissez une vidéo en MP4, avec image H.264 et son AAC, sur votre appareil.",
+      "answer": "Convertissez une vidéo en MP4 sur votre appareil, avec image H.264 et son AAC. Les pistes AAC compatibles sont copiées. Si votre navigateur ne peut pas créer l’audio AAC dont votre fichier a besoin, choisissez WebM s’il est disponible. Le réencodage réduit légèrement la qualité, et le fichier d’origine reste sur votre appareil. Gardez cet onglet ouvert jusqu’à ce que le téléchargement soit prêt.",
       "steps": [
         "Choisissez une vidéo.",
         "Sélectionnez MP4 si le format est disponible.",
@@ -385,28 +385,28 @@
       "faq": [
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez Chrome, Edge ou Safari à partir de la version 26. Firefox pour ordinateur ne peut pas créer d’audio AAC, donc choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
+          "a": "Utilisez Chrome, Edge, ou Safari 26 ou version ultérieure. Firefox pour ordinateur ne sait pas créer d’audio AAC : choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
         },
         {
           "q": "La qualité va-t-elle changer ?",
-          "a": "Le réencodage baisse légèrement la qualité. Le fichier source reste sur votre appareil."
+          "a": "Le réencodage réduit légèrement la qualité. Le fichier source reste sur votre appareil."
         },
         {
           "q": "Le fichier sera-t-il plus petit ?",
-          "a": "La taille du résultat dépend de la vidéo et des réglages. Le résultat peut être plus volumineux que l’original."
+          "a": "La taille du résultat dépend de la vidéo et des réglages. Il peut être plus lourd que l’original."
         },
         {
           "q": "Puis-je fermer l’onglet ?",
-          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Le travail se fait dans cet onglet, sur votre appareil."
+          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Tout se passe dans cet onglet, sur votre appareil."
         }
       ]
     },
     "convert-video-to-webm": {
       "title": "Convertir une vidéo en WebM",
-      "h1": "Convertissez une vidéo en WebM.",
-      "tagline": "Enregistrez une vidéo pour le web.",
-      "description": "Convertissez une vidéo en WebM avec image VP9 et son Opus sur votre appareil.",
-      "answer": "Convertissez une vidéo en WebM sur votre appareil, avec image VP9 et son Opus. L’outil copie les pistes Opus compatibles quand la vidéo en contient. Le réencodage baisse légèrement la qualité, et la taille du résultat dépend de la vidéo. Gardez l’onglet ouvert jusqu’à la fin du traitement et jusqu’à ce que le téléchargement soit prêt.",
+      "h1": "Convertissez une vidéo en WebM",
+      "tagline": "Une vidéo prête pour le web",
+      "description": "Convertissez une vidéo en WebM, avec image VP9 et son Opus, sur votre appareil.",
+      "answer": "Convertissez une vidéo en WebM sur votre appareil, avec image VP9 et son Opus. Les pistes Opus compatibles sont copiées quand la vidéo en contient. Le réencodage réduit légèrement la qualité, et la taille du résultat dépend de la vidéo. Gardez l’onglet ouvert jusqu’à la fin du traitement et jusqu’à ce que le téléchargement soit prêt.",
       "steps": [
         "Choisissez une vidéo.",
         "Sélectionnez WebM si le format est disponible.",
@@ -415,28 +415,28 @@
       "faq": [
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez Chrome, Edge ou Safari à partir de la version 26. Firefox pour ordinateur ne peut pas créer d’audio AAC, donc choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
+          "a": "Utilisez Chrome, Edge, ou Safari 26 ou version ultérieure. Firefox pour ordinateur ne sait pas créer d’audio AAC : choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
         },
         {
           "q": "La qualité va-t-elle changer ?",
-          "a": "Le réencodage baisse légèrement la qualité. Le fichier source reste sur votre appareil."
+          "a": "Le réencodage réduit légèrement la qualité. Le fichier source reste sur votre appareil."
         },
         {
           "q": "Le fichier sera-t-il plus petit ?",
-          "a": "La taille du résultat dépend de la vidéo et des réglages. Le résultat peut être plus volumineux que l’original."
+          "a": "La taille du résultat dépend de la vidéo et des réglages. Il peut être plus lourd que l’original."
         },
         {
           "q": "Puis-je fermer l’onglet ?",
-          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Le travail se fait dans cet onglet, sur votre appareil."
+          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Tout se passe dans cet onglet, sur votre appareil."
         }
       ]
     },
     "compress-video": {
       "title": "Compresser une vidéo",
-      "h1": "Compressez une vidéo.",
-      "tagline": "Choisissez une hauteur et une qualité.",
-      "description": "Compressez une vidéo sur votre appareil et voyez la taille réelle du fichier avant et après.",
-      "answer": "Compressez une vidéo sur votre appareil en choisissant une hauteur maximale et un réglage de qualité. Le MP4 reste en MP4, le WebM reste en WebM, et les autres vidéos prises en charge deviennent des MP4. Le réencodage baisse légèrement la qualité. La taille du résultat dépend de la vidéo source et de vos réglages. Elle peut dépasser la taille d’origine.",
+      "h1": "Compressez une vidéo",
+      "tagline": "Choisissez la hauteur et la qualité",
+      "description": "Compressez une vidéo sur votre appareil et voyez la taille réelle du fichier, avant et après.",
+      "answer": "Compressez une vidéo sur votre appareil en choisissant une hauteur maximale et un niveau de qualité. Le MP4 reste en MP4, le WebM reste en WebM, et les autres vidéos prises en charge deviennent des MP4. Le réencodage réduit légèrement la qualité. La taille du résultat dépend de la vidéo source et de vos réglages. Elle peut dépasser la taille d’origine.",
       "steps": [
         "Choisissez une vidéo.",
         "Sélectionnez une hauteur maximale et une qualité.",
@@ -445,28 +445,28 @@
       "faq": [
         {
           "q": "Le fichier sera-t-il plus petit ?",
-          "a": "La taille du résultat dépend de la vidéo et des réglages. Le résultat peut être plus volumineux que l’original."
+          "a": "La taille du résultat dépend de la vidéo et des réglages. Il peut être plus lourd que l’original."
         },
         {
           "q": "La qualité va-t-elle changer ?",
-          "a": "Le réencodage baisse légèrement la qualité. Le fichier source reste sur votre appareil."
+          "a": "Le réencodage réduit légèrement la qualité. Le fichier source reste sur votre appareil."
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez Chrome, Edge ou Safari à partir de la version 26. Firefox pour ordinateur ne peut pas créer d’audio AAC, donc choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
+          "a": "Utilisez Chrome, Edge, ou Safari 26 ou version ultérieure. Firefox pour ordinateur ne sait pas créer d’audio AAC : choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
         },
         {
           "q": "Puis-je fermer l’onglet ?",
-          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Le travail se fait dans cet onglet, sur votre appareil."
+          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Tout se passe dans cet onglet, sur votre appareil."
         }
       ]
     },
     "video-to-gif": {
       "title": "Convertir une vidéo en GIF",
-      "h1": "Transformez une vidéo en GIF.",
-      "tagline": "Enregistrez un court extrait qui tourne en boucle.",
-      "description": "Créez un GIF sans son et en boucle à partir d’un court extrait vidéo, sur votre appareil.",
-      "answer": "Vidéo en GIF crée une boucle sans son à partir d’un court extrait, sur votre appareil. Choisissez le début, la fin, la largeur et la fréquence d’images. Les GIF utilisent au maximum 256 couleurs par image et sont généralement bien plus lourds que la vidéo. Gardez cet onglet ouvert jusqu’à ce que le GIF soit prêt à télécharger.",
+      "h1": "Transformez une vidéo en GIF",
+      "tagline": "Un court extrait qui tourne en boucle",
+      "description": "Créez un GIF sans son, en boucle, à partir d’un court extrait vidéo, sur votre appareil.",
+      "answer": "Cet outil crée une boucle sans son à partir d’un court extrait vidéo, sur votre appareil. Choisissez le début, la fin, la largeur et la fréquence d’images. Les GIF utilisent au maximum 256 couleurs par image et sont généralement bien plus lourds que la vidéo. Gardez cet onglet ouvert jusqu’à ce que le GIF soit prêt à télécharger.",
       "steps": [
         "Choisissez une vidéo.",
         "Réglez les temps de l’extrait, la largeur et la fréquence d’images.",
@@ -479,15 +479,15 @@
         },
         {
           "q": "Pourquoi les couleurs ont-elles changé ?",
-          "a": "Une image de GIF peut utiliser au maximum 256 couleurs, donc certaines nuances peuvent changer. Les GIF sont généralement bien plus lourds que la vidéo d’origine."
+          "a": "Une image de GIF peut utiliser au maximum 256 couleurs, si bien que certaines nuances peuvent changer. Les GIF sont généralement bien plus lourds que la vidéo d’origine."
         },
         {
           "q": "Quels navigateurs puis-je utiliser ?",
-          "a": "Utilisez Chrome, Edge ou Safari à partir de la version 26. Firefox pour ordinateur ne peut pas créer d’audio AAC, donc choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
+          "a": "Utilisez Chrome, Edge, ou Safari 26 ou version ultérieure. Firefox pour ordinateur ne sait pas créer d’audio AAC : choisissez WebM pour les vidéos qui ont besoin d’un nouvel audio ; Firefox pour Android peut seulement copier des pistes."
         },
         {
           "q": "Puis-je fermer l’onglet ?",
-          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Le travail se fait dans cet onglet, sur votre appareil."
+          "a": "Gardez l’onglet ouvert jusqu’à la fin du traitement. Tout se passe dans cet onglet, sur votre appareil."
         }
       ]
     }

@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Herramientas de audio y video",
-    "h1": "Edita audio y video.",
-    "tagline": "Cambia el tipo de archivo, recorta un clip o guarda su sonido.",
+    "h1": "Edita audio y video",
+    "tagline": "Cambia el formato, recorta un clip o guarda su sonido",
     "description": "Convierte, comprime o recorta video, crea un GIF o guarda el audio en tu dispositivo.",
     "answer": "Convierte video a MP4 o WebM, comprímelo, recorta un clip o crea un GIF. También puedes extraer el sonido o convertirlo a WAV, FLAC, AAC u Opus. Los formatos disponibles dependen de los códecs que admite tu navegador. La herramienta quita los subtítulos y las etiquetas descriptivas.",
     "featureList": [
@@ -85,9 +85,9 @@
       "audio/x-matroska": "Audio Matroska",
       "audio/webm": "Audio WebM",
       "menuBadge": "AV",
-      "menuLine": "Recorta video y guarda el sonido.",
+      "menuLine": "Recorta videos y guarda el sonido",
       "openGroup": "Abrir herramientas de audio y video",
-      "bubbleIdle": "Suelta tu audio o video.",
+      "bubbleIdle": "Suelta aquí tu audio o video",
       "dropHint": "MP4, MOV, MKV, WebM y audio",
       "unsupportedNext": "Elige un archivo de audio o video compatible.",
       "action.remux": "Cambiar contenedor de video",
@@ -178,7 +178,7 @@
       "timeHint": "Usa minutos y segundos, por ejemplo 01:23.4.",
       "invalidTrim": "Escribe un inicio y un final dentro de la duración del video.",
       "actualTrim": "Clip real: de {start} a {end}",
-      "privacy": "Sin subidas. Sin cuenta.",
+      "privacy": "Sin subir archivos ni crear cuenta",
       "pcm-audio": "Algunos reproductores no pueden reproducir el audio PCM de este MP4.",
       "codec.avc": "H.264",
       "codec.hevc": "H.265",
@@ -215,10 +215,10 @@
   "presets": {
     "mov-to-mp4": {
       "title": "Convertir MOV a MP4",
-      "h1": "Convierte MOV a MP4.",
-      "tagline": "Conserva la imagen y el sonido originales.",
+      "h1": "Convierte MOV a MP4",
+      "tagline": "Conserva la imagen y el sonido originales",
       "description": "Copia el video MOV a MP4 en tu dispositivo y guarda el sonido PCM como AAC si tu navegador lo admite.",
-      "answer": "Convertir MOV a MP4 copia la imagen y las pistas de audio compatibles a un MP4 en tu dispositivo. Si tu navegador puede crear AAC, convierte el sonido PCM a AAC. Si no, conserva la pista PCM, que algunos reproductores no pueden reproducir en MP4. Se quitan los subtítulos y las etiquetas descriptivas.",
+      "answer": "Al convertir MOV a MP4, la imagen y las pistas de audio compatibles se copian a un MP4 en tu dispositivo. Si tu navegador puede crear AAC, el sonido PCM se convierte a AAC. Si no, se conserva la pista PCM, que algunos reproductores no pueden reproducir en MP4. Se quitan los subtítulos y las etiquetas descriptivas.",
       "steps": [
         "Elige un archivo MOV.",
         "Confirma MP4 como tipo de archivo.",
@@ -244,11 +244,11 @@
       ]
     },
     "trim-video": {
-      "title": "Recortar video sin volver a codificar",
-      "h1": "Recorta un video.",
-      "tagline": "Quédate con la parte que quieres.",
+      "title": "Recorte rápido de video",
+      "h1": "Recorta un video",
+      "tagline": "Quédate con la parte que quieres",
       "description": "Recorta un video en un fotograma clave o elige el recorte exacto, y mira dónde empieza y termina el clip guardado.",
-      "answer": "El recorte rápido guarda un clip sin volver a codificarlo, así que la calidad original de imagen y sonido no cambia. Empieza en el fotograma clave más cercano situado en el inicio que elijas o antes, y muestra el rango real. Elige el recorte exacto para volver a codificar el clip en los tiempos que escribas. Se quitan los subtítulos y las etiquetas descriptivas.",
+      "answer": "El recorte rápido guarda un clip sin volver a codificarlo, así que la calidad original de imagen y sonido no cambia. Empieza en el fotograma clave más cercano, en el inicio elegido o justo antes, y muestra el rango real. Elige el recorte exacto para volver a codificar el clip en los tiempos que escribas. Se quitan los subtítulos y las etiquetas descriptivas.",
       "steps": [
         "Elige un video.",
         "Escribe el inicio y el final.",
@@ -257,7 +257,7 @@
       "faq": [
         {
           "q": "¿Por qué se movió el inicio?",
-          "a": "Un fotograma clave puede iniciar la reproducción por sí solo. El recorte rápido usa el fotograma clave más cercano situado en el inicio que elijas o antes."
+          "a": "Un fotograma clave puede iniciar la reproducción por sí solo. El recorte rápido usa el fotograma clave más cercano, en el inicio elegido o justo antes."
         },
         {
           "q": "¿Qué pasa con los datos del archivo?",
@@ -274,14 +274,14 @@
       ]
     },
     "remove-audio-from-video": {
-      "title": "Quitar audio de un video",
-      "h1": "Quita el audio de un video.",
-      "tagline": "Guarda una copia sin sonido.",
+      "title": "Quitar el audio de un video",
+      "h1": "Quita el audio de un video",
+      "tagline": "Guarda una copia sin sonido",
       "description": "Quita todo el audio de un video en tu dispositivo y conserva la calidad de imagen original.",
-      "answer": "Quitar audio de un video guarda un archivo sin sonido: copia sus pistas de video y deja fuera todas las pistas de audio. La calidad de imagen no cambia porque no se vuelve a codificar. El resultado mantiene el contenedor del archivo de entrada. Al exportar se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación.",
+      "answer": "Para quitar el audio de un video, la herramienta copia sus pistas de video, deja fuera todas las de audio y guarda un archivo sin sonido. La calidad de imagen no cambia porque no se vuelve a codificar. El resultado usa el mismo contenedor que el archivo original. Al exportar se quitan los subtítulos y las etiquetas descriptivas, como el título y la ubicación.",
       "steps": [
         "Elige un video con sonido.",
-        "Elige Quitar audio.",
+        "Elige «Quitar audio».",
         "Descarga la copia sin sonido."
       ],
       "faq": [
@@ -304,11 +304,11 @@
       ]
     },
     "extract-audio": {
-      "title": "Extraer audio de un video",
-      "h1": "Extrae el audio de un video.",
-      "tagline": "Guarda el sonido original.",
+      "title": "Extraer el audio de un video",
+      "h1": "Extrae el audio de un video",
+      "tagline": "Guarda el sonido original",
       "description": "Guarda la pista de audio principal en tu dispositivo con su codificación original, en AAC o en Opus.",
-      "answer": "Extraer audio guarda la pista de audio principal en un archivo aparte en tu dispositivo. Copia la pista original para conservar su calidad o elige AAC u Opus si tu navegador lo admite. El resultado no incluye imagen, subtítulos ni etiquetas descriptivas. Revisa las opciones de formato antes de extraer.",
+      "answer": "Al extraer el audio, la pista principal se guarda en un archivo aparte en tu dispositivo. Copia la pista original para conservar su calidad o elige AAC u Opus si tu navegador lo admite. El resultado no incluye imagen, subtítulos ni etiquetas descriptivas. Revisa las opciones de formato antes de extraer.",
       "steps": [
         "Elige un archivo con sonido.",
         "Elige la codificación original o un formato disponible.",
@@ -339,10 +339,10 @@
     },
     "wav-to-flac": {
       "title": "Convertir WAV a FLAC",
-      "h1": "Convierte WAV a FLAC.",
-      "tagline": "Conserva tus muestras en un archivo FLAC.",
+      "h1": "Convierte WAV a FLAC",
+      "tagline": "Conserva tus muestras en un archivo FLAC",
       "description": "Convierte WAV a FLAC en tu dispositivo y conserva la frecuencia de muestreo y los canales originales.",
-      "answer": "Convertir WAV a FLAC comprime audio WAV sin comprimir en tu dispositivo. Con audio PCM compatible y la frecuencia y los canales originales, FLAC conserva las muestras. También puedes cambiar la frecuencia de muestreo o mezclar los canales antes de guardar. Se quitan las etiquetas descriptivas y el archivo original se queda en tu dispositivo.",
+      "answer": "Al convertir WAV a FLAC, el audio WAV sin comprimir se comprime en tu dispositivo. Con audio PCM compatible y la frecuencia y los canales originales, FLAC conserva las muestras. También puedes cambiar la frecuencia de muestreo o mezclar los canales antes de guardar. Se quitan las etiquetas descriptivas y el archivo original se queda en tu dispositivo.",
       "steps": [
         "Elige un archivo WAV.",
         "Confirma FLAC y tus ajustes de muestreo.",
@@ -373,8 +373,8 @@
     },
     "convert-video-to-mp4": {
       "title": "Convertir video a MP4",
-      "h1": "Convierte video a MP4.",
-      "tagline": "Guarda un MP4 para compartir.",
+      "h1": "Convierte un video a MP4",
+      "tagline": "Un MP4 listo para compartir",
       "description": "Convierte video a MP4 con imagen H.264 y sonido AAC en tu dispositivo.",
       "answer": "Convierte video a MP4 en tu dispositivo con imagen H.264 y sonido AAC. Las pistas AAC compatibles se copian. Si tu navegador no puede crear el audio AAC que necesita tu archivo, elige WebM cuando esté disponible. Volver a codificar reduce un poco la calidad, y el archivo original se queda en tu dispositivo. Mantén esta pestaña abierta hasta que la descarga esté lista.",
       "steps": [
@@ -403,8 +403,8 @@
     },
     "convert-video-to-webm": {
       "title": "Convertir video a WebM",
-      "h1": "Convierte video a WebM.",
-      "tagline": "Guarda un video para la web.",
+      "h1": "Convierte un video a WebM",
+      "tagline": "Un video listo para la web",
       "description": "Convierte video a WebM con imagen VP9 y sonido Opus en tu dispositivo.",
       "answer": "Convierte video a WebM en tu dispositivo con imagen VP9 y sonido Opus. Si el video tiene pistas Opus compatibles, la herramienta las copia. Volver a codificar reduce un poco la calidad, y el tamaño del resultado depende del video. Mantén la pestaña abierta hasta que termine el procesamiento y la descarga esté lista.",
       "steps": [
@@ -433,8 +433,8 @@
     },
     "compress-video": {
       "title": "Comprimir video",
-      "h1": "Comprime un video.",
-      "tagline": "Elige el alto y la calidad.",
+      "h1": "Comprime un video",
+      "tagline": "Elige el alto y la calidad",
       "description": "Comprime video en tu dispositivo y mira el tamaño real del archivo antes y después.",
       "answer": "Comprime video en tu dispositivo eligiendo un alto máximo y un ajuste de calidad. MP4 sigue en MP4, WebM sigue en WebM y los demás videos compatibles pasan a MP4. Volver a codificar reduce un poco la calidad. El tamaño del resultado depende del video original y de tus ajustes. Puede superar el tamaño original.",
       "steps": [
@@ -463,10 +463,10 @@
     },
     "video-to-gif": {
       "title": "Convertir video a GIF",
-      "h1": "Convierte video a GIF.",
-      "tagline": "Guarda un clip corto que se repite en bucle.",
+      "h1": "Convierte un video en GIF",
+      "tagline": "Guarda un clip corto en bucle",
       "description": "Crea un GIF en bucle y sin sonido a partir de un clip de video corto en tu dispositivo.",
-      "answer": "Convertir video a GIF crea un bucle sin sonido a partir de un clip corto en tu dispositivo. Elige el inicio, el final, el ancho y los fotogramas por segundo. Los GIF usan como máximo 256 colores por fotograma y suelen ser mucho más grandes que el video. Mantén esta pestaña abierta hasta que el GIF esté listo para descargar.",
+      "answer": "Al convertir un video a GIF se crea un bucle sin sonido a partir de un clip corto, en tu dispositivo. Elige el inicio, el final, el ancho y los fotogramas por segundo. Los GIF usan como máximo 256 colores por fotograma y suelen ser mucho más grandes que el video. Mantén esta pestaña abierta hasta que el GIF esté listo para descargar.",
       "steps": [
         "Elige un video.",
         "Fija los tiempos del clip, el ancho y los fotogramas por segundo.",

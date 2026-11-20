@@ -1,17 +1,17 @@
 {
   "content": {
     "title": "Kontoauszug in Excel",
-    "h1": "Kontoauszug in Excel.",
-    "tagline": "PDF ablegen. Zahlen prüfen. Exportieren.",
-    "description": "Wandle einen Kontoauszug als PDF in Excel oder CSV um. Prüfe Salden, bearbeite Zeilen und korrigiere Spalten vor dem Download.",
-    "answer": "Wandle Kontoauszüge als PDF mit markierbarem Text in Excel oder CSV um, auch passwortgeschützte Auszüge. Erkannt werden Dezimalpunkt oder Dezimalkomma, Tausendertrennzeichen, Beträge mit Vorzeichen und englische, niederländische oder französische Monatsnamen. Fehlende Jahre werden aus den gedruckten Daten des Auszugs übernommen. Prüfe Zeilen und Salden vor dem Export. Dateien bleiben auf deinem Gerät. Scans brauchen eine Textebene; die Saldoprüfung bestätigt nicht jeden Wert.",
+    "h1": "Kontoauszug in Excel",
+    "tagline": "PDF ablegen, Zahlen prüfen, exportieren",
+    "description": "Wandle deinen Kontoauszug als PDF in Excel oder CSV um. Prüfe Salden, bearbeite Zeilen und korrigiere Spalten vor dem Download.",
+    "answer": "Wandle Kontoauszüge als PDF mit markierbarem Text in Excel oder CSV um, auch passwortgeschützte Auszüge. Erkannt werden Dezimalpunkt oder Dezimalkomma, Tausendertrennzeichen, Beträge mit Vorzeichen und englische, niederländische oder französische Monatsnamen. Fehlende Jahreszahlen werden anhand der gedruckten Datumsangaben des Auszugs ergänzt. Prüfe Zeilen und Salden vor dem Export. Deine Dateien bleiben auf deinem Gerät. Scans brauchen eine Textebene; die Saldoprüfung bestätigt nicht jeden Wert.",
     "featureList": [
       "Verarbeitung auf deinem Gerät",
       "Kein Datei-Upload",
       "Keine Anmeldung nötig"
     ],
     "steps": [
-      "Nutze ein PDF mit markierbarem Text. Gib das Passwort ein, falls danach gefragt wird.",
+      "Nutze ein PDF mit markierbarem Text. Gib das Passwort ein, wenn du danach gefragt wirst.",
       "Prüfe die Zeilen anhand deines Kontoauszugs.",
       "Lade Excel oder CSV herunter. Die erste Seite ist kostenlos."
     ],
@@ -26,7 +26,7 @@
       },
       {
         "q": "Welche Datumsformate werden erkannt?",
-        "a": "Datumsangaben können Schrägstriche, Punkte, ISO-Daten mit dem Jahr zuerst oder englische, niederländische und französische Monatsnamen verwenden, auch abgekürzt und mit zweistelligen Jahren. Fehlende Jahre werden aus dem gedruckten Zeitraum oder Datum des Auszugs übernommen; wähle „Datumsreihenfolge“, wenn numerische Daten mehrdeutig sind."
+        "a": "Datumsangaben können Schrägstriche, Punkte, ISO-Daten mit dem Jahr zuerst oder englische, niederländische und französische Monatsnamen verwenden, auch abgekürzt und mit zweistelligen Jahren. Fehlende Jahreszahlen werden aus dem gedruckten Zeitraum oder Datum des Auszugs ergänzt; wähle „Datumsreihenfolge“, wenn Datumsangaben in Ziffern mehrdeutig sind."
       },
       {
         "q": "Werden umbrochene Zeilen und mehrere Konten gelesen?",
@@ -46,7 +46,7 @@
       },
       {
         "q": "Kann ich Excel herunterladen?",
-        "a": "Wähle Excel oder CSV und lade die erste Seite kostenlos herunter. Für den Export aller Seiten brauchst du die Option für alle Seiten."
+        "a": "Wähle Excel oder CSV und lade die erste Seite kostenlos herunter. Für den Export aller Seiten brauchst du die Option „Alle Seiten exportieren“."
       },
       {
         "q": "Was sagt mir die Saldoprüfung?",
@@ -70,7 +70,7 @@
       },
       {
         "q": "Kann ich offline arbeiten?",
-        "a": "Bleib beim ersten Einlesen eines Kontoauszugs online, damit das Excel-Modul laden kann. Sobald die Vorschau bereit ist, lass diese Seite geöffnet, um offline zu lesen und zu exportieren."
+        "a": "Bleib beim ersten Einlesen eines Kontoauszugs online, damit das Excel-Modul laden kann. Sobald die Vorschau bereit ist, lass diese Seite geöffnet – dann kannst du offline einlesen und exportieren."
       }
     ],
     "paramLabels": {
@@ -101,7 +101,7 @@
       "working": "Wird verarbeitet…",
       "reset": "Neu beginnen",
       "progress": "Seiten werden gelesen",
-      "previewNote": "Prüfe die Zeilen anhand deines PDFs. Stimmige Salden bestätigen nicht jeden Wert.",
+      "previewNote": "Prüfe die Zeilen anhand deines PDFs. Stimmen die Salden, ist damit noch nicht jeder Wert bestätigt.",
       "dateNote": "Wenn du die Datumsreihenfolge änderst, wird das PDF neu gelesen, und deine Änderungen werden ersetzt.",
       "passed": "Die Salden stimmen",
       "totals-verified": "Die Summen stimmen",
@@ -178,9 +178,9 @@
       "exportPage": "Quellseite",
       "exportCheck": "Prüfung",
       "exportSheet": "Buchungen",
-      "menuLine": "Zeilen prüfen, dann Excel herunterladen.",
-      "bubbleIdle": "Leg deinen Auszug ab.",
-      "dropHint": "PDF · Markierbarer Text",
+      "menuLine": "Zeilen prüfen, dann Excel herunterladen",
+      "bubbleIdle": "Leg deinen Kontoauszug ab",
+      "dropHint": "PDF mit markierbarem Text",
       "example.before": "01/02  Cedar-Markt 1        98.02   1,729.33\n01/03  Gehaltseingang 2   311.53   2,040.86\n01/04  U-Bahn-Ticket 3     88.73   1,952.13",
       "example.after": "Datum|Beschreibung|Soll|Haben|Saldo\n2026-01-02|Cedar-Markt 1|98.02||1,729.33\n2026-01-03|Gehaltseingang 2||311.53|2,040.86\n2026-01-04|U-Bahn-Ticket 3|88.73||1,952.13",
       "example.note": "Die Salden stimmen",
@@ -219,7 +219,7 @@
       "invalid-pdf": "Dieses PDF konnte nicht gelesen werden. Wähle ein gültiges PDF.",
       "cancelled": "Einlesen abgebrochen. Du kannst es noch einmal versuchen.",
       "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuch es noch einmal oder wähle ein anderes PDF.",
-      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Fang neu an.",
       "file-unavailable": "Die lokale Datei konnte nicht gelesen werden. Wähle sie noch einmal aus.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
       "asset-unavailable": "Das Excel-Modul konnte nicht geladen werden. Stell die Verbindung wieder her und lies den Kontoauszug erneut ein."

@@ -48,7 +48,7 @@
     "slug": "merge-pdf-without-uploading",
     "title": "Unire file PDF senza caricarli",
     "description": "Unisci PDF e immagini in un unico PDF nel tuo browser. I file restano sul tuo dispositivo; puoi verificarlo disattivando la connessione.",
-    "answer": "Trascina i tuoi PDF nel riquadro qui sotto, mettili nell’ordine che vuoi e scarica un unico PDF combinato. Il lavoro lo fa il tuo browser sul tuo dispositivo, quindi i file non vengono mai inviati a un server. Anche le immagini JPG e PNG possono andare nella stessa pila e diventano pagine.",
+    "answer": "Trascina i tuoi PDF nel riquadro qui sotto, mettili nell’ordine che vuoi e scarica un unico PDF combinato. Il lavoro lo fa il tuo browser sul tuo dispositivo, quindi i file non vengono mai inviati a un server. Puoi aggiungere anche immagini JPG e PNG, che diventano pagine.",
     "tool": "merge-pdf",
     "steps": [
       "Trascina nel riquadro i PDF e le eventuali immagini JPG o PNG.",

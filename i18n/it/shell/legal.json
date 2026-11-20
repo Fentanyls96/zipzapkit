@@ -18,7 +18,7 @@
         "title": "Cosa fa lo strumento oggi",
         "paragraphs": [
           "Attualmente ZipZapKit offre uno strumento per estratti conto bancari in PDF. Legge PDF con testo selezionabile, ti permette di rivedere e modificare i movimenti e le colonne estratti ed esporta file Excel o CSV. Le scansioni senza livello di testo non sono supportate; l’OCR non è incluso.",
-          "I file vengono elaborati nel tuo browser. L’applicazione non carica i tuoi file, i loro nomi o i valori estratti da essi sui nostri server, né li invia a nessun altro. Non servono account né accesso.",
+          "I file vengono elaborati nel tuo browser. L’applicazione non carica sui nostri server, né invia a nessun altro, i tuoi file, i loro nomi o i valori che ne vengono estratti. Non servono account né accesso.",
           "Tutte le funzioni attualmente disponibili sono gratuite. Le esportazioni gratuite includono la prima pagina dell’estratto conto. Le funzioni a pagamento, tra cui l’esportazione di tutte le pagine e l’oscuramento dei dati del conto e di contatto, non sono ancora disponibili.",
           "L’estratto conto di esempio è fittizio. Le identità, i dati del conto e i movimenti che contiene sono sintetici."
         ]
@@ -28,7 +28,7 @@
         "title": "Controlla ogni risultato",
         "paragraphs": [
           "Il parser può sbagliare. Date, descrizioni, importi, direzione dei movimenti e rilevamento delle colonne possono contenere errori od omissioni. La corrispondenza dei saldi verifica l’aritmetica; non dimostra che l’estratto conto sia stato letto correttamente.",
-          "Confronta l’anteprima e ogni esportazione con l’estratto conto originale prima di usare o condividere i risultati. Sei responsabile di decidere se il risultato è adatto al tuo scopo.",
+          "Confronta l’anteprima e ogni esportazione con l’estratto conto originale prima di usare o condividere i risultati. Spetta a te decidere se il risultato è adatto al tuo scopo.",
           "Lo strumento è fornito così com’è, senza garanzia di accuratezza, completezza o idoneità. Non costituisce consulenza contabile, fiscale o legale."
         ]
       },
@@ -96,9 +96,9 @@
         "paragraphs": [
           "Per far funzionare l’area di lavoro, lo strumento salva temporaneamente sul tuo dispositivo il PDF selezionato, i dati estratti dall’estratto conto, le impostazioni delle colonne e le esportazioni generate. Dove supportato, i byte dei file temporanei usano l’origin private file system (OPFS) del browser, in una directory separata per ogni sessione di pagina, con identificatori casuali anziché i nomi originali dei file. Ogni sessione salva anche un timestamp che viene aggiornato mentre la pagina è attiva. Se questa archiviazione non è disponibile, se la pulizia all’avvio non riesce o se una scrittura non riesce, lo strumento usa invece la memoria della pagina.",
           "I riferimenti ai nomi dei file, l’anteprima visualizzata, le opzioni di modifica e la cronologia degli annullamenti restano nella memoria della pagina. Non esiste un account salvato né una cronologia dell’area di lavoro da ripristinare in una visita successiva.",
-          "Il sito ricorda la lingua che scegli in questo browser e salva la tua scelta solo sul tuo dispositivo.",
           "L’applicazione non imposta cookie e non usa IndexedDB. Quando l’accesso a pagamento è configurato, localStorage contiene un ID di installazione generato casualmente e un token di licenza firmato. L’ID di installazione lega la licenza a questo browser senza fingerprinting. Il token contiene un ID di licenza, le funzioni consentite, questo ID di installazione, l’ora di emissione, la scadenza del token e la scadenza del pass. Permette al browser di verificare l’accesso a pagamento offline fino alla scadenza del token. Questi valori restano tra una visita e l’altra finché non rimuovi la licenza, cancelli i dati del sito o il browser li rimuove; i token scaduti o rifiutati vengono rimossi al momento del controllo. Nessuna archiviazione della licenza viene letta o creata finché l’accesso a pagamento non è configurato.",
-          "Dopo che avvii il pagamento, sessionStorage nella scheda originale dell’area di lavoro e una copia nella scheda di pagamento contengono solo l’ID della procedura di pagamento, la sua ora di creazione e l’ID dell’installazione che l’ha avviata. Questa ricevuta permette a entrambe le schede di controllare il pagamento al ritorno senza leggere un codice dall’URL. Una ricevuta relativa a un’altra installazione viene scartata. Ogni copia viene rimossa dopo un riscatto riuscito o dopo una rimozione della licenza rilevata; le ricevute scadute vengono scartate al momento del controllo, e normalmente il browser cancella sessionStorage al termine della sessione della scheda. Il ripristino della sessione del browser può conservarla fino al controllo successivo. I codici di licenza e i token della verifica umana restano solo nella memoria della pagina durante l’inserimento e l’invio. File, nomi dei file, valori dell’estratto conto, opzioni di modifica e dettagli delle azioni sui file in sospeso non vengono mai salvati nell’archiviazione della licenza. Mentre uno sblocco è in sospeso, sessionStorage contiene solo un indicatore sì o no, così una pagina ricaricata può spiegare che l’azione è andata persa. L’indicatore viene cancellato quando chiudi il pannello o completi l’azione."
+          "Dopo che avvii il pagamento, sessionStorage nella scheda originale dell’area di lavoro e una copia nella scheda di pagamento contengono solo l’ID della procedura di pagamento, la sua ora di creazione e l’ID dell’installazione che l’ha avviata. Questa ricevuta permette a entrambe le schede di controllare il pagamento al ritorno senza leggere un codice dall’URL. Una ricevuta relativa a un’altra installazione viene scartata. Ogni copia viene rimossa dopo un riscatto riuscito o dopo una rimozione della licenza rilevata; le ricevute scadute vengono scartate al momento del controllo, e normalmente il browser cancella sessionStorage al termine della sessione della scheda. Il ripristino della sessione del browser può conservarla fino al controllo successivo. I codici di licenza e i token della verifica umana restano solo nella memoria della pagina durante l’inserimento e l’invio. File, nomi dei file, valori dell’estratto conto, opzioni di modifica e dettagli delle azioni sui file in sospeso non vengono mai salvati nell’archiviazione della licenza. Mentre uno sblocco è in sospeso, sessionStorage contiene solo un indicatore sì o no, così una pagina ricaricata può spiegare che l’azione è andata persa. L’indicatore viene cancellato quando chiudi il pannello o completi l’azione.",
+          "Il sito ricorda la lingua che scegli in questo browser e salva la tua scelta solo sul tuo dispositivo."
         ]
       },
       {
@@ -130,7 +130,7 @@
         "title": "Conteggi di utilizzo",
         "paragraphs": [
           "Contiamo come viene usato il sito, senza identificarti. Quando si apre una pagina, e quando uno strumento riceve file, termina, non riesce o ti consegna un download, il tuo browser invia un breve messaggio. Contiene il nome dell’evento, lo strumento e l’azione, il percorso della pagina, il sito che ti ha portato qui e se il dispositivo è un telefono o un computer. Il nostro hosting aggiunge il paese da cui proviene la richiesta.",
-          "Il messaggio non include mai nomi dei file, contenuti dei file, dimensioni dei file né nulla di ciò che viene letto dai tuoi file. Non impostiamo cookie e non conserviamo identificatori, quindi i conteggi non possono essere uniti in un registro di ciò che hai fatto.",
+          "Il messaggio non include mai nomi dei file, contenuti dei file, dimensioni dei file né nulla di ciò che viene letto dai tuoi file. Non impostiamo cookie e non conserviamo identificatori, quindi i conteggi non possono essere collegati tra loro per ricostruire ciò che hai fatto.",
           "Se il tuo browser invia Global Privacy Control o Do Not Track, non viene inviato nulla. I conteggi sono archiviati presso Cloudflare."
         ]
       },
@@ -187,7 +187,7 @@
         "paragraphs": [
           "I rimborsi possono essere richiesti entro 14 giorni dall’acquisto.",
           "Scrivi a support@zipzapkit.com indicando l’indirizzo email usato per l’ordine o il tuo codice di licenza, così l’acquisto può essere identificato. Non inviare i dati della carta.",
-          "I rimborsi vengono restituiti sul metodo di pagamento originale tramite il fornitore di pagamenti. Non promettiamo tempi di elaborazione fissi; i tempi dipendono dal fornitore di pagamenti e dalla tua banca."
+          "I rimborsi vengono accreditati sul metodo di pagamento originale tramite il fornitore di pagamenti. Non promettiamo tempi di elaborazione fissi: dipendono dal fornitore di pagamenti e dalla tua banca."
         ]
       },
       {

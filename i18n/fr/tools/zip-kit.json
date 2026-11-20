@@ -1,27 +1,27 @@
 {
   "content": {
     "title": "Fichiers ZIP",
-    "h1": "Compressez vos fichiers en ZIP.",
-    "tagline": "Regroupez vos fichiers. Regardez dans un ZIP.",
-    "description": "Créez une archive ZIP ou inspectez et extrayez ses fichiers sur votre appareil. Choisissez la compression, gardez les dossiers, téléchargez la sélection.",
-    "answer": "Créez des archives ZIP ou extrayez les fichiers choisis sur votre appareil, sans envoi. Choisissez la compression et gardez les dossiers lors de la création. À l’extraction, les chemins non sûrs, les liens symboliques et les noms en double rencontrés ensuite sont ignorés, et leur nombre est affiché. Les limites de taille décompressée et de compression font rejeter toute l’archive. Les archives verrouillées, le ZIP64 et les autres formats ne sont pas pris en charge.",
+    "h1": "Compressez vos fichiers en ZIP",
+    "tagline": "Regroupez vos fichiers ou jetez un œil dans un ZIP",
+    "description": "Créez une archive ZIP, ou inspectez et extrayez son contenu sur votre appareil. Choisissez la compression, gardez les dossiers, téléchargez la sélection.",
+    "answer": "Créez des archives ZIP ou extrayez les fichiers voulus sur votre appareil, sans rien envoyer. À la création, choisissez la compression et gardez les dossiers. À l’extraction, les chemins non sûrs, les liens symboliques et les entrées portant un nom déjà utilisé sont ignorés, et leur nombre est affiché. Au-delà des limites de taille décompressée et de compression, toute l’archive est rejetée. Les archives verrouillées, le ZIP64 et les autres formats ne sont pas pris en charge.",
     "featureList": [
       "Toutes les fonctions gratuites",
       "Aucun envoi de fichier"
     ],
     "steps": [
-      "Choisissez des fichiers à regrouper, ou ouvrez un ZIP.",
-      "Choisissez la compression ou sélectionnez les fichiers contenus.",
+      "Choisissez les fichiers à regrouper, ou ouvrez un ZIP.",
+      "Réglez la compression, ou sélectionnez les fichiers du ZIP.",
       "Téléchargez l’archive ou les fichiers dont vous avez besoin."
     ],
     "faq": [
       {
         "q": "Quelles archives puis-je ouvrir ?",
-        "a": "Les archives ZIP standard dont les fichiers sont stockés tels quels ou compressés avec Deflate sont prises en charge. Les ZIP verrouillés, le ZIP64 et les autres formats d’archive nécessitent une autre application."
+        "a": "Les archives ZIP standard, aux fichiers stockés tels quels ou compressés avec Deflate, sont prises en charge. Pour les ZIP verrouillés, le ZIP64 et les autres formats d’archive, il faut une autre application."
       },
       {
-        "q": "Pourquoi mon ZIP a-t-il été arrêté ?",
-        "a": "Plus de 2 GB de données décompressées ou une entrée au taux de compression supérieur à 200:1 arrêtent toute l’archive ; recréez-la ou divisez-la dans une autre application. Les entrées non sûres sont ignorées et comptées pour que vous puissiez télécharger les fichiers sûrs."
+        "q": "Pourquoi mon ZIP a-t-il été bloqué ?",
+        "a": "Plus de 2 GB de données décompressées, ou une entrée dont le taux de compression dépasse 200:1, bloque toute l’archive ; recréez-la ou divisez-la dans une autre application. Les entrées non sûres sont ignorées et comptées, pour que vous puissiez télécharger les fichiers sûrs."
       },
       {
         "q": "Puis-je garder les dossiers ?",
@@ -29,12 +29,12 @@
       }
     ],
     "paramLabels": {
-      "0": "Aucune compression",
+      "0": "Sans compression",
       "1": "Compression légère",
       "6": "Compression standard",
       "9": "Compression plus forte",
       "mode": "Action",
-      "zip": "Compresser des fichiers",
+      "zip": "Compresser en ZIP",
       "unzip": "Voir le contenu",
       "level": "Compression",
       "keepFolders": "Garder les dossiers",
@@ -45,8 +45,8 @@
       "fileBadgeOther": "FILE",
       "retry": "Réessayer",
       "question.zip": "Comment regrouper les fichiers ?",
-      "help.zip": "Choisissez la compression et si les dossiers sont gardés.",
-      "buttonPlain.zip": "Compresser les fichiers",
+      "help.zip": "Choisissez la compression et gardez ou non les dossiers.",
+      "buttonPlain.zip": "Créer le ZIP",
       "outcomePlain.zip": "Vous obtiendrez **un ZIP**.",
       "done.zip": "Votre fichier est prêt.",
       "question.unzip": "Quels fichiers voulez-vous ?",
@@ -58,10 +58,10 @@
       "button.zipOne": "Compresser {n} fichier",
       "button.unzip": "Télécharger {n} fichiers",
       "button.unzipOne": "Télécharger {n} fichier",
-      "outcome.zip": "Vous obtiendrez **un ZIP** contenant {n} fichiers.",
-      "outcome.zipOne": "Vous obtiendrez **un ZIP** contenant {n} fichier.",
-      "outcome.unzip": "Vous obtiendrez **{n} fichiers** de ce ZIP.",
-      "outcome.unzipOne": "Vous obtiendrez **{n} fichier** de ce ZIP.",
+      "outcome.zip": "Vous obtiendrez **un ZIP** de {n} fichiers.",
+      "outcome.zipOne": "Vous obtiendrez **un ZIP** de {n} fichier.",
+      "outcome.unzip": "Vous obtiendrez **{n} fichiers** extraits de ce ZIP.",
+      "outcome.unzipOne": "Vous obtiendrez **{n} fichier** extrait de ce ZIP.",
       "workspace": "Fichiers ZIP",
       "controls": "Commandes du fichier",
       "help": "Ouvrir l’aide",
@@ -75,20 +75,20 @@
       "cancel": "Annuler",
       "accountRequirement": "Aucun compte requis.",
       "browserStorage": "Les fichiers temporaires utilisent le stockage du navigateur. « Recommencer » efface cette session.",
-      "menuLine": "Regroupez des fichiers, ouvrez des archives ZIP.",
-      "bubbleIdle": "Déposez vos fichiers.",
+      "menuLine": "Regroupez vos fichiers, ouvrez des ZIP",
+      "bubbleIdle": "Déposez vos fichiers",
       "dropHint": "Fichiers ou archive ZIP",
       "openGroup": "Fichiers ZIP",
       "unsupportedNext": "Choisissez un autre fichier.",
       "menuBadge": "ZIP",
-      "actionHint.zip": "Regrouper les fichiers dans une archive",
-      "action.zip": "Compresser en ZIP",
-      "actionHint.unzip": "Voir le contenu, prendre ce qu’il faut",
+      "actionHint.zip": "Regrouper les fichiers dans une seule archive",
+      "action.zip": "Créer un ZIP",
+      "actionHint.unzip": "Voir le contenu, prendre ce qu’il vous faut",
       "action.unzip": "Voir le contenu",
-      "zip": "Compresser des fichiers",
+      "zip": "Compresser en ZIP",
       "unzip": "Voir le contenu",
       "selectAll": "Tout sélectionner",
-      "selectNone": "Effacer la sélection",
+      "selectNone": "Tout désélectionner",
       "downloadSelected": "Télécharger la sélection",
       "downloadAll": "Tout télécharger",
       "downloadOne": "Télécharger le fichier",
@@ -101,7 +101,7 @@
       "empty": "Ce ZIP ne contient aucun fichier sûr.",
       "skippedEntries": "{n} entrées non sûres ignorées. Seuls les fichiers sûrs peuvent être téléchargés.",
       "skippedEntriesOne": "{n} entrée non sûre ignorée. Seuls les fichiers sûrs peuvent être téléchargés.",
-      "helpText": "Seul le format ZIP est pris en charge. Les chemins non sûrs, les liens symboliques et les noms en double rencontrés ensuite sont ignorés et comptés. Des entrées verrouillées, plus de 2 GB de données décompressées ou une entrée au taux de compression supérieur à 200:1 arrêtent l’archive.",
+      "helpText": "Seul le format ZIP est pris en charge. Les chemins non sûrs, les liens symboliques et les entrées portant un nom déjà utilisé sont ignorés et comptés. Des entrées verrouillées, plus de 2 GB de données décompressées ou une entrée dont le taux dépasse 200:1 bloquent l’archive.",
       "*": "Tout fichier",
       "application/zip": "ZIP",
       "application/octet-stream": "Fichier",
@@ -115,21 +115,21 @@
     "limitLabels": {},
     "errorMessages": {
       "cancelled": "Traitement arrêté. Recommencez quand vous voulez.",
-      "intake-invalid": "Impossible d’ouvrir ces fichiers. Choisissez des fichiers moins nombreux ou plus petits.",
-      "file-too-large": "Ce fichier dépasse la taille maximale. Choisissez un fichier plus petit.",
+      "intake-invalid": "Impossible d’ouvrir ces fichiers. Choisissez-en moins, ou de plus légers.",
+      "file-too-large": "Ce fichier dépasse la taille maximale. Choisissez-en un plus léger.",
       "too-many-files": "Trop de fichiers ont été choisis. Choisissez-en moins.",
       "file-unavailable": "Le fichier local n’est pas disponible. Choisissez-le à nouveau.",
       "file-not-found": "Le fichier local a été supprimé. Choisissez-le à nouveau.",
-      "internal-error": "Impossible de traiter le fichier. Essayez un autre fichier.",
+      "internal-error": "Impossible de traiter le fichier. Essayez-en un autre.",
       "unknown-operation": "Cette action n’est pas disponible. Recommencez.",
-      "export-failed": "Impossible d’enregistrer le téléchargement. Relancez le téléchargement.",
+      "export-failed": "Impossible d’enregistrer le téléchargement. Relancez-le.",
       "invalid-options": "Ces réglages ne sont pas valides. Vérifiez vos choix.",
-      "storage-required": "Ce résultat nécessite le stockage du navigateur. Utilisez un navigateur où le stockage local est activé.",
+      "storage-required": "Ce résultat a besoin du stockage du navigateur. Utilisez un navigateur où le stockage local est activé.",
       "archive-invalid": "Impossible de lire ce ZIP. Choisissez une autre archive.",
       "archive-locked": "Ce ZIP est verrouillé. Déverrouillez-le d’abord dans une autre application.",
       "archive-unsupported": "Ce ZIP utilise un format non pris en charge. Enregistrez d’abord un ZIP standard.",
       "unsafe-path": "Ce ZIP contient des chemins de fichier non sûrs. Recréez-le avec des chemins relatifs.",
-      "archive-size": "Les fichiers décompressés dépassent 2 GB. Divisez d’abord l’archive.",
+      "archive-size": "Les fichiers décompressés dépassent 2 GB. Divisez d’abord l’archive.",
       "archive-ratio": "Un fichier dépasse la limite d’expansion de 200:1. Recréez le ZIP sans compression.",
       "archive-limit": "Ce ZIP contient trop d’entrées. Divisez d’abord l’archive."
     }
@@ -137,9 +137,9 @@
   "presets": {
     "zip-files": {
       "title": "Compresser des fichiers en ZIP",
-      "h1": "Compressez des fichiers en ZIP.",
-      "tagline": "Mettez vos fichiers dans un seul ZIP.",
-      "description": "Regroupez jusqu’à 500 fichiers dans un ZIP standard. Choisissez la compression, gardez les noms des dossiers déposés ou mettez tout dans un dossier.",
+      "h1": "Compressez des fichiers en ZIP",
+      "tagline": "Tous vos fichiers dans un seul ZIP",
+      "description": "Regroupez jusqu’à 500 fichiers dans un ZIP standard. Choisissez la compression, gardez les noms des dossiers déposés ou mettez tout dans un seul dossier.",
       "steps": [
         "Choisissez les fichiers à regrouper.",
         "Réglez la compression et les noms de dossiers.",
@@ -148,24 +148,24 @@
       "faq": [
         {
           "q": "Et si des noms se répètent ?",
-          "a": "Les deux fichiers sont gardés avec des noms numérotés. Laissez « Garder les dossiers » activé pour conserver leurs chemins."
+          "a": "Les deux fichiers sont gardés, avec des noms numérotés. Laissez « Garder les dossiers » activé pour conserver leurs chemins."
         },
         {
           "q": "Puis-je compresser un dossier entier ?",
-          "a": "Déposez le dossier sur la page. Laissez « Garder les dossiers » activé pour enregistrer les mêmes chemins dans le ZIP."
+          "a": "Déposez le dossier sur la page. Laissez « Garder les dossiers » activé pour retrouver les mêmes chemins dans le ZIP."
         },
         {
           "q": "Quelle compression choisir ?",
-          "a": "Une compression plus forte prend plus de temps et aide surtout pour le texte et les documents. Les photos, les vidéos et les archives existantes ne rétrécissent presque pas, quel que soit le niveau."
+          "a": "Une compression plus forte prend plus de temps et sert surtout pour le texte et les documents. Les photos, les vidéos et les archives existantes ne rétrécissent presque pas, quel que soit le niveau."
         }
       ],
-      "answer": "« Compresser des fichiers en ZIP » regroupe les fichiers choisis dans une seule archive ZIP standard sur cet appareil, sans les envoyer. Choisissez un niveau de compression, puis gardez les noms des dossiers d’un dossier déposé ou mettez tout à plat sur un seul niveau. Les noms répétés sont gardés, avec des numéros ajoutés. L’archive s’ouvre avec les outils intégrés de Windows, macOS et Linux."
+      "answer": "Les fichiers que vous choisissez sont regroupés dans une seule archive ZIP standard, sur cet appareil, sans être envoyés. Choisissez un niveau de compression, puis gardez les noms de dossiers d’un dossier déposé ou mettez tout à plat sur un seul niveau. Les noms répétés sont gardés, avec un numéro ajouté. L’archive s’ouvre avec les outils intégrés de Windows, macOS et Linux."
     },
     "unzip-files": {
       "title": "Décompresser des fichiers ZIP",
-      "h1": "Décompressez des fichiers ZIP.",
-      "tagline": "Regardez dedans. Prenez ce qu’il vous faut.",
-      "description": "Voyez le contenu d’un ZIP et téléchargez les fichiers sûrs voulus. Entrées non sûres ignorées ; les limites de taille et de compression bloquent l’archive.",
+      "h1": "Décompressez vos fichiers ZIP",
+      "tagline": "Regardez dedans, prenez ce qu’il vous faut",
+      "description": "Voyez le contenu d’un ZIP et téléchargez les fichiers sûrs voulus. Entrées non sûres ignorées et comptées ; limites de taille et de compression maintenues.",
       "steps": [
         "Ouvrez une archive ZIP standard.",
         "Vérifiez les noms et tailles des fichiers sûrs, et le nombre d’entrées ignorées.",
@@ -177,15 +177,15 @@
           "a": "Les ZIP verrouillés ne sont pas pris en charge. Déverrouillez d’abord l’archive dans une autre application."
         },
         {
-          "q": "Puis-je extraire un seul fichier ?",
+          "q": "Puis-je n’extraire qu’un seul fichier ?",
           "a": "Oui. Cochez les entrées voulues et téléchargez-les ; le reste de l’archive n’est pas touché."
         },
         {
           "q": "Pourquoi les archives sont-elles vérifiées avant l’extraction ?",
-          "a": "Les chemins non sûrs, les liens symboliques et les noms en double rencontrés ensuite sont ignorés et comptés, et les fichiers sûrs restent disponibles au téléchargement. Plus de 2 GB de données décompressées ou une entrée au taux de compression supérieur à 200:1 font rejeter toute l’archive avant l’extraction."
+          "a": "Les chemins non sûrs, les liens symboliques et les entrées portant un nom déjà utilisé sont ignorés et comptés ; les fichiers sûrs restent téléchargeables. Plus de 2 GB de données décompressées, ou une entrée dont le taux dépasse 200:1, fait rejeter toute l’archive avant l’extraction."
         }
       ],
-      "answer": "« Décompresser des fichiers ZIP » liste le contenu d’un ZIP et extrait les fichiers choisis sur cet appareil, sans envoi. Vérifiez les tailles compressée et décompressée, puis téléchargez les fichiers sûrs. Les chemins non sûrs, les liens symboliques et les noms en double rencontrés ensuite sont ignorés et comptés. Les limites de taille décompressée et de compression font toujours rejeter toute l’archive avant l’extraction. Les archives verrouillées et le ZIP64 ne sont pas pris en charge."
+      "answer": "Cet outil liste le contenu d’un ZIP et extrait les fichiers choisis sur cet appareil, sans rien envoyer. Vérifiez les tailles compressée et décompressée, puis téléchargez les fichiers sûrs. Les chemins non sûrs, les liens symboliques et les entrées portant un nom déjà utilisé sont ignorés et comptés. Les limites de taille décompressée et de compression font toujours rejeter toute l’archive avant l’extraction. Les archives verrouillées et le ZIP64 ne sont pas pris en charge."
     }
   }
 }

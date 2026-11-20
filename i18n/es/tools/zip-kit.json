@@ -1,10 +1,10 @@
 {
   "content": {
     "title": "Archivos ZIP",
-    "h1": "Comprime tus archivos en ZIP.",
-    "tagline": "Junta tus archivos. Mira dentro de un ZIP.",
+    "h1": "Comprime tus archivos en ZIP",
+    "tagline": "Junta tus archivos o mira qué hay dentro de un ZIP",
     "description": "Crea archivos ZIP o revisa y extrae su contenido en tu dispositivo. Elige la compresión, conserva las carpetas y descarga los elementos que elijas.",
-    "answer": "Crea archivos ZIP o extrae los archivos que elijas en tu dispositivo, sin subidas. Elige la compresión y conserva las carpetas al empaquetar. Al descomprimir se omiten las rutas inseguras, los enlaces simbólicos y los nombres duplicados que aparecen después, y se muestra cuántos se omitieron. Los límites de tamaño descomprimido y de compresión rechazan el archivo comprimido entero. No se admiten los ZIP bloqueados, ZIP64 ni otros formatos.",
+    "answer": "Crea archivos ZIP o extrae los archivos que elijas en tu dispositivo, sin subir nada. Elige la compresión y conserva las carpetas al empaquetar. Al descomprimir se omiten las rutas inseguras, los enlaces simbólicos y los nombres duplicados que aparecen después, y se muestra cuántos se omitieron. Los límites de tamaño descomprimido y de compresión rechazan el archivo comprimido entero. No se admiten los ZIP bloqueados, ZIP64 ni otros formatos.",
     "featureList": [
       "Todas las funciones gratis",
       "Sin subir archivos"
@@ -75,8 +75,8 @@
       "cancel": "Cancelar",
       "accountRequirement": "No necesitas cuenta.",
       "browserStorage": "Los archivos temporales usan el almacenamiento del navegador. «Empezar de nuevo» borra esta sesión.",
-      "menuLine": "Comprime archivos y abre archivos ZIP.",
-      "bubbleIdle": "Suelta tus archivos.",
+      "menuLine": "Crea y abre archivos ZIP",
+      "bubbleIdle": "Suelta aquí tus archivos",
       "dropHint": "Archivos o un ZIP",
       "openGroup": "Archivos ZIP",
       "unsupportedNext": "Elige otro archivo.",
@@ -137,8 +137,8 @@
   "presets": {
     "zip-files": {
       "title": "Comprimir archivos en ZIP",
-      "h1": "Comprime archivos en ZIP.",
-      "tagline": "Pon tus archivos en un solo ZIP.",
+      "h1": "Comprime archivos en ZIP",
+      "tagline": "Todos tus archivos en un solo ZIP",
       "description": "Empaqueta hasta 500 archivos en un ZIP estándar. Elige la compresión y conserva los nombres de las carpetas que sueltes, o ponlo todo en una sola carpeta.",
       "steps": [
         "Elige los archivos que quieres empaquetar.",
@@ -163,9 +163,9 @@
     },
     "unzip-files": {
       "title": "Descomprimir archivos ZIP",
-      "h1": "Descomprime archivos ZIP.",
-      "tagline": "Mira dentro. Llévate lo que necesites.",
-      "description": "Mira el contenido de un ZIP y descarga uno, varios o todos los archivos seguros. Omite elementos inseguros; los límites de tamaño y compresión lo detienen.",
+      "h1": "Descomprime archivos ZIP",
+      "tagline": "Mira qué hay dentro y llévate lo que necesites",
+      "description": "Mira un ZIP y sus tamaños. Descarga uno, varios o todos sus archivos seguros. Omite y cuenta los inseguros; los límites de tamaño y compresión lo detienen.",
       "steps": [
         "Abre un archivo ZIP estándar.",
         "Revisa los nombres y tamaños de los archivos seguros y cuántos elementos se omitieron.",
@@ -185,7 +185,7 @@
           "a": "Las rutas inseguras, los enlaces simbólicos y los nombres duplicados que aparecen después se omiten y se cuentan, y los archivos seguros quedan disponibles para descargar. Más de 2 GB de datos descomprimidos o un elemento con una relación de compresión superior a 200:1 hacen que se rechace todo el archivo antes de extraerlo."
         }
       ],
-      "answer": "«Descomprimir archivos ZIP» muestra el contenido de un ZIP y extrae los archivos que elijas en este dispositivo, sin subidas. Revisa los tamaños comprimido y descomprimido, y luego descarga los archivos seguros. Las rutas inseguras, los enlaces simbólicos y los nombres duplicados que aparecen después se omiten y se cuentan. Los límites de tamaño descomprimido y de compresión siguen rechazando el archivo entero antes de extraerlo. No se admiten los ZIP bloqueados ni ZIP64."
+      "answer": "«Descomprimir archivos ZIP» muestra el contenido de un ZIP y extrae los archivos que elijas en este dispositivo, sin subir nada. Revisa los tamaños comprimido y descomprimido, y luego descarga los archivos seguros. Las rutas inseguras, los enlaces simbólicos y los nombres duplicados que aparecen después se omiten y se cuentan. Los límites de tamaño descomprimido y de compresión siguen rechazando el archivo entero antes de extraerlo. No se admiten los ZIP bloqueados ni ZIP64."
     }
   }
 }

@@ -1,19 +1,19 @@
 {
   "content": {
     "title": "Ferramentas de PDF",
-    "h1": "Abra espaço para o seu PDF.",
-    "tagline": "Junte, divida, organize. Fique com as páginas de que você precisa.",
-    "description": "Junte e divida PDFs, organize páginas, crie imagens das páginas ou extraia texto. Reúna imagens em um PDF; os arquivos ficam no seu dispositivo.",
-    "answer": "As ferramentas de PDF juntam, dividem e organizam PDFs no dispositivo, sem enviar arquivos. As edições de estrutura mantêm o conteúdo, o tamanho e a rotação das páginas. Também geram imagens das páginas, criam PDFs a partir de imagens e extraem o texto existente. Para arquivos bloqueados, use Desbloquear com sua senha; texto digitalizado e OCR não são suportados. Os arquivos têm limite de 200 MB e 2000 páginas no total.",
+    "h1": "Seu PDF, do seu jeito",
+    "tagline": "Junte, divida, organize e fique com as páginas de que você precisa",
+    "description": "Junte e divida PDFs, organize páginas, gere imagens das páginas ou extraia o texto. Reúna imagens em um PDF, com os arquivos no seu dispositivo.",
+    "answer": "As ferramentas de PDF juntam, dividem e organizam PDFs no dispositivo, sem enviar arquivos. As edições de estrutura mantêm o conteúdo, o tamanho e a rotação das páginas. Também geram imagens das páginas, criam PDFs a partir de imagens e extraem o texto existente. Para arquivos bloqueados, use Desbloquear com sua senha; não há suporte para texto digitalizado nem OCR. Os arquivos têm limite de 200 MB e 2000 páginas no total.",
     "featureList": [
-      "Todas as ações gratuitas",
+      "Todas as ações são gratuitas",
       "Sem envio de arquivos",
-      "Edições de estrutura mantêm o texto selecionável"
+      "Edições estruturais mantêm o texto selecionável"
     ],
     "steps": [
       "Escolha uma ação para seus PDFs ou imagens.",
       "Organize as páginas ou escolha o resultado.",
-      "Salve uma cópia. Mantenha seus originais."
+      "Salve uma cópia. Os originais continuam como estão."
     ],
     "faq": [
       {
@@ -29,11 +29,11 @@
         "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
       },
       {
-        "q": "Que texto posso extrair?",
-        "a": "Texto digitalizado e OCR não são suportados. “Extrair o texto” lê uma camada de texto já existente."
+        "q": "Que texto consigo extrair?",
+        "a": "Não há suporte para texto digitalizado nem OCR. “Extrair o texto” lê uma camada de texto já existente."
       },
       {
-        "q": "Posso usar offline?",
+        "q": "Funciona sem internet?",
         "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
       }
     ],
@@ -47,12 +47,12 @@
       "compress": "Comprimir PDF",
       "password": "Senha de abertura",
       "position": "Posição",
-      "top-left": "Superior esquerdo",
-      "top-centre": "Superior central",
-      "top-right": "Superior direito",
-      "bottom-left": "Inferior esquerdo",
-      "bottom-centre": "Inferior central",
-      "bottom-right": "Inferior direito",
+      "top-left": "Em cima, à esquerda",
+      "top-centre": "Em cima, no centro",
+      "top-right": "Em cima, à direita",
+      "bottom-left": "Embaixo, à esquerda",
+      "bottom-centre": "Embaixo, no centro",
+      "bottom-right": "Embaixo, à direita",
       "startNumber": "Número inicial",
       "firstPage": "Primeira página numerada",
       "numberFormat": "Formato do número",
@@ -125,12 +125,12 @@
       "action.unlock": "Desbloquear PDF",
       "actionHint.unlock": "Use sua senha para salvar uma cópia desbloqueada",
       "question.unlock": "Qual senha abre o seu PDF?",
-      "help.unlock": "Use a senha do seu próprio arquivo. Deixe em branco para restrições do proprietário.",
+      "help.unlock": "Use a senha do seu próprio arquivo. Se houver só restrições do proprietário, deixe em branco.",
       "buttonPlain.unlock": "Desbloquear PDF",
       "outcomePlain.unlock": "Você vai receber **um PDF desbloqueado** para cada arquivo.",
       "done.unlock": "Seus PDFs estão prontos.",
       "action.numbers": "Adicionar números de página",
-      "actionHint.numbers": "Seis posições, sua página e seu número iniciais",
+      "actionHint.numbers": "Seis posições, com página e número inicial à sua escolha",
       "question.numbers": "Onde ficam os números de página?",
       "help.numbers": "Escolha posição, primeira página, número inicial, formato e tamanho.",
       "buttonPlain.numbers": "Numerar PDF",
@@ -138,9 +138,9 @@
       "done.numbers": "Seus PDFs estão prontos.",
       "action.watermark": "Adicionar marca d’água",
       "actionHint.watermark": "Seu texto, na diagonal ou centralizado",
-      "question.watermark": "O que a marca d’água deve dizer?",
+      "question.watermark": "Qual texto vai na marca d’água?",
       "help.watermark": "Escolha texto, disposição, opacidade, tamanho e intervalos de páginas. Sem intervalos, todas as páginas são marcadas.",
-      "buttonPlain.watermark": "Marcar PDF",
+      "buttonPlain.watermark": "Aplicar marca d’água",
       "outcomePlain.watermark": "Você vai receber **um PDF com marca d’água** para cada arquivo.",
       "done.watermark": "Seus PDFs estão prontos.",
       "action.sign": "Assinar PDF",
@@ -158,8 +158,8 @@
       "outcomePlain.clean": "Você vai receber **um PDF com os dados removidos** para cada arquivo.",
       "done.clean": "Seus PDFs estão prontos.",
       "action.compress": "Comprimir PDF",
-      "actionHint.compress": "JPEGs menores, mantendo texto e vetores",
-      "question.compress": "Quanto detalhe das imagens deve ficar?",
+      "actionHint.compress": "JPEGs menores, com texto e vetores intactos",
+      "question.compress": "Quanto detalhe manter nas imagens?",
       "help.compress": "Leve mantém mais detalhe nas imagens. Equilibrada e Forte usam menos pixels e qualidade JPEG menor.",
       "buttonPlain.compress": "Comprimir PDF",
       "outcomePlain.compress": "Você vai receber **um PDF menor**, ou o original se nada diminuir.",
@@ -173,7 +173,7 @@
       "signatureNotice": "Isto adiciona uma imagem de assinatura, não uma assinatura digital baseada em certificado.",
       "signaturePicture": "Imagem da assinatura",
       "signatureMove": "Posição da assinatura",
-      "signatureMoveHelp": "Arraste para posicionar. As setas do teclado movem a assinatura; com Shift, ela anda mais.",
+      "signatureMoveHelp": "Arraste para posicionar. Use as setas para mover; com Shift, o movimento é maior.",
       "signatureUploadHelp": "PNG ou JPG. Fundos brancos ficam transparentes.",
       "previewLive": "Primeira página afetada",
       "previewPending": "Atualizando a prévia…",
@@ -195,7 +195,7 @@
       "smallerReady": "A cópia menor está pronta.",
       "bytes": "{n} bytes",
       "bytesOne": "{n} byte",
-      "removalList": "Encontrado e removido",
+      "removalList": "Encontrados e removidos",
       "noDetails": "Nenhum dado correspondente foi encontrado.",
       "infoFields": "Campos Info",
       "xmp": "Fluxos XMP",
@@ -207,7 +207,7 @@
       "numberPreviewHelp": "A prévia usa a primeira página numerada do primeiro PDF.",
       "rangesAll": "Todas as páginas",
       "signatureDefaultPages": "Sem intervalos, todas as páginas são assinadas.",
-      "privacyLine": "Sem envio. Sem conta.",
+      "privacyLine": "Sem envio, sem conta",
       "fileCount": "{n} arquivos",
       "fileCountOne": "{n} arquivo",
       "reorderHint": "Arraste para reordenar",
@@ -235,7 +235,7 @@
       "help.split-every": "Escolha as páginas por arquivo. O último pode ter menos.",
       "done.split-every": "Seus arquivos estão prontos.",
       "fileBadgeOther": "FILE",
-      "question.merge": "Em que ordem eles devem ficar?",
+      "question.merge": "Qual é a ordem dos arquivos?",
       "help.merge": "Coloque os arquivos em ordem. Escolha tamanho de página e margens para as imagens.",
       "buttonPlain.merge": "Juntar PDFs",
       "outcomePlain.merge": "Você vai receber **um PDF**.",
@@ -250,7 +250,7 @@
       "buttonPlain.organise": "Salvar PDF",
       "outcomePlain.organise": "Você vai receber **um PDF** com as páginas escolhidas.",
       "done.organise": "Seu PDF está pronto.",
-      "question.remove": "Quais páginas devem sair?",
+      "question.remove": "Quais páginas você quer tirar?",
       "help.remove": "Remova as páginas de que você não precisa e salve uma cópia.",
       "buttonPlain.remove": "Salvar PDF",
       "outcomePlain.remove": "Você vai receber **um PDF** com as páginas que mantiver.",
@@ -265,7 +265,7 @@
       "buttonPlain.images": "Criar imagens",
       "outcomePlain.images": "Você vai receber **imagens das páginas** em um ZIP.",
       "done.images": "Seus arquivos estão prontos.",
-      "question.from-images": "Em que ordem as imagens devem ficar?",
+      "question.from-images": "Qual é a ordem das imagens?",
       "help.from-images": "Coloque as imagens em ordem e escolha tamanho de página e margens.",
       "buttonPlain.from-images": "Criar PDF",
       "outcomePlain.from-images": "Você vai receber **um PDF**.",
@@ -312,12 +312,12 @@
       "action.text": "Extrair o texto",
       "actionHint.remove": "Tire as páginas de que você não precisa",
       "action.remove": "Remover páginas",
-      "actionHint.extract": "Mantenha só as páginas que escolher",
+      "actionHint.extract": "Fique só com as páginas que escolher",
       "action.extract": "Extrair páginas",
-      "bubbleIdle": "Solte seus arquivos.",
+      "bubbleIdle": "Solte seus arquivos",
       "dropHint": "PDFs, JPGs ou PNGs",
       "dropHint.application/pdf": "Arquivos PDF",
-      "menuLine": "Junte, divida e organize páginas de PDF.",
+      "menuLine": "Junte, divida e organize páginas de PDF",
       "openGroup": "Abrir PDFs",
       "unsupportedNext": "Escolha PDFs ou imagens.",
       "accountRequirement": "Não precisa de conta.",
@@ -409,14 +409,14 @@
       "password-required": "Escolha uma senha de abertura de até 127 bytes UTF-8. Tente outra senha.",
       "signature-required": "Adicione uma assinatura primeiro. Desenhe, digite ou escolha uma imagem.",
       "font-unavailable": "A fonte do PDF está indisponível. Recarregue esta ferramenta.",
-      "unsupported-text": "Alguns caracteres não existem nesta fonte. Use letras suportadas.",
+      "unsupported-text": "Alguns caracteres não existem nesta fonte. Use letras compatíveis.",
       "locked-pdf": "Este PDF está bloqueado. Desbloqueie primeiro.",
       "invalid-pdf": "Não foi possível ler este PDF. Escolha outro arquivo.",
       "file-too-large": "Este arquivo passa de 200 MB. Escolha um arquivo menor.",
       "page-limit": "Estes arquivos passam de 2000 páginas. Escolha menos páginas.",
       "too-many-files": "Foram escolhidos arquivos demais. Escolha menos arquivos.",
-      "invalid-ranges": "Esses intervalos de páginas não se encaixam. Confira os números das páginas.",
-      "invalid-options": "Essas configurações não se encaixam. Confira suas escolhas.",
+      "invalid-ranges": "Esses intervalos de páginas não batem. Confira os números das páginas.",
+      "invalid-options": "Essas configurações não combinam. Confira suas escolhas.",
       "empty-pages": "Não sobrou nenhuma página. Mantenha pelo menos uma.",
       "no-text-layer": "Este PDF não tem camada de texto. Tente um OCR em outro lugar.",
       "raster-unavailable": "Este navegador não consegue renderizar páginas de PDF. Tente um navegador mais recente.",
@@ -434,9 +434,9 @@
   "presets": {
     "protect-pdf": {
       "title": "Proteger PDF",
-      "h1": "Proteja seu PDF.",
-      "tagline": "Adicione uma senha para abri-lo.",
-      "description": "Coloque uma senha de abertura nos seus PDFs com criptografia AES-256, em um ou vários arquivos. A senha não vai para links nem para o armazenamento.",
+      "h1": "Proteja seu PDF",
+      "tagline": "Coloque uma senha para abrir o arquivo",
+      "description": "Coloque uma senha de abertura nos seus PDFs com criptografia AES-256, em um ou vários arquivos. A senha nunca vai para links nem para o armazenamento.",
       "answer": "Proteger PDF adiciona uma senha de abertura com criptografia AES-256 revisão 6 neste dispositivo. Escolha uma senha antes de salvar cada cópia protegida; ela nunca é colocada em um link nem no armazenamento do navegador. O texto e as imagens das páginas são preservados. Arquivos já criptografados precisam passar por Desbloquear primeiro, e senhas esquecidas não podem ser recuperadas aqui.",
       "steps": [
         "Escolha os PDFs que quer proteger.",
@@ -464,9 +464,9 @@
     },
     "unlock-pdf": {
       "title": "Desbloquear PDF",
-      "h1": "Desbloqueie seu PDF.",
-      "tagline": "Abra uma vez. Salve uma cópia desbloqueada.",
-      "description": "Salve uma cópia sem criptografia do seu próprio PDF com a senha dele. Se só há restrições do proprietário e nenhuma senha de abertura, deixe o campo vazio.",
+      "h1": "Desbloqueie seu PDF",
+      "tagline": "Abra uma vez e salve uma cópia desbloqueada",
+      "description": "Use a senha do seu próprio PDF para salvar uma cópia sem criptografia. Se só tiver restrições do proprietário, sem senha de abertura, deixe o campo vazio.",
       "answer": "Desbloquear PDF usa a senha que você informa para descriptografar seu próprio PDF e salvar uma cópia sem criptografia neste dispositivo. Uma senha errada gera um erro; esta ferramenta não adivinha senhas. Arquivos com restrições do proprietário, mas sem senha de abertura, podem usar o campo vazio. O texto, as imagens e a geometria das páginas são preservados.",
       "steps": [
         "Escolha seus PDFs bloqueados.",
@@ -490,8 +490,8 @@
     },
     "add-page-numbers-to-pdf": {
       "title": "Adicionar números de página ao PDF",
-      "h1": "Numere as páginas do seu PDF.",
-      "tagline": "Escolha onde a contagem começa.",
+      "h1": "Numere as páginas do seu PDF",
+      "tagline": "Você escolhe onde a contagem começa",
       "description": "Números de página vetoriais em seis posições: escolha primeira página, número inicial, formato e tamanho. Aceita páginas giradas e de tamanhos diferentes.",
       "answer": "Adicionar números de página escreve texto vetorial selecionável nas páginas do seu PDF com a fonte Arimo incluída. Escolha entre seis posições, defina a primeira página e o número inicial, e selecione um número simples, uma contagem ou o rótulo “Página”. A posição segue a rotação e o tamanho visíveis da página. O texto e as imagens originais ficam intactos; confira a prévia da primeira página afetada.",
       "steps": [
@@ -516,8 +516,8 @@
     },
     "watermark-pdf": {
       "title": "Marca d’água em PDF",
-      "h1": "Coloque marca d’água no seu PDF.",
-      "tagline": "Suas palavras, nas páginas que você escolher.",
+      "h1": "Coloque uma marca d’água no seu PDF",
+      "tagline": "Seu texto, nas páginas que você escolher",
       "description": "Adicione marca d’água de texto, na diagonal ou centralizada, com prévia. Texto latino, grego e cirílico em vetor; chinês e outras escritas, como imagem.",
       "answer": "Marca d’água em PDF adiciona texto às páginas escolhidas neste dispositivo sem transformar as páginas em imagens. Texto em alfabeto latino, grego e cirílico é vetorial; chinês e outras escritas entram como uma imagem transparente desenhada com uma fonte do dispositivo. Escolha posição diagonal ou centralizada, opacidade, tamanho e intervalos de páginas. Uma prévia mostra a primeira página afetada; uma marca d’água não protege contra remoção.",
       "steps": [
@@ -546,8 +546,8 @@
     },
     "sign-pdf": {
       "title": "Assinar PDF",
-      "h1": "Adicione sua assinatura.",
-      "tagline": "Desenhe, digite ou escolha uma imagem.",
+      "h1": "Coloque sua assinatura",
+      "tagline": "Desenhe, digite ou escolha uma imagem",
       "description": "Desenhe, digite ou escolha uma imagem de assinatura e arraste-a na prévia. Ajuste o tamanho e escolha as páginas. Não é assinatura digital com certificado.",
       "answer": "Assinar PDF coloca uma imagem PNG transparente da sua assinatura nas páginas escolhidas. Desenhe com mouse, toque ou caneta, digite um nome ou escolha um PNG ou JPG. Arraste a imagem na prévia e ajuste o tamanho antes de salvar. Isto adiciona uma imagem de assinatura, não uma assinatura digital baseada em certificado nem uma verificação de identidade.",
       "steps": [
@@ -572,8 +572,8 @@
     },
     "remove-pdf-metadata": {
       "title": "Limpar dados do PDF",
-      "h1": "Limpe os dados do seu PDF.",
-      "tagline": "Remova dados ocultos. Mantenha as páginas.",
+      "h1": "Limpe os dados do seu PDF",
+      "tagline": "Tire os dados ocultos e mantenha as páginas",
       "description": "Remova campos Info, metadados XMP, scripts, anexos e miniaturas de um PDF. Se quiser, remova também os comentários e veja a lista do que foi removido.",
       "answer": "Limpar dados do PDF remove o dicionário Info, os metadados XMP, o JavaScript do documento, os anexos incorporados e as miniaturas de página neste dispositivo. Uma lista nomeia as categorias encontradas e removidas sem mostrar os valores. Se quiser, remova também as anotações de página com Remover comentários. O texto e as imagens das páginas continuam; isto não oculta conteúdo nem é uma auditoria completa de dados sensíveis.",
       "steps": [
@@ -591,16 +591,16 @@
           "a": "Não. O texto e as imagens das páginas continuam, incluindo dados pessoais visíveis nelas."
         },
         {
-          "q": "O que Remover comentários abrange?",
+          "q": "O que entra em Remover comentários?",
           "a": "Remove todas as anotações de página, incluindo links e campos de formulário. Deixe desligado para manter as anotações, exceto os anexos de arquivo incorporados."
         }
       ]
     },
     "compress-pdf": {
       "title": "Comprimir PDF",
-      "h1": "Deixe seu PDF menor.",
-      "tagline": "Mantenha o texto nítido. Reduza as imagens elegíveis.",
-      "description": "Comprima imagens JPEG elegíveis, em RGB e tons de cinza, sem mexer em texto e vetores. Compare os tamanhos reais; se nada diminuir, o original é oferecido.",
+      "h1": "Deixe seu PDF menor",
+      "tagline": "Texto nítido, imagens elegíveis reduzidas",
+      "description": "Comprima imagens JPEG elegíveis, em RGB e tons de cinza, sem mexer em texto e vetores. Compare os tamanhos reais; se nada diminuir, você recebe o original.",
       "answer": "Comprimir PDF mantém texto e vetores intactos e reduz a resolução das imagens JPEG incorporadas elegíveis, em RGB e tons de cinza, que passam da densidade de pixels escolhida. Leve, Equilibrada e Forte definem a densidade e a qualidade JPEG. Só os fluxos de imagem que ficam menores substituem os originais; o PDF usa fluxos de objetos. Imagens com máscara, CMYK, indexadas, inline e com outros codecs são ignoradas. Os resultados mostram os tamanhos reais sem prometer economia.",
       "steps": [
         "Escolha os PDFs que quer comprimir.",
@@ -624,10 +624,10 @@
     },
     "merge-pdf-images": {
       "title": "Juntar PDFs e imagens",
-      "h1": "Junte PDFs e imagens.",
-      "tagline": "Documentos e imagens em um só PDF.",
+      "h1": "Junte PDFs e imagens",
+      "tagline": "Documentos e imagens em um só PDF",
       "description": "Junte PDFs e imagens JPG, PNG, WebP, AVIF e GIF em um só PDF, na sua ordem. Escolha tamanho e margens das imagens; as páginas PDF mantêm a geometria.",
-      "answer": "Juntar PDFs e imagens combina documentos e imagens em um só PDF neste dispositivo. As páginas de PDF mantêm o conteúdo, o tamanho e a rotação; imagens JPG e PNG são incorporadas diretamente. As outras imagens suportadas usam o codec do navegador. Reordene os arquivos e escolha o tamanho de página e as margens das imagens. PDFs bloqueados e imagens HEIC não são suportados.",
+      "answer": "Juntar PDFs e imagens combina documentos e imagens em um só PDF neste dispositivo. As páginas de PDF mantêm o conteúdo, o tamanho e a rotação; imagens JPG e PNG são incorporadas diretamente. As outras imagens suportadas usam o codec do navegador. Reordene os arquivos e escolha o tamanho de página e as margens das imagens. Não há suporte para PDFs bloqueados nem para imagens HEIC.",
       "steps": [
         "Escolha PDFs e imagens suportadas ao mesmo tempo.",
         "Coloque os arquivos em ordem; escolha tamanho de página e margens para as imagens.",
@@ -654,8 +654,8 @@
     },
     "merge-pdf": {
       "title": "Juntar PDF",
-      "h1": "Juntar PDF.",
-      "tagline": "Coloque seus PDFs em ordem.",
+      "h1": "Juntar PDF",
+      "tagline": "Seus PDFs, na ordem que você quiser",
       "description": "Junte vários PDFs em um só arquivo no seu dispositivo. Reordene antes de juntar; tamanho, rotação e texto selecionável continuam em cada página.",
       "answer": "Juntar PDF une as páginas dos PDFs escolhidos em um só documento neste dispositivo. Arraste os arquivos para ordená-los ou use os botões de mover antes de juntar. Cada página mantém o tamanho, a rotação e o texto selecionável originais. Para PDFs bloqueados, use Desbloquear primeiro e depois junte-os.",
       "steps": [
@@ -677,15 +677,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "split-pdf": {
       "title": "Dividir PDF",
-      "h1": "Dividir PDF.",
-      "tagline": "Escolha as páginas. Salve as partes.",
+      "h1": "Dividir PDF",
+      "tagline": "Escolha as páginas e salve as partes",
       "description": "Divida um PDF por intervalos de páginas ou a cada N páginas. Baixe um PDF ou um ZIP com as partes, mantendo o tamanho original das páginas.",
       "answer": "Dividir PDF salva partes de um PDF neste dispositivo. Digite intervalos de páginas separados por vírgulas para criar um arquivo por intervalo, ou divida a cada número escolhido de páginas. Várias partes chegam em um ZIP. As páginas mantêm o tamanho, o indicador de rotação e as camadas de texto existentes.",
       "steps": [
@@ -707,15 +707,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "organize-pdf": {
       "title": "Organizar PDF",
-      "h1": "Organizar PDF.",
-      "tagline": "Cada página no seu lugar.",
+      "h1": "Organizar PDF",
+      "tagline": "Cada página no lugar certo",
       "description": "Reordene, gire, exclua ou duplique páginas de PDF com prévias. Ao salvar, o conteúdo vetorial e o texto originais das páginas são mantidos.",
       "answer": "Organizar PDF permite arrumar as páginas de um PDF neste dispositivo. Use as prévias das páginas para reordenar, girar, duplicar ou remover páginas antes de salvar uma cópia. Só as prévias são convertidas em imagens. O PDF salvo mantém o conteúdo, o tamanho e o texto selecionável das páginas originais.",
       "steps": [
@@ -737,15 +737,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "rotate-pdf": {
       "title": "Girar PDF",
-      "h1": "Girar PDF.",
-      "tagline": "Deixe suas páginas na posição certa.",
+      "h1": "Girar PDF",
+      "tagline": "Deixe as páginas na posição certa",
       "description": "Gire páginas de um PDF em quartos de volta e salve uma cópia. A rotação que já existia e os tamanhos variados de página são preservados.",
       "answer": "Girar PDF gira páginas individuais em quartos de volta antes de salvar um PDF novo neste dispositivo. Cada giro se soma à rotação que a página já tem. As dimensões e o conteúdo das páginas são copiados sem convertê-los em imagens. Confira as prévias e salve as páginas com o texto ainda selecionável.",
       "steps": [
@@ -767,15 +767,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "delete-pdf-pages": {
       "title": "Excluir páginas de PDF",
-      "h1": "Excluir páginas de um PDF.",
-      "tagline": "Remova as páginas de que você não precisa.",
+      "h1": "Excluir páginas de PDF",
+      "tagline": "Tire as páginas de que você não precisa",
       "description": "Remova páginas de um PDF com prévias. Confira as que sobram antes de salvar uma cópia; o texto continua selecionável e o tamanho não muda.",
       "answer": "Excluir páginas de PDF remove as páginas que você escolher de um PDF neste dispositivo. Confira as prévias e remova as páginas indesejadas antes de salvar uma cópia. As páginas restantes mantêm o tamanho, a rotação e o texto selecionável originais. O documento salvo precisa manter pelo menos uma página.",
       "steps": [
@@ -786,7 +786,7 @@
       "faq": [
         {
           "q": "Posso remover todas as páginas?",
-          "a": "Um PDF salvo precisa manter pelo menos uma página. Recomece para descartar uma organização vazia."
+          "a": "Um PDF salvo precisa manter pelo menos uma página. Para descartar uma seleção sem páginas, recomece."
         },
         {
           "q": "Posso conferir quais páginas restam?",
@@ -797,15 +797,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "extract-pdf-pages": {
       "title": "Extrair páginas de PDF",
-      "h1": "Extrair páginas de um PDF.",
-      "tagline": "Fique com as páginas de que você precisa.",
+      "h1": "Extrair páginas de PDF",
+      "tagline": "Fique com as páginas de que você precisa",
       "description": "Extraia intervalos de páginas de um PDF para um único PDF. Digite intervalos como 1-3, 7, 10- e mantenha essas páginas na ordem que escolher.",
       "answer": "Extrair páginas de PDF copia os intervalos escolhidos de um PDF para um documento novo neste dispositivo. Digite os intervalos na ordem em que você quer que apareçam. Todos os intervalos escolhidos são reunidos em um só PDF. Cada página copiada mantém o tamanho, o indicador de rotação e o texto selecionável originais.",
       "steps": [
@@ -827,15 +827,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "pdf-to-jpg": {
       "title": "PDF para JPG",
-      "h1": "PDF para JPG.",
-      "tagline": "Um JPG para cada página.",
+      "h1": "PDF para JPG",
+      "tagline": "Um JPG para cada página",
       "description": "Converta páginas de PDF em imagens JPG no seu dispositivo. Escolha a escala antes de criar o ZIP; o JPG preenche as áreas transparentes com branco.",
       "answer": "PDF para JPG converte cada página dos seus PDFs em uma imagem JPEG neste dispositivo. Escolha uma escala antes de criar as imagens. A rotação da página é incluída e o fundo é branco. O JPEG pode perder detalhes e não mantém texto selecionável. As imagens chegam juntas em um ZIP, com nomes separados para cada página.",
       "steps": [
@@ -857,15 +857,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "pdf-to-png": {
       "title": "PDF para PNG",
-      "h1": "PDF para PNG.",
-      "tagline": "Um PNG para cada página.",
+      "h1": "PDF para PNG",
+      "tagline": "Um PNG para cada página",
       "description": "Salve cada página de um PDF como imagem PNG em um ZIP. Escolha a escala; as páginas são renderizadas uma por vez no seu dispositivo.",
       "answer": "PDF para PNG converte as páginas dos seus PDFs em imagens PNG neste dispositivo. Escolha a escala antes de criar as imagens. Cada imagem inclui a rotação da página e usa fundo branco. As páginas são processadas uma por vez, e as imagens chegam juntas em um ZIP. O texto selecionável continua no PDF original.",
       "steps": [
@@ -887,15 +887,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "jpg-to-pdf": {
       "title": "JPG para PDF",
-      "h1": "JPG para PDF.",
-      "tagline": "Suas fotos em um só PDF.",
+      "h1": "JPG para PDF",
+      "tagline": "Suas fotos em um só PDF",
       "description": "Junte fotos JPG em um PDF na ordem que escolher. Use o tamanho de cada imagem ou escolha papel A4 ou Letter com margens.",
       "answer": "JPG para PDF coloca suas fotos em um só PDF neste dispositivo. Organize as imagens antes de salvar, com uma imagem por página. Ajustar à imagem usa as dimensões de cada imagem; A4 e Letter a encaixam no papel. As margens deixam espaço ao redor da imagem, e as proporções são mantidas no ajuste.",
       "steps": [
@@ -917,15 +917,15 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "png-to-pdf": {
       "title": "PNG para PDF",
-      "h1": "PNG para PDF.",
-      "tagline": "Suas imagens em um só PDF.",
+      "h1": "PNG para PDF",
+      "tagline": "Suas imagens em um só PDF",
       "description": "Crie um PDF com imagens PNG no seu dispositivo. Reordene as imagens, escolha tamanho de papel e margens, e mantenha a transparência PNG nas páginas.",
       "answer": "PNG para PDF coloca suas imagens em um só PDF neste dispositivo, com uma imagem por página. Reorganize as imagens e escolha Ajustar à imagem, A4 ou Letter antes de salvar. A transparência do PNG é mantida na imagem do PDF. As margens adicionam espaço ao redor da imagem, e o ajuste mantém as proporções.",
       "steps": [
@@ -947,17 +947,17 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "pdf-to-text": {
       "title": "PDF para texto",
-      "h1": "PDF para texto.",
-      "tagline": "Extraia o texto do seu PDF.",
-      "description": "Extraia a camada de texto de um PDF com marcadores de página. Texto digitalizado e OCR não são suportados. Vários arquivos: resultados separados e um ZIP.",
-      "answer": "PDF para texto lê as camadas de texto existentes neste dispositivo, um PDF por vez. Cada resultado traz marcadores e quebras de página; a ordem de leitura pode precisar de revisão. Escolha vários arquivos para ter downloads separados e um ZIP. Arquivos com falha não interrompem os outros. Texto digitalizado e OCR não são suportados.",
+      "h1": "PDF para texto",
+      "tagline": "Extraia o texto do seu PDF",
+      "description": "Extraia a camada de texto de um PDF, com marcadores de página. Sem suporte para texto digitalizado nem OCR. Vários arquivos: resultados separados e um ZIP.",
+      "answer": "PDF para texto lê as camadas de texto existentes neste dispositivo, um PDF por vez. Cada resultado traz marcadores e quebras de página; a ordem de leitura pode precisar de revisão. Escolha vários arquivos para ter downloads separados e um ZIP. Arquivos com falha não interrompem os outros. Não há suporte para texto digitalizado nem OCR.",
       "steps": [
         "Escolha um PDF com uma camada de texto existente.",
         "Extraia o texto e baixe o arquivo de texto.",
@@ -973,8 +973,8 @@
           "a": "Esse arquivo mostra o próprio erro. Os outros arquivos continuam."
         },
         {
-          "q": "Que texto posso obter?",
-          "a": "Uma camada de texto existente pode ser extraída. Texto digitalizado e OCR não são suportados."
+          "q": "Que texto consigo extrair?",
+          "a": "Uma camada de texto existente pode ser extraída. Não há suporte para texto digitalizado nem OCR."
         },
         {
           "q": "As colunas mantêm o mesmo layout?",
@@ -985,17 +985,17 @@
           "a": "Cada arquivo pode ter até 200 MB, com 2000 páginas no total. A memória do navegador pode acabar antes."
         },
         {
-          "q": "Posso usar offline?",
+          "q": "Funciona sem internet?",
           "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
         }
       ]
     },
     "pdf-to-markdown": {
       "title": "PDF para Markdown",
-      "h1": "PDF para Markdown.",
-      "tagline": "Títulos, listas e tabelas do seu PDF.",
-      "description": "Converta texto de PDF em Markdown no seu dispositivo; títulos, listas e tabelas são deduzidos do layout. Sem imagens; não suporta páginas digitalizadas.",
-      "answer": "PDF para Markdown lê a camada de texto de um PDF neste dispositivo, sem enviá-lo, e reconstrói a estrutura a partir do layout. Texto maior vira título, marcadores e números viram listas, e colunas alinhadas viram tabelas. Cabeçalhos de página repetidos e números de página são descartados. PDFs digitalizados não são suportados. Vários arquivos geram resultados separados e um ZIP.",
+      "h1": "PDF para Markdown",
+      "tagline": "Títulos, listas e tabelas do seu PDF",
+      "description": "Converta o texto de um PDF em Markdown no seu dispositivo; títulos, listas e tabelas vêm do layout. Sem imagens e sem suporte a páginas digitalizadas.",
+      "answer": "PDF para Markdown lê a camada de texto de um PDF neste dispositivo, sem enviá-lo, e reconstrói a estrutura a partir do layout. Texto maior vira título, marcadores e números viram listas, e colunas alinhadas viram tabelas. Cabeçalhos de página repetidos e números de página são descartados. Não há suporte para PDFs digitalizados. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
         "Escolha PDFs que tenham texto selecionável.",
         "Aguarde o Markdown ser preparado.",
@@ -1012,7 +1012,7 @@
         },
         {
           "q": "Funciona com PDFs digitalizados?",
-          "a": "Não. Páginas digitalizadas não são suportadas, porque esta ferramenta só lê a camada de texto."
+          "a": "Não. Não há suporte para páginas digitalizadas, porque esta ferramenta só lê a camada de texto."
         },
         {
           "q": "Posso converter vários PDFs?",

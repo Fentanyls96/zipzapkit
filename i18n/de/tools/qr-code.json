@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "QR-Codes und Barcodes",
-    "h1": "QR-Codes lesen und erstellen.",
-    "tagline": "Lies Codes aus Bildern oder erstelle eigene.",
+    "h1": "QR-Codes lesen und erstellen",
+    "tagline": "Lies Codes aus Bildern oder erstelle eigene",
     "description": "Lies QR-Codes und Barcodes aus Bildern. Erstelle ein einzelnes QR-Bild oder ein ZIP aus einer Liste.",
     "answer": "Mit den Code-Werkzeugen liest du QR-Codes und Barcodes in Fotos und Screenshots und speicherst die Ergebnisse als CSV. Für einen QR-Code gibst du Text oder einen Link ein und wählst PNG oder SVG. Für mehrere Codes auf einmal fügst du eine Liste mit einem Wert pro Zeile hinzu.",
     "featureList": [
@@ -52,7 +52,7 @@
       "svg": "SVG"
     },
     "ui": {
-      "menuLine": "Codes lesen und erstellen.",
+      "menuLine": "Codes lesen und erstellen",
       "menuBadge": "IMG",
       "openGroup": "Code-Werkzeuge öffnen",
       "image/png": "PNG",
@@ -71,9 +71,9 @@
       "action.read-barcode": "Barcodes lesen",
       "action.generate": "QR-Code erstellen",
       "action.generate-list": "QR-Codes erstellen",
-      "actionHint.read-qr": "Den Text aus Bildern von QR-Codes holen.",
-      "actionHint.read-barcode": "Die Werte aus Bildern von Barcodes holen.",
-      "actionHint.generate": "Text oder einen Link in einen QR-Code umwandeln.",
+      "actionHint.read-qr": "Den Text aus QR-Code-Bildern auslesen.",
+      "actionHint.read-barcode": "Die Werte aus Barcode-Bildern auslesen.",
+      "actionHint.generate": "Aus Text oder einem Link einen QR-Code machen.",
       "actionHint.generate-list": "Ein QR-Bild pro Zeile erstellen.",
       "readButton": "Codes lesen",
       "listButton": "QR-Codes erstellen",
@@ -84,13 +84,13 @@
       "working": "Wird verarbeitet…",
       "preview": "Vorschau des QR-Codes",
       "previewEmpty": "Gib Text oder einen Link ein, um die Vorschau zu sehen.",
-      "readEmpty": "Lies die Bilder ein, um ihre Codes hier zu sehen.",
+      "readEmpty": "Lies die Bilder ein – ihre Codes erscheinen dann hier.",
       "noCodes": "Keine Codes gefunden. Versuch ein schärferes Bild.",
       "linkWarning": "Prüfe die Adresse, bevor du sie öffnest.",
       "listOutcome": "Du bekommst ein ZIP mit nummerierten QR-Bildern.",
       "skipped": "{skipped} leere Zeilen übersprungen.",
       "skippedOne": "{skipped} leere Zeile übersprungen.",
-      "privacy": "Kein Upload. Kein Konto.",
+      "privacy": "Kein Upload, kein Konto",
       "downloadError": "Download fehlgeschlagen. Versuch es noch einmal."
     },
     "sampleLabels": {},
@@ -115,8 +115,8 @@
   "presets": {
     "qr-code-reader": {
       "title": "QR-Code aus Bild auslesen",
-      "h1": "QR-Codes aus Bildern auslesen.",
-      "tagline": "Sieh den Text hinter einem QR-Code.",
+      "h1": "QR-Codes aus Bildern auslesen",
+      "tagline": "Sieh, welcher Text hinter einem QR-Code steckt",
       "description": "Lies QR-Codes aus Screenshots und Fotos aus. Prüfe den Text und lade eine CSV herunter.",
       "answer": "Der QR-Code-Leser holt Text aus QR-Codes in Fotos und Screenshots. Füge Bilder hinzu, lies die Codes aus und prüfe den vollständigen Text, bevor du entscheidest, was du damit machst. Das Ergebnis zeigt jeden Code einzeln. Du kannst auch eine CSV mit Dateiname, Format und Text herunterladen.",
       "steps": [
@@ -149,8 +149,8 @@
     },
     "barcode-reader": {
       "title": "Barcode aus Bild auslesen",
-      "h1": "Barcodes aus Bildern auslesen.",
-      "tagline": "Hol dir Zahlen und Text aus Barcodes.",
+      "h1": "Barcodes aus Bildern auslesen",
+      "tagline": "Hol dir Zahlen und Text aus Barcodes",
       "description": "Lies Barcodes wie EAN und Code 128 aus Bildern aus. Prüfe die Werte und speichere sie als CSV.",
       "answer": "Der Barcode-Leser holt Werte aus Bildern von Barcodes, etwa EAN-Produktetiketten und Code 128. Füge Bilder der Etiketten hinzu, die du lesen möchtest, und prüfe die Werte, die neben jedem Format angezeigt werden. Lade die CSV herunter, um eine Liste mit dem Namen der Quelldatei für jeden Code zu behalten.",
       "steps": [
@@ -187,8 +187,8 @@
     },
     "qr-code-generator": {
       "title": "QR-Code-Generator für Text und Links",
-      "h1": "Erstelle einen QR-Code.",
-      "tagline": "Mach aus Text oder einem Link einen QR-Code.",
+      "h1": "QR-Code erstellen",
+      "tagline": "Mach aus Text oder einem Link einen QR-Code",
       "description": "Erstelle einen QR-Code aus Text oder einem Link. Sieh dir die Farben in der Vorschau an und lade ein PNG oder SVG herunter.",
       "answer": "Der QR-Code-Generator macht aus Text oder einem Link ein scanbares Bild. Gib genau den Inhalt ein, den der Code enthalten soll, und passe dann Farben, Größe und Fehlerkorrektur an. Prüfe die Live-Vorschau und lade ein PNG zum Teilen oder ein SVG zum Skalieren und Drucken herunter.",
       "steps": [
@@ -221,10 +221,10 @@
     },
     "bulk-qr-code-generator": {
       "title": "Viele QR-Codes aus einer Liste erstellen",
-      "h1": "Erstelle viele QR-Codes auf einmal.",
-      "tagline": "Mach aus einer Liste ein ZIP mit QR-Codes.",
+      "h1": "Viele QR-Codes auf einmal",
+      "tagline": "Aus deiner Liste wird ein ZIP mit QR-Codes",
       "description": "Erstelle aus einer TXT- oder CSV-Liste einen QR-Code pro Zeile. Lade nummerierte PNG- oder SVG-Dateien in einem ZIP herunter.",
-      "answer": "Der Massen-Generator für QR-Codes erstellt für jede nicht leere Zeile einer TXT- oder CSV-Datei einen eigenen Code. Schreib einen Wert in jede Zeile, wähle PNG oder SVG und lade das ZIP herunter. Die Bilder sind in der Reihenfolge der Liste nummeriert, sodass du sie den ursprünglichen Werten zuordnen kannst.",
+      "answer": "Der QR-Code-Generator für Listen erstellt für jede nicht leere Zeile einer TXT- oder CSV-Datei einen eigenen Code. Schreib einen Wert in jede Zeile, wähle PNG oder SVG und lade das ZIP herunter. Die Bilder sind in der Reihenfolge der Liste nummeriert, sodass du sie den ursprünglichen Werten zuordnen kannst.",
       "steps": [
         "Schreib einen Wert in jede Zeile.",
         "Füge die Liste hinzu und wähle ein Format.",

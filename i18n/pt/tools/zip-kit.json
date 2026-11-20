@@ -1,31 +1,31 @@
 {
   "content": {
     "title": "Arquivos ZIP",
-    "h1": "Compacte seus arquivos em ZIP.",
-    "tagline": "Junte seus arquivos. Veja o que há dentro de um ZIP.",
-    "description": "Crie arquivos ZIP ou veja e extraia o conteúdo deles no seu dispositivo. Escolha a compressão, mantenha as pastas e baixe os itens selecionados.",
-    "answer": "Crie arquivos ZIP ou extraia os arquivos selecionados no seu dispositivo, sem envio. Escolha a compressão e mantenha as pastas ao compactar. Ao descompactar, caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados, e a quantidade ignorada é mostrada. Os limites de tamanho descompactado e de compressão rejeitam o arquivo compactado inteiro. ZIPs bloqueados, ZIP64 e outros formatos não são compatíveis.",
+    "h1": "Compacte seus arquivos em ZIP",
+    "tagline": "Junte arquivos ou veja o que tem dentro de um ZIP",
+    "description": "Crie arquivos ZIP ou veja e extraia o conteúdo deles no seu dispositivo. Escolha a compressão, mantenha as pastas e baixe só o que quiser.",
+    "answer": "Crie arquivos ZIP ou extraia os arquivos que escolher no seu dispositivo, sem envio. Ao compactar, escolha a compressão e mantenha as pastas. Ao descompactar, caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados, e a quantidade ignorada é mostrada. Os limites de tamanho descompactado e de compressão recusam o arquivo compactado inteiro. ZIPs bloqueados, ZIP64 e outros formatos não são compatíveis.",
     "featureList": [
       "Todos os recursos grátis",
       "Sem envio de arquivos"
     ],
     "steps": [
       "Escolha arquivos para compactar ou abra um ZIP.",
-      "Escolha a compressão ou selecione os arquivos de dentro.",
-      "Baixe o arquivo compactado ou os arquivos de que precisa."
+      "Escolha a compressão ou selecione os arquivos lá dentro.",
+      "Baixe o arquivo compactado ou os arquivos de que você precisa."
     ],
     "faq": [
       {
         "q": "Quais arquivos compactados posso abrir?",
-        "a": "São compatíveis arquivos ZIP padrão com arquivos armazenados sem compressão ou comprimidos com deflate. ZIPs bloqueados, ZIP64 e outros formatos de arquivo compactado precisam de outro aplicativo."
+        "a": "São compatíveis os ZIPs padrão, com arquivos armazenados sem compressão ou comprimidos com deflate. ZIPs bloqueados, ZIP64 e outros formatos de arquivo compactado precisam de outro aplicativo."
       },
       {
-        "q": "Por que o meu ZIP foi interrompido?",
-        "a": "Mais de 2 GB de dados descompactados ou um item com taxa de compressão acima de 200:1 interrompem o arquivo inteiro; recrie-o ou divida-o em outro aplicativo. Itens inseguros são ignorados e contados, para que você possa baixar os arquivos seguros."
+        "q": "Por que meu ZIP foi barrado?",
+        "a": "Mais de 2 GB de dados descompactados ou um item com taxa de compressão acima de 200:1 barram o arquivo inteiro; recrie ou divida o ZIP em outro aplicativo. Itens inseguros são ignorados e contados, para você poder baixar os arquivos seguros."
       },
       {
         "q": "Posso manter as pastas?",
-        "a": "Solte uma pasta e deixe “Manter pastas” ativado. Pastas vazias não são incluídas."
+        "a": "Solte uma pasta e deixe “Manter pastas” ativado. Pastas vazias ficam de fora."
       }
     ],
     "paramLabels": {
@@ -50,7 +50,7 @@
       "outcomePlain.zip": "Você vai receber **um ZIP**.",
       "done.zip": "Seu arquivo está pronto.",
       "question.unzip": "Quais arquivos você quer?",
-      "help.unzip": "Selecione os arquivos para baixar ou leve todos.",
+      "help.unzip": "Selecione os arquivos que quer baixar ou leve todos.",
       "buttonPlain.unzip": "Baixar selecionados",
       "outcomePlain.unzip": "Você vai receber **os arquivos selecionados**.",
       "done.unzip": "Seus arquivos estão prontos.",
@@ -75,15 +75,15 @@
       "cancel": "Cancelar",
       "accountRequirement": "Não precisa de conta.",
       "browserStorage": "Os arquivos temporários usam o armazenamento do navegador. “Recomeçar” limpa esta sessão.",
-      "menuLine": "Compacte arquivos e abra arquivos ZIP.",
-      "bubbleIdle": "Solte seus arquivos.",
+      "menuLine": "Compacte arquivos e abra ZIPs",
+      "bubbleIdle": "Solte seus arquivos",
       "dropHint": "Arquivos ou um ZIP",
       "openGroup": "Arquivos ZIP",
       "unsupportedNext": "Escolha outro arquivo.",
       "menuBadge": "ZIP",
       "actionHint.zip": "Junte os arquivos em um só ZIP",
       "action.zip": "Compactar em ZIP",
-      "actionHint.unzip": "Veja o que há dentro e pegue o que precisa",
+      "actionHint.unzip": "Veja o que tem dentro e pegue o que precisar",
       "action.unzip": "Ver conteúdo",
       "zip": "Compactar arquivos",
       "unzip": "Ver conteúdo",
@@ -95,40 +95,40 @@
       "name": "Arquivo",
       "size": "Tamanho descompactado",
       "compressed": "Tamanho compactado",
-      "entries": "Arquivos dentro",
+      "entries": "Arquivos no ZIP",
       "select": "Selecionar {name}",
       "folder": "Pasta",
       "empty": "Este ZIP não tem arquivos seguros.",
-      "skippedEntries": "{n} itens inseguros foram ignorados. Só os arquivos seguros estão disponíveis para baixar.",
-      "skippedEntriesOne": "{n} item inseguro foi ignorado. Só os arquivos seguros estão disponíveis para baixar.",
-      "helpText": "Só ZIP é compatível. Caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados e contados. Itens bloqueados, mais de 2 GB de dados descompactados ou um item com taxa de compressão acima de 200:1 interrompem o arquivo compactado.",
+      "skippedEntries": "{n} itens inseguros foram ignorados. Só os arquivos seguros podem ser baixados.",
+      "skippedEntriesOne": "{n} item inseguro foi ignorado. Só os arquivos seguros podem ser baixados.",
+      "helpText": "Só ZIP é compatível. Caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados e contados. Itens bloqueados, mais de 2 GB de dados descompactados ou um item com taxa de compressão acima de 200:1 barram o arquivo compactado.",
       "*": "Qualquer arquivo",
       "application/zip": "ZIP",
       "application/octet-stream": "Arquivo",
       "previous": "Arquivos anteriores",
       "next": "Próximos arquivos",
       "page": "Arquivos {start}–{end} de {total}",
-      "legacyDoc": "O formato antigo .doc não é compatível. Salve-o como .docx primeiro."
+      "legacyDoc": "O formato antigo .doc não é compatível. Salve como .docx primeiro."
     },
     "sampleLabels": {},
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
       "cancelled": "Processamento interrompido. Recomece quando quiser.",
-      "intake-invalid": "Não é possível abrir estes arquivos. Escolha menos arquivos ou arquivos menores.",
+      "intake-invalid": "Não dá para abrir estes arquivos. Escolha menos arquivos ou arquivos menores.",
       "file-too-large": "Este arquivo passa do limite de tamanho. Escolha um arquivo menor.",
-      "too-many-files": "Foram escolhidos arquivos demais. Escolha menos arquivos.",
-      "file-unavailable": "O arquivo local não está disponível. Escolha-o de novo.",
-      "file-not-found": "O arquivo local foi removido. Escolha-o de novo.",
+      "too-many-files": "Você escolheu arquivos demais. Escolha menos arquivos.",
+      "file-unavailable": "O arquivo local não está disponível. Escolha o arquivo de novo.",
+      "file-not-found": "O arquivo local foi removido. Escolha o arquivo de novo.",
       "internal-error": "Não foi possível processar o arquivo. Tente outro arquivo.",
       "unknown-operation": "Essa ação não está disponível. Recomece.",
       "export-failed": "Não foi possível salvar o download. Tente baixar de novo.",
-      "invalid-options": "Essas configurações não são válidas. Confira as suas escolhas.",
+      "invalid-options": "Essas configurações não são válidas. Confira suas escolhas.",
       "storage-required": "Este resultado precisa do armazenamento do navegador. Use um navegador com o armazenamento local ativado.",
       "archive-invalid": "Não foi possível ler este ZIP. Escolha outro arquivo compactado.",
-      "archive-locked": "Este ZIP está bloqueado. Desbloqueie-o em outro aplicativo primeiro.",
-      "archive-unsupported": "Este ZIP usa um formato não compatível. Salve um ZIP padrão primeiro.",
-      "unsafe-path": "Este ZIP tem caminhos de arquivo inseguros. Recrie-o com caminhos relativos.",
+      "archive-locked": "Este ZIP está bloqueado. Desbloqueie em outro aplicativo primeiro.",
+      "archive-unsupported": "Este ZIP usa um formato não compatível. Salve como ZIP padrão primeiro.",
+      "unsafe-path": "Este ZIP tem caminhos de arquivo inseguros. Recrie o ZIP com caminhos relativos.",
       "archive-size": "Os arquivos descompactados passam de 2 GB. Divida o arquivo compactado primeiro.",
       "archive-ratio": "Um arquivo passa do limite de expansão de 200:1. Recrie o ZIP sem compressão.",
       "archive-limit": "Este ZIP tem itens demais. Divida o arquivo compactado primeiro."
@@ -137,18 +137,18 @@
   "presets": {
     "zip-files": {
       "title": "Compactar arquivos em ZIP",
-      "h1": "Compacte arquivos em ZIP.",
-      "tagline": "Coloque seus arquivos em um só ZIP.",
-      "description": "Compacte até 500 arquivos em um ZIP padrão. Escolha a compressão e mantenha os nomes das pastas que soltar, ou junte tudo em uma só pasta.",
+      "h1": "Compacte arquivos em ZIP",
+      "tagline": "Seus arquivos juntos em um só ZIP",
+      "description": "Compacte até 500 arquivos em um ZIP padrão. Escolha a compressão e mantenha os nomes das pastas que você soltar ou junte tudo em uma pasta só.",
       "steps": [
         "Escolha os arquivos para compactar.",
         "Defina a compressão e os nomes das pastas.",
-        "Crie e baixe o seu ZIP."
+        "Crie e baixe seu ZIP."
       ],
       "faq": [
         {
           "q": "E se os nomes se repetirem?",
-          "a": "Os dois arquivos são mantidos com nomes numerados. Deixe “Manter pastas” ativado para preservar os caminhos deles."
+          "a": "Os dois arquivos são mantidos, com números nos nomes. Deixe “Manter pastas” ativado para preservar os caminhos."
         },
         {
           "q": "Posso compactar uma pasta inteira?",
@@ -156,16 +156,16 @@
         },
         {
           "q": "Qual compressão devo escolher?",
-          "a": "Uma compressão mais forte demora mais e ajuda principalmente com textos e documentos. Fotos, vídeos e arquivos já compactados quase não diminuem em nenhum nível."
+          "a": "Uma compressão mais forte demora mais e ajuda mais com textos e documentos. Fotos, vídeos e arquivos já compactados quase não diminuem em nenhum nível."
         }
       ],
-      "answer": "“Compactar arquivos em ZIP” junta os arquivos que você escolher em um único arquivo ZIP padrão neste dispositivo, sem enviá-los. Escolha um nível de compressão e mantenha os nomes das pastas de uma pasta que você soltar, ou deixe tudo em um só nível. Nomes repetidos são mantidos com números acrescentados. O arquivo abre com as ferramentas integradas do Windows, macOS e Linux."
+      "answer": "“Compactar arquivos em ZIP” junta os arquivos que você escolher em um único ZIP padrão neste dispositivo, sem enviá-los. Escolha o nível de compressão e mantenha os nomes das pastas de uma pasta que você soltar ou deixe tudo em um só nível. Nomes repetidos são mantidos com números acrescentados. O arquivo abre com as ferramentas nativas do Windows, macOS e Linux."
     },
     "unzip-files": {
       "title": "Descompactar arquivos ZIP",
-      "h1": "Descompacte arquivos ZIP.",
-      "tagline": "Veja o que há dentro. Pegue o que precisa.",
-      "description": "Veja o conteúdo de um ZIP e baixe um, alguns ou todos os arquivos seguros. Itens inseguros são ignorados; limites de tamanho e compressão barram o ZIP.",
+      "h1": "Descompacte arquivos ZIP",
+      "tagline": "Veja o que tem dentro e pegue o que precisar",
+      "description": "Abra o ZIP e baixe um, vários ou todos os arquivos seguros. Itens inseguros são pulados e contados; limites de tamanho e compressão barram o ZIP.",
       "steps": [
         "Abra um arquivo ZIP padrão.",
         "Confira os nomes e tamanhos dos arquivos seguros e quantos itens foram ignorados.",
@@ -178,14 +178,14 @@
         },
         {
           "q": "Posso extrair só um arquivo do ZIP?",
-          "a": "Sim. Marque os itens que quiser e baixe-os; o resto do arquivo compactado fica como está."
+          "a": "Sim. Marque os itens que quiser e baixe só esses; o resto do arquivo compactado fica como está."
         },
         {
-          "q": "Por que os arquivos compactados são verificados antes da extração?",
-          "a": "Caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados e contados, e os arquivos seguros continuam disponíveis para baixar. Mais de 2 GB de dados descompactados ou um item com taxa de compressão acima de 200:1 fazem o arquivo inteiro ser rejeitado antes da extração."
+          "q": "Por que o ZIP é verificado antes da extração?",
+          "a": "Caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados e contados, e os arquivos seguros continuam disponíveis para baixar. Mais de 2 GB de dados descompactados ou um item com taxa de compressão acima de 200:1 fazem o arquivo inteiro ser recusado antes da extração."
         }
       ],
-      "answer": "“Descompactar arquivos ZIP” lista o conteúdo de um ZIP e extrai os arquivos selecionados neste dispositivo, sem envio. Confira os tamanhos compactado e descompactado e depois baixe os arquivos seguros. Caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados e contados. Os limites de tamanho descompactado e de compressão ainda rejeitam o arquivo inteiro antes da extração. ZIPs bloqueados e ZIP64 não são compatíveis."
+      "answer": "“Descompactar arquivos ZIP” lista o conteúdo de um ZIP e extrai os arquivos selecionados neste dispositivo, sem envio. Confira os tamanhos compactado e descompactado e depois baixe os arquivos seguros. Caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados e contados. Os limites de tamanho descompactado e de compressão ainda recusam o arquivo inteiro antes da extração. ZIPs bloqueados e ZIP64 não são compatíveis."
     }
   }
 }

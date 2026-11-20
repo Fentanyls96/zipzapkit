@@ -1,13 +1,13 @@
 {
   "content": {
     "title": "文書テキスト変換",
-    "h1": "文章を取り出す。",
-    "tagline": "文書をMarkdown、テキスト、HTMLに。",
+    "h1": "文章を、取り出す",
+    "tagline": "文書を、Markdownやテキスト、HTMLに",
     "description": "DOCXを、抽出した画像と一緒にテキスト、Markdown、HTMLへ。MarkdownはHTMLに変換するか、ブラウザの印刷でPDFにできます。",
-    "answer": "このツールは、DOCX文書をあなたの端末でテキスト、Markdown、HTMLに変換します。見出し、箇条書き、表、リンク、強調は構造のある書き出し形式に引き継がれ、画像はZIPに一緒に保存されます。ページレイアウト、ヘッダー、フッター、フォントは引き継がれません。MarkdownはHTMLになり、PDFはブラウザが印刷機能で作成します。",
+    "answer": "このツールは、DOCX文書をこの端末でテキスト、Markdown、HTMLに変換します。見出し、箇条書き、表、リンク、強調は構造のある書き出し形式に引き継がれ、画像はZIPに一緒に保存されます。ページレイアウト、ヘッダー、フッター、フォントは引き継がれません。MarkdownはHTMLになり、PDFはブラウザが印刷機能で作成します。",
     "featureList": [
       "すべての機能が無料",
-      "ファイルのアップロードなし"
+      "ファイルはアップロードしません"
     ],
     "steps": [
       "DOCXまたはMarkdownファイルを選びます。",
@@ -53,30 +53,30 @@
     },
     "ui": {
       "question.text": "この文書の文章を取り出しますか？",
-      "help.text": "テキストを準備しています。準備ができたらダウンロードしてください。",
+      "help.text": "テキストを用意しています。できあがったらダウンロードしてください。",
       "buttonPlain.text": "テキストを作成",
-      "outcomePlain.text": "**テキストファイルをひとつ**作成します。画像がある場合はZIPにまとめます。",
-      "done.text": "テキストの準備ができました。",
+      "outcomePlain.text": "**テキストファイルがひとつ**できます。画像がある場合はZIPにまとめます。",
+      "done.text": "テキストができました。",
       "question.md": "Markdown版を作りますか？",
-      "help.md": "見出し、箇条書き、表をMarkdown用に準備しています。",
+      "help.md": "見出し、箇条書き、表をMarkdownに変換しています。",
       "buttonPlain.md": "Markdownを作成",
-      "outcomePlain.md": "**Markdownファイルをひとつ**作成します。画像がある場合はZIPにまとめます。",
-      "done.md": "ファイルの準備ができました。",
+      "outcomePlain.md": "**Markdownファイルがひとつ**できます。画像がある場合はZIPにまとめます。",
+      "done.md": "ファイルができました。",
       "question.html": "HTML版を作りますか？",
-      "help.html": "文書からWebページを準備しています。",
+      "help.html": "文書からWebページを作成しています。",
       "buttonPlain.html": "HTMLを作成",
-      "outcomePlain.html": "**HTMLファイルをひとつ**作成します。画像がある場合はZIPにまとめます。",
-      "done.html": "ファイルの準備ができました。",
+      "outcomePlain.html": "**HTMLファイルがひとつ**できます。画像がある場合はZIPにまとめます。",
+      "done.html": "ファイルができました。",
       "question.markdown": "HTML版を作りますか？",
-      "help.markdown": "MarkdownからWebページを準備しています。",
+      "help.markdown": "MarkdownからWebページを作成しています。",
       "buttonPlain.markdown": "HTMLを作成",
-      "outcomePlain.markdown": "**HTMLファイルをひとつ**作成します。",
-      "done.markdown": "ファイルの準備ができました。",
+      "outcomePlain.markdown": "**HTMLファイルがひとつ**できます。",
+      "done.markdown": "ファイルができました。",
       "question.print": "PDFを作りますか？",
       "help.print": "ページを準備してから、印刷時に「PDFに保存」を選んでください。",
       "buttonPlain.print": "PDFを準備",
       "outcomePlain.print": "PDFとして保存できる**印刷用のページ**を用意します。",
-      "done.print": "ファイルの準備ができました。",
+      "done.print": "ファイルができました。",
       "workspace": "文書テキスト変換",
       "controls": "ファイルの操作",
       "help": "ヘルプを開く",
@@ -90,8 +90,8 @@
       "cancel": "キャンセル",
       "accountRequirement": "登録は不要です。",
       "browserStorage": "一時ファイルにはブラウザの保存領域を使います。「最初からやり直す」でこのセッションの内容を消去します。",
-      "menuLine": "文書をMarkdownやテキストに。",
-      "bubbleIdle": "文書をここにどうぞ。",
+      "menuLine": "文書をMarkdownやテキストに",
+      "bubbleIdle": "ここに文書をドロップ",
       "dropHint": "DOCXまたはMarkdown",
       "openGroup": "文書テキスト変換",
       "unsupportedNext": "別のファイルを選んでください。",
@@ -125,43 +125,43 @@
       "question.html-md": "このページをMarkdownにしますか？",
       "help.html-md": "文章、リンク、箇条書き、表、コードを残します。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.html-md": "Markdownを作成",
-      "outcomePlain.html-md": "**Markdownファイルをひとつ**作成します。",
-      "done.html-md": "Markdownの準備ができました。",
+      "outcomePlain.html-md": "**Markdownファイルがひとつ**できます。",
+      "done.html-md": "Markdownができました。",
       "action.epub-md": "EPUBをMarkdownに変換",
       "actionHint.epub-md": "本ごとのMarkdownファイルと、まとめたZIP",
       "question.epub-md": "この本をMarkdownにしますか？",
       "help.epub-md": "章は本の読む順番どおりに並びます。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.epub-md": "Markdownを作成",
-      "outcomePlain.epub-md": "**Markdownファイルをひとつ**作成します。",
-      "done.epub-md": "Markdownの準備ができました。",
+      "outcomePlain.epub-md": "**Markdownファイルがひとつ**できます。",
+      "done.epub-md": "Markdownができました。",
       "action.pptx-md": "PowerPointをMarkdownに変換",
       "actionHint.pptx-md": "スライドごとのノート付きセクションと、まとめたZIP",
       "question.pptx-md": "このスライドをMarkdownにしますか？",
       "help.pptx-md": "各スライドが、ノート付きのセクションになります。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.pptx-md": "Markdownを作成",
-      "outcomePlain.pptx-md": "**Markdownファイルをひとつ**作成します。",
-      "done.pptx-md": "Markdownの準備ができました。",
+      "outcomePlain.pptx-md": "**Markdownファイルがひとつ**できます。",
+      "done.pptx-md": "Markdownができました。",
       "action.odt-md": "OpenDocumentをMarkdownに変換",
       "actionHint.odt-md": "文書ごとのMarkdownファイルと、まとめたZIP",
       "question.odt-md": "この文書をMarkdownにしますか？",
       "help.odt-md": "見出し、箇条書き、表を残します。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.odt-md": "Markdownを作成",
-      "outcomePlain.odt-md": "**Markdownファイルをひとつ**作成します。",
-      "done.odt-md": "Markdownの準備ができました。",
+      "outcomePlain.odt-md": "**Markdownファイルがひとつ**できます。",
+      "done.odt-md": "Markdownができました。",
       "action.ipynb-md": "ノートブックをMarkdownに変換",
       "actionHint.ipynb-md": "コードと出力をブロックに、まとめたZIPも",
       "question.ipynb-md": "このノートブックをMarkdownにしますか？",
       "help.ipynb-md": "コードと保存済みの出力は、コードブロックに入ります。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.ipynb-md": "Markdownを作成",
-      "outcomePlain.ipynb-md": "**Markdownファイルをひとつ**作成します。",
-      "done.ipynb-md": "Markdownの準備ができました。",
+      "outcomePlain.ipynb-md": "**Markdownファイルがひとつ**できます。",
+      "done.ipynb-md": "Markdownができました。",
       "action.sheet-md": "表をMarkdownに変換",
       "actionHint.sheet-md": "シートごとのMarkdownの表と、まとめたZIP",
       "question.sheet-md": "この表をMarkdownにしますか？",
       "help.sheet-md": "先頭行が表の見出しになります。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.sheet-md": "Markdownを作成",
-      "outcomePlain.sheet-md": "**Markdownファイルをひとつ**作成します。",
-      "done.sheet-md": "Markdownの準備ができました。",
+      "outcomePlain.sheet-md": "**Markdownファイルがひとつ**できます。",
+      "done.sheet-md": "Markdownができました。",
       "slideHeading": "スライド {n}",
       "notesHeading": "ノート",
       "application/epub+zip": "EPUB",
@@ -172,27 +172,27 @@
       "text/tab-separated-values": "TSV",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
       "action.mixed-md": "Markdownに変換",
-      "actionHint.mixed-md": "種類の混ざった文書と、まとめたZIP",
+      "actionHint.mixed-md": "種類の違う文書もまとめて、ZIPも作成",
       "question.mixed-md": "これらの文書をMarkdownにしますか？",
       "help.mixed-md": "各ファイルは、その種類に合った読み込み方法で変換します。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.mixed-md": "Markdownを作成",
-      "outcomePlain.mixed-md": "**Markdownファイルをひとつ**作成します。",
-      "done.mixed-md": "Markdownの準備ができました。",
+      "outcomePlain.mixed-md": "**Markdownファイルがひとつ**できます。",
+      "done.mixed-md": "Markdownができました。",
       "application/rtf": "RTF",
       "action.rtf-md": "RTFをMarkdownに変換",
       "actionHint.rtf-md": "文書ごとのMarkdownファイルと、まとめたZIP",
       "question.rtf-md": "この文書をMarkdownにしますか？",
       "help.rtf-md": "見出し、箇条書き、表を残します。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.rtf-md": "Markdownを作成",
-      "outcomePlain.rtf-md": "**Markdownファイルをひとつ**作成します。",
-      "done.rtf-md": "Markdownの準備ができました。",
+      "outcomePlain.rtf-md": "**Markdownファイルがひとつ**できます。",
+      "done.rtf-md": "Markdownができました。",
       "action.text-md": "テキストをMarkdownに変換",
-      "actionHint.text-md": "段落はそのまま、コードは囲んで。まとめたZIPも",
+      "actionHint.text-md": "段落はそのまま、コードはブロックに、ZIPも作成",
       "question.text-md": "このテキストをMarkdownにしますか？",
       "help.text-md": "段落は書かれたとおりに残ります。コードはラベル付きのブロックに入ります。プレビューを確認してからダウンロードしてください。",
       "buttonPlain.text-md": "Markdownを作成",
-      "outcomePlain.text-md": "**Markdownファイルをひとつ**作成します。",
-      "done.text-md": "Markdownの準備ができました。",
+      "outcomePlain.text-md": "**Markdownファイルがひとつ**できます。",
+      "done.text-md": "Markdownができました。",
       "application/json": "JSON",
       "application/x-ndjson": "JSONL",
       "application/yaml": "YAML",
@@ -254,8 +254,8 @@
     "docx-to-text": {
       "answer": "「Wordをテキストに変換」は、DOCX文書をこの端末で読み込み、文章をプレーンテキストとして書き出します。複数の文書は別々に処理し、個別のダウンロードと、結果をまとめたZIPを用意します。埋め込まれた画像は、文書ごとの結果と一緒にまとめます。書式とページレイアウトは保たれません。失敗した文書があっても、ほかの文書の処理は続きます。旧形式のDOCファイルは読み込めません。",
       "title": "Wordをテキストに変換",
-      "h1": "Wordをテキストに。",
-      "tagline": "文章を残す。形式はテキスト。",
+      "h1": "Wordをテキストに",
+      "tagline": "文章はそのまま、テキストファイルに",
       "description": "DOCXの文章をプレーンテキストで取り出し。画像はZIPに抽出し、ページレイアウトとフォントは引き継ぎません。複数ファイルにも対応。",
       "steps": [
         "DOCXファイルを開きます。",
@@ -265,11 +265,11 @@
       "faq": [
         {
           "q": "複数のファイルをまとめて選べますか？",
-          "a": "各ファイルを順番に、別々に処理します。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ処理します。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         },
         {
           "q": "読み込めないファイルがあった場合は？",
-          "a": "そのファイルには個別にエラーが表示されます。ほかのファイルの処理は続きます。"
+          "a": "そのファイルにだけエラーが表示され、ほかのファイルの処理は続きます。"
         },
         {
           "q": "テキストは元のページどおりになりますか？",
@@ -278,10 +278,10 @@
       ]
     },
     "docx-to-markdown": {
-      "answer": "「WordをMarkdownに変換」は、DOCX文書をこの端末で読み込み、対応している見出し、箇条書き、表、リンク、強調をMarkdownとして残します。埋め込まれた画像は、各結果と一緒にまとめます。複数の文書を選ぶと、個別のダウンロードと結果をまとめたZIPを用意し、失敗はファイルごとに報告します。Officeのページレイアウトは保たれず、旧形式のDOCファイルは読み込めません。",
+      "answer": "「WordをMarkdownに変換」は、DOCX文書をこの端末で読み込み、対応している見出し、箇条書き、表、リンク、強調をMarkdownとして残します。埋め込まれた画像は、各結果と一緒にまとめます。複数の文書を選ぶと、個別のダウンロードと結果をまとめたZIPを用意し、失敗したファイルはファイルごとに表示します。Officeのページレイアウトは保たれず、旧形式のDOCファイルは読み込めません。",
       "title": "WordをMarkdownに変換",
-      "h1": "WordをMarkdownに。",
-      "tagline": "文章を残す。形式はMarkdown。",
+      "h1": "WordをMarkdownに",
+      "tagline": "文章はそのまま、Markdownに",
       "description": "DOCXを、見出し・強調・箇条書き・リンク・表を保ってMarkdownに変換。抽出した画像はMarkdownと一緒にZIPに入ります。",
       "steps": [
         "DOCX文書を選びます。",
@@ -291,11 +291,11 @@
       "faq": [
         {
           "q": "複数のファイルをまとめて選べますか？",
-          "a": "各ファイルを順番に、別々に処理します。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ処理します。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         },
         {
           "q": "読み込めないファイルがあった場合は？",
-          "a": "そのファイルには個別にエラーが表示されます。ほかのファイルの処理は続きます。"
+          "a": "そのファイルにだけエラーが表示され、ほかのファイルの処理は続きます。"
         },
         {
           "q": "表も変換されますか？",
@@ -306,8 +306,8 @@
     "docx-to-html": {
       "answer": "「WordをHTMLに変換」は、対応しているDOCXの内容を、この端末で無害化したHTMLに変換します。見出し、箇条書き、表、リンク、強調は残り、埋め込まれた画像はHTMLと一緒にまとめます。複数の文書は別々に処理し、個別のダウンロードと結果をまとめたZIPを用意します。失敗したファイルがあっても、ほかの処理は続きます。Officeのページレイアウトと旧形式のDOCファイルには対応していません。",
       "title": "WordをHTMLに変換",
-      "h1": "WordをHTMLに。",
-      "tagline": "文章を残す。形式はHTML。",
+      "h1": "WordをHTMLに",
+      "tagline": "文章はそのまま、HTMLに",
       "description": "DOCXを整ったHTML文書に書き出し。見出し・箇条書き・表・リンク・強調を残し、抽出した画像を一緒にまとめます。",
       "steps": [
         "DOCXファイルを選びます。",
@@ -317,11 +317,11 @@
       "faq": [
         {
           "q": "複数のファイルをまとめて選べますか？",
-          "a": "各ファイルを順番に、別々に処理します。結果は個別にも、ZIPひとつにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ処理します。結果は個別にも、ひとつのZIPでもダウンロードできます。"
         },
         {
           "q": "読み込めないファイルがあった場合は？",
-          "a": "そのファイルには個別にエラーが表示されます。ほかのファイルの処理は続きます。"
+          "a": "そのファイルにだけエラーが表示され、ほかのファイルの処理は続きます。"
         },
         {
           "q": "HTMLで文書内のスクリプトは動きますか？",
@@ -331,8 +331,8 @@
     },
     "markdown-to-pdf": {
       "title": "MarkdownをPDFに変換",
-      "h1": "MarkdownをPDFに。",
-      "tagline": "印刷して、PDFで残す。",
+      "h1": "MarkdownをPDFに",
+      "tagline": "印刷して、PDFで残す",
       "description": "Markdownを印刷用スタイル付きの整ったHTMLに。ブラウザの印刷画面で「PDFに保存」を選ぶと、ブラウザがPDFを作成します。",
       "steps": [
         "Markdownファイルを選びます。",
@@ -357,8 +357,8 @@
     },
     "html-to-markdown": {
       "title": "HTMLをMarkdownに変換",
-      "h1": "HTMLをMarkdownに。",
-      "tagline": "本文は残し、マークアップは外す。",
+      "h1": "HTMLをMarkdownに",
+      "tagline": "本文は残して、マークアップは外す",
       "description": "保存したWebページやHTMLファイルを、この端末でMarkdownに変換。見出しやリンク、表、コードは残し、スクリプトや画像などは除きます。",
       "answer": "「HTMLをMarkdownに変換」は、保存したWebページやHTMLファイルを、アップロードせずにこの端末でMarkdownに変換します。見出し、強調、リンク、箇条書き、表、引用、コードブロックは残ります。スクリプト、スタイル、ナビゲーション、フッター、フォーム、画像は除かれ、残るリンクはWebとメールのリンクだけです。複数のファイルは別々に変換し、個別のダウンロードとひとつのZIPを用意します。",
       "steps": [
@@ -377,7 +377,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -387,8 +387,8 @@
     },
     "epub-to-markdown": {
       "title": "EPUBをMarkdownに変換",
-      "h1": "EPUBをMarkdownに。",
-      "tagline": "一冊まるごと、ひとつのテキストファイルに。",
+      "h1": "EPUBをMarkdownに",
+      "tagline": "一冊まるごと、ひとつのテキストファイルに",
       "description": "EPUB電子書籍を、この端末でひとつのMarkdownに変換。章は本の読む順に並び、見出しや表、リンクは残ります。画像とスタイルは除きます。",
       "answer": "「EPUBをMarkdownに変換」は、電子書籍を、アップロードせずにこの端末でひとつのMarkdownファイルに変換します。章はタイトルから始まり、本の読む順番どおりに並びます。見出し、強調、箇条書き、表、Webリンクは残り、画像、スタイル、目次ページは除かれます。コピー保護のある本は読み込めません。複数の本からは、別々のファイルとひとつのZIPができます。",
       "steps": [
@@ -407,7 +407,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -417,8 +417,8 @@
     },
     "pptx-to-markdown": {
       "title": "PowerPointをMarkdownに変換",
-      "h1": "PowerPointをMarkdownに。",
-      "tagline": "スライドを、編集できるアウトラインに。",
+      "h1": "PowerPointをMarkdownに",
+      "tagline": "スライドを、編集できるアウトラインに",
       "description": "PPTXを、この端末でMarkdownに変換。スライドごとにタイトルの見出しを付け、箇条書き・表・ノートを残します。画像・グラフ・レイアウトは除きます。",
       "answer": "「PowerPointをMarkdownに変換」は、PPTXのプレゼンテーションを、アップロードせずにこの端末でひとつのMarkdownファイルに変換します。各スライドはタイトルを見出しにしたセクションになり、発表の順番に並びます。箇条書きの階層、太字と斜体、表、発表者ノートは残ります。画像、グラフ、レイアウトは除かれます。複数のファイルからは、別々の結果とひとつのZIPができます。",
       "steps": [
@@ -437,7 +437,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -447,8 +447,8 @@
     },
     "odt-to-markdown": {
       "title": "ODTをMarkdownに変換",
-      "h1": "ODTをMarkdownに。",
-      "tagline": "文書を、飾りのない整ったテキストに。",
+      "h1": "ODTをMarkdownに",
+      "tagline": "文書を、シンプルで整ったテキストに",
       "description": "LibreOffice・OpenOfficeのODTを、この端末でMarkdownに変換。見出し、太字、斜体、箇条書き、表、リンクを残し、画像やコメントは除外。",
       "answer": "「ODTをMarkdownに変換」は、LibreOfficeやOpenOfficeで保存したOpenDocumentテキストファイルを、アップロードせずにこの端末でMarkdownに変換します。見出しのレベル、太字と斜体、入れ子の箇条書き、表、Webリンクは残ります。画像、コメント、脚注、変更履歴、ページレイアウトは除かれます。番号付きの箇条書きは、記号付きの箇条書きになります。複数の文書からは、別々のファイルとひとつのZIPができます。",
       "steps": [
@@ -467,7 +467,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -477,8 +477,8 @@
     },
     "ipynb-to-markdown": {
       "title": "JupyterノートブックをMarkdownに変換",
-      "h1": "ノートブックをMarkdownに。",
-      "tagline": "文章、コード、実行結果をひとつのファイルに。",
+      "h1": "ノートブックをMarkdownに",
+      "tagline": "文章もコードも実行結果も、ひとつのファイルに",
       "description": "Jupyterノートブックを、この端末でMarkdownに変換。コードセルは言語名付きのコードブロックになり、テキスト出力が続きます。何も実行しません。",
       "answer": "「ノートブックをMarkdownに変換」は、Jupyterの.ipynbファイルを、アップロードせずにこの端末でひとつのMarkdownファイルに変換します。Markdownセルは書かれたとおりに残ります。コードセルはノートブックの言語名を付けたコードブロック（フェンス）になり、そのあとに保存済みのテキスト出力とエラーが続きます。画像は除かれ、何も実行しません。複数のノートブックからは、別々のファイルとひとつのZIPができます。",
       "steps": [
@@ -497,7 +497,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -507,8 +507,8 @@
     },
     "excel-to-markdown": {
       "title": "ExcelをMarkdownに変換",
-      "h1": "ExcelをMarkdownに。",
-      "tagline": "シートを、どこにでも貼れる表に。",
+      "h1": "ExcelをMarkdownに",
+      "tagline": "シートを、どこにでも貼れる表に",
       "description": "Excelブックを、この端末でMarkdownの表に変換。表示中のシートごとに表を作ります。日付は日付のまま、数式は保存済みの結果を使います。",
       "answer": "「ExcelをMarkdownに変換」は、XLSXブックを、アップロードせずにこの端末でMarkdownの表に変換します。表示されている各シートが、シート名を付けたセクションになり、先頭行が表の見出しになります。日付は日付として書き出し、数式は保存済みの結果を表示します。非表示のシート、書式、グラフは除かれます。複数のブックからは、別々のファイルとひとつのZIPができます。",
       "steps": [
@@ -527,7 +527,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -537,8 +537,8 @@
     },
     "csv-to-markdown": {
       "title": "CSVをMarkdownに変換",
-      "h1": "CSVをMarkdownに。",
-      "tagline": "行と列を、そのまま貼れる形に。",
+      "h1": "CSVをMarkdownに",
+      "tagline": "行と列を、そのまま貼れる形に",
       "description": "CSVやTSVを、この端末でMarkdownの表に変換。先頭行が見出しになり、引用符内のカンマや改行はセルに残ります。区切り文字は自動で判定します。",
       "answer": "「CSVをMarkdownに変換」は、CSVやTSVファイルを、アップロードせずにこの端末でMarkdownの表に変換します。先頭行が表の見出しになります。引用符で囲まれたセル内のカンマ、引用符、改行はそのセルに残り、区切り文字はカンマ、セミコロン、タブ、パイプから自動で判定します。値は入力されたとおり、文字列のまま残ります。",
       "steps": [
@@ -557,7 +557,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -567,10 +567,10 @@
     },
     "convert-to-markdown": {
       "title": "文書をMarkdownに変換",
-      "h1": "Markdownに変換。",
-      "tagline": "種類の違う文書を、Markdownに。",
+      "h1": "Markdownに変換",
+      "tagline": "種類の違う文書も、まとめてMarkdownに",
       "description": "文書、テキスト、JSON、YAML、ソースコードをMarkdownに変換。種類が混ざっていても、ファイルごとのMarkdownとZIPを作成します。",
-      "answer": "「文書をMarkdownに変換」は、Word、RTF、表計算ファイル、Webページ、電子書籍、スライド、ノートブック、テキスト、JSON、YAML、ソースコードを、あなたの端末でMarkdownに変換します。ファイルごとにMarkdownの結果ができ、全体をまとめたZIPも用意します。テキストは段落を保ち、コードはラベル付きのブロックになります。アップロードも実行もせず、画像は除かれます。PDFには専用の「PDFをMarkdownに変換」ページがあります。",
+      "answer": "「文書をMarkdownに変換」は、Word、RTF、表計算ファイル、Webページ、電子書籍、スライド、ノートブック、テキスト、JSON、YAML、ソースコードを、この端末でMarkdownに変換します。ファイルごとにMarkdownの結果ができ、全体をまとめたZIPも用意します。テキストは段落を保ち、コードはラベル付きのブロックになります。アップロードも実行もせず、画像は除かれます。PDFには専用の「PDFをMarkdownに変換」ページがあります。",
       "steps": [
         "対応している種類の文書を選びます。",
         "各ファイルが変換されるまで待ちます。",
@@ -587,22 +587,22 @@
         },
         {
           "q": "読み込めないファイルがあった場合は？",
-          "a": "そのファイルには個別にエラーが表示されます。ほかのファイルの処理は続きます。"
+          "a": "そのファイルにだけエラーが表示され、ほかのファイルの処理は続きます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
           "a": "いいえ。すべてのファイルはブラウザの中で読み込まれて変換され、サーバーには何も送信されません。"
         },
         {
-          "q": "なぜ文書をMarkdownに変換するのですか？",
+          "q": "文書をMarkdownにすると、何がいいのですか？",
           "a": "Markdownは、メモアプリやWiki、AIアシスタントが読み取りやすいプレーンテキストです。重いファイル形式を使わずに、見出し、箇条書き、表、リンクを保てます。"
         }
       ]
     },
     "rtf-to-markdown": {
       "title": "RTFをMarkdownに変換",
-      "h1": "RTFをMarkdownに。",
-      "tagline": "リッチテキストを、プレーンなMarkdownに。",
+      "h1": "RTFをMarkdownに",
+      "tagline": "リッチテキストを、プレーンなMarkdownに",
       "description": "Word・ワードパッド・テキストエディットのRTFを、この端末でMarkdownに変換。見出し、太字、斜体、箇条書き、表、リンクを残し、画像やヘッダーは除外。",
       "answer": "「RTFをMarkdownに変換」は、Word、ワードパッド、テキストエディットで保存したリッチテキスト形式のファイルを、アップロードせずにこの端末でMarkdownに変換します。見出しスタイル、太字と斜体、箇条書き、表、Webリンクは残ります。画像、ヘッダー、フッター、脚注、ページレイアウトは除かれます。複数の文書は別々に変換し、個別のダウンロードとひとつのZIPを用意します。",
       "steps": [
@@ -625,7 +625,7 @@
         },
         {
           "q": "複数のファイルをまとめて変換できますか？",
-          "a": "各ファイルを順番に、別々に変換します。Markdownファイルは個別にも、ZIPにまとめてもダウンロードできます。"
+          "a": "ファイルは順番にひとつずつ変換します。Markdownファイルは個別にも、まとめてZIPでもダウンロードできます。"
         },
         {
           "q": "ファイルはアップロードされますか？",
@@ -635,10 +635,10 @@
     },
     "text-to-markdown": {
       "title": "テキストをMarkdownに変換",
-      "h1": "テキストをMarkdownに。",
-      "tagline": "メモもコードも、そのまま貼れる形に。",
+      "h1": "テキストをMarkdownに",
+      "tagline": "メモもコードも、そのまま貼れる形に",
       "description": "テキスト、JSON、YAML、ソースコードをMarkdownに変換。段落はそのまま、コードはラベル付きのブロックに。ファイルごとに結果を作ります。",
-      "answer": "「テキストをMarkdownに変換」は、プレーンテキスト、JSON、YAML、ソースコードをあなたの端末で変換します。プレーンテキストは段落、空行、字下げを保ちます。JSON、YAML、コードはラベル付きのブロックになり、その囲み（フェンス）は中にあるどのバッククォートの連続よりも長くなります。実行もアップロードもしません。ファイルをひとつ、または種類の混ざった複数のファイルを選ぶと、別々のMarkdownファイルとZIPができます。",
+      "answer": "「テキストをMarkdownに変換」は、プレーンテキスト、JSON、YAML、ソースコードをこの端末で変換します。プレーンテキストは段落、空行、字下げを保ちます。JSON、YAML、コードはラベル付きのブロックになり、その囲み（フェンス）は中にあるどのバッククォートの連続よりも長くなります。実行もアップロードもしません。ファイルをひとつ、または種類の混ざった複数のファイルを選ぶと、別々のMarkdownファイルとZIPができます。",
       "steps": [
         "テキスト、JSON、YAML、ソースコードのファイルを選びます。",
         "Markdownのプレビューを確認します。",

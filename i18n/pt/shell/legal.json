@@ -18,7 +18,7 @@
         "title": "O que a ferramenta faz hoje",
         "paragraphs": [
           "Atualmente, o ZipZapKit oferece uma ferramenta para extratos bancários em PDF. Ela lê PDFs com texto selecionável, permite revisar e editar os lançamentos e as colunas extraídos e exporta arquivos Excel ou CSV. Documentos escaneados sem camada de texto não são compatíveis; OCR não está incluído.",
-          "Os arquivos são processados no seu navegador. O aplicativo não envia seus arquivos, os nomes dos arquivos nem os valores extraídos deles para nossos servidores nem para mais ninguém. Não é necessário ter conta nem fazer login.",
+          "Os arquivos são processados no seu navegador. O aplicativo não envia seus arquivos, os nomes deles nem os valores extraídos deles para nossos servidores nem para mais ninguém. Não é preciso ter conta nem fazer login.",
           "Todos os recursos disponíveis atualmente são gratuitos. As exportações gratuitas incluem a primeira página do extrato. Os recursos pagos, entre eles exportar todas as páginas e ocultar dados de conta e de contato, ainda não estão disponíveis.",
           "O extrato de exemplo é fictício. As identidades, os dados de conta e os lançamentos dele são sintéticos."
         ]
@@ -56,7 +56,7 @@
         "id": "purchases",
         "title": "Compras futuras e reembolsos",
         "paragraphs": [
-          "Hoje não há processo de pagamento. Quando os recursos pagos forem lançados, um terceiro que atuará como revendedor oficial (merchant of record) cuidará das compras, dos pagamentos e dos impostos. O ZipZapKit não receberá nem armazenará dados de cartão.",
+          "No momento, não é possível fazer compras. Quando os recursos pagos forem lançados, um terceiro que atuará como revendedor oficial (merchant of record) cuidará das compras, dos pagamentos e dos impostos. O ZipZapKit não receberá nem armazenará dados de cartão.",
           "Reembolsos podem ser solicitados em até 14 dias após a compra. A Política de Reembolso explica como fazer a solicitação. Até que os recursos pagos sejam lançados, não há nada a reembolsar."
         ],
         "links": [
@@ -87,7 +87,7 @@
         "title": "Seus arquivos ficam no seu dispositivo",
         "paragraphs": [
           "O PDF que você seleciona é lido e processado no seu navegador. O processamento é executado em um worker, separado da página. O aplicativo não envia os bytes do arquivo, os nomes de arquivo, os valores extraídos do extrato nem os resultados editados para nossos servidores nem para mais ninguém. As exportações são geradas localmente e baixadas para o seu dispositivo.",
-          "O site baixa os próprios recursos de programa e o extrato de exemplo fictício para preparar o espaço de trabalho. Depois da primeira leitura bem-sucedida de um extrato, ele baixa o módulo de exportação para Excel antes de mostrar a prévia pronta. Esses downloads não enviam os seus próprios arquivos. Não é necessário ter conta nem fazer login."
+          "O site baixa os próprios recursos de programa e o extrato de exemplo fictício para preparar o espaço de trabalho. Depois da primeira leitura bem-sucedida de um extrato, ele baixa o módulo de exportação para Excel antes de mostrar a prévia pronta. Esses downloads não enviam os seus arquivos. Não é preciso ter conta nem fazer login."
         ]
       },
       {
@@ -115,7 +115,7 @@
           "Use “Escolher outro PDF”, ou “Cancelar leitura” durante a análise, para limpar a prévia, as edições e o histórico de desfazer e remover as cópias temporárias de arquivos onde o armazenamento do navegador permitir.",
           "Na próxima vez que você abrir este site no mesmo navegador, ele tentará remover arquivos temporários deixados por uma falha, um recarregamento ou uma aba fechada; alguns navegadores ou problemas de armazenamento podem adiar isso até uma visita posterior.",
           "Para limpar tudo o que o site armazena, feche todas as abas do ZipZapKit e use as configurações de privacidade ou de sites do seu navegador para limpar os dados do site de zipzapkit.com e os arquivos do site em cache, o que também remove o seu acesso de licença salvo.",
-          "As exportações baixadas continuam sendo arquivos separados no seu dispositivo, então exclua-as você mesmo se não precisar mais delas."
+          "As exportações baixadas continuam sendo arquivos separados no seu dispositivo; se não precisar mais delas, exclua-as você mesmo."
         ]
       },
       {

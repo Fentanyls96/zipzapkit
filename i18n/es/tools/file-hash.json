@@ -1,8 +1,8 @@
 {
   "content": {
     "title": "Suma de verificación de archivos",
-    "h1": "Comprueba tu archivo.",
-    "tagline": "Crea una suma de verificación. Compárala con la original.",
+    "h1": "Comprueba tu archivo",
+    "tagline": "Calcula su suma de verificación y compárala con la original",
     "description": "Calcula sumas de verificación SHA-256, SHA-1 o SHA-512 en tu dispositivo. Compara con un valor esperado y descarga una lista para varios archivos.",
     "answer": "«Suma de verificación de archivos» calcula SHA-256, SHA-1 o SHA-512 de cualquier archivo en tu dispositivo. Los archivos se leen por partes dentro de un worker, sin subir su contenido. Pega un valor hexadecimal esperado para comprobar si coincide. Si son varios archivos, aparecen en una tabla de resultados y en una lista de sumas de verificación descargable. Que la suma coincida no demuestra que un archivo sea seguro.",
     "featureList": [
@@ -22,7 +22,7 @@
       },
       {
         "q": "Si la suma coincide, ¿el archivo es seguro?",
-        "a": "Una coincidencia confirma que concuerda con la suma de verificación proporcionada. La confianza depende de dónde salió ese valor esperado."
+        "a": "Una coincidencia confirma que concuerda con la suma de verificación proporcionada. La confianza depende de dónde venga ese valor esperado."
       },
       {
         "q": "¿Puedo comprobar varios archivos?",
@@ -40,9 +40,9 @@
       "action.checksum": "Suma de verificación",
       "actionHint.checksum": "Compara el archivo con una suma de verificación esperada",
       "menuBadge": "FILE",
-      "menuLine": "Crea y compara sumas de verificación.",
+      "menuLine": "Calcula y compara sumas de verificación",
       "openGroup": "Abrir sumas de verificación",
-      "bubbleIdle": "Suelta tus archivos.",
+      "bubbleIdle": "Suelta aquí tus archivos",
       "dropHint": "Cualquier tipo de archivo",
       "unsupportedNext": "Elige un archivo para comprobar.",
       "workspace": "Sumas de verificación",
@@ -84,10 +84,10 @@
   "presets": {
     "file-checksum": {
       "title": "Calcular la suma de verificación de un archivo",
-      "h1": "Calcula la suma de verificación de un archivo.",
-      "tagline": "Comprueba los archivos antes de usarlos.",
+      "h1": "Calcula la suma de verificación de un archivo",
+      "tagline": "Comprueba tus archivos antes de usarlos",
       "description": "Calcula la suma de verificación de un archivo. Lee cualquier archivo por partes en tu dispositivo, compara con un valor esperado y guarda una lista.",
-      "answer": "«Calcular la suma de verificación de un archivo» lee cualquier archivo por partes y calcula SHA-256, SHA-1 o SHA-512 en tu dispositivo. Cada archivo recibe una suma de verificación hexadecimal en una tabla. Pega un valor esperado para compararlo con cada resultado y luego descarga una lista de sumas de verificación. No se sube ningún archivo. Que la suma coincida no basta, por sí solo, para establecer confianza ni seguridad.",
+      "answer": "«Calcular la suma de verificación de un archivo» lee cualquier archivo por partes y calcula SHA-256, SHA-1 o SHA-512 en tu dispositivo. Cada archivo recibe una suma de verificación hexadecimal en una tabla. Pega un valor esperado para compararlo con cada resultado y luego descarga una lista de sumas de verificación. No se sube ningún archivo. Que la suma coincida no basta, por sí solo, para saber si un archivo es fiable o seguro.",
       "steps": [
         "Elige un archivo o un lote.",
         "Pega la suma de verificación hexadecimal esperada.",
@@ -110,8 +110,8 @@
     },
     "sha256-checksum": {
       "title": "Suma de verificación SHA-256",
-      "h1": "Comprueba una suma de verificación SHA-256.",
-      "tagline": "Compara tu copia con el valor esperado.",
+      "h1": "Comprueba una suma de verificación SHA-256",
+      "tagline": "Compara tu copia con el valor esperado",
       "description": "Suma de verificación SHA-256. Lee cualquier archivo por partes en tu dispositivo, compara con un valor esperado y guarda una lista de sumas.",
       "answer": "«Suma de verificación SHA-256» calcula la suma SHA-256 de cualquier archivo con lectura incremental en un worker de tu dispositivo. Pega un valor esperado en hexadecimal para ver si coincide. Si hay varios archivos, se comprueban por separado y comparten una lista de sumas de verificación descargable. También están disponibles SHA-1 y SHA-512. Que las sumas coincidan confirma que concuerdan con el valor esperado, no que su origen sea seguro.",
       "steps": [

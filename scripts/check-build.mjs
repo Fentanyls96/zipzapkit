@@ -111,7 +111,8 @@ async function inspectCleanup(path) {
 }
 await inspectCleanup(resolve('dist', startupScripts[0].slice(1)));
 const cleanupGzip = (await Promise.all([...cleanupAssets].map(async path => gzipSync(await readFile(path), { level: 9 }).length))).reduce((sum, bytes) => sum + bytes, 0);
-assert.ok(cleanupGzip < 3000, `Session cleanup exceeds 3 KB gzip: ${cleanupGzip}`);
+// 3.5 KB since the header language menu (2026-11-20) joined the startup script; it was about 2.1 KB before.
+assert.ok(cleanupGzip < 3500, `Session cleanup exceeds 3.5 KB gzip: ${cleanupGzip}`);
 console.log(`Build verified: static pages have no framework JavaScript; cleanup ${cleanupGzip} bytes gzip; configured refund commitment preserved`);
 // Follow only static imports, script tags and modulepreloads. Tool code loads after a route is chosen.
 const visited = new Set();

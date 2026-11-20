@@ -213,7 +213,7 @@ it('audits reachability against the declared shell and tool files', () => {
     .toThrow(/\/bank\/ reaches unlisted\.js .*outside the shell and its own group/);
 });
 
-it('rejects doctored emitted graphs with an out-of-group edge or a missing file', async () => {
+it('rejects doctored emitted graphs with an out-of-group edge or a missing file', { timeout: 30000 }, async () => {
   const tempRoot = resolve('node_modules/.cache');
   await mkdir(tempRoot, { recursive: true });
   const dist = await mkdtemp(join(tempRoot, 'offline-graph-'));

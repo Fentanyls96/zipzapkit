@@ -417,7 +417,8 @@ export const cases = [
       assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
       await trigger.press('Space');
       assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
-      await page.locator('h1').click();
+      // At phone width the open menu covers the heading; click an empty spot below it to test closing from outside.
+      await page.mouse.click(8, 790);
       assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
       await trigger.press('Space');
       await trigger.press('ArrowDown');

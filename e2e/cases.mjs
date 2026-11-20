@@ -182,7 +182,7 @@ async function bankCacheOnly(page) {
     return (await (await caches.open(names[0])).keys()).map(key => new URL(key.url).pathname);
   });
   assert.deepEqual(paths.filter(path => path.endsWith('/')).sort(),
-    ['/', '/bank-pdf-to-excel/', '/es/', '/es/offline/', '/ja/', '/ja/offline/', '/offline/'].sort());
+    ['/', '/bank-pdf-to-excel/', '/es/', '/es/offline/', '/ja/', '/ja/offline/', '/offline/', '/zh-CN/', '/zh-CN/offline/'].sort());
   assert.deepEqual(paths.filter(path => path.startsWith('/.offline/groups/')), ['/.offline/groups/bank-pdf-to-excel']);
   assert.ok(paths.includes('/site.webmanifest') && paths.includes('/samples/statement.pdf'));
   assert.equal(paths.filter(path => /\/_astro\/Workspace\./.test(path)).length, 1);

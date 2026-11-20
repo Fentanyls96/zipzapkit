@@ -1,0 +1,964 @@
+{
+  "content": {
+    "title": "Convertitore di immagini",
+    "h1": "Converti le immagini.",
+    "tagline": "JPG, PNG o WebP. Ridimensiona se vuoi.",
+    "description": "Converti, ritaglia, ruota o capovolgi immagini, trasforma SVG in PNG e crea favicon. Controlla le modifiche e scarica i risultati sul tuo dispositivo.",
+    "answer": "Converti immagini raster, ritagliale, ruotale o capovolgile, trasforma in PNG gli SVG ripuliti o crea pacchetti di favicon sul tuo dispositivo. Un'anteprima in tempo reale mostra ritaglio e rotazione prima del salvataggio. I decodificatori del browser determinano quali formati raster sono supportati; delle animazioni si usa il primo fotogramma. I risultati non includono i metadati di origine. HEIC e HEIF non sono supportati.",
+    "featureList": [
+      "Tutte le funzioni gratis",
+      "Nessun caricamento di file",
+      "Metadati EXIF e GPS rimossi"
+    ],
+    "steps": [
+      "Apri JPG, PNG o WebP; gli altri formati dipendono dal tuo browser.",
+      "Scegli formato e dimensioni, poi converti.",
+      "Confronta l'anteprima prima di scaricare. I file possono diventare più pesanti o perdere dettaglio."
+    ],
+    "faq": [
+      {
+        "q": "Quali immagini posso aprire?",
+        "a": "Apri JPG, PNG e WebP, oltre ad AVIF e GIF se il tuo browser li supporta. Le immagini animate usano il primo fotogramma; HEIC e HEIF non sono supportati."
+      },
+      {
+        "q": "Le mie immagini lasciano questo dispositivo?",
+        "a": "Le immagini vengono elaborate nel tuo browser. Nomi e contenuti dei file non vengono caricati né registrati."
+      },
+      {
+        "q": "Cosa succede ai dati EXIF e GPS?",
+        "a": "I risultati usano i pixel dell'immagine senza copiare i metadati di origine. Il tuo browser può aggiungere informazioni di base sul formato."
+      },
+      {
+        "q": "Il JPG può mantenere la trasparenza?",
+        "a": "Il JPG riempie le aree trasparenti con lo sfondo che scegli. PNG e WebP possono lasciarle trasparenti."
+      },
+      {
+        "q": "Il ridimensionamento può ingrandire la mia immagine?",
+        "a": "Il ridimensionamento non rende mai un'immagine più larga o più alta dell'originale. «Mantieni proporzioni» la fa rientrare in entrambi i limiti; se lo disattivi, l'immagine può risultare deformata."
+      },
+      {
+        "q": "Il file diventerà più leggero?",
+        "a": "Il peso dipende da immagine, formato, qualità e browser; un risultato può essere più pesante. JPG e WebP possono perdere dettaglio, quindi confronta l'anteprima."
+      },
+      {
+        "q": "Cosa succede se un'immagine non riesce?",
+        "a": "Le altre immagini proseguono. «Ricomincia» annulla il gruppo e ne cancella i risultati."
+      },
+      {
+        "q": "Quanto può essere grande un'immagine?",
+        "a": "Il limite è di 40 milioni di pixel, ma la memoria del browser può esaurirsi prima. Ridimensiona prima le immagini più grandi in un'altra app."
+      },
+      {
+        "q": "Posso lavorare offline?",
+        "a": "Quando lo strumento è pronto, convertire e creare uno ZIP non richiedono connessione. Tieni aperta questa pagina."
+      },
+      {
+        "q": "Posso ritagliare o ruotare le immagini?",
+        "a": "Scegli «Ritagliare immagine» o «Ruotare immagine» dopo aver trascinato un'immagine. L'anteprima in tempo reale segue le tue impostazioni prima che tu salvi un PNG."
+      },
+      {
+        "q": "Posso convertire SVG in PNG?",
+        "a": "Scegli «SVG in PNG» e imposta le dimensioni di uscita. Script, stili e riferimenti esterni vengono rimossi prima della conversione; le funzioni SVG non supportate possono essere omesse."
+      },
+      {
+        "q": "Posso creare una favicon?",
+        "a": "Scegli «Creare favicon» dopo aver trascinato un'immagine raster. Lo ZIP contiene un ICO, varie dimensioni PNG e uno snippet HTML."
+      },
+      {
+        "q": "Posso rimuovere i dati di una foto senza convertirla?",
+        "a": "Scegli «Rimuovere i dati della foto» per JPEG, PNG o WebP. Copia i dati dell'immagine senza modificarli e mostra i dati rilevati prima di rimuoverli."
+      }
+    ],
+    "paramLabels": {
+      "0": "Nessuna rotazione",
+      "90": "90° in senso orario",
+      "180": "180°",
+      "270": "90° in senso antiorario",
+      "format": "Formato di uscita",
+      "image/jpeg": "JPEG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "quality": "Qualità",
+      "resize": "Ridimensiona l'immagine",
+      "maxWidth": "Larghezza massima in pixel",
+      "maxHeight": "Altezza massima in pixel",
+      "keepAspect": "Mantieni proporzioni",
+      "background": "Sfondo JPEG",
+      "mode": "Azione",
+      "convert": "Convertire immagini",
+      "crop": "Ritagliare immagine",
+      "rotate": "Ruotare immagine",
+      "svg": "SVG in PNG",
+      "favicon": "Creare favicon",
+      "aspect": "Forma del ritaglio",
+      "free": "Ritaglio libero",
+      "1:1": "Quadrato",
+      "4:3": "4:3",
+      "16:9": "16:9",
+      "custom": "Proporzione personalizzata",
+      "cropX": "Da sinistra (%)",
+      "cropY": "Dall'alto (%)",
+      "cropWidth": "Larghezza (%)",
+      "cropHeight": "Altezza (%)",
+      "ratioWidth": "Proporzione: larghezza",
+      "ratioHeight": "Proporzione: altezza",
+      "angle": "Rotazione",
+      "flipX": "Capovolgi in orizzontale",
+      "flipY": "Capovolgi in verticale",
+      "svgWidth": "Larghezza del PNG",
+      "svgHeight": "Altezza del PNG",
+      "remove-details": "Rimuovere i dati della foto",
+      "watermark": "Aggiungere filigrana",
+      "grayscale": "Bianco e nero",
+      "pad": "Adattare a una forma",
+      "stitch": "Unire immagini",
+      "split": "Dividere immagine",
+      "outputFormat": "Formato di uscita",
+      "outputQuality": "Qualità",
+      "auto": "Automatico",
+      "markText": "Testo della filigrana",
+      "markPosition": "Posizione",
+      "markSize": "Dimensione (%)",
+      "markOpacity": "Opacità",
+      "markColor": "Colore del testo",
+      "markOutline": "Testo con contorno",
+      "markAngle": "Angolo",
+      "markSpacing": "Spaziatura",
+      "top-left": "In alto a sinistra",
+      "top": "In alto",
+      "top-right": "In alto a destra",
+      "left": "A sinistra",
+      "centre": "Al centro",
+      "right": "A destra",
+      "bottom-left": "In basso a sinistra",
+      "bottom": "In basso",
+      "bottom-right": "In basso a destra",
+      "tiled": "A mosaico",
+      "-30": "30° a sinistra",
+      "-45": "45° a sinistra",
+      "sparse": "Ampia",
+      "normal": "Normale",
+      "dense": "Fitta",
+      "padMode": "Margine",
+      "padRatio": "Forma",
+      "padFill": "Riempimento",
+      "padColor": "Colore di riempimento",
+      "borderSize": "Spessore (%)",
+      "ratio": "Adatta a una forma",
+      "border": "Bordo uniforme",
+      "colour": "Colore pieno",
+      "transparent": "Trasparente",
+      "4:5": "4:5",
+      "3:4": "3:4",
+      "2:3": "2:3",
+      "9:16": "9:16",
+      "3:2": "3:2",
+      "stitchDirection": "Direzione",
+      "stitchFit": "Adattamento delle immagini",
+      "gap": "Distanza (px)",
+      "vertical": "In verticale",
+      "horizontal": "Affiancate",
+      "smallest": "Adatta alla più piccola",
+      "largest": "Adatta alla più grande",
+      "none": "Dimensioni originali",
+      "grid": "Griglia",
+      "gridRows": "Righe",
+      "gridCols": "Colonne",
+      "squareTiles": "Crea pezzi quadrati",
+      "1x2": "1 × 2",
+      "2x1": "2 × 1",
+      "1x3": "1 × 3",
+      "3x1": "3 × 1",
+      "2x2": "2 × 2",
+      "3x3": "3 × 3"
+    },
+    "ui": {
+      "outcomeReady.convert": "Otterrai **{n} immagini** in {format}.",
+      "outcomeReady.convertOne": "Otterrai **{n} immagine** in {format}.",
+      "question.convert": "Che tipo di immagine vuoi?",
+      "help.convert": "Scegli JPG, PNG o WebP. Ridimensiona se vuoi.",
+      "buttonPlain.convert": "Converti immagini",
+      "outcomePlain.convert": "Otterrai **immagini convertite**.",
+      "done.convert": "I tuoi file sono pronti.",
+      "question.crop": "Quale parte vuoi tenere?",
+      "help.crop": "Imposta area e forma del ritaglio. Controlla l'anteprima prima di salvare.",
+      "buttonPlain.crop": "Salva ritaglio",
+      "outcomePlain.crop": "Otterrai **un PNG** dell'area che tieni.",
+      "done.crop": "Il tuo file è pronto.",
+      "question.rotate": "Come deve essere orientata?",
+      "help.rotate": "Ruota o capovolgi l'immagine. Controlla l'anteprima prima di salvare.",
+      "buttonPlain.rotate": "Salva immagine ruotata",
+      "outcomePlain.rotate": "Otterrai **un PNG** con le tue modifiche.",
+      "done.rotate": "Il tuo file è pronto.",
+      "question.svg": "Quanto deve essere grande il PNG?",
+      "help.svg": "Imposta larghezza e altezza in pixel.",
+      "buttonPlain.svg": "Crea PNG",
+      "outcomePlain.svg": "Otterrai **un PNG** delle dimensioni che scegli.",
+      "done.svg": "Il tuo file è pronto.",
+      "question.favicon": "Creiamo le icone del tuo sito?",
+      "help.favicon": "Le icone sono in preparazione. Scarica lo ZIP quando è pronto.",
+      "buttonPlain.favicon": "Crea icone",
+      "outcomePlain.favicon": "Otterrai **uno ZIP** con ICO, icone PNG e HTML.",
+      "done.favicon": "I tuoi file sono pronti.",
+      "button.convert": "Crea {n} immagini",
+      "button.convertOne": "Crea {n} immagine",
+      "outcome.convert": "Otterrai **fino a {n} immagini** in {format}.",
+      "outcome.convertOne": "Otterrai **{n} immagine** in {format}, se supportato.",
+      "menuBadge": "IMG",
+      "actionHint.convert": "JPG, PNG o WebP. Puoi anche ridimensionare e comprimere",
+      "action.convert": "Convertire immagini",
+      "accountRequirement": "Nessun account necessario.",
+      "browserStorage": "I file temporanei usano lo spazio di archiviazione del browser o la memoria della pagina. «Ricomincia» prova a cancellarli; le schede chiuse possono lasciare file fino a una visita successiva. L'accesso a pagamento salva anche dati di licenza e di acquisto.",
+      "workspace": "Le tue immagini",
+      "convert": "Converti",
+      "working": "Elaborazione…",
+      "reset": "Ricomincia",
+      "download": "Scarica",
+      "downloadSelected": "Scarica immagine",
+      "downloadAll": "Scarica tutto",
+      "settings": "Impostazioni immagine",
+      "before": "Originale",
+      "after": "Convertita",
+      "files": "Immagini",
+      "name": "File",
+      "original": "Peso e dimensioni originali",
+      "result": "Peso e dimensioni nuovi",
+      "pending": "Pronta",
+      "inBoxOne": "{n} immagine selezionata",
+      "inBox": "{n} immagini selezionate",
+      "previewEmpty": "Converti per vedere il risultato.",
+      "previewLoading": "Apertura anteprima…",
+      "progress": "File {done} di {total}",
+      "batchSummary": "{converted} convertite, {skipped} saltate",
+      "fileProgress": "Avanzamento di {name}",
+      "decoding": "Apertura…",
+      "encoding": "Conversione…",
+      "checked": "Verificato",
+      "waiting": "In attesa",
+      "complete": "{converted} convertite",
+      "failed": "Impossibile convertire questi file",
+      "decodes": "Può aprire",
+      "encodes": "Può salvare",
+      "detecting": "Verifica dei formati…",
+      "none": "Nessuno",
+      "image/jpeg": "JPEG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "image/avif": "AVIF",
+      "image/gif": "GIF",
+      "application/zip": "ZIP",
+      "formatNote": "Le immagini animate usano il primo fotogramma. HEIC e HEIF non sono supportati.",
+      "qualityNote": "La qualità influisce su JPG e WebP. Controlla l'anteprima; i file possono diventare più pesanti.",
+      "byteSize": "{bytes} byte",
+      "byteSizeOne": "{bytes} byte",
+      "larger": "Più pesante dell'originale",
+      "dimensions": "{width} × {height} px",
+      "select": "Anteprima di {name}",
+      "previewError": "Impossibile mostrare l'anteprima. Puoi comunque scaricare il risultato.",
+      "menuLine": "Cambia formato, ridimensiona, scarica immagini.",
+      "bubbleIdle": "Trascina qui le tue immagini.",
+      "dropHint": "JPG, PNG, WebP, AVIF o GIF",
+      "help": "Apri l'aiuto sulle immagini",
+      "controls": "Controlli dei file",
+      "done": "Completato in {time}",
+      "openGroup": "Apri immagini",
+      "unsupportedNext": "Scegli un'immagine JPG, PNG o WebP.",
+      "helpSymbol": "?",
+      "image/svg+xml": "SVG",
+      "actionHint.crop": "Taglia i bordi",
+      "action.crop": "Ritagliare immagine",
+      "actionHint.rotate": "Ruotala o capovolgila",
+      "action.rotate": "Ruotare immagine",
+      "actionHint.svg": "Un PNG per file, più uno ZIP",
+      "action.svg": "SVG in PNG",
+      "actionHint.favicon": "Tutte le dimensioni di icona che servono a un sito",
+      "action.favicon": "Creare favicon",
+      "ready": "Pronto",
+      "editComplete": "Fatto.",
+      "apply": "Salva immagine",
+      "makeFavicon": "Crea favicon",
+      "livePreview": "Anteprima in tempo reale",
+      "previewWorking": "Aggiornamento anteprima…",
+      "cropHelp": "Imposta l'area di ritaglio in percentuale. Scegli una forma o inserisci una proporzione.",
+      "rotateHelp": "Ruota di un quarto di giro alla volta, poi capovolgi in orizzontale o in verticale.",
+      "svgHelp": "Scegli le dimensioni del PNG. Script, stili e riferimenti esterni vengono rimossi.",
+      "faviconHelp": "Lo ZIP include un ICO, icone PNG e uno snippet HTML.",
+      "faviconSnippet": "<link rel=\"icon\" href=\"favicon.ico\" sizes=\"16x16 32x32 48x48\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"icon-32.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"icon-180.png\">\n",
+      "action.remove-details": "Rimuovere i dati della foto",
+      "actionHint.remove-details": "Tieni l'immagine, rimuovi i dati nascosti",
+      "question.remove-details": "Quali dati contengono queste foto?",
+      "help.remove-details": "Controlla cosa è stato trovato, poi rimuovilo. L'immagine resta invariata.",
+      "done.remove-details": "Le tue foto sono pronte.",
+      "button.remove-details": "Rimuovi dati",
+      "outcome.remove-details": "Otterrai **foto senza dati nascosti** in un unico ZIP.",
+      "outcome.remove-detailsOne": "Otterrai **una foto senza dati nascosti**.",
+      "photoWorkspace": "Dati della foto",
+      "photoFound": "Dati trovati",
+      "photoRemoved": "La copia salvata non contiene più i dati elencati qui.",
+      "photoFallback": "foto",
+      "photoZip": "photos.zip",
+      "photo.camera": "Fotocamera",
+      "photo.date": "Data di scatto",
+      "photo.location": "Posizione presente",
+      "photo.software": "Software",
+      "photo.comment": "Commento",
+      "photoYes": "Sì",
+      "photoNo": "No",
+      "photoUnknown": "Non trovato",
+      "photoOrientation": "L'orientamento di visualizzazione viene mantenuto. Tutti gli altri dati Exif vengono rimossi.",
+      "retry": "Riprova",
+      "action.watermark": "Aggiungere filigrana",
+      "actionHint.watermark": "Metti un testo sulle tue immagini",
+      "action.grayscale": "Bianco e nero",
+      "actionHint.grayscale": "Trasforma i colori in sfumature di grigio",
+      "action.pad": "Adattare a una forma",
+      "actionHint.pad": "Aggiungi spazio per ottenere una forma",
+      "action.border": "Aggiungere bordo",
+      "actionHint.border": "Incornicia tutta l'immagine",
+      "action.stitch": "Unire immagini",
+      "actionHint.stitch": "Unisci più immagini in una",
+      "action.split": "Dividere immagine",
+      "actionHint.split": "Taglia un'immagine in pezzi numerati",
+      "buttonPlain.watermark": "Applica filigrana",
+      "outcomePlain.watermark": "Otterrai una copia con filigrana di ogni immagine.",
+      "buttonPlain.grayscale": "Crea copie in grigio",
+      "outcomePlain.grayscale": "Otterrai una copia in grigio di ogni immagine.",
+      "buttonPlain.pad": "Applica margine",
+      "outcomePlain.pad": "Otterrai copie con lo spazio aggiunto per ottenere la forma.",
+      "buttonPlain.border": "Applica bordo",
+      "outcomePlain.border": "Otterrai una copia con cornice di ogni immagine.",
+      "buttonPlain.stitch": "Unisci immagini",
+      "outcomePlain.stitch": "Otterrai un'unica immagine nell'ordine mostrato.",
+      "buttonPlain.split": "Dividi immagine",
+      "outcomePlain.split": "Otterrai pezzi numerati e un unico ZIP.",
+      "extra.lock": "Nessun caricamento. Nessun account.",
+      "extra.placeholder": "Solo per verifica",
+      "extra.hex": "Colore esadecimale",
+      "extra.background": "Colore di sfondo",
+      "extra.gridCustom": "Griglia personalizzata",
+      "extra.downloadZip": "Scarica ZIP",
+      "extra.add": "Aggiungi file",
+      "extra.removeSymbol": "×",
+      "extra.remove": "Rimuovi {name}",
+      "extra.earlier": "Sposta su",
+      "extra.later": "Sposta giù",
+      "extra.reorder": "Trascina per riordinare",
+      "extra.sort": "Ordina per nome",
+      "extra.needTwo": "Aggiungi un'altra immagine da unire.",
+      "extra.tiles": "Pezzi",
+      "extra.edited": "Le tue immagini modificate sono pronte.",
+      "extra.batchSummary": "{converted} pronte, {skipped} saltate.",
+      "extra.previewFailed": "Impossibile mostrare l'anteprima. Controlla l'immagine e le impostazioni.",
+      "extra.scaled": "L'immagine unita è stata ridotta per rientrare nel limite.",
+      "extra.jpegClear": "Scegli «Automatico», PNG o WebP per un margine trasparente.",
+      "option.outputFormat.auto": "Mantieni il formato di origine quando possibile.",
+      "option.outputFormat.image/jpeg": "Salva in JPEG con sfondo bianco.",
+      "option.outputFormat.image/png": "Mantieni le aree trasparenti e salva senza perdita di qualità.",
+      "option.outputFormat.image/webp": "Mantieni le aree trasparenti e imposta la qualità.",
+      "option.markPosition.top-left": "Posiziona il testo nell'angolo in alto a sinistra.",
+      "option.markPosition.top": "Centra il testo lungo il bordo superiore.",
+      "option.markPosition.top-right": "Posiziona il testo nell'angolo in alto a destra.",
+      "option.markPosition.left": "Centra il testo lungo il bordo sinistro.",
+      "option.markPosition.centre": "Metti il testo al centro.",
+      "option.markPosition.right": "Centra il testo lungo il bordo destro.",
+      "option.markPosition.bottom-left": "Posiziona il testo nell'angolo in basso a sinistra.",
+      "option.markPosition.bottom": "Centra il testo lungo il bordo inferiore.",
+      "option.markPosition.bottom-right": "Posiziona il testo nell'angolo in basso a destra.",
+      "option.markPosition.tiled": "Ripeti il testo su tutta l'immagine.",
+      "option.markAngle.0": "Mantieni orizzontale il testo ripetuto.",
+      "option.markAngle.-30": "Inclina leggermente il testo ripetuto.",
+      "option.markAngle.-45": "Inclina di più il testo ripetuto.",
+      "option.markSpacing.sparse": "Lascia più spazio tra le scritte.",
+      "option.markSpacing.normal": "Lascia uno spazio medio tra le scritte.",
+      "option.markSpacing.dense": "Avvicina di più le scritte.",
+      "option.padMode.ratio": "Aggiungi spazio fino a ottenere la forma scelta.",
+      "option.padMode.border": "Aggiungi lo stesso spessore su ogni lato.",
+      "option.padRatio.1:1": "Rendi uguali larghezza e altezza.",
+      "option.padRatio.4:5": "Crea un'immagine leggermente verticale.",
+      "option.padRatio.3:4": "Usa una classica forma verticale.",
+      "option.padRatio.2:3": "Usa una forma da foto verticale.",
+      "option.padRatio.9:16": "Usa la forma di uno schermo di telefono in verticale.",
+      "option.padRatio.16:9": "Usa una forma panoramica.",
+      "option.padRatio.4:3": "Usa una classica forma orizzontale.",
+      "option.padRatio.3:2": "Usa una forma da foto orizzontale.",
+      "option.padRatio.custom": "Inserisci la tua proporzione tra larghezza e altezza.",
+      "option.padFill.colour": "Riempi il nuovo spazio con un colore.",
+      "option.padFill.transparent": "Lascia trasparente il nuovo spazio.",
+      "option.stitchDirection.vertical": "Impila le immagini dall'alto verso il basso.",
+      "option.stitchDirection.horizontal": "Disponi le immagini da sinistra a destra.",
+      "option.stitchFit.smallest": "Adatta alla larghezza minore o all'altezza minore.",
+      "option.stitchFit.largest": "Adatta alla larghezza maggiore o all'altezza maggiore.",
+      "option.stitchFit.none": "Centra ogni immagine mantenendo le sue dimensioni.",
+      "option.grid.1x2": "Taglia una riga di due pezzi.",
+      "option.grid.2x1": "Taglia due righe di un pezzo.",
+      "option.grid.1x3": "Taglia una riga di tre pezzi.",
+      "option.grid.3x1": "Taglia tre righe di un pezzo.",
+      "option.grid.2x2": "Taglia quattro pezzi in due righe.",
+      "option.grid.3x3": "Taglia nove pezzi in tre righe.",
+      "option.grid.custom": "Inserisci il numero di righe e di colonne."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "maxPixels": "Le immagini decodificate hanno un limite di 40 milioni di pixel."
+    },
+    "errorMessages": {
+      "file-too-large": "Questo file supera il limite di dimensione. Scegli un file più piccolo.",
+      "too-many-files": "Hai scelto troppi file. Scegline meno.",
+      "export-failed": "Impossibile salvare il download. Prova a scaricare di nuovo.",
+      "codec-unavailable": "Questo browser non può convertire immagini. Prova un browser più recente.",
+      "decode-unsupported": "Questo browser non può aprire quel formato. Scegli un'altra immagine.",
+      "encode-unsupported": "Questo browser non può salvare in quel formato. Scegli JPG o PNG.",
+      "image-invalid": "Impossibile leggere questa immagine. Scegli un altro file.",
+      "image-too-large": "Questa immagine supera il limite di pixel. Ridimensionala prima in un'altra app.",
+      "invalid-options": "Queste impostazioni non sono valide. Controlla dimensioni, qualità e sfondo.",
+      "intake-invalid": "Impossibile aprire questi file. Scegli meno immagini o immagini più piccole.",
+      "cancelled": "Conversione interrotta. Ricomincia quando vuoi.",
+      "file-unavailable": "Il file locale non è disponibile. Sceglilo di nuovo.",
+      "file-not-found": "Il file locale è stato rimosso. Sceglilo di nuovo.",
+      "internal-error": "Impossibile elaborare le immagini. Riprova.",
+      "unknown-operation": "Questa azione non è disponibile. Ricomincia.",
+      "svg-invalid": "Impossibile leggere questo SVG. Salva prima un SVG più piccolo e semplice.",
+      "photo-invalid": "Impossibile leggere questa foto in modo sicuro. Scegli un JPEG, PNG o WebP integro.",
+      "storage-required": "Lo spazio di archiviazione locale non è disponibile o è pieno. Libera spazio e riprova."
+    }
+  },
+  "presets": {
+    "png-to-jpg": {
+      "title": "PNG in JPG",
+      "h1": "Converti PNG in JPG.",
+      "tagline": "Trascina i tuoi PNG. Ottieni JPG.",
+      "description": "Converti immagini PNG in JPEG sul tuo dispositivo. Scegli uno sfondo per le aree trasparenti e regola la qualità JPEG prima di scaricare.",
+      "answer": "Lo strumento PNG in JPG converte immagini PNG in JPEG su questo dispositivo, senza caricarle. Le aree trasparenti vengono riempite con il colore di sfondo che scegli, perché il JPEG non supporta la trasparenza. Imposta la qualità JPEG, ridimensiona se serve e confronta l'anteprima. Più file vengono convertiti insieme, con download separati e un unico ZIP. I metadati di origine non vengono copiati.",
+      "steps": [
+        "Scegli le immagini PNG da convertire.",
+        "Scegli un colore di sfondo e la qualità JPEG.",
+        "Confronta l'anteprima, poi scarica i JPG."
+      ],
+      "faq": [
+        {
+          "q": "Cosa succede alle aree trasparenti?",
+          "a": "Il JPEG non supporta la trasparenza, quindi le aree trasparenti prendono il colore di sfondo che scegli. Il colore iniziale è il bianco."
+        },
+        {
+          "q": "Il JPG sarà più leggero del PNG?",
+          "a": "Le foto di solito si alleggeriscono, mentre grafiche a tinta unita e screenshot possono diventare più pesanti o mostrare artefatti. Confronta peso e anteprima prima di scaricare."
+        },
+        {
+          "q": "Posso convertire più PNG insieme?",
+          "a": "Ogni file viene convertito separatamente, in ordine. Scaricali uno alla volta o tutti insieme in uno ZIP."
+        }
+      ]
+    },
+    "jpg-to-png": {
+      "title": "JPG in PNG",
+      "h1": "Converti JPG in PNG.",
+      "tagline": "Trascina i tuoi JPG. Ottieni PNG.",
+      "description": "Crea un PNG da un JPEG in locale. Il PNG conserva i pixel decodificati, ma non recupera il dettaglio già rimosso dalla compressione JPEG.",
+      "answer": "Lo strumento JPG in PNG decodifica immagini JPEG su questo dispositivo e salva gli stessi pixel in PNG, senza caricarle. Il PNG memorizza quei pixel esattamente, quindi non si perde altro dettaglio, ma il dettaglio già rimosso dalla compressione JPEG non ritorna. Spesso i file diventano più pesanti. Più immagini vengono convertite insieme, con download separati e un unico ZIP. I metadati di origine non vengono copiati.",
+      "steps": [
+        "Scegli le immagini JPG da convertire.",
+        "Ridimensiona se ti servono immagini più piccole.",
+        "Confronta l'anteprima, poi scarica i PNG."
+      ],
+      "faq": [
+        {
+          "q": "Il PNG migliora l'immagine?",
+          "a": "No. Il PNG conserva esattamente i pixel decodificati, ma non può recuperare il dettaglio rimosso dalla compressione JPEG."
+        },
+        {
+          "q": "Perché il PNG è più pesante?",
+          "a": "Il PNG memorizza i pixel della foto senza compressione con perdita, quindi le foto di solito occupano più spazio del JPG."
+        },
+        {
+          "q": "Il PNG avrà lo sfondo trasparente?",
+          "a": "No. Un JPG non ha trasparenza da conservare, quindi il PNG è completamente opaco."
+        }
+      ]
+    },
+    "webp-to-jpg": {
+      "title": "WebP in JPG",
+      "h1": "Converti WebP in JPG.",
+      "tagline": "Trascina i tuoi WebP. Ottieni JPG.",
+      "description": "Apri immagini WebP con il decodificatore del browser e salva copie JPEG per le app che le richiedono. I pixel trasparenti usano lo sfondo scelto.",
+      "answer": "Lo strumento WebP in JPG apre le immagini WebP con il decodificatore del tuo browser e salva copie JPEG su questo dispositivo, senza caricamenti. I pixel trasparenti vengono riempiti con il colore di sfondo che scegli. Imposta la qualità JPEG e, se vuoi, il ridimensionamento, poi confronta l'anteprima. Dei file WebP animati si usa il primo fotogramma. Più immagini vengono convertite insieme, con download separati e un unico ZIP.",
+      "steps": [
+        "Scegli le immagini WebP da convertire.",
+        "Scegli un colore di sfondo e la qualità JPEG.",
+        "Confronta l'anteprima, poi scarica i JPG."
+      ],
+      "faq": [
+        {
+          "q": "Perché convertire WebP in JPG?",
+          "a": "Alcune app, stampanti e programmi meno recenti non aprono i WebP. Il JPG si apre quasi ovunque."
+        },
+        {
+          "q": "E i WebP animati?",
+          "a": "Viene convertito solo il primo fotogramma. L'animazione non viene mantenuta."
+        },
+        {
+          "q": "Cosa succede alla trasparenza?",
+          "a": "Le aree trasparenti prendono il colore di sfondo che scegli, perché il JPEG non supporta la trasparenza."
+        }
+      ]
+    },
+    "jpg-to-webp": {
+      "title": "JPG in WebP",
+      "h1": "Converti JPG in WebP.",
+      "tagline": "Trascina i tuoi JPG. Ottieni WebP.",
+      "description": "Converti foto JPEG in WebP con qualità regolabile e ridimensionamento facoltativo. L'output WebP è disponibile solo se il tuo browser può codificarlo.",
+      "answer": "Lo strumento JPG in WebP ricodifica le foto JPEG in WebP su questo dispositivo, senza caricarle. Scegli la qualità, ridimensiona se serve e confronta peso e anteprima prima di scaricare. L'output WebP dipende dal codificatore del tuo browser, e la pagina te lo segnala quando non è disponibile. Più foto vengono convertite insieme, con download separati e un unico ZIP.",
+      "steps": [
+        "Scegli le foto JPG da convertire.",
+        "Imposta la qualità WebP e, se vuoi, il ridimensionamento.",
+        "Confronta peso e anteprima, poi scarica."
+      ],
+      "faq": [
+        {
+          "q": "Il WebP sarà più leggero del JPG?",
+          "a": "Spesso, ma non sempre. Dipende dalla foto, dalla qualità che imposti e dal codificatore del tuo browser, quindi confronta i pesi mostrati."
+        },
+        {
+          "q": "Tutti i browser creano WebP?",
+          "a": "No. Se il tuo browser non può codificare WebP, la pagina te lo dice e offre i formati che può creare."
+        },
+        {
+          "q": "Si perde qualità?",
+          "a": "Con queste impostazioni il WebP è con perdita, e il JPG di origine era già compresso. Controlla l'anteprima prima di sostituire gli originali."
+        }
+      ]
+    },
+    "png-to-webp": {
+      "title": "PNG in WebP",
+      "h1": "Converti PNG in WebP.",
+      "tagline": "Trascina i tuoi PNG. Ottieni WebP.",
+      "description": "Converti grafiche PNG in WebP mantenendo la trasparenza. Il WebP usa la qualità selezionata; confronta il risultato prima di scaricare.",
+      "answer": "Lo strumento PNG in WebP converte grafiche e screenshot PNG in WebP su questo dispositivo, senza caricamenti, e mantiene la trasparenza. Il WebP usa la qualità che scegli, quindi i dettagli fini possono cambiare; confronta anteprima e peso prima di scaricare. L'output dipende dal codificatore WebP del tuo browser. Più immagini vengono convertite insieme, con download separati e un unico ZIP.",
+      "steps": [
+        "Scegli le immagini PNG da convertire.",
+        "Imposta la qualità WebP e, se vuoi, il ridimensionamento.",
+        "Confronta peso e anteprima, poi scarica."
+      ],
+      "faq": [
+        {
+          "q": "La trasparenza viene mantenuta?",
+          "a": "Sì. Il WebP supporta la trasparenza, quindi le aree trasparenti restano tali."
+        },
+        {
+          "q": "Il WebP cambia l'immagine?",
+          "a": "Può farlo. Il WebP usa la qualità che scegli, quindi a bassa qualità i bordi netti e il testo piccolo possono ammorbidirsi."
+        },
+        {
+          "q": "Perché il WebP non è disponibile per me?",
+          "a": "Il tuo browser non ha un codificatore WebP. Scegli PNG o JPG, oppure apri la pagina in un browser che può creare WebP."
+        }
+      ]
+    },
+    "compress-jpg": {
+      "title": "Comprimere JPG",
+      "h1": "Comprimi JPG.",
+      "tagline": "Trascina i tuoi JPG. Scegli la qualità.",
+      "description": "Ricodifica foto JPEG con la qualità che scegli. Confronta peso e anteprima; il risultato può essere più pesante dell'originale.",
+      "answer": "Comprimi foto JPEG ricodificandole con la qualità che scegli, su questo dispositivo e senza caricamenti. Una qualità più bassa dà file più leggeri e artefatti più visibili. La pagina mostra il nuovo peso accanto a un'anteprima, e un risultato può essere più pesante dell'originale se questo era già compresso. Il ridimensionamento riduce ulteriormente il peso. I metadati non vengono copiati.",
+      "steps": [
+        "Scegli le foto JPG da comprimere.",
+        "Abbassa la qualità o attiva il ridimensionamento.",
+        "Confronta peso e anteprima, poi scarica."
+      ],
+      "faq": [
+        {
+          "q": "Come ottengo un JPG più leggero?",
+          "a": "Abbassa la qualità, oppure attiva il ridimensionamento e imposta limiti più piccoli. Entrambe le modifiche si vedono nell'anteprima prima di scaricare."
+        },
+        {
+          "q": "Perché il mio file è diventato più pesante?",
+          "a": "L'originale era già più compresso della qualità che hai scelto. Abbassa la qualità o tieni l'originale."
+        },
+        {
+          "q": "La compressione rimuove i dati EXIF e GPS?",
+          "a": "Sì. Il nuovo file viene scritto a partire dai pixel e i metadati di origine non vengono copiati."
+        }
+      ]
+    },
+    "resize-image": {
+      "title": "Ridimensionare immagini",
+      "h1": "Ridimensiona le immagini.",
+      "tagline": "Trascina le tue immagini. Scegli le dimensioni.",
+      "description": "Ridimensiona immagini entro le dimensioni scelte, mantenendo le proporzioni e senza mai ingrandire l'originale. Imposta i limiti prima di convertire.",
+      "answer": "Riduci le immagini per farle rientrare nella larghezza e nell'altezza che imposti, su questo dispositivo e senza caricamenti. Le proporzioni vengono mantenute, a meno che tu non disattivi l'opzione, e un'immagine non viene mai ingrandita oltre le sue dimensioni originali. Salva in JPG, PNG o WebP. Più immagini vengono ridimensionate insieme, con download separati e un unico ZIP.",
+      "steps": [
+        "Scegli le immagini da ridimensionare.",
+        "Imposta larghezza e altezza massime.",
+        "Confronta l'anteprima, poi scarica."
+      ],
+      "faq": [
+        {
+          "q": "La mia immagine verrà deformata?",
+          "a": "No, finché «Mantieni proporzioni» è attivo. L'immagine viene ridimensionata per rientrare in entrambi i limiti."
+        },
+        {
+          "q": "Posso ingrandire un'immagine?",
+          "a": "No. Il ridimensionamento riduce soltanto; un'immagine già entro i tuoi limiti mantiene le sue dimensioni."
+        },
+        {
+          "q": "Posso ridimensionare un'intera cartella di immagini?",
+          "a": "Trascina le immagini tutte insieme. Ognuna viene ridimensionata con gli stessi limiti e si può scaricare da sola o in uno ZIP."
+        }
+      ]
+    },
+    "crop-image": {
+      "title": "Ritagliare immagine",
+      "h1": "Ritaglia un'immagine.",
+      "tagline": "Tieni la parte che vuoi.",
+      "description": "Ritaglia un'immagine con selezione libera, quadrata, 4:3, 16:9 o con proporzione personalizzata. Regola l'area e guarda il risultato in anteprima.",
+      "steps": [
+        "Scegli un'immagine da ritagliare.",
+        "Imposta l'area e la forma del ritaglio.",
+        "Salva un PNG dell'area selezionata."
+      ],
+      "faq": [
+        {
+          "q": "Posso spostare il ritaglio?",
+          "a": "Usa «Da sinistra» e «Dall'alto» per posizionarlo. «Larghezza» e «Altezza» impostano l'area in percentuale."
+        },
+        {
+          "q": "In quali forme posso ritagliare?",
+          "a": "Selezione libera, quadrato, 4:3, 16:9 o una proporzione che inserisci tu. La selezione mantiene quella forma mentre trascini."
+        },
+        {
+          "q": "Il ritaglio riduce la qualità?",
+          "a": "I pixel che tieni vengono salvati in PNG senza compressione con perdita. L'immagine è più piccola solo perché l'area tagliata non c'è più."
+        }
+      ],
+      "answer": "Ritaglia un'immagine all'area che selezioni, su questo dispositivo e senza caricamenti. Trascina una selezione libera o bloccala in quadrato, 4:3, 16:9 o in una proporzione personalizzata, e guarda l'anteprima in tempo reale mentre regoli. Il risultato viene salvato in PNG, quindi l'area conservata non viene compressa di nuovo. I metadati di origine non vengono copiati."
+    },
+    "rotate-image": {
+      "title": "Ruotare immagine",
+      "h1": "Ruota un'immagine.",
+      "tagline": "Girala. Capovolgila.",
+      "description": "Ruota un'immagine di un quarto di giro alla volta o capovolgila in orizzontale e in verticale. Controlla l'anteprima e salva l'immagine in PNG.",
+      "steps": [
+        "Scegli l'immagine da ruotare.",
+        "Imposta rotazione e direzione del capovolgimento.",
+        "Controlla l'anteprima e salva il PNG."
+      ],
+      "faq": [
+        {
+          "q": "L'immagine verrà deformata?",
+          "a": "I quarti di giro e i capovolgimenti conservano i pixel selezionati. Il risultato è un PNG senza metadati di origine."
+        },
+        {
+          "q": "Posso capovolgere un'immagine oltre a ruotarla?",
+          "a": "Sì. Capovolgila in orizzontale o in verticale, da sola o insieme a un quarto di giro."
+        },
+        {
+          "q": "Perché il risultato è un PNG?",
+          "a": "Il PNG salva i pixel ruotati senza compressione con perdita. Convertilo dopo se ti serve JPG o WebP."
+        }
+      ],
+      "answer": "Ruota un'immagine di un quarto di giro alla volta o capovolgila in orizzontale o in verticale, su questo dispositivo e senza caricamenti. Un'anteprima in tempo reale mostra il risultato prima del salvataggio. Il risultato è un PNG scritto a partire dai pixel ruotati, quindi nulla viene compresso di nuovo. I metadati di origine, compreso un eventuale tag di orientamento, non vengono copiati."
+    },
+    "svg-to-png": {
+      "title": "SVG in PNG",
+      "h1": "Converti SVG in PNG.",
+      "tagline": "Dai al tuo SVG una dimensione in pixel.",
+      "description": "Converti un SVG in PNG con larghezza e altezza a scelta. Prima vengono rimossi script, stili e riferimenti esterni. Più SVG danno PNG separati e uno ZIP.",
+      "steps": [
+        "Scegli un file SVG semplice.",
+        "Imposta larghezza e altezza del PNG.",
+        "Controlla l'anteprima e salva."
+      ],
+      "faq": [
+        {
+          "q": "Le immagini o i font esterni vengono recuperati?",
+          "a": "Riferimenti esterni, script e stili vengono rimossi. Salva un SVG autonomo con forme vettoriali e testo locale."
+        },
+        {
+          "q": "Posso convertire più file SVG?",
+          "a": "Ogni SVG viene elaborato separatamente, in ordine. Scarica i PNG uno alla volta o tutti insieme in un unico ZIP."
+        },
+        {
+          "q": "Un SVG danneggiato blocca gli altri?",
+          "a": "Quel file riceve un errore e gli altri file proseguono."
+        }
+      ],
+      "answer": "Lo strumento SVG in PNG ripulisce il contenuto SVG su questo dispositivo e genera immagini PNG con le dimensioni selezionate. Script, gestori di eventi, immagini esterne e riferimenti esterni vengono rimossi prima della decodifica. Più file SVG vengono elaborati separatamente, con download PNG singoli e un unico ZIP. I file non riusciti non bloccano gli altri. Il rendering del browser e la memoria disponibile possono limitare i disegni complessi."
+    },
+    "favicon-generator": {
+      "title": "Creare una favicon",
+      "h1": "Crea una favicon.",
+      "tagline": "Dai al tuo sito il suo piccolo volto.",
+      "description": "Crea uno ZIP di favicon da un'immagine. Ottieni favicon.ico con icone 16×16, 32×32 e 48×48, varie dimensioni PNG e uno snippet HTML pronto.",
+      "steps": [
+        "Scegli un'immagine per la tua icona.",
+        "Controlla l'immagine prima di creare le icone.",
+        "Scarica ed estrai lo ZIP della favicon."
+      ],
+      "faq": [
+        {
+          "q": "Cosa c'è nello ZIP?",
+          "a": "Contiene un ICO con immagini 16×16, 32×32 e 48×48, più varie dimensioni PNG. Lo snippet HTML collega la favicon e l'icona touch."
+        },
+        {
+          "q": "Cosa contiene lo ZIP?",
+          "a": "Un favicon.ico con tre dimensioni, icone PNG e uno snippet HTML. Copia i file sul tuo sito e incolla lo snippet nella sezione head della pagina."
+        },
+        {
+          "q": "Da quale immagine conviene partire?",
+          "a": "Un'immagine quadrata con una forma semplice resta leggibile anche a dimensioni ridotte. Un PNG con trasparenza lascia gli angoli trasparenti."
+        }
+      ],
+      "answer": "Trasforma un'immagine in un pacchetto di favicon su questo dispositivo, senza caricamenti. Lo ZIP contiene favicon.ico con icone 16×16, 32×32 e 48×48, varie dimensioni PNG tra cui un'icona touch, e uno snippet HTML da incollare nella sezione head della pagina. Parti da un'immagine quadrata; le altre forme vengono adattate dentro il quadrato."
+    },
+    "remove-exif": {
+      "title": "Rimuovere i dati della foto",
+      "h1": "Rimuovi i dati dalle tue foto.",
+      "tagline": "Tieni l'immagine. Lascia indietro i dati.",
+      "description": "Rimuovi Exif, posizione, commenti e altri metadati nascosti da foto JPEG, PNG e WebP senza ricodificarle. Controlla prima i dati; più foto in uno ZIP.",
+      "answer": "Questo strumento riscrive i contenitori JPEG, PNG e WebP sul tuo dispositivo senza ricodificare i dati dell'immagine. Rimuove Exif, XMP, commenti e altri metadati supportati, mantenendo profili colore e animazione. Nei JPEG l'orientamento di visualizzazione viene mantenuto in un record Exif minimo. Controlla i dati rilevati prima di rimuoverli. Più foto producono un unico ZIP; i contenitori danneggiati vengono rifiutati.",
+      "steps": [
+        "Scegli foto JPEG, PNG o WebP.",
+        "Controlla i dati trovati prima di rimuoverli.",
+        "Scarica la foto ripulita o lo ZIP."
+      ],
+      "faq": [
+        {
+          "q": "La rimozione cambia l'immagine?",
+          "a": "I dati dell'immagine vengono copiati senza ricodifica. Profili colore e blocchi di animazione vengono mantenuti."
+        },
+        {
+          "q": "Perché possono restare dati Exif?",
+          "a": "Un record Exif minimo nei JPEG conserva l'orientamento di visualizzazione quando serve. Fotocamera, GPS, miniature e MakerNotes vengono rimossi."
+        },
+        {
+          "q": "Quali dati vengono mostrati prima?",
+          "a": "Vengono mostrati fotocamera, data di scatto, software e commenti riconosciuti, insieme alla presenza della posizione. I metadati non riconosciuti possono essere rimossi senza comparire in questo riepilogo."
+        },
+        {
+          "q": "Le foto danneggiate vengono riparate?",
+          "a": "I contenitori malformati vengono rifiutati prima del salvataggio. Scegli un originale integro e riprova."
+        }
+      ]
+    },
+    "remove-photo-location": {
+      "title": "Rimuovere la posizione dalle foto",
+      "h1": "Rimuovi la posizione dalle tue foto.",
+      "tagline": "Condividi l'immagine senza la sua posizione.",
+      "description": "Controlla se la foto contiene la posizione e rimuovila insieme a dati della fotocamera e commenti. I dati immagine JPEG, PNG e WebP restano invariati.",
+      "answer": "Lo strumento controlla i metadati JPEG, PNG e WebP sul tuo dispositivo, poi rimuove i contenitori di metadati supportati senza ricodificare l'immagine. Prima della rimozione viene mostrato se c'è il GPS, insieme a fotocamera, data, software e commenti rilevati. Profili colore, animazione e orientamento di visualizzazione JPEG vengono mantenuti. Più foto si scaricano insieme in uno ZIP. I luoghi visibili nell'immagine restano visibili.",
+      "steps": [
+        "Scegli foto JPEG, PNG o WebP.",
+        "Controlla i dati trovati prima di rimuoverli.",
+        "Scarica la foto ripulita o lo ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Nasconde un luogo visibile nell'immagine?",
+          "a": "Rimuove i metadati di posizione nascosti, non i punti di riferimento o il testo visibili nell'immagine."
+        },
+        {
+          "q": "La mia foto verticale verrà girata di lato?",
+          "a": "Un record Exif minimo nei JPEG conserva l'orientamento di visualizzazione quando serve. Fotocamera, GPS, miniature e MakerNotes vengono rimossi."
+        },
+        {
+          "q": "Posso ripulire un gruppo di foto?",
+          "a": "Scegli più foto JPEG, PNG o WebP per ottenere un unico ZIP. I formati non supportati restano nel loro gruppo di selezione."
+        },
+        {
+          "q": "Le foto danneggiate vengono riparate?",
+          "a": "I contenitori malformati vengono rifiutati prima del salvataggio. Scegli un originale integro e riprova."
+        }
+      ]
+    },
+    "add-watermark-to-image": {
+      "title": "Aggiungere una filigrana a un'immagine",
+      "h1": "Aggiungi una filigrana.",
+      "tagline": "Metti il tuo testo su un'immagine.",
+      "description": "Aggiungi una filigrana di testo a un'immagine. Scegli un angolo o ripeti la scritta su tutta l'immagine, poi controlla l'anteprima e scarica.",
+      "answer": "Metti un nome, una data o una nota su un'immagine con una filigrana di testo. Scegli dimensione, colore e posizione, oppure ripeti la scritta su tutta l'immagine. Controlla il testo nell'anteprima prima di salvare ogni immagine o uno ZIP. Una filigrana visibile contrassegna una copia che qualcuno può comunque modificare o condividere.",
+      "steps": [
+        "Scegli le immagini da contrassegnare.",
+        "Inserisci il testo e controlla la posizione nell'anteprima.",
+        "Applica la filigrana e scarica le immagini."
+      ],
+      "faq": [
+        {
+          "q": "Posso usare testo cinese o giapponese?",
+          "a": "Le filigrane usano i font del tuo dispositivo. Alcuni dispositivi non hanno font cinesi o giapponesi, quindi controlla l'anteprima."
+        },
+        {
+          "q": "Una filigrana protegge la copia?",
+          "a": "Una filigrana visibile contrassegna la copia. Qualcuno può comunque modificarla o condividerla."
+        },
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Posso modificare più immagini insieme?",
+          "a": "Le stesse impostazioni si applicano a ogni immagine. Scarica i risultati separatamente o in uno ZIP."
+        }
+      ]
+    },
+    "watermark-id-copy": {
+      "title": "Filigrana sulla copia di un documento d'identità",
+      "h1": "Contrassegna la copia del tuo documento d'identità.",
+      "tagline": "Indica sulla copia a cosa serve.",
+      "description": "Aggiungi una tua nota sulla copia di un documento d'identità. Controlla che il documento resti leggibile prima di scaricarlo.",
+      "answer": "Metti una nota sulla copia di un documento d'identità per indicare a chi è destinata o perché è stata fatta. Lo strumento parte da una scritta leggera e inclinata su tutta l'immagine. Il testo lo scegli tu, e puoi controllare nell'anteprima che il documento resti leggibile prima di scaricare la copia contrassegnata.",
+      "steps": [
+        "Scegli un'immagine della copia del tuo documento d'identità.",
+        "Inserisci lo scopo e controlla che la copia resti leggibile.",
+        "Applica la filigrana e scarica la copia contrassegnata."
+      ],
+      "faq": [
+        {
+          "q": "Una filigrana protegge la copia?",
+          "a": "Una filigrana visibile contrassegna la copia. Qualcuno può comunque modificarla o condividerla."
+        },
+        {
+          "q": "Posso usare testo cinese o giapponese?",
+          "a": "Le filigrane usano i font del tuo dispositivo. Alcuni dispositivi non hanno font cinesi o giapponesi, quindi controlla l'anteprima."
+        },
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Cosa potrebbe dire la nota?",
+          "a": "Usa il nome del destinatario, la data o lo scopo della copia. Non inserire numeri personali nella nota."
+        }
+      ]
+    },
+    "black-and-white-image": {
+      "title": "Convertire un'immagine in bianco e nero",
+      "h1": "Converti le immagini in bianco e nero.",
+      "tagline": "Trasforma i colori in sfumature di grigio.",
+      "description": "Metti in bianco e nero una foto o uno screenshot. Controlla i toni di grigio nell'anteprima e salva in JPG, PNG o WebP.",
+      "answer": "La funzione «Bianco e nero» converte i colori di un'immagine in sfumature di grigio. L'immagine mantiene le sue dimensioni, e PNG e WebP possono mantenere le aree trasparenti. Usala su una singola immagine o su un gruppo, poi scarica ogni immagine o raccoglile in uno ZIP.",
+      "steps": [
+        "Scegli le immagini da mettere in bianco e nero.",
+        "Controlla l'anteprima e scegli un formato di uscita.",
+        "Crea le copie in grigio e scaricale."
+      ],
+      "faq": [
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Posso modificare più immagini insieme?",
+          "a": "Le stesse impostazioni si applicano a ogni immagine. Scarica i risultati separatamente o in uno ZIP."
+        },
+        {
+          "q": "Le aree trasparenti restano trasparenti?",
+          "a": "PNG e WebP mantengono le aree trasparenti. Il JPEG le riempie di bianco."
+        }
+      ]
+    },
+    "pad-image-to-square": {
+      "title": "Foto quadrata senza tagliare",
+      "h1": "Rendi quadrate le foto senza tagliarle.",
+      "tagline": "Tieni l'intera immagine dentro un quadrato.",
+      "description": "Rendi quadrata un'immagine aggiungendo spazio intorno. Scegli un colore o un margine trasparente e controlla l'intera immagine nell'anteprima.",
+      "answer": "Rendi quadrata un'immagine aggiungendo spazio al lato più corto. L'immagine viene centrata e mantiene dimensioni e pixel originali prima della codifica. Puoi scegliere un'altra proporzione o inserirne una tua. Riempi lo spazio extra con qualsiasi colore o lascialo trasparente per usare l'immagine su un altro sfondo.",
+      "steps": [
+        "Scegli le immagini da adattare.",
+        "Scegli una forma e con cosa riempire lo spazio extra.",
+        "Applica il margine e scarica."
+      ],
+      "faq": [
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Posso modificare più immagini insieme?",
+          "a": "Le stesse impostazioni si applicano a ogni immagine. Scarica i risultati separatamente o in uno ZIP."
+        },
+        {
+          "q": "Lo spazio aggiunto può essere trasparente?",
+          "a": "Scegli «Trasparente» con PNG, WebP o «Automatico». Con un JPEG di origine e un margine trasparente, «Automatico» usa PNG."
+        }
+      ]
+    },
+    "add-border-to-image": {
+      "title": "Aggiungere un bordo a un'immagine",
+      "h1": "Aggiungi un bordo all'immagine.",
+      "tagline": "Metti lo stesso bordo su ogni lato.",
+      "description": "Aggiungi un bordo uniforme intorno a una foto o a uno screenshot. Scegli spessore e colore, poi controlla l'anteprima e scarica.",
+      "answer": "Aggiungi un bordo uniforme all'esterno di ogni lato di un'immagine. Lo spessore è una percentuale del lato più corto. L'immagine dentro il bordo mantiene le dimensioni originali. Imposta il colore e controlla l'anteprima, poi scarica una sola immagine o uno ZIP dell'intero gruppo.",
+      "steps": [
+        "Scegli le immagini da incorniciare.",
+        "Imposta spessore e riempimento del bordo.",
+        "Controlla l'anteprima e scarica le immagini con il bordo."
+      ],
+      "faq": [
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Posso modificare più immagini insieme?",
+          "a": "Le stesse impostazioni si applicano a ogni immagine. Scarica i risultati separatamente o in uno ZIP."
+        },
+        {
+          "q": "Il bordo copre l'immagine?",
+          "a": "Il bordo aggiunge spazio all'esterno dell'immagine. Ogni lato riceve lo stesso spessore."
+        }
+      ]
+    },
+    "combine-images-vertically": {
+      "title": "Unire immagini in verticale",
+      "h1": "Unisci immagini in verticale.",
+      "tagline": "Impila le tue immagini in un'unica immagine lunga.",
+      "description": "Impila foto o screenshot in un'unica immagine lunga. Riordinale, imposta la distanza e scegli come adattarne la larghezza.",
+      "answer": "Unisci due o più immagini nell'ordine che imposti. Impilale in verticale per uno screenshot lungo, oppure affiancale. Puoi uniformare larghezze o altezze, oppure lasciare ogni immagine nelle sue dimensioni. Aggiungi una distanza per dare spazio a ogni immagine.",
+      "steps": [
+        "Scegli le immagini da unire.",
+        "Mettile in ordine e imposta adattamento e distanza.",
+        "Unisci e scarica un'unica immagine."
+      ],
+      "faq": [
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Posso lasciare ogni immagine nelle sue dimensioni?",
+          "a": "Scegli «Dimensioni originali» per centrare ogni immagine sullo sfondo. Un'immagine unita oltre il limite di dimensione viene ridotta."
+        },
+        {
+          "q": "Posso affiancare gli screenshot?",
+          "a": "Scegli «Affiancate». Le opzioni di adattamento uniformano allora le altezze invece delle larghezze."
+        }
+      ]
+    },
+    "split-image-grid": {
+      "title": "Dividere un'immagine in una griglia",
+      "h1": "Dividi un'immagine in pezzi.",
+      "tagline": "Ottieni pezzi numerati e un unico ZIP.",
+      "description": "Taglia un'immagine in una griglia di pezzi numerati. Scegli righe e colonne o crea pezzi quadrati, poi scarica uno ZIP.",
+      "answer": "Dividi un'immagine in una griglia e ottieni file numerati in ordine di lettura. Scarica i pezzi singolarmente o tutti insieme in uno ZIP. Con i pezzi quadrati, l'immagine viene ritagliata intorno al centro prima della divisione. Per una griglia sui social, parti dall'ultimo pezzo e pubblica gli altri in ordine inverso.",
+      "steps": [
+        "Scegli l'immagine da dividere.",
+        "Scegli la griglia o inserisci righe e colonne.",
+        "Dividi l'immagine e scarica lo ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Cosa succede ai file JPEG?",
+          "a": "L'output JPEG viene ricodificato. Scegli PNG per salvare i pixel modificati senza un altro passaggio di compressione JPEG."
+        },
+        {
+          "q": "Quale pezzo devo pubblicare per primo?",
+          "a": "Le griglie dei social mostrano per primo il post più recente. Pubblica per primo l'ultimo pezzo numerato e procedi a ritroso."
+        },
+        {
+          "q": "Dove finiscono i pixel in eccesso?",
+          "a": "I pixel in più vanno alle prime righe e colonne. Attiva «Crea pezzi quadrati» per avere quadrati uguali tagliati dal centro."
+        }
+      ]
+    }
+  }
+}

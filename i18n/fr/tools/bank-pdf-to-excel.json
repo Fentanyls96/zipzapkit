@@ -1,0 +1,229 @@
+{
+  "content": {
+    "title": "Relevé bancaire vers Excel",
+    "h1": "Relevé bancaire vers Excel.",
+    "tagline": "Déposez le PDF. Vérifiez les chiffres. Exportez.",
+    "description": "Convertissez un relevé bancaire PDF en Excel ou CSV. Vérifiez les soldes, modifiez les lignes et corrigez les colonnes avant de télécharger.",
+    "answer": "Convertissez en Excel ou CSV des relevés bancaires PDF au texte sélectionnable, y compris ceux protégés par mot de passe. Lit les décimales avec point ou virgule, les séparateurs de milliers, les montants signés et les noms de mois en anglais, néerlandais ou français. Les années manquantes sont tirées des dates imprimées sur le relevé. Vérifiez les lignes et les soldes avant d’exporter. Vos fichiers restent sur votre appareil. Les numérisations doivent avoir une couche de texte ; la vérification des soldes ne contrôle pas chaque valeur.",
+    "featureList": [
+      "Traité sur votre appareil",
+      "Aucun envoi de fichier",
+      "Aucun identifiant requis"
+    ],
+    "steps": [
+      "Utilisez un PDF au texte sélectionnable. Saisissez son mot de passe si on vous le demande.",
+      "Vérifiez les lignes par rapport à votre relevé.",
+      "Téléchargez en Excel ou CSV. La première page est gratuite."
+    ],
+    "faq": [
+      {
+        "q": "Les relevés protégés par mot de passe fonctionnent-ils ?",
+        "a": "Oui : saisissez le mot de passe du PDF sur cet appareil ; il n’est ni stocké ni envoyé. L’outil ne devine pas les mots de passe et ne les retire pas du fichier d’origine."
+      },
+      {
+        "q": "Quels formats de nombres sont lus ?",
+        "a": "Les montants peuvent avoir des décimales avec point ou virgule, des séparateurs de milliers en virgule, point ou espace, et la devise avant ou après le nombre. Les colonnes débit et crédit séparées, les montants signés et les mentions CR ou DR sont lus ; vérifiez le sens par rapport à votre relevé."
+      },
+      {
+        "q": "Quels formats de date sont lus ?",
+        "a": "Les dates peuvent utiliser des barres obliques, des points, le format ISO avec l’année en premier, ou des noms de mois en anglais, néerlandais et français, abréviations et années à deux chiffres comprises. Les années manquantes sont tirées de la période ou de la date imprimée sur le relevé ; choisissez « Ordre des dates » quand des dates numériques sont ambiguës."
+      },
+      {
+        "q": "Les libellés sur plusieurs lignes et les comptes multiples sont-ils lus ?",
+        "a": "Les libellés sur plusieurs lignes et plusieurs tableaux d’opérations peuvent être lus dans un même PDF. Vérifiez chaque compte par rapport à l’original ; un premier solde sans solde initial reste non vérifié."
+      },
+      {
+        "q": "Puis-je corriger une opération ?",
+        "a": "Modifiez les dates, libellés, débits, crédits et soldes, puis vérifiez les totaux mis à jour. Vous pouvez ajouter, supprimer ou fusionner des lignes et annuler des modifications."
+      },
+      {
+        "q": "Et si les colonnes semblent fausses ?",
+        "a": "Choisissez « Corriger les colonnes » pour déplacer les limites et attribuer un rôle à chaque colonne. Les appliquer relit toutes les pages et remplace vos modifications."
+      },
+      {
+        "q": "Mon relevé quitte-t-il cet appareil ?",
+        "a": "Votre PDF est lu dans votre navigateur. Le contenu du fichier n’est pas envoyé."
+      },
+      {
+        "q": "Puis-je télécharger en Excel ?",
+        "a": "Choisissez Excel ou CSV et téléchargez gratuitement la première page. Exporter toutes les pages nécessite l’option « toutes les pages »."
+      },
+      {
+        "q": "Que m’apprend la vérification des soldes ?",
+        "a": "Elle compare la somme des opérations aux soldes imprimés. Une concordance confirme les calculs ; les dates, les libellés et les montants déduits restent à vérifier."
+      },
+      {
+        "q": "Que couvre le masquage ?",
+        "a": "Le masquage cache les longues suites de chiffres, les IBAN, les adresses e-mail et les numéros de téléphone dans les libellés, en gardant les quatre derniers chiffres le cas échéant. Les noms restent : vérifiez l’export avant de le partager."
+      },
+      {
+        "q": "Puis-je utiliser un document numérisé ?",
+        "a": "Les numérisations sans texte sélectionnable et l’OCR ne sont pas pris en charge. Choisissez un PDF avec une couche de texte."
+      },
+      {
+        "q": "Ai-je besoin d’un compte ?",
+        "a": "Vous pouvez lire un relevé et exporter la première page sans compte."
+      },
+      {
+        "q": "Que contient l’exemple ?",
+        "a": "Un relevé inventé de Willow Vale Bank au nom d’Alex Sample. Les opérations et les coordonnées du compte sont fictives."
+      },
+      {
+        "q": "Puis-je travailler hors ligne ?",
+        "a": "Gardez une connexion pendant la première lecture d’un relevé pour que le module Excel se charge. Une fois l’aperçu prêt, gardez cette page ouverte pour lire et exporter hors ligne."
+      }
+    ],
+    "paramLabels": {
+      "password": "Mot de passe du PDF",
+      "dateOrder": "Ordre des dates",
+      "auto": "Automatique",
+      "mdy": "Mois / jour / année",
+      "dmy": "Jour / mois / année",
+      "ymd": "Année / mois / jour",
+      "format": "Format d’export",
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "redact": "Masquer les données privées"
+    },
+    "ui": {
+      "menuBadge": "PDF",
+      "actionHint.statement": "Lignes et soldes à vérifier, puis export",
+      "action.statement": "Relevé vers Excel",
+      "accountRequirement": "Aucun compte requis.",
+      "browserStorage": "Les fichiers temporaires utilisent le stockage du navigateur ou la mémoire de la page. « Recommencer » tente de les effacer ; des onglets fermés peuvent laisser des fichiers jusqu’à une visite ultérieure. L’accès payant stocke aussi des données de licence et de paiement.",
+      "application/pdf": "PDF",
+      "text/csv": "CSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel (XLSX)",
+      "workspace": "Votre relevé",
+      "extract": "Lire le relevé",
+      "openPassword": "Ouvrir le relevé",
+      "passwordPrivacy": "Votre mot de passe sert uniquement sur cet appareil ; il n’est ni stocké ni envoyé.",
+      "working": "Traitement…",
+      "reset": "Recommencer",
+      "progress": "Lecture des pages",
+      "previewNote": "Vérifiez les lignes par rapport à votre PDF. Des soldes qui concordent ne confirment pas chaque valeur.",
+      "dateNote": "Changer l’ordre des dates relit le PDF et remplace vos modifications.",
+      "passed": "Les soldes concordent",
+      "totals-verified": "Les totaux concordent",
+      "failed": "{n} lignes à vérifier",
+      "failedOne": "{n} ligne à vérifier",
+      "unavailable": "Aucun solde à vérifier",
+      "ok": "vérifiées",
+      "mismatch": "écarts",
+      "mismatchOne": "écart",
+      "inferred": "déduites",
+      "unchecked": "non vérifiées",
+      "export": "Télécharger en Excel",
+      "exporting": "Traitement…",
+      "exportSummary": "{exportedRows} sur {totalRows} lignes exportées.",
+      "exportSummaryOne": "{exportedRows} sur {totalRows} ligne exportée.",
+      "truncated": "L’export gratuit couvre la première page.",
+      "summary": "Résumé du relevé",
+      "accountKind": "Compte",
+      "accountcard": "Compte carte",
+      "accountdeposit": "Compte de dépôt",
+      "accountunknown": "Inconnu",
+      "swapDirections": "Inverser les montants",
+      "rowOk": "OK",
+      "rowMismatch": "À vérifier",
+      "rowInferred": "Déduite",
+      "rowUnchecked": "Non vérifiée",
+      "opening": "Solde initial",
+      "closing": "Solde final",
+      "problemsFirst": "Signalées d’abord",
+      "grid": "Opérations du relevé",
+      "gridHelp": "Utilisez les flèches pour vous déplacer. Appuyez sur Entrée pour modifier, Tab pour enregistrer ou Échap pour annuler ; un point signale une modification.",
+      "status": "État",
+      "page": "Page",
+      "actions": "Actions sur la ligne",
+      "edited": "Modifiée",
+      "emptyCell": "Vide",
+      "cellLabel": "{column}, ligne {row}",
+      "editLabel": "Modifier {column}, ligne {row}",
+      "deleteRow": "Supprimer la ligne {row}",
+      "insertRow": "Insérer une ligne sous la ligne {row}",
+      "mergeRow": "Fusionner la ligne {row} avec la précédente",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "emptyRows": "Il ne reste aucune ligne. Annulez ou ajoutez une ligne.",
+      "addRow": "Ajouter une ligne",
+      "invalidAmount": "Ce montant n’est pas valide. Utilisez le format numérique du relevé ou laissez le champ vide.",
+      "invalidDate": "Cette date n’est pas valide. Utilisez AAAA-MM-JJ ou laissez le champ vide.",
+      "fixColumns": "Corriger les colonnes",
+      "columnsHelp": "Déplacez les séparateurs et choisissez le rôle de chaque colonne. Appliquer cette disposition relit toutes les pages et remplace vos modifications.",
+      "applyColumns": "Appliquer les colonnes",
+      "closeColumns": "Fermer l’éditeur",
+      "addColumn": "Diviser la colonne",
+      "removeColumn": "Supprimer la colonne",
+      "columnRole": "Rôle de la colonne {column}",
+      "boundary": "Limite {column}",
+      "ignore": "Ignorer",
+      "amount": "Montant",
+      "pageLabel": "Page du relevé",
+      "pageOption": "Page {page}",
+      "geometry": "Texte du relevé et limites des colonnes",
+      "exportAll": "Exporter toutes les pages",
+      "aggregateFailed": "Les totaux imprimés diffèrent. Vérifiez les lignes.",
+      "closingFailed": "Le solde final diffère. Vérifiez les lignes.",
+      "exportDate": "Date",
+      "exportAccount": "Compte",
+      "exportSecondaryDate": "Date de comptabilisation / de valeur",
+      "exportReference": "Référence",
+      "secondaryDate": "Date de comptabilisation / de valeur",
+      "reference": "Référence",
+      "exportDescription": "Libellé",
+      "exportDebit": "Débit",
+      "exportCredit": "Crédit",
+      "exportBalance": "Solde",
+      "exportPage": "Page source",
+      "exportCheck": "Contrôle",
+      "exportSheet": "Opérations",
+      "menuLine": "Vérifiez les lignes, puis téléchargez en Excel.",
+      "bubbleIdle": "Déposez votre relevé.",
+      "dropHint": "PDF · Texte sélectionnable",
+      "example.before": "01/02  Marché Cedar 1       98.02   1,729.33\n01/03  Virement salaire 2  311.53   2,040.86\n01/04  Pass métro 3         88.73   1,952.13",
+      "example.after": "Date|Libellé|Débit|Crédit|Solde\n2026-01-02|Marché Cedar 1|98.02||1,729.33\n2026-01-03|Virement salaire 2||311.53|2,040.86\n2026-01-04|Pass métro 3|88.73||1,952.13",
+      "example.note": "Les soldes concordent",
+      "help": "Ouvrir l’aide du relevé",
+      "openGroup": "Ouvrir le relevé",
+      "unsupportedNext": "Choisissez un PDF au texte sélectionnable.",
+      "helpSymbol": "?",
+      "controls": "Commandes du fichier",
+      "exportControls": "Options d’export",
+      "reviewControls": "Commandes de vérification",
+      "done": "Terminé en {time}",
+      "exportCsv": "Télécharger en CSV"
+    },
+    "sampleLabels": {
+      "statement": "Essayer un exemple"
+    },
+    "limitLabels": {
+      "exportPages": "L’export gratuit couvre la première page du relevé."
+    },
+    "featureLabels": {
+      "export-all-pages": "Exporter toutes les pages",
+      "redact": "Masquer les données privées"
+    },
+    "errorMessages": {
+      "file-too-large": "Ce fichier dépasse la taille maximale. Choisissez un fichier plus petit.",
+      "too-many-files": "Plusieurs fichiers ont été choisis. Choisissez un seul PDF.",
+      "export-failed": "Impossible d’enregistrer le téléchargement. Relancez le téléchargement.",
+      "no-text-layer": "Aucun texte sélectionnable trouvé. Choisissez un PDF avec une couche de texte.",
+      "no-table-found": "Aucun tableau trouvé. Utilisez « Corriger les colonnes » pour en délimiter un.",
+      "invalid-columns": "Les colonnes se chevauchent ou n’ont pas de rôle. Choisissez une colonne de date et des colonnes de montant aux limites distinctes.",
+      "invalid-table": "Le tableau des opérations n’a pas pu être lu. Relisez le PDF.",
+      "invalid-format": "Ce format n’est pas disponible. Choisissez Excel ou CSV.",
+      "feature-required": "Les options payantes ne sont pas encore ouvertes. Choisissez une option gratuite.",
+      "password-required": "Ce PDF nécessite un mot de passe. Saisissez-le pour lire votre relevé.",
+      "wrong-password": "Ce mot de passe n’a pas ouvert le PDF. Réessayez.",
+      "invalid-pdf": "Ce PDF n’a pas pu être lu. Choisissez un PDF valide.",
+      "cancelled": "Lecture annulée. Vous pouvez réessayer.",
+      "internal-error": "Le fichier n’a pas pu être traité. Réessayez ou choisissez un autre PDF.",
+      "unknown-operation": "Cette action n’est pas disponible. Recommencez.",
+      "file-unavailable": "Le fichier local n’a pas pu être lu. Choisissez-le à nouveau.",
+      "file-not-found": "Le fichier local a été supprimé. Choisissez-le à nouveau.",
+      "asset-unavailable": "Impossible de charger le module Excel. Rétablissez la connexion et relisez le relevé."
+    }
+  },
+  "presets": {}
+}

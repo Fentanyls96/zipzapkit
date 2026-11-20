@@ -1,0 +1,257 @@
+{
+  "content": {
+    "title": "Codici QR e codici a barre",
+    "h1": "Leggi e crea codici QR.",
+    "tagline": "Leggi i codici dalle immagini o crea i tuoi.",
+    "description": "Leggi codici QR e codici a barre dalle immagini. Crea una singola immagine QR o uno ZIP da un elenco.",
+    "answer": "Usa gli strumenti per codici per leggere codici QR e codici a barre in foto e screenshot, poi salva i risultati in CSV. Per creare un codice QR, inserisci un testo o un link e scegli PNG o SVG. Per creare più codici insieme, aggiungi un elenco con un valore per riga.",
+    "featureList": [
+      "Leggi i codici dalle immagini",
+      "Crea codici in PNG o SVG",
+      "Salva un gruppo come ZIP"
+    ],
+    "steps": [
+      "Scegli uno strumento per codici.",
+      "Aggiungi immagini, un elenco o un testo.",
+      "Controlla il risultato e scaricalo."
+    ],
+    "faq": [
+      {
+        "q": "Il lettore aprirà un link?",
+        "a": "Mostra l’indirizzo completo come testo semplice, così puoi controllarlo prima."
+      },
+      {
+        "q": "Un’immagine può contenere più codici?",
+        "a": "Il lettore cerca fino a 20 codici in ogni immagine."
+      },
+      {
+        "q": "E se non viene trovato nessun codice?",
+        "a": "Prova con un’immagine più nitida in cui si veda tutto il codice."
+      },
+      {
+        "q": "Di chi è il marchio QR Code?",
+        "a": "QR Code è un marchio registrato di DENSO WAVE INCORPORATED."
+      }
+    ],
+    "paramLabels": {
+      "codeKinds": "Tipi di codice",
+      "all": "Tutti i codici",
+      "qr": "Codici QR",
+      "barcodes": "Codici a barre",
+      "text": "Testo o link",
+      "ecc": "Correzione degli errori",
+      "L": "Bassa (L)",
+      "M": "Media (M)",
+      "Q": "Quartile (Q)",
+      "H": "Alta (H)",
+      "qrSize": "Dimensione in pixel",
+      "dark": "Colore scuro",
+      "light": "Colore chiaro",
+      "qrFormat": "Formato immagine",
+      "png": "PNG",
+      "svg": "SVG"
+    },
+    "ui": {
+      "menuLine": "Leggi e crea codici.",
+      "menuBadge": "IMG",
+      "openGroup": "Apri gli strumenti per codici",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "image/webp": "WebP",
+      "image/gif": "GIF",
+      "image/avif": "AVIF",
+      "image/svg+xml": "SVG",
+      "text/plain": "TXT",
+      "text/csv": "CSV",
+      "application/zip": "ZIP",
+      "bubbleIdle": "Trascina immagini o un elenco",
+      "dropHint": "Immagini, TXT o CSV",
+      "unsupportedNext": "Scegli un’immagine o un elenco TXT o CSV.",
+      "action.read-qr": "Leggi codici QR",
+      "action.read-barcode": "Leggi codici a barre",
+      "action.generate": "Crea un codice QR",
+      "action.generate-list": "Crea codici QR",
+      "actionHint.read-qr": "Ottieni il testo dalle immagini di codici QR.",
+      "actionHint.read-barcode": "Ottieni i valori dalle immagini di codici a barre.",
+      "actionHint.generate": "Trasforma un testo o un link in un codice QR.",
+      "actionHint.generate-list": "Crea un’immagine QR per ogni riga.",
+      "readButton": "Leggi i codici",
+      "listButton": "Crea codici QR",
+      "downloadCsv": "Scarica CSV",
+      "downloadZip": "Scarica ZIP",
+      "download": "Scarica",
+      "reset": "Ricomincia",
+      "working": "Elaborazione…",
+      "preview": "Anteprima del codice QR",
+      "previewEmpty": "Inserisci un testo o un link per vedere l’anteprima.",
+      "readEmpty": "Leggi le immagini per vedere qui i loro codici.",
+      "noCodes": "Nessun codice trovato. Prova con un’immagine più nitida.",
+      "linkWarning": "Controlla l’indirizzo prima di aprirlo.",
+      "listOutcome": "Ottieni uno ZIP di immagini QR numerate.",
+      "skipped": "{skipped} righe vuote saltate.",
+      "skippedOne": "{skipped} riga vuota saltata.",
+      "privacy": "Nessun caricamento. Nessun account.",
+      "downloadError": "Download non riuscito. Riprova."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "codesPerPicture": "Codici per immagine",
+      "listValues": "Valori per elenco"
+    },
+    "errorMessages": {
+      "invalid-input": "Scegli i file per questa azione e riprova.",
+      "invalid-options": "Controlla le opzioni e riprova.",
+      "image-invalid": "Impossibile aprire questa immagine. Prova con un’altra copia.",
+      "reader-unavailable": "Impossibile avviare il lettore. Ricarica la pagina.",
+      "too-long": "Questo testo è troppo lungo. Accorcialo o abbassa la correzione degli errori.",
+      "low-contrast": "Questi colori sono troppo simili. Scegli un primo piano più scuro o uno sfondo più chiaro.",
+      "size-too-small": "Questa dimensione è troppo piccola. Aumentala o scegli SVG.",
+      "empty-list": "L’elenco è vuoto. Aggiungi un valore e riprova.",
+      "too-many-lines": "L’elenco contiene troppi valori. Usane 500 o meno.",
+      "cancelled": "L’azione si è interrotta. Riprova."
+    }
+  },
+  "presets": {
+    "qr-code-reader": {
+      "title": "Lettore di codici QR da immagini",
+      "h1": "Leggi i codici QR dalle immagini.",
+      "tagline": "Scopri il testo dietro un codice QR.",
+      "description": "Leggi codici QR da screenshot e foto. Controlla il testo e scarica un CSV.",
+      "answer": "Il lettore di codici QR estrae il testo dai codici QR presenti in foto e screenshot. Aggiungi le immagini, leggi i codici e controlla il testo completo prima di decidere cosa farne. Il risultato mostra ogni codice separatamente. Puoi anche scaricare un CSV con nome del file, formato e testo.",
+      "steps": [
+        "Aggiungi screenshot o foto.",
+        "Leggi i codici QR.",
+        "Controlla il testo e scarica il CSV."
+      ],
+      "faq": [
+        {
+          "q": "Il lettore aprirà un link?",
+          "a": "Mostra l’indirizzo completo come testo semplice, così puoi controllarlo prima."
+        },
+        {
+          "q": "Un’immagine può contenere più codici?",
+          "a": "Il lettore cerca fino a 20 codici in ogni immagine."
+        },
+        {
+          "q": "E se non viene trovato nessun codice?",
+          "a": "Prova con un’immagine più nitida in cui si veda tutto il codice."
+        },
+        {
+          "q": "Di chi è il marchio QR Code?",
+          "a": "QR Code è un marchio registrato di DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Trascina immagini di codici QR",
+        "dropHint": "PNG, JPG, WebP, GIF o AVIF"
+      }
+    },
+    "barcode-reader": {
+      "title": "Lettore di codici a barre da immagini",
+      "h1": "Leggi i codici a barre dalle immagini.",
+      "tagline": "Ottieni numeri e testo dai codici a barre.",
+      "description": "Leggi codici a barre come EAN e Code 128 dalle immagini. Controlla i valori e salvali in CSV.",
+      "answer": "Il lettore di codici a barre estrae i valori dalle immagini di codici a barre, come le etichette dei prodotti EAN e Code 128. Aggiungi le immagini delle etichette che vuoi leggere e controlla i valori mostrati accanto a ogni formato. Scarica il CSV per conservare un elenco con il nome del file di origine di ogni codice.",
+      "steps": [
+        "Aggiungi le immagini dei codici a barre.",
+        "Leggi i codici a barre.",
+        "Controlla i valori e scarica il CSV."
+      ],
+      "faq": [
+        {
+          "q": "Quali codici a barre posso leggere?",
+          "a": "Tra i formati supportati ci sono EAN, UPC, Code 39 e Code 128."
+        },
+        {
+          "q": "Il lettore aprirà un link?",
+          "a": "Mostra l’indirizzo completo come testo semplice, così puoi controllarlo prima."
+        },
+        {
+          "q": "Un’immagine può contenere più codici?",
+          "a": "Il lettore cerca fino a 20 codici in ogni immagine."
+        },
+        {
+          "q": "E se non viene trovato nessun codice?",
+          "a": "Prova con un’immagine più nitida in cui si veda tutto il codice."
+        },
+        {
+          "q": "Di chi è il marchio QR Code?",
+          "a": "QR Code è un marchio registrato di DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Trascina immagini di codici a barre",
+        "dropHint": "PNG, JPG, WebP, GIF o AVIF"
+      }
+    },
+    "qr-code-generator": {
+      "title": "Generatore di codici QR per testo e link",
+      "h1": "Crea un codice QR.",
+      "tagline": "Trasforma un testo o un link in un codice QR.",
+      "description": "Crea un codice QR da un testo o un link. Controlla i colori nell’anteprima e scarica un PNG o un SVG.",
+      "answer": "Il generatore di codici QR trasforma un testo o un link in un’immagine scansionabile. Inserisci il contenuto esatto che il codice deve contenere, poi regola colori, dimensione e correzione degli errori. Controlla l’anteprima in tempo reale e scarica un PNG da condividere o un SVG da ridimensionare e stampare.",
+      "steps": [
+        "Inserisci un testo o un link.",
+        "Controlla l’anteprima e scegli un formato.",
+        "Scarica il codice QR."
+      ],
+      "faq": [
+        {
+          "q": "Quale formato devo scegliere?",
+          "a": "Il PNG è utile da condividere come immagine. L’SVG si ridimensiona per la stampa."
+        },
+        {
+          "q": "Cos’è la correzione degli errori?",
+          "a": "Aiuta uno scanner a recuperare il testo se una parte del codice è danneggiata. I livelli più alti lasciano meno spazio per il testo."
+        },
+        {
+          "q": "Posso usare colori personalizzati?",
+          "a": "Sì. Scegli un primo piano scuro e uno sfondo chiaro con un contrasto netto."
+        },
+        {
+          "q": "Di chi è il marchio QR Code?",
+          "a": "QR Code è un marchio registrato di DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Crea un codice QR",
+        "dropHint": "Inserisci il testo quando si apre l’area di lavoro"
+      }
+    },
+    "bulk-qr-code-generator": {
+      "title": "Generatore di codici QR in blocco da un elenco",
+      "h1": "Crea codici QR in blocco.",
+      "tagline": "Trasforma un elenco in uno ZIP di codici QR.",
+      "description": "Crea un codice QR per ogni riga di un elenco TXT o CSV. Scarica file PNG o SVG numerati in uno ZIP.",
+      "answer": "Il generatore di codici QR in blocco crea un codice separato per ogni riga non vuota di un file TXT o CSV. Metti un valore per riga, scegli PNG o SVG e scarica lo ZIP. Le immagini sono numerate nell’ordine dell’elenco, così puoi abbinarle ai valori originali.",
+      "steps": [
+        "Metti un valore per riga.",
+        "Aggiungi l’elenco e scegli un formato.",
+        "Scarica lo ZIP dei codici numerati."
+      ],
+      "faq": [
+        {
+          "q": "Come devo organizzare l’elenco?",
+          "a": "Metti un valore per riga, senza intestazione."
+        },
+        {
+          "q": "Cosa succede alle righe vuote?",
+          "a": "Vengono saltate e contate nel risultato."
+        },
+        {
+          "q": "Quanti valori posso usare?",
+          "a": "L’elenco può contenere fino a 500 righe non vuote."
+        },
+        {
+          "q": "Di chi è il marchio QR Code?",
+          "a": "QR Code è un marchio registrato di DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Trascina il tuo elenco di codici",
+        "dropHint": "TXT o CSV"
+      }
+    }
+  }
+}

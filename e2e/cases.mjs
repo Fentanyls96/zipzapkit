@@ -182,7 +182,7 @@ async function bankCacheOnly(page) {
     return (await (await caches.open(names[0])).keys()).map(key => new URL(key.url).pathname);
   });
   assert.deepEqual(paths.filter(path => path.endsWith('/')).sort(),
-    ['/', '/bank-pdf-to-excel/', '/es/', '/es/offline/', '/ja/', '/ja/offline/', '/offline/', '/zh-CN/', '/zh-CN/offline/'].sort());
+    ['/', '/bank-pdf-to-excel/', ...['es','fr','de','pt','it','ja','zh-CN'].flatMap(locale=>[`/${locale}/`,`/${locale}/offline/`]), '/offline/'].sort());
   assert.deepEqual(paths.filter(path => path.startsWith('/.offline/groups/')), ['/.offline/groups/bank-pdf-to-excel']);
   assert.ok(paths.includes('/site.webmanifest') && paths.includes('/samples/statement.pdf'));
   assert.equal(paths.filter(path => /\/_astro\/Workspace\./.test(path)).length, 1);
@@ -404,7 +404,7 @@ export const cases = [
       assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
       const links = menu.getByRole('link');
       assert.deepEqual(await links.evaluateAll(nodes => nodes.map(node => [node.textContent.trim(), node.getAttribute('href')])), [
-        ['English', '/merge-pdf/'], ['Español', '/es/merge-pdf/'], ['日本語', '/ja/merge-pdf/'], ['简体中文', '/zh-CN/merge-pdf/'],
+        ['English', '/merge-pdf/'], ['Español', '/es/merge-pdf/'], ['Français', '/fr/merge-pdf/'], ['Deutsch', '/de/merge-pdf/'], ['Português', '/pt/merge-pdf/'], ['Italiano', '/it/merge-pdf/'], ['日本語', '/ja/merge-pdf/'], ['简体中文', '/zh-CN/merge-pdf/'],
       ]);
       assert.equal(await links.filter({ hasText: 'Español' }).getAttribute('aria-current'), 'page');
       assert.ok(await menu.evaluate(node => node.closest('header').scrollWidth <= innerWidth));

@@ -24,7 +24,7 @@ const { partSrcSet } = await tsImport('../apps/web/src/brand/part-media.ts', imp
 const { create: createFont } = await import('fontkitten');
 const { legalPages } = await tsImport('../apps/web/src/messages/legal/en.ts', import.meta.url);
 // Pages under dist/<locale>/ are checked against that locale's copy from i18n/<locale>/ (planner, 2026-11-19).
-const pageLocales = ['es', 'ja', 'zh-CN'].filter(locale => existsSync(resolve('dist', locale, 'index.html')));
+const pageLocales = ['es', 'fr', 'de', 'pt', 'it', 'ja', 'zh-CN'].filter(locale => existsSync(resolve('dist', locale, 'index.html')));
 const shellCopy = { en: { messages, discovery, legalPages } };
 for (const locale of pageLocales) {
   const read = name => JSON.parse(readFileSync(`i18n/${locale}/shell/${name}.json`, 'utf8'));

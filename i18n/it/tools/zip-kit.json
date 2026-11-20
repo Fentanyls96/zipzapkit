@@ -1,0 +1,191 @@
+{
+  "content": {
+    "title": "File ZIP",
+    "h1": "Comprimi i tuoi file in ZIP.",
+    "tagline": "Raccogli i file insieme. Guarda dentro uno ZIP.",
+    "description": "Crea archivi ZIP o esamina ed estrai i loro file sul tuo dispositivo. Scegli la compressione, mantieni le cartelle e scarica gli elementi scelti.",
+    "answer": "Crea archivi ZIP o estrai i file selezionati sul tuo dispositivo, senza caricamenti. Scegli la compressione e mantieni le cartelle quando crei l’archivio. La decompressione salta i percorsi non sicuri, i link simbolici e i nomi duplicati successivi, e mostra quanti elementi ha saltato. I limiti di dimensione decompressa e di compressione rifiutano l’intero archivio. Archivi bloccati, ZIP64 e altri formati non sono supportati.",
+    "featureList": [
+      "Tutte le funzioni gratuite",
+      "Nessun file caricato"
+    ],
+    "steps": [
+      "Scegli i file da comprimere o apri uno ZIP.",
+      "Scegli la compressione o seleziona i file all’interno.",
+      "Scarica l’archivio o i file che ti servono."
+    ],
+    "faq": [
+      {
+        "q": "Quali archivi posso aprire?",
+        "a": "Sono supportati gli archivi ZIP standard con file memorizzati senza compressione o compressi con deflate. Gli ZIP bloccati, ZIP64 e gli altri formati di archivio richiedono un’altra app."
+      },
+      {
+        "q": "Perché il mio ZIP è stato fermato?",
+        "a": "Più di 2 GB di dati decompressi o un elemento con un rapporto superiore a 200:1 fermano l’intero archivio; ricrealo o dividilo in un’altra app. Gli elementi non sicuri vengono saltati e contati, così puoi scaricare i file sicuri."
+      },
+      {
+        "q": "Posso mantenere le cartelle?",
+        "a": "Trascina una cartella e lascia attiva l’opzione «Mantieni le cartelle». Le cartelle vuote non vengono incluse."
+      }
+    ],
+    "paramLabels": {
+      "0": "Nessuna compressione",
+      "1": "Compressione leggera",
+      "6": "Compressione standard",
+      "9": "Compressione maggiore",
+      "mode": "Azione",
+      "zip": "Comprimi i file",
+      "unzip": "Guarda il contenuto",
+      "level": "Compressione",
+      "keepFolders": "Mantieni le cartelle",
+      "selected": "Elementi selezionati",
+      "page": "Pagina dei file"
+    },
+    "ui": {
+      "fileBadgeOther": "FILE",
+      "retry": "Riprova",
+      "question.zip": "Come vuoi comprimere i file?",
+      "help.zip": "Scegli la compressione e se mantenere le cartelle.",
+      "buttonPlain.zip": "Comprimi i file",
+      "outcomePlain.zip": "Otterrai **uno ZIP**.",
+      "done.zip": "Il tuo file è pronto.",
+      "question.unzip": "Quali file vuoi?",
+      "help.unzip": "Seleziona i file da scaricare o prendili tutti.",
+      "buttonPlain.unzip": "Scarica la selezione",
+      "outcomePlain.unzip": "Otterrai **i file selezionati**.",
+      "done.unzip": "I tuoi file sono pronti.",
+      "button.zip": "Comprimi {n} file",
+      "button.zipOne": "Comprimi {n} file",
+      "button.unzip": "Scarica {n} file",
+      "button.unzipOne": "Scarica {n} file",
+      "outcome.zip": "Otterrai **uno ZIP** con {n} file.",
+      "outcome.zipOne": "Otterrai **uno ZIP** con {n} file.",
+      "outcome.unzip": "Otterrai **{n} file** da questo ZIP.",
+      "outcome.unzipOne": "Otterrai **{n} file** da questo ZIP.",
+      "workspace": "File ZIP",
+      "controls": "Controlli del file",
+      "help": "Apri la guida",
+      "helpSymbol": "?",
+      "reset": "Ricomincia",
+      "working": "Elaborazione…",
+      "download": "Scarica",
+      "done": "Completato in {time}",
+      "ready": "Pronto",
+      "complete": "Fatto.",
+      "cancel": "Annulla",
+      "accountRequirement": "Nessun account necessario.",
+      "browserStorage": "I file temporanei usano l’archiviazione del browser. «Ricomincia» cancella questa sessione.",
+      "menuLine": "Comprimi file, apri archivi ZIP.",
+      "bubbleIdle": "Trascina i tuoi file.",
+      "dropHint": "File o un archivio ZIP",
+      "openGroup": "File ZIP",
+      "unsupportedNext": "Scegli un altro file.",
+      "menuBadge": "ZIP",
+      "actionHint.zip": "Raccogli i file in un unico archivio",
+      "action.zip": "Crea uno ZIP",
+      "actionHint.unzip": "Guarda cosa c’è dentro, prendi ciò che ti serve",
+      "action.unzip": "Guarda dentro",
+      "zip": "Comprimi i file",
+      "unzip": "Guarda il contenuto",
+      "selectAll": "Seleziona tutto",
+      "selectNone": "Deseleziona tutto",
+      "downloadSelected": "Scarica la selezione",
+      "downloadAll": "Scarica tutto",
+      "downloadOne": "Scarica il file",
+      "name": "File",
+      "size": "Dimensione decompressa",
+      "compressed": "Dimensione compressa",
+      "entries": "File contenuti",
+      "select": "Seleziona {name}",
+      "folder": "Cartella",
+      "empty": "Questo ZIP non contiene file sicuri.",
+      "skippedEntries": "Saltati {n} elementi non sicuri. Puoi scaricare solo i file sicuri.",
+      "skippedEntriesOne": "Saltato {n} elemento non sicuro. Puoi scaricare solo i file sicuri.",
+      "helpText": "È supportato solo il formato ZIP. I percorsi non sicuri, i link simbolici e i nomi duplicati successivi vengono saltati e contati. Elementi bloccati, più di 2 GB di dati decompressi o un elemento con un rapporto superiore a 200:1 fermano l’archivio.",
+      "*": "Qualsiasi file",
+      "application/zip": "ZIP",
+      "application/octet-stream": "File",
+      "previous": "File precedenti",
+      "next": "File successivi",
+      "page": "File {start}–{end} di {total}",
+      "legacyDoc": "Il vecchio formato .doc non è supportato. Salvalo prima come .docx."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "cancelled": "Elaborazione interrotta. Ricomincia quando vuoi.",
+      "intake-invalid": "Impossibile aprire questi file. Scegli meno file o file più piccoli.",
+      "file-too-large": "Questo file supera il limite di dimensione. Scegli un file più piccolo.",
+      "too-many-files": "Hai scelto troppi file. Scegli meno file.",
+      "file-unavailable": "Il file locale non è disponibile. Sceglilo di nuovo.",
+      "file-not-found": "Il file locale è stato rimosso. Sceglilo di nuovo.",
+      "internal-error": "Impossibile elaborare il file. Prova con un altro file.",
+      "unknown-operation": "Questa azione non è disponibile. Ricomincia.",
+      "export-failed": "Impossibile salvare il download. Prova a scaricare di nuovo.",
+      "invalid-options": "Queste impostazioni non sono valide. Controlla le tue scelte.",
+      "storage-required": "Questo risultato richiede l’archiviazione del browser. Usa un browser con l’archiviazione locale attiva.",
+      "archive-invalid": "Impossibile leggere questo ZIP. Scegli un altro archivio.",
+      "archive-locked": "Questo ZIP è bloccato. Prima sbloccalo in un’altra app.",
+      "archive-unsupported": "Questo ZIP usa un formato non supportato. Prima salva uno ZIP standard.",
+      "unsafe-path": "Questo ZIP contiene percorsi di file non sicuri. Ricrealo con percorsi relativi.",
+      "archive-size": "I file decompressi superano 2 GB. Prima dividi l’archivio.",
+      "archive-ratio": "Un file supera il limite di espansione di 200:1. Ricrea lo ZIP senza compressione.",
+      "archive-limit": "Questo ZIP contiene troppi elementi. Prima dividi l’archivio."
+    }
+  },
+  "presets": {
+    "zip-files": {
+      "title": "Comprimere file in ZIP",
+      "h1": "Comprimi file in ZIP.",
+      "tagline": "Metti i tuoi file in un unico ZIP.",
+      "description": "Raccogli fino a 500 file in uno ZIP standard. Scegli la compressione e mantieni i nomi delle cartelle trascinate o riuniscili in un’unica cartella.",
+      "steps": [
+        "Scegli i file da comprimere.",
+        "Imposta la compressione e i nomi delle cartelle.",
+        "Crea e scarica il tuo ZIP."
+      ],
+      "faq": [
+        {
+          "q": "E se i nomi si ripetono?",
+          "a": "Entrambi i file vengono mantenuti con nomi numerati. Lascia attiva l’opzione «Mantieni le cartelle» per conservare i loro percorsi."
+        },
+        {
+          "q": "Posso comprimere un’intera cartella?",
+          "a": "Trascina la cartella sulla pagina. Lascia attiva l’opzione «Mantieni le cartelle» per salvare gli stessi percorsi dentro lo ZIP."
+        },
+        {
+          "q": "Quale compressione devo scegliere?",
+          "a": "Una compressione più forte richiede più tempo ed è più utile con testi e documenti. Foto, video e archivi già compressi si riducono appena, a qualsiasi livello."
+        }
+      ],
+      "answer": "«Comprimere file in ZIP» raccoglie i file che scegli in un unico archivio ZIP standard su questo dispositivo, senza caricarli. Scegli un livello di compressione e mantieni i nomi delle cartelle di una cartella trascinata, oppure porta tutto su un unico livello. I nomi ripetuti vengono mantenuti aggiungendo dei numeri. L’archivio si apre con gli strumenti integrati di Windows, macOS e Linux."
+    },
+    "unzip-files": {
+      "title": "Decomprimere file ZIP",
+      "h1": "Decomprimi file ZIP.",
+      "tagline": "Guarda dentro. Prendi ciò che ti serve.",
+      "description": "Vedi il contenuto di uno ZIP e scarica uno, alcuni o tutti i file sicuri. Salta gli elementi non sicuri; i limiti di dimensione e compressione lo fermano.",
+      "steps": [
+        "Apri un archivio ZIP standard.",
+        "Controlla nomi e dimensioni dei file sicuri e l’eventuale numero di elementi saltati.",
+        "Scarica uno, alcuni o tutti i file."
+      ],
+      "faq": [
+        {
+          "q": "Posso aprire uno ZIP bloccato?",
+          "a": "Gli ZIP bloccati non sono supportati. Prima sblocca l’archivio in un’altra app."
+        },
+        {
+          "q": "Posso estrarre un solo file da uno ZIP?",
+          "a": "Sì. Spunta gli elementi che vuoi e scarica solo quelli; il resto dell’archivio non viene toccato."
+        },
+        {
+          "q": "Perché gli archivi vengono controllati prima dell’estrazione?",
+          "a": "Percorsi non sicuri, link simbolici e nomi duplicati successivi vengono saltati e contati, e i file sicuri restano disponibili per il download. Più di 2 GB di dati decompressi o un elemento con un rapporto superiore a 200:1 fanno rifiutare l’intero archivio prima dell’estrazione."
+        }
+      ],
+      "answer": "«Decomprimere file ZIP» elenca il contenuto di uno ZIP ed estrae i file selezionati su questo dispositivo, senza caricamenti. Controlla le dimensioni compresse e decompresse, poi scarica i file sicuri. Percorsi non sicuri, link simbolici e nomi duplicati successivi vengono saltati e contati. I limiti di dimensione decompressa e di compressione rifiutano comunque l’intero archivio prima dell’estrazione. Gli archivi bloccati e ZIP64 non sono supportati."
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "content": {
+    "title": "QR-Codes und Barcodes",
+    "h1": "QR-Codes lesen und erstellen.",
+    "tagline": "Lies Codes aus Bildern oder erstelle eigene.",
+    "description": "Lies QR-Codes und Barcodes aus Bildern. Erstelle ein einzelnes QR-Bild oder ein ZIP aus einer Liste.",
+    "answer": "Mit den Code-Werkzeugen liest du QR-Codes und Barcodes in Fotos und Screenshots und speicherst die Ergebnisse als CSV. Für einen QR-Code gibst du Text oder einen Link ein und wählst PNG oder SVG. Für mehrere Codes auf einmal fügst du eine Liste mit einem Wert pro Zeile hinzu.",
+    "featureList": [
+      "Codes aus Bildern lesen",
+      "Codes als PNG oder SVG erstellen",
+      "Mehrere Codes als ZIP speichern"
+    ],
+    "steps": [
+      "Wähle ein Code-Werkzeug.",
+      "Füge Bilder, eine Liste oder Text hinzu.",
+      "Prüfe das Ergebnis und lade es herunter."
+    ],
+    "faq": [
+      {
+        "q": "Öffnet der Leser einen Link?",
+        "a": "Er zeigt die vollständige Adresse als reinen Text an, damit du sie zuerst prüfen kannst."
+      },
+      {
+        "q": "Kann ein Bild mehrere Codes enthalten?",
+        "a": "Der Leser sucht in jedem Bild nach bis zu 20 Codes."
+      },
+      {
+        "q": "Was, wenn kein Code gefunden wird?",
+        "a": "Versuch ein schärferes Bild, auf dem der ganze Code zu sehen ist."
+      },
+      {
+        "q": "Wem gehört die Marke QR Code?",
+        "a": "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED."
+      }
+    ],
+    "paramLabels": {
+      "codeKinds": "Codetypen",
+      "all": "Alle Codes",
+      "qr": "QR-Codes",
+      "barcodes": "Barcodes",
+      "text": "Text oder Link",
+      "ecc": "Fehlerkorrektur",
+      "L": "Niedrig (L)",
+      "M": "Mittel (M)",
+      "Q": "Quartil (Q)",
+      "H": "Hoch (H)",
+      "qrSize": "Größe in Pixeln",
+      "dark": "Dunkle Farbe",
+      "light": "Helle Farbe",
+      "qrFormat": "Bildformat",
+      "png": "PNG",
+      "svg": "SVG"
+    },
+    "ui": {
+      "menuLine": "Codes lesen und erstellen.",
+      "menuBadge": "IMG",
+      "openGroup": "Code-Werkzeuge öffnen",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "image/webp": "WebP",
+      "image/gif": "GIF",
+      "image/avif": "AVIF",
+      "image/svg+xml": "SVG",
+      "text/plain": "TXT",
+      "text/csv": "CSV",
+      "application/zip": "ZIP",
+      "bubbleIdle": "Leg Bilder oder eine Liste ab",
+      "dropHint": "Bilder, TXT oder CSV",
+      "unsupportedNext": "Wähle ein Bild oder eine Liste als TXT oder CSV.",
+      "action.read-qr": "QR-Codes lesen",
+      "action.read-barcode": "Barcodes lesen",
+      "action.generate": "QR-Code erstellen",
+      "action.generate-list": "QR-Codes erstellen",
+      "actionHint.read-qr": "Den Text aus Bildern von QR-Codes holen.",
+      "actionHint.read-barcode": "Die Werte aus Bildern von Barcodes holen.",
+      "actionHint.generate": "Text oder einen Link in einen QR-Code umwandeln.",
+      "actionHint.generate-list": "Ein QR-Bild pro Zeile erstellen.",
+      "readButton": "Codes lesen",
+      "listButton": "QR-Codes erstellen",
+      "downloadCsv": "CSV herunterladen",
+      "downloadZip": "ZIP herunterladen",
+      "download": "Herunterladen",
+      "reset": "Neu beginnen",
+      "working": "Wird verarbeitet…",
+      "preview": "Vorschau des QR-Codes",
+      "previewEmpty": "Gib Text oder einen Link ein, um die Vorschau zu sehen.",
+      "readEmpty": "Lies die Bilder ein, um ihre Codes hier zu sehen.",
+      "noCodes": "Keine Codes gefunden. Versuch ein schärferes Bild.",
+      "linkWarning": "Prüfe die Adresse, bevor du sie öffnest.",
+      "listOutcome": "Du bekommst ein ZIP mit nummerierten QR-Bildern.",
+      "skipped": "{skipped} leere Zeilen übersprungen.",
+      "skippedOne": "{skipped} leere Zeile übersprungen.",
+      "privacy": "Kein Upload. Kein Konto.",
+      "downloadError": "Download fehlgeschlagen. Versuch es noch einmal."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "codesPerPicture": "Codes pro Bild",
+      "listValues": "Werte pro Liste"
+    },
+    "errorMessages": {
+      "invalid-input": "Wähle die Dateien für diese Aktion und versuch es noch einmal.",
+      "invalid-options": "Prüfe die Optionen und versuch es noch einmal.",
+      "image-invalid": "Dieses Bild ließ sich nicht öffnen. Versuch eine andere Kopie.",
+      "reader-unavailable": "Der Leser konnte nicht starten. Lade die Seite neu.",
+      "too-long": "Dieser Text ist zu lang. Kürze ihn oder senke die Fehlerkorrektur.",
+      "low-contrast": "Diese Farben liegen zu nah beieinander. Wähle einen dunkleren Vordergrund oder einen helleren Hintergrund.",
+      "size-too-small": "Diese Größe ist zu klein. Vergrößere sie oder wähle SVG.",
+      "empty-list": "Die Liste ist leer. Füge einen Wert hinzu und versuch es noch einmal.",
+      "too-many-lines": "Die Liste enthält zu viele Werte. Nutze höchstens 500.",
+      "cancelled": "Die Aktion wurde gestoppt. Versuch es noch einmal."
+    }
+  },
+  "presets": {
+    "qr-code-reader": {
+      "title": "QR-Code aus Bild auslesen",
+      "h1": "QR-Codes aus Bildern auslesen.",
+      "tagline": "Sieh den Text hinter einem QR-Code.",
+      "description": "Lies QR-Codes aus Screenshots und Fotos aus. Prüfe den Text und lade eine CSV herunter.",
+      "answer": "Der QR-Code-Leser holt Text aus QR-Codes in Fotos und Screenshots. Füge Bilder hinzu, lies die Codes aus und prüfe den vollständigen Text, bevor du entscheidest, was du damit machst. Das Ergebnis zeigt jeden Code einzeln. Du kannst auch eine CSV mit Dateiname, Format und Text herunterladen.",
+      "steps": [
+        "Füge Screenshots oder Fotos hinzu.",
+        "Lies die QR-Codes aus.",
+        "Prüfe den Text und lade die CSV herunter."
+      ],
+      "faq": [
+        {
+          "q": "Öffnet der Leser einen Link?",
+          "a": "Er zeigt die vollständige Adresse als reinen Text an, damit du sie zuerst prüfen kannst."
+        },
+        {
+          "q": "Kann ein Bild mehrere Codes enthalten?",
+          "a": "Der Leser sucht in jedem Bild nach bis zu 20 Codes."
+        },
+        {
+          "q": "Was, wenn kein Code gefunden wird?",
+          "a": "Versuch ein schärferes Bild, auf dem der ganze Code zu sehen ist."
+        },
+        {
+          "q": "Wem gehört die Marke QR Code?",
+          "a": "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Leg Bilder mit QR-Codes ab",
+        "dropHint": "PNG, JPG, WebP, GIF oder AVIF"
+      }
+    },
+    "barcode-reader": {
+      "title": "Barcode aus Bild auslesen",
+      "h1": "Barcodes aus Bildern auslesen.",
+      "tagline": "Hol dir Zahlen und Text aus Barcodes.",
+      "description": "Lies Barcodes wie EAN und Code 128 aus Bildern aus. Prüfe die Werte und speichere sie als CSV.",
+      "answer": "Der Barcode-Leser holt Werte aus Bildern von Barcodes, etwa EAN-Produktetiketten und Code 128. Füge Bilder der Etiketten hinzu, die du lesen möchtest, und prüfe die Werte, die neben jedem Format angezeigt werden. Lade die CSV herunter, um eine Liste mit dem Namen der Quelldatei für jeden Code zu behalten.",
+      "steps": [
+        "Füge deine Barcode-Bilder hinzu.",
+        "Lies die Barcodes aus.",
+        "Prüfe die Werte und lade die CSV herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Barcodes kann ich lesen?",
+          "a": "Zu den unterstützten Formaten gehören EAN, UPC, Code 39 und Code 128."
+        },
+        {
+          "q": "Öffnet der Leser einen Link?",
+          "a": "Er zeigt die vollständige Adresse als reinen Text an, damit du sie zuerst prüfen kannst."
+        },
+        {
+          "q": "Kann ein Bild mehrere Codes enthalten?",
+          "a": "Der Leser sucht in jedem Bild nach bis zu 20 Codes."
+        },
+        {
+          "q": "Was, wenn kein Code gefunden wird?",
+          "a": "Versuch ein schärferes Bild, auf dem der ganze Code zu sehen ist."
+        },
+        {
+          "q": "Wem gehört die Marke QR Code?",
+          "a": "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Leg Bilder mit Barcodes ab",
+        "dropHint": "PNG, JPG, WebP, GIF oder AVIF"
+      }
+    },
+    "qr-code-generator": {
+      "title": "QR-Code-Generator für Text und Links",
+      "h1": "Erstelle einen QR-Code.",
+      "tagline": "Mach aus Text oder einem Link einen QR-Code.",
+      "description": "Erstelle einen QR-Code aus Text oder einem Link. Sieh dir die Farben in der Vorschau an und lade ein PNG oder SVG herunter.",
+      "answer": "Der QR-Code-Generator macht aus Text oder einem Link ein scanbares Bild. Gib genau den Inhalt ein, den der Code enthalten soll, und passe dann Farben, Größe und Fehlerkorrektur an. Prüfe die Live-Vorschau und lade ein PNG zum Teilen oder ein SVG zum Skalieren und Drucken herunter.",
+      "steps": [
+        "Gib Text oder einen Link ein.",
+        "Prüfe die Vorschau und wähle ein Format.",
+        "Lade den QR-Code herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welches Format soll ich wählen?",
+          "a": "PNG eignet sich zum Teilen als Bild. SVG lässt sich für den Druck skalieren."
+        },
+        {
+          "q": "Was ist Fehlerkorrektur?",
+          "a": "Sie hilft einem Scanner, den Text wiederherzustellen, wenn ein Teil des Codes beschädigt ist. Höhere Stufen lassen weniger Platz für Text."
+        },
+        {
+          "q": "Kann ich eigene Farben verwenden?",
+          "a": "Ja. Wähle einen dunklen Vordergrund und einen hellen Hintergrund mit deutlichem Kontrast."
+        },
+        {
+          "q": "Wem gehört die Marke QR Code?",
+          "a": "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Erstelle einen QR-Code",
+        "dropHint": "Gib Text ein, sobald der Arbeitsbereich geöffnet ist"
+      }
+    },
+    "bulk-qr-code-generator": {
+      "title": "Viele QR-Codes aus einer Liste erstellen",
+      "h1": "Erstelle viele QR-Codes auf einmal.",
+      "tagline": "Mach aus einer Liste ein ZIP mit QR-Codes.",
+      "description": "Erstelle aus einer TXT- oder CSV-Liste einen QR-Code pro Zeile. Lade nummerierte PNG- oder SVG-Dateien in einem ZIP herunter.",
+      "answer": "Der Massen-Generator für QR-Codes erstellt für jede nicht leere Zeile einer TXT- oder CSV-Datei einen eigenen Code. Schreib einen Wert in jede Zeile, wähle PNG oder SVG und lade das ZIP herunter. Die Bilder sind in der Reihenfolge der Liste nummeriert, sodass du sie den ursprünglichen Werten zuordnen kannst.",
+      "steps": [
+        "Schreib einen Wert in jede Zeile.",
+        "Füge die Liste hinzu und wähle ein Format.",
+        "Lade das ZIP mit den nummerierten Codes herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wie soll ich die Liste aufbauen?",
+          "a": "Schreib einen Wert in jede Zeile, ohne Kopfzeile."
+        },
+        {
+          "q": "Was passiert mit leeren Zeilen?",
+          "a": "Sie werden übersprungen und im Ergebnis gezählt."
+        },
+        {
+          "q": "Wie viele Werte kann ich verwenden?",
+          "a": "Die Liste kann bis zu 500 nicht leere Zeilen enthalten."
+        },
+        {
+          "q": "Wem gehört die Marke QR Code?",
+          "a": "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED."
+        }
+      ],
+      "ui": {
+        "bubbleIdle": "Leg deine Liste ab",
+        "dropHint": "TXT oder CSV"
+      }
+    }
+  }
+}

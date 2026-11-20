@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "bank-statement-pdf-to-excel",
+    "title": "Convertire un estratto conto PDF in Excel",
+    "description": "Converti un estratto conto PDF in Excel o CSV sul tuo dispositivo, poi confronta le righe con i saldi stampati sull’estratto conto.",
+    "answer": "Trascina il PDF dell’estratto conto nel riquadro qui sotto. I movimenti vengono letti sul tuo dispositivo e inseriti in una tabella con data, descrizione, uscite, entrate e saldo. Ogni riga viene confrontata con il saldo progressivo stampato sull’estratto conto, così un importo letto male viene segnalato prima che tu esporti in Excel o CSV.",
+    "tool": "bank-pdf-to-excel",
+    "steps": [
+      "Trascina un PDF dell’estratto conto con testo selezionabile.",
+      "Guarda la riga di stato: indica se i saldi tornano.",
+      "Apri ogni riga segnalata e correggila confrontandola con il PDF.",
+      "Scarica in Excel o CSV."
+    ],
+    "sections": [
+      {
+        "heading": "Come sai che il risultato è corretto",
+        "body": "Un estratto conto stampa un saldo dopo ogni movimento, oppure i totali del periodo. Lo strumento li ricalcola a partire dalle righe lette e li confronta con quelli stampati. Se coincidono, un importo sbagliato o una riga mancante avrebbe interrotto la catena. Se non coincidono, le righe che non tornano vengono segnalate."
+      },
+      {
+        "heading": "Cosa il controllo non può dirti",
+        "body": "Saldi coincidenti confermano gli importi e se sono entrate o uscite. Non confermano che una data o una descrizione sia stata letta correttamente, quindi dai un’occhiata a quelle colonne prima di fare affidamento sul file."
+      },
+      {
+        "heading": "Quando un estratto conto non si converte",
+        "body": "Un estratto conto scansionato è l’immagine di una pagina senza testo al suo interno, e i PDF scansionati non sono supportati. Se non riesci a selezionare il testo nel tuo visualizzatore PDF, scarica di nuovo l’estratto conto dalla tua banca in formato PDF invece di stamparlo e scansionarlo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Il mio estratto conto viene caricato da qualche parte?",
+        "a": "No. Il PDF viene letto nel tuo browser e nulla viene inviato a un server."
+      },
+      {
+        "q": "Quali formati di numeri e date vengono letti?",
+        "a": "Decimali con punto o virgola, i consueti separatori delle migliaia, importi con segno e date scritte in cifre o con i nomi dei mesi in inglese, olandese o francese."
+      },
+      {
+        "q": "E se il mio estratto conto contiene più conti?",
+        "a": "Le righe della tabella di ogni conto vengono lette in ordine. Controlla la colonna del saldo per vedere dove finisce un conto e dove inizia il successivo."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "csv-to-xlsx"
+    ]
+  },
+  {
+    "slug": "merge-pdf-without-uploading",
+    "title": "Unire file PDF senza caricarli",
+    "description": "Unisci PDF e immagini in un unico PDF nel tuo browser. I file restano sul tuo dispositivo; puoi verificarlo disattivando la connessione.",
+    "answer": "Trascina i tuoi PDF nel riquadro qui sotto, mettili nell’ordine che vuoi e scarica un unico PDF combinato. Il lavoro lo fa il tuo browser sul tuo dispositivo, quindi i file non vengono mai inviati a un server. Anche le immagini JPG e PNG possono andare nella stessa pila e diventano pagine.",
+    "tool": "merge-pdf",
+    "steps": [
+      "Trascina nel riquadro i PDF e le eventuali immagini JPG o PNG.",
+      "Usa «Sposta prima» e «Sposta dopo» per impostare l’ordine.",
+      "Avvia l’unione, poi scarica il PDF combinato."
+    ],
+    "sections": [
+      {
+        "heading": "Perché conta non caricare i file",
+        "body": "La maggior parte degli strumenti PDF online invia il tuo file al proprio server, lo elabora lì e ti rimanda il risultato. Per un contratto, una busta paga o un documento d’identità, significa che una copia è uscita dalle tue mani. Qui la pagina si carica una volta e l’unione avviene dentro il tuo browser."
+      },
+      {
+        "heading": "Come verificarlo da solo",
+        "body": "Apri questa pagina, poi disattiva il Wi-Fi o scollega il cavo di rete. Trascina i file e uniscili. Funziona comunque, perché non serve inviare nulla da nessuna parte."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quanti file PDF posso unire alla volta?",
+        "a": "Il riquadro indica quanti file accetta alla volta. I file molto grandi sono limitati dalla memoria del tuo dispositivo, non da un account o da una quota giornaliera."
+      },
+      {
+        "q": "Posso unire un PDF protetto da password?",
+        "a": "Prima sbloccalo con «Sbloccare PDF», usando la password che già conosci. Poi unisci il file sbloccato."
+      },
+      {
+        "q": "Unire i PDF riduce la qualità?",
+        "a": "No. Le pagine vengono copiate così come sono; il testo resta testo e le immagini mantengono la loro risoluzione."
+      }
+    ],
+    "related": [
+      "split-pdf",
+      "compress-pdf",
+      "unlock-pdf"
+    ]
+  },
+  {
+    "slug": "merge-csv-files-different-columns",
+    "title": "Unire file CSV per intestazione di colonna",
+    "description": "Combina più tabelle CSV in una sola abbinando le colonne per intestazione, così le colonne in ordine diverso o mancanti si allineano bene.",
+    "answer": "Trascina i file nel riquadro qui sotto e scegli di combinarli. Le colonne vengono abbinate per intestazione, non per posizione, quindi un file con le stesse colonne in un altro ordine si allinea correttamente. Una colonna che manca in un file resta vuota nelle sue righe, e il risultato è un’unica tabella.",
+    "tool": "merge-csv",
+    "steps": [
+      "Trascina due o più file CSV.",
+      "Controlla l’anteprima: ogni intestazione compare una sola volta.",
+      "Combina i file, poi scarica la tabella unica."
+    ],
+    "sections": [
+      {
+        "heading": "Perché incollare i file uno sotto l’altro non funziona",
+        "body": "Copiare un file sotto un altro presuppone che entrambi abbiano le stesse colonne nello stesso ordine. Quando un’esportazione cambia, gli importi scivolano sotto l’intestazione sbagliata e niente ti avvisa. Abbinare per intestazione evita questo problema."
+      },
+      {
+        "heading": "Cosa succede alle colonne diverse",
+        "body": "Un’intestazione presente solo in alcuni file diventa una colonna del risultato, vuota dove un file non l’aveva. Se un file ripete due volte la stessa intestazione, lo strumento si ferma e te lo dice, perché non può sapere quale delle due intendi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "I file CSV devono usare lo stesso separatore?",
+        "a": "No. Virgole, punti e virgola e tabulazioni vengono rilevati per ogni file."
+      },
+      {
+        "q": "Numeri o date vengono modificati?",
+        "a": "No. I valori restano come sono scritti; una cella che sembra una formula viene contrassegnata, così il foglio di calcolo non la esegue."
+      },
+      {
+        "q": "I miei file vengono caricati?",
+        "a": "No. Vengono letti e combinati nel tuo browser."
+      }
+    ],
+    "related": [
+      "remove-duplicate-rows",
+      "compare-csv",
+      "csv-to-xlsx"
+    ]
+  }
+]

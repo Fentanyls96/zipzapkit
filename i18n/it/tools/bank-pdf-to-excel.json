@@ -1,0 +1,229 @@
+{
+  "content": {
+    "title": "Estratto conto in Excel",
+    "h1": "Estratto conto in Excel.",
+    "tagline": "Trascina il PDF. Controlla le cifre. Esporta.",
+    "description": "Converti un estratto conto PDF in Excel o CSV. Controlla i saldi, modifica le righe e correggi le colonne prima di scaricare.",
+    "answer": "Converti in Excel o CSV gli estratti conto PDF con testo selezionabile, anche quelli protetti da password. Legge decimali con punto o virgola, separatori delle migliaia, importi con segno e nomi dei mesi in inglese, olandese o francese. Se manca l’anno, si usano le date stampate sull’estratto conto. Controlla righe e saldi prima di esportare. I file restano sul tuo dispositivo. Le scansioni richiedono un livello di testo; il controllo dei saldi non verifica ogni valore.",
+    "featureList": [
+      "Elaborato sul tuo dispositivo",
+      "Nessun file caricato",
+      "Nessun accesso richiesto"
+    ],
+    "steps": [
+      "Usa un PDF con testo selezionabile. Inserisci la password, se richiesta.",
+      "Confronta le righe con il tuo estratto conto.",
+      "Scarica in Excel o CSV. La prima pagina è gratuita."
+    ],
+    "faq": [
+      {
+        "q": "Funzionano gli estratti conto protetti da password?",
+        "a": "Sì, inserisci la password del PDF su questo dispositivo; non viene salvata né caricata. Lo strumento non indovina le password e non le rimuove dal file originale."
+      },
+      {
+        "q": "Quali formati di numero posso leggere?",
+        "a": "Gli importi possono usare decimali con punto o virgola, separatori delle migliaia con virgola, punto o spazio e la valuta prima o dopo il numero. Vengono lette colonne separate di addebito e accredito, importi con segno e indicatori CR o DR; verifica entrate e uscite sul tuo estratto conto."
+      },
+      {
+        "q": "Quali formati di data posso leggere?",
+        "a": "Le date possono usare barre, punti, il formato ISO con l’anno all’inizio o i nomi dei mesi in inglese, olandese e francese, comprese abbreviazioni e anni a due cifre. Se manca l’anno, si usa il periodo o la data stampati sull’estratto conto; scegli «Ordine della data» quando le date numeriche sono ambigue."
+      },
+      {
+        "q": "Posso leggere descrizioni su più righe e più conti?",
+        "a": "Da un solo PDF si possono leggere descrizioni su più righe e più tabelle di movimenti. Controlla ogni conto con l’originale; un primo saldo senza saldo iniziale resta non verificato."
+      },
+      {
+        "q": "Posso correggere un movimento?",
+        "a": "Modifica date, descrizioni, addebiti, accrediti e saldi, poi controlla i totali aggiornati. Puoi aggiungere, eliminare o unire righe e annullare le modifiche."
+      },
+      {
+        "q": "E se le colonne sembrano sbagliate?",
+        "a": "Scegli «Correggi colonne» per spostare i confini e assegnare un ruolo a ogni colonna. Applicandoli, tutte le pagine vengono rilette e le tue modifiche vengono sostituite."
+      },
+      {
+        "q": "Il mio estratto conto lascia questo dispositivo?",
+        "a": "Il tuo PDF viene letto nel tuo browser. Il contenuto dei file non viene caricato."
+      },
+      {
+        "q": "Posso scaricare in Excel?",
+        "a": "Scegli Excel o CSV e scarica gratis la prima pagina. Per esportare tutte le pagine serve l’opzione per tutte le pagine."
+      },
+      {
+        "q": "Cosa mi dice il controllo dei saldi?",
+        "a": "Confronta le somme dei movimenti con i saldi stampati. Una corrispondenza verifica i calcoli; date, descrizioni e importi dedotti vanno comunque controllati."
+      },
+      {
+        "q": "Cosa copre l’oscuramento?",
+        "a": "L’oscuramento nasconde nelle descrizioni le lunghe sequenze di cifre, gli IBAN, gli indirizzi email e i numeri di telefono, mantenendo le ultime quattro cifre dove previsto. I nomi restano, quindi controlla l’esportazione prima di condividerla."
+      },
+      {
+        "q": "Posso usare una scansione?",
+        "a": "Le scansioni senza testo selezionabile e l’OCR non sono supportati. Scegli un PDF con un livello di testo."
+      },
+      {
+        "q": "Mi serve un account?",
+        "a": "Puoi leggere un estratto conto ed esportare la prima pagina senza account."
+      },
+      {
+        "q": "Cosa contiene l’esempio?",
+        "a": "Un estratto conto inventato di Willow Vale Bank intestato ad Alex Sample. I movimenti e i dati del conto sono fittizi."
+      },
+      {
+        "q": "Posso lavorare offline?",
+        "a": "Mantieni la connessione durante la prima lettura di un estratto conto, così il modulo Excel può essere scaricato. Quando l’anteprima è pronta, tieni aperta questa pagina per leggere ed esportare offline."
+      }
+    ],
+    "paramLabels": {
+      "password": "Password del PDF",
+      "dateOrder": "Ordine della data",
+      "auto": "Automatico",
+      "mdy": "Mese / giorno / anno",
+      "dmy": "Giorno / mese / anno",
+      "ymd": "Anno / mese / giorno",
+      "format": "Formato di esportazione",
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "redact": "Oscura i dati privati"
+    },
+    "ui": {
+      "menuBadge": "PDF",
+      "actionHint.statement": "Righe e saldi da controllare, poi esporta",
+      "action.statement": "Estratto conto in Excel",
+      "accountRequirement": "Nessun account necessario.",
+      "browserStorage": "I file temporanei usano l’archiviazione del browser o la memoria della pagina. «Ricomincia» prova a cancellarli; le schede chiuse possono lasciare file fino a una visita successiva. L’accesso a pagamento salva anche dati di licenza e di pagamento.",
+      "application/pdf": "PDF",
+      "text/csv": "CSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel (XLSX)",
+      "workspace": "Il tuo estratto conto",
+      "extract": "Leggi l’estratto conto",
+      "openPassword": "Apri l’estratto conto",
+      "passwordPrivacy": "La password viene usata solo su questo dispositivo e non viene né salvata né inviata.",
+      "working": "Elaborazione…",
+      "reset": "Ricomincia",
+      "progress": "Lettura delle pagine",
+      "previewNote": "Confronta le righe con il tuo PDF. Saldi coincidenti non confermano ogni valore.",
+      "dateNote": "Cambiare l’ordine della data rilegge il PDF e sostituisce le tue modifiche.",
+      "passed": "I saldi tornano",
+      "totals-verified": "I totali tornano",
+      "failed": "{n} righe da controllare",
+      "failedOne": "{n} riga da controllare",
+      "unavailable": "Nessun saldo da controllare",
+      "ok": "verificate",
+      "mismatch": "discrepanze",
+      "mismatchOne": "discrepanza",
+      "inferred": "dedotte",
+      "unchecked": "non verificate",
+      "export": "Scarica Excel",
+      "exporting": "Elaborazione…",
+      "exportSummary": "Righe esportate: {exportedRows} su {totalRows}.",
+      "exportSummaryOne": "Righe esportate: {exportedRows} su {totalRows}.",
+      "truncated": "L’esportazione gratuita copre la prima pagina.",
+      "summary": "Riepilogo dell’estratto conto",
+      "accountKind": "Conto",
+      "accountcard": "Conto carta",
+      "accountdeposit": "Conto di deposito",
+      "accountunknown": "Sconosciuto",
+      "swapDirections": "Inverti gli importi",
+      "rowOk": "OK",
+      "rowMismatch": "Da controllare",
+      "rowInferred": "Dedotto",
+      "rowUnchecked": "Non verificato",
+      "opening": "Saldo iniziale",
+      "closing": "Saldo finale",
+      "problemsFirst": "Prima le segnalate",
+      "grid": "Movimenti dell’estratto conto",
+      "gridHelp": "Usa le frecce per spostarti. Premi Invio per modificare, Tab per salvare o Esc per annullare; un punto indica una modifica.",
+      "status": "Stato",
+      "page": "Pagina",
+      "actions": "Azioni sulla riga",
+      "edited": "Modificata",
+      "emptyCell": "Vuota",
+      "cellLabel": "{column}, riga {row}",
+      "editLabel": "Modifica {column}, riga {row}",
+      "deleteRow": "Elimina la riga {row}",
+      "insertRow": "Inserisci una riga sotto la {row}",
+      "mergeRow": "Unisci la riga {row} alla precedente",
+      "undo": "Annulla",
+      "redo": "Ripeti",
+      "emptyRows": "Non restano righe. Annulla o aggiungi una riga.",
+      "addRow": "Aggiungi una riga",
+      "invalidAmount": "Questo importo non è valido. Usa il formato numerico dell’estratto conto o lascialo vuoto.",
+      "invalidDate": "Questa data non è valida. Usa AAAA-MM-GG o lasciala vuota.",
+      "fixColumns": "Correggi colonne",
+      "columnsHelp": "Sposta le linee e scegli il ruolo di ogni colonna. Applicando questa disposizione, tutte le pagine vengono rilette e le tue modifiche vengono sostituite.",
+      "applyColumns": "Applica colonne",
+      "closeColumns": "Chiudi l’editor",
+      "addColumn": "Dividi colonna",
+      "removeColumn": "Rimuovi colonna",
+      "columnRole": "Ruolo della colonna {column}",
+      "boundary": "Confine {column}",
+      "ignore": "Ignora",
+      "amount": "Importo",
+      "pageLabel": "Pagina dell’estratto conto",
+      "pageOption": "Pagina {page}",
+      "geometry": "Testo dell’estratto conto e confini delle colonne",
+      "exportAll": "Esporta tutte le pagine",
+      "aggregateFailed": "I totali stampati non coincidono. Controlla le righe.",
+      "closingFailed": "Il saldo finale non coincide. Controlla le righe.",
+      "exportDate": "Data",
+      "exportAccount": "Conto",
+      "exportSecondaryDate": "Data contabile / valuta",
+      "exportReference": "Riferimento",
+      "secondaryDate": "Data contabile / valuta",
+      "reference": "Riferimento",
+      "exportDescription": "Descrizione",
+      "exportDebit": "Addebito",
+      "exportCredit": "Accredito",
+      "exportBalance": "Saldo",
+      "exportPage": "Pagina di origine",
+      "exportCheck": "Controllo",
+      "exportSheet": "Movimenti",
+      "menuLine": "Controlla le righe, poi scarica Excel.",
+      "bubbleIdle": "Trascina il tuo estratto conto.",
+      "dropHint": "PDF · Testo selezionabile",
+      "example.before": "01/02  Mercato Cedar 1          98.02   1,729.33\n01/03  Accredito stipendio 2   311.53   2,040.86\n01/04  Abbonamento metro 3      88.73   1,952.13",
+      "example.after": "Data|Descrizione|Addebito|Accredito|Saldo\n2026-01-02|Mercato Cedar 1|98.02||1,729.33\n2026-01-03|Accredito stipendio 2||311.53|2,040.86\n2026-01-04|Abbonamento metro 3|88.73||1,952.13",
+      "example.note": "I saldi tornano",
+      "help": "Apri la guida all’estratto conto",
+      "openGroup": "Apri l’estratto conto",
+      "unsupportedNext": "Scegli un PDF con testo selezionabile.",
+      "helpSymbol": "?",
+      "controls": "Controlli del file",
+      "exportControls": "Opzioni di esportazione",
+      "reviewControls": "Controlli di revisione",
+      "done": "Completato in {time}",
+      "exportCsv": "Scarica CSV"
+    },
+    "sampleLabels": {
+      "statement": "Prova un esempio"
+    },
+    "limitLabels": {
+      "exportPages": "L’esportazione gratuita copre la prima pagina dell’estratto conto."
+    },
+    "featureLabels": {
+      "export-all-pages": "Esporta tutte le pagine",
+      "redact": "Oscura i dati privati"
+    },
+    "errorMessages": {
+      "file-too-large": "Questo file supera il limite di dimensione. Scegli un file più piccolo.",
+      "too-many-files": "Hai scelto più di un file. Scegli un solo PDF.",
+      "export-failed": "Impossibile salvare il download. Prova a scaricare di nuovo.",
+      "no-text-layer": "Non è stato trovato testo selezionabile. Scegli un PDF con un livello di testo.",
+      "no-table-found": "Non è stata trovata nessuna tabella. Usa «Correggi colonne» per indicarne una.",
+      "invalid-columns": "Le colonne si sovrappongono o non hanno un ruolo. Scegli una colonna della data e colonne degli importi con confini separati.",
+      "invalid-table": "Impossibile leggere la tabella dei movimenti. Leggi di nuovo il PDF.",
+      "invalid-format": "Questo formato non è disponibile. Scegli Excel o CSV.",
+      "feature-required": "Le opzioni a pagamento non sono ancora disponibili. Scegli un’opzione gratuita.",
+      "password-required": "Questo PDF richiede una password. Inseriscila per leggere l’estratto conto.",
+      "wrong-password": "Questa password non ha aperto il PDF. Riprova.",
+      "invalid-pdf": "Impossibile leggere questo PDF. Scegli un PDF valido.",
+      "cancelled": "Lettura annullata. Puoi riprovare.",
+      "internal-error": "Impossibile elaborare il file. Riprova o scegli un altro PDF.",
+      "unknown-operation": "Questa azione non è disponibile. Ricomincia.",
+      "file-unavailable": "Impossibile leggere il file locale. Sceglilo di nuovo.",
+      "file-not-found": "Il file locale è stato rimosso. Sceglilo di nuovo.",
+      "asset-unavailable": "Impossibile scaricare il modulo Excel. Riconnettiti e leggi di nuovo l’estratto conto."
+    }
+  },
+  "presets": {}
+}

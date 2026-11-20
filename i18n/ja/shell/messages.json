@@ -1,6 +1,6 @@
 {
-  "languageButton": "⟦todo⟧ Change language ({language})",
-  "languageMenu": "⟦todo⟧ Choose a language",
+  "languageButton": "言語を変更（{language}）",
+  "languageMenu": "言語を選択",
   "languageNav": "言語",
   "legalTranslationNote": "このページは翻訳です。英語版と内容が異なる場合は、英語版が優先されます。",
   "brandTagline": "ファイルは手元に。",

@@ -1,0 +1,806 @@
+{
+  "content": {
+    "title": "Daten-Kit",
+    "h1": "Platz für deine Daten.",
+    "tagline": "Tabellen konvertieren, zusammenführen und bereinigen.",
+    "description": "Excel, CSV und JSON konvertieren, passende Tabellen zusammenführen, Zeilen bereinigen oder Dateien aufteilen. Prüfe deine Daten auf deinem Gerät.",
+    "answer": "Das Daten-Kit konvertiert, sortiert, filtert, vergleicht und verknüpft CSV-, TSV- und Excel-Tabellen auf deinem Gerät. Auch JSON-Konvertierung, Zeilenbereinigung, Zusammenführen und Aufteilen sind möglich. Daten mit Trennzeichen werden in Abschnitten gelesen; für Excel-Dateien gilt eine Größengrenze pro Arbeitsmappe. Text bleibt standardmäßig Text. CSV-Exporte schützen standardmäßig Zellen, die wie eine Formel beginnen. Das Werkzeug verwendet die gespeicherten Werte von Formeln aus der Quelldatei.",
+    "featureList": [
+      "Alle Aktionen kostenlos",
+      "Kein Datei-Upload",
+      "Text bleibt standardmäßig Text"
+    ],
+    "steps": [
+      "Wähle eine Tabelle und eine Aktion.",
+      "Prüfe die Zeilen und deine Einstellungen.",
+      "Speichere eine Kopie. Behalte deine Originale."
+    ],
+    "faq": [
+      {
+        "q": "Bleiben meine IDs Text?",
+        "a": "CSV-Werte bleiben in Excel standardmäßig Text. Schalte die Erkennung ein, um einfache Zahlen und ISO-Datumsangaben zu lesen."
+      },
+      {
+        "q": "Was passiert mit verschachteltem JSON?",
+        "a": "Objekte ergeben Spaltennamen mit Punkten; Arrays behalten ihren JSON-Text. Überlappende Namen mit Punkten werden gemeldet."
+      },
+      {
+        "q": "Was, wenn die Spalten unterschiedlich sind?",
+        "a": "„Zusammenführen“ ordnet Spalten nach Überschrift zu, eine andere Reihenfolge ist also kein Problem. Eine Überschrift, die nur in einigen Tabellen vorkommt, erhält in den anderen leere Zellen."
+      },
+      {
+        "q": "Kann ich die Zeichenkodierung wählen?",
+        "a": "Der Arbeitsbereich zeigt vor der Konvertierung das erkannte Format. Wähle eine andere Kodierung, wenn die Vorschau falsch aussieht."
+      },
+      {
+        "q": "Wie werden Formeln behandelt?",
+        "a": "CSV-Exporte setzen standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen; einfache Zahlen mit Vorzeichen sind ausgenommen. XLSX-Zellen verwenden gespeicherte Werte, ohne Formeln auszuführen."
+      },
+      {
+        "q": "Welche Grenzen gibt es?",
+        "a": "Dateien können bis zu 400 MB groß sein; Excel-Arbeitsmappen lassen sich bis 50 MB öffnen. Beim Aufteilen sind bis zu 500 Dateien möglich, und das Entfernen von Duplikaten verfolgt bis zu 250000 unterschiedliche Zeilen."
+      },
+      {
+        "q": "Kann ich offline arbeiten?",
+        "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Große Aufträge brauchen freien lokalen Speicher."
+      },
+      {
+        "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+        "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+      }
+    ],
+    "paramLabels": {
+      "previewOnly": "Erste Zeilen ansehen",
+      "mode": "Aktion",
+      "keepText": "Zellen, die mit + − = @ beginnen",
+      "encoding": "Zeichenkodierung",
+      "delimiter": "Trennzeichen",
+      "quote": "Anführungszeichen",
+      "detectTypes": "Zahlen und Datumsangaben erkennen",
+      "sheets": "Tabellenblätter",
+      "trim": "Leerzeichen am Rand entfernen",
+      "empty": "Leere Zeilen entfernen",
+      "duplicates": "Doppelte Zeilen entfernen",
+      "columns": "Spalten",
+      "splitMode": "Aufteilen nach",
+      "every": "Zeilen pro Datei",
+      "column": "Gruppierungsspalte",
+      "auto": "Erkennen",
+      ",": "Komma",
+      "\t": "Tabulator",
+      ";": "Semikolon",
+      "|": "Senkrechter Strich",
+      "\"": "Doppelte Anführungszeichen",
+      "'": "Einfache Anführungszeichen",
+      "rows": "Zeilenanzahl",
+      "value": "Spaltenwert",
+      "utf-8": "UTF-8",
+      "utf-16le": "UTF-16 LE",
+      "utf-16be": "UTF-16 BE",
+      "windows-1252": "Windows 1252",
+      "windows-1251": "Windows 1251",
+      "iso-8859-2": "ISO 8859-2",
+      "xlsx-csv": "Excel in CSV",
+      "csv-xlsx": "CSV in Excel",
+      "csv-json": "CSV in JSON",
+      "json-csv": "JSON in CSV",
+      "table-csv": "TSV in CSV",
+      "combine": "CSV-Dateien zusammenführen",
+      "split": "CSV aufteilen",
+      "clean": "Doppelte Zeilen entfernen",
+      "inspect": "Inhalt ansehen",
+      "sortKeys": "Sortierspalten",
+      "filters": "Zeilenfilter",
+      "header": "Erste Zeile",
+      "yes": "Enthält Überschriften",
+      "no": "Enthält Daten",
+      "columnMode": "Spalten wählen",
+      "keep": "Gewählte behalten",
+      "drop": "Gewählte entfernen",
+      "replaceColumn": "In Spalte ersetzen",
+      "find": "Text suchen",
+      "replacement": "Ersetzen durch",
+      "matchBy": "Zeilen zuordnen nach",
+      "key": "Schlüsselspalte",
+      "position": "Zeilenposition",
+      "rightKey": "Andere Schlüsselspalte",
+      "leftTable": "Erste Tabelle",
+      "rightTable": "Zweite Tabelle",
+      "joinColumns": "Spalten übernehmen",
+      "reportFormat": "Berichtsformat",
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "sort": "Tabelle sortieren",
+      "filter": "Tabelle filtern",
+      "compare": "Tabellen vergleichen",
+      "join": "Tabellen verknüpfen"
+    },
+    "ui": {
+      "question.split-value": "Nach welcher Spalte sollen die Zeilen gruppiert werden?",
+      "help.split-value": "Zeilen mit demselben Wert kommen in eine Datei.",
+      "done.split-value": "Deine Dateien sind fertig.",
+      "fileBadgeOther": "FILE",
+      "retry": "Erneut versuchen",
+      "question.xlsx-csv": "Welche Tabellenblätter möchtest du?",
+      "help.xlsx-csv": "Wähle die Tabellenblätter, die zu CSV-Dateien werden sollen.",
+      "buttonPlain.xlsx-csv": "CSV-Dateien erstellen",
+      "outcomePlain.xlsx-csv": "Du erhältst **CSV-Dateien** für die gewählten Tabellenblätter.",
+      "done.xlsx-csv": "Deine Dateien sind fertig.",
+      "question.csv-xlsx": "Sieht das richtig aus?",
+      "help.csv-xlsx": "Prüfe die erkannten Einstellungen und die Vorschau, bevor du deine Excel-Datei erstellst.",
+      "buttonPlain.csv-xlsx": "In Excel umwandeln",
+      "outcomePlain.csv-xlsx": "Du erhältst **eine Excel-Datei**.",
+      "done.csv-xlsx": "Deine Excel-Datei ist fertig.",
+      "question.csv-json": "Sieht das richtig aus?",
+      "help.csv-json": "Prüfe die Vorschau. Jede Zeile wird zu einem Objekt.",
+      "buttonPlain.csv-json": "In JSON umwandeln",
+      "outcomePlain.csv-json": "Du erhältst **eine JSON-Datei**.",
+      "done.csv-json": "Deine Datei ist fertig.",
+      "question.json-csv": "Sieht das richtig aus?",
+      "help.json-csv": "Prüfe die Vorschau. Objekte werden zu Zeilen und Spalten.",
+      "buttonPlain.json-csv": "In CSV umwandeln",
+      "outcomePlain.json-csv": "Du erhältst **eine CSV-Datei**.",
+      "done.json-csv": "Deine Datei ist fertig.",
+      "question.table-csv": "Sieht das richtig aus?",
+      "help.table-csv": "Prüfe die Vorschau. In der gespeicherten Datei werden Tabulatoren zu Kommas.",
+      "buttonPlain.table-csv": "In CSV umwandeln",
+      "outcomePlain.table-csv": "Du erhältst **eine CSV-Datei**.",
+      "done.table-csv": "Deine Datei ist fertig.",
+      "question.combine": "In welcher Reihenfolge sollen die Tabellen stehen?",
+      "help.combine": "Bring die Dateien in die richtige Reihenfolge. Passende Spalten werden in einer Tabelle untereinander angefügt.",
+      "buttonPlain.combine": "Tabellen zusammenführen",
+      "outcomePlain.combine": "Du erhältst **eine CSV-Datei**, in der passende Spalten zusammengeführt sind.",
+      "done.combine": "Deine Datei ist fertig.",
+      "question.combine-sheets": "Welche Tabellenblätter gehören zusammen?",
+      "help.combine-sheets": "Wähle Tabellenblätter mit passenden Spalten, um sie in einer Tabelle untereinander anzufügen.",
+      "buttonPlain.combine-sheets": "Tabellenblätter zusammenführen",
+      "outcomePlain.combine-sheets": "Du erhältst **eine CSV-Datei**, in der die gewählten Tabellenblätter zusammengeführt sind.",
+      "done.combine-sheets": "Deine Datei ist fertig.",
+      "question.split": "Wie viele Zeilen sollen in jede Datei?",
+      "help.split": "Wähle die Zeilen pro Datei. Jede Datei behält die Spaltenüberschriften.",
+      "buttonPlain.split": "CSV aufteilen",
+      "outcomePlain.split": "Du erhältst **CSV-Dateien** in einer ZIP-Datei.",
+      "done.split": "Deine Dateien sind fertig.",
+      "question.clean": "Was soll bereinigt werden?",
+      "help.clean": "Wähle die Bereinigungsoptionen und die Spalten, die du behalten willst.",
+      "buttonPlain.clean": "CSV bereinigen",
+      "outcomePlain.clean": "Du erhältst **eine CSV-Datei** mit der gewählten Bereinigung.",
+      "done.clean": "Deine Datei ist fertig.",
+      "question.inspect": "Was möchtest du prüfen?",
+      "help.inspect": "Blättere durch die Tabellenblätter und sieh dir ihre Zeilen und Spalten in der Vorschau an.",
+      "buttonPlain.inspect": "Vorschau aktualisieren",
+      "outcomePlain.inspect": "Du siehst **eine Tabellenvorschau**.",
+      "done.inspect": "Deine Vorschau ist fertig.",
+      "button.xlsx-csv": "{n} CSV-Dateien erstellen",
+      "button.xlsx-csvOne": "{n} CSV-Datei erstellen",
+      "button.combine": "{n} Tabellen zusammenführen",
+      "button.combineOne": "{n} Tabelle zusammenführen",
+      "button.combine-sheets": "{n} Tabellenblätter zusammenführen",
+      "button.combine-sheetsOne": "{n} Tabellenblatt zusammenführen",
+      "button.split": "In {n} Dateien aufteilen",
+      "button.splitOne": "In {n} Datei aufteilen",
+      "outcome.xlsx-csv": "Du erhältst **{n} CSV-Dateien** in einer ZIP-Datei.",
+      "outcome.xlsx-csvOne": "Du erhältst **{n} CSV-Datei**.",
+      "outcome.csv-xlsx": "Du erhältst **eine Excel-Datei** mit {n} Tabellenblättern.",
+      "outcome.csv-xlsxOne": "Du erhältst **eine Excel-Datei** mit {n} Tabellenblatt.",
+      "outcome.split": "Du erhältst **{n} CSV-Dateien** in einer ZIP-Datei.",
+      "outcome.splitOne": "Du erhältst **{n} CSV-Datei** in einer ZIP-Datei.",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "application/json": "JSON",
+      "application/x-ndjson": "NDJSON",
+      "application/zip": "ZIP",
+      "workspace": "Deine Daten",
+      "bubbleIdle": "Leg deine Tabellen hier ab.",
+      "dropHint": "Excel, CSV, TSV oder JSON",
+      "menuLine": "Tabellen konvertieren, zusammenführen und bereinigen.",
+      "openGroup": "Daten öffnen",
+      "unsupportedNext": "Wähle eine Tabelle oder Arbeitsmappe.",
+      "accountRequirement": "Kein Konto nötig.",
+      "browserStorage": "Temporäre Dateien bleiben im Browserspeicher oder im Arbeitsspeicher der Seite. „Neu beginnen“ leert diesen Arbeitsbereich.",
+      "loading": "Zeilen werden geöffnet…",
+      "working": "Wird verarbeitet…",
+      "ready": "Wähle deine Tabelle",
+      "inBox": "{n} Tabellen geladen",
+      "inBoxOne": "{n} Tabelle geladen",
+      "counting": "Zeilen werden gezählt…",
+      "partial": "{rows} Zeilen angezeigt",
+      "partialOne": "{rows} Zeile angezeigt",
+      "previewColumns": "Spalten {first} bis {last}",
+      "refresh": "Aktualisieren",
+      "noSelection": "Lass mindestens eine Auswahl aktiv.",
+      "status": "{rows} Zeilen, {columns} Spalten",
+      "statusOneRow": "{rows} Zeile, {columns} Spalten",
+      "statusOneColumn": "{rows} Zeilen, {columns} Spalte",
+      "statusOneRowOneColumn": "{rows} Zeile, {columns} Spalte",
+      "removedOne": "{n} Duplikat entfernt",
+      "trimmedOne": "Leerzeichen in {n} Zeile entfernt",
+      "emptyRemovedOne": "{n} leere Zeile entfernt",
+      "duplicatesRemovedOne": "{n} Duplikat entfernt",
+      "keptOne": "{n} Zeile behalten",
+      "removed": "{n} Duplikate entfernt",
+      "trimmed": "Leerzeichen in {n} Zeilen entfernt",
+      "emptyRemoved": "{n} leere Zeilen entfernt",
+      "duplicatesRemoved": "{n} Duplikate entfernt",
+      "kept": "{n} Zeilen behalten",
+      "convert": "Konvertieren",
+      "combine": "Zusammenführen",
+      "clean": "Bereinigen",
+      "split": "Aufteilen",
+      "inspect": "Inhalt ansehen",
+      "download": "Herunterladen",
+      "reset": "Neu beginnen",
+      "cancel": "Abbrechen",
+      "done": "Fertig in {time}",
+      "help": "Hilfe zu Tabellen öffnen",
+      "helpSymbol": "?",
+      "helpText": "Text bleibt Text, außer du schaltest die Erkennung von Zahlen und Datumsangaben ein.",
+      "flattenHelp": "Verschachteltes JSON verwendet Schlüssel mit Punkten. Arrays behalten ihren JSON-Text.",
+      "formulaHelp": "In CSV erhalten Zellen, die wie eine Formel beginnen, standardmäßig einen Apostroph. Excel-Zellen verwenden Textwerte.",
+      "optionLabel.keepText.false": "Für Tabellenprogramme schützen",
+      "optionHelp.keepText.false": "Setzt einen Apostroph vor Zellen, die wie eine Formel beginnen, damit Excel und Google Sheets sie als Text lesen.",
+      "optionLabel.keepText.true": "Unverändert lassen",
+      "optionHelp.keepText.true": "Behält Telefonnummern und Text für andere Programme so, wie sie geschrieben sind; ein Tabellenprogramm kann manche Zellen jedoch als Formeln lesen.",
+      "typesHelp": "Die Erkennung liest einfache Zahlen und ISO-Datumsangaben. Mehrdeutige Datumsangaben bleiben Text.",
+      "orderHelp": "Die Tabellen werden in der angezeigten Reihenfolge zusammengeführt.",
+      "detected": "Erkannt: {encoding}, {delimiter}, {quote}, {lineEnding}",
+      "encodingGuess": "Die Kodierung ist ein Vorschlag. Bestätige sie oder wähle eine andere.",
+      "encodingOverride": "Gewählte Kodierung angewendet.",
+      "delimiterGuess": "Das Trennzeichen ist ein Vorschlag. Prüfe die Vorschau oder wähle ein anderes.",
+      "noQuotes": "Keine Zellen in Anführungszeichen",
+      "LF": "LF",
+      "CRLF": "CRLF",
+      "CR": "CR",
+      "mixed": "Gemischte Zeilenenden",
+      "none": "Keine Zeilenenden",
+      "bom": "UTF-8 BOM",
+      "quoteDouble": "Doppelte Anführungszeichen",
+      "quoteSingle": "Einfache Anführungszeichen",
+      "text": "Text",
+      "number": "Zahl",
+      "date": "Datum",
+      "boolean": "Wahrheitswert",
+      "emptyType": "Leer",
+      "mixedType": "Gemischt",
+      "columnFallback": "Spalte {n}",
+      "columnType": "{name}: {type}",
+      "previewCells": "Lange Zellen werden in dieser Vorschau gekürzt.",
+      "preview": "Erste Zeilen",
+      "previewNote": "Die Vorschau zeigt die ersten {n} Zeilen.",
+      "previewNoteOne": "Die Vorschau zeigt {n} Zeile, die erste.",
+      "previewOne": "Die Vorschau zeigt die erste Zeile.",
+      "sheetsLabel": "Tabellenblätter wählen",
+      "columnsLabel": "Spalten behalten",
+      "allSheets": "Alle Tabellenblätter",
+      "progress": "Wird gelesen: {done} von {total}",
+      "rowDetail": "Zeile {row}",
+      "mismatchDetail": "Die Spalten weichen in {table} ab.",
+      "expected": "Erwartet: {columns}",
+      "found": "Gefunden: {columns}",
+      "fileOrder": "Dateireihenfolge",
+      "moveUp": "Nach vorn verschieben",
+      "moveDown": "Nach hinten verschieben",
+      "sheetFallback": "Tabelle",
+      "sheetName": "sheet",
+      "zipName": "tables.zip",
+      "csvName": "table.csv",
+      "jsonName": "table.json",
+      "xlsxName": "tables.xlsx",
+      "partName": "part",
+      "splitValue": "Gruppe {n}",
+      "selection": "{file} / {sheet}",
+      "sheetsReady": "{n} Tabellenblätter bereit",
+      "sheetsReadyOne": "{n} Tabellenblatt bereit",
+      "format": "{n} Tabellen bereit",
+      "formatOne": "{n} Tabelle bereit",
+      "menuBadge": "XLS",
+      "actionHint.xlsx-csv": "Ein Ergebnis pro Datei, dazu eine ZIP-Datei",
+      "action.xlsx-csv": "Excel in CSV",
+      "actionHint.csv-xlsx": "Codes und lange Zahlen bleiben wie eingegeben",
+      "action.csv-xlsx": "CSV in Excel",
+      "actionHint.csv-json": "Ein Ergebnis pro Datei, dazu eine ZIP-Datei",
+      "action.csv-json": "CSV in JSON",
+      "actionHint.json-csv": "Ein Ergebnis pro Datei, dazu eine ZIP-Datei",
+      "action.json-csv": "JSON in CSV",
+      "actionHint.table-csv": "Ein Ergebnis pro Datei, dazu eine ZIP-Datei",
+      "action.table-csv": "TSV in CSV",
+      "actionHint.combine": "Tabellen mit passenden Spalten untereinander anfügen",
+      "action.combine": "CSV-Dateien zusammenführen",
+      "actionHint.split": "Nach Zeilenanzahl oder nach einer Spalte",
+      "action.split": "CSV aufteilen",
+      "actionHint.clean": "Leerzeichen am Rand, leere und doppelte Zeilen entfernen",
+      "action.clean": "Bereinigen",
+      "actionHint.inspect": "Vorschau von Zeilen und Spalten",
+      "action.inspect": "Inhalt ansehen",
+      "actionHint.combine-sheets": "Die Tabellenblätter in einer Tabelle untereinander anfügen",
+      "action.combine-sheets": "Tabellenblätter zusammenführen",
+      "sortType": "Lesen als",
+      "sortDirection": "Richtung",
+      "textSort": "Text",
+      "numberSort": "Zahl",
+      "dateSort": "ISO-Datum",
+      "autoSort": "Werte erkennen",
+      "asc": "Aufsteigend",
+      "desc": "Absteigend",
+      "addSort": "Spalte hinzufügen",
+      "removeRule": "Entfernen",
+      "addFilter": "Filter hinzufügen",
+      "filterOperation": "Zeilen behalten, in denen",
+      "filterValue": "Wert",
+      "contains": "Enthält",
+      "equals": "Ist gleich",
+      "empty": "Ist leer",
+      "not-empty": "Ist nicht leer",
+      "gt": "Größer als",
+      "gte": "Mindestens",
+      "lt": "Kleiner als",
+      "lte": "Höchstens",
+      "columnOrder": "Spaltenreihenfolge",
+      "moveColumnUp": "Nach vorn verschieben",
+      "moveColumnDown": "Nach hinten verschieben",
+      "previewTable": "Vorschautabelle",
+      "batchTransform": "Für jede Tabelle gelten dieselben Einstellungen. Mehrere Ergebnisse werden als ZIP-Datei heruntergeladen.",
+      "pairHelp": "Die erste Datei ist das Original, die zweite die aktualisierte Tabelle.",
+      "joinHelp": "Alle Zeilen der ersten Tabelle bleiben erhalten. Doppelte Suchschlüssel verwenden ihre erste Quellzeile.",
+      "headerHelp": "Die Erkennung von Überschriften ist ein Vorschlag. Wähle „Enthält Überschriften“ oder „Enthält Daten“, wenn die Vorschau falsch ist.",
+      "reportStatus": "Änderung",
+      "reportKey": "Schlüssel",
+      "reportColumn": "Spalte",
+      "reportBefore": "Vorher",
+      "reportAfter": "Nachher",
+      "reportSide": "Tabelle",
+      "reportCount": "Anzahl",
+      "addedStatus": "Hinzugefügt",
+      "removedStatus": "Entfernt",
+      "changedStatus": "Geändert",
+      "duplicateStatus": "Doppelter Schlüssel",
+      "unmatchedStatus": "Schlüssel ohne Treffer",
+      "leftSide": "Erste",
+      "rightSide": "Zweite",
+      "compareName": "Änderungen",
+      "compareCsv": "changes.csv",
+      "joinName": "Verknüpft",
+      "joinCsv": "joined.csv",
+      "joinAudit": "keys.csv",
+      "joinZip": "joined-tables.zip",
+      "comparisonCounts": "Hinzugefügt: {added}. Entfernt: {removedCount}. Geändert: {changed}.",
+      "joinCounts": "Ohne Treffer in der ersten: {left}. Ohne Treffer in der zweiten: {right}. Doppelt in der ersten: {duplicateLeft}. Doppelt in der zweiten: {duplicateRight}.",
+      "downloadReport": "Bericht herunterladen",
+      "action.sort": "Tabelle sortieren",
+      "actionHint.sort": "Nach mehreren Spalten, gleiche Werte behalten ihre Reihenfolge",
+      "question.sort": "Welche Spalten bestimmen die Reihenfolge?",
+      "help.sort": "Füge Spalten nach Priorität hinzu. Text bleibt im Ergebnis Text.",
+      "done.sort": "Deine Tabelle ist fertig.",
+      "buttonPlain.sort": "Sortierte CSV speichern",
+      "outcomePlain.sort": "Du erhältst **sortierte CSV-Dateien**, mehrere Tabellen in einer ZIP-Datei.",
+      "action.filter": "Tabelle filtern",
+      "actionHint.filter": "Spalten wählen, passende Zeilen behalten, Text ersetzen",
+      "question.filter": "Was soll in der Tabelle bleiben?",
+      "help.filter": "Alle Filter müssen zutreffen. Wähle Spalten und ordne sie, dann wähle Ersetzungen.",
+      "done.filter": "Deine Tabelle ist fertig.",
+      "buttonPlain.filter": "Gefilterte CSV speichern",
+      "outcomePlain.filter": "Du erhältst **gefilterte CSV-Dateien**, mehrere Tabellen in einer ZIP-Datei.",
+      "action.compare": "Tabellen vergleichen",
+      "actionHint.compare": "Hinzugefügte, entfernte und geänderte Zellen finden",
+      "question.compare": "Wie sollen die Zeilen zugeordnet werden?",
+      "help.compare": "Wähle Schlüssel oder Zeilenposition. Der Bericht nennt jede geänderte Spalte.",
+      "done.compare": "Deine Tabelle ist fertig.",
+      "buttonPlain.compare": "Änderungsbericht erstellen",
+      "outcomePlain.compare": "Du erhältst **einen Änderungsbericht** mit Vorher- und Nachher-Werten.",
+      "action.join": "Tabellen verknüpfen",
+      "actionHint.join": "Passende Schlüssel nachschlagen und Spalten übernehmen",
+      "question.join": "Welche Spalten verbinden die Tabellen?",
+      "help.join": "Wähle jeden Schlüssel und die Spalten, die aus der zweiten Tabelle übernommen werden.",
+      "done.join": "Deine Tabelle ist fertig.",
+      "buttonPlain.join": "Verknüpfte Tabellen erstellen",
+      "outcomePlain.join": "Du erhältst **eine ZIP-Datei** mit der verknüpften Tabelle und dem Schlüsselbericht."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "workbookBytes": "Vor dem Öffnen gilt eine Lesegrenze für Arbeitsmappen.",
+      "rowChars": "Lange Zeilen müssen vor dem Öffnen aufgeteilt werden.",
+      "columns": "Es gilt die Spaltengrenze von Excel.",
+      "splitFiles": "Die Anzahl der Dateien beim Aufteilen ist begrenzt.",
+      "duplicateRows": "Die Erkennung von Duplikaten ist begrenzt."
+    },
+    "errorMessages": {
+      "invalid-table": "Diese Tabelle konnte nicht gelesen werden. Prüfe die Datei und die Einstellungen.",
+      "ragged-rows": "Einige Zeilen haben andere Spalten. Prüfe die angezeigte Zeile.",
+      "column-mismatch": "Diese Spalten lassen sich nicht zuordnen. Prüfe auf doppelte oder abweichende Überschriften.",
+      "invalid-columns": "Spaltennamen sind leer oder doppelt. Korrigiere zuerst die Kopfzeile.",
+      "flatten-collision": "Einige Schlüssel mit Punkten überschneiden sich. Benenne diese JSON-Schlüssel zuerst um.",
+      "invalid-json": "Diese JSON-Objekte konnten nicht gelesen werden. Prüfe die Datei.",
+      "invalid-options": "Diese Auswahl passt nicht zusammen. Prüfe deine Einstellungen.",
+      "invalid-encoding": "Diese Kodierung passt nicht. Wähle eine andere Kodierung.",
+      "workbook-limit": "Diese Arbeitsmappe überschreitet die Lesegrenze. Exportiere zuerst kleinere Tabellenblätter.",
+      "formula-result-missing": "Eine Formel hat kein gespeichertes Ergebnis. Berechne die Arbeitsmappe zuerst neu und speichere sie.",
+      "cell-limit": "Eine Zelle überschreitet die Textgrenze von Excel. Speichere stattdessen als CSV.",
+      "row-limit": "Diese Zeile überschreitet die Lesegrenze. Teile zuerst lange Zellen auf.",
+      "column-limit": "Diese Tabelle hat zu viele Spalten. Wähle eine schmalere Tabelle.",
+      "group-limit": "Diese Aufteilung ergibt zu viele Dateien. Wähle größere Gruppen.",
+      "duplicate-limit": "Die Duplikaterkennung hat ihre Grenze erreicht. Teile die Tabelle zuerst auf.",
+      "storage-required": "Lokaler Speicher ist nicht verfügbar oder voll. Gib Speicher frei und versuche es erneut.",
+      "too-many-files": "Zu viele Dateien ausgewählt. Wähle weniger Dateien.",
+      "file-too-large": "Diese Datei überschreitet die Größengrenze. Wähle eine kleinere Datei.",
+      "cancelled": "Vorgang gestoppt. Beginne neu, wenn du bereit bist.",
+      "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie erneut.",
+      "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut.",
+      "internal-error": "Diese Tabelle konnte nicht fertig verarbeitet werden. Prüfe die Datei und versuche es erneut.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Versuche den Download erneut.",
+      "duplicate-key": "Ein Schlüssel kommt mehrfach vor. Korrigiere die Duplikate oder vergleiche nach Zeilenposition."
+    }
+  },
+  "presets": {
+    "xlsx-to-csv": {
+      "title": "Excel in CSV",
+      "h1": "Excel in CSV.",
+      "tagline": "Tabellenblätter einer Arbeitsmappe in CSV-Dateien umwandeln.",
+      "description": "Wähle Tabellenblätter aus deiner Excel-Arbeitsmappe und wandle sie auf diesem Gerät in CSV um, mehrere als ZIP. Formeln werden nicht neu berechnet.",
+      "answer": "Excel in CSV liest XLSX-Arbeitsmappen auf diesem Gerät und exportiert Tabellenblätter als CSV. Mehrere Arbeitsmappen werden einzeln verarbeitet, mit Einzelergebnissen und einer ZIP-Datei; mehrere Tabellenblätter einer Arbeitsmappe werden zusammen verpackt. Zellen verwenden gespeicherte Werte, Formeln werden nicht neu berechnet. Prüfe Datumsangaben und Formelergebnisse. Schlägt eine Arbeitsmappe fehl, laufen die anderen weiter.",
+      "steps": [
+        "Wandle die Tabellenblätter einer Arbeitsmappe in CSV-Dateien um.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich mehrere Dateien auswählen?",
+          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+        },
+        {
+          "q": "Was, wenn eine Datei nicht gelesen werden kann?",
+          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+        },
+        {
+          "q": "Was bekomme ich?",
+          "a": "Wähle die Tabellenblätter, die du aus deiner Arbeitsmappe brauchst. Jedes gewählte Tabellenblatt wird zu einer CSV-Datei, mehrere kommen in einer ZIP-Datei."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "csv-to-xlsx": {
+      "title": "CSV in Excel",
+      "h1": "CSV in Excel.",
+      "tagline": "Deine Tabellen in einer Arbeitsmappe.",
+      "description": "CSV- oder TSV-Dateien in einer Excel-Arbeitsmappe, ein Blatt pro Datei. Postleitzahlen, Telefonnummern und lange IDs bleiben standardmäßig erhalten.",
+      "answer": "Führe CSV- oder TSV-Dateien in einer Excel-Arbeitsmappe zusammen, mit einem Tabellenblatt pro Datei. Text bleibt Text, außer du wählst die Erkennung von Zahlen und Datumsangaben. Postleitzahlen, Telefonnummern und lange IDs behalten ihre Zeichen. Tabellen, die die Zeilengrenze eines Tabellenblatts überschreiten, werden auf einem weiteren Tabellenblatt fortgesetzt, ohne Zeilen zu verlieren.",
+      "steps": [
+        "Bring deine Tabellen in eine Arbeitsmappe.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was bekomme ich?",
+          "a": "Führe CSV- oder TSV-Dateien in einer Excel-Arbeitsmappe zusammen, mit einem Tabellenblatt pro Datei. Text bleibt Text, außer du wählst die Erkennung von Zahlen und Datumsangaben."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Bleiben Postleitzahlen und lange Zahlen wie eingegeben?",
+          "a": "Ja. Zellen bleiben Text, außer du schaltest die Erkennung von Zahlen und Datumsangaben ein, daher behalten Postleitzahlen, Telefonnummern und lange IDs jedes Zeichen."
+        }
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV in JSON",
+      "h1": "CSV in JSON.",
+      "tagline": "Tabellenzeilen in JSON-Objekte umwandeln.",
+      "description": "Wandle CSV-Zeilen auf diesem Gerät in ein JSON-Array von Objekten um. Die erste Zeile liefert die Schlüssel, Zellwerte bleiben Zeichenketten.",
+      "answer": "CSV in JSON liest Tabellen auf diesem Gerät und schreibt Arrays von Objekten. Die erste Zeile liefert die Schlüssel und Zellwerte bleiben Zeichenketten; doppelte oder leere Spaltennamen werden abgelehnt. Mehrere Dateien werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei. Die Erkennung nutzt Standardwerte für Kodierung und Trennzeichen; prüfe unsichere Dateien separat. Fehlgeschlagene Dateien halten die anderen nicht auf.",
+      "steps": [
+        "Wandle Tabellenzeilen in JSON-Objekte um.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich mehrere Dateien auswählen?",
+          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+        },
+        {
+          "q": "Was, wenn eine Datei nicht gelesen werden kann?",
+          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+        },
+        {
+          "q": "Was bekomme ich?",
+          "a": "Wandle CSV-Zeilen auf diesem Gerät in ein JSON-Array von Objekten um. Die erste Zeile liefert die Schlüssel, und Zellwerte bleiben Zeichenketten."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON in CSV",
+      "h1": "JSON in CSV.",
+      "tagline": "Bring dein JSON in Tabellenform.",
+      "description": "Wandle ein Array von Objekten oder zeilengetrenntes JSON in CSV um. Verschachtelte Felder werden zu Spalten mit Punkten, Arrays bleiben JSON-Text.",
+      "answer": "JSON in CSV liest Arrays von Objekten oder zeilengetrenntes JSON auf diesem Gerät. Verschachtelte Felder werden zu Spalten mit Punkten im Namen; Arrays behalten ihren JSON-Text, fehlende Werte werden zu leeren Zellen. Kollisionen von Namen mit Punkten werden abgelehnt, und Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Mehrere Dateien ergeben unabhängige Ergebnisse und eine ZIP-Datei. Eine fehlgeschlagene Datei hält die anderen nicht auf.",
+      "steps": [
+        "Bring dein JSON in Tabellenform.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich mehrere Dateien auswählen?",
+          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+        },
+        {
+          "q": "Was, wenn eine Datei nicht gelesen werden kann?",
+          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+        },
+        {
+          "q": "Was bekomme ich?",
+          "a": "Wandle ein Array von Objekten oder durch Zeilenumbrüche getrennte JSON-Objekte in CSV um. Verschachtelte Felder werden zu Spaltennamen mit Punkten, und Arrays behalten ihren JSON-Text."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "tsv-to-csv": {
+      "title": "TSV in CSV",
+      "h1": "TSV in CSV.",
+      "tagline": "Tabulatoren gegen Kommas tauschen. Text behalten.",
+      "description": "Wandle eine tabulatorgetrennte Tabelle auf diesem Gerät in kommagetrennte CSV um. Tabulatoren und Umbrüche in Anführungszeichen bleiben in ihren Zellen.",
+      "answer": "TSV in CSV liest tabulatorgetrennte Tabellen auf diesem Gerät. Tabulatoren und Zeilenumbrüche in Anführungszeichen bleiben in den Zellen; Textwerte behalten ihre Zeichen, und Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Zeilen mit abweichender Spaltenzahl werden abgelehnt. Mehrere Dateien werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei. Prüfe unsichere Kodierungen separat; eine fehlgeschlagene Datei hält die anderen nicht auf.",
+      "steps": [
+        "Tausche Tabulatoren gegen Kommas. Behalte den Text.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich mehrere Dateien auswählen?",
+          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade die Ergebnisse einzeln oder als eine ZIP-Datei herunter."
+        },
+        {
+          "q": "Was, wenn eine Datei nicht gelesen werden kann?",
+          "a": "Diese Datei erhält eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+        },
+        {
+          "q": "Was bekomme ich?",
+          "a": "Wandle eine tabulatorgetrennte Tabelle auf diesem Gerät in kommagetrennte CSV um. Tabulatoren und Zeilenumbrüche in Anführungszeichen bleiben in ihren Zellen."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "merge-csv": {
+      "title": "CSV-Dateien zusammenführen",
+      "h1": "CSV-Dateien zusammenführen.",
+      "tagline": "Passende Tabellen in einer Datei vereinen.",
+      "description": "Führe CSV, TSV oder Tabellenblätter auf diesem Gerät zu einer CSV-Tabelle zusammen. Spalten werden nach Überschrift zugeordnet, die Reihenfolge ist egal.",
+      "answer": "Führe CSV, TSV oder Tabellenblätter einer Arbeitsmappe auf diesem Gerät zu einer einzigen CSV-Tabelle zusammen. Spalten werden nach Überschrift zugeordnet, sodass auch Tabellen mit anderer Spaltenreihenfolge zusammenpassen. Eine Überschrift, die nur in einigen Tabellen vorkommt, erhält in den anderen leere Zellen. Überschriften erscheinen im Ergebnis einmal, und die Zeilen folgen der gewählten Dateireihenfolge.",
+      "steps": [
+        "Vereine passende Tabellen in einer Datei.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was bekomme ich?",
+          "a": "Führe CSV, TSV oder Tabellenblätter einer Arbeitsmappe auf diesem Gerät zu einer einzigen CSV-Tabelle zusammen. Spalten werden nach Überschrift zugeordnet, eine andere Spaltenreihenfolge ist also kein Problem."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Was, wenn die Dateien Spalten in anderer Reihenfolge haben?",
+          "a": "Spalten werden nach Überschrift zugeordnet, die Reihenfolge spielt also keine Rolle. Fehlt einer Datei eine Überschrift, bleiben die Zellen ihrer Zeilen in dieser Spalte leer."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "split-csv": {
+      "title": "CSV aufteilen",
+      "h1": "CSV aufteilen.",
+      "tagline": "Jeder Teil in einer eigenen CSV.",
+      "description": "Teile eine CSV, TSV oder ein Tabellenblatt in mehrere CSV-Dateien in einem ZIP auf, nach Zeilenanzahl oder Spaltenwert. Jede Datei behält die Kopfzeile.",
+      "answer": "Teile eine CSV, TSV oder ein Tabellenblatt einer Arbeitsmappe in mehrere CSV-Dateien in einer ZIP-Datei auf. Wähle eine Zeilenanzahl pro Teil oder gruppiere Zeilen nach dem Wert einer Spalte. Jede Datei behält die Kopfzeile. Gruppenwerte bleiben in den Daten, während sichere, nummerierte Dateinamen Namenskonflikte und Pfadzeichen vermeiden.",
+      "steps": [
+        "Gib jedem Teil eine eigene CSV.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was bekomme ich?",
+          "a": "Teile eine CSV, TSV oder ein Tabellenblatt einer Arbeitsmappe in mehrere CSV-Dateien in einer ZIP-Datei auf. Wähle eine Zeilenanzahl pro Teil oder gruppiere Zeilen nach dem Wert einer Spalte."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Behält jeder Teil die Kopfzeile?",
+          "a": "Ja. Jede Datei in der ZIP-Datei beginnt mit derselben Kopfzeile wie die Originaltabelle."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "remove-duplicate-rows": {
+      "title": "Doppelte Zeilen entfernen",
+      "h1": "Doppelte Zeilen entfernen.",
+      "tagline": "Von jeder Zeile eine Kopie behalten.",
+      "description": "Entferne exakt doppelte Zeilen aus einer CSV, TSV oder einem Tabellenblatt auf diesem Gerät. Wähle vorher, ob Leerzeichen und leere Zeilen wegfallen.",
+      "answer": "Entferne exakt doppelte Zeilen aus einer CSV, TSV oder einem Tabellenblatt einer Arbeitsmappe auf diesem Gerät. Wähle, ob zuerst Leerzeichen am Rand und leere Zeilen entfernt werden, und dann die Spalten, die du behalten willst. Der Arbeitsbereich zeigt, wie viele Zeilen jeder Schritt entfernt hat. Die Duplikatprüfung vergleicht vollständige Zeilen, bevor die gewählten Spalten gespeichert werden.",
+      "steps": [
+        "Behalte von jeder Zeile eine Kopie.",
+        "Prüfe die Vorschau und deine Auswahl.",
+        "Lade eine Kopie zum Behalten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was bekomme ich?",
+          "a": "Entferne exakt doppelte Zeilen aus einer CSV, TSV oder einem Tabellenblatt einer Arbeitsmappe auf diesem Gerät. Wähle, ob zuerst Leerzeichen am Rand und leere Zeilen entfernt werden, und dann die Spalten, die du behalten willst."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald das Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        },
+        {
+          "q": "Was gilt als Duplikat?",
+          "a": "Zeilen, deren Zellen alle exakt übereinstimmen. Schalte zuerst das Entfernen von Leerzeichen am Rand ein, wenn überzählige Leerzeichen nicht als Unterschied zählen sollen."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "sort-csv": {
+      "title": "CSV sortieren",
+      "h1": "Bring Ordnung in deine Zeilen.",
+      "tagline": "Spalten wählen. Gleiche Zeilen bleiben zusammen.",
+      "description": "Sortierte CSV aus CSV, TSV oder Excel auf deinem Gerät. Füge Spalten nach Priorität hinzu. Text bleibt im Ergebnis Text.",
+      "answer": "CSV sortieren ordnet CSV-, TSV- und Excel-Tabellen auf deinem Gerät nach einer oder mehreren Spalten. Wähle für jede Spalte die Sortierung als Text, Zahl, ISO-Datum oder erkannten Wert, aufsteigend oder absteigend. Gleiche Werte behalten ihre ursprüngliche Reihenfolge. Die Erkennung von Überschriften lässt sich übersteuern. Werte bleiben in der CSV-Ausgabe Text, und Zellen, die wie eine Formel beginnen, werden geschützt. Mehrere Tabellen werden als ZIP-Datei heruntergeladen.",
+      "steps": [
+        "Wähle deine Tabellen.",
+        "Füge Spalten nach Priorität hinzu. Text bleibt im Ergebnis Text.",
+        "Prüfe das Ergebnis und lade eine Kopie herunter."
+      ],
+      "faq": [
+        {
+          "q": "Ist die Sortierung stabil?",
+          "a": "Zeilen mit gleichen Sortierwerten behalten ihre ursprüngliche Reihenfolge, auch über temporäre Sortierläufe hinweg."
+        },
+        {
+          "q": "Wie werden Datumsangaben sortiert?",
+          "a": "Wähle „ISO-Datum“ für ISO-Kalenderdaten und Zeitstempel mit Zeitzone. Nicht erkannte Werte folgen bei aufsteigender Sortierung nach den gültigen Datumsangaben."
+        },
+        {
+          "q": "Kann ich große Tabellen sortieren?",
+          "a": "Dateien mit Trennzeichen werden in Abschnitten gelesen und in temporären Läufen sortiert. Beim Öffnen von Excel gilt weiterhin die bestehende Größengrenze für Arbeitsmappen."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "filter-csv": {
+      "title": "CSV filtern",
+      "h1": "Behalte die Zeilen, die du brauchst.",
+      "tagline": "Spalten wählen. Zeilen filtern. Text ersetzen.",
+      "description": "Gefilterte CSV aus CSV, TSV oder Excel auf deinem Gerät. Alle Filter müssen zutreffen. Wähle und ordne Spalten, dann wähle Ersetzungen.",
+      "answer": "CSV filtern behält passende Zeilen und gewählte Spalten aus CSV-, TSV- und Excel-Tabellen auf deinem Gerät. Behalte oder entferne Spalten, ordne die Ausgabe neu und kombiniere die Vergleiche „enthält“, „ist gleich“, „ist leer“ und numerische Vergleiche. Wörtliches Suchen und Ersetzen gilt nach dem Filtern in einer gewählten Spalte. Werte bleiben Text, und CSV-Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Mehrere Tabellen werden als ZIP-Datei heruntergeladen.",
+      "steps": [
+        "Wähle deine Tabellen.",
+        "Alle Filter müssen zutreffen. Wähle und ordne Spalten, dann wähle Ersetzungen.",
+        "Prüfe das Ergebnis und lade eine Kopie herunter."
+      ],
+      "faq": [
+        {
+          "q": "Müssen alle Zeilenfilter zutreffen?",
+          "a": "Ja, Filter werden mit UND (AND) verknüpft. „Enthält“ und „Ist gleich“ sind wörtliche Vergleiche, die Groß- und Kleinschreibung beachten."
+        },
+        {
+          "q": "Kann ich die Spalten neu ordnen?",
+          "a": "Wähle „Gewählte behalten“ und verschiebe die gewählten Spalten in die gewünschte Reihenfolge. „Gewählte entfernen“ lässt die übrigen Spalten in der ursprünglichen Reihenfolge."
+        },
+        {
+          "q": "Nutzt Suchen und Ersetzen ein Muster?",
+          "a": "Es ersetzt jedes exakte Vorkommen des Textes in einer Spalte. Reguläre Ausdrücke werden nicht ausgeführt."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "compare-csv": {
+      "title": "Tabellen vergleichen",
+      "h1": "Sieh, was sich geändert hat.",
+      "tagline": "Zwei Tabellen. Ein klarer Änderungsbericht.",
+      "description": "Vergleiche Tabellen aus CSV, TSV oder Excel auf deinem Gerät. Wähle Schlüssel oder Zeilenposition. Der Bericht nennt jede geänderte Spalte.",
+      "answer": "Tabellen vergleichen prüft zwei CSV-, TSV- oder Excel-Tabellen auf deinem Gerät anhand einer Schlüsselspalte oder der Zeilenposition. Die Spaltenüberschriften müssen übereinstimmen. Die Vorschau und der herunterladbare Bericht als CSV oder Excel zeigen hinzugefügte Zeilen, entfernte Zeilen und geänderte Zellen mit Spaltennamen sowie Vorher- und Nachher-Werten. Doppelte Schlüssel müssen korrigiert oder nach Position verglichen werden.",
+      "steps": [
+        "Wähle zwei Tabellen.",
+        "Wähle Schlüssel oder Zeilenposition. Der Bericht nennt jede geänderte Spalte.",
+        "Prüfe das Ergebnis und lade eine Kopie herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was passiert bei doppelten Schlüsseln?",
+          "a": "Der Vergleich nach Schlüssel stoppt, statt eine Zuordnung zu raten. Korrigiere doppelte Schlüssel oder vergleiche nach Zeilenposition."
+        },
+        {
+          "q": "Was wird als geändert markiert?",
+          "a": "Jede geänderte Zelle erhält eine Berichtszeile mit Spalte, altem und neuem Wert. Hinzugefügte und entfernte Zeilen listen ihre Zellen ebenfalls auf."
+        },
+        {
+          "q": "Kann ich Zeilen in unterschiedlicher Reihenfolge vergleichen?",
+          "a": "Die Zuordnung nach Schlüssel ignoriert die Zeilenreihenfolge. Die Zuordnung nach Position vergleicht die erste Zeile mit der ersten Zeile und geht der Reihe nach weiter."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    },
+    "merge-csv-by-column": {
+      "title": "Tabellen verknüpfen",
+      "h1": "Zwei Tabellen zusammenbringen.",
+      "tagline": "Eine Spalte abgleichen. Details übernehmen.",
+      "description": "Verknüpfe Tabellen aus CSV, TSV oder Excel auf deinem Gerät. Wähle jeden Schlüssel und die Spalten, die aus der zweiten Tabelle übernommen werden.",
+      "answer": "Tabellen verknüpfen ordnet zwei CSV-, TSV- oder Excel-Tabellen auf deinem Gerät über gewählte Schlüsselspalten einander zu. Jede Zeile der ersten Tabelle bleibt erhalten, und gewählte Spalten werden aus der zweiten Tabelle übernommen. Der Abgleich nutzt exakten Text, einschließlich Leerzeichen sowie Groß- und Kleinschreibung. Doppelte Suchschlüssel verwenden ihre erste Quellzeile. Eine ZIP-Datei enthält die verknüpfte CSV und einen Bericht über Schlüssel ohne Treffer und doppelte Schlüssel.",
+      "steps": [
+        "Wähle zwei Tabellen.",
+        "Wähle jeden Schlüssel und die Spalten, die aus der zweiten Tabelle übernommen werden.",
+        "Prüfe das Ergebnis und lade eine Kopie herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Zeilen bleiben nach dem Verknüpfen?",
+          "a": "Jede Zeile der ersten Tabelle bleibt erhalten, sortiert nach Schlüssel. Fehlende Suchwerte werden zu leeren Zellen."
+        },
+        {
+          "q": "Was, wenn ein Suchschlüssel zweimal vorkommt?",
+          "a": "Die erste Quellzeile liefert die Werte. Der Schlüsselbericht listet doppelte Schlüssel aus beiden Tabellen mit ihrer Anzahl auf."
+        },
+        {
+          "q": "Werden Schlüssel in Zahlen umgewandelt?",
+          "a": "Schlüssel werden als exakter Text abgeglichen. IDs mit führenden Nullen, Leerzeichen sowie Groß- und Kleinschreibung zählen."
+        },
+        {
+          "q": "Warum hat meine Telefonnummer einen Apostroph bekommen?",
+          "a": "„Für Tabellenprogramme schützen“ setzt standardmäßig einen Apostroph vor Zellen, die wie eine Formel beginnen. Wähle „Unverändert lassen“, um Nummern wie +86 138 0013 8000 so zu behalten, wie sie in der CSV stehen; ein Tabellenprogramm kann sie dann als Formel lesen."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "content": {
+    "title": "Datei-Prüfsumme",
+    "h1": "Prüfe deine Datei.",
+    "tagline": "Erstelle eine Prüfsumme. Vergleiche sie mit dem Original.",
+    "description": "Berechne SHA-256-, SHA-1- oder SHA-512-Prüfsummen auf deinem Gerät. Vergleiche einen erwarteten Wert und lade eine Prüfsummenliste für mehrere Dateien.",
+    "answer": "Datei-Prüfsumme berechnet SHA-256, SHA-1 oder SHA-512 für jede Datei auf deinem Gerät. Dateien werden in Blöcken in einem Worker gelesen, ohne ihren Inhalt hochzuladen. Füge einen erwarteten Hexadezimalwert ein, um auf Übereinstimmung zu prüfen. Mehrere Dateien erscheinen in einer Ergebnistabelle und einer herunterladbaren Prüfsummenliste. Eine passende Prüfsumme beweist nicht, dass eine Datei sicher ist.",
+    "featureList": [
+      "Jeder Dateityp",
+      "Lesen in Blöcken",
+      "Kein Datei-Upload"
+    ],
+    "steps": [
+      "Wähle die Dateien, die du prüfen willst.",
+      "Wähle eine Prüfsumme und vergleiche einen erwarteten Wert.",
+      "Lade die Prüfsummenliste herunter."
+    ],
+    "faq": [
+      {
+        "q": "Welche Prüfsumme soll ich wählen?",
+        "a": "SHA-256 ist voreingestellt. Wähle SHA-1 oder SHA-512, damit sie zu dem Wert passt, der mit deiner Datei geliefert wurde."
+      },
+      {
+        "q": "Heißt eine Übereinstimmung, dass die Datei sicher ist?",
+        "a": "Eine Übereinstimmung bestätigt, dass die Datei zur angegebenen Prüfsumme passt. Ob du ihr vertrauen kannst, hängt davon ab, woher dieser erwartete Wert stammt."
+      },
+      {
+        "q": "Kann ich mehrere Dateien prüfen?",
+        "a": "Jede Datei bekommt in einer Tabelle ihre eigene Prüfsumme. Lade sie zusammen als eine Prüfsummenliste herunter."
+      }
+    ],
+    "paramLabels": {
+      "algorithm": "Prüfsumme",
+      "sha256": "SHA-256",
+      "sha1": "SHA-1",
+      "sha512": "SHA-512",
+      "expected": "Erwartete Prüfsumme"
+    },
+    "ui": {
+      "action.checksum": "Datei-Prüfsumme",
+      "actionHint.checksum": "Datei mit einer erwarteten Prüfsumme vergleichen",
+      "menuBadge": "FILE",
+      "menuLine": "Prüfsummen erstellen und vergleichen.",
+      "openGroup": "Prüfsummen öffnen",
+      "bubbleIdle": "Leg deine Dateien ab.",
+      "dropHint": "Jeder Dateityp",
+      "unsupportedNext": "Wähle eine Datei zum Prüfen.",
+      "workspace": "Datei-Prüfsummen",
+      "working": "Wird geprüft…",
+      "ready": "Deine Prüfsummen sind fertig.",
+      "reset": "Neu beginnen",
+      "download": "Prüfsummen herunterladen",
+      "retry": "Erneut versuchen",
+      "file": "Datei",
+      "value": "Prüfsumme",
+      "match": "Stimmt überein",
+      "mismatch": "Stimmt nicht überein",
+      "none": "Kein Vergleichswert",
+      "invalidExpected": "Gib eine hexadezimale Prüfsumme in der gewählten Länge ein.",
+      "listName": "checksums.txt",
+      "question.checksum": "Stimmt deine Datei mit dem Original überein?",
+      "help.checksum": "Füge zum Vergleich eine erwartete Prüfsumme ein. Jede Datei bekommt ihr eigenes Ergebnis.",
+      "done.checksum": "Deine Prüfsummen sind fertig.",
+      "button.checksum": "Prüfsummen erstellen",
+      "outcome.checksum": "Du bekommst **eine Prüfsumme für jede Datei** und eine herunterladbare Liste.",
+      "*": "Jede Datei",
+      "text/plain": "Prüfsummenliste"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "invalid-options": "Diese Prüfsummen-Auswahl ist ungültig. Wähle SHA-256, SHA-1 oder SHA-512.",
+      "intake-invalid": "Diese Dateien können nicht geprüft werden. Wähle weniger Dateien.",
+      "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie noch einmal aus.",
+      "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
+      "cancelled": "Prüfung gestoppt. Beginne neu, wenn du so weit bist.",
+      "storage-required": "Der lokale Speicher ist nicht verfügbar. Wähle die Datei noch einmal aus.",
+      "internal-error": "Die Dateien konnten nicht geprüft werden. Wähle sie noch einmal aus.",
+      "export-failed": "Die Liste konnte nicht gespeichert werden. Versuch den Download noch einmal.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu."
+    }
+  },
+  "presets": {
+    "file-checksum": {
+      "title": "Datei-Prüfsumme erstellen",
+      "h1": "Erstelle eine Datei-Prüfsumme.",
+      "tagline": "Prüfe Dateien, bevor du sie verwendest.",
+      "description": "Erstelle eine Datei-Prüfsumme. Lies jede Datei in Blöcken auf deinem Gerät, vergleiche einen erwarteten Wert und speichere eine Prüfsummenliste.",
+      "answer": "„Datei-Prüfsumme erstellen“ liest jede Datei in Blöcken und berechnet SHA-256, SHA-1 oder SHA-512 auf deinem Gerät. Jede Datei erhält in einer Tabelle eine hexadezimale Prüfsumme. Füge einen erwarteten Wert ein, um ihn mit jedem Ergebnis zu vergleichen, und lade dann eine Prüfsummenliste herunter. Keine Datei wird hochgeladen. Eine übereinstimmende Prüfsumme allein belegt weder Vertrauenswürdigkeit noch Sicherheit.",
+      "steps": [
+        "Wähle eine Datei oder mehrere auf einmal.",
+        "Füge die erwartete hexadezimale Prüfsumme ein.",
+        "Prüfe die Übereinstimmung und speichere deine Liste."
+      ],
+      "faq": [
+        {
+          "q": "Beeinflusst der Dateiname die Prüfsumme?",
+          "a": "Nur der Inhalt der Datei beeinflusst die Prüfsumme. Wenn du eine Datei umbenennst, bleibt ihr Wert gleich."
+        },
+        {
+          "q": "Was passiert mit einer leeren Datei?",
+          "a": "Auch eine leere Datei hat eine gültige Prüfsumme. Sie erscheint in den Ergebnissen und in der Liste."
+        },
+        {
+          "q": "Können Dateinamen die Prüfsummenliste beschädigen?",
+          "a": "Steuerzeichen und Pfadtrennzeichen werden in den Dateinamen der Liste ersetzt. Die ursprünglichen Namen bleiben in der Tabelle sichtbar."
+        }
+      ]
+    },
+    "sha256-checksum": {
+      "title": "SHA-256-Prüfsumme",
+      "h1": "Prüfe eine SHA-256-Prüfsumme.",
+      "tagline": "Vergleiche deine Kopie mit dem erwarteten Wert.",
+      "description": "SHA-256-Prüfsumme. Lies jede Datei in Blöcken auf deinem Gerät, vergleiche einen erwarteten Wert und speichere eine Prüfsummenliste.",
+      "answer": "„SHA-256-Prüfsumme“ berechnet einen SHA-256-Hash für jede Datei und liest sie dafür schrittweise in einem Worker auf deinem Gerät. Füge einen erwarteten Hexadezimalwert ein, um zu sehen, ob er übereinstimmt. Mehrere Dateien werden einzeln geprüft und teilen sich eine herunterladbare Prüfsummenliste. SHA-1 und SHA-512 sind ebenfalls verfügbar. Übereinstimmende Prüfsummen bestätigen die Übereinstimmung mit dem erwarteten Wert, nicht die Sicherheit seiner Quelle.",
+      "steps": [
+        "Wähle eine Datei oder mehrere auf einmal.",
+        "Füge die erwartete hexadezimale Prüfsumme ein.",
+        "Prüfe die Übereinstimmung und speichere deine Liste."
+      ],
+      "faq": [
+        {
+          "q": "Braucht SHA-256 die ganze Datei im Speicher?",
+          "a": "Der Worker berechnet den Hash schrittweise über begrenzte Blöcke. Er lädt keine zweite vollständige Kopie für Web Crypto."
+        },
+        {
+          "q": "Kann ich Hexadezimalwerte in Großbuchstaben einfügen?",
+          "a": "Groß- und Kleinbuchstaben werden beim Hexadezimalvergleich gleich behandelt. Leerzeichen am Anfang und Ende werden ignoriert."
+        },
+        {
+          "q": "Findet das einen Virus?",
+          "a": "Es wird kein Virenscan durchgeführt. Prüfe die erwartete Prüfsumme anhand einer Quelle, der du vertraust."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "content": {
+    "title": "Kontoauszug in Excel",
+    "h1": "Kontoauszug in Excel.",
+    "tagline": "PDF ablegen. Zahlen prüfen. Exportieren.",
+    "description": "Wandle einen Kontoauszug als PDF in Excel oder CSV um. Prüfe Salden, bearbeite Zeilen und korrigiere Spalten vor dem Download.",
+    "answer": "Wandle Kontoauszüge als PDF mit markierbarem Text in Excel oder CSV um, auch passwortgeschützte Auszüge. Erkannt werden Dezimalpunkt oder Dezimalkomma, Tausendertrennzeichen, Beträge mit Vorzeichen und englische, niederländische oder französische Monatsnamen. Fehlende Jahre werden aus den gedruckten Daten des Auszugs übernommen. Prüfe Zeilen und Salden vor dem Export. Dateien bleiben auf deinem Gerät. Scans brauchen eine Textebene; die Saldoprüfung bestätigt nicht jeden Wert.",
+    "featureList": [
+      "Verarbeitung auf deinem Gerät",
+      "Kein Datei-Upload",
+      "Keine Anmeldung nötig"
+    ],
+    "steps": [
+      "Nutze ein PDF mit markierbarem Text. Gib das Passwort ein, falls danach gefragt wird.",
+      "Prüfe die Zeilen anhand deines Kontoauszugs.",
+      "Lade Excel oder CSV herunter. Die erste Seite ist kostenlos."
+    ],
+    "faq": [
+      {
+        "q": "Funktionieren Kontoauszüge mit Passwort?",
+        "a": "Ja, gib das PDF-Passwort auf diesem Gerät ein; es wird weder gespeichert noch hochgeladen. Das Werkzeug errät keine Passwörter und entfernt sie nicht aus der Originaldatei."
+      },
+      {
+        "q": "Welche Zahlenformate werden erkannt?",
+        "a": "Beträge können Dezimalpunkt oder Dezimalkomma haben, mit Komma, Punkt oder Leerzeichen als Tausendertrennzeichen und der Währung vor oder nach der Zahl. Getrennte Soll- und Haben-Spalten, Beträge mit Vorzeichen sowie CR- oder DR-Kennzeichen werden gelesen; prüfe die Richtung anhand deines Kontoauszugs."
+      },
+      {
+        "q": "Welche Datumsformate werden erkannt?",
+        "a": "Datumsangaben können Schrägstriche, Punkte, ISO-Daten mit dem Jahr zuerst oder englische, niederländische und französische Monatsnamen verwenden, auch abgekürzt und mit zweistelligen Jahren. Fehlende Jahre werden aus dem gedruckten Zeitraum oder Datum des Auszugs übernommen; wähle „Datumsreihenfolge“, wenn numerische Daten mehrdeutig sind."
+      },
+      {
+        "q": "Werden umbrochene Zeilen und mehrere Konten gelesen?",
+        "a": "Mehrzeilige Beschreibungen und mehrere Buchungstabellen können aus einem PDF gelesen werden. Prüfe jedes Konto anhand des Originals; ein erster Saldo ohne Anfangssaldo bleibt ungeprüft."
+      },
+      {
+        "q": "Kann ich eine Buchung korrigieren?",
+        "a": "Bearbeite Datum, Beschreibung, Soll, Haben und Saldo und prüfe dann die aktualisierten Summen. Du kannst Zeilen hinzufügen, löschen oder zusammenführen und Änderungen rückgängig machen."
+      },
+      {
+        "q": "Was, wenn die Spalten falsch aussehen?",
+        "a": "Wähle „Spalten korrigieren“, um Grenzen zu verschieben und jeder Spalte eine Rolle zuzuweisen. Beim Anwenden werden alle Seiten neu gelesen, und deine Änderungen werden ersetzt."
+      },
+      {
+        "q": "Verlässt mein Kontoauszug dieses Gerät?",
+        "a": "Dein PDF wird in deinem Browser gelesen. Dateiinhalte werden nicht hochgeladen."
+      },
+      {
+        "q": "Kann ich Excel herunterladen?",
+        "a": "Wähle Excel oder CSV und lade die erste Seite kostenlos herunter. Für den Export aller Seiten brauchst du die Option für alle Seiten."
+      },
+      {
+        "q": "Was sagt mir die Saldoprüfung?",
+        "a": "Sie vergleicht die Summen der Buchungen mit den gedruckten Salden. Eine Übereinstimmung prüft die Rechnung; Datum, Beschreibung und abgeleitete Beträge musst du trotzdem prüfen."
+      },
+      {
+        "q": "Was wird beim Verdecken ausgeblendet?",
+        "a": "Das Verdecken blendet lange Ziffernfolgen, IBANs, E-Mail-Adressen und Telefonnummern in Beschreibungen aus und behält, wo zutreffend, die letzten vier Ziffern. Namen bleiben stehen, prüfe den Export also vor dem Weitergeben."
+      },
+      {
+        "q": "Kann ich einen Scan verwenden?",
+        "a": "Scans ohne markierbaren Text werden nicht unterstützt, OCR ebenfalls nicht. Wähle ein PDF mit Textebene."
+      },
+      {
+        "q": "Brauche ich ein Benutzerkonto?",
+        "a": "Du kannst einen Kontoauszug ohne Benutzerkonto einlesen und die erste Seite exportieren."
+      },
+      {
+        "q": "Was steckt im Beispiel?",
+        "a": "Ein erfundener Kontoauszug der Willow Vale Bank für Alex Sample. Die Buchungen und Kontodaten sind fiktiv."
+      },
+      {
+        "q": "Kann ich offline arbeiten?",
+        "a": "Bleib beim ersten Einlesen eines Kontoauszugs online, damit das Excel-Modul laden kann. Sobald die Vorschau bereit ist, lass diese Seite geöffnet, um offline zu lesen und zu exportieren."
+      }
+    ],
+    "paramLabels": {
+      "password": "PDF-Passwort",
+      "dateOrder": "Datumsreihenfolge",
+      "auto": "Automatisch",
+      "mdy": "Monat / Tag / Jahr",
+      "dmy": "Tag / Monat / Jahr",
+      "ymd": "Jahr / Monat / Tag",
+      "format": "Exportformat",
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "redact": "Private Angaben verdecken"
+    },
+    "ui": {
+      "menuBadge": "PDF",
+      "actionHint.statement": "Zeilen und Salden prüfen, dann exportieren",
+      "action.statement": "Kontoauszug in Excel",
+      "accountRequirement": "Kein Benutzerkonto nötig.",
+      "browserStorage": "Temporäre Dateien nutzen den Browserspeicher oder den Arbeitsspeicher der Seite. „Neu beginnen“ versucht, sie zu löschen; geschlossene Tabs können Dateien bis zu einem späteren Besuch hinterlassen. Bezahlter Zugang speichert außerdem Lizenz- und Bezahldaten.",
+      "application/pdf": "PDF",
+      "text/csv": "CSV",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel (XLSX)",
+      "workspace": "Dein Kontoauszug",
+      "extract": "Kontoauszug einlesen",
+      "openPassword": "Kontoauszug öffnen",
+      "passwordPrivacy": "Dein Passwort wird nur auf diesem Gerät verwendet und weder gespeichert noch gesendet.",
+      "working": "Wird verarbeitet…",
+      "reset": "Neu beginnen",
+      "progress": "Seiten werden gelesen",
+      "previewNote": "Prüfe die Zeilen anhand deines PDFs. Stimmige Salden bestätigen nicht jeden Wert.",
+      "dateNote": "Wenn du die Datumsreihenfolge änderst, wird das PDF neu gelesen, und deine Änderungen werden ersetzt.",
+      "passed": "Die Salden stimmen",
+      "totals-verified": "Die Summen stimmen",
+      "failed": "{n} Zeilen bitte prüfen",
+      "failedOne": "{n} Zeile bitte prüfen",
+      "unavailable": "Keine Salden zum Prüfen",
+      "ok": "geprüft",
+      "mismatch": "Abweichungen",
+      "mismatchOne": "Abweichung",
+      "inferred": "abgeleitet",
+      "unchecked": "ungeprüft",
+      "export": "Excel herunterladen",
+      "exporting": "Wird verarbeitet…",
+      "exportSummary": "{exportedRows} von {totalRows} Zeilen exportiert.",
+      "exportSummaryOne": "{exportedRows} von {totalRows} Zeile exportiert.",
+      "truncated": "Der kostenlose Export umfasst die erste Seite.",
+      "summary": "Übersicht des Kontoauszugs",
+      "accountKind": "Konto",
+      "accountcard": "Kartenkonto",
+      "accountdeposit": "Einlagenkonto",
+      "accountunknown": "Unbekannt",
+      "swapDirections": "Beträge tauschen",
+      "rowOk": "OK",
+      "rowMismatch": "Bitte prüfen",
+      "rowInferred": "Abgeleitet",
+      "rowUnchecked": "Nicht geprüft",
+      "opening": "Anfangssaldo",
+      "closing": "Endsaldo",
+      "problemsFirst": "Markierte zuerst",
+      "grid": "Buchungen im Kontoauszug",
+      "gridHelp": "Mit den Pfeiltasten bewegst du dich. Drück Enter zum Bearbeiten, Tab zum Speichern oder Esc zum Abbrechen; ein Punkt markiert eine Änderung.",
+      "status": "Status",
+      "page": "Seite",
+      "actions": "Zeilenaktionen",
+      "edited": "Bearbeitet",
+      "emptyCell": "Leer",
+      "cellLabel": "{column}, Zeile {row}",
+      "editLabel": "{column} bearbeiten, Zeile {row}",
+      "deleteRow": "Zeile {row} löschen",
+      "insertRow": "Zeile unter {row} einfügen",
+      "mergeRow": "Zeile {row} mit der vorherigen Zeile zusammenführen",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "emptyRows": "Keine Zeilen mehr übrig. Mach etwas rückgängig oder füge eine Zeile hinzu.",
+      "addRow": "Zeile hinzufügen",
+      "invalidAmount": "Dieser Betrag ist ungültig. Nutze das Zahlenformat des Kontoauszugs oder lass das Feld leer.",
+      "invalidDate": "Dieses Datum ist ungültig. Nutze JJJJ-MM-TT oder lass das Feld leer.",
+      "fixColumns": "Spalten korrigieren",
+      "columnsHelp": "Verschiebe die Linien und wähle die Rolle jeder Spalte. Beim Anwenden dieses Layouts werden alle Seiten neu gelesen, und deine Änderungen werden ersetzt.",
+      "applyColumns": "Spalten anwenden",
+      "closeColumns": "Editor schließen",
+      "addColumn": "Spalte teilen",
+      "removeColumn": "Spalte entfernen",
+      "columnRole": "Rolle für Spalte {column}",
+      "boundary": "Grenze {column}",
+      "ignore": "Ignorieren",
+      "amount": "Betrag",
+      "pageLabel": "Seite des Kontoauszugs",
+      "pageOption": "Seite {page}",
+      "geometry": "Text des Kontoauszugs und Spaltengrenzen",
+      "exportAll": "Alle Seiten exportieren",
+      "aggregateFailed": "Die gedruckten Summen weichen ab. Prüfe die Zeilen.",
+      "closingFailed": "Der Endsaldo weicht ab. Prüfe die Zeilen.",
+      "exportDate": "Datum",
+      "exportAccount": "Konto",
+      "exportSecondaryDate": "Buchungs- / Valutadatum",
+      "exportReference": "Referenz",
+      "secondaryDate": "Buchungs- / Valutadatum",
+      "reference": "Referenz",
+      "exportDescription": "Beschreibung",
+      "exportDebit": "Soll",
+      "exportCredit": "Haben",
+      "exportBalance": "Saldo",
+      "exportPage": "Quellseite",
+      "exportCheck": "Prüfung",
+      "exportSheet": "Buchungen",
+      "menuLine": "Zeilen prüfen, dann Excel herunterladen.",
+      "bubbleIdle": "Leg deinen Auszug ab.",
+      "dropHint": "PDF · Markierbarer Text",
+      "example.before": "01/02  Cedar-Markt 1        98.02   1,729.33\n01/03  Gehaltseingang 2   311.53   2,040.86\n01/04  U-Bahn-Ticket 3     88.73   1,952.13",
+      "example.after": "Datum|Beschreibung|Soll|Haben|Saldo\n2026-01-02|Cedar-Markt 1|98.02||1,729.33\n2026-01-03|Gehaltseingang 2||311.53|2,040.86\n2026-01-04|U-Bahn-Ticket 3|88.73||1,952.13",
+      "example.note": "Die Salden stimmen",
+      "help": "Hilfe zum Kontoauszug öffnen",
+      "openGroup": "Kontoauszug öffnen",
+      "unsupportedNext": "Wähle ein PDF mit markierbarem Text.",
+      "helpSymbol": "?",
+      "controls": "Dateisteuerung",
+      "exportControls": "Exportoptionen",
+      "reviewControls": "Steuerung für die Prüfung",
+      "done": "Fertig in {time}",
+      "exportCsv": "CSV herunterladen"
+    },
+    "sampleLabels": {
+      "statement": "Beispiel ausprobieren"
+    },
+    "limitLabels": {
+      "exportPages": "Der kostenlose Export umfasst die erste Seite des Kontoauszugs."
+    },
+    "featureLabels": {
+      "export-all-pages": "Alle Seiten exportieren",
+      "redact": "Private Angaben verdecken"
+    },
+    "errorMessages": {
+      "file-too-large": "Diese Datei überschreitet die Größenbegrenzung. Wähle eine kleinere Datei.",
+      "too-many-files": "Es wurde mehr als eine Datei ausgewählt. Wähle ein einzelnes PDF.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Versuch es noch einmal.",
+      "no-text-layer": "Es wurde kein markierbarer Text gefunden. Wähle ein PDF mit Textebene.",
+      "no-table-found": "Es wurde keine Tabelle gefunden. Markiere eine mit „Spalten korrigieren“.",
+      "invalid-columns": "Die Spalten überlappen sich oder brauchen Rollen. Wähle eine Datumsspalte und Betragsspalten mit getrennten Grenzen.",
+      "invalid-table": "Die Buchungstabelle konnte nicht gelesen werden. Lies das PDF erneut ein.",
+      "invalid-format": "Dieses Format ist nicht verfügbar. Wähle Excel oder CSV.",
+      "feature-required": "Kostenpflichtige Optionen sind noch nicht verfügbar. Wähle eine kostenlose Option.",
+      "password-required": "Dieses PDF braucht ein Passwort. Gib es ein, um deinen Kontoauszug zu lesen.",
+      "wrong-password": "Mit diesem Passwort ließ sich das PDF nicht öffnen. Versuch es noch einmal.",
+      "invalid-pdf": "Dieses PDF konnte nicht gelesen werden. Wähle ein gültiges PDF.",
+      "cancelled": "Einlesen abgebrochen. Du kannst es noch einmal versuchen.",
+      "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuch es noch einmal oder wähle ein anderes PDF.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
+      "file-unavailable": "Die lokale Datei konnte nicht gelesen werden. Wähle sie noch einmal aus.",
+      "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
+      "asset-unavailable": "Das Excel-Modul konnte nicht geladen werden. Stell die Verbindung wieder her und lies den Kontoauszug erneut ein."
+    }
+  },
+  "presets": {}
+}

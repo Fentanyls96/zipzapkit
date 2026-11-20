@@ -1,0 +1,806 @@
+{
+  "content": {
+    "title": "Kit de données",
+    "h1": "Place à vos données.",
+    "tagline": "Convertissez, fusionnez et nettoyez vos tableaux.",
+    "description": "Convertissez Excel, CSV et JSON, fusionnez des tableaux aux mêmes colonnes, nettoyez ou divisez des fichiers. Vérifiez vos données sur votre appareil.",
+    "answer": "Le kit de données convertit, trie, filtre, compare et joint des tableaux CSV, TSV et Excel sur votre appareil. La conversion JSON, le nettoyage des lignes, la fusion et la division sont aussi disponibles. Les données délimitées sont lues par morceaux ; les classeurs Excel ont une limite de taille. Par défaut, le texte reste du texte. Les exports CSV protègent par défaut les cellules qui commencent comme une formule. L’outil utilise les valeurs enregistrées des formules d’origine.",
+    "featureList": [
+      "Toutes les actions gratuites",
+      "Aucun envoi de fichier",
+      "Par défaut, le texte reste du texte"
+    ],
+    "steps": [
+      "Choisissez un tableau et une action.",
+      "Vérifiez les lignes et vos réglages.",
+      "Enregistrez une copie. Gardez vos originaux."
+    ],
+    "faq": [
+      {
+        "q": "Mes identifiants resteront-ils du texte ?",
+        "a": "Par défaut, les valeurs CSV restent du texte dans Excel. Activez la détection pour lire les nombres simples et les dates ISO."
+      },
+      {
+        "q": "Que devient le JSON imbriqué ?",
+        "a": "Les objets donnent des noms de colonnes avec points ; les valeurs de type tableau gardent leur texte JSON. Les noms avec points qui se chevauchent sont signalés."
+      },
+      {
+        "q": "Et si les colonnes diffèrent ?",
+        "a": "La fusion associe les colonnes par en-tête, donc un ordre différent ne pose pas de problème. Un en-tête présent dans certains tableaux seulement laisse des cellules vides dans les autres."
+      },
+      {
+        "q": "Puis-je choisir l’encodage ?",
+        "a": "L’espace de travail affiche le format détecté avant la conversion. Choisissez un autre encodage si l’aperçu semble incorrect."
+      },
+      {
+        "q": "Comment les formules sont-elles traitées ?",
+        "a": "Par défaut, les exports CSV ajoutent une apostrophe devant les cellules qui commencent comme une formule, sauf pour les nombres simples avec signe. Les cellules XLSX utilisent les valeurs enregistrées, sans exécuter les formules."
+      },
+      {
+        "q": "Quelles sont les limites ?",
+        "a": "Les fichiers peuvent atteindre 400 MB ; l’ouverture des classeurs Excel est limitée à 50 MB. Une division produit au plus 500 fichiers, et la suppression des doublons suit jusqu’à 250000 lignes distinctes."
+      },
+      {
+        "q": "Puis-je travailler hors ligne ?",
+        "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Les gros traitements ont besoin d’espace libre dans le stockage local."
+      },
+      {
+        "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+        "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+      }
+    ],
+    "paramLabels": {
+      "previewOnly": "Aperçu des premières lignes",
+      "mode": "Action",
+      "keepText": "Cellules commençant par + − = @",
+      "encoding": "Encodage",
+      "delimiter": "Séparateur",
+      "quote": "Guillemets",
+      "detectTypes": "Détecter nombres et dates",
+      "sheets": "Feuilles",
+      "trim": "Supprimer les espaces en trop",
+      "empty": "Supprimer les lignes vides",
+      "duplicates": "Supprimer les lignes en double",
+      "columns": "Colonnes",
+      "splitMode": "Diviser par",
+      "every": "Lignes par fichier",
+      "column": "Colonne de regroupement",
+      "auto": "Détecter",
+      ",": "Virgule",
+      "\t": "Tabulation",
+      ";": "Point-virgule",
+      "|": "Barre verticale",
+      "\"": "Guillemets doubles",
+      "'": "Guillemets simples",
+      "rows": "Nombre de lignes",
+      "value": "Valeur de colonne",
+      "utf-8": "UTF-8",
+      "utf-16le": "UTF-16 LE",
+      "utf-16be": "UTF-16 BE",
+      "windows-1252": "Windows 1252",
+      "windows-1251": "Windows 1251",
+      "iso-8859-2": "ISO 8859-2",
+      "xlsx-csv": "Excel en CSV",
+      "csv-xlsx": "CSV en Excel",
+      "csv-json": "CSV en JSON",
+      "json-csv": "JSON en CSV",
+      "table-csv": "TSV en CSV",
+      "combine": "Fusionner des fichiers CSV",
+      "split": "Diviser CSV",
+      "clean": "Supprimer les lignes en double",
+      "inspect": "Voir le contenu",
+      "sortKeys": "Colonnes de tri",
+      "filters": "Filtres de lignes",
+      "header": "Première ligne",
+      "yes": "Contient des en-têtes",
+      "no": "Contient des données",
+      "columnMode": "Choisir les colonnes",
+      "keep": "Garder la sélection",
+      "drop": "Retirer la sélection",
+      "replaceColumn": "Remplacer dans la colonne",
+      "find": "Texte à chercher",
+      "replacement": "Remplacer par",
+      "matchBy": "Associer les lignes par",
+      "key": "Colonne clé",
+      "position": "Position de ligne",
+      "rightKey": "Autre colonne clé",
+      "leftTable": "Premier tableau",
+      "rightTable": "Deuxième tableau",
+      "joinColumns": "Colonnes à reprendre",
+      "reportFormat": "Format du rapport",
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "sort": "Trier le tableau",
+      "filter": "Filtrer le tableau",
+      "compare": "Comparer les tableaux",
+      "join": "Joindre les tableaux"
+    },
+    "ui": {
+      "question.split-value": "Quelle colonne doit regrouper les lignes ?",
+      "help.split-value": "Les lignes ayant la même valeur vont dans le même fichier.",
+      "done.split-value": "Vos fichiers sont prêts.",
+      "fileBadgeOther": "FILE",
+      "retry": "Réessayer",
+      "question.xlsx-csv": "Quelles feuilles voulez-vous ?",
+      "help.xlsx-csv": "Choisissez les feuilles à convertir en fichiers CSV.",
+      "buttonPlain.xlsx-csv": "Créer les fichiers CSV",
+      "outcomePlain.xlsx-csv": "Vous obtiendrez **des fichiers CSV** pour les feuilles choisies.",
+      "done.xlsx-csv": "Vos fichiers sont prêts.",
+      "question.csv-xlsx": "Cela vous semble correct ?",
+      "help.csv-xlsx": "Vérifiez les réglages détectés et l’aperçu avant de créer votre fichier Excel.",
+      "buttonPlain.csv-xlsx": "Convertir en Excel",
+      "outcomePlain.csv-xlsx": "Vous obtiendrez **un fichier Excel**.",
+      "done.csv-xlsx": "Votre fichier Excel est prêt.",
+      "question.csv-json": "Cela vous semble correct ?",
+      "help.csv-json": "Vérifiez l’aperçu. Chaque ligne devient un objet.",
+      "buttonPlain.csv-json": "Convertir en JSON",
+      "outcomePlain.csv-json": "Vous obtiendrez **un fichier JSON**.",
+      "done.csv-json": "Votre fichier est prêt.",
+      "question.json-csv": "Cela vous semble correct ?",
+      "help.json-csv": "Vérifiez l’aperçu. Les objets deviennent des lignes et des colonnes.",
+      "buttonPlain.json-csv": "Convertir en CSV",
+      "outcomePlain.json-csv": "Vous obtiendrez **un fichier CSV**.",
+      "done.json-csv": "Votre fichier est prêt.",
+      "question.table-csv": "Cela vous semble correct ?",
+      "help.table-csv": "Vérifiez l’aperçu. Dans le fichier enregistré, les tabulations deviennent des virgules.",
+      "buttonPlain.table-csv": "Convertir en CSV",
+      "outcomePlain.table-csv": "Vous obtiendrez **un fichier CSV**.",
+      "done.table-csv": "Votre fichier est prêt.",
+      "question.combine": "Dans quel ordre placer les tableaux ?",
+      "help.combine": "Placez les fichiers dans l’ordre. Les colonnes correspondantes s’empilent dans un seul tableau.",
+      "buttonPlain.combine": "Fusionner les tableaux",
+      "outcomePlain.combine": "Vous obtiendrez **un fichier CSV** avec les colonnes correspondantes réunies.",
+      "done.combine": "Votre fichier est prêt.",
+      "question.combine-sheets": "Quelles feuilles réunir ?",
+      "help.combine-sheets": "Choisissez des feuilles aux mêmes colonnes pour les empiler dans un seul tableau.",
+      "buttonPlain.combine-sheets": "Fusionner les feuilles",
+      "outcomePlain.combine-sheets": "Vous obtiendrez **un fichier CSV** réunissant les feuilles choisies.",
+      "done.combine-sheets": "Votre fichier est prêt.",
+      "question.split": "Combien de lignes par fichier ?",
+      "help.split": "Choisissez le nombre de lignes par fichier. Chaque fichier garde les en-têtes de colonnes.",
+      "buttonPlain.split": "Diviser le CSV",
+      "outcomePlain.split": "Vous obtiendrez **des fichiers CSV** dans un ZIP.",
+      "done.split": "Vos fichiers sont prêts.",
+      "question.clean": "Que faut-il nettoyer ?",
+      "help.clean": "Choisissez les options de nettoyage et les colonnes à garder.",
+      "buttonPlain.clean": "Nettoyer le CSV",
+      "outcomePlain.clean": "Vous obtiendrez **un fichier CSV** avec le nettoyage choisi.",
+      "done.clean": "Votre fichier est prêt.",
+      "question.inspect": "Que voulez-vous vérifier ?",
+      "help.inspect": "Parcourez les feuilles et prévisualisez leurs lignes et colonnes.",
+      "buttonPlain.inspect": "Actualiser l’aperçu",
+      "outcomePlain.inspect": "Vous verrez **un aperçu du tableau**.",
+      "done.inspect": "Votre aperçu est prêt.",
+      "button.xlsx-csv": "Créer {n} fichiers CSV",
+      "button.xlsx-csvOne": "Créer {n} fichier CSV",
+      "button.combine": "Fusionner {n} tableaux",
+      "button.combineOne": "Fusionner {n} tableau",
+      "button.combine-sheets": "Fusionner {n} feuilles",
+      "button.combine-sheetsOne": "Fusionner {n} feuille",
+      "button.split": "Diviser en {n} fichiers",
+      "button.splitOne": "Diviser en {n} fichier",
+      "outcome.xlsx-csv": "Vous obtiendrez **{n} fichiers CSV** dans un ZIP.",
+      "outcome.xlsx-csvOne": "Vous obtiendrez **{n} fichier CSV**.",
+      "outcome.csv-xlsx": "Vous obtiendrez **un fichier Excel** de {n} feuilles.",
+      "outcome.csv-xlsxOne": "Vous obtiendrez **un fichier Excel** de {n} feuille.",
+      "outcome.split": "Vous obtiendrez **{n} fichiers CSV** dans un ZIP.",
+      "outcome.splitOne": "Vous obtiendrez **{n} fichier CSV** dans un ZIP.",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "application/json": "JSON",
+      "application/x-ndjson": "NDJSON",
+      "application/zip": "ZIP",
+      "workspace": "Vos données",
+      "bubbleIdle": "Déposez vos tableaux.",
+      "dropHint": "Excel, CSV, TSV ou JSON",
+      "menuLine": "Convertir, fusionner et nettoyer des tableaux.",
+      "openGroup": "Ouvrir des données",
+      "unsupportedNext": "Choisissez un tableau ou un classeur.",
+      "accountRequirement": "Aucun compte requis.",
+      "browserStorage": "Les fichiers temporaires restent dans le stockage du navigateur ou dans la mémoire de la page. « Recommencer » vide cet espace de travail.",
+      "loading": "Ouverture des lignes…",
+      "working": "Traitement…",
+      "ready": "Choisissez votre tableau",
+      "inBox": "{n} tableaux chargés",
+      "inBoxOne": "{n} tableau chargé",
+      "counting": "Comptage des lignes…",
+      "partial": "{rows} lignes affichées",
+      "partialOne": "{rows} ligne affichée",
+      "previewColumns": "Colonnes {first} à {last}",
+      "refresh": "Actualiser",
+      "noSelection": "Gardez au moins un choix.",
+      "status": "{rows} lignes, {columns} colonnes",
+      "statusOneRow": "{rows} ligne, {columns} colonnes",
+      "statusOneColumn": "{rows} lignes, {columns} colonne",
+      "statusOneRowOneColumn": "{rows} ligne, {columns} colonne",
+      "removedOne": "{n} doublon supprimé",
+      "trimmedOne": "Espaces en trop retirés sur {n} ligne",
+      "emptyRemovedOne": "{n} ligne vide supprimée",
+      "duplicatesRemovedOne": "{n} doublon supprimé",
+      "keptOne": "{n} ligne conservée",
+      "removed": "{n} doublons supprimés",
+      "trimmed": "Espaces en trop retirés sur {n} lignes",
+      "emptyRemoved": "{n} lignes vides supprimées",
+      "duplicatesRemoved": "{n} doublons supprimés",
+      "kept": "{n} lignes conservées",
+      "convert": "Convertir",
+      "combine": "Fusionner",
+      "clean": "Nettoyer",
+      "split": "Diviser",
+      "inspect": "Voir le contenu",
+      "download": "Télécharger",
+      "reset": "Recommencer",
+      "cancel": "Annuler",
+      "done": "Terminé en {time}",
+      "help": "Ouvrir l’aide sur les tableaux",
+      "helpSymbol": "?",
+      "helpText": "Le texte reste du texte, sauf si vous activez la détection des nombres et des dates.",
+      "flattenHelp": "Le JSON imbriqué utilise des clés avec points. Les valeurs de type tableau gardent leur texte JSON.",
+      "formulaHelp": "Par défaut, en CSV, les cellules qui commencent comme une formule reçoivent une apostrophe. Les cellules Excel utilisent des valeurs texte.",
+      "optionLabel.keepText.false": "Protéger pour les tableurs",
+      "optionHelp.keepText.false": "Ajoute une apostrophe devant les cellules qui commencent comme une formule, pour qu’Excel et Google Sheets les lisent comme du texte.",
+      "optionLabel.keepText.true": "Conserver tel quel",
+      "optionHelp.keepText.true": "Garde les numéros de téléphone et le texte tels qu’écrits pour d’autres programmes, mais un tableur peut lire certaines cellules comme des formules.",
+      "typesHelp": "La détection lit les nombres simples et les dates ISO. Les dates ambiguës restent du texte.",
+      "orderHelp": "Les tableaux sont fusionnés dans l’ordre affiché.",
+      "detected": "Détecté : {encoding}, {delimiter}, {quote}, {lineEnding}",
+      "encodingGuess": "L’encodage est une suggestion. Confirmez-le ou choisissez-en un autre.",
+      "encodingOverride": "L’encodage choisi est appliqué.",
+      "delimiterGuess": "Le séparateur est une suggestion. Vérifiez l’aperçu ou choisissez-en un autre.",
+      "noQuotes": "Aucune cellule entre guillemets",
+      "LF": "LF",
+      "CRLF": "CRLF",
+      "CR": "CR",
+      "mixed": "Fins de ligne mixtes",
+      "none": "Aucune fin de ligne",
+      "bom": "UTF-8 BOM",
+      "quoteDouble": "Guillemets doubles",
+      "quoteSingle": "Guillemets simples",
+      "text": "Texte",
+      "number": "Nombre",
+      "date": "Date",
+      "boolean": "Booléen",
+      "emptyType": "Vide",
+      "mixedType": "Mixte",
+      "columnFallback": "Colonne {n}",
+      "columnType": "{name} : {type}",
+      "previewCells": "Les cellules longues sont raccourcies dans cet aperçu.",
+      "preview": "Premières lignes",
+      "previewNote": "L’aperçu montre les {n} premières lignes.",
+      "previewNoteOne": "L’aperçu montre {n} ligne, la première.",
+      "previewOne": "L’aperçu montre la première ligne.",
+      "sheetsLabel": "Choisir les feuilles",
+      "columnsLabel": "Colonnes à garder",
+      "allSheets": "Toutes les feuilles",
+      "progress": "Lecture : {done} sur {total}",
+      "rowDetail": "Ligne {row}",
+      "mismatchDetail": "Les colonnes diffèrent dans {table}.",
+      "expected": "Attendu : {columns}",
+      "found": "Trouvé : {columns}",
+      "fileOrder": "Ordre des fichiers",
+      "moveUp": "Placer avant",
+      "moveDown": "Placer après",
+      "sheetFallback": "Tableau",
+      "sheetName": "sheet",
+      "zipName": "tables.zip",
+      "csvName": "table.csv",
+      "jsonName": "table.json",
+      "xlsxName": "tables.xlsx",
+      "partName": "part",
+      "splitValue": "Groupe {n}",
+      "selection": "{file} / {sheet}",
+      "sheetsReady": "{n} feuilles prêtes",
+      "sheetsReadyOne": "{n} feuille prête",
+      "format": "{n} tableaux prêts",
+      "formatOne": "{n} tableau prêt",
+      "menuBadge": "XLS",
+      "actionHint.xlsx-csv": "Un résultat par fichier, plus un ZIP",
+      "action.xlsx-csv": "Excel en CSV",
+      "actionHint.csv-xlsx": "Codes et longs numéros restent tels que saisis",
+      "action.csv-xlsx": "CSV en Excel",
+      "actionHint.csv-json": "Un résultat par fichier, plus un ZIP",
+      "action.csv-json": "CSV en JSON",
+      "actionHint.json-csv": "Un résultat par fichier, plus un ZIP",
+      "action.json-csv": "JSON en CSV",
+      "actionHint.table-csv": "Un résultat par fichier, plus un ZIP",
+      "action.table-csv": "TSV en CSV",
+      "actionHint.combine": "Empiler des tableaux aux mêmes colonnes",
+      "action.combine": "Fusionner des fichiers CSV",
+      "actionHint.split": "Par nombre de lignes ou par colonne",
+      "action.split": "Diviser CSV",
+      "actionHint.clean": "Retirer espaces en trop, lignes vides et doublons",
+      "action.clean": "Nettoyer",
+      "actionHint.inspect": "Aperçu des lignes et colonnes",
+      "action.inspect": "Voir le contenu",
+      "actionHint.combine-sheets": "Empiler les feuilles dans un seul tableau",
+      "action.combine-sheets": "Fusionner les feuilles",
+      "sortType": "Lire comme",
+      "sortDirection": "Sens",
+      "textSort": "Texte",
+      "numberSort": "Nombre",
+      "dateSort": "Date ISO",
+      "autoSort": "Détecter les valeurs",
+      "asc": "Du premier au dernier",
+      "desc": "Du dernier au premier",
+      "addSort": "Ajouter une colonne",
+      "removeRule": "Retirer",
+      "addFilter": "Ajouter un filtre",
+      "filterOperation": "Garder les lignes où",
+      "filterValue": "Valeur",
+      "contains": "Contient",
+      "equals": "Est égal à",
+      "empty": "Est vide",
+      "not-empty": "N’est pas vide",
+      "gt": "Supérieur à",
+      "gte": "Au moins",
+      "lt": "Inférieur à",
+      "lte": "Au plus",
+      "columnOrder": "Ordre des colonnes",
+      "moveColumnUp": "Placer avant",
+      "moveColumnDown": "Placer après",
+      "previewTable": "Tableau d’aperçu",
+      "batchTransform": "Les mêmes réglages s’appliquent à chaque tableau. Plusieurs résultats se téléchargent dans un ZIP.",
+      "pairHelp": "Le premier fichier est l’original ; le deuxième est le tableau mis à jour.",
+      "joinHelp": "Toutes les lignes du premier tableau sont gardées. Les clés de recherche en double utilisent leur première ligne source.",
+      "headerHelp": "La détection des en-têtes est une suggestion. Choisissez « Contient des en-têtes » ou « Contient des données » si l’aperçu est incorrect.",
+      "reportStatus": "Modification",
+      "reportKey": "Clé",
+      "reportColumn": "Colonne",
+      "reportBefore": "Avant",
+      "reportAfter": "Après",
+      "reportSide": "Tableau",
+      "reportCount": "Nombre",
+      "addedStatus": "Ajouté",
+      "removedStatus": "Supprimé",
+      "changedStatus": "Modifié",
+      "duplicateStatus": "Clé en double",
+      "unmatchedStatus": "Clé sans correspondance",
+      "leftSide": "Premier",
+      "rightSide": "Deuxième",
+      "compareName": "Modifications",
+      "compareCsv": "changes.csv",
+      "joinName": "Jointure",
+      "joinCsv": "joined.csv",
+      "joinAudit": "keys.csv",
+      "joinZip": "joined-tables.zip",
+      "comparisonCounts": "Ajoutés : {added}. Supprimés : {removedCount}. Modifiés : {changed}.",
+      "joinCounts": "Sans correspondance dans le premier : {left}. Sans correspondance dans le deuxième : {right}. En double dans le premier : {duplicateLeft}. En double dans le deuxième : {duplicateRight}.",
+      "downloadReport": "Télécharger le rapport",
+      "action.sort": "Trier le tableau",
+      "actionHint.sort": "Trier sur plusieurs colonnes, égalités gardées dans l’ordre",
+      "question.sort": "Quelles colonnes fixent l’ordre ?",
+      "help.sort": "Ajoutez les colonnes par ordre de priorité. Le texte reste du texte dans le résultat.",
+      "done.sort": "Votre tableau est prêt.",
+      "buttonPlain.sort": "Enregistrer le CSV trié",
+      "outcomePlain.sort": "Vous obtiendrez **des fichiers CSV triés** ; plusieurs tableaux arrivent dans un ZIP.",
+      "action.filter": "Filtrer le tableau",
+      "actionHint.filter": "Choisir des colonnes, garder des lignes, remplacer du texte",
+      "question.filter": "Que doit garder le tableau ?",
+      "help.filter": "Tous les filtres doivent correspondre. Choisissez et réordonnez les colonnes, puis les remplacements.",
+      "done.filter": "Votre tableau est prêt.",
+      "buttonPlain.filter": "Enregistrer le CSV filtré",
+      "outcomePlain.filter": "Vous obtiendrez **des fichiers CSV filtrés** ; plusieurs tableaux arrivent dans un ZIP.",
+      "action.compare": "Comparer les tableaux",
+      "actionHint.compare": "Trouver les cellules ajoutées, supprimées et modifiées",
+      "question.compare": "Comment associer les lignes ?",
+      "help.compare": "Choisissez des clés ou la position de ligne. Le rapport nomme chaque colonne modifiée.",
+      "done.compare": "Votre tableau est prêt.",
+      "buttonPlain.compare": "Créer le rapport de modifications",
+      "outcomePlain.compare": "Vous obtiendrez **un rapport de modifications** avec les valeurs avant et après.",
+      "action.join": "Joindre les tableaux",
+      "actionHint.join": "Chercher les clés communes et reprendre des colonnes",
+      "question.join": "Quelles colonnes relient les tableaux ?",
+      "help.join": "Choisissez chaque clé et les colonnes à reprendre du deuxième tableau.",
+      "done.join": "Votre tableau est prêt.",
+      "buttonPlain.join": "Créer les tableaux joints",
+      "outcomePlain.join": "Vous obtiendrez **un ZIP** avec le tableau joint et le rapport des clés."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "workbookBytes": "Une limite de lecture s’applique au classeur avant l’ouverture.",
+      "rowChars": "Les lignes longues doivent être divisées avant l’ouverture.",
+      "columns": "La limite de colonnes d’Excel s’applique.",
+      "splitFiles": "Le nombre de fichiers d’une division est limité.",
+      "duplicateRows": "Le suivi des doublons est limité."
+    },
+    "errorMessages": {
+      "invalid-table": "Impossible de lire ce tableau. Vérifiez le fichier et les réglages.",
+      "ragged-rows": "Certaines lignes n’ont pas les mêmes colonnes. Vérifiez la ligne indiquée.",
+      "column-mismatch": "Impossible d’associer ces colonnes. Cherchez des en-têtes répétés ou différents.",
+      "invalid-columns": "Des noms de colonnes sont vides ou répétés. Corrigez d’abord l’en-tête.",
+      "flatten-collision": "Des clés avec points se chevauchent. Renommez d’abord ces clés JSON.",
+      "invalid-json": "Impossible de lire ces objets JSON. Vérifiez le fichier.",
+      "invalid-options": "Ces choix ne sont pas compatibles. Vérifiez vos réglages.",
+      "invalid-encoding": "Cet encodage ne convient pas. Choisissez-en un autre.",
+      "workbook-limit": "Ce classeur dépasse la limite de lecture. Exportez d’abord des feuilles plus petites.",
+      "formula-result-missing": "Une formule n’a pas de résultat enregistré. Recalculez et enregistrez d’abord le classeur.",
+      "cell-limit": "Une cellule dépasse la limite de texte d’Excel. Enregistrez plutôt en CSV.",
+      "row-limit": "Cette ligne dépasse la limite de lecture. Divisez d’abord les cellules longues.",
+      "column-limit": "Ce tableau a trop de colonnes. Choisissez un tableau plus étroit.",
+      "group-limit": "Cette division crée trop de fichiers. Choisissez des groupes plus grands.",
+      "duplicate-limit": "Le suivi des doublons a atteint sa limite. Divisez d’abord le tableau.",
+      "storage-required": "Le stockage local est indisponible ou plein. Libérez de l’espace et réessayez.",
+      "too-many-files": "Trop de fichiers ont été choisis. Choisissez-en moins.",
+      "file-too-large": "Ce fichier dépasse la limite de taille. Choisissez un fichier plus petit.",
+      "cancelled": "Travail arrêté. Recommencez quand vous voulez.",
+      "file-not-found": "Le fichier local a été supprimé. Choisissez-le à nouveau.",
+      "file-unavailable": "Le fichier local est indisponible. Choisissez-le à nouveau.",
+      "internal-error": "Impossible de terminer ce tableau. Vérifiez le fichier et réessayez.",
+      "unknown-operation": "Cette action n’est pas disponible. Recommencez.",
+      "export-failed": "Impossible d’enregistrer le téléchargement. Téléchargez à nouveau.",
+      "duplicate-key": "Une clé apparaît plusieurs fois. Corrigez les doublons ou comparez par position de ligne."
+    }
+  },
+  "presets": {
+    "xlsx-to-csv": {
+      "title": "Excel en CSV",
+      "h1": "Excel en CSV.",
+      "tagline": "Transformez les feuilles d’un classeur en fichiers CSV.",
+      "description": "Chaque feuille choisie devient un CSV, plusieurs arrivent dans un ZIP. Valeurs enregistrées, formules non recalculées. Original intact, sur cet appareil.",
+      "answer": "Excel en CSV lit les classeurs XLSX sur cet appareil et exporte les feuilles en CSV. Plusieurs classeurs sont traités séparément, avec des résultats individuels et un ZIP ; les feuilles d’un même classeur sont regroupées. Les cellules utilisent les valeurs enregistrées et les formules ne sont pas recalculées. Vérifiez les dates et les résultats de formules. Un classeur en échec n’arrête pas les autres.",
+      "steps": [
+        "Transformez les feuilles d’un classeur en fichiers CSV.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément, dans l’ordre. Téléchargez les résultats un par un ou dans un ZIP."
+        },
+        {
+          "q": "Et si un fichier ne peut pas être lu ?",
+          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+        },
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Choisissez les feuilles dont vous avez besoin dans votre classeur. Chaque feuille choisie devient un CSV, et plusieurs arrivent dans un ZIP."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "csv-to-xlsx": {
+      "title": "CSV en Excel",
+      "h1": "CSV en Excel.",
+      "tagline": "Réunissez vos tableaux dans un seul classeur.",
+      "description": "Des fichiers CSV ou TSV dans un classeur Excel, une feuille par fichier. Le texte reste du texte : codes postaux, numéros et identifiants longs intacts.",
+      "answer": "Réunissez des fichiers CSV ou TSV dans un seul classeur Excel, avec une feuille par fichier. Le texte reste du texte, sauf si vous choisissez la détection des nombres et des dates. Les codes postaux, numéros de téléphone et identifiants longs gardent leurs caractères. Les tableaux qui dépassent la limite de lignes d’une feuille continuent sur une autre feuille, sans perdre de lignes.",
+      "steps": [
+        "Réunissez vos tableaux dans un seul classeur.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Réunissez des fichiers CSV ou TSV dans un seul classeur Excel, avec une feuille par fichier. Le texte reste du texte, sauf si vous choisissez la détection des nombres et des dates."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Les codes postaux et les longs numéros restent-ils tels que saisis ?",
+          "a": "Oui. Les cellules restent du texte, sauf si vous activez la détection des nombres et des dates ; les codes postaux, numéros de téléphone et identifiants longs gardent donc tous leurs caractères."
+        }
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV en JSON",
+      "h1": "CSV en JSON.",
+      "tagline": "Transformez les lignes d’un tableau en objets JSON.",
+      "description": "CSV en tableau d’objets JSON, sur cet appareil. Clés tirées de la première ligne, valeurs en chaînes. Noms de colonnes vides ou répétés refusés.",
+      "answer": "CSV en JSON lit les fichiers CSV sur cet appareil et écrit des tableaux d’objets JSON. La première ligne fournit les clés et les valeurs des cellules restent des chaînes ; les noms de colonnes répétés ou vides sont refusés. Plusieurs fichiers sont traités séparément, avec des téléchargements individuels et un ZIP. La détection utilise des valeurs par défaut pour l’encodage et le séparateur ; vérifiez à part les fichiers douteux. Un fichier en échec n’arrête pas les autres.",
+      "steps": [
+        "Transformez les lignes d’un tableau en objets JSON.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément, dans l’ordre. Téléchargez les résultats un par un ou dans un ZIP."
+        },
+        {
+          "q": "Et si un fichier ne peut pas être lu ?",
+          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+        },
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Convertissez des lignes CSV en tableau d’objets JSON sur cet appareil. La première ligne fournit les clés, et les valeurs des cellules restent des chaînes."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        }
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON en CSV",
+      "h1": "JSON en CSV.",
+      "tagline": "Donnez à votre JSON une forme de tableau.",
+      "description": "Du JSON en CSV : champs imbriqués en colonnes avec points, valeurs de type tableau en texte JSON, valeurs manquantes vides, formules protégées par défaut.",
+      "answer": "JSON en CSV lit, sur cet appareil, des tableaux d’objets ou du JSON séparé par des sauts de ligne. Les champs imbriqués deviennent des colonnes avec points ; les valeurs de type tableau gardent leur texte JSON et les valeurs manquantes deviennent des cellules vides. Les collisions de noms avec points sont refusées et les cellules qui commencent comme une formule sont protégées par défaut. Plusieurs fichiers donnent des résultats indépendants et un ZIP. Un fichier en échec n’arrête pas les autres.",
+      "steps": [
+        "Donnez à votre JSON une forme de tableau.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément, dans l’ordre. Téléchargez les résultats un par un ou dans un ZIP."
+        },
+        {
+          "q": "Et si un fichier ne peut pas être lu ?",
+          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+        },
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Convertissez en CSV un tableau d’objets ou des objets JSON séparés par des sauts de ligne. Les champs imbriqués deviennent des noms de colonnes avec points, et les valeurs de type tableau gardent leur texte JSON."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "tsv-to-csv": {
+      "title": "TSV en CSV",
+      "h1": "TSV en CSV.",
+      "tagline": "Remplacez les tabulations par des virgules. Gardez le texte.",
+      "description": "Un tableau à tabulations en CSV à virgules, sur cet appareil. Tabulations et sauts de ligne entre guillemets restent dans leur cellule.",
+      "answer": "TSV en CSV lit des tableaux séparés par des tabulations sur cet appareil. Les tabulations et sauts de ligne entre guillemets restent dans les cellules ; les valeurs texte gardent leurs caractères et les cellules qui commencent comme une formule sont protégées par défaut. Les lignes dont le nombre de colonnes diffère sont refusées. Plusieurs fichiers sont traités séparément, avec des téléchargements individuels et un ZIP. Vérifiez à part les encodages douteux ; un fichier en échec n’arrête pas les autres.",
+      "steps": [
+        "Remplacez les tabulations par des virgules. Gardez le texte.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément, dans l’ordre. Téléchargez les résultats un par un ou dans un ZIP."
+        },
+        {
+          "q": "Et si un fichier ne peut pas être lu ?",
+          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+        },
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Convertissez un tableau séparé par des tabulations en CSV séparé par des virgules, sur cet appareil. Les tabulations et sauts de ligne entre guillemets restent dans leur cellule."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "merge-csv": {
+      "title": "Fusionner des fichiers CSV",
+      "h1": "Fusionner des fichiers CSV.",
+      "tagline": "Réunissez des tableaux correspondants dans un seul fichier.",
+      "description": "CSV, TSV ou feuilles en un seul CSV, sur cet appareil. Colonnes associées par en-tête, quel que soit l’ordre ; cellules vides si une colonne manque.",
+      "answer": "Fusionnez des CSV, des TSV ou des feuilles de classeur en un seul tableau CSV sur cet appareil. Les colonnes sont associées par en-tête : des tableaux aux colonnes dans un autre ordre s’alignent donc aussi. Un en-tête présent dans certains tableaux seulement laisse des cellules vides dans les autres. Les en-têtes apparaissent une seule fois dans le résultat, et les lignes suivent l’ordre de fichiers choisi.",
+      "steps": [
+        "Réunissez des tableaux correspondants dans un seul fichier.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Fusionnez des CSV, des TSV ou des feuilles de classeur en un seul tableau CSV sur cet appareil. Les colonnes sont associées par en-tête, donc un ordre différent ne pose pas de problème."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Et si les colonnes des fichiers sont dans un ordre différent ?",
+          "a": "Les colonnes sont associées par en-tête, donc l’ordre n’a pas d’importance. Si un en-tête manque dans un fichier, les lignes de ce fichier ont des cellules vides dans cette colonne."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "split-csv": {
+      "title": "Diviser CSV",
+      "h1": "Diviser CSV.",
+      "tagline": "Donnez à chaque partie son propre CSV.",
+      "description": "Un CSV, un TSV ou une feuille en plusieurs CSV dans un ZIP, par nombre de lignes ou par valeur de colonne. Chaque fichier garde l’en-tête.",
+      "answer": "Divisez un CSV, un TSV ou une feuille de classeur en plusieurs fichiers CSV dans un ZIP. Choisissez un nombre de lignes par partie, ou regroupez les lignes selon la valeur d’une colonne. Chaque fichier garde l’en-tête. Les valeurs de groupe restent dans les données, et des noms de fichiers numérotés et sûrs évitent les collisions et les caractères de chemin.",
+      "steps": [
+        "Donnez à chaque partie son propre CSV.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Divisez un CSV, un TSV ou une feuille de classeur en plusieurs fichiers CSV dans un ZIP. Choisissez un nombre de lignes par partie, ou regroupez les lignes selon la valeur d’une colonne."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Chaque partie garde-t-elle la ligne d’en-tête ?",
+          "a": "Oui. Chaque fichier du ZIP commence par le même en-tête que le tableau d’origine."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "remove-duplicate-rows": {
+      "title": "Supprimer les lignes en double",
+      "h1": "Supprimer les lignes en double.",
+      "tagline": "Gardez un seul exemplaire de chaque ligne.",
+      "description": "Supprimez les lignes en double exactes d’un CSV, TSV ou d’une feuille, sur cet appareil. Retrait des espaces et lignes vides en option. Colonnes au choix.",
+      "answer": "Supprimez les lignes en double exactes d’un CSV, d’un TSV ou d’une feuille de classeur sur cet appareil. Choisissez de retirer d’abord les espaces en trop et les lignes vides, puis sélectionnez les colonnes à garder. L’espace de travail indique combien de lignes chaque étape a supprimées. La recherche de doublons compare des lignes complètes avant l’enregistrement des colonnes choisies.",
+      "steps": [
+        "Gardez un seul exemplaire de chaque ligne.",
+        "Vérifiez l’aperçu et vos choix.",
+        "Téléchargez une copie à conserver."
+      ],
+      "faq": [
+        {
+          "q": "Qu’est-ce que je vais obtenir ?",
+          "a": "Supprimez les lignes en double exactes d’un CSV, d’un TSV ou d’une feuille de classeur sur cet appareil. Choisissez de retirer d’abord les espaces en trop et les lignes vides, puis sélectionnez les colonnes à garder."
+        },
+        {
+          "q": "Puis-je travailler hors ligne ?",
+          "a": "Une fois l’outil prêt, le traitement n’a pas besoin de connexion. Gardez la page ouverte."
+        },
+        {
+          "q": "Qu’est-ce qui compte comme doublon ?",
+          "a": "Les lignes dont toutes les cellules correspondent exactement. Activez d’abord la suppression des espaces en trop si les espaces parasites ne doivent pas compter comme des différences."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "sort-csv": {
+      "title": "Trier un CSV",
+      "h1": "Mettez les lignes dans l’ordre.",
+      "tagline": "Choisissez des colonnes. Gardez ensemble les lignes égales.",
+      "description": "Triez des CSV, TSV ou Excel sur votre appareil, en CSV. Ajoutez des colonnes par ordre de priorité. Le texte reste du texte dans le résultat.",
+      "answer": "Trier un CSV classe des tableaux CSV, TSV et Excel sur votre appareil selon une ou plusieurs colonnes. Pour chaque colonne, choisissez un tri en texte, nombre, date ISO ou valeur détectée, dans un sens ou dans l’autre. Les valeurs égales gardent leur ordre d’origine. La détection des en-têtes peut être corrigée. Dans le CSV produit, les valeurs restent du texte et les cellules qui commencent comme une formule sont protégées. Plusieurs tableaux se téléchargent dans un ZIP.",
+      "steps": [
+        "Choisissez vos tableaux.",
+        "Ajoutez les colonnes par ordre de priorité. Le texte reste du texte dans le résultat.",
+        "Vérifiez le résultat et téléchargez une copie."
+      ],
+      "faq": [
+        {
+          "q": "Le tri est-il stable ?",
+          "a": "Les lignes ayant les mêmes valeurs de tri gardent leur ordre d’origine, y compris entre les séquences triées temporaires."
+        },
+        {
+          "q": "Comment les dates sont-elles triées ?",
+          "a": "Choisissez « Date ISO » pour les dates de calendrier ISO et les horodatages avec fuseau horaire. En ordre croissant, les valeurs non reconnues viennent après les dates valides."
+        },
+        {
+          "q": "Puis-je trier de grands tableaux ?",
+          "a": "Les fichiers délimités sont lus par morceaux et triés en séquences temporaires. L’ouverture des fichiers Excel garde sa limite de taille de classeur."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "filter-csv": {
+      "title": "Filtrer un CSV",
+      "h1": "Gardez les lignes dont vous avez besoin.",
+      "tagline": "Choisissez des colonnes. Filtrez les lignes. Remplacez du texte.",
+      "description": "Filtrez des CSV, TSV ou Excel sur votre appareil. Tous les filtres doivent correspondre. Choisissez et réordonnez les colonnes, puis les remplacements.",
+      "answer": "Filtrer un CSV garde les lignes correspondantes et les colonnes choisies de tableaux CSV, TSV et Excel sur votre appareil. Gardez ou retirez des colonnes, réordonnez le résultat et combinez des comparaisons « contient », « est égal à », « vide » et numériques. La recherche et le remplacement littéral s’appliquent à une colonne choisie, après le filtrage. Les valeurs restent du texte et les cellules CSV qui commencent comme une formule sont protégées par défaut. Plusieurs tableaux se téléchargent dans un ZIP.",
+      "steps": [
+        "Choisissez vos tableaux.",
+        "Tous les filtres doivent correspondre. Choisissez et réordonnez les colonnes, puis les remplacements.",
+        "Vérifiez le résultat et téléchargez une copie."
+      ],
+      "faq": [
+        {
+          "q": "Tous les filtres de lignes doivent-ils correspondre ?",
+          "a": "Oui, les filtres sont combinés avec ET (AND). « Contient » et « Est égal à » sont des comparaisons littérales sensibles à la casse."
+        },
+        {
+          "q": "Puis-je réordonner les colonnes ?",
+          "a": "Choisissez « Garder la sélection », puis placez les colonnes sélectionnées dans l’ordre voulu. « Retirer la sélection » garde les autres colonnes dans l’ordre d’origine."
+        },
+        {
+          "q": "Rechercher et remplacer utilise-t-il un motif ?",
+          "a": "Il remplace chaque occurrence exacte du texte dans une colonne. Les expressions régulières ne sont pas exécutées."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "compare-csv": {
+      "title": "Comparer des tableaux",
+      "h1": "Voyez ce qui a changé.",
+      "tagline": "Deux tableaux. Un rapport de modifications clair.",
+      "description": "Comparez des tableaux CSV, TSV ou Excel sur votre appareil. Choisissez des clés ou la position de ligne. Le rapport nomme chaque colonne modifiée.",
+      "answer": "Comparer des tableaux vérifie deux tableaux CSV, TSV ou Excel sur votre appareil, à l’aide d’une colonne clé ou de la position des lignes. Les en-têtes de colonnes doivent correspondre. L’aperçu et le rapport téléchargeable en CSV ou Excel indiquent les lignes ajoutées, les lignes supprimées et les cellules modifiées, avec le nom de leur colonne et les valeurs avant et après. Les clés en double doivent être corrigées ou comparées par position.",
+      "steps": [
+        "Choisissez deux tableaux.",
+        "Choisissez des clés ou la position de ligne. Le rapport nomme chaque colonne modifiée.",
+        "Vérifiez le résultat et téléchargez une copie."
+      ],
+      "faq": [
+        {
+          "q": "Que se passe-t-il avec des clés en double ?",
+          "a": "La comparaison par clé s’arrête au lieu de deviner une correspondance. Corrigez les clés en double ou comparez par position de ligne."
+        },
+        {
+          "q": "Qu’est-ce qui est marqué comme modifié ?",
+          "a": "Chaque cellule modifiée a une ligne dans le rapport, avec sa colonne, l’ancienne valeur et la nouvelle. Les lignes ajoutées et supprimées listent aussi leurs cellules."
+        },
+        {
+          "q": "Puis-je comparer des lignes dans un ordre différent ?",
+          "a": "L’association par clé ignore l’ordre des lignes. L’association par position compare la première ligne avec la première ligne, et ainsi de suite dans l’ordre."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    },
+    "merge-csv-by-column": {
+      "title": "Joindre des tableaux",
+      "h1": "Réunissez deux tableaux.",
+      "tagline": "Associez une colonne. Reprenez les détails.",
+      "description": "Joignez des tableaux CSV, TSV ou Excel sur votre appareil. Choisissez chaque clé et les colonnes à reprendre du deuxième tableau.",
+      "answer": "Joindre des tableaux associe deux tableaux CSV, TSV ou Excel selon les colonnes clés choisies, sur votre appareil. Toutes les lignes du premier tableau sont gardées, et les colonnes choisies du deuxième tableau y sont ajoutées. L’association utilise le texte exact, espaces et casse compris. Les clés de recherche en double utilisent leur première ligne source. Un ZIP contient le CSV joint et un rapport des clés sans correspondance et en double.",
+      "steps": [
+        "Choisissez deux tableaux.",
+        "Choisissez chaque clé et les colonnes à reprendre du deuxième tableau.",
+        "Vérifiez le résultat et téléchargez une copie."
+      ],
+      "faq": [
+        {
+          "q": "Quelles lignes restent après la jointure ?",
+          "a": "Toutes les lignes du premier tableau restent, triées par clé. Les valeurs de recherche manquantes deviennent des cellules vides."
+        },
+        {
+          "q": "Et si une clé de recherche apparaît deux fois ?",
+          "a": "La première ligne source fournit les valeurs. Le rapport des clés liste les clés en double des deux tableaux, avec leur nombre."
+        },
+        {
+          "q": "Les clés sont-elles converties en nombres ?",
+          "a": "Les clés sont comparées comme du texte exact. Les zéros en tête des identifiants, les espaces et la casse comptent."
+        },
+        {
+          "q": "Pourquoi une apostrophe est-elle apparue devant mon numéro de téléphone ?",
+          "a": "Par défaut, « Protéger pour les tableurs » ajoute une apostrophe devant les cellules qui commencent comme une formule. Choisissez « Conserver tel quel » pour garder des numéros comme +86 138 0013 8000 tels qu’écrits dans le CSV, même si un tableur peut alors les lire comme une formule."
+        }
+      ]
+    }
+  }
+}

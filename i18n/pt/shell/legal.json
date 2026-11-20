@@ -1,0 +1,209 @@
+{
+  "terms": {
+    "slug": "terms",
+    "title": "Termos de Serviço",
+    "description": "Termos de uso da ferramenta de extratos do ZipZapKit no navegador, incluindo seus limites, a revisão dos resultados e compras futuras.",
+    "lastUpdated": "2026-11-16",
+    "introduction": "Estes termos se aplicam quando você usa o ZipZapKit. Ao usar o site, você concorda com estes termos.",
+    "sections": [
+      {
+        "id": "operator",
+        "title": "Quem opera o site",
+        "paragraphs": [
+          "ZipZapKit, operado por um desenvolvedor independente. Contato: support@zipzapkit.com."
+        ]
+      },
+      {
+        "id": "service",
+        "title": "O que a ferramenta faz hoje",
+        "paragraphs": [
+          "Atualmente, o ZipZapKit oferece uma ferramenta para extratos bancários em PDF. Ela lê PDFs com texto selecionável, permite revisar e editar os lançamentos e as colunas extraídos e exporta arquivos Excel ou CSV. Documentos escaneados sem camada de texto não são compatíveis; OCR não está incluído.",
+          "Os arquivos são processados no seu navegador. O aplicativo não envia seus arquivos, os nomes dos arquivos nem os valores extraídos deles para nossos servidores nem para mais ninguém. Não é necessário ter conta nem fazer login.",
+          "Todos os recursos disponíveis atualmente são gratuitos. As exportações gratuitas incluem a primeira página do extrato. Os recursos pagos, entre eles exportar todas as páginas e ocultar dados de conta e de contato, ainda não estão disponíveis.",
+          "O extrato de exemplo é fictício. As identidades, os dados de conta e os lançamentos dele são sintéticos."
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Revise cada resultado",
+        "paragraphs": [
+          "O analisador pode errar. Datas, descrições, valores, a direção dos lançamentos e a detecção de colunas podem conter erros ou omissões. Um saldo que confere verifica a aritmética; isso não prova que o extrato foi lido corretamente.",
+          "Revise a prévia e cada exportação em relação ao extrato original antes de usar ou compartilhar os resultados. Você é responsável por decidir se o resultado é adequado para a sua finalidade.",
+          "A ferramenta é fornecida no estado em que se encontra, sem garantia de exatidão, completude ou adequação. Ela não constitui assessoria contábil, fiscal ou jurídica."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "Use arquivos que você tem permissão para processar",
+        "paragraphs": [
+          "Processe apenas arquivos que você tem o direito de usar. Não use o site para atividades ilegais nem para interferir no site ou em outros visitantes."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Dados locais e privacidade",
+        "paragraphs": [
+          "Redefinir limpa o espaço de trabalho e tenta remover as cópias temporárias de arquivos dele. Na próxima vez que você abrir este site no mesmo navegador, ele tentará remover arquivos temporários deixados por uma falha, um recarregamento ou uma aba fechada; alguns navegadores ou problemas de armazenamento podem adiar isso até uma visita posterior. Fechar uma aba não garante a exclusão imediata. A Política de Privacidade explica a limpeza manual, os dados de requisições da hospedagem e as mensagens ao suporte."
+        ],
+        "links": [
+          {
+            "label": "Ler a Política de Privacidade",
+            "href": "/privacy/"
+          }
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Compras futuras e reembolsos",
+        "paragraphs": [
+          "Hoje não há processo de pagamento. Quando os recursos pagos forem lançados, um terceiro que atuará como revendedor oficial (merchant of record) cuidará das compras, dos pagamentos e dos impostos. O ZipZapKit não receberá nem armazenará dados de cartão.",
+          "Reembolsos podem ser solicitados em até 14 dias após a compra. A Política de Reembolso explica como fazer a solicitação. Até que os recursos pagos sejam lançados, não há nada a reembolsar."
+        ],
+        "links": [
+          {
+            "label": "Ler a Política de Reembolso",
+            "href": "/refund/"
+          }
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Alterações e dúvidas",
+        "paragraphs": [
+          "Podemos alterar a ferramenta ou estes termos à medida que o produto evolui. As alterações aparecerão nesta página com uma data atualizada. Em caso de dúvidas, envie um e-mail para support@zipzapkit.com."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "privacy",
+    "title": "Política de Privacidade",
+    "description": "Como o ZipZapKit processa arquivos localmente, usa o armazenamento do navegador e trata dados de requisições da hospedagem e e-mails ao suporte.",
+    "lastUpdated": "2026-11-16",
+    "introduction": "ZipZapKit, operado por um desenvolvedor independente. Esta política explica o que acontece com os seus dados quando você usa o site. Contato: support@zipzapkit.com.",
+    "sections": [
+      {
+        "id": "files",
+        "title": "Seus arquivos ficam no seu dispositivo",
+        "paragraphs": [
+          "O PDF que você seleciona é lido e processado no seu navegador. O processamento é executado em um worker, separado da página. O aplicativo não envia os bytes do arquivo, os nomes de arquivo, os valores extraídos do extrato nem os resultados editados para nossos servidores nem para mais ninguém. As exportações são geradas localmente e baixadas para o seu dispositivo.",
+          "O site baixa os próprios recursos de programa e o extrato de exemplo fictício para preparar o espaço de trabalho. Depois da primeira leitura bem-sucedida de um extrato, ele baixa o módulo de exportação para Excel antes de mostrar a prévia pronta. Esses downloads não enviam os seus próprios arquivos. Não é necessário ter conta nem fazer login."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "O que o seu navegador armazena e por quê",
+        "paragraphs": [
+          "Para que o espaço de trabalho funcione, a ferramenta armazena temporariamente no seu dispositivo o PDF selecionado, os dados extraídos do extrato, as configurações de colunas e as exportações geradas. Quando há suporte, os bytes dos arquivos temporários usam o sistema de arquivos privado de origem (OPFS) do navegador, em um diretório separado para cada sessão de página, com identificadores aleatórios em vez dos nomes de arquivo originais. Cada sessão também armazena um registro de data e hora, que é atualizado enquanto a página está ativa. Se esse armazenamento não estiver disponível, se a limpeza na inicialização falhar ou se uma gravação falhar, a ferramenta usa a memória da página.",
+          "Referências a nomes de arquivo, a prévia exibida, as opções de edição e o histórico de desfazer ficam na memória da página. Não há conta salva nem histórico do espaço de trabalho para restaurar em uma visita posterior.",
+          "O aplicativo não define cookies e não usa IndexedDB. Quando o acesso pago está configurado, o localStorage guarda um ID de instalação gerado aleatoriamente e um token de licença assinado. O ID de instalação vincula a licença a este navegador sem usar fingerprinting (impressão digital do navegador). O token contém um ID de licença, os recursos permitidos, este ID de instalação, o horário de emissão, a expiração do token e a expiração do passe. Ele permite que o navegador verifique o acesso pago sem conexão até a expiração do token. Esses valores persistem entre visitas até você remover a licença, limpar os dados do site ou o navegador removê-los; tokens expirados ou rejeitados são removidos quando verificados. Nenhum armazenamento de licença é lido ou criado enquanto o acesso pago não estiver configurado.",
+          "Depois que você inicia o pagamento, o sessionStorage na aba original do espaço de trabalho, e uma cópia na aba de pagamento, guardam apenas o ID do pagamento, o horário de criação dele e o ID da instalação que o iniciou. Esse comprovante permite que qualquer uma das abas confira o pagamento no retorno sem ler um código da URL. Um comprovante de outra instalação é descartado. Cada cópia é removida depois de um resgate bem-sucedido ou quando se detecta a remoção da licença; comprovantes expirados são descartados quando verificados, e o navegador normalmente limpa o sessionStorage quando a sessão da aba termina. A restauração de sessão do navegador pode mantê-lo até a próxima verificação. Códigos de licença e tokens da verificação humana ficam apenas na memória da página durante a digitação e o envio. Arquivos, nomes de arquivo, valores do extrato, opções de edição e detalhes de ações pendentes sobre arquivos nunca são guardados no armazenamento de licenças. Enquanto um desbloqueio está pendente, o sessionStorage guarda apenas um marcador de sim ou não para que uma página recarregada possa explicar que a ação foi perdida. O marcador é apagado quando você fecha o painel ou conclui a ação.",
+          "O site lembra o idioma que você escolhe neste navegador e guarda essa escolha apenas no seu dispositivo."
+        ]
+      },
+      {
+        "id": "offline",
+        "title": "Uso sem conexão",
+        "paragraphs": [
+          "O site guarda o código das próprias páginas neste dispositivo para que as ferramentas que você já abriu funcionem sem conexão. Ele nunca salva o conteúdo dos seus arquivos para uso sem conexão. Limpar os dados do site remove o código salvo."
+        ]
+      },
+      {
+        "id": "clearing",
+        "title": "Como limpar os dados locais",
+        "paragraphs": [
+          "Use “Escolher outro PDF”, ou “Cancelar leitura” durante a análise, para limpar a prévia, as edições e o histórico de desfazer e remover as cópias temporárias de arquivos onde o armazenamento do navegador permitir.",
+          "Na próxima vez que você abrir este site no mesmo navegador, ele tentará remover arquivos temporários deixados por uma falha, um recarregamento ou uma aba fechada; alguns navegadores ou problemas de armazenamento podem adiar isso até uma visita posterior.",
+          "Para limpar tudo o que o site armazena, feche todas as abas do ZipZapKit e use as configurações de privacidade ou de sites do seu navegador para limpar os dados do site de zipzapkit.com e os arquivos do site em cache, o que também remove o seu acesso de licença salvo.",
+          "As exportações baixadas continuam sendo arquivos separados no seu dispositivo, então exclua-as você mesmo se não precisar mais delas."
+        ]
+      },
+      {
+        "id": "removing-licence",
+        "title": "Remover o acesso de licença salvo",
+        "paragraphs": [
+          "“Gerenciar licença”, no cabeçalho, oferece “Remover deste navegador”. Isso remove o token de licença armazenado localmente, o ID de instalação e o comprovante de pagamento, e desativa o acesso pago aqui. Isso não reembolsa uma compra, não revoga a licença no servidor nem exclui arquivos do espaço de trabalho. Outras abas abertas perdem o acesso quando recebem a atualização do armazenamento do navegador. Limpar os dados do site também remove a licença armazenada; você vai precisar do seu código para ativá-la de novo."
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "Contagens de uso",
+        "paragraphs": [
+          "Contamos como o site é usado, sem identificar você. Quando uma página abre, e quando uma ferramenta recebe arquivos, termina, falha ou entrega um download, o seu navegador envia uma mensagem curta. Ela contém o nome do evento, a ferramenta e a ação, o caminho da página, o site que trouxe você até aqui e se o dispositivo é um celular ou um computador. Nossa hospedagem acrescenta o país de onde veio a requisição.",
+          "A mensagem nunca inclui nomes de arquivo, conteúdo de arquivos, tamanhos de arquivo nem nada lido dos seus arquivos. Não definimos nenhum cookie e não guardamos nenhum identificador, então as contagens não podem ser reunidas em um registro do que você fez.",
+          "Se o seu navegador envia Global Privacy Control ou Do Not Track, nada é enviado. As contagens são armazenadas na Cloudflare."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Hospedagem e dados padrão de requisições",
+        "paragraphs": [
+          "O site é servido pela Cloudflare. A Cloudflare processa dados padrão de requisições, incluindo o seu endereço IP e o seu user agent (agente de usuário), para entregar e proteger o site. O processamento local de arquivos não impede esse tratamento normal das requisições quando o seu navegador carrega o site e os recursos dele."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Quando você envia um e-mail ao suporte",
+        "paragraphs": [
+          "Os e-mails enviados para support@zipzapkit.com são recebidos pelo operador e usados apenas para respondê-los. Sua mensagem e o endereço de e-mail de resposta ficam disponíveis ao operador para essa resposta. Evite anexar um extrato bancário real ou outros arquivos sensíveis."
+        ]
+      },
+      {
+        "id": "payments",
+        "title": "Licenças e pagamentos futuros",
+        "paragraphs": [
+          "Recursos pagos e compras não estão disponíveis na prévia atual, que não está configurada para isso. Com o acesso pago não configurado, o aplicativo não faz requisições de licença, de pagamento nem de verificação humana. Quando ativado, o pagamento envia ao gateway de licenças apenas o SKU do passe selecionado, o ID de instalação aleatório e o token da verificação humana. O resgate envia o código que você digitou ou o comprovante de pagamento da aba junto com o ID de instalação. A renovação envia o token de licença assinado e o ID de instalação. Nenhuma informação de arquivo é incluída. As requisições de licença aguardam enquanto arquivos estão sendo processados.",
+          "A verificação humana carrega o Cloudflare Turnstile somente depois que você escolhe pagar. A Cloudflare recebe as informações do navegador e da requisição necessárias para operar essa verificação. O gateway verifica o resultado com a Cloudflare. O pagamento hospedado abre em uma aba separada para que o seu espaço de trabalho original e a ação pendente fiquem na memória. Quando o pagamento volta ao site, essa aba pode resgatar o comprovante dela, e o espaço de trabalho original recebe o acesso verificado por meio de uma atualização do armazenamento do navegador; você também pode voltar diretamente ao espaço de trabalho original para conferir o pagamento. Fechar ou recarregar o espaço de trabalho faz perder essa ação e o histórico de edição dela. Um comprovante de pagamento autorizado pode restaurar o acesso, mas nunca abre arquivos automaticamente nem reinicia o processamento de arquivos depois de um recarregamento.",
+          "O gateway armazena IDs de pagamentos pendentes, SKUs, IDs das instalações que os iniciaram e registros de data e hora; referências de eventos, pedidos e clientes do provedor; IDs de licença, resumos (digests) dos códigos, recursos permitidos e validade; IDs de instalação vinculados, horários de vinculação e histórico de substituição de dispositivos. Códigos em texto puro, informações de arquivos, e-mails e endereços IP brutos não são armazenados pelo gateway. Os limites de taxa temporários dele usam um resumo com chave, trocado diariamente, do IP confiável da requisição. Remover uma licença deste navegador não apaga os registros do gateway. A retenção no servidor e o tratamento de compras precisam ser revisados antes do lançamento dos recursos pagos.",
+          "Quando os recursos pagos forem lançados, um terceiro que atuará como revendedor oficial (merchant of record) processará o pagamento e os impostos. O ZipZapKit não receberá nem armazenará dados de cartão. Hoje não há um provedor de pagamento real nem preços aprovados pelo proprietário configurados. Esta política será revisada antes do lançamento dos recursos pagos."
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "Atualizações da política e contato",
+        "paragraphs": [
+          "As alterações aparecerão aqui com uma data atualizada. Para dúvidas sobre privacidade, envie um e-mail para support@zipzapkit.com."
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "slug": "refund",
+    "title": "Política de Reembolso",
+    "description": "Política de reembolso do ZipZapKit na prévia atual. Não há pagamento; as regras de reembolso serão publicadas antes de as compras ficarem disponíveis.",
+    "lastUpdated": "2026-11-16",
+    "introduction": "ZipZapKit, operado por um desenvolvedor independente. Para dúvidas sobre reembolsos, escreva para support@zipzapkit.com.",
+    "sections": [
+      {
+        "id": "today",
+        "title": "Nada a reembolsar hoje",
+        "paragraphs": [
+          "Todos os recursos disponíveis atualmente são gratuitos. Os recursos pagos e o processo de pagamento ainda não estão disponíveis, então hoje não há compras a reembolsar."
+        ]
+      },
+      {
+        "id": "request",
+        "title": "Reembolsos quando os recursos pagos forem lançados",
+        "paragraphs": [
+          "Reembolsos podem ser solicitados em até 14 dias após a compra.",
+          "Envie um e-mail para support@zipzapkit.com com o endereço de e-mail usado no pedido ou com o seu código de licença, para que a compra possa ser identificada. Não envie dados de cartão.",
+          "Os reembolsos voltam para a forma de pagamento original por meio do provedor de pagamento. Não prometemos um prazo fixo de processamento; o prazo depende do provedor de pagamento e do seu banco."
+        ]
+      },
+      {
+        "id": "provider",
+        "title": "Quem cuida do pagamento",
+        "paragraphs": [
+          "Quando os recursos pagos forem lançados, um terceiro que atuará como revendedor oficial (merchant of record) cuidará das compras, do pagamento e dos impostos. O ZipZapKit não receberá nem armazenará dados de cartão."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Seus direitos e atualizações da política",
+        "paragraphs": [
+          "Esta política não limita nenhum direito de reembolso que você tenha pela legislação de defesa do consumidor aplicável. As alterações nesta política serão publicadas aqui com uma data atualizada."
+        ]
+      }
+    ]
+  }
+}

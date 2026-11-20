@@ -1,0 +1,138 @@
+{
+  "content": {
+    "title": "Checksum dei file",
+    "h1": "Controlla il tuo file.",
+    "tagline": "Calcola un checksum. Confrontalo con l’originale.",
+    "description": "Calcola checksum SHA-256, SHA-1 o SHA-512 dei file sul tuo dispositivo. Confronta un valore atteso e scarica un elenco di checksum per più file.",
+    "answer": "«Checksum dei file» calcola SHA-256, SHA-1 o SHA-512 di qualsiasi file sul tuo dispositivo. I file vengono letti a blocchi dentro un worker, senza caricarne il contenuto. Incolla un valore esadecimale atteso per verificare la corrispondenza. Più file compaiono in una tabella dei risultati e in un elenco di checksum scaricabile. Un checksum corrispondente non dimostra che un file sia sicuro.",
+    "featureList": [
+      "Qualsiasi tipo di file",
+      "Lettura dei file a blocchi",
+      "Nessun file caricato"
+    ],
+    "steps": [
+      "Scegli i file da controllare.",
+      "Scegli un checksum e confronta un valore atteso.",
+      "Scarica l’elenco dei checksum."
+    ],
+    "faq": [
+      {
+        "q": "Quale checksum devo scegliere?",
+        "a": "SHA-256 è l’impostazione predefinita. Scegli SHA-1 o SHA-512 in base al valore fornito con il tuo file."
+      },
+      {
+        "q": "Se il checksum corrisponde, il file è sicuro?",
+        "a": "Una corrispondenza conferma che il file concorda con il checksum fornito. L’affidabilità dipende dalla provenienza di quel valore atteso."
+      },
+      {
+        "q": "Posso controllare più file?",
+        "a": "Ogni file ottiene il proprio checksum in una tabella. Scaricali insieme in un unico elenco di checksum."
+      }
+    ],
+    "paramLabels": {
+      "algorithm": "Checksum",
+      "sha256": "SHA-256",
+      "sha1": "SHA-1",
+      "sha512": "SHA-512",
+      "expected": "Checksum atteso"
+    },
+    "ui": {
+      "action.checksum": "Checksum del file",
+      "actionHint.checksum": "Confronta il file con un checksum atteso",
+      "menuBadge": "FILE",
+      "menuLine": "Calcola e confronta i checksum dei file.",
+      "openGroup": "Apri i checksum",
+      "bubbleIdle": "Trascina i tuoi file.",
+      "dropHint": "Qualsiasi tipo di file",
+      "unsupportedNext": "Scegli un file da controllare.",
+      "workspace": "Checksum dei file",
+      "working": "Controllo…",
+      "ready": "I tuoi checksum sono pronti.",
+      "reset": "Ricomincia",
+      "download": "Scarica i checksum",
+      "retry": "Riprova",
+      "file": "File",
+      "value": "Checksum",
+      "match": "Corrisponde",
+      "mismatch": "Non corrisponde",
+      "none": "Nessun valore da confrontare",
+      "invalidExpected": "Inserisci un checksum esadecimale della lunghezza scelta.",
+      "listName": "checksums.txt",
+      "question.checksum": "Il tuo file corrisponde all’originale?",
+      "help.checksum": "Incolla un checksum atteso da confrontare. Ogni file ha il proprio risultato.",
+      "done.checksum": "I tuoi checksum sono pronti.",
+      "button.checksum": "Calcola i checksum",
+      "outcome.checksum": "Otterrai **un checksum per ogni file** e un elenco scaricabile.",
+      "*": "Qualsiasi file",
+      "text/plain": "Elenco dei checksum"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "invalid-options": "Questa scelta di checksum non è valida. Scegli SHA-256, SHA-1 o SHA-512.",
+      "intake-invalid": "Impossibile controllare questi file. Scegli meno file.",
+      "file-unavailable": "Il file locale non è disponibile. Sceglilo di nuovo.",
+      "file-not-found": "Il file locale è stato rimosso. Sceglilo di nuovo.",
+      "cancelled": "Controllo interrotto. Ricomincia quando vuoi.",
+      "storage-required": "L’archiviazione locale non è disponibile. Scegli di nuovo il file.",
+      "internal-error": "Impossibile controllare i file. Sceglili di nuovo.",
+      "export-failed": "Impossibile salvare l’elenco. Prova a scaricarlo di nuovo.",
+      "unknown-operation": "Questa azione non è disponibile. Ricomincia."
+    }
+  },
+  "presets": {
+    "file-checksum": {
+      "title": "Calcolare il checksum di un file",
+      "h1": "Calcola il checksum di un file.",
+      "tagline": "Controlla i file prima di usarli.",
+      "description": "Calcola il checksum di un file. Leggi qualsiasi file a blocchi sul tuo dispositivo, confronta un valore atteso e salva un elenco di checksum.",
+      "answer": "«Calcolare il checksum di un file» legge qualsiasi file a blocchi e calcola SHA-256, SHA-1 o SHA-512 sul tuo dispositivo. Ogni file riceve un checksum esadecimale in una tabella. Incolla un valore atteso per confrontarlo con ogni risultato, poi scarica un elenco di checksum. Nessun file viene caricato. Una corrispondenza del checksum, da sola, non stabilisce affidabilità né sicurezza.",
+      "steps": [
+        "Scegli un file o un gruppo di file.",
+        "Incolla il checksum esadecimale atteso.",
+        "Controlla la corrispondenza e salva l’elenco."
+      ],
+      "faq": [
+        {
+          "q": "Il nome del file influisce sul checksum?",
+          "a": "Solo il contenuto del file influisce sul checksum. Rinominare un file non cambia il suo valore."
+        },
+        {
+          "q": "Cosa succede con un file vuoto?",
+          "a": "Anche un file vuoto ha un checksum valido. Viene incluso nei risultati e nell’elenco."
+        },
+        {
+          "q": "I nomi dei file possono rovinare l’elenco dei checksum?",
+          "a": "Nei nomi dei file dell’elenco, i caratteri di controllo e i separatori di percorso vengono sostituiti. I nomi originali restano visibili nella tabella."
+        }
+      ]
+    },
+    "sha256-checksum": {
+      "title": "Checksum SHA-256",
+      "h1": "Verifica un checksum SHA-256.",
+      "tagline": "Confronta la tua copia con il valore atteso.",
+      "description": "Checksum SHA-256. Leggi qualsiasi file a blocchi sul tuo dispositivo, confronta un valore atteso e salva un elenco di checksum.",
+      "answer": "«Checksum SHA-256» calcola un digest SHA-256 di qualsiasi file con una lettura incrementale in un worker sul tuo dispositivo. Incolla un valore esadecimale atteso per vedere se corrisponde. Più file vengono controllati separatamente e condividono un elenco di checksum scaricabile. Sono disponibili anche SHA-1 e SHA-512. Checksum corrispondenti confermano la concordanza con il valore atteso, non la sicurezza della sua fonte.",
+      "steps": [
+        "Scegli un file o un gruppo di file.",
+        "Incolla il checksum esadecimale atteso.",
+        "Controlla la corrispondenza e salva l’elenco."
+      ],
+      "faq": [
+        {
+          "q": "SHA-256 richiede l’intero file in memoria?",
+          "a": "Il worker calcola l’hash a blocchi limitati, in modo incrementale. Non tiene in memoria una seconda copia completa per Web Crypto."
+        },
+        {
+          "q": "Posso incollare un valore esadecimale in maiuscolo?",
+          "a": "L’esadecimale in maiuscolo e in minuscolo viene confrontato allo stesso modo. Gli spazi iniziali e finali vengono ignorati."
+        },
+        {
+          "q": "Questo strumento rileva i virus?",
+          "a": "Non viene eseguita alcuna scansione antivirus. Verifica il checksum atteso tramite una fonte di cui ti fidi."
+        }
+      ]
+    }
+  }
+}

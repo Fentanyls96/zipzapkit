@@ -1,0 +1,495 @@
+{
+  "content": {
+    "title": "Audio- und Videowerkzeuge",
+    "h1": "Bearbeite Audio und Video.",
+    "tagline": "Ändere den Dateityp, kürze einen Clip oder speichere den Ton.",
+    "description": "Konvertiere, komprimiere oder kürze Videos, erstelle ein GIF oder speichere Audio auf deinem Gerät.",
+    "answer": "Wandle Videos in MP4 oder WebM um, komprimiere sie, kürze einen Clip oder erstelle ein GIF. Du kannst auch den Ton extrahieren oder in WAV, FLAC, AAC oder Opus umwandeln. Welche Formate verfügbar sind, hängt von den Codecs ab, die dein Browser unterstützt. Das Werkzeug entfernt Untertitel und beschreibende Tags.",
+    "featureList": [
+      "Verarbeitung auf deinem Gerät",
+      "Spuren kopieren",
+      "Umwandlung in WAV und FLAC"
+    ],
+    "steps": [
+      "Wähle eine Audio- oder Videodatei.",
+      "Wähle eine Aktion und prüfe die Einstellungen.",
+      "Lade das Ergebnis herunter."
+    ],
+    "faq": [
+      {
+        "q": "Kann ich AVI, WMV oder FLV öffnen?",
+        "a": "Dieses Werkzeug liest MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC und Ogg. AVI, WMV und FLV können nicht gelesen werden."
+      },
+      {
+        "q": "Was passiert mit den Dateiinfos?",
+        "a": "Untertitel und beschreibende Tags wie Titel und Ort werden entfernt. Deine Datei wird auf diesem Gerät verarbeitet."
+      },
+      {
+        "q": "Kann ich als MP3 speichern?",
+        "a": "MP3 ist als Zielformat nicht verfügbar. Eine vorhandene MP3-Spur kannst du im Originalformat extrahieren."
+      },
+      {
+        "q": "Welche Browser kann ich nutzen?",
+        "a": "Nutze einen aktuellen Desktop-Browser oder Safari 26 oder neuer. Lass den Tab geöffnet, während deine Datei verarbeitet wird."
+      }
+    ],
+    "paramLabels": {
+      "480": "480 px",
+      "720": "720 px",
+      "1080": "1080 px",
+      "16000": "16 kHz",
+      "44100": "44,1 kHz",
+      "48000": "48 kHz",
+      "container": "Dateityp",
+      "mp4": "MP4",
+      "mov": "MOV",
+      "mkv": "MKV",
+      "webm": "WebM",
+      "mode": "Schnittmodus",
+      "fast": "Schnell kürzen",
+      "exact": "Exakt kürzen",
+      "start": "Startzeit",
+      "end": "Endzeit",
+      "audioFormat": "Audioformat",
+      "original": "Ursprüngliche Kodierung",
+      "wav": "WAV",
+      "flac": "FLAC",
+      "aac": "AAC",
+      "opus": "Opus",
+      "sampleRate": "Abtastrate",
+      "keep": "Original beibehalten",
+      "channels": "Kanäle",
+      "mono": "Mono",
+      "stereo": "Stereo",
+      "videoFormat": "Videoformat",
+      "maxHeight": "Maximale Höhe",
+      "quality": "Qualität",
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "width": "Breite in Pixeln",
+      "fps": "Bilder pro Sekunde"
+    },
+    "ui": {
+      "image/gif": "GIF",
+      "video/mp4": "MP4",
+      "video/quicktime": "MOV",
+      "video/x-matroska": "MKV",
+      "video/webm": "WebM",
+      "audio/wav": "WAV",
+      "audio/flac": "FLAC",
+      "audio/mpeg": "MP3",
+      "audio/mp4": "M4A",
+      "audio/aac": "AAC",
+      "audio/ogg": "Ogg",
+      "audio/x-matroska": "Matroska-Audio",
+      "audio/webm": "WebM-Audio",
+      "menuBadge": "AV",
+      "menuLine": "Video kürzen und Ton speichern.",
+      "openGroup": "Medienwerkzeuge öffnen",
+      "bubbleIdle": "Leg dein Audio oder Video hier ab.",
+      "dropHint": "MP4, MOV, MKV, WebM und Audio",
+      "unsupportedNext": "Wähle eine unterstützte Audio- oder Videodatei.",
+      "action.remux": "Videocontainer ändern",
+      "actionHint.remux": "Dieselben Spuren in einem anderen Dateityp speichern",
+      "action.trim": "Video kürzen",
+      "actionHint.trim": "Den gewünschten Teil des Videos behalten",
+      "action.remove-audio": "Audio entfernen",
+      "actionHint.remove-audio": "Das Bild ohne Ton speichern",
+      "action.extract-audio": "Audio extrahieren",
+      "actionHint.extract-audio": "Den Ton als eigene Datei speichern",
+      "action.audio-convert": "Audio umwandeln",
+      "actionHint.audio-convert": "Audioformat oder Abtasteinstellungen ändern",
+      "action.convert": "Video umwandeln",
+      "actionHint.convert": "Ein MP4 oder WebM mit kompatiblen Codecs erstellen",
+      "action.convert-video-to-mp4": "Video in MP4",
+      "actionHint.convert-video-to-mp4": "Ein MP4 mit H.264-Bild und AAC-Ton erstellen",
+      "action.convert-video-to-webm": "Video in WebM",
+      "actionHint.convert-video-to-webm": "Ein WebM mit VP9-Bild und Opus-Ton erstellen",
+      "action.compress": "Video komprimieren",
+      "actionHint.compress": "Maximale Höhe festlegen und Dateigrößen vergleichen",
+      "action.gif": "GIF erstellen",
+      "actionHint.gif": "Einen kurzen Clip in eine stumme Schleife verwandeln",
+      "button.convert": "Video umwandeln",
+      "button.compress": "Video komprimieren",
+      "button.gif": "GIF erstellen",
+      "outcome.convert": "Ein Video im gewählten Format.",
+      "outcome.compress": "Ein Video mit der gewählten Höhenbegrenzung und Qualität.",
+      "outcome.gif": "Ein stummes GIF in Endlosschleife.",
+      "button.remux": "Container ändern",
+      "button.trim": "Video kürzen",
+      "button.remove-audio": "Audio entfernen",
+      "button.extract-audio": "Audio extrahieren",
+      "button.audio-convert": "Audio umwandeln",
+      "outcome.remux": "Die ursprünglichen Spuren im gewählten Dateityp.",
+      "outcome.trim": "Ein Clip mit seiner tatsächlichen Start- und Endzeit.",
+      "outcome.remove-audio": "Ein Video ohne Ton.",
+      "outcome.extract-audio": "Die Hauptaudiospur als eigene Datei.",
+      "outcome.audio-convert": "Die Hauptaudiospur im gewählten Format.",
+      "option.mp4": "Ein verbreitetes Format zum Teilen von Videos.",
+      "option.mov": "Eine QuickTime-Datei.",
+      "option.mkv": "Eine Matroska-Datei, die viele Arten von Spuren aufnehmen kann.",
+      "option.webm": "Eine Webvideodatei für kompatible Spuren.",
+      "option.wav": "Unkomprimierter Ton.",
+      "option.flac": "Komprimiert Audio und erhält die Samples bei den gewählten Einstellungen.",
+      "option.aac": "Komprimiertes Audio in einer M4A-Datei.",
+      "option.opus": "Komprimiertes Audio in einer Ogg-Datei.",
+      "option.original": "Die Spur in ihrer aktuellen Kodierung kopieren.",
+      "option.fast": "Den Clip ab dem nächstgelegenen Keyframe kopieren.",
+      "option.exact": "Einen neuen Clip mit den gewählten Zeiten kodieren.",
+      "option.low": "Weniger Daten für das Bild verwenden.",
+      "option.medium": "Bilddetails und Dateigröße ausbalancieren.",
+      "option.high": "Mehr Bilddetails behalten.",
+      "hint.maxHeight": "Die Bildhöhe begrenzen, ohne das Bild zu verzerren.",
+      "videoOption.mp4": "H.264-Bild mit AAC-Ton, falls vorhanden.",
+      "videoOption.webm": "VP9-Bild mit Opus-Ton, falls vorhanden.",
+      "missing.mp4Audio": "MP4 braucht für diese Audiospur einen AAC-Encoder. Wähle WebM, falls verfügbar.",
+      "missing.video": "{format} ist nicht verfügbar. {reason}",
+      "missing.heights": "Einige Höhen sind bei dieser Qualitätseinstellung nicht verfügbar.",
+      "missing.audioFormats": "Einige Formate sind für diese Audiospuren oder Browsereinstellungen nicht verfügbar.",
+      "missing.trim": "„Exakt kürzen“ ist für dieses Video nicht verfügbar. Du kannst weiterhin „Schnell kürzen“ wählen, falls verfügbar.",
+      "progress": "Fortschritt der Umwandlung",
+      "gifHint": "Wähle bis zu 15 Sekunden, eine Breite von 120 bis 640 Pixeln und 5 bis 15 Bilder pro Sekunde.",
+      "compressedSizes": "Vorher {before} · Nachher {after}",
+      "hint.sampleRate": "Wähle, wie oft das Audio abgetastet wird.",
+      "hint.channels": "Behalte die Kanäle oder mische auf Mono oder Stereo.",
+      "missing.containers": "Einige Dateitypen sind ausgeblendet, weil sie diese Spuren nicht aufnehmen können.",
+      "missing.encoders": "Einige Audioformate sind ausgeblendet, weil dein Browser sie mit diesen Einstellungen nicht kodieren kann.",
+      "missing.decoder": "Dein Browser kann diese Audiospur nicht dekodieren.",
+      "inspecting": "Dateiinfos werden gelesen…",
+      "working": "Wird verarbeitet…",
+      "ready": "Fertig.",
+      "keepOpen": "Lass diesen Tab geöffnet.",
+      "files": "{n} Dateien",
+      "filesOne": "{n} Datei",
+      "addFiles": "Dateien hinzufügen",
+      "removeFile": "{name} entfernen",
+      "reset": "Neu beginnen",
+      "cancel": "Abbrechen",
+      "download": "Herunterladen",
+      "downloadFile": "{name} herunterladen",
+      "duration": "Dauer {time}",
+      "video": "Video",
+      "audio": "Audio",
+      "subtitle": "Untertitel",
+      "unknown": "Unbekannt",
+      "dimensions": "{width} × {height}",
+      "audioDetails": "{channels} Kan. · {rate} Hz",
+      "timeHint": "Nutze Minuten und Sekunden, zum Beispiel 01:23.4.",
+      "invalidTrim": "Gib einen Start und ein Ende innerhalb der Videodauer ein.",
+      "actualTrim": "Tatsächlicher Clip: {start} bis {end}",
+      "privacy": "Kein Upload. Kein Konto.",
+      "pcm-audio": "Manche Player können das PCM-Audio in diesem MP4 nicht abspielen.",
+      "codec.avc": "H.264",
+      "codec.hevc": "H.265",
+      "codec.vp8": "VP8",
+      "codec.vp9": "VP9",
+      "codec.av1": "AV1",
+      "codec.aac": "AAC",
+      "codec.opus": "Opus",
+      "codec.mp3": "MP3",
+      "codec.vorbis": "Vorbis",
+      "codec.flac": "FLAC",
+      "codec.pcm": "PCM",
+      "codec.webvtt": "WebVTT"
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "input-unsupported": "Diese Datei oder Spur ließ sich nicht öffnen. Versuch eine unterstützte Datei.",
+      "decode-unavailable": "Dein Browser konnte eine Spur in dieser Datei nicht dekodieren.",
+      "codec-not-allowed-in-container": "Der gewählte Dateityp kann diese Spuren nicht aufnehmen. Wähle einen anderen Dateityp.",
+      "audio-encode-unavailable": "Dein Browser kann dieses Audioformat mit diesen Einstellungen nicht erstellen.",
+      "video-encode-unavailable": "Dein Browser kann das Video mit diesen Einstellungen nicht kodieren.",
+      "codec-unavailable": "Dein Browser kann diese Datei mit diesen Einstellungen nicht verarbeiten.",
+      "gif-limit": "Wähle einen Bereich innerhalb des Videos und halte das GIF innerhalb der genannten Grenzen.",
+      "storage-required": "Der lokale Speicher ist nicht verfügbar oder voll. Gib Speicherplatz frei oder wähle eine kleinere Datei.",
+      "cancelled": "Verarbeitung angehalten.",
+      "invalid-options": "Prüf die Einstellungen und versuch es noch einmal.",
+      "internal-error": "Diese Datei konnte nicht fertiggestellt werden. Versuch es noch einmal.",
+      "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut aus.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Versuch es noch einmal."
+    }
+  },
+  "presets": {
+    "mov-to-mp4": {
+      "title": "MOV in MP4 umwandeln",
+      "h1": "Wandle MOV in MP4 um.",
+      "tagline": "Behalte Bild und Ton im Original.",
+      "description": "Kopiere MOV-Video auf deinem Gerät in MP4 und speichere PCM-Ton als AAC, wenn dein Browser das unterstützt.",
+      "answer": "„MOV in MP4 umwandeln“ kopiert das Bild und kompatible Audiospuren auf deinem Gerät in ein MP4. Kann dein Browser AAC erstellen, wird PCM-Ton in AAC umgewandelt. Sonst bleibt die PCM-Spur erhalten, die manche Player in MP4 nicht abspielen können. Untertitel und beschreibende Tags werden entfernt.",
+      "steps": [
+        "Wähle eine MOV-Datei.",
+        "Bestätige MP4 als Dateityp.",
+        "Ändere den Container und lade das MP4 herunter."
+      ],
+      "faq": [
+        {
+          "q": "Ändert sich die Qualität?",
+          "a": "Das Bild bleibt gleich. PCM-Ton kann neu in AAC kodiert werden, was die Tonqualität leicht senkt."
+        },
+        {
+          "q": "Was passiert mit den Dateiinfos?",
+          "a": "Untertitel und beschreibende Tags wie Titel und Ort werden entfernt. Deine Datei wird auf diesem Gerät verarbeitet."
+        },
+        {
+          "q": "Kann ich AVI, WMV oder FLV öffnen?",
+          "a": "Dieses Werkzeug liest MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC und Ogg. AVI, WMV und FLV können nicht gelesen werden."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze einen aktuellen Desktop-Browser oder Safari 26 oder neuer. Lass den Tab geöffnet, während deine Datei verarbeitet wird."
+        }
+      ]
+    },
+    "trim-video": {
+      "title": "Video schnell kürzen",
+      "h1": "Kürze ein Video.",
+      "tagline": "Behalte den Teil, den du willst.",
+      "description": "Kürze ein Video an einem Keyframe oder wähle „Exakt kürzen“ und sieh, wo der gespeicherte Clip beginnt und endet.",
+      "answer": "„Video schnell kürzen“ speichert einen Clip ohne Neukodierung, daher bleiben Bild- und Tonqualität wie im Original. Der Clip beginnt am nächstgelegenen Keyframe an oder vor deinem gewählten Start, und der tatsächliche Bereich wird angezeigt. Wähle „Exakt kürzen“, um den Clip zu den eingegebenen Zeiten neu zu kodieren. Untertitel und beschreibende Tags werden entfernt.",
+      "steps": [
+        "Wähle ein Video.",
+        "Gib Start- und Endzeit ein.",
+        "Kürze das Video, prüfe den tatsächlichen Bereich und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Warum hat sich die Startzeit verschoben?",
+          "a": "Ein Keyframe kann die Wiedergabe allein starten. „Schnell kürzen“ nutzt den nächstgelegenen Keyframe an oder vor deinem gewählten Start."
+        },
+        {
+          "q": "Was passiert mit den Dateiinfos?",
+          "a": "Untertitel und beschreibende Tags wie Titel und Ort werden entfernt. Deine Datei wird auf diesem Gerät verarbeitet."
+        },
+        {
+          "q": "Kann ich AVI, WMV oder FLV öffnen?",
+          "a": "Dieses Werkzeug liest MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC und Ogg. AVI, WMV und FLV können nicht gelesen werden."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze einen aktuellen Desktop-Browser oder Safari 26 oder neuer. Lass den Tab geöffnet, während deine Datei verarbeitet wird."
+        }
+      ]
+    },
+    "remove-audio-from-video": {
+      "title": "Audio aus Video entfernen",
+      "h1": "Entferne den Ton aus einem Video.",
+      "tagline": "Speichere eine stumme Kopie.",
+      "description": "Entferne den gesamten Ton aus einem Video auf deinem Gerät und behalte die ursprüngliche Bildqualität.",
+      "answer": "„Audio aus Video entfernen“ speichert eine stumme Datei: Die Videospuren werden kopiert, alle Audiospuren weggelassen. Die Bildqualität bleibt gleich, weil nicht neu kodiert wird. Das Ergebnis behält den Container der Eingabedatei. Untertitel und beschreibende Tags wie Titel und Ort werden beim Export entfernt.",
+      "steps": [
+        "Wähle ein Video mit Ton.",
+        "Wähle „Audio entfernen“.",
+        "Lade die stumme Kopie herunter."
+      ],
+      "faq": [
+        {
+          "q": "Sieht das Bild gleich aus?",
+          "a": "Das Werkzeug kopiert das Video ohne Neukodierung. Die ursprüngliche Bildqualität bleibt gleich."
+        },
+        {
+          "q": "Was passiert mit den Dateiinfos?",
+          "a": "Untertitel und beschreibende Tags wie Titel und Ort werden entfernt. Deine Datei wird auf diesem Gerät verarbeitet."
+        },
+        {
+          "q": "Kann ich AVI, WMV oder FLV öffnen?",
+          "a": "Dieses Werkzeug liest MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC und Ogg. AVI, WMV und FLV können nicht gelesen werden."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze einen aktuellen Desktop-Browser oder Safari 26 oder neuer. Lass den Tab geöffnet, während deine Datei verarbeitet wird."
+        }
+      ]
+    },
+    "extract-audio": {
+      "title": "Audio aus Video extrahieren",
+      "h1": "Extrahiere den Ton aus einem Video.",
+      "tagline": "Speichere den Originalton.",
+      "description": "Speichere die Hauptaudiospur auf deinem Gerät in der ursprünglichen Kodierung, als AAC oder als Opus.",
+      "answer": "„Audio extrahieren“ speichert die Hauptaudiospur auf deinem Gerät als eigene Datei. Kopiere die Originalspur, um ihre Qualität zu erhalten, oder wähle AAC oder Opus, wenn dein Browser das unterstützt. Das Ergebnis enthält kein Bild, keine Untertitel und keine beschreibenden Tags. Prüfe die Formatoptionen vor dem Extrahieren.",
+      "steps": [
+        "Wähle eine Datei mit Ton.",
+        "Wähle die ursprüngliche Kodierung oder ein verfügbares Format.",
+        "Extrahiere den Ton und lade ihn herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Audiodatei bekomme ich?",
+          "a": "AAC wird zu M4A, Opus zu einer Opus-Datei, und MP3 bleibt MP3. PCM wird zu WAV, FLAC bleibt FLAC, und Vorbis wird zu Ogg."
+        },
+        {
+          "q": "Kann ich als MP3 speichern?",
+          "a": "MP3 ist als Zielformat nicht verfügbar. Eine vorhandene MP3-Spur kannst du im Originalformat extrahieren."
+        },
+        {
+          "q": "Was passiert mit den Dateiinfos?",
+          "a": "Untertitel und beschreibende Tags wie Titel und Ort werden entfernt. Deine Datei wird auf diesem Gerät verarbeitet."
+        },
+        {
+          "q": "Kann ich AVI, WMV oder FLV öffnen?",
+          "a": "Dieses Werkzeug liest MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC und Ogg. AVI, WMV und FLV können nicht gelesen werden."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze einen aktuellen Desktop-Browser oder Safari 26 oder neuer. Lass den Tab geöffnet, während deine Datei verarbeitet wird."
+        }
+      ]
+    },
+    "wav-to-flac": {
+      "title": "WAV in FLAC umwandeln",
+      "h1": "Wandle WAV in FLAC um.",
+      "tagline": "Behalte deine Samples in einer FLAC-Datei.",
+      "description": "Wandle WAV auf deinem Gerät in FLAC um und behalte die ursprüngliche Abtastrate und die Kanäle.",
+      "answer": "„WAV in FLAC umwandeln“ komprimiert unkomprimiertes WAV-Audio auf deinem Gerät. Bei kompatiblem PCM-Audio und unveränderter Abtastrate und Kanalzahl erhält FLAC die Samples. Du kannst vor dem Speichern auch die Abtastrate ändern oder die Kanäle mischen. Beschreibende Tags werden entfernt, und die Originaldatei bleibt auf deinem Gerät.",
+      "steps": [
+        "Wähle eine WAV-Datei.",
+        "Bestätige FLAC und deine Abtasteinstellungen.",
+        "Wandle die Datei um und lade das FLAC herunter."
+      ],
+      "faq": [
+        {
+          "q": "Verändert FLAC den Klang?",
+          "a": "FLAC erhält die Samples aus kompatiblem PCM-Audio. Behalte die ursprüngliche Abtastrate und die Kanäle bei, um Resampling oder Mischen zu vermeiden."
+        },
+        {
+          "q": "Kann ich als MP3 speichern?",
+          "a": "MP3 ist als Zielformat nicht verfügbar. Eine vorhandene MP3-Spur kannst du im Originalformat extrahieren."
+        },
+        {
+          "q": "Was passiert mit den Dateiinfos?",
+          "a": "Untertitel und beschreibende Tags wie Titel und Ort werden entfernt. Deine Datei wird auf diesem Gerät verarbeitet."
+        },
+        {
+          "q": "Kann ich AVI, WMV oder FLV öffnen?",
+          "a": "Dieses Werkzeug liest MP4, MOV, MKV, WebM, WAV, FLAC, MP3, AAC und Ogg. AVI, WMV und FLV können nicht gelesen werden."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze einen aktuellen Desktop-Browser oder Safari 26 oder neuer. Lass den Tab geöffnet, während deine Datei verarbeitet wird."
+        }
+      ]
+    },
+    "convert-video-to-mp4": {
+      "title": "Video in MP4 umwandeln",
+      "h1": "Wandle ein Video in MP4 um.",
+      "tagline": "Speichere ein MP4 zum Teilen.",
+      "description": "Wandle Videos auf deinem Gerät in MP4 mit H.264-Bild und AAC-Ton um.",
+      "answer": "Wandle Videos auf deinem Gerät in MP4 mit H.264-Bild und AAC-Ton um. Kompatible AAC-Spuren werden kopiert. Kann dein Browser das AAC-Audio nicht erstellen, das deine Datei braucht, wähle WebM, falls verfügbar. Die Neukodierung senkt die Qualität leicht, und die Originaldatei bleibt auf deinem Gerät. Lass diesen Tab geöffnet, bis der Download bereit ist.",
+      "steps": [
+        "Wähle ein Video.",
+        "Wähle MP4, falls das Format verfügbar ist.",
+        "Wandle das Video um und lade das MP4 herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze Chrome, Edge oder Safari 26 oder neuer. Firefox für den Desktop kann kein AAC-Audio erstellen, wähle dort also WebM für Videos, die neues Audio brauchen; Firefox für Android kann nur Spuren kopieren."
+        },
+        {
+          "q": "Ändert sich die Qualität?",
+          "a": "Die Neukodierung senkt die Qualität leicht. Die Ausgangsdatei bleibt auf deinem Gerät."
+        },
+        {
+          "q": "Wird die Datei kleiner?",
+          "a": "Die Größe des Ergebnisses hängt vom Video und den Einstellungen ab. Das Ergebnis kann größer sein als das Original."
+        },
+        {
+          "q": "Kann ich den Tab schließen?",
+          "a": "Lass den Tab geöffnet, bis die Verarbeitung abgeschlossen ist. Die Arbeit findet in diesem Tab auf deinem Gerät statt."
+        }
+      ]
+    },
+    "convert-video-to-webm": {
+      "title": "Video in WebM umwandeln",
+      "h1": "Wandle ein Video in WebM um.",
+      "tagline": "Speichere ein Video fürs Web.",
+      "description": "Wandle Videos auf deinem Gerät in WebM mit VP9-Bild und Opus-Ton um.",
+      "answer": "Wandle Videos auf deinem Gerät in WebM mit VP9-Bild und Opus-Ton um. Hat das Video kompatible Opus-Spuren, kopiert das Werkzeug sie. Die Neukodierung senkt die Qualität leicht, und die Größe des Ergebnisses hängt vom Video ab. Lass den Tab geöffnet, bis die Verarbeitung abgeschlossen und der Download bereit ist.",
+      "steps": [
+        "Wähle ein Video.",
+        "Wähle WebM, falls das Format verfügbar ist.",
+        "Wandle das Video um und lade das WebM herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze Chrome, Edge oder Safari 26 oder neuer. Firefox für den Desktop kann kein AAC-Audio erstellen, wähle dort also WebM für Videos, die neues Audio brauchen; Firefox für Android kann nur Spuren kopieren."
+        },
+        {
+          "q": "Ändert sich die Qualität?",
+          "a": "Die Neukodierung senkt die Qualität leicht. Die Ausgangsdatei bleibt auf deinem Gerät."
+        },
+        {
+          "q": "Wird die Datei kleiner?",
+          "a": "Die Größe des Ergebnisses hängt vom Video und den Einstellungen ab. Das Ergebnis kann größer sein als das Original."
+        },
+        {
+          "q": "Kann ich den Tab schließen?",
+          "a": "Lass den Tab geöffnet, bis die Verarbeitung abgeschlossen ist. Die Arbeit findet in diesem Tab auf deinem Gerät statt."
+        }
+      ]
+    },
+    "compress-video": {
+      "title": "Video komprimieren",
+      "h1": "Komprimiere ein Video.",
+      "tagline": "Wähle Höhe und Qualität.",
+      "description": "Komprimiere Videos auf deinem Gerät und sieh die tatsächlichen Dateigrößen vorher und nachher.",
+      "answer": "Komprimiere Videos auf deinem Gerät, indem du eine maximale Höhe und eine Qualitätsstufe wählst. MP4 bleibt MP4, WebM bleibt WebM, und andere unterstützte Videos werden zu MP4. Die Neukodierung senkt die Qualität leicht. Die Größe des Ergebnisses hängt vom Ausgangsvideo und deinen Einstellungen ab. Das Ergebnis kann größer als das Original sein.",
+      "steps": [
+        "Wähle ein Video.",
+        "Wähle eine Höhenbegrenzung und die Qualität.",
+        "Komprimiere, vergleiche die Größen und lade herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird die Datei kleiner?",
+          "a": "Die Größe des Ergebnisses hängt vom Video und den Einstellungen ab. Das Ergebnis kann größer sein als das Original."
+        },
+        {
+          "q": "Ändert sich die Qualität?",
+          "a": "Die Neukodierung senkt die Qualität leicht. Die Ausgangsdatei bleibt auf deinem Gerät."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze Chrome, Edge oder Safari 26 oder neuer. Firefox für den Desktop kann kein AAC-Audio erstellen, wähle dort also WebM für Videos, die neues Audio brauchen; Firefox für Android kann nur Spuren kopieren."
+        },
+        {
+          "q": "Kann ich den Tab schließen?",
+          "a": "Lass den Tab geöffnet, bis die Verarbeitung abgeschlossen ist. Die Arbeit findet in diesem Tab auf deinem Gerät statt."
+        }
+      ]
+    },
+    "video-to-gif": {
+      "title": "Video in GIF umwandeln",
+      "h1": "Mach aus einem Video ein GIF.",
+      "tagline": "Speichere einen kurzen Clip in Endlosschleife.",
+      "description": "Erstelle auf deinem Gerät aus einem kurzen Videoclip ein stummes GIF in Endlosschleife.",
+      "answer": "„Video in GIF umwandeln“ macht auf deinem Gerät aus einem kurzen Clip eine stumme Schleife. Wähle Start, Ende, Breite und Bildrate. GIFs nutzen höchstens 256 Farben pro Bild und sind meist viel größer als das Video. Lass diesen Tab geöffnet, bis das GIF zum Herunterladen bereit ist.",
+      "steps": [
+        "Wähle ein Video.",
+        "Lege Clipzeiten, Breite und Bildrate fest.",
+        "Erstelle das GIF und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Hat das GIF Ton?",
+          "a": "Das GIF enthält eine Schleife aus Bildern ohne Ton."
+        },
+        {
+          "q": "Warum haben sich die Farben verändert?",
+          "a": "Ein GIF-Einzelbild kann höchstens 256 Farben nutzen, daher können sich manche Farbtöne ändern. GIFs sind meist viel größer als das Originalvideo."
+        },
+        {
+          "q": "Welche Browser kann ich nutzen?",
+          "a": "Nutze Chrome, Edge oder Safari 26 oder neuer. Firefox für den Desktop kann kein AAC-Audio erstellen, wähle dort also WebM für Videos, die neues Audio brauchen; Firefox für Android kann nur Spuren kopieren."
+        },
+        {
+          "q": "Kann ich den Tab schließen?",
+          "a": "Lass den Tab geöffnet, bis die Verarbeitung abgeschlossen ist. Die Arbeit findet in diesem Tab auf deinem Gerät statt."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1024 @@
+{
+  "content": {
+    "title": "PDF-Werkzeuge",
+    "h1": "Schaff Platz für dein PDF.",
+    "tagline": "Zusammenfügen, teilen, ordnen. Behalte die Seiten, die du brauchst.",
+    "description": "PDFs zusammenfügen und teilen, Seiten ordnen, Seitenbilder erstellen oder Text extrahieren. Bilder zu einem PDF vereinen; Dateien bleiben auf deinem Gerät.",
+    "answer": "Die PDF-Werkzeuge fügen PDFs auf dem Gerät zusammen, teilen und ordnen sie, ohne Dateien hochzuladen. Strukturelle Änderungen behalten Inhalt, Größe und Drehung der Seiten bei. Außerdem erstellen sie Seitenbilder, machen PDFs aus Bildern und extrahieren vorhandenen Text. Für gesperrte Dateien nutze „Entsperren“ mit deinem Passwort; gescannter Text und OCR werden nicht unterstützt. Dateien sind auf 200 MB und insgesamt 2000 Seiten begrenzt.",
+    "featureList": [
+      "Alle Aktionen kostenlos",
+      "Kein Hochladen von Dateien",
+      "Strukturelle Änderungen behalten markierbaren Text"
+    ],
+    "steps": [
+      "Wähle eine Aktion für deine PDFs oder Bilder.",
+      "Ordne die Seiten oder wähle das Ergebnis.",
+      "Speichere eine Kopie. Behalte deine Originale."
+    ],
+    "faq": [
+      {
+        "q": "Bleibt mein Text markierbar?",
+        "a": "Zusammenfügen, Teilen und Seitenänderungen kopieren PDF-Seiten, ohne sie in Bilder umzuwandeln. „PDF in Bilder“ erstellt dagegen Bilder."
+      },
+      {
+        "q": "Kann ich ein gesperrtes PDF öffnen?",
+        "a": "Wähle zuerst „Entsperren“ und gib dein Passwort ein. Dieses Werkzeug errät keine Passwörter."
+      },
+      {
+        "q": "Welche Grenzen gibt es?",
+        "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+      },
+      {
+        "q": "Welchen Text bekomme ich?",
+        "a": "Gescannter Text und OCR werden nicht unterstützt. „Text extrahieren“ liest eine vorhandene Textebene."
+      },
+      {
+        "q": "Kann ich offline arbeiten?",
+        "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+      }
+    ],
+    "paramLabels": {
+      "protect": "PDF schützen",
+      "unlock": "PDF entsperren",
+      "numbers": "Seitenzahlen einfügen",
+      "watermark": "Wasserzeichen einfügen",
+      "sign": "PDF unterschreiben",
+      "clean": "PDF-Infos bereinigen",
+      "compress": "PDF komprimieren",
+      "password": "Passwort zum Öffnen",
+      "position": "Position",
+      "top-left": "Oben links",
+      "top-centre": "Oben mittig",
+      "top-right": "Oben rechts",
+      "bottom-left": "Unten links",
+      "bottom-centre": "Unten mittig",
+      "bottom-right": "Unten rechts",
+      "startNumber": "Startzahl",
+      "firstPage": "Erste nummerierte Seite",
+      "numberFormat": "Zahlenformat",
+      "number": "1",
+      "fraction": "1 / 7",
+      "page-label": "Seite 1",
+      "fontSize": "Größe der Zahlen",
+      "watermarkText": "Text des Wasserzeichens",
+      "watermarkStyle": "Anordnung des Wasserzeichens",
+      "diagonal": "Diagonal",
+      "centred": "Zentriert",
+      "opacity": "Deckkraft",
+      "watermarkSize": "Größe des Wasserzeichens",
+      "signatureKind": "Unterschrift",
+      "keepDrawing": "Zeichnung für diese Sitzung behalten",
+      "draw": "Zeichnen",
+      "type": "Tippen",
+      "upload": "Bild auswählen",
+      "signatureText": "Dein Name",
+      "signatureStrokes": "Striche der Unterschrift",
+      "signatureUpload": "Bild der Unterschrift",
+      "signatureUploadType": "Bildtyp",
+      "signatureData": "Unterschriftsbild",
+      "signatureX": "Horizontale Position",
+      "signatureY": "Vertikale Position",
+      "signatureWidth": "Breite der Unterschrift",
+      "removeComments": "Kommentare entfernen",
+      "compression": "Komprimierung",
+      "light": "Leicht",
+      "balanced": "Ausgewogen",
+      "strong": "Stark",
+      "mode": "Aktion",
+      "intent": "Seitenauswahl",
+      "ranges": "Seitenbereiche",
+      "splitMode": "Teilen nach",
+      "every": "Seiten pro Datei",
+      "format": "Bildformat",
+      "scale": "Skalierung",
+      "pageSize": "Seitengröße",
+      "margin": "Ränder in Punkt",
+      "pages": "Seitenanordnung",
+      "page": "Seitennummer",
+      "merge": "PDFs zusammenfügen",
+      "split": "PDF teilen",
+      "organise": "Seiten ordnen",
+      "images": "PDF in Bilder",
+      "from-images": "Bilder in PDF",
+      "text": "Text extrahieren",
+      "all": "Alle Seiten",
+      "remove": "Seiten entfernen",
+      "extract": "Seiten extrahieren",
+      "rotate": "Seiten drehen",
+      "image/png": "PNG",
+      "image/jpeg": "JPG",
+      "fit": "An Bild anpassen",
+      "a4": "A4",
+      "letter": "Letter",
+      "textFormat": "Textformat",
+      "plain": "Reiner Text",
+      "md": "Markdown"
+    },
+    "ui": {
+      "action.protect": "PDF schützen",
+      "actionHint.protect": "Passwort zum Öffnen mit AES-256-Verschlüsselung",
+      "question.protect": "Mit welchem Passwort soll sich dieses PDF öffnen lassen?",
+      "help.protect": "Bewahre eine Kopie des Passworts auf. Es wird nach der Verwendung gelöscht.",
+      "buttonPlain.protect": "PDF schützen",
+      "outcomePlain.protect": "Du bekommst **ein passwortgeschütztes PDF** pro Datei.",
+      "done.protect": "Deine PDFs sind fertig.",
+      "action.unlock": "PDF entsperren",
+      "actionHint.unlock": "Mit deinem Passwort eine entsperrte Kopie speichern",
+      "question.unlock": "Welches Passwort öffnet dein PDF?",
+      "help.unlock": "Nutze das Passwort deiner eigenen Datei. Bei Eigentümer-Einschränkungen das Feld leer lassen.",
+      "buttonPlain.unlock": "PDF entsperren",
+      "outcomePlain.unlock": "Du bekommst **ein entsperrtes PDF** pro Datei.",
+      "done.unlock": "Deine PDFs sind fertig.",
+      "action.numbers": "Seitenzahlen einfügen",
+      "actionHint.numbers": "Sechs Positionen, deine Startseite und Startzahl",
+      "question.numbers": "Wo sollen die Seitenzahlen stehen?",
+      "help.numbers": "Wähle Position, erste Seite, Startzahl, Format und Größe.",
+      "buttonPlain.numbers": "PDF nummerieren",
+      "outcomePlain.numbers": "Du bekommst **ein nummeriertes PDF** pro Datei.",
+      "done.numbers": "Deine PDFs sind fertig.",
+      "action.watermark": "Wasserzeichen einfügen",
+      "actionHint.watermark": "Dein Text, diagonal oder zentriert",
+      "question.watermark": "Was soll im Wasserzeichen stehen?",
+      "help.watermark": "Wähle Text, Anordnung, Deckkraft, Größe und Seitenbereiche. Leere Bereiche bedeuten alle Seiten.",
+      "buttonPlain.watermark": "Wasserzeichen einfügen",
+      "outcomePlain.watermark": "Du bekommst **ein PDF mit Wasserzeichen** pro Datei.",
+      "done.watermark": "Deine PDFs sind fertig.",
+      "action.sign": "PDF unterschreiben",
+      "actionHint.sign": "Ein Bild der Unterschrift, kein digitales Zertifikat",
+      "question.sign": "Wo soll deine Unterschrift stehen?",
+      "help.sign": "Zeichne, tippe oder wähle ein PNG oder JPG. Zieh die Unterschrift in der Vorschau an ihren Platz und wähle dann Größe und Seiten.",
+      "buttonPlain.sign": "PDF unterschreiben",
+      "outcomePlain.sign": "Du bekommst **ein PDF mit einem Bild der Unterschrift** pro Datei.",
+      "done.sign": "Deine PDFs sind fertig.",
+      "action.clean": "PDF-Infos bereinigen",
+      "actionHint.clean": "Infos, Skripte, Anhänge und Miniaturansichten",
+      "question.clean": "Auch Kommentare entfernen?",
+      "help.clean": "Infos, XMP, Skripte, Anhänge und Miniaturansichten werden entfernt. Text und Bilder auf den Seiten bleiben.",
+      "buttonPlain.clean": "PDF bereinigen",
+      "outcomePlain.clean": "Du bekommst **ein bereinigtes PDF** pro Datei.",
+      "done.clean": "Deine PDFs sind fertig.",
+      "action.compress": "PDF komprimieren",
+      "actionHint.compress": "Kleinere JPEGs, Text und Vektoren bleiben",
+      "question.compress": "Wie viele Bilddetails sollen erhalten bleiben?",
+      "help.compress": "„Leicht“ behält mehr Bilddetails. „Ausgewogen“ und „Stark“ nutzen weniger Pixel und eine niedrigere JPEG-Qualität.",
+      "buttonPlain.compress": "PDF komprimieren",
+      "outcomePlain.compress": "Du bekommst **ein kleineres PDF** oder das Original, wenn nichts kleiner wird.",
+      "done.compress": "Deine PDFs sind fertig.",
+      "unlockFirst": "Zuerst entsperren",
+      "unlockContinue": "Weiter bearbeiten",
+      "unlockedHelp": "Lade die entsperrte Kopie herunter oder mach mit deiner vorherigen Aktion weiter.",
+      "signatureCanvas": "Zeichne deine Unterschrift",
+      "clearSignature": "Unterschrift löschen",
+      "keepSignature": "Zeichnung für diese Sitzung behalten",
+      "signatureNotice": "Damit fügst du ein Bild einer Unterschrift ein, keine zertifikatbasierte digitale Signatur.",
+      "signaturePicture": "Bild der Unterschrift",
+      "signatureMove": "Position der Unterschrift",
+      "signatureMoveHelp": "Zum Platzieren ziehen. Pfeiltasten verschieben sie, mit Umschalttaste in größeren Schritten.",
+      "signatureUploadHelp": "PNG oder JPG. Weiße Hintergründe werden transparent.",
+      "previewLive": "Erste betroffene Seite",
+      "previewPending": "Vorschau wird aktualisiert…",
+      "previewRetry": "Vorschau aktualisieren",
+      "batchTextOutcome": "Du bekommst **einzelne Textdateien** und ein ZIP.",
+      "batchNotice": "Jedes PDF bekommt dieselben Einstellungen. Die Seitenbereiche müssen zu jeder Datei passen.",
+      "batchOutcome": "Du bekommst **{n} einzelne PDFs** und ein ZIP.",
+      "batchReady": "{n} PDFs fertig",
+      "batchReadyOne": "{n} PDF fertig",
+      "batchZip": "ZIP herunterladen",
+      "batchDownload": "{name} herunterladen",
+      "batchFailed": "{name}: {error}",
+      "sizeBeforeAfter": "{name}: {before} → {after}",
+      "smallerBy": "{percent} % kleiner",
+      "compressionHelp.light": "Behält die meisten Bilddetails. Geringste Ersparnis.",
+      "compressionHelp.balanced": "Gut zum Teilen und für E-Mails.",
+      "compressionHelp.strong": "Kleinste Datei. Bilder verlieren sichtbar an Details.",
+      "nothingSmaller": "Nichts ist kleiner geworden. Das Original steht bereit.",
+      "smallerReady": "Die kleinere Kopie ist fertig.",
+      "bytes": "{n} Bytes",
+      "bytesOne": "{n} Byte",
+      "removalList": "Gefunden und entfernt",
+      "noDetails": "Keine passenden Infos gefunden.",
+      "infoFields": "Info-Felder",
+      "xmp": "XMP-Streams",
+      "javascript": "JavaScript-Aktionen",
+      "attachments": "Eingebettete Anhänge",
+      "thumbnails": "Seitenminiaturen",
+      "comments": "Seitenanmerkungen",
+      "cleanNotice": "Text und Bilder auf den Seiten bleiben. Das ist keine Schwärzung.",
+      "numberPreviewHelp": "Die Vorschau zeigt die erste nummerierte Seite des ersten PDFs.",
+      "rangesAll": "Alle Seiten",
+      "signatureDefaultPages": "Ohne Bereiche werden alle Seiten unterschrieben.",
+      "privacyLine": "Kein Upload. Kein Konto.",
+      "fileCount": "{n} Dateien",
+      "fileCountOne": "{n} Datei",
+      "reorderHint": "Zum Umsortieren ziehen",
+      "addFiles": "Dateien hinzufügen",
+      "sortByName": "Nach Name sortieren",
+      "removeFile": "{name} entfernen",
+      "removeSymbol": "×",
+      "optionHelp.pageSize.fit": "Jedes Bild wird eine Seite in seiner eigenen Größe.",
+      "optionHelp.pageSize.a4": "Bilder werden auf A4-Seiten zentriert.",
+      "optionHelp.pageSize.letter": "Bilder werden auf US-Letter-Seiten zentriert.",
+      "optionHelp.compression.light": "Behält die meisten Bilddetails. Geringste Ersparnis.",
+      "optionHelp.compression.balanced": "Gut zum Teilen und für E-Mails.",
+      "optionHelp.compression.strong": "Kleinste Datei. Bilder verlieren sichtbar an Details.",
+      "optionHelp.format.image/png": "Scharfer Text und flächige Farben. Größere Dateien.",
+      "optionHelp.format.image/jpeg": "Kleinere Dateien. Gut für Fotos.",
+      "optionLabel.splitMode.ranges": "Eingegebene Bereiche",
+      "optionLabel.splitMode.every": "Alle paar Seiten",
+      "optionHelp.splitMode.ranges": "Ein PDF für jeden eingegebenen Bereich.",
+      "optionHelp.splitMode.every": "Alle paar Seiten ein neues PDF.",
+      "optionHelp.textFormat.plain": "Nur Text, in Lesereihenfolge.",
+      "optionHelp.textFormat.md": "Überschriften, Listen und Tabellen als Markdown.",
+      "optionHelp.watermarkStyle.diagonal": "Quer über die Seite, von Ecke zu Ecke.",
+      "optionHelp.watermarkStyle.centred": "Waagerecht, in der Mitte der Seite.",
+      "question.split-every": "Wie viele Seiten sollen in jede Datei?",
+      "help.split-every": "Wähle die Seiten pro Datei. Die letzte Datei kann weniger haben.",
+      "done.split-every": "Deine Dateien sind fertig.",
+      "fileBadgeOther": "FILE",
+      "question.merge": "In welcher Reihenfolge sollen sie stehen?",
+      "help.merge": "Bring die Dateien in die richtige Reihenfolge. Wähle Seitengröße und Ränder für Bilder.",
+      "buttonPlain.merge": "PDFs zusammenfügen",
+      "outcomePlain.merge": "Du bekommst **ein PDF**.",
+      "done.merge": "Dein PDF ist fertig.",
+      "question.split": "Welche Seiten kommen in jede neue Datei?",
+      "help.split": "Gib Bereiche durch Kommas getrennt ein. Jeder Bereich wird ein eigenes PDF.",
+      "buttonPlain.split": "PDF teilen",
+      "outcomePlain.split": "Du bekommst **PDF-Dateien** für deine Seitenbereiche.",
+      "done.split": "Deine Dateien sind fertig.",
+      "question.organise": "Ordne die Seiten so, wie du sie haben willst.",
+      "help.organise": "Verschiebe, drehe, dupliziere oder entferne Seiten vor dem Speichern.",
+      "buttonPlain.organise": "PDF speichern",
+      "outcomePlain.organise": "Du bekommst **ein PDF** mit den gewählten Seiten.",
+      "done.organise": "Dein PDF ist fertig.",
+      "question.remove": "Welche Seiten sollen weg?",
+      "help.remove": "Entferne die Seiten, die du nicht brauchst, und speichere dann eine Kopie.",
+      "buttonPlain.remove": "PDF speichern",
+      "outcomePlain.remove": "Du bekommst **ein PDF** mit den Seiten, die du behältst.",
+      "done.remove": "Dein PDF ist fertig.",
+      "question.extract": "Welche Seiten willst du behalten?",
+      "help.extract": "Gib Seitenbereiche durch Kommas getrennt ein. Daraus wird ein PDF.",
+      "buttonPlain.extract": "Seiten extrahieren",
+      "outcomePlain.extract": "Du bekommst **ein PDF** mit den gewählten Seiten.",
+      "done.extract": "Dein PDF ist fertig.",
+      "question.images": "Welchen Bildtyp möchtest du?",
+      "help.images": "Wähle PNG oder JPG. Jede Seite wird ein Bild.",
+      "buttonPlain.images": "Bilder erstellen",
+      "outcomePlain.images": "Du bekommst **Seitenbilder** in einem ZIP.",
+      "done.images": "Deine Dateien sind fertig.",
+      "question.from-images": "In welcher Reihenfolge sollen die Bilder stehen?",
+      "help.from-images": "Bring die Bilder in die richtige Reihenfolge und wähle dann Seitengröße und Ränder.",
+      "buttonPlain.from-images": "PDF erstellen",
+      "outcomePlain.from-images": "Du bekommst **ein PDF**.",
+      "done.from-images": "Dein PDF ist fertig.",
+      "question.text": "Möchtest du den Text aus diesem PDF?",
+      "help.text": "Der Text wird vorbereitet. Lade ihn herunter, sobald er fertig ist.",
+      "buttonPlain.text": "Text extrahieren",
+      "outcomePlain.text": "Du bekommst **eine Textdatei**.",
+      "done.text": "Dein Text ist fertig.",
+      "button.merge": "{n} Dateien zusammenfügen",
+      "button.mergeOne": "{n} Datei zusammenfügen",
+      "button.split": "In {n} Dateien teilen",
+      "button.splitOne": "In {n} Datei teilen",
+      "button.organise": "{n} Seiten speichern",
+      "button.organiseOne": "{n} Seite speichern",
+      "button.remove": "{n} Seiten speichern",
+      "button.removeOne": "{n} Seite speichern",
+      "button.extract": "{n} Seiten extrahieren",
+      "button.extractOne": "{n} Seite extrahieren",
+      "button.images": "{n} Bilder erstellen",
+      "button.imagesOne": "{n} Bild erstellen",
+      "outcome.pages": "Du bekommst **ein PDF** mit {n} Seiten.",
+      "outcome.pagesOne": "Du bekommst **ein PDF** mit {n} Seite.",
+      "outcome.split": "Du bekommst **{n} PDFs** in einem ZIP: {ranges}.",
+      "outcome.splitOne": "Du bekommst **{n} PDF**: {ranges}.",
+      "rangeSingle": "Seite {n}",
+      "rangeMany": "Seiten {first}–{last}",
+      "rangeJoin": ", ",
+      "rangeLast": " und ",
+      "outcome.images": "Du bekommst **{n} Bilder** in einem ZIP.",
+      "outcome.imagesOne": "Du bekommst **{n} Bild** in einem ZIP.",
+      "menuBadge": "PDF",
+      "actionHint.merge": "PDFs und Bilder in einem PDF, in deiner Reihenfolge",
+      "action.merge": "PDFs zusammenfügen",
+      "actionHint.split": "Nach Seitenbereichen oder alle paar Seiten",
+      "action.split": "PDF teilen",
+      "actionHint.organise": "Umsortieren, drehen, duplizieren oder entfernen",
+      "action.organise": "Seiten ordnen",
+      "actionHint.images": "Ein PNG oder JPG pro Seite",
+      "action.images": "Bilder exportieren",
+      "actionHint.from-images": "Eine Seite pro Bild",
+      "action.from-images": "PDF erstellen",
+      "actionHint.text": "Ein Ergebnis pro Datei und ein ZIP",
+      "action.text": "Text extrahieren",
+      "actionHint.remove": "Seiten entfernen, die du nicht brauchst",
+      "action.remove": "Seiten entfernen",
+      "actionHint.extract": "Nur die gewählten Seiten behalten",
+      "action.extract": "Seiten extrahieren",
+      "bubbleIdle": "Leg deine Dateien hier ab.",
+      "dropHint": "PDFs, JPGs oder PNGs",
+      "dropHint.application/pdf": "PDF-Dateien",
+      "menuLine": "PDF-Seiten zusammenfügen, teilen, ordnen.",
+      "openGroup": "PDFs öffnen",
+      "unsupportedNext": "Wähle PDFs oder Bilder.",
+      "accountRequirement": "Kein Konto nötig.",
+      "browserStorage": "Temporäre Dateien bleiben im Browserspeicher oder im Arbeitsspeicher der Seite. „Neu beginnen“ leert diesen Arbeitsbereich.",
+      "workspace": "Dein PDF",
+      "ready": "{n} Dateien in der Box",
+      "readyOne": "{n} Datei in der Box",
+      "extractRun": "Extrahieren",
+      "removeHelp": "Entferne Seiten und speichere dann eine Kopie.",
+      "extractHelp": "Wähle die Seitenbereiche, die du behalten willst.",
+      "pageCount": "{n} Seiten",
+      "pageCountOne": "{n} Seite",
+      "organised": "{n} Seiten, {removed} entfernt",
+      "organisedOne": "{n} Seite, {removed} entfernt",
+      "merged": "{n} Dateien zusammengefügt",
+      "mergedOne": "{n} Datei zusammengefügt",
+      "split": "{n} PDFs fertig",
+      "splitOne": "{n} PDF fertig",
+      "imagesDone": "{n} Bilder fertig",
+      "imagesDoneOne": "{n} Bild fertig",
+      "pdfDone": "{n} Seiten gespeichert",
+      "pdfDoneOne": "{n} Seite gespeichert",
+      "textDone": "Der Text ist fertig",
+      "working": "Wird verarbeitet…",
+      "progress": "Seite {done} von {total}",
+      "merge": "Zusammenfügen",
+      "splitRun": "Teilen",
+      "save": "PDF speichern",
+      "imagesRun": "Bilder erstellen",
+      "fromImagesRun": "PDF erstellen",
+      "textRun": "Text extrahieren",
+      "download": "Herunterladen",
+      "reset": "Neu beginnen",
+      "cancel": "Abbrechen",
+      "loading": "Seiten werden geöffnet…",
+      "preview": "Seite {n}",
+      "previewError": "Vorschau nicht verfügbar. Versuch eine andere Seite.",
+      "files": "Reihenfolge der Dateien",
+      "pagesLabel": "Reihenfolge der Seiten",
+      "moveBefore": "Nach vorn verschieben",
+      "moveAfter": "Nach hinten verschieben",
+      "rotate": "Seite drehen",
+      "delete": "Seite entfernen",
+      "duplicate": "Seite duplizieren",
+      "select": "Seite {n} auswählen",
+      "help": "PDF-Hilfe öffnen",
+      "helpSymbol": "?",
+      "helpText": "Zum Umsortieren ziehen oder „Nach vorn verschieben“ und „Nach hinten verschieben“ nutzen.",
+      "rangeHint": "Nutze Bereiche wie 1-3, 7, 10-.",
+      "downloadFailed": "Der Download konnte nicht gespeichert werden. Versuch es noch einmal.",
+      "done": "Fertig in {time}",
+      "application/pdf": "PDF",
+      "application/zip": "ZIP",
+      "image/jpeg": "JPG",
+      "image/png": "PNG",
+      "image/webp": "WebP",
+      "image/avif": "AVIF",
+      "image/gif": "GIF",
+      "text/plain": "Text",
+      "pageMarker": "--- Seite {n} ---",
+      "rangeExample": "1-3, 7, 10-",
+      "rangesHelp": "Seitenbereiche",
+      "clearResult": "Auswahl ändern",
+      "selected": "Seite {n}, Drehung {rotation}°",
+      "text/markdown": "Markdown",
+      "action.markdown": "PDF in Markdown",
+      "actionHint.markdown": "Überschriften, Listen und Tabellen, dazu ein ZIP",
+      "question.markdown": "Möchtest du dieses PDF als Markdown?",
+      "help.markdown": "Überschriften, Listen und Tabellen werden aus dem Layout abgeleitet. Lade es herunter, sobald es fertig ist.",
+      "buttonPlain.markdown": "Markdown erstellen",
+      "outcomePlain.markdown": "Du bekommst **eine Markdown-Datei**.",
+      "done.markdown": "Dein Markdown ist fertig."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "totalPages": "Höchstens 2000 Seiten pro Auftrag.",
+      "maxRenderedPixels": "Höchstens 40 Millionen Pixel pro gerenderter Seite.",
+      "signatureBytes": "Bilder der Unterschrift dürfen bis zu 10 MB groß sein.",
+      "lightPixelsPerInch": "„Leicht“ strebt 200 Pixel pro Zoll an.",
+      "balancedPixelsPerInch": "„Ausgewogen“ strebt 144 Pixel pro Zoll an.",
+      "strongPixelsPerInch": "„Stark“ strebt 96 Pixel pro Zoll an.",
+      "lightQuality": "„Leicht“ nutzt JPEG-Qualität 0,85.",
+      "balancedQuality": "„Ausgewogen“ nutzt JPEG-Qualität 0,72.",
+      "strongQuality": "„Stark“ nutzt JPEG-Qualität 0,55."
+    },
+    "errorMessages": {
+      "wrong-password": "Mit diesem Passwort ließ sich das PDF nicht öffnen. Prüf es und versuch es noch einmal.",
+      "password-required": "Wähle ein Passwort zum Öffnen mit höchstens 127 UTF-8-Bytes. Versuch ein anderes Passwort.",
+      "signature-required": "Füge zuerst eine Unterschrift hinzu. Zeichne, tippe oder wähle ein Bild.",
+      "font-unavailable": "Die PDF-Schrift ist nicht verfügbar. Lade dieses Werkzeug neu.",
+      "unsupported-text": "Einige Zeichen fehlen in dieser Schrift. Nutze unterstützte Buchstaben.",
+      "locked-pdf": "Dieses PDF ist gesperrt. Entsperre es zuerst.",
+      "invalid-pdf": "Dieses PDF konnte nicht gelesen werden. Wähle eine andere Datei.",
+      "file-too-large": "Diese Datei ist größer als 200 MB. Wähle eine kleinere Datei.",
+      "page-limit": "Diese Dateien haben mehr als 2000 Seiten. Wähle weniger Seiten.",
+      "too-many-files": "Zu viele Dateien ausgewählt. Wähle weniger Dateien.",
+      "invalid-ranges": "Diese Seitenbereiche passen nicht. Prüf die Seitenzahlen.",
+      "invalid-options": "Diese Einstellungen passen nicht. Prüf deine Auswahl.",
+      "empty-pages": "Es bleiben keine Seiten übrig. Behalte mindestens eine Seite.",
+      "no-text-layer": "Dieses PDF hat keine Textebene. Versuch es woanders mit OCR.",
+      "raster-unavailable": "Dieser Browser kann keine PDF-Seiten rendern. Versuch einen neueren Browser.",
+      "codec-unavailable": "Dieser Browser kann das Bild nicht öffnen. Versuch JPG oder PNG.",
+      "render-too-large": "Diese Seite überschreitet die Bildgrenze. Wähle eine kleinere Skalierung.",
+      "image-invalid": "Dieses Bild konnte nicht geöffnet werden. Wähle eine andere Datei.",
+      "cancelled": "Vorgang angehalten. Beginne neu, wenn du so weit bist.",
+      "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut aus.",
+      "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie erneut aus.",
+      "internal-error": "Dieses PDF konnte nicht fertiggestellt werden. Versuch es noch einmal.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Lade die Datei noch einmal herunter."
+    }
+  },
+  "presets": {
+    "protect-pdf": {
+      "title": "PDF mit Passwort schützen",
+      "h1": "Schütze dein PDF.",
+      "tagline": "Füge ein Passwort zum Öffnen hinzu.",
+      "description": "Versieh deine PDFs mit einem Passwort zum Öffnen und AES-256-Verschlüsselung, einzeln oder mehrere. Das Passwort kommt nicht in Links oder den Speicher.",
+      "answer": "„PDF schützen“ fügt auf diesem Gerät ein Passwort zum Öffnen mit AES-256-Verschlüsselung (Revision 6) hinzu. Wähle ein Passwort, bevor du jede geschützte Kopie speicherst; es landet nie in einem Link oder im Browserspeicher. Text und Bilder der Seiten bleiben erhalten. Bereits verschlüsselte Dateien musst du zuerst entsperren, und vergessene Passwörter lassen sich hier nicht wiederherstellen.",
+      "steps": [
+        "Wähle die PDFs, die du schützen willst.",
+        "Gib das Passwort ein, mit dem sich die Kopien öffnen sollen.",
+        "Schütze die Dateien und lade die Kopien herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Verschlüsselung wird verwendet?",
+          "a": "Geschützte Kopien nutzen AES-256 Revision 6. Ältere PDF-Reader brauchen eventuell ein Update."
+        },
+        {
+          "q": "Wo wird mein Passwort aufbewahrt?",
+          "a": "Es liegt im Arbeitsspeicher, solange der Hintergrundprozess es nutzt, und wird dann aus dem Feld gelöscht. Es wird nie in einem Link oder im Browserspeicher gespeichert."
+        },
+        {
+          "q": "Lässt sich ein vergessenes Passwort wiederherstellen?",
+          "a": "Nein. Bewahre dein Passwort an einem Ort auf, an dem du es wiederfindest."
+        },
+        {
+          "q": "Kann ich eine PDF/A-Datei schützen?",
+          "a": "Ja, aber die geschützte Kopie ist kein PDF/A mehr. PDF/A verbietet Verschlüsselung, daher wird die XMP-Konformitätsangabe entfernt."
+        }
+      ]
+    },
+    "unlock-pdf": {
+      "title": "PDF entsperren",
+      "h1": "Entsperre dein PDF.",
+      "tagline": "Einmal öffnen. Eine entsperrte Kopie speichern.",
+      "description": "Speichere mit dem Passwort deines eigenen PDFs eine unverschlüsselte Kopie. Bei Eigentümer-Einschränkungen ohne Passwort zum Öffnen bleibt das Feld leer.",
+      "answer": "„PDF entsperren“ entschlüsselt dein eigenes PDF mit dem Passwort, das du angibst, und speichert auf diesem Gerät eine unverschlüsselte Kopie. Ein falsches Passwort führt zu einer Fehlermeldung; dieses Werkzeug errät keine Passwörter. Bei Dateien mit Eigentümer-Einschränkungen, aber ohne Passwort zum Öffnen, kannst du das Feld leer lassen. Vorhandener Text, Bilder und Geometrie der Seiten bleiben erhalten.",
+      "steps": [
+        "Wähle deine gesperrten PDFs.",
+        "Gib das Passwort ein oder lass das Feld bei Eigentümer-Einschränkungen leer.",
+        "Entsperre die Dateien und lade die unverschlüsselten Kopien herunter."
+      ],
+      "faq": [
+        {
+          "q": "Errät dieses Werkzeug Passwörter?",
+          "a": "Nein. Gib das Passwort ein, mit dem sich deine eigene Datei öffnen lässt."
+        },
+        {
+          "q": "Was, wenn sich mein PDF ohne Passwort öffnen lässt?",
+          "a": "Lass das Feld leer. Die Eigentümer-Einschränkungen werden aus der gespeicherten Kopie entfernt."
+        },
+        {
+          "q": "Was passiert bei einem falschen Passwort?",
+          "a": "Die Datei bleibt unverändert, und eine Fehlermeldung bittet dich, das Passwort zu prüfen. Das Feld wird nach dem Versuch geleert."
+        }
+      ]
+    },
+    "add-page-numbers-to-pdf": {
+      "title": "Seitenzahlen in PDF einfügen",
+      "h1": "Nummeriere deine PDF-Seiten.",
+      "tagline": "Wähle, wo die Zählung beginnt.",
+      "description": "Setze Seitenzahlen als Vektortext an sechs Positionen. Wähle erste Seite, Startzahl, Format und Größe, auch bei gedrehten oder verschieden großen Seiten.",
+      "answer": "„Seitenzahlen einfügen“ schreibt markierbaren Vektortext in der mitgelieferten Schrift Arimo auf deine PDF-Seiten. Wähle eine von sechs Positionen, lege erste Seite und Startzahl fest und wähle nur die Zahl, eine Zählung oder die Beschriftung „Seite“. Die Platzierung folgt der sichtbaren Drehung und Größe der Seite. Ursprünglicher Text und Bilder bleiben unverändert; prüfe die Vorschau der ersten betroffenen Seite.",
+      "steps": [
+        "Wähle die PDFs, die du nummerieren willst.",
+        "Wähle Position, Startseite, Zahl, Format und Größe.",
+        "Prüfe die Vorschau und speichere die nummerierten Kopien."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich ein Deckblatt überspringen?",
+          "a": "Stell „Erste nummerierte Seite“ auf die Seite nach dem Deckblatt. „Startzahl“ legt die erste gedruckte Zahl fest."
+        },
+        {
+          "q": "Funktionieren gedrehte Seiten?",
+          "a": "Die Zahlen folgen der sichtbaren Ausrichtung und dem Beschnittbereich der Seite. Unterschiedlich große Seiten behalten ihre eigene Geometrie."
+        },
+        {
+          "q": "Was zeigt die Bruchschreibweise?",
+          "a": "Die Bruchschreibweise zeigt die laufende Zahl und die letzte Zahl dieser nummerierten Folge. Seiten vor der ersten nummerierten Seite werden nicht mitgezählt."
+        }
+      ]
+    },
+    "watermark-pdf": {
+      "title": "Wasserzeichen in PDF einfügen",
+      "h1": "Versieh dein PDF mit einem Wasserzeichen.",
+      "tagline": "Deine Worte, auf den Seiten deiner Wahl.",
+      "description": "Füge ein Text-Wasserzeichen ein, diagonal oder zentriert, mit Vorschau. Lateinisch, Griechisch und Kyrillisch als Vektor; Chinesisch und andere als Bild.",
+      "answer": "„Wasserzeichen einfügen“ setzt auf diesem Gerät Text auf ausgewählte Seiten, ohne die Seiten in Bilder umzuwandeln. Lateinischer, griechischer und kyrillischer Text ist Vektortext; Chinesisch und andere Schriften werden als transparentes Bild eingefügt, gezeichnet mit einer Schrift des Geräts. Wähle diagonale oder zentrierte Platzierung, Deckkraft, Größe und Seitenbereiche. Eine Vorschau zeigt die erste betroffene Seite; ein Wasserzeichen schützt nicht vor dem Entfernen.",
+      "steps": [
+        "Wähle die PDFs für das Wasserzeichen.",
+        "Gib den Text ein und wähle Anordnung, Deckkraft, Größe und Seiten.",
+        "Prüfe die Vorschau und speichere die Kopien mit Wasserzeichen."
+      ],
+      "faq": [
+        {
+          "q": "Ist das Wasserzeichen ein Bild?",
+          "a": "Lateinischer, griechischer und kyrillischer Text ist Vektortext in der mitgelieferten Schrift Arimo. Andere Schriften wie Chinesisch werden als transparentes Bild eingefügt."
+        },
+        {
+          "q": "Kann das Wasserzeichen auf Chinesisch sein?",
+          "a": "Ja. Chinesisch, Japanisch, Koreanisch und andere Schriften werden mit einer Schrift auf deinem Gerät gezeichnet. Der Seiteninhalt wird nicht in Bilder umgewandelt."
+        },
+        {
+          "q": "Kann ich nur ausgewählte Seiten markieren?",
+          "a": "Gib Bereiche wie 1-3, 7 ein. Lass die Bereiche leer, um alle Seiten zu markieren."
+        },
+        {
+          "q": "Verhindert das Bearbeiten oder Kopieren?",
+          "a": "Nein. Ein Wasserzeichen ist sichtbarer Text, keine Einschränkung des PDFs."
+        }
+      ]
+    },
+    "sign-pdf": {
+      "title": "PDF unterschreiben",
+      "h1": "Füge deine Unterschrift ein.",
+      "tagline": "Zeichnen, tippen oder ein Bild wählen.",
+      "description": "Zeichne, tippe oder wähle ein Bild deiner Unterschrift und zieh es auf die PDF-Vorschau. Größe und Seiten wählbar. Keine digitale Signatur mit Zertifikat.",
+      "answer": "„PDF unterschreiben“ setzt ein transparentes PNG-Bild deiner Unterschrift auf die gewählten Seiten. Zeichne mit Maus, Finger oder Stift, tippe einen Namen oder wähle ein PNG oder JPG. Zieh das Bild in der Vorschau an seinen Platz und passe vor dem Speichern die Größe an. Damit fügst du ein Bild einer Unterschrift ein, keine zertifikatbasierte digitale Signatur und keine Identitätsprüfung.",
+      "steps": [
+        "Wähle PDFs und zeichne, tippe oder wähle ein Bild deiner Unterschrift.",
+        "Zieh es in der Vorschau an seinen Platz, passe die Größe an und wähle die Seiten.",
+        "Speichere die Kopien mit dem Bild der Unterschrift."
+      ],
+      "faq": [
+        {
+          "q": "Ist das eine digitale Signatur?",
+          "a": "Damit fügst du ein Bild einer Unterschrift ein. Es ist keine zertifikatbasierte digitale Signatur und prüft keine Identität."
+        },
+        {
+          "q": "Wird meine Zeichnung gespeichert?",
+          "a": "Nur wenn du sie für diese Sitzung behalten willst, im Arbeitsspeicher der Seite. Beim Neuladen der Seite wird sie gelöscht; im Browserspeicher wird sie nie gespeichert."
+        },
+        {
+          "q": "Welche Bilder der Unterschrift funktionieren?",
+          "a": "Wähle PNG oder JPG, bis zu 10 MB und 40 Millionen Pixel. Weiße Hintergründe werden transparent; große Bilder werden vor dem Platzieren verkleinert."
+        }
+      ]
+    },
+    "remove-pdf-metadata": {
+      "title": "PDF-Metadaten entfernen",
+      "h1": "Bereinige die Infos deines PDFs.",
+      "tagline": "Versteckte Infos entfernen. Die Seiten behalten.",
+      "description": "Entferne Info-Felder, XMP-Metadaten, Skripte, eingebettete Anhänge und Seitenminiaturen aus PDFs. Auf Wunsch auch Kommentare, mit Liste des Entfernten.",
+      "answer": "„PDF-Infos bereinigen“ entfernt auf diesem Gerät das Info-Dictionary, XMP-Metadaten, Dokument-JavaScript, eingebettete Anhänge und Seitenminiaturen. Eine Ergebnisliste nennt die gefundenen und entfernten Kategorien, ohne ihre Werte zu zeigen. Mit „Kommentare entfernen“ entfernst du auf Wunsch auch Seitenanmerkungen. Text und Bilder auf den Seiten bleiben; das ist keine Schwärzung und keine vollständige Prüfung auf sensible Daten.",
+      "steps": [
+        "Wähle die PDFs, die du bereinigen willst.",
+        "Entscheide, ob auch Kommentare entfernt werden.",
+        "Bereinige die Dateien, prüfe die Liste des Entfernten und lade die Kopien herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welche Infos werden entfernt?",
+          "a": "Info-Felder, XMP, Dokumentskripte, eingebettete Anhänge und Seitenminiaturen werden entfernt. Das Ergebnis listet auf, was gefunden wurde."
+        },
+        {
+          "q": "Versteckt das den Text auf den Seiten?",
+          "a": "Nein. Text und Bilder auf den Seiten bleiben, auch dort sichtbare persönliche Angaben."
+        },
+        {
+          "q": "Was umfasst „Kommentare entfernen“?",
+          "a": "Es entfernt alle Seitenanmerkungen, auch Links und Formularfelder. Lass es aus, um die Anmerkungen zu behalten, außer eingebetteten Dateianhängen."
+        }
+      ]
+    },
+    "compress-pdf": {
+      "title": "PDF komprimieren",
+      "h1": "Mach dein PDF kleiner.",
+      "tagline": "Text bleibt scharf. Geeignete Bilder werden kleiner.",
+      "description": "Komprimiere geeignete JPEG-Bilder (RGB, Graustufen); Text und Vektoren bleiben unberührt. Vergleiche echte Größen; ohne Ersparnis gibt es das Original.",
+      "answer": "„PDF komprimieren“ lässt Text und Vektoren unberührt und verkleinert geeignete eingebettete JPEG-Bilder in RGB und Graustufen, deren Pixeldichte über der gewählten liegt. „Leicht“, „Ausgewogen“ und „Stark“ legen Dichte und JPEG-Qualität fest. Nur kleinere Bild-Streams ersetzen die Originale; das PDF nutzt Objekt-Streams. Maskierte, CMYK-, indizierte und Inline-Bilder sowie andere Bild-Codecs werden übersprungen. Die Ergebnisse zeigen echte Größen, ohne Ersparnis zu versprechen.",
+      "steps": [
+        "Wähle die PDFs, die du komprimieren willst.",
+        "Wähle „Leicht“, „Ausgewogen“ oder „Stark“.",
+        "Vergleiche die echten Größen und lade die kleinere Kopie oder das Original herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was ändern die Stufen?",
+          "a": "„Leicht“ strebt 200 Pixel pro Zoll bei JPEG-Qualität 0,85 an, „Ausgewogen“ 144 bei 0,72. „Stark“ strebt 96 bei 0,55 an."
+        },
+        {
+          "q": "Welche Bilder werden übersprungen?",
+          "a": "CMYK-, maskierte und indizierte Bilder, eigene Farbprofile und andere Codecs als JPEG werden übersprungen. Seiten mit Inline-Bildern behalten alle ihre Bild-Streams."
+        },
+        {
+          "q": "Was, wenn das Ergebnis nicht kleiner ist?",
+          "a": "Das Ergebnis meldet, dass nichts kleiner wurde, und bietet das Original an. Text und Vektorinhalte werden nie in Pixel umgewandelt."
+        }
+      ]
+    },
+    "merge-pdf-images": {
+      "title": "PDFs und Bilder zusammenfügen",
+      "h1": "Füge PDFs und Bilder zusammen.",
+      "tagline": "Dokumente und Bilder in einem PDF.",
+      "description": "Füge PDFs und JPG-, PNG-, WebP-, AVIF- und GIF-Bilder in deiner Reihenfolge zu einem PDF zusammen. PDF-Seiten behalten ihre ursprüngliche Geometrie.",
+      "answer": "„PDFs und Bilder zusammenfügen“ vereint Dokumente und Bilder auf diesem Gerät in einem PDF. PDF-Seiten behalten Inhalt, Größe und Drehung; JPG- und PNG-Bilder werden direkt eingebettet. Andere unterstützte Bilder nutzen den Codec des Browsers. Sortiere die Dateien um und wähle Seitengröße und Ränder für Bilder. Gesperrte PDFs und HEIC-Bilder werden nicht unterstützt.",
+      "steps": [
+        "Wähle PDFs und unterstützte Bilder zusammen aus.",
+        "Bring die Dateien in Reihenfolge; wähle Seitengröße und Ränder für Bilder.",
+        "Füge die Dateien zusammen und lade ein PDF herunter."
+      ],
+      "faq": [
+        {
+          "q": "Ändern die Bildeinstellungen die Größe von PDF-Seiten?",
+          "a": "Nein. Seitengröße und Ränder gelten für Bilder; vorhandene PDF-Seiten behalten ihre Geometrie."
+        },
+        {
+          "q": "Werden JPG- und PNG-Bilder neu kodiert?",
+          "a": "JPG- und PNG-Bilder werden direkt eingebettet. WebP, AVIF und GIF nutzen den Codec des Browsers; animierte Bilder liefern ein einzelnes Standbild."
+        },
+        {
+          "q": "In welcher Reihenfolge stehen die Seiten?",
+          "a": "Die Dateien folgen der angezeigten Liste. Alle Seiten eines PDFs bleiben zusammen; jedes Bild ergibt eine Seite."
+        },
+        {
+          "q": "Wie viele Dateien kann ich zusammenfügen?",
+          "a": "Wähle 2 bis 50 Dateien, jeweils bis zu 200 MB und insgesamt 2000 Seiten. Der verfügbare Arbeitsspeicher des Browsers kann große Aufträge früher begrenzen."
+        }
+      ]
+    },
+    "merge-pdf": {
+      "title": "PDF zusammenfügen",
+      "h1": "PDFs zusammenfügen.",
+      "tagline": "Bring deine PDFs in die richtige Reihenfolge.",
+      "description": "Füge PDFs auf deinem Gerät zu einer Datei zusammen. Vorher umsortieren; Seitengröße, Drehung und markierbarer Text bleiben bei ihren Seiten.",
+      "answer": "„PDF zusammenfügen“ vereint die Seiten der gewählten PDFs auf diesem Gerät zu einem Dokument. Zieh die Dateien in die richtige Reihenfolge oder nutze vor dem Zusammenfügen die Schaltflächen zum Verschieben. Jede Seite behält ihre ursprüngliche Größe, Drehung und ihren markierbaren Text. Gesperrte PDFs entsperrst du vor dem Zusammenfügen zuerst mit „Entsperren“.",
+      "steps": [
+        "Wähle die PDFs, die du zusammenfügen willst.",
+        "Bring die Dateien in Reihenfolge und füge sie zusammen.",
+        "Lade ein PDF mit allen ihren Seiten herunter."
+      ],
+      "faq": [
+        {
+          "q": "In welcher Reihenfolge stehen die Seiten?",
+          "a": "Die Dateien folgen der Reihenfolge im Arbeitsbereich. Die Seiten jeder Datei behalten ihre ursprüngliche Reihenfolge."
+        },
+        {
+          "q": "Bleibt der Text markierbar?",
+          "a": "Beim Zusammenfügen werden die PDF-Seiten kopiert, ohne Bilder daraus zu machen. Vorhandener Text bleibt auf seiner Seite."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "split-pdf": {
+      "title": "PDF teilen",
+      "h1": "PDF teilen.",
+      "tagline": "Seiten wählen. Teile speichern.",
+      "description": "Teile ein PDF nach Seitenbereichen oder alle N Seiten. Lade ein PDF oder ein ZIP mit den einzelnen Teilen herunter, mit den ursprünglichen Seitengrößen.",
+      "answer": "„PDF teilen“ speichert Teile eines PDFs auf diesem Gerät. Gib durch Kommas getrennte Seitenbereiche ein, um pro Bereich eine Datei zu erhalten, oder teile jeweils nach einer gewählten Anzahl Seiten. Mehrere Teile kommen in einem ZIP. Die Seiten behalten ihre Größe, ihre Drehungsangabe und vorhandene Textebenen.",
+      "steps": [
+        "Wähle ein PDF zum Teilen.",
+        "Gib Seitenbereiche ein oder wähle Seiten pro Datei.",
+        "Lade das PDF oder das ZIP mit den Teilen herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wie funktionieren Bereiche?",
+          "a": "Jeder durch Kommas getrennte Bereich wird ein eigenes PDF. Ein offener Bereich wie 10- reicht bis zur letzten Seite."
+        },
+        {
+          "q": "Was passiert bei überlappenden Bereichen?",
+          "a": "Überlappende, umgekehrte und nicht vorhandene Seitenzahlen werden abgelehnt. Ändere die Bereiche vor dem Teilen."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "organize-pdf": {
+      "title": "PDF organisieren",
+      "h1": "PDF organisieren.",
+      "tagline": "Jede Seite an ihren Platz.",
+      "description": "Sortiere, drehe, lösche oder dupliziere PDF-Seiten mit Seitenvorschau. Beim Speichern bleiben die ursprünglichen Vektorinhalte und der Text erhalten.",
+      "answer": "Mit „PDF organisieren“ ordnest du die Seiten eines PDFs auf diesem Gerät. Nutze die Seitenvorschauen, um Seiten umzusortieren, zu drehen, zu duplizieren oder zu entfernen, bevor du eine Kopie speicherst. Nur die Vorschauen werden als Bilder erzeugt. Das gespeicherte PDF behält Inhalt, Größe und vorhandenen markierbaren Text der Ausgangsseiten.",
+      "steps": [
+        "Wähle ein PDF und öffne die Seitenvorschauen.",
+        "Verschiebe, drehe, dupliziere oder entferne Seiten.",
+        "Speichere die Anordnung als neues PDF."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich Seiten mit der Tastatur verschieben?",
+          "a": "Nutze „Nach vorn verschieben“ und „Nach hinten verschieben“ auf jeder Seite. Auch Alt mit Pfeil links oder rechts verschiebt die fokussierte Seite."
+        },
+        {
+          "q": "Ändert das Entfernen einer Seite mein Original?",
+          "a": "Änderungen werden in einem neuen PDF gespeichert. Deine Originaldatei bleibt erhalten."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "rotate-pdf": {
+      "title": "PDF drehen",
+      "h1": "PDF drehen.",
+      "tagline": "Dreh deine Seiten richtig herum.",
+      "description": "Drehe ausgewählte PDF-Seiten in Vierteldrehungen und speichere eine Kopie. Vorhandene Drehungen und unterschiedliche Seitengrößen bleiben erhalten.",
+      "answer": "„PDF drehen“ dreht einzelne Seiten in Vierteldrehungen, bevor du auf diesem Gerät ein neues PDF speicherst. Jede Drehung kommt zur vorhandenen Drehung der Seite hinzu. Abmessungen und Inhalt der Seiten werden kopiert, ohne sie in Bilder umzuwandeln. Prüfe die Vorschauen und speichere dann die Seiten mit weiterhin markierbarem Text.",
+      "steps": [
+        "Wähle das PDF mit verdrehten Seiten.",
+        "Drehe jede Seite, bis sie richtig herum steht.",
+        "Speichere eine Kopie mit diesen Drehungen."
+      ],
+      "faq": [
+        {
+          "q": "Wie weit wird pro Schritt gedreht?",
+          "a": "„Seite drehen“ dreht um eine Vierteldrehung im Uhrzeigersinn. Nutze es erneut, um die Seite weiterzudrehen."
+        },
+        {
+          "q": "Ändert sich die Seitengröße?",
+          "a": "Beim Drehen ändert sich die Drehungsangabe der Seite. Abmessungen und Inhalt bleiben bei der Seite."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "delete-pdf-pages": {
+      "title": "PDF-Seiten löschen",
+      "h1": "PDF-Seiten löschen.",
+      "tagline": "Entferne die Seiten, die du nicht brauchst.",
+      "description": "Entferne Seiten aus einem PDF mit Seitenvorschau. Prüfe die übrigen Seiten vor dem Speichern; Text bleibt markierbar, die Seitengrößen bleiben gleich.",
+      "answer": "„PDF-Seiten löschen“ entfernt die gewählten Seiten aus einem PDF auf diesem Gerät. Prüfe die Seitenvorschauen und entferne unerwünschte Seiten, bevor du eine Kopie speicherst. Die übrigen Seiten behalten ihre ursprüngliche Größe, Drehung und ihren markierbaren Text. Im gespeicherten Dokument muss mindestens eine Seite bleiben.",
+      "steps": [
+        "Öffne das PDF und finde die überflüssigen Seiten.",
+        "Entferne sie und prüfe, was übrig bleibt.",
+        "Speichere die übrigen Seiten als neues PDF."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich alle Seiten entfernen?",
+          "a": "Ein gespeichertes PDF muss mindestens eine Seite behalten. Beginne neu, um eine leere Anordnung zu verwerfen."
+        },
+        {
+          "q": "Kann ich prüfen, welche Seiten bleiben?",
+          "a": "Der Arbeitsbereich zeigt die Vorschauen der übrigen Seiten und die Zahl der entfernten. Prüfe sie vor dem Speichern."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "extract-pdf-pages": {
+      "title": "PDF-Seiten extrahieren",
+      "h1": "PDF-Seiten extrahieren.",
+      "tagline": "Behalte die Seiten, die du brauchst.",
+      "description": "Extrahiere ausgewählte Seitenbereiche in ein PDF. Gib Bereiche wie 1-3, 7, 10- ein und behalte diese Seiten in der Reihenfolge deiner Wahl.",
+      "answer": "„PDF-Seiten extrahieren“ kopiert ausgewählte Bereiche eines PDFs auf diesem Gerät in ein neues Dokument. Gib die Bereiche in der Reihenfolge ein, in der sie erscheinen sollen. Alle ausgewählten Bereiche werden in einem PDF zusammengefasst. Jede kopierte Seite behält ihre ursprüngliche Größe, ihre Drehungsangabe und vorhandenen markierbaren Text.",
+      "steps": [
+        "Öffne das PDF mit den Seiten, die du brauchst.",
+        "Gib die Bereiche ein, die du behalten willst, in deiner Reihenfolge.",
+        "Extrahiere die Seiten und lade ein PDF herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden getrennte Bereiche zu getrennten Dateien?",
+          "a": "„Extrahieren“ fasst die gewählten Bereiche in einem PDF zusammen. Für einzelne Teile nutze stattdessen „PDF teilen“."
+        },
+        {
+          "q": "Kann ich die Reihenfolge über die Bereiche ändern?",
+          "a": "Die Bereiche folgen der Reihenfolge deiner Eingabe. Doppelte oder überlappende Seitenzahlen werden abgelehnt."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "PDF in JPG umwandeln",
+      "h1": "PDF in JPG umwandeln.",
+      "tagline": "Ein JPG für jede Seite.",
+      "description": "Wandle PDF-Seiten auf deinem Gerät in JPG-Bilder um. Wähle vor dem Erstellen des ZIP eine Skalierung; JPG füllt transparente Bereiche weiß.",
+      "answer": "„PDF in JPG umwandeln“ macht aus jeder Seite deiner PDFs auf diesem Gerät ein JPEG-Bild. Wähle vor dem Erstellen der Bilder eine Skalierung. Die Drehung der Seite wird übernommen, und der Hintergrund ist weiß. JPEG kann Details verlieren und keinen markierbaren Text enthalten. Die Bilder kommen zusammen in einem ZIP, jede Seite mit eigenem Namen.",
+      "steps": [
+        "Wähle die PDFs, die du in JPGs umwandeln willst.",
+        "Wähle eine Skalierung und erstelle die Bilder.",
+        "Lade das ZIP herunter und öffne die Seitenbilder."
+      ],
+      "faq": [
+        {
+          "q": "Bleibt der Text im JPG markierbar?",
+          "a": "Ein JPG ist ein Bild der Seite. Behalte das PDF, wenn du markierbaren Text brauchst."
+        },
+        {
+          "q": "Wie heißen die Bilder?",
+          "a": "Jeder Name enthält die Position der Datei und die Seitenzahl. So bleiben die Seitennamen auch bei mehreren PDFs unterscheidbar."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "pdf-to-png": {
+      "title": "PDF in PNG umwandeln",
+      "h1": "PDF in PNG umwandeln.",
+      "tagline": "Ein PNG für jede Seite.",
+      "description": "Speichere jede PDF-Seite als PNG-Bild in einem ZIP. Wähle die Skalierung; die Seiten werden auf deinem Gerät einzeln umgewandelt.",
+      "answer": "„PDF in PNG umwandeln“ macht aus deinen PDF-Seiten auf diesem Gerät PNG-Bilder. Wähle die Skalierung, bevor du die Bilder erstellst. Jedes Bild übernimmt die Drehung der Seite und hat einen weißen Hintergrund. Die Seiten werden einzeln verarbeitet, und die fertigen Bilder kommen zusammen in einem ZIP. Markierbarer Text bleibt im ursprünglichen PDF.",
+      "steps": [
+        "Wähle die PDFs, die du in PNGs umwandeln willst.",
+        "Wähle eine Skalierung für die Seitenbilder.",
+        "Lade das ZIP mit den PNG-Seiten herunter."
+      ],
+      "faq": [
+        {
+          "q": "Ändert die Skalierung das PDF?",
+          "a": "Die Skalierung ändert die Abmessungen der erzeugten Bilder. Das ursprüngliche PDF bleibt erhalten."
+        },
+        {
+          "q": "Warum kann eine Seite die Bildgrenze überschreiten?",
+          "a": "Größere Seiten und Skalierungen brauchen mehr Pixel. Wähle eine kleinere Skalierung, wenn die Grenze erreicht ist."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "jpg-to-pdf": {
+      "title": "JPG in PDF umwandeln",
+      "h1": "JPG in PDF umwandeln.",
+      "tagline": "Deine Fotos in einem PDF.",
+      "description": "Füge JPG-Fotos in deiner Reihenfolge zu einem PDF zusammen. Nutze die Größe jedes Bildes oder wähle A4 oder Letter mit Rändern.",
+      "answer": "„JPG in PDF umwandeln“ setzt deine Fotos auf diesem Gerät in ein PDF, mit einem Bild pro Seite. Ordne die Bilder vor dem Speichern. „An Bild anpassen“ nutzt die Abmessungen jedes Bildes; A4 und Letter passen es ins Papierformat ein. Ränder lassen Platz um das Bild, und beim Einpassen bleiben die Proportionen erhalten.",
+      "steps": [
+        "Wähle die JPG-Fotos, die du zusammenführen willst.",
+        "Bring sie in Reihenfolge und wähle eine Seitengröße.",
+        "Erstelle ein PDF und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Bekommt jedes Foto eine eigene Seite?",
+          "a": "Jedes Bild wird eine eigene Seite, in der angezeigten Reihenfolge. Nutze die Schaltflächen zum Verschieben oder zieh die Dateien, um sie umzusortieren."
+        },
+        {
+          "q": "Was bewirken die Papierformate?",
+          "a": "A4 und Letter zentrieren jedes Bild innerhalb der gewählten Ränder. „An Bild anpassen“ nutzt die Abmessungen des Bildes plus Ränder."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "png-to-pdf": {
+      "title": "PNG in PDF umwandeln",
+      "h1": "PNG in PDF umwandeln.",
+      "tagline": "Deine Bilder in einem PDF.",
+      "description": "Erstelle auf deinem Gerät ein PDF aus PNG-Bildern. Sortiere die Bilder, wähle Papierformat und Ränder; die PNG-Transparenz bleibt auf den Seiten erhalten.",
+      "answer": "„PNG in PDF umwandeln“ setzt deine Bilder auf diesem Gerät in ein PDF, mit einem Bild pro Seite. Sortiere die Bilder um und wähle vor dem Speichern „An Bild anpassen“, A4 oder Letter. Die PNG-Transparenz bleibt im PDF-Bild erhalten. Ränder schaffen Platz um das Bild, und beim Einpassen bleiben die Proportionen erhalten.",
+      "steps": [
+        "Wähle die PNG-Bilder für dein PDF.",
+        "Ordne sie und wähle Papierformat und Ränder.",
+        "Erstelle das PDF und lade eine Kopie herunter."
+      ],
+      "faq": [
+        {
+          "q": "Bleibt die PNG-Transparenz im PDF erhalten?",
+          "a": "PNG-Bilder behalten beim Einbetten ihre Transparenz. Ein PDF-Viewer zeigt dahinter eventuell eine weiße Seite."
+        },
+        {
+          "q": "Kann ich Bilder unterschiedlicher Größe mischen?",
+          "a": "„An Bild anpassen“ gibt jedem Bild seine eigenen Seitenmaße. A4 oder Letter nutzt durchgehend dasselbe Papierformat."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "pdf-to-text": {
+      "title": "PDF in Text umwandeln",
+      "h1": "PDF in Text umwandeln.",
+      "tagline": "Hol dir den Text aus deinem PDF.",
+      "description": "Extrahiere die Textebene eines PDFs mit Seitenmarken. Gescannter Text und OCR werden nicht unterstützt. Mehrere Dateien: einzelne Ergebnisse plus ZIP.",
+      "answer": "„PDF in Text umwandeln“ liest vorhandene Textebenen auf diesem Gerät, ein PDF nach dem anderen. Jedes Ergebnis enthält Seitenmarken und Seitenumbrüche; die Lesereihenfolge musst du eventuell prüfen. Wähle mehrere Dateien für einzelne Downloads und ein ZIP. Fehlgeschlagene Dateien halten die anderen nicht auf. Gescannter Text und OCR werden nicht unterstützt.",
+      "steps": [
+        "Wähle ein PDF mit vorhandener Textebene.",
+        "Extrahiere den Text und lade die Textdatei herunter.",
+        "Vergleiche die Lesereihenfolge mit den Originalseiten."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich mehrere Dateien wählen?",
+          "a": "Jede Datei wird einzeln der Reihe nach verarbeitet. Lade einzelne Ergebnisse oder ein ZIP herunter."
+        },
+        {
+          "q": "Was, wenn eine Datei nicht gelesen werden kann?",
+          "a": "Diese Datei bekommt eine eigene Fehlermeldung. Die anderen Dateien laufen weiter."
+        },
+        {
+          "q": "Welchen Text kann ich bekommen?",
+          "a": "Eine vorhandene Textebene kann extrahiert werden. Gescannter Text und OCR werden nicht unterstützt."
+        },
+        {
+          "q": "Bleibt das Spaltenlayout erhalten?",
+          "a": "Der Text wird als reiner Text mit Seitenumbrüchen gespeichert. Vergleiche die Lesereihenfolge mit dem ursprünglichen PDF."
+        },
+        {
+          "q": "Welche Grenzen gibt es?",
+          "a": "Jede Datei darf bis zu 200 MB groß sein, insgesamt bis zu 2000 Seiten. Der Arbeitsspeicher des Browsers kann schon früher knapp werden."
+        },
+        {
+          "q": "Kann ich offline arbeiten?",
+          "a": "Sobald dieses Werkzeug bereit ist, braucht die Verarbeitung keine Verbindung. Lass die Seite geöffnet."
+        }
+      ]
+    },
+    "pdf-to-markdown": {
+      "title": "PDF in Markdown umwandeln",
+      "h1": "PDF in Markdown umwandeln.",
+      "tagline": "Überschriften, Listen und Tabellen aus deinem PDF.",
+      "description": "Wandle PDF-Text auf deinem Gerät in Markdown um, mit Überschriften, Listen und Tabellen aus dem Layout. Ohne Bilder; Scans werden nicht unterstützt.",
+      "answer": "„PDF in Markdown umwandeln“ liest die Textebene eines PDFs auf diesem Gerät, ohne es hochzuladen, und baut die Struktur aus dem Layout nach. Größere Schrift wird zu Überschriften, Aufzählungszeichen und Nummern werden zu Listen, ausgerichtete Spalten zu Tabellen. Wiederkehrende Kopfzeilen und Seitenzahlen fallen weg. Gescannte PDFs werden nicht unterstützt. Mehrere Dateien ergeben einzelne Ergebnisse und ein ZIP.",
+      "steps": [
+        "Wähle PDFs mit markierbarem Text.",
+        "Warte, bis das Markdown vorbereitet ist.",
+        "Lade die Markdown-Datei herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wie werden Überschriften und Tabellen erkannt?",
+          "a": "Ein PDF speichert positionierten Text, keine Struktur. Größere Schrift wird zur Überschrift, und Zeilen, deren Spalten bündig untereinander stehen, werden zur Tabelle."
+        },
+        {
+          "q": "Warum muss ich das Ergebnis nachbearbeiten?",
+          "a": "Das Layout wird abgeleitet, daher können mehrspaltige Seiten, komplexe Tabellen und ungewöhnliche Schriften unsauber herauskommen. Prüfe das Ergebnis, bevor du dich darauf verlässt."
+        },
+        {
+          "q": "Funktioniert es mit gescannten PDFs?",
+          "a": "Nein. Gescannte Seiten werden nicht unterstützt, weil dieses Werkzeug nur die Textebene liest."
+        },
+        {
+          "q": "Kann ich mehrere PDFs umwandeln?",
+          "a": "Jedes PDF wird einzeln der Reihe nach umgewandelt. Lade die Markdown-Dateien einzeln oder zusammen als ZIP herunter."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "terms": {
+    "slug": "terms",
+    "title": "Conditions d’utilisation",
+    "description": "Conditions d’utilisation de l’outil de relevés de ZipZapKit dans le navigateur : ses limites, la vérification des résultats et les achats futurs.",
+    "lastUpdated": "2026-11-16",
+    "introduction": "Ces conditions s’appliquent lorsque vous utilisez ZipZapKit. En utilisant le site, vous acceptez ces conditions.",
+    "sections": [
+      {
+        "id": "operator",
+        "title": "Qui exploite le site",
+        "paragraphs": [
+          "ZipZapKit, exploité par un développeur indépendant. Contact : support@zipzapkit.com."
+        ]
+      },
+      {
+        "id": "service",
+        "title": "Ce que fait l’outil aujourd’hui",
+        "paragraphs": [
+          "ZipZapKit propose actuellement un outil pour les relevés bancaires PDF. Il lit les PDF au texte sélectionnable, vous permet de vérifier et de modifier les opérations et les colonnes extraites, et exporte des fichiers Excel ou CSV. Les numérisations sans couche de texte ne sont pas prises en charge ; l’OCR n’est pas inclus.",
+          "Les fichiers sont traités dans votre navigateur. L’application n’envoie pas vos fichiers, leurs noms ni les valeurs qui en sont extraites à nos serveurs ni à qui que ce soit. Aucun compte ni identifiant n’est requis.",
+          "Toutes les fonctions actuellement disponibles sont gratuites. Les exports gratuits incluent la première page du relevé. Les fonctions payantes, dont l’export de toutes les pages et le masquage des coordonnées de compte et de contact, ne sont pas encore disponibles.",
+          "Le relevé d’exemple est fictif. Ses identités, ses coordonnées de compte et ses opérations sont synthétiques."
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Vérifiez chaque résultat",
+        "paragraphs": [
+          "L’analyseur peut se tromper. Les dates, les libellés, les montants, le sens des opérations et la détection des colonnes peuvent comporter des erreurs ou des omissions. La concordance des soldes vérifie l’arithmétique ; elle ne prouve pas que le relevé a été lu correctement.",
+          "Vérifiez l’aperçu et chaque export par rapport au relevé d’origine avant d’utiliser ou de partager les résultats. Il vous appartient de décider si le résultat convient à votre usage.",
+          "L’outil est fourni en l’état, sans garantie d’exactitude, d’exhaustivité ou d’adéquation à un usage. Il ne constitue pas un conseil comptable, fiscal ou juridique."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "Utilisez des fichiers que vous avez le droit de traiter",
+        "paragraphs": [
+          "Ne traitez que des fichiers que vous avez le droit d’utiliser. N’utilisez pas le site pour une activité illégale ni pour perturber le site ou d’autres visiteurs."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Données locales et confidentialité",
+        "paragraphs": [
+          "La réinitialisation efface l’espace de travail et tente de supprimer ses copies temporaires de fichiers. La prochaine fois que vous ouvrez ce site dans le même navigateur, il tente de supprimer les fichiers temporaires laissés par un plantage, un rechargement ou un onglet fermé ; certains navigateurs ou problèmes de stockage peuvent reporter cette opération à une visite ultérieure. Fermer un onglet ne garantit pas une suppression immédiate. La Politique de confidentialité explique l’effacement manuel, les données de requête liées à l’hébergement et les messages adressés à l’assistance."
+        ],
+        "links": [
+          {
+            "label": "Lire la Politique de confidentialité",
+            "href": "/privacy/"
+          }
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Achats futurs et remboursements",
+        "paragraphs": [
+          "Aucun paiement n’est proposé aujourd’hui. Lorsque les fonctions payantes seront lancées, un revendeur officiel tiers (merchant of record) gérera les achats, les paiements et les taxes. ZipZapKit ne recevra ni ne stockera de données de carte.",
+          "Les remboursements peuvent être demandés dans les 14 jours suivant l’achat. La Politique de remboursement explique comment en faire la demande. Tant que les fonctions payantes ne sont pas lancées, il n’y a rien à rembourser."
+        ],
+        "links": [
+          {
+            "label": "Lire la Politique de remboursement",
+            "href": "/refund/"
+          }
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Modifications et questions",
+        "paragraphs": [
+          "Nous pouvons modifier l’outil ou ces conditions à mesure que le produit évolue. Les modifications figureront sur cette page avec une date mise à jour. Pour toute question, écrivez à support@zipzapkit.com."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "privacy",
+    "title": "Politique de confidentialité",
+    "description": "Comment ZipZapKit traite les fichiers en local, utilise le stockage du navigateur et gère les données de requête d’hébergement et les e-mails d’assistance.",
+    "lastUpdated": "2026-11-16",
+    "introduction": "ZipZapKit, exploité par un développeur indépendant. Cette politique explique ce qu’il advient de vos données lorsque vous utilisez le site. Contact : support@zipzapkit.com.",
+    "sections": [
+      {
+        "id": "files",
+        "title": "Vos fichiers restent sur votre appareil",
+        "paragraphs": [
+          "Le PDF que vous sélectionnez est lu et traité dans votre navigateur. Le traitement s’exécute dans un worker, séparé de la page. L’application n’envoie pas les octets du fichier, les noms de fichiers, les valeurs extraites du relevé ni les résultats modifiés à nos serveurs ni à qui que ce soit. Les exports sont générés localement et téléchargés sur votre appareil.",
+          "Le site télécharge ses ressources de programme et le relevé d’exemple fictif pour préparer l’espace de travail. Après la première lecture réussie d’un relevé, il télécharge le module d’export Excel avant d’afficher l’aperçu prêt. Ces téléchargements n’envoient pas vos propres fichiers. Aucun compte ni identifiant n’est requis."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Ce que votre navigateur stocke et pourquoi",
+        "paragraphs": [
+          "Pour faire fonctionner l’espace de travail, l’outil stocke temporairement sur votre appareil le PDF sélectionné, les données extraites du relevé, les réglages de colonnes et les exports générés. Lorsque c’est pris en charge, les octets des fichiers temporaires utilisent le système de fichiers privé d’origine (OPFS) du navigateur, dans un répertoire distinct pour chaque session de page, sous des identifiants aléatoires plutôt que sous les noms de fichiers d’origine. Chaque session stocke aussi un horodatage actualisé tant que la page est active. Si ce stockage n’est pas disponible, si le nettoyage au démarrage échoue ou si une écriture échoue, l’outil utilise la mémoire de la page à la place.",
+          "Les références aux noms de fichiers, l’aperçu affiché, les options de modification et l’historique d’annulation sont conservés dans la mémoire de la page. Aucun compte ni historique d’espace de travail n’est enregistré pour être restauré lors d’une visite ultérieure.",
+          "L’application ne dépose aucun cookie et n’utilise pas IndexedDB. Lorsque l’accès payant est configuré, localStorage contient un identifiant d’installation généré aléatoirement et un jeton de licence signé. L’identifiant d’installation lie la licence à ce navigateur sans prise d’empreinte (fingerprinting). Le jeton contient un identifiant de licence, les fonctions autorisées, cet identifiant d’installation, l’heure d’émission, l’expiration du jeton et l’expiration du pass. Il permet au navigateur de vérifier l’accès payant hors ligne jusqu’à l’expiration du jeton. Ces valeurs persistent d’une visite à l’autre jusqu’à ce que vous retiriez la licence, que vous effaciez les données du site ou que le navigateur les supprime ; les jetons expirés ou refusés sont supprimés lors de leur vérification. Aucun stockage de licence n’est lu ni créé tant que l’accès payant n’est pas configuré.",
+          "Après le lancement du paiement, sessionStorage, dans l’onglet d’origine de l’espace de travail, et une copie dans l’onglet de paiement contiennent uniquement l’identifiant du paiement, son heure de création et l’identifiant de l’installation qui l’a lancé. Ce reçu permet à l’un ou l’autre onglet de vérifier le paiement au retour sans lire de code dans l’URL. Un reçu concernant une autre installation est écarté. Chaque copie est supprimée après une validation réussie ou une suppression de licence constatée ; les reçus expirés sont écartés lors de leur vérification, et le navigateur efface normalement sessionStorage à la fin de la session de l’onglet. La restauration de session du navigateur peut le conserver jusqu’à la vérification suivante. Les codes de licence et les jetons de vérification anti-robot sont conservés uniquement dans la mémoire de la page pendant la saisie et l’envoi. Les fichiers, les noms de fichiers, les valeurs du relevé, les options de modification et les détails des actions en attente sur un fichier ne sont jamais stockés dans le stockage de licence. Pendant qu’un déblocage est en attente, sessionStorage contient uniquement un indicateur oui ou non, afin qu’une page rechargée puisse expliquer que l’action a été perdue. L’indicateur est effacé lorsque vous fermez le panneau ou terminez l’action.",
+          "Le site mémorise la langue que vous choisissez dans ce navigateur et enregistre ce choix uniquement sur votre appareil."
+        ]
+      },
+      {
+        "id": "offline",
+        "title": "Utilisation hors ligne",
+        "paragraphs": [
+          "Le site conserve son propre code de page sur cet appareil pour que les outils que vous avez ouverts fonctionnent sans connexion. Il n’enregistre jamais le contenu de vos fichiers pour une utilisation hors ligne. Effacer les données du site supprime le code enregistré."
+        ]
+      },
+      {
+        "id": "clearing",
+        "title": "Comment effacer les données locales",
+        "paragraphs": [
+          "Utilisez « Choisir un autre PDF », ou « Annuler la lecture » pendant l’analyse, pour effacer l’aperçu, les modifications et l’historique d’annulation, et supprimer les copies temporaires des fichiers lorsque le stockage du navigateur le permet.",
+          "La prochaine fois que vous ouvrez ce site dans le même navigateur, il tente de supprimer les fichiers temporaires laissés par un plantage, un rechargement ou un onglet fermé ; certains navigateurs ou problèmes de stockage peuvent reporter cette opération à une visite ultérieure.",
+          "Pour effacer tout ce que le site a stocké, fermez tous les onglets ZipZapKit et utilisez les réglages de confidentialité ou de site de votre navigateur pour effacer les données du site zipzapkit.com et les fichiers du site mis en cache, ce qui supprime aussi votre accès de licence enregistré.",
+          "Les exports téléchargés restent des fichiers distincts sur votre appareil : supprimez-les vous-même si vous n’en avez plus besoin."
+        ]
+      },
+      {
+        "id": "removing-licence",
+        "title": "Retirer l’accès de licence enregistré",
+        "paragraphs": [
+          "« Gérer la licence », dans l’en-tête, propose « Retirer de ce navigateur ». Cette action supprime le jeton de licence, l’identifiant d’installation et le reçu de paiement stockés localement, et désactive l’accès payant ici. Elle ne rembourse pas un achat, ne révoque pas la licence sur le serveur et ne supprime pas les fichiers de l’espace de travail. Les autres onglets ouverts perdent l’accès lorsqu’ils reçoivent la mise à jour du stockage du navigateur. Effacer les données du site supprime aussi la licence stockée ; vous aurez besoin de votre code pour l’activer à nouveau."
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "Statistiques d’utilisation",
+        "paragraphs": [
+          "Nous comptons la façon dont le site est utilisé, sans vous identifier. Quand une page s’ouvre, et quand un outil reçoit des fichiers, termine, échoue ou vous remet un téléchargement, votre navigateur envoie un court message. Il contient le nom de l’événement, l’outil et l’action, le chemin de la page, le site qui vous a mené ici, et indique si l’appareil est un téléphone ou un ordinateur. Notre hébergeur ajoute le pays d’où provient la requête.",
+          "Le message ne contient jamais de noms de fichiers, de contenu de fichiers, de tailles de fichiers ni rien de ce qui est lu dans vos fichiers. Nous ne déposons aucun cookie et ne conservons aucun identifiant : les comptages ne peuvent donc pas être reliés pour former un historique de ce que vous avez fait.",
+          "Si votre navigateur envoie Global Privacy Control ou Do Not Track, rien n’est envoyé. Les comptages sont stockés chez Cloudflare."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Hébergement et données de requête standard",
+        "paragraphs": [
+          "Le site est servi par Cloudflare. Cloudflare traite les données de requête standard, dont votre adresse IP et votre agent utilisateur (user agent), pour fournir et protéger le site. Le traitement local des fichiers n’empêche pas ce traitement normal des requêtes lorsque votre navigateur charge le site et ses ressources."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Quand vous écrivez à l’assistance",
+        "paragraphs": [
+          "Les e-mails envoyés à support@zipzapkit.com sont reçus par l’exploitant et utilisés uniquement pour y répondre. Votre message et l’adresse e-mail de réponse sont accessibles à l’exploitant pour cette réponse. Évitez de joindre un vrai relevé bancaire ou d’autres fichiers sensibles."
+        ]
+      },
+      {
+        "id": "payments",
+        "title": "Licences et paiements futurs",
+        "paragraphs": [
+          "Les fonctions payantes et les achats ne sont pas disponibles dans l’aperçu actuel, non configuré. Tant que l’accès payant n’est pas configuré, l’application n’effectue aucune requête de licence, de paiement ou de vérification anti-robot. Une fois activé, le paiement envoie à la passerelle de licences uniquement la référence (SKU) du pass choisi, l’identifiant d’installation aléatoire et le jeton de vérification anti-robot. La validation envoie le code que vous avez saisi ou le reçu de paiement de l’onglet, avec l’identifiant d’installation. Le renouvellement envoie le jeton de licence signé et l’identifiant d’installation. Aucune information sur les fichiers n’est incluse. Les requêtes de licence attendent pendant le traitement des fichiers.",
+          "La vérification anti-robot charge Cloudflare Turnstile uniquement après que vous avez choisi de payer. Cloudflare reçoit les informations sur le navigateur et la requête nécessaires au fonctionnement de cette vérification. La passerelle vérifie le résultat auprès de Cloudflare. Le paiement hébergé s’ouvre dans un onglet séparé, afin que votre espace de travail d’origine et l’action en attente restent en mémoire. Lorsque le paiement renvoie vers le site, cet onglet peut valider son reçu, et l’espace de travail d’origine reçoit l’accès vérifié par une mise à jour du stockage du navigateur ; vous pouvez aussi revenir directement à l’espace de travail d’origine pour vérifier le paiement. Fermer ou recharger l’espace de travail fait perdre cette action et son historique de modifications. Un reçu de paiement autorisé peut rétablir l’accès, mais n’ouvre jamais automatiquement de fichiers et ne relance jamais le traitement de fichiers après un rechargement.",
+          "La passerelle stocke les identifiants de paiement en attente, les SKU, les identifiants des installations qui ont lancé le paiement et les horodatages ; les références d’événements, de commandes et de clients du prestataire ; les identifiants de licence, les condensés des codes, les fonctions autorisées et la validité ; les identifiants d’installation liés, les heures de liaison et l’historique des remplacements d’appareils. Les codes bruts, les informations sur les fichiers, les adresses e-mail et les adresses IP brutes ne sont pas stockés par la passerelle. Ses limites de débit temporaires utilisent un condensé à clé, renouvelé chaque jour, de l’adresse IP de confiance de la requête. Retirer une licence de ce navigateur n’efface pas les enregistrements de la passerelle. La conservation côté serveur et le traitement des achats doivent être examinés avant le lancement de l’offre payante.",
+          "Lorsque les fonctions payantes seront lancées, un revendeur officiel tiers (merchant of record) traitera le paiement et les taxes. ZipZapKit ne recevra ni ne stockera de données de carte. Aucun véritable prestataire de paiement ni aucune tarification approuvée par le propriétaire ne sont configurés aujourd’hui. Cette politique sera revue avant le lancement de l’offre payante."
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "Mises à jour de la politique et contact",
+        "paragraphs": [
+          "Les modifications figureront ici avec une date mise à jour. Pour toute question sur la confidentialité, écrivez à support@zipzapkit.com."
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "slug": "refund",
+    "title": "Politique de remboursement",
+    "description": "Politique de remboursement de ZipZapKit pour l’aperçu actuel. Le paiement est indisponible ; les conditions seront publiées avant l’ouverture des achats.",
+    "lastUpdated": "2026-11-16",
+    "introduction": "ZipZapKit, exploité par un développeur indépendant. Pour toute question sur les remboursements, écrivez à support@zipzapkit.com.",
+    "sections": [
+      {
+        "id": "today",
+        "title": "Rien à rembourser aujourd’hui",
+        "paragraphs": [
+          "Toutes les fonctions actuellement disponibles sont gratuites. Les fonctions payantes et le paiement ne sont pas encore disponibles : il n’y a donc aucun achat à rembourser aujourd’hui."
+        ]
+      },
+      {
+        "id": "request",
+        "title": "Remboursements après le lancement des fonctions payantes",
+        "paragraphs": [
+          "Les remboursements peuvent être demandés dans les 14 jours suivant l’achat.",
+          "Écrivez à support@zipzapkit.com en indiquant l’adresse e-mail utilisée pour la commande ou votre code de licence, afin que l’achat puisse être identifié. N’envoyez pas de données de carte.",
+          "Les remboursements sont versés sur le moyen de paiement d’origine par l’intermédiaire du prestataire de paiement. Nous ne promettons pas de délai de traitement fixe ; le délai dépend du prestataire de paiement et de votre banque."
+        ]
+      },
+      {
+        "id": "provider",
+        "title": "Qui gère le paiement",
+        "paragraphs": [
+          "Un revendeur officiel tiers (merchant of record) gérera les achats, le paiement et les taxes lorsque les fonctions payantes seront lancées. ZipZapKit ne recevra ni ne stockera de données de carte."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Vos droits et mises à jour de la politique",
+        "paragraphs": [
+          "Cette politique ne limite aucun droit au remboursement dont vous disposez en vertu du droit de la consommation applicable. Les modifications de cette politique seront publiées ici avec une date mise à jour."
+        ]
+      }
+    ]
+  }
+}

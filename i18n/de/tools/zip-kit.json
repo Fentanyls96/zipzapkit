@@ -1,0 +1,191 @@
+{
+  "content": {
+    "title": "ZIP-Dateien",
+    "h1": "Pack deine Dateien in ein ZIP.",
+    "tagline": "Dateien zusammenpacken. In ein ZIP hineinsehen.",
+    "description": "Erstelle ZIP-Archive oder sieh hinein und entpacke Dateien auf deinem Gerät. Wähle die Komprimierung, behalte Ordnerpfade, lade ausgewählte Einträge.",
+    "answer": "Erstelle ZIP-Archive oder entpacke ausgewählte Dateien auf deinem Gerät, ohne Upload. Wähle beim Packen die Komprimierung und behalte Ordner bei. Beim Entpacken werden unsichere Pfade, symbolische Links und spätere doppelte Namen übersprungen, und die Zahl der übersprungenen Einträge wird angezeigt. Limits für die entpackte Größe und die Komprimierung lehnen das ganze Archiv ab. Gesperrte Archive, ZIP64 und andere Formate werden nicht unterstützt.",
+    "featureList": [
+      "Alle Funktionen kostenlos",
+      "Kein Datei-Upload"
+    ],
+    "steps": [
+      "Wähle Dateien zum Packen oder öffne ein ZIP.",
+      "Wähle die Komprimierung oder Dateien im Archiv aus.",
+      "Lade das Archiv oder die benötigten Dateien herunter."
+    ],
+    "faq": [
+      {
+        "q": "Welche Archive kann ich öffnen?",
+        "a": "Unterstützt werden Standard-ZIP-Archive mit gespeicherten oder per Deflate komprimierten Dateien. Für gesperrte ZIPs, ZIP64 und andere Archivformate brauchst du eine andere App."
+      },
+      {
+        "q": "Warum wurde mein ZIP gestoppt?",
+        "a": "Mehr als 2 GB entpackte Daten oder ein Eintrag mit einem Verhältnis über 200:1 stoppen das ganze Archiv; erstelle es in einer anderen App neu oder teile es auf. Unsichere Einträge werden übersprungen und gezählt, damit du die sicheren Dateien herunterladen kannst."
+      },
+      {
+        "q": "Kann ich Ordner behalten?",
+        "a": "Leg einen Ordner ab und lass „Ordner behalten“ eingeschaltet. Leere Ordner werden nicht aufgenommen."
+      }
+    ],
+    "paramLabels": {
+      "0": "Keine Komprimierung",
+      "1": "Leichte Komprimierung",
+      "6": "Standardkomprimierung",
+      "9": "Stärkere Komprimierung",
+      "mode": "Aktion",
+      "zip": "Dateien zippen",
+      "unzip": "Hineinsehen",
+      "level": "Komprimierung",
+      "keepFolders": "Ordner behalten",
+      "selected": "Ausgewählte Einträge",
+      "page": "Dateiseite"
+    },
+    "ui": {
+      "fileBadgeOther": "FILE",
+      "retry": "Erneut versuchen",
+      "question.zip": "Wie sollen die Dateien gepackt werden?",
+      "help.zip": "Wähle die Komprimierung und ob Ordner erhalten bleiben.",
+      "buttonPlain.zip": "Dateien zippen",
+      "outcomePlain.zip": "Du bekommst **ein ZIP**.",
+      "done.zip": "Deine Datei ist fertig.",
+      "question.unzip": "Welche Dateien möchtest du?",
+      "help.unzip": "Wähle Dateien zum Herunterladen aus oder nimm alle.",
+      "buttonPlain.unzip": "Auswahl herunterladen",
+      "outcomePlain.unzip": "Du bekommst **die ausgewählten Dateien**.",
+      "done.unzip": "Deine Dateien sind fertig.",
+      "button.zip": "{n} Dateien zippen",
+      "button.zipOne": "{n} Datei zippen",
+      "button.unzip": "{n} Dateien herunterladen",
+      "button.unzipOne": "{n} Datei herunterladen",
+      "outcome.zip": "Du bekommst **ein ZIP** mit {n} Dateien.",
+      "outcome.zipOne": "Du bekommst **ein ZIP** mit {n} Datei.",
+      "outcome.unzip": "Du bekommst **{n} Dateien** aus diesem ZIP.",
+      "outcome.unzipOne": "Du bekommst **{n} Datei** aus diesem ZIP.",
+      "workspace": "ZIP-Dateien",
+      "controls": "Dateisteuerung",
+      "help": "Hilfe öffnen",
+      "helpSymbol": "?",
+      "reset": "Neu beginnen",
+      "working": "Wird verarbeitet…",
+      "download": "Herunterladen",
+      "done": "Fertig in {time}",
+      "ready": "Bereit",
+      "complete": "Fertig.",
+      "cancel": "Abbrechen",
+      "accountRequirement": "Kein Konto nötig.",
+      "browserStorage": "Temporäre Dateien nutzen den Browserspeicher. „Neu beginnen“ leert diese Sitzung.",
+      "menuLine": "Dateien packen, ZIP-Archive öffnen.",
+      "bubbleIdle": "Leg deine Dateien ab.",
+      "dropHint": "Dateien oder ein ZIP-Archiv",
+      "openGroup": "ZIP-Dateien",
+      "unsupportedNext": "Wähle eine andere Datei.",
+      "menuBadge": "ZIP",
+      "actionHint.zip": "Dateien in ein Archiv packen",
+      "action.zip": "Zippen",
+      "actionHint.unzip": "Hineinsehen und nehmen, was du brauchst",
+      "action.unzip": "Hineinsehen",
+      "zip": "Dateien zippen",
+      "unzip": "Hineinsehen",
+      "selectAll": "Alle auswählen",
+      "selectNone": "Auswahl aufheben",
+      "downloadSelected": "Auswahl herunterladen",
+      "downloadAll": "Alle herunterladen",
+      "downloadOne": "Datei herunterladen",
+      "name": "Datei",
+      "size": "Entpackte Größe",
+      "compressed": "Gepackte Größe",
+      "entries": "Dateien im Archiv",
+      "select": "{name} auswählen",
+      "folder": "Ordner",
+      "empty": "Dieses ZIP enthält keine sicheren Dateien.",
+      "skippedEntries": "{n} unsichere Einträge übersprungen. Nur sichere Dateien stehen zum Download bereit.",
+      "skippedEntriesOne": "{n} unsicherer Eintrag übersprungen. Nur sichere Dateien stehen zum Download bereit.",
+      "helpText": "Nur ZIP wird unterstützt. Unsichere Pfade, symbolische Links und spätere doppelte Namen werden übersprungen und gezählt. Gesperrte Einträge, mehr als 2 GB entpackte Daten oder ein Eintrag über 200:1 stoppen das Archiv.",
+      "*": "Jede Datei",
+      "application/zip": "ZIP",
+      "application/octet-stream": "Datei",
+      "previous": "Vorherige Dateien",
+      "next": "Nächste Dateien",
+      "page": "Dateien {start}–{end} von {total}",
+      "legacyDoc": "Das alte .doc-Format wird nicht unterstützt. Speichere die Datei zuerst als .docx."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {},
+    "errorMessages": {
+      "cancelled": "Verarbeitung gestoppt. Beginne neu, wenn du so weit bist.",
+      "intake-invalid": "Diese Dateien lassen sich nicht öffnen. Wähle weniger oder kleinere Dateien.",
+      "file-too-large": "Diese Datei überschreitet die Größenbegrenzung. Wähle eine kleinere Datei.",
+      "too-many-files": "Es wurden zu viele Dateien ausgewählt. Wähle weniger Dateien.",
+      "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie noch einmal aus.",
+      "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
+      "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuch eine andere Datei.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
+      "export-failed": "Der Download konnte nicht gespeichert werden. Versuch den Download noch einmal.",
+      "invalid-options": "Diese Einstellungen sind ungültig. Prüfe deine Auswahl.",
+      "storage-required": "Dieses Ergebnis braucht Browserspeicher. Nutze einen Browser mit aktiviertem lokalem Speicher.",
+      "archive-invalid": "Dieses ZIP konnte nicht gelesen werden. Wähle ein anderes Archiv.",
+      "archive-locked": "Dieses ZIP ist gesperrt. Entsperre es zuerst in einer anderen App.",
+      "archive-unsupported": "Dieses ZIP nutzt ein nicht unterstütztes Format. Speichere es zuerst als Standard-ZIP.",
+      "unsafe-path": "Dieses ZIP enthält unsichere Dateipfade. Erstelle es mit relativen Pfaden neu.",
+      "archive-size": "Die entpackten Dateien überschreiten 2 GB. Teile das Archiv zuerst auf.",
+      "archive-ratio": "Eine Datei überschreitet das Entpackungslimit von 200:1. Erstelle das ZIP ohne Komprimierung neu.",
+      "archive-limit": "Dieses ZIP hat zu viele Einträge. Teile das Archiv zuerst auf."
+    }
+  },
+  "presets": {
+    "zip-files": {
+      "title": "ZIP-Datei erstellen",
+      "h1": "Erstelle eine ZIP-Datei.",
+      "tagline": "Pack deine Dateien in ein einziges ZIP.",
+      "description": "Pack bis zu 500 Dateien in ein Standard-ZIP. Wähle die Komprimierung und behalte die Namen abgelegter Ordner oder leg alles in einen Ordner.",
+      "steps": [
+        "Wähle die Dateien zum Packen.",
+        "Stell Komprimierung und Ordnernamen ein.",
+        "Erstelle dein ZIP und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Was, wenn sich Namen wiederholen?",
+          "a": "Beide Dateien bleiben erhalten und bekommen nummerierte Namen. Lass „Ordner behalten“ eingeschaltet, um ihre Pfade beizubehalten."
+        },
+        {
+          "q": "Kann ich einen ganzen Ordner zippen?",
+          "a": "Leg den Ordner auf der Seite ab. Lass „Ordner behalten“ eingeschaltet, um dieselben Pfade im ZIP zu speichern."
+        },
+        {
+          "q": "Welche Komprimierung soll ich wählen?",
+          "a": "Stärkere Komprimierung dauert länger und hilft vor allem bei Texten und Dokumenten. Fotos, Videos und vorhandene Archive werden auf keiner Stufe nennenswert kleiner."
+        }
+      ],
+      "answer": "„ZIP-Datei erstellen“ packt die ausgewählten Dateien auf diesem Gerät in ein Standard-ZIP-Archiv, ohne sie hochzuladen. Wähle eine Komprimierungsstufe und behalte die Ordnernamen eines abgelegten Ordners bei oder leg alles auf eine Ebene. Doppelte Namen bleiben erhalten und bekommen Nummern angehängt. Das Archiv lässt sich mit den eingebauten Werkzeugen von Windows, macOS und Linux öffnen."
+    },
+    "unzip-files": {
+      "title": "ZIP-Datei entpacken",
+      "h1": "Entpacke ZIP-Dateien.",
+      "tagline": "Hineinsehen. Nehmen, was du brauchst.",
+      "description": "Sieh in ein ZIP, lade eine, mehrere oder alle sicheren Dateien. Unsichere Einträge werden übersprungen; Größen- und Komprimierungslimits stoppen das ZIP.",
+      "steps": [
+        "Öffne ein Standard-ZIP-Archiv.",
+        "Prüfe Namen und Größen der sicheren Dateien und die Zahl übersprungener Einträge.",
+        "Lade eine, mehrere oder alle Dateien herunter."
+      ],
+      "faq": [
+        {
+          "q": "Kann ich ein gesperrtes ZIP öffnen?",
+          "a": "Gesperrte ZIPs werden nicht unterstützt. Entsperre das Archiv zuerst in einer anderen App."
+        },
+        {
+          "q": "Kann ich nur eine Datei herausnehmen?",
+          "a": "Ja. Hak die gewünschten Einträge an und lade sie herunter; der Rest des Archivs bleibt unberührt."
+        },
+        {
+          "q": "Warum werden Archive vor dem Entpacken geprüft?",
+          "a": "Unsichere Pfade, symbolische Links und spätere doppelte Namen werden übersprungen und gezählt, die sicheren Dateien bleiben zum Download verfügbar. Mehr als 2 GB entpackte Daten oder ein Eintrag über 200:1 führen dazu, dass das ganze Archiv schon vor dem Entpacken abgelehnt wird."
+        }
+      ],
+      "answer": "„ZIP-Datei entpacken“ listet den Inhalt eines ZIPs auf und entpackt ausgewählte Dateien auf diesem Gerät, ohne Upload. Prüfe die gepackte und die entpackte Größe und lade dann sichere Dateien herunter. Unsichere Pfade, symbolische Links und spätere doppelte Namen werden übersprungen und gezählt. Limits für die entpackte Größe und die Komprimierung lehnen das ganze Archiv trotzdem schon vor dem Entpacken ab. Gesperrte Archive und ZIP64 werden nicht unterstützt."
+    }
+  }
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "bank-statement-pdf-to-excel",
+    "title": "Converter extrato bancário em PDF para Excel",
+    "description": "Converta um extrato bancário em PDF para Excel ou CSV no seu próprio dispositivo e confira as linhas com os saldos impressos no extrato.",
+    "answer": "Solte o PDF do extrato na caixa abaixo. Os lançamentos são lidos no seu dispositivo e vão para uma tabela com datas, descrições, saídas, entradas e saldo. Cada linha é conferida com o saldo corrente impresso no extrato, então um valor lido errado fica marcado antes de você exportar para Excel ou CSV.",
+    "tool": "bank-pdf-to-excel",
+    "steps": [
+      "Solte um PDF de extrato com texto selecionável.",
+      "Veja a linha de status: ela diz se os saldos conferem.",
+      "Abra qualquer linha marcada e corrija-a com base no seu PDF.",
+      "Baixe em Excel ou CSV."
+    ],
+    "sections": [
+      {
+        "heading": "Como saber se o resultado está certo",
+        "body": "Um extrato imprime um saldo depois de cada lançamento, ou os totais do período. A ferramenta recalcula esses valores a partir das linhas que leu e os compara com o que está impresso. Quando eles batem, um valor errado ou uma linha faltando teria quebrado a sequência. Quando não batem, as linhas com problema são marcadas."
+      },
+      {
+        "heading": "O que a conferência não consegue dizer",
+        "body": "Saldos que conferem confirmam os valores e se cada um é entrada ou saída. Eles não confirmam que uma data ou uma descrição foi lida corretamente, então dê uma olhada nessas colunas antes de confiar no arquivo."
+      },
+      {
+        "heading": "Quando um extrato não é convertido",
+        "body": "Um extrato escaneado é a imagem de uma página, sem texto dentro, e PDFs escaneados não são compatíveis. Se você não consegue selecionar o texto no seu leitor de PDF, baixe o extrato de novo no seu banco como PDF, em vez de imprimi-lo e escaneá-lo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Meu extrato é enviado para algum lugar?",
+        "a": "Não. O PDF é lido no seu navegador e nada é enviado a um servidor."
+      },
+      {
+        "q": "Quais formatos de número e de data são lidos?",
+        "a": "Decimais com ponto ou vírgula, os separadores de milhar comuns, valores com sinal e datas escritas com números ou com nomes de meses em inglês, holandês ou francês."
+      },
+      {
+        "q": "E se o meu extrato tiver várias contas?",
+        "a": "As linhas da tabela de cada conta são lidas em ordem. Confira a coluna de saldo para ver onde uma conta termina e a próxima começa."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "csv-to-xlsx"
+    ]
+  },
+  {
+    "slug": "merge-pdf-without-uploading",
+    "title": "Juntar arquivos PDF sem enviá-los",
+    "description": "Junte PDFs e imagens em um só PDF no seu navegador. Os arquivos ficam no seu dispositivo; você pode conferir isso desligando a sua conexão.",
+    "answer": "Solte seus PDFs na caixa abaixo, coloque-os na ordem que quiser e baixe um único PDF combinado. O trabalho é feito pelo seu navegador, no seu próprio dispositivo, então os arquivos nunca são enviados a um servidor. Imagens JPG e PNG podem entrar na mesma pilha e viram páginas.",
+    "tool": "merge-pdf",
+    "steps": [
+      "Solte os PDFs, e qualquer imagem JPG ou PNG, na caixa.",
+      "Use “Mover antes” e “Mover depois” para definir a ordem.",
+      "Junte os arquivos e baixe o PDF combinado."
+    ],
+    "sections": [
+      {
+        "heading": "Por que o envio importa",
+        "body": "A maioria das ferramentas de PDF online envia seu arquivo para o servidor delas, processa lá e devolve o resultado. No caso de um contrato, um holerite ou um documento de identidade, isso significa que uma cópia saiu das suas mãos. Aqui a página carrega uma vez e a junção acontece dentro do seu navegador."
+      },
+      {
+        "heading": "Como conferir você mesmo",
+        "body": "Carregue esta página e depois desligue o Wi-Fi ou desconecte o cabo de rede. Solte seus arquivos e junte-os. Continua funcionando, porque nada precisa ser enviado a lugar nenhum."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quantos arquivos PDF posso juntar de uma vez?",
+        "a": "A caixa informa quantos aceita por vez. Arquivos muito grandes são limitados pela memória do seu dispositivo, não por uma conta ou por uma cota diária."
+      },
+      {
+        "q": "Posso juntar um PDF protegido por senha?",
+        "a": "Desbloqueie-o primeiro com Desbloquear PDF, usando a senha que você já tem. Depois junte o arquivo desbloqueado."
+      },
+      {
+        "q": "Juntar PDFs reduz a qualidade?",
+        "a": "Não. As páginas são copiadas como estão; o texto continua sendo texto e as imagens mantêm a resolução."
+      }
+    ],
+    "related": [
+      "split-pdf",
+      "compress-pdf",
+      "unlock-pdf"
+    ]
+  },
+  {
+    "slug": "merge-csv-files-different-columns",
+    "title": "Juntar arquivos CSV pelo cabeçalho da coluna",
+    "description": "Junte várias tabelas CSV em uma só, combinando as colunas pelo cabeçalho, para que colunas em outra ordem ou ausentes fiquem bem alinhadas.",
+    "answer": "Solte os arquivos na caixa abaixo e escolha juntá-los. As colunas são combinadas pelo cabeçalho, não pela posição, então um arquivo com as mesmas colunas em outra ordem fica alinhado corretamente. Uma coluna que falta em um arquivo fica em branco nas linhas dele, e o resultado é uma única tabela.",
+    "tool": "merge-csv",
+    "steps": [
+      "Solte dois ou mais arquivos CSV.",
+      "Confira a prévia: cada cabeçalho aparece uma vez.",
+      "Junte e baixe a tabela única."
+    ],
+    "sections": [
+      {
+        "heading": "Por que colar um arquivo embaixo do outro dá errado",
+        "body": "Copiar um arquivo embaixo de outro pressupõe que os dois têm as mesmas colunas na mesma ordem. Quando uma exportação muda, os valores vão parar embaixo do cabeçalho errado e nada avisa você. Combinar pelo cabeçalho evita isso."
+      },
+      {
+        "heading": "O que acontece com as colunas diferentes",
+        "body": "Um cabeçalho que aparece só em alguns arquivos vira uma coluna no resultado, em branco onde um arquivo não a tinha. Se um arquivo repete o mesmo cabeçalho duas vezes, a ferramenta para e avisa você, porque não tem como saber a qual dos dois você se refere."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Os arquivos CSV precisam usar o mesmo delimitador?",
+        "a": "Não. Vírgulas, pontos e vírgulas e tabulações são detectados em cada arquivo."
+      },
+      {
+        "q": "Números ou datas são alterados?",
+        "a": "Não. Os valores são mantidos como foram escritos; uma célula que parece uma fórmula é marcada para que a planilha não a execute."
+      },
+      {
+        "q": "Meus arquivos são enviados?",
+        "a": "Não. Eles são lidos e combinados no seu navegador."
+      }
+    ],
+    "related": [
+      "remove-duplicate-rows",
+      "compare-csv",
+      "csv-to-xlsx"
+    ]
+  }
+]

@@ -1,0 +1,806 @@
+{
+  "content": {
+    "title": "Kit de dados",
+    "h1": "Abra espaço para seus dados.",
+    "tagline": "Converta, combine e limpe suas tabelas.",
+    "description": "Converta Excel, CSV e JSON, combine tabelas com as mesmas colunas, limpe linhas ou divida arquivos. Confira seus dados no seu dispositivo.",
+    "answer": "O kit de dados converte, ordena, filtra, compara e cruza tabelas CSV, TSV e Excel no seu dispositivo. Também é possível converter JSON, limpar linhas, combinar e dividir. Dados delimitados são lidos em partes; arquivos do Excel têm um limite de tamanho da pasta de trabalho. Por padrão, texto continua sendo texto. Exportações CSV protegem por padrão as células que começam como fórmula. A ferramenta usa os valores salvos das fórmulas do original.",
+    "featureList": [
+      "Todas as ações grátis",
+      "Sem envio de arquivos",
+      "Por padrão, texto continua sendo texto"
+    ],
+    "steps": [
+      "Escolha uma tabela e uma ação.",
+      "Confira as linhas e suas configurações.",
+      "Salve uma cópia. Mantenha seus originais."
+    ],
+    "faq": [
+      {
+        "q": "Meus IDs continuam como texto?",
+        "a": "Por padrão, valores CSV continuam como texto no Excel. Ative a detecção para ler números simples e datas ISO."
+      },
+      {
+        "q": "O que acontece com JSON aninhado?",
+        "a": "Objetos usam nomes de coluna com pontos; arrays mantêm o texto JSON. Nomes com pontos que se sobrepõem são sinalizados."
+      },
+      {
+        "q": "E se as colunas forem diferentes?",
+        "a": "“Combinar” associa as colunas pelo cabeçalho, então uma ordem diferente não é problema. Um cabeçalho que só aparece em algumas tabelas recebe células vazias nas outras."
+      },
+      {
+        "q": "Posso escolher a codificação?",
+        "a": "A área de trabalho mostra a formatação detectada antes da conversão. Escolha outra codificação se a prévia parecer errada."
+      },
+      {
+        "q": "O que acontece com as fórmulas?",
+        "a": "Por padrão, exportações CSV adicionam um apóstrofo antes das células que começam como fórmula, exceto números simples com sinal. Células XLSX usam os valores salvos, sem executar fórmulas."
+      },
+      {
+        "q": "Quais são os limites?",
+        "a": "Os arquivos podem ter até 400 MB; abrir pastas de trabalho do Excel tem limite de 50 MB. Divisões permitem até 500 arquivos, e a remoção de duplicadas controla até 250000 linhas distintas."
+      },
+      {
+        "q": "Posso usar offline?",
+        "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Trabalhos grandes precisam de espaço livre no armazenamento local."
+      },
+      {
+        "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+        "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+      }
+    ],
+    "paramLabels": {
+      "previewOnly": "Prévia das primeiras linhas",
+      "mode": "Ação",
+      "keepText": "Células que começam com + − = @",
+      "encoding": "Codificação",
+      "delimiter": "Delimitador",
+      "quote": "Aspas",
+      "detectTypes": "Detectar números e datas",
+      "sheets": "Planilhas",
+      "trim": "Aparar espaços",
+      "empty": "Remover linhas vazias",
+      "duplicates": "Remover linhas duplicadas",
+      "columns": "Colunas",
+      "splitMode": "Dividir por",
+      "every": "Linhas por arquivo",
+      "column": "Coluna de grupo",
+      "auto": "Detectar",
+      ",": "Vírgula",
+      "\t": "Tabulação",
+      ";": "Ponto e vírgula",
+      "|": "Barra vertical",
+      "\"": "Aspas duplas",
+      "'": "Aspas simples",
+      "rows": "Número de linhas",
+      "value": "Valor da coluna",
+      "utf-8": "UTF-8",
+      "utf-16le": "UTF-16 LE",
+      "utf-16be": "UTF-16 BE",
+      "windows-1252": "Windows 1252",
+      "windows-1251": "Windows 1251",
+      "iso-8859-2": "ISO 8859-2",
+      "xlsx-csv": "Excel para CSV",
+      "csv-xlsx": "CSV para Excel",
+      "csv-json": "CSV para JSON",
+      "json-csv": "JSON para CSV",
+      "table-csv": "TSV para CSV",
+      "combine": "Combinar arquivos CSV",
+      "split": "Dividir CSV",
+      "clean": "Remover linhas duplicadas",
+      "inspect": "Ver conteúdo",
+      "sortKeys": "Colunas de ordenação",
+      "filters": "Filtros de linhas",
+      "header": "Primeira linha",
+      "yes": "Tem cabeçalhos",
+      "no": "Tem dados",
+      "columnMode": "Escolher colunas",
+      "keep": "Manter escolhidas",
+      "drop": "Remover escolhidas",
+      "replaceColumn": "Substituir na coluna",
+      "find": "Localizar texto",
+      "replacement": "Substituir por",
+      "matchBy": "Associar linhas por",
+      "key": "Coluna-chave",
+      "position": "Posição da linha",
+      "rightKey": "Outra coluna-chave",
+      "leftTable": "Primeira tabela",
+      "rightTable": "Segunda tabela",
+      "joinColumns": "Colunas a trazer",
+      "reportFormat": "Formato do relatório",
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "sort": "Ordenar tabela",
+      "filter": "Filtrar tabela",
+      "compare": "Comparar tabelas",
+      "join": "Cruzar tabelas"
+    },
+    "ui": {
+      "question.split-value": "Qual coluna deve agrupar as linhas?",
+      "help.split-value": "Linhas com o mesmo valor vão para o mesmo arquivo.",
+      "done.split-value": "Seus arquivos estão prontos.",
+      "fileBadgeOther": "FILE",
+      "retry": "Tentar de novo",
+      "question.xlsx-csv": "Quais planilhas você quer?",
+      "help.xlsx-csv": "Escolha as planilhas que vão virar arquivos CSV.",
+      "buttonPlain.xlsx-csv": "Criar arquivos CSV",
+      "outcomePlain.xlsx-csv": "Você recebe **arquivos CSV** das planilhas escolhidas.",
+      "done.xlsx-csv": "Seus arquivos estão prontos.",
+      "question.csv-xlsx": "Está tudo certo?",
+      "help.csv-xlsx": "Confira as configurações detectadas e a prévia antes de criar seu arquivo do Excel.",
+      "buttonPlain.csv-xlsx": "Converter para Excel",
+      "outcomePlain.csv-xlsx": "Você recebe **um arquivo do Excel**.",
+      "done.csv-xlsx": "Seu arquivo do Excel está pronto.",
+      "question.csv-json": "Está tudo certo?",
+      "help.csv-json": "Confira a prévia. Cada linha vira um objeto.",
+      "buttonPlain.csv-json": "Converter para JSON",
+      "outcomePlain.csv-json": "Você recebe **um arquivo JSON**.",
+      "done.csv-json": "Seu arquivo está pronto.",
+      "question.json-csv": "Está tudo certo?",
+      "help.json-csv": "Confira a prévia. Os objetos viram linhas e colunas.",
+      "buttonPlain.json-csv": "Converter para CSV",
+      "outcomePlain.json-csv": "Você recebe **um arquivo CSV**.",
+      "done.json-csv": "Seu arquivo está pronto.",
+      "question.table-csv": "Está tudo certo?",
+      "help.table-csv": "Confira a prévia. No arquivo salvo, as tabulações viram vírgulas.",
+      "buttonPlain.table-csv": "Converter para CSV",
+      "outcomePlain.table-csv": "Você recebe **um arquivo CSV**.",
+      "done.table-csv": "Seu arquivo está pronto.",
+      "question.combine": "Em que ordem as tabelas devem ficar?",
+      "help.combine": "Coloque os arquivos em ordem. As colunas correspondentes se empilham em uma só tabela.",
+      "buttonPlain.combine": "Combinar tabelas",
+      "outcomePlain.combine": "Você recebe **um arquivo CSV** com as colunas correspondentes combinadas.",
+      "done.combine": "Seu arquivo está pronto.",
+      "question.combine-sheets": "Quais planilhas devem ficar juntas?",
+      "help.combine-sheets": "Escolha planilhas com as mesmas colunas para empilhar em uma só tabela.",
+      "buttonPlain.combine-sheets": "Combinar planilhas",
+      "outcomePlain.combine-sheets": "Você recebe **um arquivo CSV** com as planilhas escolhidas combinadas.",
+      "done.combine-sheets": "Seu arquivo está pronto.",
+      "question.split": "Quantas linhas vão em cada arquivo?",
+      "help.split": "Escolha as linhas por arquivo. Cada arquivo mantém os cabeçalhos das colunas.",
+      "buttonPlain.split": "Dividir CSV",
+      "outcomePlain.split": "Você recebe **arquivos CSV** em um ZIP.",
+      "done.split": "Seus arquivos estão prontos.",
+      "question.clean": "O que você quer limpar?",
+      "help.clean": "Escolha as opções de limpeza e as colunas que vão ficar.",
+      "buttonPlain.clean": "Limpar CSV",
+      "outcomePlain.clean": "Você recebe **um arquivo CSV** com a limpeza escolhida aplicada.",
+      "done.clean": "Seu arquivo está pronto.",
+      "question.inspect": "O que você quer conferir?",
+      "help.inspect": "Navegue pelas planilhas e veja uma prévia das linhas e colunas.",
+      "buttonPlain.inspect": "Atualizar prévia",
+      "outcomePlain.inspect": "Você vê **uma prévia da tabela**.",
+      "done.inspect": "Sua prévia está pronta.",
+      "button.xlsx-csv": "Criar {n} arquivos CSV",
+      "button.xlsx-csvOne": "Criar {n} arquivo CSV",
+      "button.combine": "Combinar {n} tabelas",
+      "button.combineOne": "Combinar {n} tabela",
+      "button.combine-sheets": "Combinar {n} planilhas",
+      "button.combine-sheetsOne": "Combinar {n} planilha",
+      "button.split": "Dividir em {n} arquivos",
+      "button.splitOne": "Dividir em {n} arquivo",
+      "outcome.xlsx-csv": "Você recebe **{n} arquivos CSV** em um ZIP.",
+      "outcome.xlsx-csvOne": "Você recebe **{n} arquivo CSV**.",
+      "outcome.csv-xlsx": "Você recebe **um arquivo do Excel** com {n} planilhas.",
+      "outcome.csv-xlsxOne": "Você recebe **um arquivo do Excel** com {n} planilha.",
+      "outcome.split": "Você recebe **{n} arquivos CSV** em um ZIP.",
+      "outcome.splitOne": "Você recebe **{n} arquivo CSV** em um ZIP.",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "application/json": "JSON",
+      "application/x-ndjson": "NDJSON",
+      "application/zip": "ZIP",
+      "workspace": "Seus dados",
+      "bubbleIdle": "Solte suas tabelas.",
+      "dropHint": "Excel, CSV, TSV ou JSON",
+      "menuLine": "Converta, combine e limpe tabelas.",
+      "openGroup": "Abrir dados",
+      "unsupportedNext": "Escolha uma tabela ou uma pasta de trabalho.",
+      "accountRequirement": "Não precisa de conta.",
+      "browserStorage": "Os arquivos temporários ficam no armazenamento do navegador ou na memória da página. “Recomeçar” limpa esta área de trabalho.",
+      "loading": "Abrindo linhas…",
+      "working": "Processando…",
+      "ready": "Escolha sua tabela",
+      "inBox": "{n} tabelas adicionadas",
+      "inBoxOne": "{n} tabela adicionada",
+      "counting": "Contando linhas…",
+      "partial": "{rows} linhas exibidas",
+      "partialOne": "{rows} linha exibida",
+      "previewColumns": "Colunas {first} a {last}",
+      "refresh": "Atualizar",
+      "noSelection": "Mantenha pelo menos uma opção marcada.",
+      "status": "{rows} linhas, {columns} colunas",
+      "statusOneRow": "{rows} linha, {columns} colunas",
+      "statusOneColumn": "{rows} linhas, {columns} coluna",
+      "statusOneRowOneColumn": "{rows} linha, {columns} coluna",
+      "removedOne": "{n} linha duplicada removida",
+      "trimmedOne": "{n} linha aparada",
+      "emptyRemovedOne": "{n} linha vazia removida",
+      "duplicatesRemovedOne": "{n} linha duplicada removida",
+      "keptOne": "{n} linha mantida",
+      "removed": "{n} linhas duplicadas removidas",
+      "trimmed": "{n} linhas aparadas",
+      "emptyRemoved": "{n} linhas vazias removidas",
+      "duplicatesRemoved": "{n} linhas duplicadas removidas",
+      "kept": "{n} linhas mantidas",
+      "convert": "Converter",
+      "combine": "Combinar",
+      "clean": "Limpar",
+      "split": "Dividir",
+      "inspect": "Ver conteúdo",
+      "download": "Baixar",
+      "reset": "Recomeçar",
+      "cancel": "Cancelar",
+      "done": "Concluído em {time}",
+      "help": "Abrir ajuda das tabelas",
+      "helpSymbol": "?",
+      "helpText": "Texto continua sendo texto, a menos que você ative a detecção de números e datas.",
+      "flattenHelp": "JSON aninhado usa chaves com pontos. Arrays mantêm o texto JSON.",
+      "formulaHelp": "Por padrão, células CSV que começam como fórmula recebem um apóstrofo. Células do Excel usam valores de texto.",
+      "optionLabel.keepText.false": "Proteger para planilhas",
+      "optionHelp.keepText.false": "Adiciona um apóstrofo antes das células que começam como fórmula, para que o Excel e o Google Sheets as leiam como texto.",
+      "optionLabel.keepText.true": "Manter como está",
+      "optionHelp.keepText.true": "Mantém números de telefone e texto como foram escritos para outros programas, embora um programa de planilhas possa ler algumas células como fórmulas.",
+      "typesHelp": "A detecção lê números simples e datas ISO. Datas ambíguas continuam como texto.",
+      "orderHelp": "As tabelas são combinadas na ordem mostrada.",
+      "detected": "Detectado: {encoding}, {delimiter}, {quote}, {lineEnding}",
+      "encodingGuess": "A codificação é uma sugestão. Confirme ou escolha outra.",
+      "encodingOverride": "A codificação escolhida foi aplicada.",
+      "delimiterGuess": "O delimitador é uma sugestão. Confira a prévia ou escolha outro.",
+      "noQuotes": "Nenhuma célula entre aspas",
+      "LF": "LF",
+      "CRLF": "CRLF",
+      "CR": "CR",
+      "mixed": "Finais de linha misturados",
+      "none": "Sem finais de linha",
+      "bom": "UTF-8 BOM",
+      "quoteDouble": "Aspas duplas",
+      "quoteSingle": "Aspas simples",
+      "text": "Texto",
+      "number": "Número",
+      "date": "Data",
+      "boolean": "Booleano",
+      "emptyType": "Vazio",
+      "mixedType": "Misto",
+      "columnFallback": "Coluna {n}",
+      "columnType": "{name}: {type}",
+      "previewCells": "Células longas aparecem encurtadas nesta prévia.",
+      "preview": "Primeiras linhas",
+      "previewNote": "A prévia mostra as primeiras {n} linhas.",
+      "previewNoteOne": "A prévia mostra {n} linha, a primeira.",
+      "previewOne": "A prévia mostra a primeira linha.",
+      "sheetsLabel": "Escolher planilhas",
+      "columnsLabel": "Colunas a manter",
+      "allSheets": "Todas as planilhas",
+      "progress": "Lendo {done} de {total}",
+      "rowDetail": "Linha {row}",
+      "mismatchDetail": "As colunas são diferentes em {table}.",
+      "expected": "Esperado: {columns}",
+      "found": "Encontrado: {columns}",
+      "fileOrder": "Ordem dos arquivos",
+      "moveUp": "Mover para antes",
+      "moveDown": "Mover para depois",
+      "sheetFallback": "Tabela",
+      "sheetName": "sheet",
+      "zipName": "tables.zip",
+      "csvName": "table.csv",
+      "jsonName": "table.json",
+      "xlsxName": "tables.xlsx",
+      "partName": "part",
+      "splitValue": "Grupo {n}",
+      "selection": "{file} / {sheet}",
+      "sheetsReady": "{n} planilhas prontas",
+      "sheetsReadyOne": "{n} planilha pronta",
+      "format": "{n} tabelas prontas",
+      "formatOne": "{n} tabela pronta",
+      "menuBadge": "XLS",
+      "actionHint.xlsx-csv": "Um resultado por arquivo, mais um ZIP",
+      "action.xlsx-csv": "Excel para CSV",
+      "actionHint.csv-xlsx": "Códigos e números longos ficam como digitados",
+      "action.csv-xlsx": "CSV para Excel",
+      "actionHint.csv-json": "Um resultado por arquivo, mais um ZIP",
+      "action.csv-json": "CSV para JSON",
+      "actionHint.json-csv": "Um resultado por arquivo, mais um ZIP",
+      "action.json-csv": "JSON para CSV",
+      "actionHint.table-csv": "Um resultado por arquivo, mais um ZIP",
+      "action.table-csv": "TSV para CSV",
+      "actionHint.combine": "Empilha tabelas com as mesmas colunas",
+      "action.combine": "Combinar arquivos CSV",
+      "actionHint.split": "Por número de linhas ou por uma coluna",
+      "action.split": "Dividir CSV",
+      "actionHint.clean": "Apara espaços, remove linhas vazias e duplicadas",
+      "action.clean": "Limpar",
+      "actionHint.inspect": "Prévia de linhas e colunas",
+      "action.inspect": "Ver conteúdo",
+      "actionHint.combine-sheets": "Empilha as planilhas em uma só tabela",
+      "action.combine-sheets": "Combinar planilhas",
+      "sortType": "Ler como",
+      "sortDirection": "Direção",
+      "textSort": "Texto",
+      "numberSort": "Número",
+      "dateSort": "Data ISO",
+      "autoSort": "Detectar valores",
+      "asc": "Do primeiro ao último",
+      "desc": "Do último ao primeiro",
+      "addSort": "Adicionar coluna",
+      "removeRule": "Remover",
+      "addFilter": "Adicionar filtro",
+      "filterOperation": "Manter linhas em que",
+      "filterValue": "Valor",
+      "contains": "Contém",
+      "equals": "É igual a",
+      "empty": "Está vazio",
+      "not-empty": "Não está vazio",
+      "gt": "Maior que",
+      "gte": "No mínimo",
+      "lt": "Menor que",
+      "lte": "No máximo",
+      "columnOrder": "Ordem das colunas",
+      "moveColumnUp": "Mover para antes",
+      "moveColumnDown": "Mover para depois",
+      "previewTable": "Tabela de prévia",
+      "batchTransform": "As mesmas configurações valem para todas as tabelas. Vários resultados são baixados em um ZIP.",
+      "pairHelp": "O primeiro arquivo é o original; o segundo é a tabela atualizada.",
+      "joinHelp": "Todas as linhas da primeira tabela são mantidas. Chaves de busca duplicadas usam a primeira linha de origem.",
+      "headerHelp": "A detecção de cabeçalhos é uma sugestão. Escolha “Tem cabeçalhos” ou “Tem dados” se a prévia estiver errada.",
+      "reportStatus": "Alteração",
+      "reportKey": "Chave",
+      "reportColumn": "Coluna",
+      "reportBefore": "Antes",
+      "reportAfter": "Depois",
+      "reportSide": "Tabela",
+      "reportCount": "Contagem",
+      "addedStatus": "Adicionado",
+      "removedStatus": "Removido",
+      "changedStatus": "Alterado",
+      "duplicateStatus": "Chave duplicada",
+      "unmatchedStatus": "Chave sem correspondência",
+      "leftSide": "Primeira",
+      "rightSide": "Segunda",
+      "compareName": "Alterações",
+      "compareCsv": "changes.csv",
+      "joinName": "Cruzamento",
+      "joinCsv": "joined.csv",
+      "joinAudit": "keys.csv",
+      "joinZip": "joined-tables.zip",
+      "comparisonCounts": "Adicionados: {added}. Removidos: {removedCount}. Alterados: {changed}.",
+      "joinCounts": "Sem correspondência na primeira: {left}. Sem correspondência na segunda: {right}. Duplicadas na primeira: {duplicateLeft}. Duplicadas na segunda: {duplicateRight}.",
+      "downloadReport": "Baixar relatório",
+      "action.sort": "Ordenar tabela",
+      "actionHint.sort": "Ordena por várias colunas; empates mantêm a ordem",
+      "question.sort": "Quais colunas definem a ordem?",
+      "help.sort": "Adicione colunas por ordem de prioridade. Texto continua sendo texto no resultado.",
+      "done.sort": "Sua tabela está pronta.",
+      "buttonPlain.sort": "Salvar CSV ordenado",
+      "outcomePlain.sort": "Você recebe **arquivos CSV ordenados**; várias tabelas vêm em um ZIP.",
+      "action.filter": "Filtrar tabela",
+      "actionHint.filter": "Escolhe colunas, mantém linhas correspondentes, substitui texto",
+      "question.filter": "O que deve ficar na tabela?",
+      "help.filter": "Todos os filtros precisam ser atendidos. Escolha e reordene colunas; depois, escolha as substituições.",
+      "done.filter": "Sua tabela está pronta.",
+      "buttonPlain.filter": "Salvar CSV filtrado",
+      "outcomePlain.filter": "Você recebe **arquivos CSV filtrados**; várias tabelas vêm em um ZIP.",
+      "action.compare": "Comparar tabelas",
+      "actionHint.compare": "Encontra células adicionadas, removidas e alteradas",
+      "question.compare": "Como as linhas devem ser associadas?",
+      "help.compare": "Escolha chaves ou posição da linha. O relatório nomeia cada coluna alterada.",
+      "done.compare": "Sua tabela está pronta.",
+      "buttonPlain.compare": "Criar relatório de alterações",
+      "outcomePlain.compare": "Você recebe **um relatório de alterações** com os valores de antes e depois.",
+      "action.join": "Cruzar tabelas",
+      "actionHint.join": "Busca chaves correspondentes e traz colunas",
+      "question.join": "Quais colunas devem ligar as tabelas?",
+      "help.join": "Escolha cada chave e as colunas a trazer da segunda tabela.",
+      "done.join": "Sua tabela está pronta.",
+      "buttonPlain.join": "Criar tabelas cruzadas",
+      "outcomePlain.join": "Você recebe **um ZIP** com a tabela cruzada e o relatório de chaves."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "workbookBytes": "Um limite de leitura vale para a pasta de trabalho antes de abri-la.",
+      "rowChars": "Linhas longas precisam ser divididas antes de abrir.",
+      "columns": "Vale o limite de colunas do Excel.",
+      "splitFiles": "O número de arquivos na divisão é limitado.",
+      "duplicateRows": "O controle de duplicadas é limitado."
+    },
+    "errorMessages": {
+      "invalid-table": "Não foi possível ler esta tabela. Confira o arquivo e as configurações.",
+      "ragged-rows": "Algumas linhas têm colunas diferentes. Confira a linha indicada.",
+      "column-mismatch": "Não foi possível associar estas colunas. Procure cabeçalhos repetidos ou diferentes.",
+      "invalid-columns": "Há nomes de coluna vazios ou repetidos. Corrija o cabeçalho primeiro.",
+      "flatten-collision": "Algumas chaves com pontos se sobrepõem. Renomeie essas chaves JSON primeiro.",
+      "invalid-json": "Não foi possível ler estes objetos JSON. Confira o arquivo.",
+      "invalid-options": "Essas opções não combinam. Confira suas configurações.",
+      "invalid-encoding": "Esta codificação não serve. Escolha outra codificação.",
+      "workbook-limit": "Esta pasta de trabalho excede o limite de leitura. Exporte planilhas menores primeiro.",
+      "formula-result-missing": "Uma fórmula não tem resultado salvo. Recalcule e salve a pasta de trabalho primeiro.",
+      "cell-limit": "Uma célula excede o limite de texto do Excel. Salve como CSV em vez disso.",
+      "row-limit": "Esta linha excede o limite de leitura. Divida as células longas primeiro.",
+      "column-limit": "Esta tabela tem colunas demais. Escolha uma tabela com menos colunas.",
+      "group-limit": "Esta divisão gera arquivos demais. Escolha grupos maiores.",
+      "duplicate-limit": "O controle de duplicadas chegou ao limite. Divida a tabela primeiro.",
+      "storage-required": "O armazenamento local está indisponível ou cheio. Libere espaço e tente de novo.",
+      "too-many-files": "Foram escolhidos arquivos demais. Escolha menos arquivos.",
+      "file-too-large": "Este arquivo excede o limite de tamanho. Escolha um arquivo menor.",
+      "cancelled": "Trabalho interrompido. Recomece quando quiser.",
+      "file-not-found": "O arquivo local foi removido. Escolha-o de novo.",
+      "file-unavailable": "O arquivo local está indisponível. Escolha-o de novo.",
+      "internal-error": "Não foi possível concluir esta tabela. Confira o arquivo e tente de novo.",
+      "unknown-operation": "Essa ação não está disponível. Recomece.",
+      "export-failed": "Não foi possível salvar o download. Tente baixar de novo.",
+      "duplicate-key": "Uma chave aparece mais de uma vez. Corrija as duplicadas ou compare pela posição da linha."
+    }
+  },
+  "presets": {
+    "xlsx-to-csv": {
+      "title": "Excel para CSV",
+      "h1": "Excel para CSV.",
+      "tagline": "Transforme as planilhas da sua pasta de trabalho em arquivos CSV.",
+      "description": "Escolha as planilhas de que você precisa na sua pasta de trabalho. Cada planilha escolhida vira um CSV e, se forem várias, chegam em um ZIP. As células usam os valores salvos; as fórmulas não são recalculadas. Confira a prévia antes de salvar, principalmente datas e resultados de fórmulas. Sua pasta de trabalho original continua como estava, neste dispositivo. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "answer": "Excel para CSV lê pastas de trabalho XLSX neste dispositivo e exporta as planilhas como CSV. Várias pastas de trabalho são processadas separadamente, com resultados individuais e um ZIP; várias planilhas da mesma pasta de trabalho vêm empacotadas juntas. As células usam os valores salvos e as fórmulas não são recalculadas. Confira datas e resultados de fórmulas. Se uma pasta de trabalho falhar, as outras continuam.",
+      "steps": [
+        "Transforme as planilhas da sua pasta de trabalho em arquivos CSV.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente, em ordem. Baixe os resultados individuais ou um ZIP."
+        },
+        {
+          "q": "E se um arquivo não puder ser lido?",
+          "a": "Esse arquivo mostra o próprio erro. Os outros arquivos continuam."
+        },
+        {
+          "q": "O que vou receber?",
+          "a": "Escolha as planilhas de que você precisa na sua pasta de trabalho. Cada planilha escolhida vira um CSV e, se forem várias, chegam em um ZIP."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "csv-to-xlsx": {
+      "title": "CSV para Excel",
+      "h1": "CSV para Excel.",
+      "tagline": "Junte suas tabelas em uma pasta de trabalho.",
+      "description": "Reúna arquivos CSV ou TSV em uma pasta de trabalho do Excel, com uma planilha para cada arquivo. Texto continua sendo texto, a menos que você escolha detectar números e datas. CEPs, telefones e IDs longos mantêm seus caracteres. Tabelas que excedem o limite de linhas de uma planilha continuam em outra planilha, sem perder linhas.",
+      "answer": "Reúna arquivos CSV ou TSV em uma pasta de trabalho do Excel, com uma planilha para cada arquivo. Texto continua sendo texto, a menos que você escolha detectar números e datas. CEPs, telefones e IDs longos mantêm seus caracteres. Tabelas que excedem o limite de linhas de uma planilha continuam em outra planilha, sem perder linhas.",
+      "steps": [
+        "Junte suas tabelas em uma pasta de trabalho.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "O que vou receber?",
+          "a": "Reúna arquivos CSV ou TSV em uma pasta de trabalho do Excel, com uma planilha para cada arquivo. Texto continua sendo texto, a menos que você escolha detectar números e datas."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "CEPs e números longos ficam como digitados?",
+          "a": "Sim. As células continuam como texto, a menos que você ative a detecção de números e datas, então CEPs, telefones e IDs longos mantêm todos os caracteres."
+        }
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV para JSON",
+      "h1": "CSV para JSON.",
+      "tagline": "Transforme linhas de tabela em objetos JSON.",
+      "description": "Converta linhas CSV em um array JSON de objetos neste dispositivo. A primeira linha fornece as chaves, e os valores das células continuam sendo strings. Confira o delimitador e a codificação detectados antes de converter. Nomes de coluna repetidos ou vazios precisam ser corrigidos antes, para que um campo não substitua outro sem aviso no resultado. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "answer": "CSV para JSON lê tabelas neste dispositivo e gera arrays de objetos. A primeira linha fornece as chaves e os valores das células continuam sendo strings; nomes de coluna repetidos ou vazios são rejeitados. Vários arquivos são processados separadamente, com downloads individuais e um ZIP. A detecção usa padrões de codificação e delimitador; confira à parte as entradas duvidosas. Arquivos com falha não interrompem os outros.",
+      "steps": [
+        "Transforme linhas de tabela em objetos JSON.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente, em ordem. Baixe os resultados individuais ou um ZIP."
+        },
+        {
+          "q": "E se um arquivo não puder ser lido?",
+          "a": "Esse arquivo mostra o próprio erro. Os outros arquivos continuam."
+        },
+        {
+          "q": "O que vou receber?",
+          "a": "Converta linhas CSV em um array JSON de objetos neste dispositivo. A primeira linha fornece as chaves, e os valores das células continuam sendo strings."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        }
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON para CSV",
+      "h1": "JSON para CSV.",
+      "tagline": "Dê formato de tabela ao seu JSON.",
+      "description": "Transforme um array de objetos ou objetos JSON separados por quebras de linha em CSV. Campos aninhados viram nomes de coluna com pontos, e arrays mantêm o texto JSON. A tabela inclui as chaves encontradas em todas as linhas. Nomes com pontos que colidem são sinalizados para revisão. Valores ausentes viram células vazias, e células que começam como fórmula são protegidas por padrão. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "answer": "JSON para CSV lê arrays de objetos ou JSON separado por quebras de linha neste dispositivo. Campos aninhados viram colunas com pontos; arrays mantêm o texto JSON, e valores ausentes viram células vazias. Nomes com pontos que colidem são rejeitados, e células que começam como fórmula são protegidas por padrão. Vários arquivos geram resultados independentes e um ZIP. Um arquivo com falha não interrompe os outros.",
+      "steps": [
+        "Dê formato de tabela ao seu JSON.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente, em ordem. Baixe os resultados individuais ou um ZIP."
+        },
+        {
+          "q": "E se um arquivo não puder ser lido?",
+          "a": "Esse arquivo mostra o próprio erro. Os outros arquivos continuam."
+        },
+        {
+          "q": "O que vou receber?",
+          "a": "Transforme um array de objetos ou objetos JSON separados por quebras de linha em CSV. Campos aninhados viram nomes de coluna com pontos, e arrays mantêm o texto JSON."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "tsv-to-csv": {
+      "title": "TSV para CSV",
+      "h1": "TSV para CSV.",
+      "tagline": "Troque tabulações por vírgulas. Mantenha o texto.",
+      "description": "Converta uma tabela separada por tabulações em CSV separado por vírgulas neste dispositivo. Tabulações e quebras de linha entre aspas ficam dentro das células. Confira a codificação, as aspas e os finais de linha detectados antes de salvar. Valores de texto mantêm seus caracteres; células que começam como fórmula recebem proteção por padrão. Linhas com número de colunas diferente são sinalizadas para revisão. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "answer": "TSV para CSV lê tabelas separadas por tabulações neste dispositivo. Tabulações e quebras de linha entre aspas ficam dentro das células; valores de texto mantêm seus caracteres, e células que começam como fórmula recebem proteção por padrão. Linhas com número inconsistente de colunas são rejeitadas. Vários arquivos são processados separadamente, com downloads individuais e um ZIP. Confira à parte codificações duvidosas; um arquivo com falha não interrompe os outros.",
+      "steps": [
+        "Troque tabulações por vírgulas. Mantenha o texto.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente, em ordem. Baixe os resultados individuais ou um ZIP."
+        },
+        {
+          "q": "E se um arquivo não puder ser lido?",
+          "a": "Esse arquivo mostra o próprio erro. Os outros arquivos continuam."
+        },
+        {
+          "q": "O que vou receber?",
+          "a": "Converta uma tabela separada por tabulações em CSV separado por vírgulas neste dispositivo. Tabulações e quebras de linha entre aspas ficam dentro das células."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "merge-csv": {
+      "title": "Combinar arquivos CSV",
+      "h1": "Combinar arquivos CSV.",
+      "tagline": "Junte tabelas correspondentes em um só arquivo.",
+      "description": "Combine arquivos CSV, TSV ou planilhas de uma pasta de trabalho em uma única tabela CSV neste dispositivo. As colunas são associadas pelo cabeçalho, então tabelas com outra ordem de colunas também se alinham. Um cabeçalho que só aparece em algumas tabelas recebe células vazias nas outras. Os cabeçalhos aparecem uma vez no resultado, e as linhas seguem a ordem de arquivos escolhida.",
+      "answer": "Combine arquivos CSV, TSV ou planilhas de uma pasta de trabalho em uma única tabela CSV neste dispositivo. As colunas são associadas pelo cabeçalho, então tabelas com outra ordem de colunas também se alinham. Um cabeçalho que só aparece em algumas tabelas recebe células vazias nas outras. Os cabeçalhos aparecem uma vez no resultado, e as linhas seguem a ordem de arquivos escolhida.",
+      "steps": [
+        "Junte tabelas correspondentes em um só arquivo.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "O que vou receber?",
+          "a": "Combine arquivos CSV, TSV ou planilhas de uma pasta de trabalho em uma única tabela CSV neste dispositivo. As colunas são associadas pelo cabeçalho, então uma ordem de colunas diferente não é problema."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "E se os arquivos tiverem as colunas em outra ordem?",
+          "a": "As colunas são associadas pelo cabeçalho, então a ordem não importa. Um cabeçalho ausente em um arquivo deixa células vazias nas linhas desse arquivo."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "split-csv": {
+      "title": "Dividir CSV",
+      "h1": "Dividir CSV.",
+      "tagline": "Cada parte no seu próprio CSV.",
+      "description": "Divida um CSV, TSV ou planilha de uma pasta de trabalho em vários arquivos CSV dentro de um ZIP. Escolha um número de linhas para cada parte ou agrupe as linhas pelo valor de uma coluna. Cada arquivo mantém o cabeçalho. Os valores de grupo continuam nos dados, e nomes de arquivo numerados e seguros evitam colisões e caracteres de caminho.",
+      "answer": "Divida um CSV, TSV ou planilha de uma pasta de trabalho em vários arquivos CSV dentro de um ZIP. Escolha um número de linhas para cada parte ou agrupe as linhas pelo valor de uma coluna. Cada arquivo mantém o cabeçalho. Os valores de grupo continuam nos dados, e nomes de arquivo numerados e seguros evitam colisões e caracteres de caminho.",
+      "steps": [
+        "Cada parte no seu próprio CSV.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "O que vou receber?",
+          "a": "Divida um CSV, TSV ou planilha de uma pasta de trabalho em vários arquivos CSV dentro de um ZIP. Escolha um número de linhas para cada parte ou agrupe as linhas pelo valor de uma coluna."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "Cada parte mantém a linha de cabeçalho?",
+          "a": "Sim. Todo arquivo do ZIP começa com o mesmo cabeçalho da tabela original."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "remove-duplicate-rows": {
+      "title": "Remover linhas duplicadas",
+      "h1": "Remover linhas duplicadas.",
+      "tagline": "Fique com uma cópia de cada linha.",
+      "description": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha de uma pasta de trabalho neste dispositivo. Escolha se quer aparar espaços e remover linhas vazias primeiro; depois, selecione as colunas a manter. A área de trabalho mostra quantas linhas cada etapa removeu. A verificação de duplicadas compara linhas completas antes de salvar as colunas escolhidas.",
+      "answer": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha de uma pasta de trabalho neste dispositivo. Escolha se quer aparar espaços e remover linhas vazias primeiro; depois, selecione as colunas a manter. A área de trabalho mostra quantas linhas cada etapa removeu. A verificação de duplicadas compara linhas completas antes de salvar as colunas escolhidas.",
+      "steps": [
+        "Fique com uma cópia de cada linha.",
+        "Confira a prévia e suas escolhas.",
+        "Baixe uma cópia para guardar."
+      ],
+      "faq": [
+        {
+          "q": "O que vou receber?",
+          "a": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha de uma pasta de trabalho neste dispositivo. Escolha se quer aparar espaços e remover linhas vazias primeiro; depois, selecione as colunas a manter."
+        },
+        {
+          "q": "Posso usar offline?",
+          "a": "Depois que a ferramenta estiver pronta, o processamento não precisa de conexão. Mantenha a página aberta."
+        },
+        {
+          "q": "O que conta como linha duplicada?",
+          "a": "Linhas em que todas as células são exatamente iguais. Ative antes a opção de aparar espaços se espaços soltos não devem contar como diferença."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "sort-csv": {
+      "title": "Ordenar CSV",
+      "h1": "Coloque as linhas em ordem.",
+      "tagline": "Escolha colunas. Mantenha juntas as linhas iguais.",
+      "description": "Ordene CSV a partir de arquivos CSV, TSV ou Excel no seu dispositivo. Adicione colunas por ordem de prioridade. Texto continua sendo texto no resultado.",
+      "answer": "Ordenar CSV ordena tabelas CSV, TSV e Excel no seu dispositivo por uma ou mais colunas. Para cada coluna, escolha ordenar como texto, número, data ISO ou valor detectado, em qualquer direção. Valores iguais mantêm a ordem original. A detecção de cabeçalhos pode ser corrigida. Os valores continuam como texto na saída CSV, com as células que começam como fórmula protegidas. Várias tabelas são baixadas em um ZIP.",
+      "steps": [
+        "Escolha suas tabelas.",
+        "Adicione colunas por ordem de prioridade. Texto continua sendo texto no resultado.",
+        "Confira o resultado e baixe uma cópia."
+      ],
+      "faq": [
+        {
+          "q": "A ordenação é estável?",
+          "a": "Linhas com valores de ordenação iguais mantêm a ordem original, inclusive entre os trechos temporários ordenados."
+        },
+        {
+          "q": "Como as datas são ordenadas?",
+          "a": "Escolha “Data ISO” para datas de calendário ISO e carimbos de data e hora com fuso horário. Em ordem crescente, valores não reconhecidos vêm depois das datas válidas."
+        },
+        {
+          "q": "Posso ordenar tabelas grandes?",
+          "a": "Arquivos delimitados são lidos em partes e ordenados em trechos temporários. Ao abrir arquivos do Excel, o limite de tamanho da pasta de trabalho continua valendo."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "filter-csv": {
+      "title": "Filtrar CSV",
+      "h1": "Mantenha as linhas de que você precisa.",
+      "tagline": "Escolha colunas. Filtre linhas. Substitua texto.",
+      "description": "Filtre CSV de arquivos CSV, TSV ou Excel no seu dispositivo. Todos os filtros precisam ser atendidos. Escolha e reordene colunas; depois, as substituições.",
+      "answer": "Filtrar CSV mantém as linhas correspondentes e as colunas escolhidas de tabelas CSV, TSV e Excel no seu dispositivo. Mantenha ou remova colunas, reordene a saída e combine comparações de “contém”, “é igual a”, “vazio” e numéricas. Localizar e substituir literal vale para uma coluna escolhida, depois da filtragem. Os valores continuam como texto, e células CSV que começam como fórmula são protegidas por padrão. Várias tabelas são baixadas em um ZIP.",
+      "steps": [
+        "Escolha suas tabelas.",
+        "Todos os filtros precisam ser atendidos. Escolha e reordene colunas; depois, escolha as substituições.",
+        "Confira o resultado e baixe uma cópia."
+      ],
+      "faq": [
+        {
+          "q": "Todos os filtros de linha precisam ser atendidos?",
+          "a": "Sim, os filtros são combinados com E (AND). “Contém” e “É igual a” são comparações literais que diferenciam maiúsculas de minúsculas."
+        },
+        {
+          "q": "Posso reordenar as colunas?",
+          "a": "Escolha “Manter escolhidas” e coloque as colunas selecionadas em ordem. “Remover escolhidas” deixa as colunas restantes na ordem original."
+        },
+        {
+          "q": "Localizar e substituir usa padrões?",
+          "a": "Substitui cada ocorrência exata do texto dentro de uma coluna. Expressões regulares não são executadas."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "compare-csv": {
+      "title": "Comparar tabelas",
+      "h1": "Veja o que mudou.",
+      "tagline": "Duas tabelas. Um relatório de alterações claro.",
+      "description": "Compare tabelas CSV, TSV ou Excel no seu dispositivo. Escolha chaves ou posição da linha. O relatório nomeia cada coluna alterada.",
+      "answer": "Comparar tabelas confere duas tabelas CSV, TSV ou Excel no seu dispositivo usando uma coluna-chave ou a posição da linha. Os cabeçalhos das colunas precisam ser iguais. A prévia e o relatório para baixar em CSV ou Excel identificam linhas adicionadas, linhas removidas e células alteradas, com o nome da coluna e os valores de antes e depois. Chaves duplicadas precisam ser corrigidas ou comparadas por posição.",
+      "steps": [
+        "Escolha duas tabelas.",
+        "Escolha chaves ou posição da linha. O relatório nomeia cada coluna alterada.",
+        "Confira o resultado e baixe uma cópia."
+      ],
+      "faq": [
+        {
+          "q": "O que acontece com chaves duplicadas?",
+          "a": "A comparação por chave para em vez de adivinhar uma correspondência. Corrija as chaves duplicadas ou compare pela posição da linha."
+        },
+        {
+          "q": "O que é marcado como alterado?",
+          "a": "Cada célula alterada ganha uma linha no relatório com a coluna, o valor antigo e o novo. Linhas adicionadas e removidas também listam suas células."
+        },
+        {
+          "q": "Posso comparar linhas em ordens diferentes?",
+          "a": "A associação por chave ignora a ordem das linhas. A associação por posição compara a primeira linha com a primeira linha e segue em ordem."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    },
+    "merge-csv-by-column": {
+      "title": "Cruzar tabelas",
+      "h1": "Junte duas tabelas.",
+      "tagline": "Associe uma coluna. Traga os detalhes.",
+      "description": "Cruze tabelas CSV, TSV ou Excel no seu dispositivo. Escolha cada chave e as colunas a trazer da segunda tabela.",
+      "answer": "Cruzar tabelas associa duas tabelas CSV, TSV ou Excel pelas colunas-chave escolhidas, no seu dispositivo. Todas as linhas da primeira tabela são mantidas, e as colunas escolhidas vêm da segunda tabela. A associação usa o texto exato, incluindo espaços e maiúsculas e minúsculas. Chaves de busca duplicadas usam a primeira linha de origem. Um ZIP traz o CSV cruzado e um relatório de chaves sem correspondência e duplicadas.",
+      "steps": [
+        "Escolha duas tabelas.",
+        "Escolha cada chave e as colunas a trazer da segunda tabela.",
+        "Confira o resultado e baixe uma cópia."
+      ],
+      "faq": [
+        {
+          "q": "Quais linhas ficam depois do cruzamento?",
+          "a": "Todas as linhas da primeira tabela ficam, ordenadas por chave. Valores de busca ausentes viram células vazias."
+        },
+        {
+          "q": "E se uma chave de busca aparecer duas vezes?",
+          "a": "A primeira linha de origem fornece os valores. O relatório de chaves lista as chaves duplicadas das duas tabelas com a contagem."
+        },
+        {
+          "q": "As chaves são convertidas em números?",
+          "a": "As chaves são comparadas como texto exato. IDs com zeros à esquerda, espaços e maiúsculas e minúsculas fazem diferença."
+        },
+        {
+          "q": "Por que apareceu um apóstrofo no meu número de telefone?",
+          "a": "Por padrão, “Proteger para planilhas” adiciona um apóstrofo antes das células que começam como fórmula. Escolha “Manter como está” para deixar números como +86 138 0013 8000 do jeito que foram escritos no CSV, embora um programa de planilhas possa lê-los como fórmula."
+        }
+      ]
+    }
+  }
+}

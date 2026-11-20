@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "bank-statement-pdf-to-excel",
+    "title": "Kontoauszug-PDF in Excel umwandeln",
+    "description": "Wandle einen Kontoauszug als PDF auf deinem eigenen Gerät in Excel oder CSV um und prüfe die Zeilen anhand der gedruckten Salden.",
+    "answer": "Leg das PDF des Kontoauszugs unten in die Box. Die Buchungen werden auf deinem Gerät in eine Tabelle mit Datum, Beschreibung, Ausgang, Eingang und Saldo eingelesen. Jede Zeile wird mit dem laufenden Saldo auf dem Auszug abgeglichen, sodass ein falsch gelesener Betrag markiert wird, bevor du nach Excel oder CSV exportierst.",
+    "tool": "bank-pdf-to-excel",
+    "steps": [
+      "Leg ein Kontoauszug-PDF mit markierbarem Text ab.",
+      "Sieh dir die Statuszeile an: Sie zeigt, ob die Salden stimmen.",
+      "Öffne jede markierte Zeile und korrigiere sie anhand deines PDFs.",
+      "Lade Excel oder CSV herunter."
+    ],
+    "sections": [
+      {
+        "heading": "Woran du erkennst, dass das Ergebnis stimmt",
+        "body": "Ein Kontoauszug zeigt nach jeder Buchung einen Saldo oder Summen für den Zeitraum. Das Werkzeug berechnet diese Werte aus den gelesenen Zeilen neu und vergleicht sie mit dem, was gedruckt ist. Stimmen sie überein, hätte ein falscher Betrag oder eine fehlende Zeile die Kette unterbrochen. Stimmen sie nicht überein, werden die betroffenen Zeilen markiert."
+      },
+      {
+        "heading": "Was die Prüfung nicht verrät",
+        "body": "Übereinstimmende Salden bestätigen die Beträge und ihre Richtung. Sie bestätigen nicht, dass ein Datum oder eine Beschreibung richtig gelesen wurde. Wirf deshalb einen Blick auf diese Spalten, bevor du dich auf die Datei verlässt."
+      },
+      {
+        "heading": "Wenn sich ein Kontoauszug nicht umwandeln lässt",
+        "body": "Ein gescannter Kontoauszug ist ein Bild einer Seite ohne Text darin, und gescannte PDFs werden nicht unterstützt. Wenn du den Text in deinem PDF-Viewer nicht markieren kannst, lade den Auszug noch einmal als PDF bei deiner Bank herunter, statt ihn auszudrucken und einzuscannen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wird mein Kontoauszug irgendwo hochgeladen?",
+        "a": "Nein. Das PDF wird in deinem Browser gelesen, und nichts wird an einen Server gesendet."
+      },
+      {
+        "q": "Welche Zahlen- und Datumsformate werden erkannt?",
+        "a": "Dezimalpunkt oder Dezimalkomma, die üblichen Tausendertrennzeichen, Beträge mit Vorzeichen sowie Datumsangaben in Ziffern oder mit englischen, niederländischen oder französischen Monatsnamen."
+      },
+      {
+        "q": "Was ist, wenn mein Kontoauszug mehrere Konten enthält?",
+        "a": "Die Zeilen jeder Kontotabelle werden der Reihe nach gelesen. Prüfe die Saldospalte, um zu sehen, wo ein Konto endet und das nächste beginnt."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "csv-to-xlsx"
+    ]
+  },
+  {
+    "slug": "merge-pdf-without-uploading",
+    "title": "PDF-Dateien zusammenfügen, ohne sie hochzuladen",
+    "description": "Füge PDFs und Bilder in deinem Browser zu einem PDF zusammen. Die Dateien bleiben auf deinem Gerät; das prüfst du, indem du die Verbindung trennst.",
+    "answer": "Leg deine PDFs unten in die Box, bring sie in die gewünschte Reihenfolge und lade ein zusammengefügtes PDF herunter. Die Arbeit erledigt dein Browser auf deinem eigenen Gerät, deshalb werden die Dateien nie an einen Server gesendet. JPG- und PNG-Bilder können in denselben Stapel und werden zu Seiten.",
+    "tool": "merge-pdf",
+    "steps": [
+      "Leg die PDFs und eventuelle JPG- oder PNG-Bilder in die Box.",
+      "Lege mit „Nach vorne“ und „Nach hinten“ die Reihenfolge fest.",
+      "Starte das Zusammenfügen und lade dann das kombinierte PDF herunter."
+    ],
+    "sections": [
+      {
+        "heading": "Warum der Upload eine Rolle spielt",
+        "body": "Die meisten Online-PDF-Werkzeuge senden deine Datei an ihren Server, verarbeiten sie dort und schicken das Ergebnis zurück. Bei einem Vertrag, einer Gehaltsabrechnung oder einem Ausweisdokument heißt das: Eine Kopie hat deine Hände verlassen. Hier wird die Seite einmal geladen, und das Zusammenfügen passiert in deinem Browser."
+      },
+      {
+        "heading": "So prüfst du es selbst",
+        "body": "Lade diese Seite und schalte dann dein WLAN aus oder zieh das Netzwerkkabel. Leg deine Dateien ab und füge sie zusammen. Es funktioniert trotzdem, weil nichts irgendwohin gesendet werden muss."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie viele PDF-Dateien kann ich auf einmal zusammenfügen?",
+        "a": "Die Box zeigt, wie viele sie auf einmal annimmt. Sehr große Dateien sind durch den Speicher deines Geräts begrenzt, nicht durch ein Konto oder ein Tageskontingent."
+      },
+      {
+        "q": "Kann ich ein passwortgeschütztes PDF zusammenfügen?",
+        "a": "Entsperre es zuerst mit „PDF entsperren“ und dem Passwort, das du schon hast. Danach lässt sich die entsperrte Datei zusammenfügen."
+      },
+      {
+        "q": "Verringert das Zusammenfügen die Qualität?",
+        "a": "Nein. Die Seiten werden unverändert übernommen; Text bleibt Text, und Bilder behalten ihre Auflösung."
+      }
+    ],
+    "related": [
+      "split-pdf",
+      "compress-pdf",
+      "unlock-pdf"
+    ]
+  },
+  {
+    "slug": "merge-csv-files-different-columns",
+    "title": "CSV-Dateien nach Spaltenüberschrift zusammenführen",
+    "description": "Führe mehrere CSV-Tabellen zu einer zusammen. Spalten werden über ihre Überschrift zugeordnet, sodass vertauschte oder fehlende Spalten richtig stehen.",
+    "answer": "Leg die Dateien unten in die Box und wähle das Zusammenführen. Spalten werden über ihre Überschrift zugeordnet, nicht über ihre Position, deshalb steht eine Datei mit denselben Spalten in anderer Reihenfolge richtig. Eine Spalte, die einer Datei fehlt, bleibt in deren Zeilen leer, und das Ergebnis ist eine einzige Tabelle.",
+    "tool": "merge-csv",
+    "steps": [
+      "Leg zwei oder mehr CSV-Dateien ab.",
+      "Prüfe die Vorschau: Jede Überschrift erscheint nur einmal.",
+      "Führe sie zusammen und lade die eine Tabelle herunter."
+    ],
+    "sections": [
+      {
+        "heading": "Warum Aneinanderkopieren schiefgeht",
+        "body": "Kopierst du eine Datei unter eine andere, setzt das voraus, dass beide dieselben Spalten in derselben Reihenfolge haben. Ändert sich ein Export, rutschen Beträge unter die falsche Überschrift, und nichts warnt dich. Die Zuordnung über Überschriften verhindert das."
+      },
+      {
+        "heading": "Was mit abweichenden Spalten passiert",
+        "body": "Eine Überschrift, die nur in manchen Dateien vorkommt, wird zu einer Spalte im Ergebnis, leer dort, wo eine Datei sie nicht hatte. Wiederholt eine Datei dieselbe Überschrift zweimal, hält das Werkzeug an und sagt es dir, weil es nicht wissen kann, welche der beiden du meinst."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Müssen die CSV-Dateien dasselbe Trennzeichen haben?",
+        "a": "Nein. Kommas, Semikolons und Tabulatoren werden für jede Datei erkannt."
+      },
+      {
+        "q": "Werden Zahlen oder Datumsangaben verändert?",
+        "a": "Nein. Werte bleiben so, wie sie geschrieben sind; eine Zelle, die wie eine Formel aussieht, wird markiert, damit eine Tabellenkalkulation sie nicht ausführt."
+      },
+      {
+        "q": "Werden meine Dateien hochgeladen?",
+        "a": "Nein. Sie werden in deinem Browser gelesen und zusammengeführt."
+      }
+    ],
+    "related": [
+      "remove-duplicate-rows",
+      "compare-csv",
+      "csv-to-xlsx"
+    ]
+  }
+]

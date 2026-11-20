@@ -1,0 +1,775 @@
+{
+  "content": {
+    "title": "Ferramentas de texto",
+    "h1": "Edite arquivos de texto.",
+    "tagline": "Mantenha seus dados por perto.",
+    "description": "Converta legendas, corrija a codificação de texto, compare arquivos e formate dados estruturados.",
+    "answer": "As ferramentas de texto convertem legendas, deslocam o tempo das legendas, convertem texto para UTF-8 e comparam dois arquivos. Também formatam, validam e convertem JSON, YAML e XML. A formatação de JSON mantém os literais numéricos e as sequências de escape das strings como foram escritos. Ao formatar vários arquivos de dados, baixe os resultados individuais ou um ZIP.",
+    "featureList": [
+      "Os arquivos ficam neste dispositivo",
+      "Validação estrita de JSON",
+      "Escolha da versão do YAML",
+      "Conversão entre XML e JSON"
+    ],
+    "steps": [
+      "Escolha seus arquivos de texto.",
+      "Escolha uma ação e as opções dela.",
+      "Leia o resultado ou baixe os arquivos."
+    ],
+    "faq": [
+      {
+        "q": "Os arquivos saem do meu dispositivo?",
+        "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+      },
+      {
+        "q": "Posso escolher vários arquivos?",
+        "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+      },
+      {
+        "q": "Quais são os limites de arquivo?",
+        "a": "Entradas JSON e XML podem ter até 20 MB cada. A entrada YAML é limitada a 2 MB."
+      }
+    ],
+    "paramLabels": {
+      "2": "Dois espaços",
+      "4": "Quatro espaços",
+      "utf-8": "utf-8",
+      "gbk": "gbk",
+      "gb18030": "gb18030",
+      "big5": "big5",
+      "shift_jis": "shift_jis",
+      "euc-jp": "euc-jp",
+      "iso-2022-jp": "iso-2022-jp",
+      "euc-kr": "euc-kr",
+      "windows-1250": "windows-1250",
+      "windows-1251": "windows-1251",
+      "windows-1252": "windows-1252",
+      "windows-1253": "windows-1253",
+      "windows-1254": "windows-1254",
+      "windows-1255": "windows-1255",
+      "windows-1256": "windows-1256",
+      "windows-1257": "windows-1257",
+      "windows-1258": "windows-1258",
+      "windows-874": "windows-874",
+      "ibm866": "ibm866",
+      "iso-8859-2": "iso-8859-2",
+      "iso-8859-3": "iso-8859-3",
+      "iso-8859-4": "iso-8859-4",
+      "iso-8859-5": "iso-8859-5",
+      "iso-8859-6": "iso-8859-6",
+      "iso-8859-7": "iso-8859-7",
+      "iso-8859-8": "iso-8859-8",
+      "iso-8859-8-i": "iso-8859-8-i",
+      "iso-8859-10": "iso-8859-10",
+      "iso-8859-13": "iso-8859-13",
+      "iso-8859-14": "iso-8859-14",
+      "iso-8859-15": "iso-8859-15",
+      "iso-8859-16": "iso-8859-16",
+      "koi8-r": "koi8-r",
+      "koi8-u": "koi8-u",
+      "macintosh": "macintosh",
+      "x-mac-cyrillic": "x-mac-cyrillic",
+      "utf-16le": "utf-16le",
+      "utf-16be": "utf-16be",
+      "x-user-defined": "x-user-defined",
+      "utf-32": "utf-32",
+      "utf-32le": "utf-32le",
+      "utf-32be": "utf-32be",
+      "iso-2022-kr": "iso-2022-kr",
+      "iso-2022-cn": "iso-2022-cn",
+      "subtitles": "Legendas",
+      "encoding": "Codificação de texto",
+      "compare": "Comparar arquivos",
+      "subFormat": "Formato da legenda",
+      "vtt": "WebVTT",
+      "srt": "SRT",
+      "same": "Manter formato",
+      "shiftMs": "Deslocamento em milissegundos",
+      "fromCue": "Começar na legenda",
+      "sourceEncoding": "Codificação de origem",
+      "bom": "BOM do UTF-8",
+      "lineEndings": "Finais de linha",
+      "keep": "Manter finais de linha",
+      "lf": "LF",
+      "crlf": "CRLF",
+      "ignoreWhitespace": "Ignorar espaços",
+      "ignoreCase": "Ignorar maiúsculas",
+      "ignoreLineEndings": "Ignorar finais de linha",
+      "context": "Linhas de contexto",
+      "mode": "Ação",
+      "json": "JSON",
+      "yaml-json": "YAML para JSON",
+      "json-yaml": "JSON para YAML",
+      "xml": "XML",
+      "xml-json": "XML para JSON",
+      "json-xml": "JSON para XML",
+      "jsonMode": "Ação para JSON",
+      "xmlMode": "Ação para XML",
+      "format": "Formatar",
+      "minify": "Minificar",
+      "validate": "Validar",
+      "indent": "Indentação",
+      "tab": "Tabulações",
+      "yamlVersion": "Versão do YAML",
+      "1.2": "YAML 1.2",
+      "1.1": "YAML 1.1",
+      "xmlStyle": "Estilo do XML",
+      "simple": "Simples",
+      "jsonml": "JsonML",
+      "arrays": "Filhos em arrays",
+      "auto": "Automático",
+      "always": "Sempre",
+      "keepComments": "Comentários"
+    },
+    "ui": {
+      "action.srt-to-vtt": "SRT para VTT",
+      "actionHint.srt-to-vtt": "Crie um arquivo de legenda WebVTT.",
+      "button.srt-to-vtt": "Converter legendas",
+      "outcome.srt-to-vtt": "Você vai receber um arquivo VTT.",
+      "action.vtt-to-srt": "VTT para SRT",
+      "actionHint.vtt-to-srt": "Crie um arquivo de legenda SRT numerado.",
+      "button.vtt-to-srt": "Converter legendas",
+      "outcome.vtt-to-srt": "Você vai receber um arquivo SRT.",
+      "action.shift-subtitle-timing": "Sincronizar legendas",
+      "actionHint.shift-subtitle-timing": "Adiante ou atrase as legendas.",
+      "button.shift-subtitle-timing": "Deslocar legendas",
+      "outcome.shift-subtitle-timing": "Você vai receber um arquivo de legenda com o novo tempo.",
+      "action.convert-to-utf8": "Converter para UTF-8",
+      "actionHint.convert-to-utf8": "Leia texto com caracteres estranhos e salve em UTF-8.",
+      "button.convert-to-utf8": "Converter codificação",
+      "outcome.convert-to-utf8": "Você vai receber uma cópia do seu arquivo em UTF-8.",
+      "action.csv-utf8-for-excel": "Corrigir CSV para Excel",
+      "actionHint.csv-utf8-for-excel": "Salve um CSV UTF-8 legível no Excel.",
+      "button.csv-utf8-for-excel": "Corrigir texto do CSV",
+      "outcome.csv-utf8-for-excel": "Você vai receber um arquivo CSV em UTF-8.",
+      "action.compare-text-files": "Comparar arquivos de texto",
+      "actionHint.compare-text-files": "Veja as mudanças em um patch e um relatório HTML.",
+      "button.compare-text-files": "Comparar arquivos",
+      "outcome.compare-text-files": "As mudanças vêm em um patch e um relatório HTML.",
+      "text/plain": "Texto simples",
+      "application/json": "JSON",
+      "application/x-ndjson": "JSONL",
+      "application/yaml": "YAML",
+      "text/yaml": "YAML",
+      "application/x-yaml": "YAML",
+      "text/javascript": "JavaScript",
+      "application/javascript": "JavaScript",
+      "text/typescript": "TypeScript",
+      "application/typescript": "TypeScript",
+      "text/x-python": "Python",
+      "text/x-ruby": "Ruby",
+      "text/x-shellscript": "Script de shell",
+      "text/x-c": "C",
+      "text/x-c++": "C++",
+      "text/x-csharp": "C#",
+      "text/x-java-source": "Java",
+      "text/x-go": "Go",
+      "text/x-rust": "Rust",
+      "text/x-php": "PHP",
+      "text/x-swift": "Swift",
+      "text/x-kotlin": "Kotlin",
+      "text/x-r": "R",
+      "application/sql": "SQL",
+      "text/css": "CSS",
+      "text/x-scss": "SCSS",
+      "application/xml": "XML",
+      "text/xml": "XML",
+      "application/toml": "TOML",
+      "application/x-subrip": "SRT",
+      "text/vtt": "WebVTT",
+      "text/x-diff": "Patch unificado",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "text/markdown": "Markdown",
+      "text/html": "HTML",
+      "text/calendar": "iCalendar",
+      "application/x-ipynb+json": "Notebook do Jupyter",
+      "text/*": "Outros formatos de texto",
+      "dropHint.application/x-subrip": "Legendas SRT",
+      "dropHint.text/vtt": "Legendas WebVTT",
+      "dropHint.text/csv": "Arquivos CSV",
+      "optionHelp.subFormat.vtt": "Salve legendas para um player de vídeo na web.",
+      "optionHelp.subFormat.srt": "Salve legendas SRT numeradas.",
+      "optionHelp.subFormat.same": "Mantenha o formato original da legenda.",
+      "optionHelp.lineEndings.keep": "Mantenha as quebras de linha originais.",
+      "optionHelp.lineEndings.lf": "Use quebras de linha LF.",
+      "optionHelp.lineEndings.crlf": "Use quebras de linha CRLF.",
+      "optionLabel.bom.true": "Adicionar BOM",
+      "optionLabel.bom.false": "Sem BOM",
+      "optionHelp.bom.true": "Marque este arquivo como UTF-8 para o Excel.",
+      "optionHelp.bom.false": "Salve o texto UTF-8 sem marcador.",
+      "optionLabel.ignoreWhitespace.true": "Ignorar espaços nas pontas",
+      "optionLabel.ignoreWhitespace.false": "Comparar espaços",
+      "optionHelp.ignoreWhitespace.true": "Ignore os espaços no início e no fim das linhas.",
+      "optionHelp.ignoreWhitespace.false": "Mostre as mudanças nos espaços.",
+      "optionLabel.ignoreCase.true": "Ignorar maiúsculas",
+      "optionLabel.ignoreCase.false": "Comparar maiúsculas",
+      "optionHelp.ignoreCase.true": "Trate maiúsculas e minúsculas como iguais.",
+      "optionHelp.ignoreCase.false": "Mostre as mudanças entre maiúsculas e minúsculas.",
+      "optionLabel.ignoreLineEndings.true": "Ignorar finais de linha",
+      "optionLabel.ignoreLineEndings.false": "Comparar finais de linha",
+      "optionHelp.ignoreLineEndings.true": "Trate LF e CRLF como iguais.",
+      "optionHelp.ignoreLineEndings.false": "Mostre as mudanças entre LF e CRLF.",
+      "shiftHelp": "Use um número negativo para adiantar as legendas.",
+      "detectedEncoding": "Codificação de origem: {label} ({confidence})",
+      "encodingAlternatives": "Outras codificações possíveis: {labels}",
+      "encodingReplacements": "Caracteres de substituição: {count}",
+      "encodingPreview": "Prévia do texto",
+      "compareOriginal": "Original",
+      "compareRevised": "Revisado",
+      "compareSwap": "Inverter ordem",
+      "compareNeedsFiles": "Escolha o arquivo original e o arquivo revisado.",
+      "compareIdentical": "Os arquivos são iguais com estes ajustes.",
+      "downloadPatch": "Baixar patch",
+      "downloadReport": "Baixar HTML",
+      "warning.low-confidence": "A codificação de origem é incerta. Confira o texto antes de usá-lo.",
+      "warning.removed-cues": "Legendas removidas antes do início: {count}.",
+      "warning.dropped-tags": "Tags de legenda removidas: {count}.",
+      "warning.dropped-style": "Blocos de estilo removidos: {count}.",
+      "warning.dropped-region": "Blocos de região removidos: {count}.",
+      "warning.dropped-note": "Blocos de nota removidos: {count}.",
+      "warning.dropped-cue-settings": "Legendas com configurações removidas: {count}.",
+      "bubbleIdle": "Solte aqui.",
+      "menuLine": "Converta e compare texto",
+      "menuBadge": "TXT",
+      "openGroup": "Abrir ferramentas de texto",
+      "workspace": "Ferramentas de texto",
+      "working": "Processando…",
+      "ready": "Pronto quando você quiser.",
+      "complete": "Pronto.",
+      "reset": "Recomeçar",
+      "download": "Baixar",
+      "retry": "Tentar de novo",
+      "done": "Concluído em {time}.",
+      "files": "Arquivos",
+      "fileBadgeOther": "FILE",
+      "fileCountOne": "1 arquivo",
+      "fileCount": "{n} arquivos",
+      "removeFile": "Remover {name}",
+      "removeSymbol": "×",
+      "addFiles": "Adicionar arquivos",
+      "privacyLine": "Sem envio. Sem conta.",
+      "dropLabel": "Solte arquivos de texto",
+      "dropHint": "Texto, legendas ou arquivos de dados",
+      "dropHint.application/json": "Arquivos JSON",
+      "dropHint.application/yaml": "Arquivos YAML",
+      "dropHint.application/xml": "Arquivos XML",
+      "unsupportedNext": "Escolha um arquivo de texto ou de legenda compatível.",
+      "valid": "Válido.",
+      "invalid": "Precisa de revisão.",
+      "errorLocation": "Linha {line}, coluna {col}.",
+      "errorPath": "Caminho JSON: {path}.",
+      "validationResult": "Resultado da validação",
+      "validationHelp": "A verificação não cria nenhum download.",
+      "validationReady": "Verifique se o arquivo tem erros de sintaxe.",
+      "warning.duplicate-keys": "Chaves duplicadas encontradas: {count}. Revise as chaves repetidas antes de usar estes dados.",
+      "warning.multiple-documents": "Vários documentos YAML viraram um único array JSON.",
+      "warning.unknown-tags": "Tags YAML desconhecidas viraram valores simples. Revise-as antes de usar estes dados.",
+      "optionHelp.indent.2": "Use dois espaços por nível.",
+      "optionHelp.indent.4": "Use quatro espaços por nível.",
+      "optionHelp.indent.tab": "Use tabulações; o YAML usa dois espaços.",
+      "optionHelp.jsonMode.format": "Adicione indentação sem alterar os tokens.",
+      "optionHelp.jsonMode.minify": "Remova os espaços em branco entre tokens.",
+      "optionHelp.jsonMode.validate": "Verifique a sintaxe e mostre o resultado.",
+      "optionHelp.xmlMode.format": "Indente os elementos mantendo o espaçamento do texto.",
+      "optionHelp.xmlMode.minify": "Remova os espaços em branco entre elementos.",
+      "optionHelp.xmlMode.validate": "Verifique a sintaxe sem criar um arquivo.",
+      "optionHelp.yamlVersion.1.2": "Mantenha NO, yes e on como strings.",
+      "optionHelp.yamlVersion.1.1": "Leia NO, yes e on como booleanos.",
+      "optionHelp.xmlStyle.simple": "Use objetos nomeados e atributos com @.",
+      "optionHelp.xmlStyle.jsonml": "Mantenha em arrays a ordem de elementos e texto.",
+      "optionHelp.arrays.auto": "Use arrays para nomes de filhos repetidos.",
+      "optionHelp.arrays.always": "Coloque cada elemento filho em um array.",
+      "optionHelp.keepComments.true": "Mantenha os comentários no arquivo XML.",
+      "optionHelp.keepComments.false": "Remova os comentários do arquivo XML.",
+      "optionLabel.keepComments.true": "Manter comentários",
+      "optionLabel.keepComments.false": "Remover comentários",
+      "yamlIndentNote": "O YAML usa espaços na indentação, mesmo com tabulações selecionadas.",
+      "action.json-formatter": "Formatar JSON",
+      "actionHint.json-formatter": "Resultados separados e um ZIP para vários arquivos.",
+      "button.json-formatter": "Formatar JSON",
+      "outcome.json-formatter": "Você vai receber um arquivo JSON.",
+      "action.json-validator": "Validar JSON",
+      "actionHint.json-validator": "Verifique cada arquivo; sem download nem ZIP.",
+      "button.json-validator": "Validar JSON",
+      "outcome.json-validator": "A verificação não cria nenhum download.",
+      "action.minify-json": "Minificar JSON",
+      "actionHint.minify-json": "Resultados separados e um ZIP para vários arquivos.",
+      "button.minify-json": "Minificar JSON",
+      "outcome.minify-json": "Você vai receber um arquivo JSON.",
+      "action.yaml-to-json": "YAML para JSON",
+      "actionHint.yaml-to-json": "Resultados separados e um ZIP para vários arquivos.",
+      "button.yaml-to-json": "YAML para JSON",
+      "outcome.yaml-to-json": "Você vai receber um arquivo JSON.",
+      "action.json-to-yaml": "JSON para YAML",
+      "actionHint.json-to-yaml": "Resultados separados e um ZIP para vários arquivos.",
+      "button.json-to-yaml": "JSON para YAML",
+      "outcome.json-to-yaml": "Você vai receber um arquivo YAML.",
+      "action.xml-formatter": "Formatar XML",
+      "actionHint.xml-formatter": "Resultados separados e um ZIP para vários arquivos.",
+      "button.xml-formatter": "Formatar XML",
+      "outcome.xml-formatter": "Você vai receber um arquivo XML.",
+      "action.xml-to-json": "XML para JSON",
+      "actionHint.xml-to-json": "Resultados separados e um ZIP para vários arquivos.",
+      "button.xml-to-json": "XML para JSON",
+      "outcome.xml-to-json": "Você vai receber um arquivo JSON.",
+      "action.json-to-xml": "JSON para XML",
+      "actionHint.json-to-xml": "Resultados separados e um ZIP para vários arquivos.",
+      "button.json-to-xml": "JSON para XML",
+      "outcome.json-to-xml": "Você vai receber um arquivo XML."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "jsonBytes": "Cada entrada JSON: até 20 MB",
+      "xmlBytes": "Cada entrada XML: até 20 MB",
+      "yamlBytes": "Entrada YAML: até 2 MB",
+      "subtitleBytes": "Legendas: até 10 MB",
+      "encodingBytes": "Codificação de texto: até 50 MB",
+      "compareBytes": "Cada arquivo para comparar: até 5 MB"
+    },
+    "errorMessages": {
+      "invalid-json": "Não foi possível ler a sintaxe do JSON. Corrija a linha e a coluna indicadas e tente de novo.",
+      "invalid-yaml": "O YAML tem sintaxe inválida ou chaves duplicadas. Corrija a linha e a coluna indicadas e tente de novo.",
+      "invalid-xml": "O XML está malformado. Corrija a linha e a coluna indicadas e tente de novo.",
+      "xml-entities": "O XML contém uma declaração de entidade ou uma entidade não definida. Remova as declarações e substitua as entidades personalizadas por texto.",
+      "xml-name": "Uma chave JSON não é um nome XML válido. Renomeie a chave no caminho indicado e tente de novo.",
+      "xml-shape": "A estrutura do JSON não pode representar XML. Escolha o estilo correspondente e use texto e atributos válidos.",
+      "yaml-limit": "O YAML tem expansões de alias demais ou um ciclo. Substitua os aliases por valores simples e tente de novo.",
+      "too-deep": "Os dados passam do limite de aninhamento do YAML. Reduza o aninhamento para 200 níveis e tente de novo.",
+      "file-too-large": "O arquivo passa do limite de tamanho ou de linhas desta ação. Tente um arquivo menor.",
+      "intake-invalid": "A seleção não corresponde a esta ação. Confira os tipos e a quantidade de arquivos e tente de novo.",
+      "invalid-options": "Estas opções não são compatíveis com esta ação. Escolha as opções de novo e tente outra vez.",
+      "invalid-encoding": "Não foi possível ler a codificação do arquivo. Salve-o em UTF-8 ou corrija a declaração de codificação do XML.",
+      "encoding-unsupported": "Esta codificação não pode ser lida aqui. Salve o original em UTF-8 em um editor de texto.",
+      "not-text": "O arquivo contém um caractere nulo. Escolha um arquivo de texto simples ou confira a codificação dele.",
+      "invalid-subtitles": "Não foi possível ler uma legenda. Corrija o formato da legenda e as marcações de tempo.",
+      "too-different": "A comparação demorou demais. Tente comparar trechos menores.",
+      "cancelled": "O trabalho foi cancelado. Escolha o arquivo de novo quando estiver pronto.",
+      "internal-error": "Não foi possível processar o arquivo. Tente de novo com um arquivo menor.",
+      "export-failed": "Não foi possível salvar o download. Tente baixar o resultado de novo."
+    }
+  },
+  "presets": {
+    "srt-to-vtt": {
+      "title": "Converter SRT para VTT",
+      "h1": "Converta SRT para VTT.",
+      "tagline": "Faça legendas SRT funcionarem na web.",
+      "description": "Converta legendas SRT para WebVTT para players de vídeo no navegador, com a opção de deslocar o tempo das legendas.",
+      "answer": "Converta legendas SRT para WebVTT, com o cabeçalho WEBVTT e milissegundos separados por ponto, para players de vídeo no navegador. O conversor aceita SRT com CRLF, com BOM UTF-8 ou sem números de legenda. As tags de negrito, itálico e sublinhado são mantidas. As outras tags são removidas e informadas, enquanto as palavras da legenda continuam.",
+      "steps": [
+        "Escolha um arquivo SRT.",
+        "Converta para WebVTT.",
+        "Baixe o arquivo VTT."
+      ],
+      "faq": [
+        {
+          "q": "O itálico é mantido?",
+          "a": "Sim. As tags básicas de itálico, negrito e sublinhado são mantidas."
+        },
+        {
+          "q": "O que acontece com as tags de fonte?",
+          "a": "As tags de fonte são removidas e contadas em um aviso. As palavras dentro delas continuam na legenda."
+        },
+        {
+          "q": "As legendas SRT precisam de números?",
+          "a": "Os números das legendas são opcionais. Cada legenda precisa da sua linha de tempo."
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "Converter VTT para SRT",
+      "h1": "Converta VTT para SRT.",
+      "tagline": "Use legendas WebVTT como SRT.",
+      "description": "Converta WebVTT em legendas SRT numeradas, com milissegundos separados por vírgula e o texto das legendas legível.",
+      "answer": "Converta legendas WebVTT para SRT, incluindo legendas com tempos escritos sem as horas. O conversor numera as legendas a partir de um e separa os milissegundos com vírgula para que os players leiam o resultado como SRT. Ele informa os blocos de estilo, região e nota removidos, e as configurações de legenda removidas. As falas continuam quando as tags de quem fala são removidas.",
+      "steps": [
+        "Escolha um arquivo VTT.",
+        "Converta para SRT.",
+        "Baixe o arquivo SRT."
+      ],
+      "faq": [
+        {
+          "q": "Estilos e posições são mantidos?",
+          "a": "Os blocos de estilo e de região e as configurações das legendas são removidos. O painel conta o que foi descartado."
+        },
+        {
+          "q": "O que acontece com as tags de quem fala?",
+          "a": "A tag de voz é removida e o texto falado continua."
+        },
+        {
+          "q": "Os tempos do WebVTT podem omitir as horas?",
+          "a": "Sim. O download SRT adiciona o campo das horas e usa vírgula antes dos milissegundos."
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "Sincronizar legendas",
+      "h1": "Sincronize o tempo das legendas.",
+      "tagline": "Adiante ou atrase legendas SRT ou VTT.",
+      "description": "Sincronize legendas SRT ou WebVTT deslocando os tempos em milissegundos. Comece em qualquer legenda e mantenha o formato original.",
+      "answer": "Desloque os tempos das legendas SRT ou WebVTT por um número positivo ou negativo de milissegundos. A legenda inicial e todas as seguintes se movem juntas. Legendas que terminam em zero ou antes são removidas, e qualquer início negativo restante passa a ser zero. Por padrão, o download mantém o formato da sua legenda.",
+      "steps": [
+        "Escolha um arquivo SRT ou VTT.",
+        "Digite o deslocamento e a legenda inicial.",
+        "Desloque e baixe as legendas."
+      ],
+      "faq": [
+        {
+          "q": "Como adianto as legendas?",
+          "a": "Digite um deslocamento negativo em milissegundos. Para atrasar as legendas, digite um deslocamento positivo."
+        },
+        {
+          "q": "Posso deixar as primeiras legendas como estão?",
+          "a": "Escolha a primeira legenda que quer mover pela posição dela no arquivo, contando a partir de um."
+        },
+        {
+          "q": "E se uma legenda ficar antes do zero?",
+          "a": "Uma legenda que termina em zero ou antes é removida. Uma legenda que ainda termina depois do zero começa em zero."
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "Converter texto para UTF-8",
+      "h1": "Converta texto para UTF-8.",
+      "tagline": "Corrija caracteres estranhos em arquivos de texto simples.",
+      "description": "Corrija caracteres estranhos convertendo GBK, Shift_JIS ou outra codificação de texto para UTF-8. Confira a prévia antes de baixar.",
+      "answer": "Converta textos em GBK, Shift_JIS ou Windows-1251 para UTF-8. A detecção automática da codificação é estatística e pode errar em arquivos curtos. Confira a prévia e escolha outra codificação de origem se precisar. O download mantém o nome e a extensão do arquivo, com a opção de manter ou mudar os finais de linha.",
+      "steps": [
+        "Escolha um arquivo de texto.",
+        "Converta e confira a prévia.",
+        "Baixe ou tente outra codificação de origem."
+      ],
+      "faq": [
+        {
+          "q": "Como corrijo texto em chinês com caracteres estranhos?",
+          "a": "Tente a detecção automática e confira a prévia. Se os caracteres ainda parecerem errados, escolha GBK, GB18030 ou Big5 de acordo com o original."
+        },
+        {
+          "q": "A detecção automática pode errar?",
+          "a": "Sim. O detector procura padrões de bytes, então arquivos curtos podem ser difíceis de identificar."
+        },
+        {
+          "q": "E se eu vir caracteres de substituição?",
+          "a": "Escolha outra codificação de origem e confira a prévia de novo."
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "CSV em UTF-8 para Excel",
+      "h1": "Corrija o texto do CSV para o Excel.",
+      "tagline": "Mantenha acentos e chinês legíveis no Excel.",
+      "description": "Converta um CSV para UTF-8 com BOM para que o Excel leia corretamente letras acentuadas e caracteres chineses.",
+      "answer": "Converta um CSV para UTF-8 com uma marca de ordem de bytes (BOM) que ajuda o Excel a reconhecer a codificação. Os dados continuam em CSV, com o mesmo nome. Confira na prévia se os acentos e os caracteres chineses estão corretos antes de baixar e escolha outra codificação de origem se a prévia parecer errada.",
+      "steps": [
+        "Escolha seu arquivo CSV.",
+        "Converta e confira a prévia.",
+        "Baixe o CSV e abra no Excel."
+      ],
+      "faq": [
+        {
+          "q": "Por que adicionar um BOM UTF-8?",
+          "a": "O marcador no início indica ao Excel que o arquivo está em UTF-8 quando ele abre o CSV."
+        },
+        {
+          "q": "Meu CSV vai virar uma pasta de trabalho do Excel?",
+          "a": "A saída continua em CSV e mantém o nome e a extensão originais."
+        },
+        {
+          "q": "E se a prévia mostrar caracteres estranhos?",
+          "a": "Escolha a codificação do CSV original e confira a prévia de novo."
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "Comparar arquivos de texto",
+      "h1": "Compare dois arquivos de texto.",
+      "tagline": "Veja o que mudou entre as versões.",
+      "description": "Compare dois arquivos de texto e baixe um relatório HTML e um patch unificado. Escolha se quer ignorar maiúsculas, espaços ou finais de linha.",
+      "answer": "Compare dois arquivos, com o original primeiro e o revisado em segundo. Baixe um relatório HTML independente e um patch unificado que pode transformar o texto original no texto revisado. Se os arquivos forem iguais com os seus ajustes, não é preciso baixar nada. O relatório abre sem conexão com a rede.",
+      "steps": [
+        "Escolha o arquivo original e o revisado.",
+        "Confira a ordem e compare.",
+        "Baixe o patch e o relatório HTML."
+      ],
+      "faq": [
+        {
+          "q": "Qual arquivo vem primeiro?",
+          "a": "Escolha o original primeiro e a cópia revisada em segundo. O patch se aplica nessa direção."
+        },
+        {
+          "q": "Posso ignorar mudanças de formatação?",
+          "a": "Você pode ignorar maiúsculas, espaços no início e no fim de cada linha ou diferenças entre LF e CRLF. Se ainda houver mudanças, o patch para download continua incluindo todas as mudanças."
+        },
+        {
+          "q": "Qual o tamanho máximo dos arquivos?",
+          "a": "Cada arquivo pode ter até 5 MB e 200.000 linhas. Uma comparação que demora demais retorna um erro."
+        }
+      ]
+    },
+    "json-formatter": {
+      "title": "Formatar JSON",
+      "h1": "Formatar JSON.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Formate arquivos JSON no seu dispositivo. Literais numéricos e sequências de escape ficam como foram escritos.",
+      "answer": "O formatador de JSON adiciona indentação legível a JSON estrito. Os literais numéricos, incluindo inteiros grandes e a grafia original dos decimais, e as sequências de escape das strings ficam como foram escritos. Escolha espaços ou tabulações e baixe um arquivo JSON. Chaves duplicadas geram um aviso. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo JSON.",
+        "Escolha a indentação e formate o JSON.",
+        "Baixe o JSON formatado."
+      ],
+      "faq": [
+        {
+          "q": "Os números grandes vão mudar?",
+          "a": "Literais numéricos e sequências de escape ficam como foram escritos. A formatação só altera os espaços em branco entre tokens."
+        },
+        {
+          "q": "Aceita comentários?",
+          "a": "Comentários e vírgulas finais são recusados. Corrija a linha e a coluna indicadas e tente de novo."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "json-validator": {
+      "title": "Validar JSON",
+      "h1": "Validar JSON.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Verifique JSON estrito no seu dispositivo. Veja erros de sintaxe com linha e coluna, sem baixar nenhum arquivo.",
+      "answer": "O validador de JSON verifica JSON estrito neste dispositivo e mostra se ele é válido. O primeiro token com problema é informado com a linha e a coluna, contando a partir de um. Chaves duplicadas são contadas à parte, como aviso. A validação não cria arquivo nem ZIP, não corrige a entrada e aceita um único valor escalar.",
+      "steps": [
+        "Escolha seu arquivo JSON.",
+        "Execute a verificação do JSON.",
+        "Leia o resultado e o local do erro."
+      ],
+      "faq": [
+        {
+          "q": "O que a validação retorna?",
+          "a": "O painel mostra se o JSON é válido ou o primeiro erro de sintaxe com a linha e a coluna. Nenhum arquivo é criado."
+        },
+        {
+          "q": "Chaves duplicadas são válidas?",
+          "a": "Esta verificação de sintaxe as permite, mas as conta em um aviso. Revise as chaves repetidas antes de usar os dados."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "minify-json": {
+      "title": "Minificar JSON",
+      "h1": "Minificar JSON.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Remova os espaços em branco entre tokens JSON no seu dispositivo. Literais numéricos e espaços dentro das strings são mantidos.",
+      "answer": "Minificar JSON remove os espaços em branco entre tokens neste dispositivo e baixa um JSON compacto. Espaços dentro das strings, sequências de escape, inteiros grandes e a grafia dos decimais ficam como foram escritos. A entrada precisa ser JSON estrito, sem comentários nem vírgulas finais. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo JSON.",
+        "Minifique o JSON.",
+        "Baixe o JSON compacto."
+      ],
+      "faq": [
+        {
+          "q": "Minificar altera as strings?",
+          "a": "Espaços e sequências de escape dentro das strings ficam como foram escritos. Só os espaços em branco entre tokens são removidos."
+        },
+        {
+          "q": "Corrige JSON com erro?",
+          "a": "Nenhuma correção é tentada. Corrija a linha e a coluna indicadas e tente de novo."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "yaml-to-json": {
+      "title": "Converter YAML para JSON",
+      "h1": "YAML para JSON.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Converta YAML para JSON no seu dispositivo. Escolha YAML 1.2 ou 1.1 e mantenha os inteiros grandes.",
+      "answer": "YAML para JSON converte arquivos de configuração usando YAML 1.2 por padrão. Palavras como NO continuam como strings, a menos que você escolha YAML 1.1. Inteiros grandes são preservados. Vários documentos viram um array JSON, e tags desconhecidas viram valores simples, com avisos. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo YAML.",
+        "Escolha a versão do YAML.",
+        "Converta e baixe o JSON."
+      ],
+      "faq": [
+        {
+          "q": "NO vai virar booleano?",
+          "a": "O YAML 1.2 mantém NO, yes e on como strings. Escolha YAML 1.1 para lê-los como booleanos."
+        },
+        {
+          "q": "O que acontece com tags personalizadas?",
+          "a": "Tags desconhecidas viram valores simples, com um aviso. Nenhum código com tag é executado."
+        },
+        {
+          "q": "Quais são os limites do YAML?",
+          "a": "A entrada YAML é limitada a 2 MB e 200 níveis. Aliases em excesso e chaves duplicadas são recusados."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "json-to-yaml": {
+      "title": "JSON para YAML",
+      "h1": "JSON para YAML.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Converta JSON estrito em YAML legível no seu dispositivo. Inteiros grandes são mantidos e strings ambíguas ficam entre aspas.",
+      "answer": "JSON para YAML converte JSON estrito, preservando inteiros além do intervalo seguro de números do JavaScript. Strings que poderiam virar booleanos, números ou null ficam entre aspas para manter a compatibilidade com YAML. Linhas longas não são quebradas. Escolha a indentação e baixe o YAML. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo JSON.",
+        "Escolha a indentação do YAML.",
+        "Converta e baixe o YAML."
+      ],
+      "faq": [
+        {
+          "q": "O valor yes continua sendo string?",
+          "a": "Strings que parecem de outros tipos ficam entre aspas. Isso inclui yes, no, on, null e strings numéricas."
+        },
+        {
+          "q": "Posso indentar YAML com tabulações?",
+          "a": "O YAML não permite tabulações na indentação. A opção de tabulações usa dois espaços na saída YAML."
+        },
+        {
+          "q": "A grafia dos decimais é preservada?",
+          "a": "Inteiros grandes são mantidos exatamente. Valores decimais usam a formatação numérica do YAML, então a forma de escrever os decimais pode mudar."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "xml-formatter": {
+      "title": "Formatar XML",
+      "h1": "Formatar XML.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Formate, minifique ou valide XML no seu dispositivo. Conteúdo misto e espaços preservados são mantidos.",
+      "answer": "O formatador de XML verifica os documentos antes de adicionar indentação ou remover espaços em branco entre elementos. Conteúdo misto, CDATA, instruções de processamento e espaços preservados mantêm o layout. Atributos usam aspas duplas, e referências de caracteres viram caracteres, com escape XML quando necessário. Declarações de entidades e entidades não definidas são recusadas. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo XML.",
+        "Escolha formatar, minificar ou validar.",
+        "Baixe o XML ou leia a verificação."
+      ],
+      "faq": [
+        {
+          "q": "A formatação altera o conteúdo misto?",
+          "a": "O texto ao lado dos elementos mantém o espaçamento e a ordem. CDATA, instruções de processamento e espaços preservados mantêm o conteúdo."
+        },
+        {
+          "q": "Ele lê codificações antigas?",
+          "a": "A codificação declarada no XML é usada quando este navegador tem suporte a ela. A saída é UTF-8, com a declaração atualizada."
+        },
+        {
+          "q": "Entidades externas são buscadas?",
+          "a": "Nenhum dado externo é buscado. Declarações de entidades e entidades não definidas são recusadas."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "xml-to-json": {
+      "title": "XML para JSON",
+      "h1": "XML para JSON.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Converta XML para JSON no seu dispositivo. Escolha objetos simples ou JsonML para manter a ordem do conteúdo.",
+      "answer": "XML para JSON converte documentos sem adivinhar tipos de dados. O estilo simples mantém o nome da raiz, coloca o prefixo @ nos atributos e agrupa filhos repetidos em arrays. O texto continua como string, incluindo identificadores numéricos. O JsonML mantém elementos, atributos, texto e a ordem entre eles. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo XML.",
+        "Escolha objetos simples ou JsonML.",
+        "Converta e baixe o JSON."
+      ],
+      "faq": [
+        {
+          "q": "Como os atributos são representados?",
+          "a": "O estilo simples coloca @ antes dos nomes de atributos. O texto ao lado de atributos ou elementos usa #text."
+        },
+        {
+          "q": "O que o estilo simples perde?",
+          "a": "Os comentários e a ordem do conteúdo misto se perdem. Escolha JsonML para manter a ordem de elementos e texto."
+        },
+        {
+          "q": "Todo filho pode ser um array?",
+          "a": "Escolha “Sempre” em “Filhos em arrays”. Caso contrário, só nomes de filhos repetidos viram arrays."
+        },
+        {
+          "q": "O JsonML mantém tudo?",
+          "a": "O JsonML mantém elementos, atributos, texto e a ordem entre eles. Comentários, instruções de processamento e marcadores CDATA não são mantidos."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    },
+    "json-to-xml": {
+      "title": "JSON para XML",
+      "h1": "JSON para XML.",
+      "tagline": "Mantenha seus dados por perto.",
+      "description": "Converta JSON para XML no seu dispositivo. Use objetos simples com atributos @ ou arrays JsonML.",
+      "answer": "JSON para XML converte objetos simples ou arrays JsonML. O estilo simples lê chaves com prefixo @ como atributos, arrays como filhos repetidos e #text como conteúdo de texto. Várias chaves de primeiro nível recebem um elemento raiz em volta. O JsonML preserva a ordem de elementos e texto. Vários arquivos geram resultados separados e um ZIP.",
+      "steps": [
+        "Escolha seu arquivo JSON.",
+        "Escolha objetos simples ou JsonML.",
+        "Converta e baixe o XML."
+      ],
+      "faq": [
+        {
+          "q": "Quando um elemento raiz é adicionado?",
+          "a": "Um objeto simples com várias chaves externas é envolvido em um elemento raiz. Uma única chave vira o nome da raiz."
+        },
+        {
+          "q": "O que acontece com nomes inválidos?",
+          "a": "As chaves precisam ser nomes XML válidos. O erro indica o caminho JSON a renomear antes de tentar de novo."
+        },
+        {
+          "q": "Como incluo atributos?",
+          "a": "No estilo simples, coloque @ antes das chaves de atributo e use #text para o texto. O JsonML coloca um objeto de atributos depois do nome do elemento."
+        },
+        {
+          "q": "Os arquivos saem do meu dispositivo?",
+          "a": "Os arquivos são processados neste dispositivo. Não é preciso enviar nada nem ter conta."
+        },
+        {
+          "q": "Posso escolher vários arquivos?",
+          "a": "Cada arquivo é processado separadamente; se um falhar, ele é ignorado e a mensagem dele aparece. Baixe cada resultado ou um único ZIP."
+        }
+      ]
+    }
+  }
+}

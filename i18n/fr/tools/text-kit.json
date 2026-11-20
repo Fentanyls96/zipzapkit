@@ -1,0 +1,775 @@
+{
+  "content": {
+    "title": "Outils de texte",
+    "h1": "Modifiez vos fichiers texte.",
+    "tagline": "Gardez vos données près de vous.",
+    "description": "Convertissez des sous-titres, corrigez l’encodage du texte, comparez des fichiers et formatez des données structurées.",
+    "answer": "Les outils de texte convertissent des sous-titres, décalent leur minutage, convertissent du texte en UTF-8 et comparent deux fichiers. Ils formatent, vérifient et convertissent aussi du JSON, du YAML et du XML. Le formatage JSON conserve les littéraux numériques et les séquences d’échappement des chaînes tels qu’ils sont écrits. Si vous formatez plusieurs fichiers de données, téléchargez chaque résultat ou un ZIP.",
+    "featureList": [
+      "Les fichiers restent sur cet appareil",
+      "Vérification stricte du JSON",
+      "Choix de la version YAML",
+      "Conversion entre XML et JSON"
+    ],
+    "steps": [
+      "Choisissez vos fichiers texte.",
+      "Choisissez une action et ses options.",
+      "Lisez le résultat ou téléchargez les fichiers."
+    ],
+    "faq": [
+      {
+        "q": "Mes fichiers quittent-ils mon appareil ?",
+        "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+      },
+      {
+        "q": "Puis-je choisir plusieurs fichiers ?",
+        "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+      },
+      {
+        "q": "Quelles sont les limites des fichiers ?",
+        "a": "Les fichiers JSON et XML peuvent faire jusqu’à 20 MB chacun. L’entrée YAML est limitée à 2 MB."
+      }
+    ],
+    "paramLabels": {
+      "2": "Deux espaces",
+      "4": "Quatre espaces",
+      "utf-8": "utf-8",
+      "gbk": "gbk",
+      "gb18030": "gb18030",
+      "big5": "big5",
+      "shift_jis": "shift_jis",
+      "euc-jp": "euc-jp",
+      "iso-2022-jp": "iso-2022-jp",
+      "euc-kr": "euc-kr",
+      "windows-1250": "windows-1250",
+      "windows-1251": "windows-1251",
+      "windows-1252": "windows-1252",
+      "windows-1253": "windows-1253",
+      "windows-1254": "windows-1254",
+      "windows-1255": "windows-1255",
+      "windows-1256": "windows-1256",
+      "windows-1257": "windows-1257",
+      "windows-1258": "windows-1258",
+      "windows-874": "windows-874",
+      "ibm866": "ibm866",
+      "iso-8859-2": "iso-8859-2",
+      "iso-8859-3": "iso-8859-3",
+      "iso-8859-4": "iso-8859-4",
+      "iso-8859-5": "iso-8859-5",
+      "iso-8859-6": "iso-8859-6",
+      "iso-8859-7": "iso-8859-7",
+      "iso-8859-8": "iso-8859-8",
+      "iso-8859-8-i": "iso-8859-8-i",
+      "iso-8859-10": "iso-8859-10",
+      "iso-8859-13": "iso-8859-13",
+      "iso-8859-14": "iso-8859-14",
+      "iso-8859-15": "iso-8859-15",
+      "iso-8859-16": "iso-8859-16",
+      "koi8-r": "koi8-r",
+      "koi8-u": "koi8-u",
+      "macintosh": "macintosh",
+      "x-mac-cyrillic": "x-mac-cyrillic",
+      "utf-16le": "utf-16le",
+      "utf-16be": "utf-16be",
+      "x-user-defined": "x-user-defined",
+      "utf-32": "utf-32",
+      "utf-32le": "utf-32le",
+      "utf-32be": "utf-32be",
+      "iso-2022-kr": "iso-2022-kr",
+      "iso-2022-cn": "iso-2022-cn",
+      "subtitles": "Sous-titres",
+      "encoding": "Encodage du texte",
+      "compare": "Comparer des fichiers",
+      "subFormat": "Format des sous-titres",
+      "vtt": "WebVTT",
+      "srt": "SRT",
+      "same": "Garder le format",
+      "shiftMs": "Décalage en millisecondes",
+      "fromCue": "Commencer au sous-titre",
+      "sourceEncoding": "Encodage source",
+      "bom": "BOM UTF-8",
+      "lineEndings": "Fins de ligne",
+      "keep": "Garder les fins de ligne",
+      "lf": "LF",
+      "crlf": "CRLF",
+      "ignoreWhitespace": "Ignorer les espaces",
+      "ignoreCase": "Ignorer la casse",
+      "ignoreLineEndings": "Ignorer les fins de ligne",
+      "context": "Lignes de contexte",
+      "mode": "Action",
+      "json": "JSON",
+      "yaml-json": "YAML en JSON",
+      "json-yaml": "JSON en YAML",
+      "xml": "XML",
+      "xml-json": "XML en JSON",
+      "json-xml": "JSON en XML",
+      "jsonMode": "Action JSON",
+      "xmlMode": "Action XML",
+      "format": "Formater",
+      "minify": "Minifier",
+      "validate": "Valider",
+      "indent": "Indentation",
+      "tab": "Tabulations",
+      "yamlVersion": "Version YAML",
+      "1.2": "YAML 1.2",
+      "1.1": "YAML 1.1",
+      "xmlStyle": "Style XML",
+      "simple": "Simple",
+      "jsonml": "JsonML",
+      "arrays": "Tableaux d’enfants",
+      "auto": "Automatique",
+      "always": "Toujours",
+      "keepComments": "Commentaires"
+    },
+    "ui": {
+      "action.srt-to-vtt": "SRT en VTT",
+      "actionHint.srt-to-vtt": "Créer un fichier de sous-titres WebVTT.",
+      "button.srt-to-vtt": "Convertir les sous-titres",
+      "outcome.srt-to-vtt": "Vous obtiendrez un fichier VTT.",
+      "action.vtt-to-srt": "VTT en SRT",
+      "actionHint.vtt-to-srt": "Créer un fichier de sous-titres SRT numéroté.",
+      "button.vtt-to-srt": "Convertir les sous-titres",
+      "outcome.vtt-to-srt": "Vous obtiendrez un fichier SRT.",
+      "action.shift-subtitle-timing": "Décaler les sous-titres",
+      "actionHint.shift-subtitle-timing": "Avancer ou retarder les sous-titres.",
+      "button.shift-subtitle-timing": "Décaler les sous-titres",
+      "outcome.shift-subtitle-timing": "Vous obtiendrez un fichier de sous-titres avec le nouveau minutage.",
+      "action.convert-to-utf8": "Convertir en UTF-8",
+      "actionHint.convert-to-utf8": "Lire un texte mal encodé et l’enregistrer en UTF-8.",
+      "button.convert-to-utf8": "Convertir l’encodage",
+      "outcome.convert-to-utf8": "Vous obtiendrez une copie UTF-8 de votre fichier.",
+      "action.csv-utf8-for-excel": "Corriger un CSV pour Excel",
+      "actionHint.csv-utf8-for-excel": "Enregistrer un CSV UTF-8 lisible dans Excel.",
+      "button.csv-utf8-for-excel": "Corriger le CSV",
+      "outcome.csv-utf8-for-excel": "Vous obtiendrez un fichier CSV en UTF-8.",
+      "action.compare-text-files": "Comparer des fichiers texte",
+      "actionHint.compare-text-files": "Voir les modifications dans un patch et un rapport HTML.",
+      "button.compare-text-files": "Comparer les fichiers",
+      "outcome.compare-text-files": "Les modifications sont fournies dans un patch et un rapport HTML.",
+      "text/plain": "Texte brut",
+      "application/json": "JSON",
+      "application/x-ndjson": "JSONL",
+      "application/yaml": "YAML",
+      "text/yaml": "YAML",
+      "application/x-yaml": "YAML",
+      "text/javascript": "JavaScript",
+      "application/javascript": "JavaScript",
+      "text/typescript": "TypeScript",
+      "application/typescript": "TypeScript",
+      "text/x-python": "Python",
+      "text/x-ruby": "Ruby",
+      "text/x-shellscript": "Script shell",
+      "text/x-c": "C",
+      "text/x-c++": "C++",
+      "text/x-csharp": "C#",
+      "text/x-java-source": "Java",
+      "text/x-go": "Go",
+      "text/x-rust": "Rust",
+      "text/x-php": "PHP",
+      "text/x-swift": "Swift",
+      "text/x-kotlin": "Kotlin",
+      "text/x-r": "R",
+      "application/sql": "SQL",
+      "text/css": "CSS",
+      "text/x-scss": "SCSS",
+      "application/xml": "XML",
+      "text/xml": "XML",
+      "application/toml": "TOML",
+      "application/x-subrip": "SRT",
+      "text/vtt": "WebVTT",
+      "text/x-diff": "Patch unifié",
+      "text/csv": "CSV",
+      "text/tab-separated-values": "TSV",
+      "text/markdown": "Markdown",
+      "text/html": "HTML",
+      "text/calendar": "iCalendar",
+      "application/x-ipynb+json": "Notebook Jupyter",
+      "text/*": "Autres formats de texte",
+      "dropHint.application/x-subrip": "Sous-titres SRT",
+      "dropHint.text/vtt": "Sous-titres WebVTT",
+      "dropHint.text/csv": "Fichiers CSV",
+      "optionHelp.subFormat.vtt": "Enregistre les sous-titres pour un lecteur vidéo web.",
+      "optionHelp.subFormat.srt": "Enregistre des sous-titres SRT numérotés.",
+      "optionHelp.subFormat.same": "Garde le format de sous-titres d’origine.",
+      "optionHelp.lineEndings.keep": "Garde les sauts de ligne d’origine.",
+      "optionHelp.lineEndings.lf": "Utilise des sauts de ligne LF.",
+      "optionHelp.lineEndings.crlf": "Utilise des sauts de ligne CRLF.",
+      "optionLabel.bom.true": "Ajouter le BOM",
+      "optionLabel.bom.false": "Sans BOM",
+      "optionHelp.bom.true": "Signale à Excel que ce fichier est en UTF-8.",
+      "optionHelp.bom.false": "Enregistre le texte UTF-8 sans marqueur.",
+      "optionLabel.ignoreWhitespace.true": "Ignorer les espaces aux extrémités",
+      "optionLabel.ignoreWhitespace.false": "Comparer les espaces",
+      "optionHelp.ignoreWhitespace.true": "Ignore les espaces en début et en fin de ligne.",
+      "optionHelp.ignoreWhitespace.false": "Affiche les modifications d’espaces.",
+      "optionLabel.ignoreCase.true": "Ignorer la casse",
+      "optionLabel.ignoreCase.false": "Comparer la casse",
+      "optionHelp.ignoreCase.true": "Traite les majuscules et les minuscules de la même façon.",
+      "optionHelp.ignoreCase.false": "Affiche les changements de casse.",
+      "optionLabel.ignoreLineEndings.true": "Ignorer les fins de ligne",
+      "optionLabel.ignoreLineEndings.false": "Comparer les fins de ligne",
+      "optionHelp.ignoreLineEndings.true": "Traite LF et CRLF de la même façon.",
+      "optionHelp.ignoreLineEndings.false": "Affiche les différences entre LF et CRLF.",
+      "shiftHelp": "Utilisez un nombre négatif pour avancer les sous-titres.",
+      "detectedEncoding": "Encodage source : {label} ({confidence})",
+      "encodingAlternatives": "Autres encodages possibles : {labels}",
+      "encodingReplacements": "Caractères de remplacement : {count}",
+      "encodingPreview": "Aperçu du texte",
+      "compareOriginal": "Original",
+      "compareRevised": "Révisé",
+      "compareSwap": "Inverser l’ordre",
+      "compareNeedsFiles": "Choisissez le fichier original et le fichier révisé.",
+      "compareIdentical": "Les fichiers sont identiques avec ces réglages.",
+      "downloadPatch": "Télécharger le patch",
+      "downloadReport": "Télécharger le HTML",
+      "warning.low-confidence": "L’encodage source est incertain. Vérifiez le texte avant de l’utiliser.",
+      "warning.removed-cues": "Sous-titres supprimés avant le début : {count}.",
+      "warning.dropped-tags": "Balises de sous-titres supprimées : {count}.",
+      "warning.dropped-style": "Blocs de style supprimés : {count}.",
+      "warning.dropped-region": "Blocs de région supprimés : {count}.",
+      "warning.dropped-note": "Blocs de note supprimés : {count}.",
+      "warning.dropped-cue-settings": "Sous-titres dont les paramètres ont été supprimés : {count}.",
+      "bubbleIdle": "Déposez-le ici.",
+      "menuLine": "Convertir et comparer du texte",
+      "menuBadge": "TXT",
+      "openGroup": "Ouvrir les outils de texte",
+      "workspace": "Outils de texte",
+      "working": "Traitement…",
+      "ready": "Prêt quand vous l’êtes.",
+      "complete": "C’est prêt.",
+      "reset": "Recommencer",
+      "download": "Télécharger",
+      "retry": "Réessayer",
+      "done": "Terminé en {time}.",
+      "files": "Fichiers",
+      "fileBadgeOther": "FILE",
+      "fileCountOne": "1 fichier",
+      "fileCount": "{n} fichiers",
+      "removeFile": "Retirer {name}",
+      "removeSymbol": "×",
+      "addFiles": "Ajouter des fichiers",
+      "privacyLine": "Aucun envoi. Aucun compte.",
+      "dropLabel": "Déposez vos fichiers texte",
+      "dropHint": "Texte, sous-titres ou fichiers de données",
+      "dropHint.application/json": "Fichiers JSON",
+      "dropHint.application/yaml": "Fichiers YAML",
+      "dropHint.application/xml": "Fichiers XML",
+      "unsupportedNext": "Choisissez un fichier texte ou de sous-titres pris en charge.",
+      "valid": "Valide.",
+      "invalid": "À vérifier.",
+      "errorLocation": "Ligne {line}, colonne {col}.",
+      "errorPath": "Chemin JSON : {path}.",
+      "validationResult": "Résultat de la validation",
+      "validationHelp": "La vérification ne crée aucun téléchargement.",
+      "validationReady": "Vérifiez si le fichier contient des erreurs de syntaxe.",
+      "warning.duplicate-keys": "Clés en double trouvées : {count}. Vérifiez les clés répétées avant d’utiliser ces données.",
+      "warning.multiple-documents": "Plusieurs documents YAML ont été réunis dans un seul tableau JSON.",
+      "warning.unknown-tags": "Les balises YAML inconnues sont devenues des valeurs simples. Vérifiez-les avant d’utiliser ces données.",
+      "optionHelp.indent.2": "Utilise deux espaces par niveau.",
+      "optionHelp.indent.4": "Utilise quatre espaces par niveau.",
+      "optionHelp.indent.tab": "Utilise des tabulations ; le YAML utilise deux espaces.",
+      "optionHelp.jsonMode.format": "Ajoute une indentation sans modifier les jetons.",
+      "optionHelp.jsonMode.minify": "Supprime les espaces entre les jetons.",
+      "optionHelp.jsonMode.validate": "Vérifie la syntaxe et affiche le résultat.",
+      "optionHelp.xmlMode.format": "Indente les éléments en conservant les espaces du texte.",
+      "optionHelp.xmlMode.minify": "Supprime les espaces entre les éléments.",
+      "optionHelp.xmlMode.validate": "Vérifie la syntaxe sans créer de fichier.",
+      "optionHelp.yamlVersion.1.2": "Garde NO, yes et on comme chaînes.",
+      "optionHelp.yamlVersion.1.1": "Lit NO, yes et on comme booléens.",
+      "optionHelp.xmlStyle.simple": "Utilise des objets nommés avec des @attributs.",
+      "optionHelp.xmlStyle.jsonml": "Garde l’ordre des éléments et du texte dans des tableaux.",
+      "optionHelp.arrays.auto": "Utilise des tableaux pour les noms d’enfants répétés.",
+      "optionHelp.arrays.always": "Place chaque élément enfant dans un tableau.",
+      "optionHelp.keepComments.true": "Garde les commentaires dans le fichier XML.",
+      "optionHelp.keepComments.false": "Supprime les commentaires du fichier XML.",
+      "optionLabel.keepComments.true": "Garder les commentaires",
+      "optionLabel.keepComments.false": "Supprimer les commentaires",
+      "yamlIndentNote": "Le YAML utilise des espaces pour l’indentation, même si les tabulations sont sélectionnées.",
+      "action.json-formatter": "Formater JSON",
+      "actionHint.json-formatter": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.json-formatter": "Formater JSON",
+      "outcome.json-formatter": "Vous obtiendrez un fichier JSON.",
+      "action.json-validator": "Valider JSON",
+      "actionHint.json-validator": "Vérifie chaque fichier ; ni téléchargement ni ZIP.",
+      "button.json-validator": "Valider JSON",
+      "outcome.json-validator": "La vérification ne crée aucun téléchargement.",
+      "action.minify-json": "Minifier JSON",
+      "actionHint.minify-json": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.minify-json": "Minifier JSON",
+      "outcome.minify-json": "Vous obtiendrez un fichier JSON.",
+      "action.yaml-to-json": "YAML en JSON",
+      "actionHint.yaml-to-json": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.yaml-to-json": "YAML en JSON",
+      "outcome.yaml-to-json": "Vous obtiendrez un fichier JSON.",
+      "action.json-to-yaml": "JSON en YAML",
+      "actionHint.json-to-yaml": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.json-to-yaml": "JSON en YAML",
+      "outcome.json-to-yaml": "Vous obtiendrez un fichier YAML.",
+      "action.xml-formatter": "Formater XML",
+      "actionHint.xml-formatter": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.xml-formatter": "Formater XML",
+      "outcome.xml-formatter": "Vous obtiendrez un fichier XML.",
+      "action.xml-to-json": "XML en JSON",
+      "actionHint.xml-to-json": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.xml-to-json": "XML en JSON",
+      "outcome.xml-to-json": "Vous obtiendrez un fichier JSON.",
+      "action.json-to-xml": "JSON en XML",
+      "actionHint.json-to-xml": "Résultats séparés et un ZIP pour plusieurs fichiers.",
+      "button.json-to-xml": "JSON en XML",
+      "outcome.json-to-xml": "Vous obtiendrez un fichier XML."
+    },
+    "sampleLabels": {},
+    "featureLabels": {},
+    "limitLabels": {
+      "jsonBytes": "Chaque entrée JSON : jusqu’à 20 MB",
+      "xmlBytes": "Chaque entrée XML : jusqu’à 20 MB",
+      "yamlBytes": "Entrée YAML : jusqu’à 2 MB",
+      "subtitleBytes": "Sous-titres : jusqu’à 10 MB",
+      "encodingBytes": "Encodage du texte : jusqu’à 50 MB",
+      "compareBytes": "Chaque fichier à comparer : jusqu’à 5 MB"
+    },
+    "errorMessages": {
+      "invalid-json": "La syntaxe JSON n’a pas pu être lue. Corrigez la ligne et la colonne indiquées, puis réessayez.",
+      "invalid-yaml": "Le YAML a une syntaxe non valide ou des clés en double. Corrigez la ligne et la colonne indiquées, puis réessayez.",
+      "invalid-xml": "Le XML est mal formé. Corrigez la ligne et la colonne indiquées, puis réessayez.",
+      "xml-entities": "Le XML contient une déclaration d’entité ou une entité non définie. Supprimez les déclarations et remplacez les entités personnalisées par du texte.",
+      "xml-name": "Une clé JSON n’est pas un nom XML valide. Renommez la clé au chemin indiqué, puis réessayez.",
+      "xml-shape": "La structure JSON ne peut pas représenter du XML. Choisissez le style correspondant et utilisez du texte et des attributs valides.",
+      "yaml-limit": "Le YAML contient trop d’expansions d’alias ou un cycle. Remplacez les alias par des valeurs simples, puis réessayez.",
+      "too-deep": "Les données dépassent la limite d’imbrication YAML. Réduisez l’imbrication à 200 niveaux, puis réessayez.",
+      "file-too-large": "Le fichier dépasse la limite de taille ou de lignes de cette action. Essayez un fichier plus petit.",
+      "intake-invalid": "La sélection ne correspond pas à cette action. Vérifiez les types et le nombre de fichiers, puis réessayez.",
+      "invalid-options": "Ces options ne sont pas prises en charge pour cette action. Choisissez à nouveau les options, puis réessayez.",
+      "invalid-encoding": "L’encodage du fichier n’a pas pu être lu. Enregistrez-le en UTF-8 ou corrigez la déclaration d’encodage XML.",
+      "encoding-unsupported": "Cet encodage ne peut pas être lu ici. Enregistrez la source en UTF-8 dans un éditeur de texte.",
+      "not-text": "Le fichier contient un caractère nul. Choisissez un fichier texte brut ou vérifiez son encodage.",
+      "invalid-subtitles": "Un sous-titre n’a pas pu être lu. Corrigez le format des sous-titres et les horodatages.",
+      "too-different": "La comparaison a pris trop de temps. Essayez de comparer des sections plus petites.",
+      "cancelled": "Le traitement a été annulé. Choisissez à nouveau le fichier quand vous le souhaitez.",
+      "internal-error": "Le fichier n’a pas pu être traité. Réessayez avec un fichier plus petit.",
+      "export-failed": "Le téléchargement n’a pas pu être enregistré. Réessayez de télécharger le résultat."
+    }
+  },
+  "presets": {
+    "srt-to-vtt": {
+      "title": "Convertir SRT en VTT",
+      "h1": "Convertissez SRT en VTT.",
+      "tagline": "Rendez vos sous-titres SRT utilisables sur le web.",
+      "description": "Convertissez des sous-titres SRT en WebVTT pour les lecteurs vidéo des navigateurs, avec la possibilité de décaler le minutage.",
+      "answer": "Convertissez des sous-titres SRT en WebVTT, avec un en-tête WEBVTT et des millisecondes séparées par un point, pour les lecteurs vidéo des navigateurs. Le convertisseur accepte les SRT avec CRLF, avec un BOM UTF-8 ou sans numéros de sous-titre. Les balises gras, italique et souligné sont conservées. Les autres balises sont supprimées et signalées, mais les mots du sous-titre restent.",
+      "steps": [
+        "Choisissez un fichier SRT.",
+        "Convertissez en WebVTT.",
+        "Téléchargez le fichier VTT."
+      ],
+      "faq": [
+        {
+          "q": "L’italique est-il conservé ?",
+          "a": "Oui. Les balises de base italique, gras et souligné sont conservées."
+        },
+        {
+          "q": "Que deviennent les balises font ?",
+          "a": "Les balises font sont supprimées et comptées dans un avertissement. Les mots qu’elles entourent restent dans le sous-titre."
+        },
+        {
+          "q": "Les sous-titres SRT doivent-ils être numérotés ?",
+          "a": "Les numéros de sous-titre sont facultatifs. Chaque sous-titre doit avoir sa ligne de minutage."
+        }
+      ]
+    },
+    "vtt-to-srt": {
+      "title": "Convertir VTT en SRT",
+      "h1": "Convertissez VTT en SRT.",
+      "tagline": "Utilisez vos sous-titres WebVTT au format SRT.",
+      "description": "Convertissez du WebVTT en sous-titres SRT numérotés, avec des millisecondes séparées par une virgule et un texte de sous-titre lisible.",
+      "answer": "Convertissez des sous-titres WebVTT en SRT, y compris ceux dont les temps sont écrits sans les heures. Le convertisseur numérote les sous-titres à partir de un et sépare les millisecondes par une virgule pour que les lecteurs lisent le résultat comme du SRT. Il signale les blocs de style, de région et de note supprimés, ainsi que les paramètres de sous-titre. Le dialogue reste quand les balises de locuteur sont supprimées.",
+      "steps": [
+        "Choisissez un fichier VTT.",
+        "Convertissez en SRT.",
+        "Téléchargez le fichier SRT."
+      ],
+      "faq": [
+        {
+          "q": "Les styles et les positions sont-ils conservés ?",
+          "a": "Les blocs de style et de région ainsi que les paramètres de sous-titre sont supprimés. Le panneau compte ce qui a été retiré."
+        },
+        {
+          "q": "Que deviennent les balises de locuteur ?",
+          "a": "Une balise de voix est supprimée et le texte prononcé reste."
+        },
+        {
+          "q": "Les temps WebVTT peuvent-ils omettre les heures ?",
+          "a": "Oui. Le SRT téléchargé ajoute un champ pour les heures et utilise une virgule avant les millisecondes."
+        }
+      ]
+    },
+    "shift-subtitle-timing": {
+      "title": "Décaler les sous-titres",
+      "h1": "Décalez vos sous-titres.",
+      "tagline": "Avancez ou retardez des sous-titres SRT ou VTT.",
+      "description": "Synchronisez des sous-titres SRT ou WebVTT en décalant leurs temps en millisecondes. Partez de n’importe quel sous-titre et gardez le format d’origine.",
+      "answer": "Décalez les temps des sous-titres SRT ou WebVTT d’un nombre positif ou négatif de millisecondes. Le sous-titre de départ et tous les suivants se déplacent ensemble. Les sous-titres qui se terminent à zéro ou avant sont supprimés, et tout temps de début encore négatif est ramené à zéro. Par défaut, le téléchargement garde le format de vos sous-titres.",
+      "steps": [
+        "Choisissez un fichier SRT ou VTT.",
+        "Saisissez le décalage et le sous-titre de départ.",
+        "Décalez et téléchargez les sous-titres."
+      ],
+      "faq": [
+        {
+          "q": "Comment avancer les sous-titres ?",
+          "a": "Saisissez un décalage négatif en millisecondes. Pour retarder les sous-titres, saisissez un décalage positif."
+        },
+        {
+          "q": "Puis-je laisser les premiers sous-titres intacts ?",
+          "a": "Choisissez le premier sous-titre à déplacer selon sa position dans le fichier, en comptant à partir de un."
+        },
+        {
+          "q": "Et si un sous-titre passe avant zéro ?",
+          "a": "Un sous-titre qui se termine à zéro ou avant est supprimé. Un sous-titre qui se termine encore après zéro commence à zéro."
+        }
+      ]
+    },
+    "convert-to-utf8": {
+      "title": "Convertir un texte en UTF-8",
+      "h1": "Convertissez un texte en UTF-8.",
+      "tagline": "Corrigez les caractères illisibles dans vos fichiers texte.",
+      "description": "Corrigez les caractères illisibles en convertissant du GBK, du Shift_JIS ou un autre encodage en UTF-8. Vérifiez l’aperçu avant de télécharger.",
+      "answer": "Convertissez un texte en GBK, Shift_JIS ou Windows-1251 en UTF-8. La détection automatique de l’encodage est statistique et peut se tromper sur les fichiers courts. Vérifiez l’aperçu et choisissez un autre encodage source si besoin. Le téléchargement garde le nom et l’extension du fichier, avec une option pour garder ou changer les fins de ligne.",
+      "steps": [
+        "Choisissez un fichier texte.",
+        "Convertissez et vérifiez l’aperçu.",
+        "Téléchargez ou essayez un autre encodage source."
+      ],
+      "faq": [
+        {
+          "q": "Comment corriger un texte chinois illisible ?",
+          "a": "Essayez la détection automatique, puis vérifiez l’aperçu. Si les caractères semblent toujours faux, choisissez GBK, GB18030 ou Big5 selon la source."
+        },
+        {
+          "q": "La détection automatique peut-elle se tromper ?",
+          "a": "Oui. Le détecteur cherche des motifs d’octets, donc les fichiers courts peuvent être difficiles à identifier."
+        },
+        {
+          "q": "Et si je vois des caractères de remplacement ?",
+          "a": "Choisissez un autre encodage source et vérifiez à nouveau l’aperçu."
+        }
+      ]
+    },
+    "csv-utf8-for-excel": {
+      "title": "CSV UTF-8 pour Excel",
+      "h1": "Corrigez le texte d’un CSV pour Excel.",
+      "tagline": "Gardez les accents et le chinois lisibles dans Excel.",
+      "description": "Convertissez un CSV en UTF-8 avec BOM pour qu’Excel lise correctement les lettres accentuées et les caractères chinois.",
+      "answer": "Convertissez un CSV en UTF-8 avec une indication d’ordre des octets (BOM) qui aide Excel à reconnaître l’encodage. Les données restent au format CSV, sous le même nom. Vérifiez dans l’aperçu que les accents et les caractères chinois sont corrects avant de télécharger, et choisissez un autre encodage source si l’aperçu semble faux.",
+      "steps": [
+        "Choisissez votre fichier CSV.",
+        "Convertissez et vérifiez l’aperçu.",
+        "Téléchargez le CSV et ouvrez-le dans Excel."
+      ],
+      "faq": [
+        {
+          "q": "Pourquoi ajouter un BOM UTF-8 ?",
+          "a": "Ce marqueur placé au début indique à Excel que le fichier est en UTF-8 lorsqu’il ouvre le CSV."
+        },
+        {
+          "q": "Mon CSV deviendra-t-il un classeur Excel ?",
+          "a": "Le fichier obtenu reste un CSV et garde son nom et son extension d’origine."
+        },
+        {
+          "q": "Et si l’aperçu est illisible ?",
+          "a": "Choisissez l’encodage du CSV d’origine et vérifiez à nouveau l’aperçu."
+        }
+      ]
+    },
+    "compare-text-files": {
+      "title": "Comparer des fichiers texte",
+      "h1": "Comparez deux fichiers texte.",
+      "tagline": "Voyez ce qui a changé d’une version à l’autre.",
+      "description": "Comparez deux fichiers texte et téléchargez un rapport HTML et un patch unifié. Choisissez d’ignorer ou non la casse, les espaces ou les fins de ligne.",
+      "answer": "Comparez deux fichiers, l’original en premier et la version révisée en second. Téléchargez un rapport HTML autonome et un patch unifié qui peut transformer le texte original en texte révisé. Si les fichiers sont identiques selon vos réglages, aucun téléchargement n’est nécessaire. Le rapport s’ouvre sans connexion réseau.",
+      "steps": [
+        "Choisissez le fichier original et le fichier révisé.",
+        "Vérifiez leur ordre et comparez.",
+        "Téléchargez le patch et le rapport HTML."
+      ],
+      "faq": [
+        {
+          "q": "Quel fichier mettre en premier ?",
+          "a": "Choisissez d’abord l’original, puis la copie révisée. Le patch s’applique dans ce sens."
+        },
+        {
+          "q": "Puis-je ignorer les changements de mise en forme ?",
+          "a": "Vous pouvez ignorer la casse, les espaces en début et en fin de ligne, ou les différences entre LF et CRLF. S’il reste des modifications, le patch téléchargeable inclut quand même toutes les modifications."
+        },
+        {
+          "q": "Quelle taille peuvent avoir les fichiers ?",
+          "a": "Chaque fichier peut faire jusqu’à 5 MB et 200000 lignes. Une comparaison trop longue renvoie une erreur."
+        }
+      ]
+    },
+    "json-formatter": {
+      "title": "Formater JSON",
+      "h1": "Formatez du JSON.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Formatez des fichiers JSON sur votre appareil. Les littéraux numériques et les séquences d’échappement restent tels qu’ils sont écrits.",
+      "answer": "Le formateur JSON ajoute une indentation lisible au JSON strict. Les littéraux numériques, y compris les grands entiers et l’écriture d’origine des décimaux, ainsi que les séquences d’échappement des chaînes restent tels qu’ils sont écrits. Choisissez des espaces ou des tabulations, puis téléchargez un fichier JSON. Les clés en double déclenchent un avertissement. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier JSON.",
+        "Choisissez l’indentation et formatez le JSON.",
+        "Téléchargez le JSON formaté."
+      ],
+      "faq": [
+        {
+          "q": "Les grands nombres vont-ils changer ?",
+          "a": "Les littéraux numériques et les séquences d’échappement restent tels qu’ils sont écrits. Le formatage ne modifie que les espaces entre les jetons."
+        },
+        {
+          "q": "Les commentaires sont-ils acceptés ?",
+          "a": "Les commentaires et les virgules finales sont refusés. Corrigez la ligne et la colonne indiquées, puis réessayez."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "json-validator": {
+      "title": "Valider JSON",
+      "h1": "Validez du JSON.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Vérifiez du JSON strict sur votre appareil. Voyez les erreurs de syntaxe avec leur ligne et leur colonne, sans télécharger de fichier.",
+      "answer": "Le validateur JSON vérifie du JSON strict sur cet appareil et indique s’il est valide. Le premier jeton fautif est signalé avec sa ligne et sa colonne, en comptant à partir de un. Les clés en double sont comptées à part, sous forme d’avertissement. La validation ne crée ni fichier ni ZIP, ne répare pas l’entrée et accepte une valeur scalaire seule.",
+      "steps": [
+        "Choisissez votre fichier JSON.",
+        "Lancez la vérification du JSON.",
+        "Lisez le résultat et l’emplacement de l’erreur."
+      ],
+      "faq": [
+        {
+          "q": "Que renvoie la validation ?",
+          "a": "Le panneau indique que le JSON est valide ou affiche la première erreur de syntaxe avec sa ligne et sa colonne. Aucun fichier n’est créé."
+        },
+        {
+          "q": "Les clés en double sont-elles valides ?",
+          "a": "Cette vérification de syntaxe les accepte, mais les compte dans un avertissement. Vérifiez les clés répétées avant d’utiliser les données."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "minify-json": {
+      "title": "Minifier JSON",
+      "h1": "Minifiez du JSON.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Supprimez les espaces entre les jetons JSON sur votre appareil. Les littéraux numériques et les espaces dans les chaînes sont conservés.",
+      "answer": "Minifier JSON supprime les espaces entre les jetons sur cet appareil et télécharge un JSON compact. Les espaces dans les chaînes, les séquences d’échappement, les grands entiers et l’écriture des décimaux restent tels qu’ils sont écrits. L’entrée doit être du JSON strict, sans commentaires ni virgules finales. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier JSON.",
+        "Minifiez le JSON.",
+        "Téléchargez le JSON compact."
+      ],
+      "faq": [
+        {
+          "q": "La minification modifie-t-elle les chaînes ?",
+          "a": "Les espaces et les séquences d’échappement dans les chaînes restent tels qu’ils sont écrits. Seuls les espaces entre les jetons sont supprimés."
+        },
+        {
+          "q": "Un JSON défectueux est-il réparé ?",
+          "a": "Aucune réparation n’est tentée. Corrigez la ligne et la colonne indiquées, puis réessayez."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "yaml-to-json": {
+      "title": "Convertir YAML en JSON",
+      "h1": "YAML en JSON.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Convertissez du YAML en JSON sur votre appareil. Choisissez YAML 1.2 ou 1.1 et conservez les grands entiers.",
+      "answer": "YAML en JSON convertit des fichiers de configuration en utilisant YAML 1.2 par défaut. Des mots comme NO restent des chaînes, sauf si vous choisissez YAML 1.1. Les grands entiers sont conservés. Plusieurs documents deviennent un tableau JSON, et les balises inconnues deviennent des valeurs simples, avec des avertissements. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier YAML.",
+        "Choisissez la version YAML.",
+        "Convertissez et téléchargez le JSON."
+      ],
+      "faq": [
+        {
+          "q": "NO deviendra-t-il un booléen ?",
+          "a": "YAML 1.2 garde NO, yes et on comme chaînes. Choisissez YAML 1.1 pour les lire comme booléens."
+        },
+        {
+          "q": "Que deviennent les balises personnalisées ?",
+          "a": "Les balises inconnues deviennent des valeurs simples, avec un avertissement. Aucun code balisé n’est exécuté."
+        },
+        {
+          "q": "Quelles sont les limites du YAML ?",
+          "a": "L’entrée YAML est limitée à 2 MB et 200 niveaux. Les alias excessifs et les clés en double sont refusés."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "json-to-yaml": {
+      "title": "JSON en YAML",
+      "h1": "JSON en YAML.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Convertissez du JSON strict en YAML lisible sur votre appareil. Les grands entiers sont conservés et les chaînes ambiguës mises entre guillemets.",
+      "answer": "JSON en YAML convertit du JSON strict et conserve les entiers qui dépassent la plage sûre des nombres JavaScript. Les chaînes qui pourraient devenir des booléens, des nombres ou null sont mises entre guillemets pour rester compatibles avec YAML. Les longues lignes ne sont pas repliées. Choisissez l’indentation, puis téléchargez le YAML. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier JSON.",
+        "Choisissez l’indentation YAML.",
+        "Convertissez et téléchargez le YAML."
+      ],
+      "faq": [
+        {
+          "q": "yes restera-t-il une chaîne ?",
+          "a": "Les chaînes qui ressemblent à d’autres types sont mises entre guillemets. Cela inclut yes, no, on, null et les chaînes numériques."
+        },
+        {
+          "q": "Puis-je indenter le YAML avec des tabulations ?",
+          "a": "Le YAML n’autorise pas les tabulations pour l’indentation. Le choix Tabulations utilise deux espaces pour la sortie YAML."
+        },
+        {
+          "q": "L’écriture des décimaux est-elle conservée ?",
+          "a": "Les grands entiers sont conservés exactement. Les valeurs décimales utilisent le format numérique YAML, donc leur écriture peut changer."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "xml-formatter": {
+      "title": "Formater XML",
+      "h1": "Formatez du XML.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Formatez, minifiez ou validez du XML sur votre appareil. Le contenu mixte et les espaces préservés sont conservés.",
+      "answer": "Le formateur XML vérifie les documents avant d’ajouter une indentation ou de supprimer les espaces entre les éléments. Le contenu mixte, les sections CDATA, les instructions de traitement et les espaces préservés gardent leur disposition. Les attributs utilisent des guillemets doubles, et les références de caractères deviennent des caractères, avec un échappement XML si nécessaire. Les déclarations d’entités et les entités non définies sont refusées. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier XML.",
+        "Choisissez formater, minifier ou valider.",
+        "Téléchargez le XML ou lisez la vérification."
+      ],
+      "faq": [
+        {
+          "q": "Le formatage modifie-t-il le contenu mixte ?",
+          "a": "Le texte placé à côté des éléments garde ses espaces et son ordre. Les sections CDATA, les instructions de traitement et les espaces préservés conservent leur contenu."
+        },
+        {
+          "q": "Peut-il lire des encodages anciens ?",
+          "a": "L’encodage déclaré dans le XML est utilisé s’il est pris en charge par ce navigateur. La sortie est en UTF-8 avec une déclaration mise à jour."
+        },
+        {
+          "q": "Les entités externes sont-elles récupérées ?",
+          "a": "Aucune donnée externe n’est récupérée. Les déclarations d’entités et les entités non définies sont refusées."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "xml-to-json": {
+      "title": "XML en JSON",
+      "h1": "XML en JSON.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Convertissez du XML en JSON sur votre appareil. Choisissez des objets simples ou JsonML pour conserver l’ordre du contenu.",
+      "answer": "XML en JSON convertit des documents sans deviner les types de données. Le style simple garde le nom de la racine, préfixe les attributs avec @ et regroupe les enfants répétés dans des tableaux. Le texte reste une chaîne, y compris les identifiants numériques. JsonML conserve les éléments, les attributs, le texte et leur ordre. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier XML.",
+        "Choisissez objets simples ou JsonML.",
+        "Convertissez et téléchargez le JSON."
+      ],
+      "faq": [
+        {
+          "q": "Comment les attributs sont-ils représentés ?",
+          "a": "Le style simple préfixe les noms d’attributs avec @. Le texte placé à côté d’attributs ou d’éléments utilise #text."
+        },
+        {
+          "q": "Que perd le style simple ?",
+          "a": "Les commentaires et l’ordre du contenu mixte sont perdus. Choisissez JsonML pour conserver l’ordre des éléments et du texte."
+        },
+        {
+          "q": "Chaque enfant peut-il être un tableau ?",
+          "a": "Choisissez Toujours pour les tableaux d’enfants. Sinon, seuls les noms d’enfants répétés deviennent des tableaux."
+        },
+        {
+          "q": "JsonML conserve-t-il tout ?",
+          "a": "JsonML conserve les éléments, les attributs, le texte et leur ordre. Les commentaires, les instructions de traitement et les marqueurs CDATA ne sont pas conservés."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    },
+    "json-to-xml": {
+      "title": "JSON en XML",
+      "h1": "JSON en XML.",
+      "tagline": "Gardez vos données près de vous.",
+      "description": "Convertissez du JSON en XML sur votre appareil. Les objets simples avec @attributs et les tableaux JsonML sont lus.",
+      "answer": "JSON en XML convertit des objets simples ou des tableaux JsonML. Le style simple lit les clés préfixées par @ comme attributs, les tableaux comme enfants répétés et #text comme contenu textuel. Plusieurs clés de premier niveau reçoivent un élément racine englobant. JsonML préserve l’ordre des éléments et du texte. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
+      "steps": [
+        "Choisissez votre fichier JSON.",
+        "Choisissez objets simples ou JsonML.",
+        "Convertissez et téléchargez le XML."
+      ],
+      "faq": [
+        {
+          "q": "Quand un élément racine englobant est-il ajouté ?",
+          "a": "Un objet simple avec plusieurs clés externes est enveloppé dans un élément racine. Une seule clé devient le nom de la racine."
+        },
+        {
+          "q": "Que deviennent les noms non valides ?",
+          "a": "Les clés doivent être des noms XML valides. L’erreur indique le chemin JSON à renommer avant de réessayer."
+        },
+        {
+          "q": "Comment inclure des attributs ?",
+          "a": "En style simple, préfixez les clés d’attributs avec @ et utilisez #text pour le texte. JsonML place un objet d’attributs après le nom de l’élément."
+        },
+        {
+          "q": "Mes fichiers quittent-ils mon appareil ?",
+          "a": "Les fichiers sont traités sur cet appareil. Aucun envoi ni compte n’est nécessaire."
+        },
+        {
+          "q": "Puis-je choisir plusieurs fichiers ?",
+          "a": "Chaque fichier est traité séparément ; un fichier en échec est ignoré avec son message. Téléchargez chaque résultat ou un seul ZIP."
+        }
+      ]
+    }
+  }
+}

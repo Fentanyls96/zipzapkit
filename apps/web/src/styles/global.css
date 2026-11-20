@@ -468,3 +468,8 @@ html:lang(ja) h1, html:lang(ja) .box-title { word-break: auto-phrase; }
 .extra-images .tool-files button:not(.tool-thumb) { min-height: 40px; }
 .extra-tiles { margin-top: 24px; }
 .extra-tiles h2 { margin-bottom: 8px; }
+
+/* Simplified Chinese: the device's Chinese fonts; the Latin heading face is never requested (owner approved zh-CN, 2026-11-20). */
+html:lang(zh-CN) { --font-heading: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; }
+html:lang(zh-CN) .brand, html:lang(zh-CN) .tool-name, html:lang(zh-CN) .box-title, html:lang(zh-CN) .step-question, html:lang(zh-CN) body, html:lang(zh-CN) h1, html:lang(zh-CN) h2, html:lang(zh-CN) h3, html:lang(zh-CN) button, html:lang(zh-CN) input, html:lang(zh-CN) select, html:lang(zh-CN) textarea { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; }
+html:lang(zh-CN) h1, html:lang(zh-CN) .box-title { word-break: keep-all; overflow-wrap: anywhere; }

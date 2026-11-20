@@ -1,6 +1,6 @@
 import type { Locale } from '@repo/core/contract';
-export const locales: readonly Locale[] = ['en', 'es', 'ja'];
-export const languageNames: Partial<Record<string, string>> = { en: 'English', es: 'Español', ja: '日本語' };
+export const locales: readonly Locale[] = ['en', 'es', 'ja', 'zh-CN'];
+export const languageNames: Partial<Record<string, string>> = { en: 'English', es: 'Español', ja: '日本語', 'zh-CN': '简体中文' };
 export function localePath(locale: Locale, path: string): string {
   return locale === 'en' ? path : `/${locale}${path.startsWith('/') ? path : `/${path}`}`;
 }

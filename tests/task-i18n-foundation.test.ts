@@ -14,7 +14,7 @@ const others = locales.filter(locale => locale !== 'en');
 describe('locales', () => {
   it('English first, then the enabled locales', () => {
     expect(locales[0]).toBe('en');
-    expect([...locales].sort()).toEqual(['en', 'es', 'ja']);
+    expect([...locales].sort()).toEqual(['en', 'es', 'ja', 'zh-CN']);
   });
   it('the English snapshot in i18n/en is current', () => {
     for (const [name, value] of Object.entries(snapshot())) expect(readFileSync(join('i18n/en', name), 'utf8'), name).toBe(JSON.stringify(value, null, 2) + '\n');

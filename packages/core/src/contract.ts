@@ -12,7 +12,7 @@
 
 // ───────────────────────────── basics ─────────────────────────────
 
-export type Locale = 'en' | 'es' | 'fr' | 'de' | 'ja' | 'ko' | 'zh-TW' | 'pt';
+export type Locale = 'en' | 'es' | 'fr' | 'de' | 'ja' | 'ko' | 'zh-CN' | 'zh-TW' | 'pt';
 
 export type ToolCategory = 'documents' | 'images' | 'media' | 'cad-data';
 

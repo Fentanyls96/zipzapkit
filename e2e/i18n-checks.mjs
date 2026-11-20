@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 
-const enabled = ['en', 'es', 'ja'];
+const enabled = ['en', 'es', 'ja', 'zh-CN'];
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
 async function catalog(locale) {
   const shell = Object.fromEntries(await Promise.all(['messages','discovery','legal','guides'].map(async key => [key, await json(`i18n/${locale}/shell/${key}.json`)])));
@@ -102,17 +102,17 @@ export const i18nCases = [
     check:async({page})=>{
       const nav=page.getByRole('navigation',{name:copy.es.messages.languageNav,exact:true});
       assert.equal(await nav.locator('[aria-current=page]').textContent(),'Español');
-      assert.deepEqual(await nav.locator('a').evaluateAll(nodes=>nodes.map(node=>({text:node.textContent,path:node.getAttribute('href')}))),[{text:'English',path:'/pdf-kit/'},{text:'日本語',path:'/ja/pdf-kit/'}]);
+      assert.deepEqual(await nav.locator('a').evaluateAll(nodes=>nodes.map(node=>({text:node.textContent,path:node.getAttribute('href')}))),[{text:'English',path:'/pdf-kit/'},{text:'日本語',path:'/ja/pdf-kit/'},{text:'简体中文',path:'/zh-CN/pdf-kit/'}]);
       for(const locale of enabled){
         const path=locale==='en'?'/pdf-kit/':`/${locale}/pdf-kit/`;
         const response=await page.request.get(new URL(path,page.url()).href),html=await response.text();
         assert.equal(response.status(),200);
-        for(const other of ['es','ja'].filter(other=>other!==locale))assert.ok(!html.includes(`⟦${other}⟧`));
+        for(const other of ['es','ja','zh-CN'].filter(other=>other!==locale))assert.ok(!html.includes(`⟦${other}⟧`));
         const doc=new JSDOM(html).window.document;
         const serialized=doc.querySelector('astro-island').getAttribute('props');
         if(locale!=='en')assert.ok(!serialized.includes(JSON.stringify(copy.en.tools['pdf-kit'].content.answer)));
       }
-      for(const locale of ['es','ja']){
+      for(const locale of ['es','ja','zh-CN']){
         const html=await readFile(`dist/${locale}/404.html`,'utf8'),doc=new JSDOM(html).window.document;
         assert.equal(doc.documentElement.lang,locale);
         assert.equal(doc.querySelector('h1').textContent,copy[locale].messages.notFoundTitle);
@@ -120,13 +120,17 @@ export const i18nCases = [
       }
     },
   },
-  ...['es','ja'].flatMap(locale=>['','pdf-kit/'].map(tool=>({
+  ...['es','ja','zh-CN'].flatMap(locale=>['','pdf-kit/'].map(tool=>({
     id:`i18n-mobile-${locale}-${tool?'tool':'home'}`,slug:`${locale}/${tool}`.replace(/\/$/,''),path:`/${locale}/${tool}`,viewport:{width:375,height:812},downloads:false,until:async()=>true,
     check:async({page})=>{
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
       if(locale==='ja'){
         assert.equal(await page.locator('link[rel=preload][as=font]').count(),0);
         assert.match(await page.locator('h1').evaluate(node=>getComputedStyle(node).fontFamily),/Hiragino|Yu Gothic|Noto Sans JP|Meiryo/);
+      }
+      if(locale==='zh-CN'){
+        assert.equal(await page.locator('link[rel=preload][as=font]').count(),0);
+        assert.match(await page.locator('h1').evaluate(node=>getComputedStyle(node).fontFamily),/PingFang SC|Hiragino Sans GB|Microsoft YaHei|Noto Sans CJK SC/);
       }
     },
   }))),

@@ -457,7 +457,7 @@
     },
     "csv-utf8-for-excel": {
       "title": "CSV UTF-8 para Excel sin caracteres extraños",
-      "h1": "Arregla los caracteres extraños de tu CSV en Excel",
+      "h1": "Arregla los caracteres extraños del CSV en Excel",
       "tagline": "Acentos y caracteres chinos, legibles en Excel",
       "description": "Convierte un CSV a UTF-8 con BOM para que Excel lea bien las letras acentuadas y los caracteres chinos.",
       "answer": "Convierte un CSV a UTF-8 con una marca de orden de bytes (BOM) que ayuda a Excel a reconocer la codificación. Los datos siguen en CSV, con el mismo nombre. Antes de descargar, revisa en la vista previa que los acentos y los caracteres chinos se vean bien, y elige otra codificación de origen si la vista previa se ve mal.",

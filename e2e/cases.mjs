@@ -1303,6 +1303,23 @@ export const cases = [
     // Output format is a row of option cards in the panel, not a drop-down.
     await page.getByRole('radio', { name: 'WebP', exact: true }).check();
   }, check: imageCheck('webp', 1, 1, red) },
+  // A page for one conversion asks only what is still open (brief 2026-11-28: no second question).
+  { id: 'compress-jpg-asks-quality-only', slug: 'compress-jpg', files: [pdf('pixel.jpg')], downloads: false, before: async page => {
+    await page.waitForSelector('.image-workspace .tool-file-card');
+    const side = page.locator('.tool-side');
+    assert.match(await side.innerText(), /Compress JPG/);
+    assert.doesNotMatch(await side.innerText(), /Convert images|Which image type/);
+    assert.equal((await side.locator('.step-question').innerText()).trim(), 'How much quality do you want to keep?');
+    assert.equal(await side.getByRole('radio').count(), 0, 'no output type choice');
+    assert.equal(await side.getByLabel('Quality', { exact: true }).inputValue(), '0.7');
+  }, check: async () => {} },
+  { id: 'resize-image-keeps-type-choice', slug: 'resize-image', files: [image('rgba-metadata.png')], downloads: false, before: async page => {
+    await page.waitForSelector('.image-workspace .tool-file-card');
+    const side = page.locator('.tool-side');
+    assert.match(await side.innerText(), /Resize/);
+    assert.equal((await side.locator('.step-question').innerText()).trim(), 'How big should the images be?');
+    assert.ok(await side.getByRole('radio', { name: 'PNG', exact: true }).isChecked(), 'resizing still lets you pick the output type');
+  }, check: async () => {} },
   { id: 'crop-image-area', slug: 'crop-image', files: [image('rgba-metadata.png')], before: async page => {
     await page.getByLabel('Left (%)', { exact: true }).fill('25');
     await page.getByLabel('Width (%)', { exact: true }).fill('50');
@@ -1388,7 +1405,11 @@ export const cases = [
       assert.equal(await page.getByRole('heading', { name: 'What would you like to do?' }).count(), 0, 'a page that names its action asks nothing');
       assert.equal(await page.locator('.tool-file-card').count(), 2);
       assert.equal(await page.locator('.tool-file-add').count(), 1, 'an Add files tile');
-      assert.ok(await page.getByRole('radio', { name: 'JPEG', exact: true }).isChecked());
+      // The page already decided the output type: it names itself, offers no type choice and says what comes out.
+      assert.equal(await page.getByRole('radio', { name: 'JPEG', exact: true }).count(), 0, 'no output type choice on a page for one conversion');
+      assert.match(await page.locator('.tool-side').innerText(), /PNG to JPG/);
+      assert.equal((await page.locator('.tool-side .step-question').innerText()).trim(), 'Ready to convert to JPEG?');
+      assert.match(await page.locator('.tool-side-foot .step-outcome').innerText(), /JPEG/);
       await loadedFilePictures(page);
       await toolLayout(page, phone);
     },
@@ -1402,7 +1423,8 @@ export const cases = [
       assert.equal(downloads.filter(file => /\.jpg$/.test(file.name)).length, 2, 'each card downloads its own image');
     },
   })),
-  { id: 'image-convert-reruns-on-change', slug: 'png-to-jpg', files: [pdf('pixel.png')], until: (() => {
+  // On the kit page, where the output type is still a choice.
+  { id: 'image-convert-reruns-on-change', slug: 'image-convert', files: [pdf('pixel.png')], before: page => pickAction(page, 'Convert images'), until: (() => {
     let step = 0;
     return async page => {
       const button = page.locator('.tool-side-foot button.primary'), text = ((await button.textContent()) ?? '').trim();

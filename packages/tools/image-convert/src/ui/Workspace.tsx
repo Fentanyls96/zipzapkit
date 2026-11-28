@@ -13,7 +13,7 @@ import type { ConvertedFile } from '../engine/index.js';
 
 const outputTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
-function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsChange, onAddFiles }: { host: WorkspaceHost; duration?: string; scene?: ReactNode; onStateChange?: (state: 'idle' | 'over' | 'working' | 'done' | 'error') => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void; onAddFiles?: (() => void) | undefined }) {
+function ConverterWorkspace({ host, presetId, duration, scene, onStateChange, onOptionsChange, onAddFiles }: { host: WorkspaceHost; presetId?: string; duration?: string; scene?: ReactNode; onStateChange?: (state: 'idle' | 'over' | 'working' | 'done' | 'error') => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void; onAddFiles?: (() => void) | undefined }) {
   const content = resolveContent(host.manifest,host.locale), ui = content.ui, labels = content.paramLabels;
   const [params,setParams] = useState(host.initialParams);
   const [files,setFiles] = useState(host.inputs);
@@ -74,9 +74,13 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
   const busy=running||bundling;
   const skipped=Object.keys(failures).length;
   const completed=ui[skipped ? 'batchSummary' : 'complete']!.replace('{converted}',formatNumber(outputs.length,host.locale)).replace('{skipped}',formatNumber(skipped,host.locale));
-  const headline=busy ? ui.working : finished ? outputs.length ? completed : ui.failed : ui['action.convert'];
+  // A page for one conversion names itself and asks only what is still open: its output type is already decided.
+  const preset=host.manifest.presets.find(item=>item.id===presetId)?.params, page=preset?.format===undefined ? undefined : preset;
+  const ask=!page ? 'convert' : page.resize===true ? 'resize' : page.quality!==undefined ? 'compress' : 'convertFixed';
+  const headline=busy ? ui.working : finished ? outputs.length ? completed : ui.failed : page ? content.title : ui['action.convert'];
   const downloadPrimary=outputs.length>0 && resultsCurrent;
   const format=String(params.format);
+  const fixedFormat=!!page&&page.format===format&&page.resize!==true&&(!support||support.encodes.includes(format));
   const valid=Number.isFinite(Number(params.quality))&&Number(params.quality)>=0&&Number(params.quality)<=1&&(params.resize!==true||['maxWidth','maxHeight'].every(key=>Number.isInteger(params[key])&&Number(params[key])>=1&&Number(params[key])<=20000));
   const canRun=valid&&!!support&&support.encodes.includes(format)&&files.length>0;
   useEffect(()=>{
@@ -113,10 +117,10 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
       <div className="tool-side-body">
         <WorkspaceStrip scene={scene} headline={headline} reset={ui.reset} onReset={()=>{generation.current++;host.reset();}} finished={finished} completion={finished && duration ? ui.done!.replace('{time}',duration) : undefined} />
         {downloadPrimary&&converted.length>0&&<p className="tool-headline-line"><strong className="tool-headline">{changeLine(ui.sizeChange!,total(converted),total(outputs))}</strong></p>}
-        <Guide ui={ui} action="convert" done={downloadPrimary}/>
+        <Guide ui={ui} action="convert" ask={ask} values={{format:labels[format]!}} done={downloadPrimary}/>
         <fieldset className="extra-settings" disabled={busy}><legend className="sr-only">{ui.settings}</legend><div className="tool-controls">
-          <OptionField name="format" values={outputTypes} value={format} labels={labels} ui={ui} disabled={busy} cards unavailable={support?outputTypes.filter(type=>!support.encodes.includes(type)):[]} onChange={value=>change('format',value)}/>
-          <div className="tool-note">{support ? <><p>{ui.decodes}: {support.decodes.map(type=>ui[type]).join(', ')||ui.none}</p><p>{ui.encodes}: {support.encodes.map(type=>ui[type]).join(', ')||ui.none}</p></> : <p>{ui.detecting}</p>}<p>{ui.formatNote}</p></div>
+          {!fixedFormat&&<OptionField name="format" values={outputTypes} value={format} labels={labels} ui={ui} disabled={busy} cards unavailable={support?outputTypes.filter(type=>!support.encodes.includes(type)):[]} onChange={value=>change('format',value)}/>}
+          <div className="tool-note">{fixedFormat ? null : support ? <><p>{ui.decodes}: {support.decodes.map(type=>ui[type]).join(', ')||ui.none}</p><p>{ui.encodes}: {support.encodes.map(type=>ui[type]).join(', ')||ui.none}</p></> : <p>{ui.detecting}</p>}<p>{ui.formatNote}</p></div>
           <label>{labels.quality}<input aria-label={labels.quality} type="number" min="0" max="1" step="0.01" value={Number(params.quality)} disabled={format==='image/png'} onChange={event=>change('quality',event.target.valueAsNumber)} /></label>
           <p className="tool-note">{ui.qualityNote}</p>
           {format==='image/jpeg' && <label>{labels.background}<input type="color" aria-label={labels.background} value={String(params.background)} onChange={event=>change('background',event.target.value)} /></label>}

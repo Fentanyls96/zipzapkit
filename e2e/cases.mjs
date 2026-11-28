@@ -928,6 +928,10 @@ export const cases = [
     const pane = kind => menu.locator('.directory-tool').filter({ has: page.getByTestId(`tool-${kind}`) }).locator('.tool-actions');
     assert.ok(await pane('pdf-kit').isVisible(), 'the current page’s kind is shown first');
     assert.equal(await pane('pdf-kit').locator('.directory-presets a:visible').count(), 16, 'the right pane lists all its actions');
+    const right = await pane('pdf-kit').boundingBox();
+    assert.ok(right.x >= rect.x + 260 && right.width > 400 && Math.abs(right.x + right.width - (rect.x + rect.width)) < 4, 'the actions fill the right of the panel');
+    const first = await pane('pdf-kit').locator('.directory-presets a').first().boundingBox();
+    assert.ok(first.x >= right.x && first.x + first.width <= right.x + right.width && first.y >= rect.y && first.y < rect.y + rect.height, 'an action sits inside the right pane');
     await menu.getByTestId('tool-image-convert').hover();
     await page.waitForFunction(() => document.querySelector('[data-testid=tool-image-convert]').closest('.directory-tool').hasAttribute('data-active'));
     assert.ok(await pane('image-convert').isVisible() && !(await pane('pdf-kit').isVisible()), 'pointing at a kind shows its actions');

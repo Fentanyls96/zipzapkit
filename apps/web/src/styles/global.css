@@ -96,7 +96,8 @@ input[type=checkbox] { min-height: 0; width: 18px; height: 18px; accent-color: v
   .kinds-panel .menu-search input { height: 40px; min-height: 40px; }
   .kinds-panel .search-empty { grid-row: 2; margin: 0 12px 8px; font-size: .8125rem; }
   .kinds-panel .directory-columns { grid-row: 3; display: block; overflow: auto; overscroll-behavior: contain; padding: 0 12px; }
-  .kinds-panel .directory-tool { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 10px; border-color: var(--mist); border-radius: 9px; background: var(--mist); }
+  /* Not a positioning box here: the chosen kind's actions fill the right of the panel, not the row. */
+  .kinds-panel .directory-tool { position: static; grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 10px; border-color: var(--mist); border-radius: 9px; background: var(--mist); }
   .kinds-panel .directory-tool[data-active], .tools-menu:not([data-enhanced]) .kinds-panel .directory-tool:is(:hover, :focus-within),
   .kinds-panel .directory-columns:not(:has([data-active])) .directory-tool:has([aria-current]),
   .kinds-panel .directory-columns:not(:has([data-active], [aria-current])) .directory-category:first-child .directory-tool:first-child { border-color: var(--line-strong); background: var(--paper); }

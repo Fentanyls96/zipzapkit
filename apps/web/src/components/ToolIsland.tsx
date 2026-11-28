@@ -238,6 +238,21 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     finally{lock.current=false;setBusy(false);}
     if(direct)await choose(direct.choice,direct.files,source);
   }
+  /** The files in the workspace, as the selection the action choice works from. */
+  function workspaceSelection():LocalFile[] {
+    const inputs=currentInputs.current.length?currentInputs.current:host?.inputs??[];
+    return inputs.map(ref=>selectionFiles.current.find(item=>item.ref?.id===ref.id)??{ref,type:ref.type,bytes:ref.bytes,file:{name:ref.name,size:ref.bytes,lastModified:-1} as File});
+  }
+  // "Change action" reopens the same choice a kit page shows, with the files already in.
+  function changeAction() {
+    if(!runtime||!host||lock.current)return;
+    const files=workspaceSelection(),keep=new Set(files.map(item=>item.ref!.id));
+    generation.current++;runtime.client.cancelAll();
+    for(const id of runtime.owned)if(!keep.has(id)){void runtime.files.remove(id);runtime.owned.delete(id);}
+    selectionFiles.current=files;
+    setHost(undefined);setOutputs([]);setDuration(undefined);setError('');setNotice('');setSkippedNames([]);setReplacement(undefined);setKitState('idle');
+    setPending({files,source:host.intakeSource,active:'all'});
+  }
   function addWorkspaceFiles() {
     const picker=input.current;if(!picker)return;
     picker.accept=manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')??'';
@@ -348,7 +363,8 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     }).slice(0, 3) : []),
     ...next.map(tool => { const other = tools.find(item=>item.id===tool.id); return { key: tool.id, href: localePath(locale, `/${tool.id}/`), name: other?.title, line: other?.menuLine }; }),
   ].slice(0, 6);
-  const canAddFiles = manifest.id === 'media-kit' || manifest.id === 'pdf-kit' || manifest.id === 'text-kit' || manifest.id === 'image-convert' && workspaceAction && ['watermark','grayscale','pad','stitch'].includes(workspaceAction.operation);
+  const canAddFiles = manifest.id === 'media-kit' || manifest.id === 'pdf-kit' || manifest.id === 'text-kit' || manifest.id === 'image-convert' && workspaceAction && ['convert','remove-details','watermark','grayscale','pad','stitch'].includes(workspaceAction.operation);
+  const changeable = !!host && !!runtime && !startsWithoutFiles && host.inputs.length > 0 && selectionMatch({files:workspaceSelection(),source:host.intakeSource,active:'all'},tools).all.offered.length > 1;
   if(forward)return <ToolIsland manifest={forward.manifest} locale={locale} initialInputs={forward.refs} initialSource={forward.source} presetParams={forward.params} initialSelection={forward.files} initialAction={forward.action} registrations={registrations}/>;
   return <div className="tool-island" data-state={kitState} data-testid="tool-island">
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="kit-status">{pending ? m.actionChoice : bubbleText(kitState, content.ui.bubbleIdle, m)}{kitState === 'done' && duration ? ` ${m.done.replace('{time}',duration)}` : ''}</p>
@@ -356,8 +372,9 @@ function ToolWorkspace({ manifest, locale = 'en', presetParams = {}, preset, ini
     {/* Keep the file input present when the preset swaps the static box for its workspace. */}
     {host && startsWithoutFiles && <input data-testid="file-input" type="file" hidden />}
     {host&&canAddFiles&&<input ref={input} data-testid="file-input" type="file" hidden multiple accept={manifest.actions.find(action=>action.operation===currentOperation.current)?.accepts.join(',')} disabled={busy||kitState==='working'} onChange={event=>{const files=Array.from(event.target.files??[]);event.target.value='';if(files.length)void intake(files,'picker');}}/>}
+    {changeable && <div className="workspace-switch"><button type="button" className="text-button" data-testid="change-action" onClick={changeAction}>{m.changeAction}</button></div>}
     {host && runtime ? manifest.id!=='pdf-kit' && workspaceAction && isIndependentAction(manifest.id,workspaceAction.id) && host.inputs.length>1 ? <BatchWorkspace host={host} action={workspaceAction} {...(manifest.id==='pdf-kit'?{onUnlockFirst:()=>{setWorkspaceAction(undefined);setHost({...host,initialParams:{...host.initialParams,mode:'unlock',unlockFrom:workspaceAction.operation}});}}:{})} scene={<BoxScene state={kitState} compact/>}/> : <runtime.Workspace {...(workspaceAction ? { action: workspaceAction } : {})} {...(canAddFiles?{onAddFiles:addWorkspaceFiles}:{})} host={host} scene={<BoxScene state={kitState} compact />} {...(kitState === 'done' && duration ? { duration } : {})} onStateChange={setKitState} onOptionsChange={(operation,params,inputs)=>{currentAction.current=usageAction(manifest,operation,params,currentAction.current);currentOperation.current=operation;currentOptions.current=params;currentInputs.current=inputs;}} /> : initialInputs.length > 0 && !consumed.current && !error ? <section className="workspace-result" aria-busy="true"><div className="workspace-heading"><BoxScene state="working" compact /><p role="status">{m.preparing}</p></div></section> : <>
-      <FileBox state={kitState} idle={content.ui.bubbleIdle ?? m.bubbleIdle} bubble={pending ? '' : error ? error.startsWith(m.unsupportedFile) ? m.unsupportedFile : undefined : undefined} label={pending ? <SelectionChoice selection={pending} tools={tools} onGroup={id=>setPending({...pending,active:id})} onClear={()=>{generation.current++;for(const item of selectionFiles.current)if(item.ref){void runtime?.files.remove(item.ref.id);runtime?.owned.delete(item.ref.id);}selectionFiles.current=[];currentInputs.current=[];currentOptions.current={};setPending(undefined);setError('');setKitState('idle');if(input.current)input.current.value='';}} onAdd={()=>input.current?.click()} onPick={(choice,files)=>void choose(choice,files,pending.source)}/> : undefined} hint={pending ? undefined : kitState==='over' && dragNote ? dragNote : dropHint} disabled={!runtime || busy} inputRef={input} multiple many={fileLimit>1} accept={tools.some(tool=>tool.id==='file-hash')?undefined:tools.flatMap(tool=>[...tool.accepts.types.filter(type=>type!=='*'),...tool.accepts.extensions]).join(',')} onFiles={(files,source)=>void intake(files,source)} onOver={(over,summary)=>{if(!lock.current){setKitState(over ? 'over' : error ? 'error' : 'idle');setDragNote(over ? summary ?? '' : '');}}}>
+      <FileBox state={kitState} idle={content.ui.bubbleIdle ?? m.bubbleIdle} bubble={pending ? '' : error ? error.startsWith(m.unsupportedFile) ? m.unsupportedFile : undefined : undefined} label={pending ? <SelectionChoice selection={pending} tools={tools} own={manifest.id} onGroup={id=>setPending({...pending,active:id})} onClear={()=>{generation.current++;for(const item of selectionFiles.current)if(item.ref){void runtime?.files.remove(item.ref.id);runtime?.owned.delete(item.ref.id);}selectionFiles.current=[];currentInputs.current=[];currentOptions.current={};setPending(undefined);setError('');setKitState('idle');if(input.current)input.current.value='';}} onAdd={()=>input.current?.click()} onPick={(choice,files)=>void choose(choice,files,pending.source)}/> : undefined} hint={pending ? undefined : kitState==='over' && dragNote ? dragNote : dropHint} disabled={!runtime || busy} inputRef={input} multiple many={fileLimit>1} accept={tools.some(tool=>tool.id==='file-hash')?undefined:tools.flatMap(tool=>[...tool.accepts.types.filter(type=>type!=='*'),...tool.accepts.extensions]).join(',')} onFiles={(files,source)=>void intake(files,source)} onOver={(over,summary)=>{if(!lock.current){setKitState(over ? 'over' : error ? 'error' : 'idle');setDragNote(over ? summary ?? '' : '');}}}>
         {manifest.samples.map(sample => <button key={sample.id} className="secondary" data-testid={`sample-${sample.id}`} disabled={!runtime || busy} onClick={() => { const bytes = runtime?.samples.get(sample.id); if (!bytes?.length) { setError(m.sampleError); return; } void intake([new File([new Uint8Array(bytes)], sample.file.split('/').pop()!, { type: sample.type })], 'sample'); }}>{content.sampleLabels[sample.id]}</button>)}
       </FileBox>
       <p className="sr-only" role="status" data-testid="workspace-status">{error ? m.error : busy ? m.intakeWorking : !runtime ? m.preparing : m.ready}</p>

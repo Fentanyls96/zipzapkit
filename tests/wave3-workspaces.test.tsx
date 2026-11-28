@@ -5,7 +5,7 @@ import { Blob as NodeBlob } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { zipSync, unzipSync } from 'fflate';
 import { afterEach,beforeEach,expect,it,vi } from 'vitest';
-import { cleanup,fireEvent,render,screen,waitFor } from '@testing-library/react';
+import { cleanup,fireEvent,render,screen,waitFor,within } from '@testing-library/react';
 import type { EngineContext,ToolEngine,ToolManifest,WorkspaceHost } from '@repo/core/contract';
 import { MemoryFileStore,NoopTelemetry,RejectingAssetLoader,StaticEntitlements } from '@repo/core/memory';
 import { createNodeImageCodec } from '@repo/core/node';
@@ -85,8 +85,8 @@ it('explains blocked printing and allows retry',async()=>{
 it.each(['crop','rotate','svg','favicon'])('previews and explicitly saves the image %s action',async(mode)=>{
  const name=mode==='svg'?'hostile.svg':'rgba-metadata.png',type=mode==='svg'?'image/svg+xml':'image/png',h=await setup(im,ie,name,type,{mode});
  if(mode==='svg')h.ctx.image={...h.ctx.image!,decode:async()=>({width:2,height:1,data:new Uint8Array(8)})};const view=render(<Images host={h.host}/>);expect(h.host.run).not.toHaveBeenCalled();
- if(mode==='crop'){fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.aspect!),{target:{value:'custom'}});fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.ratioWidth!),{target:{value:'4'}});fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.ratioHeight!),{target:{value:'3'}});}
- if(mode==='rotate'){fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.angle!),{target:{value:'90'}});fireEvent.click(screen.getByLabelText(im.content.en.paramLabels.flipX!));}
+ if(mode==='crop'){fireEvent.click(within(screen.getByRole('group',{name:im.content.en.paramLabels.aspect!})).getByRole('radio',{name:im.content.en.paramLabels.custom!}));fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.ratioWidth!),{target:{value:'4'}});fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.ratioHeight!),{target:{value:'3'}});}
+ if(mode==='rotate'){fireEvent.click(within(screen.getByRole('group',{name:im.content.en.paramLabels.angle!})).getByRole('radio',{name:im.content.en.paramLabels['90']!}));fireEvent.click(screen.getByLabelText(im.content.en.paramLabels.flipX!));}
  if(mode==='svg')fireEvent.change(screen.getByLabelText(im.content.en.paramLabels.svgWidth!),{target:{value:'128'}});
  await screen.findByRole('img',{name:im.content.en.ui.livePreview!});expect(vi.mocked(h.host.run).mock.calls.map(call=>call[0])).toEqual(mode==='svg'?['svg']:mode==='favicon'?['favicon','preview']:['preview']);
  expect(h.host.download).not.toHaveBeenCalled();if(!['favicon','svg'].includes(mode))fireEvent.click(screen.getByRole('button',{name:im.content.en.ui[`buttonPlain.${mode}`]!}));const download=await screen.findByRole('button',{name:im.content.en.ui.download!});fireEvent.click(download);await waitFor(()=>expect(h.host.download).toHaveBeenCalledOnce());expect(h.host.requestUnlock).not.toHaveBeenCalled();view.unmount();expect(URL.revokeObjectURL).toHaveBeenCalled();

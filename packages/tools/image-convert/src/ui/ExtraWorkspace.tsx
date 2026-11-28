@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, useId, type ReactNode } from 'react';
-import { formatCount, formatFileSize, formatNumber, resolveContent } from '@repo/core';
+import { formatCount, formatFileSize, resolveContent } from '@repo/core';
 import type { ArtifactRef, JsonValue, OperationResult, ParamSpec, ParamsSchema, WorkspaceHost } from '@repo/core/contract';
 import { cleanMarkText, extraOptions, isHexColour, type ExtraMode } from '../extra-options.js';
 import WorkspaceStrip from './WorkspaceStrip';
+import { changeLine, CheckOption, Foot, ImageCards, ImageStrip, Picture, PrivacyLine, usePicture, type CardItem } from './Layout';
 
 type Settings = Record<string, JsonValue>;
 type Copy = ReturnType<typeof resolveContent>;
@@ -13,28 +14,6 @@ interface ExtraProps {
   scene?: ReactNode;
   onAddFiles?: (() => void) | undefined;
   onOptionsChange?: ((operation: string, params: Settings, inputs: ArtifactRef[]) => void) | undefined;
-}
-
-function FilePicture({ host, file, preview, previewLabel }: {
-  host: WorkspaceHost; file: ArtifactRef; preview?: string | undefined; previewLabel?: string | undefined;
-}) {
-  const [source, setSource] = useState<string>();
-  useEffect(() => {
-    let ended = false;
-    let url: string | undefined;
-    void host.files.read(file).then(bytes => {
-      if (ended) return;
-      url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: file.type }));
-      setSource(url);
-    }).catch(() => {});
-    return () => {
-      ended = true;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [host, file]);
-  const image = preview ?? source;
-  return image ? <img src={image} alt={preview ? previewLabel : ''} loading={preview ? 'eager' : 'lazy'}
-    onError={event => { if (!preview && event.currentTarget.getAttribute('src') === source) setSource(undefined); }} /> : null;
 }
 
 function SettingsPanel({ content, mode, params, schema, encodes, change }: {
@@ -73,8 +52,7 @@ function SettingsPanel({ content, mode, params, schema, encodes, change }: {
       </fieldset>;
     }
     if (spec.type === 'boolean') {
-      return <label key={key}><input type="checkbox" checked={value === true}
-        onChange={event => change(key, event.target.checked)} />{label}</label>;
+      return <CheckOption key={key} label={label!} checked={value === true} onChange={checked => change(key, checked)} />;
     }
     if (spec.type === 'number') {
       return <label key={key}>{label}<input type="number" min={spec.min} max={spec.max} step={spec.step}
@@ -121,7 +99,7 @@ export default function ExtraWorkspace({ host, mode, duration, scene, onAddFiles
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [changed, setChanged] = useState(false);
-  const mounted = useRef(true), lock = useRef(false), drag = useRef<number>(undefined);
+  const mounted = useRef(true), lock = useRef(false);
   const completed = useRef<OperationResult>(undefined);
   const previewQueue = useRef(Promise.resolve());
   const source = files.find(file => file.id === selected) ?? files[0]!;
@@ -255,62 +233,52 @@ export default function ExtraWorkspace({ host, mode, duration, scene, onAddFiles
     }
   }
 
-  const count = (n: number) => formatNumber(n, host.locale);
   const headline = busy ? ui.working : showResult ? skipped.length
     ? formatCount(ui, 'extra.batchSummary', outputs.length, { converted: outputs.length, skipped: skipped.length }, host.locale)
     : ui.editComplete : ui[`action.${action}`];
   const primary = ready ? mode === 'split' ? ui['extra.downloadZip'] : outputs.length > 1 ? ui.downloadAll : ui.download : ui[`buttonPlain.${action}`];
   const canAdd = onAddFiles && files.length < (mode === 'stitch' ? 30 : 50);
-  return <section className="workspace-result tool-layout extra-images" data-testid="image-workspace" aria-label={ui.workspace}>
+  const live = supportsPreview && preview?.file === source.id ? preview : undefined;
+  const original = usePicture(host, source);
+  const combined = mode === 'stitch' ? outputs[0] : undefined;
+  const items: CardItem[] = files.map(file => {
+    const output = fileOutputs.get(file.id);
+    return {
+      file,
+      meta: [output ? changeLine(ui.sizeChange!, formatFileSize(file.bytes, host.locale), <b>{formatFileSize(output.bytes, host.locale)}</b>) : formatFileSize(file.bytes, host.locale)],
+      status: failureById.get(file.id) ? <p role="status">{failureById.get(file.id)}</p> : undefined,
+      extra: output && outputs.length > 1 ? <button className="secondary" type="button" disabled={busy} onClick={() => void download(output)}>{ui.downloadSelected}</button> : undefined,
+    };
+  });
+  return <section className="workspace-result tool-layout image-workspace extra-images" data-testid="image-workspace" aria-label={ui.workspace}>
     <div className="tool-files">
-      <div className="tool-files-heading">
-        <h2>{formatCount(ui, 'inBox', files.length, undefined, host.locale)}</h2>
-        {mode === 'stitch' && <p>{ui['extra.reorder']}</p>}
-      </div>
-      <ul className="tool-file-cards">
-        {files.map((file, index) => {
-          const output = fileOutputs.get(file.id);
-          const live = file.id === preview?.file ? preview : undefined;
-          return <li className="tool-file-card" key={file.id} data-testid={`image-file-${index}`}
-            draggable={mode === 'stitch' && !busy}
-            onDragStart={event => { drag.current = index; event.dataTransfer.setData('text/plain', ''); }}
-            onDragOver={event => { if (drag.current !== undefined) event.preventDefault(); }}
-            onDrop={event => {
-              if (drag.current === undefined) return;
-              event.preventDefault();
-              event.stopPropagation();
-              move(drag.current, index);
-              drag.current = undefined;
-            }} onDragEnd={() => { drag.current = undefined; }}>
-            {mode === 'stitch' && <span className="tool-num">{count(index + 1)}</span>}
-            {supportsPreview ? <button type="button" className="tool-thumb" aria-pressed={file === source} onClick={() => select(file.id)}
-              aria-label={ui.select!.replace('{name}', file.name)}>
-              <FilePicture host={host} file={file} preview={live?.url} previewLabel={ui.livePreview} />
-            </button> : <div className="tool-thumb"><FilePicture host={host} file={file} /></div>}
-            <strong className="tool-file-name" title={file.name}>{file.name}</strong>
-            <p className="tool-file-meta">{formatFileSize(file.bytes, host.locale)}</p>
-            {live?.url && <p className="tool-file-meta">{ui.livePreview}</p>}
-            {live?.failed && !failureById.has(file.id) && <p role="status">{ui['extra.previewFailed']}</p>}
-            {failureById.get(file.id) && <p role="status">{failureById.get(file.id)}</p>}
-            <button className="secondary tool-remove" type="button" disabled={busy} onClick={() => remove(file)}
-              aria-label={ui['extra.remove']!.replace('{name}', file.name)}>{ui['extra.removeSymbol']}</button>
-            {mode === 'stitch' && <div className="tool-file-moves">
-              <button className="secondary" type="button" disabled={busy || index === 0} onClick={() => move(index, index - 1)}>{ui['extra.earlier']}</button>
-              <button className="secondary" type="button" disabled={busy || index === files.length - 1} onClick={() => move(index, index + 1)}>{ui['extra.later']}</button>
-            </div>}
-            {output && outputs.length > 1 && <button className="secondary" type="button" disabled={busy} onClick={() => void download(output)}>{ui.downloadSelected}</button>}
-          </li>;
-        })}
-        {canAdd && <li className="tool-add-cell"><button className="tool-file-add" type="button" disabled={busy} onClick={onAddFiles}>{ui['extra.add']}</button></li>}
-      </ul>
-      {mode === 'stitch' && files.length > 1 && <button className="secondary tool-sort" type="button" disabled={busy} onClick={() => {
-        setFiles([...files].sort((a, b) => a.name.localeCompare(b.name, host.locale, { numeric: true })));
-        setChanged(true);
-      }}>{ui['extra.sort']}</button>}
+      {mode === 'split' ? <>
+        <ImageStrip file={source} locale={host.locale} other={ui.menuBadge!} changeLabel={ui.changeFile!} onChange={host.reset} />
+        <figure className="image-editor-preview"><figcaption>{ui.before}</figcaption>{original?.url ? <img src={original.url} alt={`${ui.before}: ${source.name}`} /> : <p>{ui.previewLoading}</p>}</figure>
+      </> : <>
+        <div className="tool-files-heading">
+          <h2>{formatCount(ui, 'inBox', files.length, undefined, host.locale)}</h2>
+          {mode === 'stitch' ? <p>{ui['extra.reorder']}</p> : files.length > 1 && supportsPreview && <p>{ui.compareHint}</p>}
+        </div>
+        <ImageCards host={host} items={items} selected={supportsPreview ? source.id : undefined} onSelect={supportsPreview ? select : undefined} selectLabel={ui.select!}
+          onRemove={remove} removeLabel={ui['extra.remove']!} removeSymbol={ui['extra.removeSymbol']!} busy={busy}
+          onAdd={canAdd ? onAddFiles : undefined} addLabel={ui['extra.add']!}
+          order={mode === 'stitch' ? { onMove: move, earlier: ui['extra.earlier']!, later: ui['extra.later']! } : undefined} />
+        {mode === 'stitch' && files.length > 1 && <button className="secondary tool-sort" type="button" disabled={busy} onClick={() => {
+          setFiles([...files].sort((a, b) => a.name.localeCompare(b.name, host.locale, { numeric: true })));
+          setChanged(true);
+        }}>{ui['extra.sort']}</button>}
+        {supportsPreview && <div className="image-comparison">
+          <figure><figcaption>{ui.before}<span className="muted"> {source.name} · {formatFileSize(source.bytes, host.locale)}</span></figcaption>{original?.url ? <img src={original.url} alt={`${ui.before}: ${source.name}`} /> : <p className="muted">{ui.previewLoading}</p>}</figure>
+          <figure><figcaption>{ui.livePreview}</figcaption>{live?.url ? <img src={live.url} alt={ui.livePreview} /> : <p className="muted">{live?.failed && !failureById.has(source.id) ? ui['extra.previewFailed'] : ui.previewWorking}</p>}</figure>
+        </div>}
+        {live?.failed && !failureById.has(source.id) && <p role="status">{ui['extra.previewFailed']}</p>}
+        {combined && <figure className="image-editor-preview"><figcaption>{ui['extra.result']}<span className="muted"> {combined.name} · {formatFileSize(combined.bytes, host.locale)}</span></figcaption><Picture host={host} file={combined} alt={`${ui['extra.result']}: ${combined.name}`} /></figure>}
+      </>}
       {!!tiles.length && <section className="extra-tiles">
         <h2>{ui['extra.tiles']}</h2>
         <ul className="tool-file-cards">{tiles.map(tile => <li className="tool-file-card" key={tile.id}>
-          <div className="tool-thumb"><FilePicture host={host} file={tile} /></div>
+          <div className="tool-thumb"><Picture host={host} file={tile} /></div>
           <p className="tool-file-name" title={tile.name}>{tile.name}</p>
           <button className="secondary" type="button" disabled={busy} onClick={() => void download(tile)}>{ui.download}</button>
         </li>)}</ul>
@@ -329,16 +297,15 @@ export default function ExtraWorkspace({ host, mode, duration, scene, onAddFiles
             change={(key, value) => { setParams(current => ({ ...current, [key]: value })); setChanged(true); }} />
         </fieldset>
       </div>
-      <div className="tool-side-foot">
-        <p className="step-outcome">{ready ? mode === 'split' ? ui['outcomePlain.split'] : ui['extra.edited']
+      <Foot outcome={<p className="step-outcome">{ready ? mode === 'split' ? ui['outcomePlain.split'] : ui['extra.edited']
           : mode === 'stitch' && files.length < 2 ? ui['extra.needTwo']
-            : params.padFill === 'transparent' && params.outputFormat === 'image/jpeg' ? ui['extra.jpegClear'] : ui[`outcomePlain.${action}`]}</p>
+            : params.padFill === 'transparent' && params.outputFormat === 'image/jpeg' ? ui['extra.jpegClear'] : ui[`outcomePlain.${action}`]}</p>}
+        lock={<PrivacyLine text={ui['extra.lock']!} />}>
         <button type="button" className="pdf-primary primary" disabled={busy || !ready && !canRun} onClick={() => {
           if (ready) void download(mode === 'split' ? outputs.find(ref => ref.type === 'application/zip') : outputs.length === 1 ? outputs[0] : undefined);
           else void apply();
         }}>{primary}</button>
-        <p className="tool-lock"><svg viewBox="0 0 16 18" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3"/></svg>{ui['extra.lock']}</p>
-      </div>
+      </Foot>
     </div>
   </section>;
 }

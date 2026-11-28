@@ -2,7 +2,7 @@ import { formatNumber } from '@repo/core';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import type { ArtifactRef, JsonValue, OperationResult, WorkspaceHost } from '@repo/core/contract';
 import type { EachSummary } from '@repo/core/runtime';
-import { formatCount, formatFileSize, matchingActions, resolveContent } from '@repo/core';
+import { formatCount, formatFileSize, resolveContent } from '@repo/core';
 import { Guide, Outcome } from '../../../image-convert/src/ui/Guide';
 import { parseRanges } from '../engine/ranges';
 import SignaturePad from './SignaturePad';
@@ -137,7 +137,6 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
   function number(name:string,fallback:number,min:number,max:number,step=1){return <label>{l[name]}<input aria-label={l[name]} type="number" min={min} max={max} step={step} value={Number(params[name]??fallback)} disabled={busy} onChange={e=>change(name,Number.isFinite(e.target.valueAsNumber)?e.target.valueAsNumber:'')}/></label>;}
   const successful=rows.filter(row=>!row.error),done=rows.length>0;
   const primary=done?(batch?u.batchZip:u.download):u[`buttonPlain.${mode}`];
-  const operations=[...new Set(matchingActions(files,[host.manifest]).map(choice=>choice.action.operation))];
   const signatureFraction=Math.min(Number(params.signatureWidth??0.3),signature?previewSize.height/previewSize.width*0.8*signature.width/signature.height:0.8),signatureHeight=signature?signatureFraction*previewSize.width/previewSize.height*signature.height/signature.width:0;
   const x=Math.min(1-signatureFraction,Number(params.signatureX??0.1)),y=Math.min(1-signatureHeight,Number(params.signatureY??0.75));
   function moveSignature(clientX:number,clientY:number,offsetX=0,offsetY=0){const rect=previewRoot.current?.getBoundingClientRect();if(!rect||busy)return;invalidate();setParams(current=>({...current,signatureX:Math.max(0,Math.min(1-signatureFraction,(clientX-rect.left)/rect.width-offsetX)),signatureY:Math.max(0,Math.min(1-signatureHeight,(clientY-rect.top)/rect.height-offsetY))}));}
@@ -161,7 +160,6 @@ export default function UpgradeWorkspace({host,scene,duration,onStateChange,onOp
       </li>;
     })}</ul>}
     <div className="tool-controls">
-      {operations.length>1&&<label>{l.mode}<select aria-label={l.mode} value={mode} disabled={busy} onChange={e=>onModeChange(e.target.value,params,mode==='unlock'&&done&&successful.length===files.length?pdfOutputs:files)}>{operations.map(op=><option value={op} key={op}>{l[op]}</option>)}</select></label>}
       {mode==='text'&&select('textFormat',['plain','md'],'plain')}
       {['protect','unlock'].includes(mode)&&<label>{l.password}<input aria-label={l.password} type="password" autoComplete="off" spellCheck={false} value={password} disabled={busy} onChange={e=>{invalidate();setPassword(e.target.value);}}/></label>}
       {mode==='numbers'&&<>{select('position',['top-left','top-centre','top-right','bottom-left','bottom-centre','bottom-right'],'bottom-centre')}{number('startNumber',1,0,999999)}{number('firstPage',1,1,2000)}{select('numberFormat',['number','fraction','page-label'],'number')}{number('fontSize',12,6,144)}</>}

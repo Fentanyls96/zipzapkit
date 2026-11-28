@@ -235,5 +235,6 @@
   "goHome": "Retour à l’accueil",
   "offlineTitle": "Vous êtes hors ligne",
   "offlineBody": "Les outils déjà ouverts sur cet appareil fonctionnent toujours. Celui-ci n’a pas encore été ouvert ici.",
-  "offlineHome": "Aller à l’accueil"
+  "offlineHome": "Aller à l’accueil",
+  "changeAction": "Changer d’action"
 }

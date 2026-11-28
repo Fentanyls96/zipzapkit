@@ -363,8 +363,6 @@
       "delete": "Remover página",
       "duplicate": "Duplicar página",
       "select": "Selecionar página {n}",
-      "help": "Abrir ajuda do PDF",
-      "helpSymbol": "?",
       "helpText": "Reordene arrastando ou com “Mover para antes” e “Mover para depois”.",
       "rangeHint": "Use intervalos como 1-3, 7, 10-.",
       "downloadFailed": "Não foi possível salvar o download. Tente de novo.",

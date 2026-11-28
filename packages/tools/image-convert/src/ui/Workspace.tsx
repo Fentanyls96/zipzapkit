@@ -1,38 +1,42 @@
 import ExtraWorkspace from './ExtraWorkspace';
 import { isExtraMode } from '../extra-options.js';
-import {formatNumber} from '@repo/core';
 import Editor from './Editor';
 import PhotoWorkspace from './PhotoDetails';
 import { Guide, Outcome } from './Guide';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { formatCount, formatFileSize, resolveContent } from '@repo/core';
+import { formatCount, formatFileSize, formatNumber, resolveContent } from '@repo/core';
 import type { ArtifactRef, JsonValue, Progress, WorkspaceHost } from '@repo/core/contract';
 import WorkspaceStrip from './WorkspaceStrip';
+import { changeLine, CheckOption, Comparison, Foot, ImageCards, OptionField, PrivacyLine, usePicture, type CardItem } from './Layout';
 import type { ConvertedFile } from '../engine/index.js';
 
-function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsChange }: { host: WorkspaceHost; duration?: string; scene?: ReactNode; onStateChange?: (state: 'idle' | 'over' | 'working' | 'done' | 'error') => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void }) {
+const outputTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsChange, onAddFiles }: { host: WorkspaceHost; duration?: string; scene?: ReactNode; onStateChange?: (state: 'idle' | 'over' | 'working' | 'done' | 'error') => void; onOptionsChange?: (operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void; onAddFiles?: (() => void) | undefined }) {
   const content = resolveContent(host.manifest,host.locale), ui = content.ui, labels = content.paramLabels;
-  const [helpOpen,setHelpOpen] = useState(false);
   const [params,setParams] = useState(host.initialParams);
+  const [files,setFiles] = useState(host.inputs);
   const [support,setSupport] = useState<{decodes:string[];encodes:string[]}>();
   const [outputs,setOutputs] = useState<ArtifactRef[]>([]);
   const [details,setDetails] = useState<ConvertedFile[]>([]);
   const [failures,setFailures] = useState<Record<string,string>>({});
   const [selected,setSelected] = useState(host.inputs[0]!.id);
-  const [preview,setPreview] = useState<{before:string;after?:string}>();
   const [previewError,setPreviewError] = useState(false);
   const [running,setRunning] = useState(false), [bundling,setBundling] = useState(false);
   const [finished,setFinished] = useState(false);
   const [resultsCurrent,setResultsCurrent] = useState(false);
+  // A choice changed after a run: the work runs again by itself.
+  const [dirty,setDirty] = useState(false);
   const [progress,setProgress] = useState<Progress>(), [error,setError] = useState('');
   const lock = useRef(false), generation = useRef(0);
-  useEffect(()=>{onOptionsChange?.('convert',params,host.inputs);},[host,params,host.inputs]);
-  const source = host.inputs.find(ref => ref.id === selected)!;
-  const info = details.find(file => file.inputId === selected);
-  const output = outputs.find(ref => ref.id === info?.outputId);
+  useEffect(()=>{onOptionsChange?.('convert',params,files);},[host,params,files]);
+  const source = files.find(ref => ref.id === selected) ?? files[0]!;
+  const info = resultsCurrent ? details.find(file => file.inputId === source.id) : undefined;
+  const output = info ? outputs.find(ref => ref.id === info.outputId) : undefined;
+  const before = usePicture(host, source), after = usePicture(host, output);
   const message = (problem:unknown, fallback='internal-error') => content.errorMessages[(problem as {code?:string})?.code ?? fallback] ?? content.errorMessages[fallback]!;
-  const change = (key:string,value:JsonValue) => {setParams(previous=>({...previous,[key]:value}));setResultsCurrent(false);};
+  const change = (key:string,value:JsonValue) => {setParams(previous=>({...previous,[key]:value}));setResultsCurrent(false);if(finished)setDirty(true);};
   const byteSize = (ref:ArtifactRef) => {
     const exact = formatCount(ui,'byteSize',ref.bytes,{bytes:new Intl.NumberFormat(host.locale).format(ref.bytes)}, host.locale);
     return <span title={exact} aria-label={exact}>{formatFileSize(ref.bytes,host.locale)}</span>;
@@ -43,20 +47,14 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
     void host.run('capabilities',{inputs:[],params:{}}).then(result=>{if(!ended)setSupport(result.summary as unknown as {decodes:string[];encodes:string[]});},problem=>{if(!ended)setError(message(problem));});
     return ()=>{ended=true;generation.current++;};
   },[host]);
-  useEffect(()=>{
-    let ended=false;const urls:string[]=[];
-    setPreview(undefined);setPreviewError(false);
-    async function url(ref:ArtifactRef) {const data=await host.files.read(ref);if(ended)return '';const value=URL.createObjectURL(new Blob([new Uint8Array(data)],{type:ref.type}));urls.push(value);return value;}
-    void (async()=>{try{const before=await url(source),after=output ? await url(output) : undefined;if(!ended)setPreview({before,...after ? {after} : {}});}catch{if(!ended)setPreviewError(true);}})();
-    return ()=>{ended=true;for(const value of urls)URL.revokeObjectURL(value);};
-  },[host,source,output]);
+  useEffect(()=>{if(before?.failed||after?.failed)setPreviewError(true);},[before?.failed,after?.failed]);
   async function convert() {
-    if(lock.current)return;lock.current=true;setRunning(true);setFinished(false);setResultsCurrent(false);setError('');setFailures({});setProgress(undefined);
+    if(lock.current)return;lock.current=true;setRunning(true);setFinished(false);setResultsCurrent(false);setDirty(false);setError('');setFailures({});setProgress(undefined);setPreviewError(false);
     const token=++generation.current;
     const old=outputs;setOutputs([]);setDetails([]);
     try {
       await Promise.all(old.map(ref=>host.files.remove(ref.id)));
-      const result=await host.run('convert',{inputs:host.inputs,params},value=>{if(token===generation.current)setProgress(value);});
+      const result=await host.run('convert',{inputs:files,params},value=>{if(token===generation.current)setProgress(value);});
       if(token!==generation.current){await Promise.all(result.outputs.map(ref=>host.files.remove(ref.id)));return;}
       setOutputs(result.outputs);setDetails((result.summary as unknown as {files:ConvertedFile[]}).files);
       setFailures(Object.fromEntries((result.warnings ?? []).map(warning=>[(warning.detail as {inputId:string}).inputId,content.errorMessages[warning.code] ?? content.errorMessages['image-invalid']!])));
@@ -72,49 +70,72 @@ function ConverterWorkspace({ host, duration, scene, onStateChange, onOptionsCha
     catch(problem){if(token===generation.current)setError(message(problem,'export-failed'));}
     finally{if(zip)await host.files.remove(zip.id);lock.current=false;if(token===generation.current)setBundling(false);}
   }
+  const downloadOne=(ref:ArtifactRef|undefined=outputs[0])=>{if(ref)void host.download(ref).catch(problem=>setError(message(problem,'export-failed')));};
   const busy=running||bundling;
   const skipped=Object.keys(failures).length;
   const completed=ui[skipped ? 'batchSummary' : 'complete']!.replace('{converted}',formatNumber(outputs.length,host.locale)).replace('{skipped}',formatNumber(skipped,host.locale));
-  const headline=busy ? ui.working : finished ? outputs.length ? completed : ui.failed : formatCount(ui,'inBox',host.inputs.length, undefined, host.locale);
+  const headline=busy ? ui.working : finished ? outputs.length ? completed : ui.failed : ui['action.convert'];
   const downloadPrimary=outputs.length>0 && resultsCurrent;
+  const format=String(params.format);
   const valid=Number.isFinite(Number(params.quality))&&Number(params.quality)>=0&&Number(params.quality)<=1&&(params.resize!==true||['maxWidth','maxHeight'].every(key=>Number.isInteger(params[key])&&Number(params[key])>=1&&Number(params[key])<=20000));
-  const downloadOne=()=>{const ref=outputs[0];if(ref)void host.download(ref).catch(problem=>setError(message(problem,'export-failed')));};
+  const canRun=valid&&!!support&&support.encodes.includes(format)&&files.length>0;
+  useEffect(()=>{
+    if(!dirty||busy||!canRun)return;
+    const timer=setTimeout(()=>{void convert();},280);
+    return ()=>clearTimeout(timer);
+  },[dirty,busy,canRun,params,files]);
   useEffect(()=>{if(error || previewError)onStateChange?.('error');},[error,previewError,onStateChange]);
-  return <section className="workspace-result image-workspace" aria-label={ui.workspace} data-testid="image-workspace">
-    <WorkspaceStrip scene={scene} headline={headline} reset={ui.reset} onReset={()=>{generation.current++;host.reset();}} finished={finished} completion={finished && duration ? ui.done!.replace('{time}',duration) : undefined} />
-    <div className="workspace-sheet">
-    <Guide ui={ui} action="convert" done={downloadPrimary}/>
-    <div className="control-bar" role="group" aria-label={ui.controls}>
-      <fieldset className="image-settings" disabled={busy}><legend className="sr-only">{ui.settings}</legend>
-        <label>{labels.format}<select aria-label={labels.format} value={String(params.format)} onChange={event=>change('format',event.target.value)}>{['image/jpeg','image/png','image/webp'].map(type=><option key={type} value={type} disabled={support && !support.encodes.includes(type)}>{labels[type]}</option>)}</select></label>
-        <label>{labels.quality}<input aria-label={labels.quality} type="number" min="0" max="1" step="0.01" value={Number(params.quality)} disabled={params.format==='image/png'} onChange={event=>change('quality',event.target.valueAsNumber)} /></label>
-        <label className="toggle"><input type="checkbox" checked={params.resize===true} onChange={event=>change('resize',event.target.checked)} />{labels.resize}</label>
-        {params.resize===true && <><label>{labels.maxWidth}<input type="number" aria-label={labels.maxWidth} min="1" max="20000" step="1" value={Number(params.maxWidth)} onChange={event=>change('maxWidth',event.target.valueAsNumber)} /></label><label>{labels.maxHeight}<input type="number" aria-label={labels.maxHeight} min="1" max="20000" step="1" value={Number(params.maxHeight)} onChange={event=>change('maxHeight',event.target.valueAsNumber)} /></label><label className="toggle"><input type="checkbox" checked={params.keepAspect===true} onChange={event=>change('keepAspect',event.target.checked)} />{labels.keepAspect}</label></>}
-        {params.format==='image/jpeg' && <label>{labels.background}<input type="color" aria-label={labels.background} value={String(params.background)} onChange={event=>change('background',event.target.value)} /></label>}
-      </fieldset>
-      <button className={downloadPrimary ? 'secondary' : 'primary'} disabled={busy||!valid||!support||!support.encodes.includes(String(params.format))} onClick={()=>void convert()}>{formatCount(ui,'button.convert',host.inputs.length, undefined, host.locale)}</button>
-      {outputs.length>1 && <button className="secondary" disabled={!output||busy} onClick={()=>{if(output)void host.download(output).catch(problem=>setError(message(problem,'export-failed')));}}>{ui.downloadSelected}</button>}
-      <button className={downloadPrimary ? 'primary' : 'secondary'} disabled={!outputs.length||busy} onClick={()=>outputs.length===1 ? downloadOne() : void downloadAll()}>{outputs.length>1 ? ui.downloadAll : ui.download}</button>
-      <button className="secondary help-button" aria-label={ui.help} aria-expanded={helpOpen} aria-controls="image-help" onClick={()=>setHelpOpen(value=>!value)}>{ui.helpSymbol}</button>
-    </div>
-    <Outcome text={formatCount(ui,downloadPrimary?'outcomeReady.convert':'outcome.convert',downloadPrimary?outputs.length:host.inputs.length,{format:labels[String(params.format)]!}, host.locale)}/>
-    <div id="image-help" className="workspace-help" hidden={!helpOpen}><div className="image-support">{support ? <><p>{ui.decodes}: {support.decodes.map(type=>ui[type]).join(', ')||ui.none}</p><p>{ui.encodes}: {support.encodes.map(type=>ui[type]).join(', ')||ui.none}</p></> : <p>{ui.detecting}</p>}</div><p>{ui.formatNote}</p><p>{ui.qualityNote}</p></div>
-
-      <div className="image-results"><div className="table-wrap"><table aria-label={ui.files}><thead><tr><th scope="col">{ui.name}</th><th scope="col">{ui.original}</th><th scope="col">{ui.result}</th></tr></thead><tbody>{host.inputs.map((ref,index)=>{
-        const detail=details.find(file=>file.inputId===ref.id), result=outputs.find(out=>out.id===detail?.outputId);
-        const done=progress?.done??0, current=running && index===done, checked=running && index<done;
-        return <tr key={ref.id} aria-selected={ref.id===selected} data-testid={`image-file-${index}`}><th scope="row"><button className="text-button" aria-label={ui.select!.replace('{name}',ref.name)} aria-pressed={ref.id===selected} onClick={()=>setSelected(ref.id)}>{ref.name}</button></th><td>{byteSize(ref)}{detail && <p>{dimensions(detail.originalWidth,detail.originalHeight)}</p>}</td><td>{result ? <>{byteSize(result)}<p>{dimensions(detail!.width,detail!.height)}</p>{result.bytes>ref.bytes && <p>{ui.larger}</p>}</> : failures[ref.id] ? <p role="status">{failures[ref.id]}</p> : running ? <><span>{checked ? ui.checked : current ? progress?.stage==='encode' ? ui.encoding : ui.decoding : ui.waiting}</span></> : ui.pending}</td></tr>;
-      })}</tbody></table></div>
-      <div className="image-comparison" aria-busy={!preview && !previewError}>{[false,true].map(after=><figure key={String(after)}><figcaption>{after ? ui.after : ui.before}</figcaption>{(after ? preview?.after : preview?.before) ? <img src={after ? preview!.after : preview!.before} alt={`${after ? ui.after : ui.before}: ${source.name}`} onError={()=>setPreviewError(true)} /> : <p className="muted">{after ? ui.previewEmpty : ui.previewLoading}</p>}</figure>)}</div>
+  function remove(ref:ArtifactRef) {
+    if(files.length===1){generation.current++;host.reset();return;}
+    setFiles(current=>current.filter(file=>file.id!==ref.id));setResultsCurrent(false);if(finished)setDirty(true);
+  }
+  const resultFor=(ref:ArtifactRef)=>{const detail=resultsCurrent?details.find(file=>file.inputId===ref.id):undefined;return {detail,result:detail&&outputs.find(out=>out.id===detail.outputId)};};
+  const items:CardItem[]=files.map((ref,index)=>{
+    const {detail,result}=resultFor(ref);
+    const done=progress?.done??0, current=running && index===done, checked=running && index<done;
+    if(result&&detail)return {file:ref,name:result.name,meta:[changeLine(ui.sizeChange!,byteSize(ref),<b>{byteSize(result)}</b>),changeLine(ui.sizeChange!,dimensions(detail.originalWidth,detail.originalHeight),dimensions(detail.width,detail.height))],
+      status:result.bytes>ref.bytes?<p>{ui.larger}</p>:undefined,
+      extra:outputs.length>1?<button className="secondary" type="button" disabled={busy} onClick={()=>downloadOne(result)}>{ui.downloadSelected}</button>:undefined};
+    return {file:ref,meta:[byteSize(ref)],status:resultsCurrent&&failures[ref.id]?<p role="status">{failures[ref.id]}</p>:running?<p className="tool-file-meta">{checked ? ui.checked : current ? progress?.stage==='encode' ? ui.encoding : ui.decoding : ui.waiting}</p>:undefined};
+  });
+  const converted=files.filter(ref=>resultFor(ref).result);
+  const total=(refs:ArtifactRef[])=>formatFileSize(refs.reduce((sum,ref)=>sum+ref.bytes,0),host.locale);
+  return <section className="workspace-result tool-layout image-workspace" aria-label={ui.workspace} data-testid="image-workspace">
+    <div className="tool-files">
+      <div className="tool-files-heading"><h2>{formatCount(ui,'inBox',files.length, undefined, host.locale)}</h2>{files.length>1&&<p>{ui.compareHint}</p>}</div>
+      <ImageCards host={host} items={items} selected={source.id} onSelect={setSelected} selectLabel={ui.select!} onRemove={remove} removeLabel={ui['extra.remove']!} removeSymbol={ui['extra.removeSymbol']!} busy={busy}
+        onAdd={onAddFiles&&files.length<50?onAddFiles:undefined} addLabel={ui['extra.add']!} />
+      <Comparison before={before?.url} after={after?.url} beforeLabel={ui.before!} afterLabel={ui.after!} beforeCaption={`${source.name} · ${formatFileSize(source.bytes,host.locale)}`}
+        afterCaption={output?`${output.name} · ${formatFileSize(output.bytes,host.locale)}`:undefined} name={source.name} empty={ui.previewEmpty!} loading={ui.previewLoading!} onError={()=>setPreviewError(true)} />
       {previewError && <p role="status">{ui.previewError}</p>}
+    </div>
+    <div className="tool-side">
+      <div className="tool-side-body">
+        <WorkspaceStrip scene={scene} headline={headline} reset={ui.reset} onReset={()=>{generation.current++;host.reset();}} finished={finished} completion={finished && duration ? ui.done!.replace('{time}',duration) : undefined} />
+        {downloadPrimary&&converted.length>0&&<p className="tool-headline-line"><strong className="tool-headline">{changeLine(ui.sizeChange!,total(converted),total(outputs))}</strong></p>}
+        <Guide ui={ui} action="convert" done={downloadPrimary}/>
+        <fieldset className="extra-settings" disabled={busy}><legend className="sr-only">{ui.settings}</legend><div className="tool-controls">
+          <OptionField name="format" values={outputTypes} value={format} labels={labels} ui={ui} disabled={busy} cards unavailable={support?outputTypes.filter(type=>!support.encodes.includes(type)):[]} onChange={value=>change('format',value)}/>
+          <div className="tool-note">{support ? <><p>{ui.decodes}: {support.decodes.map(type=>ui[type]).join(', ')||ui.none}</p><p>{ui.encodes}: {support.encodes.map(type=>ui[type]).join(', ')||ui.none}</p></> : <p>{ui.detecting}</p>}<p>{ui.formatNote}</p></div>
+          <label>{labels.quality}<input aria-label={labels.quality} type="number" min="0" max="1" step="0.01" value={Number(params.quality)} disabled={format==='image/png'} onChange={event=>change('quality',event.target.valueAsNumber)} /></label>
+          <p className="tool-note">{ui.qualityNote}</p>
+          {format==='image/jpeg' && <label>{labels.background}<input type="color" aria-label={labels.background} value={String(params.background)} onChange={event=>change('background',event.target.value)} /></label>}
+          <CheckOption label={labels.resize!} help={ui['option.resize']} checked={params.resize===true} onChange={value=>change('resize',value)} />
+          {params.resize===true && <><div className="tool-pair"><label>{labels.maxWidth}<input type="number" aria-label={labels.maxWidth} min="1" max="20000" step="1" value={Number(params.maxWidth)} onChange={event=>change('maxWidth',event.target.valueAsNumber)} /></label><label>{labels.maxHeight}<input type="number" aria-label={labels.maxHeight} min="1" max="20000" step="1" value={Number(params.maxHeight)} onChange={event=>change('maxHeight',event.target.valueAsNumber)} /></label></div>
+            <CheckOption label={labels.keepAspect!} checked={params.keepAspect===true} onChange={value=>change('keepAspect',value)} /></>}
+        </div></fieldset>
+        {running && <div role="status"><p>{ui.progress!.replace('{done}',formatNumber(Math.min((progress?.done??0)+1,files.length),host.locale)).replace('{total}',formatNumber(files.length,host.locale))}</p></div>}
+        {error && <p role="alert">{error}</p>}
       </div>
-    {running && <div role="status"><p>{ui.progress!.replace('{done}',formatNumber(Math.min((progress?.done??0)+1,host.inputs.length),host.locale)).replace('{total}',formatNumber(host.inputs.length,host.locale))}</p></div>}
-    {error && <p role="alert">{error}</p>}
+      <Foot outcome={<Outcome text={formatCount(ui,downloadPrimary?'outcomeReady.convert':'outcome.convert',downloadPrimary?outputs.length:files.length,{format:labels[format]!}, host.locale)}/>}
+        lock={<PrivacyLine text={ui['extra.lock']!}/>}>
+        <button type="button" className="pdf-primary primary" disabled={busy||!downloadPrimary&&!canRun} onClick={()=>{if(downloadPrimary){if(outputs.length===1)downloadOne();else void downloadAll();}else void convert();}}>{downloadPrimary ? outputs.length>1 ? ui.downloadAll : ui.download : formatCount(ui,'button.convert',files.length, undefined, host.locale)}</button>
+      </Foot>
     </div>
   </section>;
 }
 
-export default function Workspace(props: Parameters<typeof ConverterWorkspace>[0] & { onAddFiles?: () => void }) {
+export default function Workspace(props: Parameters<typeof ConverterWorkspace>[0]) {
   const mode = props.host.initialParams.mode;
   if (isExtraMode(mode)) return <ExtraWorkspace key={props.host.inputs.map(file => file.id).join(',')} {...props} mode={mode} />;
   if(props.host.initialParams.mode==='remove-details')return <PhotoWorkspace {...props}/>;

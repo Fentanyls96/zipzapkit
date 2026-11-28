@@ -235,5 +235,6 @@
   "goHome": "返回首页",
   "offlineTitle": "你已离线",
   "offlineBody": "在这台设备上打开过的工具仍然可以使用，但这个工具还没在这里打开过。",
-  "offlineHome": "返回首页"
+  "offlineHome": "返回首页",
+  "changeAction": "换一个动作"
 }

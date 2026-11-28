@@ -20,7 +20,7 @@ export function Preview({table,u,markChanges=false,locale='en'}:{table:Inspectio
 function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host:WorkspaceHost;scene?:ReactNode;duration?:string;onStateChange?:(state:'idle'|'working'|'done'|'error')=>void;onOptionsChange?:(operation:string,params:Record<string,JsonValue>,inputs:ArtifactRef[])=>void}){
   const c=resolveContent(host.manifest,host.locale),u=c.ui,l=c.paramLabels;
   const matches=matchingActions(host.inputs,[host.manifest]);const operations=[...new Set(matches.map(match=>match.action.operation))];
-  const [mode,setMode]=useState(String(host.initialParams.mode??operations[0]??'inspect'));
+  const [mode]=useState(String(host.initialParams.mode??operations[0]??'inspect'));
   const [params,setParams]=useState<Record<string,JsonValue>>({...host.initialParams});
   const [inputs,setInputs]=useState(host.inputs),[tables,setTables]=useState<Inspection[]>([]),[active,setActive]=useState('');
   const [loading,setLoading]=useState(true),[counting,setCounting]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[detail,setDetail]=useState(''),[progress,setProgress]=useState('');
@@ -108,7 +108,6 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
     <Guide ui={u} action={mode==='split'&&params.splitMode==='value'?'split-value':action} done={!!output||mode==='inspect'&&!loading&&!!table}/>
     <div className={writesCsv ? 'sheet-csv-layout' : undefined}>
     <div className="sheet-controls">
-      {operations.length>1&&<label>{l.mode}<select aria-label={l.mode} value={mode} disabled={disabled} onChange={event=>{invalidate();setMode(event.target.value);}}>{operations.map(value=><option key={value} value={value}>{l[value]}</option>)}</select></label>}
       {select('encoding',['auto','utf-8','utf-16le','utf-16be','windows-1252','windows-1251','iso-8859-2'],'auto')}
       {detection&&<>{select('delimiter',['auto',',','\t',';','|'],'auto')}{select('quote',['auto','"',"'"],'auto')}</>}
       {mode==='csv-xlsx'&&<label className="sheet-check"><input type="checkbox" checked={params.detectTypes===true} disabled={disabled} onChange={event=>change('detectTypes',event.target.checked)}/>{l.detectTypes}</label>}

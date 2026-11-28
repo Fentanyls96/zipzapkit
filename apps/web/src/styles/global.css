@@ -217,14 +217,6 @@ thead, tbody tr:nth-child(even) { background: var(--mist); }
 .column-boundary { position: absolute; top: 0; bottom: 0; width: 16px; transform: translateX(-8px); background: transparent; border-inline: 1px dashed var(--ink); cursor: col-resize; touch-action: none; z-index: 1; }
 .column-boundary::after { content: ''; position: absolute; left: 7px; width: 2px; height: 100%; background: var(--ink); }
 .column-boundary:hover { background: var(--zap-wash); }
-.image-settings { min-width: 0; margin: 0; padding: 0; display: flex; align-items: end; flex-wrap: wrap; gap: 16px; border: 0; }
-.image-settings label { display: grid; gap: 8px; font-size: .875rem; }
-.image-settings .toggle { display: flex; align-self: center; }
-.image-settings input[type=number] { width: 128px; }
-.image-settings input[type=color] { width: 64px; padding: 4px; }
-.image-results { min-width: 0; display: grid; gap: 24px; }
-.image-results [aria-selected=true] { background: var(--zap-wash); }
-.image-results .text-button { overflow-wrap: anywhere; text-align: left; max-width: 256px; }
 .image-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .image-comparison figure { margin: 0; min-width: 0; display: grid; align-content: start; gap: 8px; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 .image-comparison figcaption { font-size: .875rem; font-weight: 600; }
@@ -286,9 +278,6 @@ main:has(.home-workspace)>.first-screen>.index-hero, main:has(.home-workspace)>.
 .pdf-controls label {display:flex; flex-direction:column; gap:4px; font-size:.875rem}
 .pdf-controls input,.pdf-controls select {max-width:224px; min-height:40px}
 .pdf-primary {margin-left:auto}
-.pdf-help {position:relative; align-self:center}
-.pdf-help summary {cursor:pointer; padding:8px 12px}
-.pdf-help p {position:absolute; z-index:5; width:240px; padding:16px; background:var(--paper); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 8%,transparent)}
 .pdf-files {list-style:none; margin:24px 0; padding:0}
 .pdf-files li {display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px}
 .pdf-files li .pdf-file-name {flex:1; min-width:128px; overflow-wrap:anywhere}
@@ -361,7 +350,6 @@ main:has(.home-workspace)>.first-screen>.index-hero, main:has(.home-workspace)>.
 .tool-lock path { fill: none; stroke: var(--zap); stroke-width: 2; }
 .tool-layout .tool-headline { display: block; font-size: 1.875rem; line-height: 1; font-weight: 700; margin-bottom: 4px; }
 .tool-side-body > ul { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
-.tool-layout .pdf-help p { position: static; width: auto; box-shadow: none; }
 .tool-layout .pdf-page-controls button { min-height: 40px; }
 @media(max-width:760px) {
   .workspace-result.tool-layout { display: block; }
@@ -471,12 +459,38 @@ html:not(:lang(en)) .hero h1, html:not(:lang(en)) .box-title { overflow-wrap: an
 
 html:lang(ja) h1, html:lang(ja) .box-title { word-break: auto-phrase; }
 
-.extra-images .extra-settings { min-width: 0; padding: 0; border: 0; margin: 0; }
-.extra-images .extra-colour { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.extra-images .extra-colour label { display: grid; gap: 4px; font-size: .875rem; }
-.extra-images .tool-thumb[aria-pressed=true] { outline: 2px solid var(--zap); outline-offset: -2px; }
-.extra-images .tool-thumb:focus-visible { outline: 3px solid var(--ink); }
-.extra-images .tool-files button:not(.tool-thumb) { min-height: 40px; }
+.image-workspace .extra-settings { min-width: 0; padding: 0; border: 0; margin: 0; }
+.image-workspace .extra-colour { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.image-workspace .extra-colour label { display: grid; gap: 4px; font-size: .875rem; }
+.image-workspace .tool-thumb[aria-pressed=true] { outline: 2px solid var(--zap); outline-offset: -2px; }
+.image-workspace .tool-thumb:focus-visible { outline: 3px solid var(--ink); }
+.image-workspace .tool-files button:not(.tool-thumb):not(.file-clear) { min-height: 40px; }
+.image-workspace .tool-file-card.is-selected { border-color: var(--zap); outline: 1px solid var(--zap); outline-offset: -2px; }
+.image-workspace .tool-file-card > button.secondary:not(.tool-remove) { width: 100%; margin-top: 8px; }
+.image-workspace .tool-files .image-comparison { margin-top: 16px; }
+.image-workspace .tool-files .image-comparison img { height: 240px; }
+.image-workspace .image-editor-preview { margin: 0; }
+.image-strip { max-width: none; margin-bottom: 14px; background: var(--paper); }
+.image-strip .file-clear { min-height: 40px; }
+.image-snippet { max-width: 100%; margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; }
+.photo-details { display: grid; gap: 2px; margin: 6px 2px 0; font-size: .75rem; }
+.photo-details div { display: flex; flex-wrap: wrap; gap: 4px; }
+.photo-details dt { color: var(--ink-soft); }
+.photo-details dt::after { content: ":"; }
+.photo-details dd { margin: 0; overflow-wrap: anywhere; }
+.tool-headline-line { margin: 0; }
+.tool-note { margin: 0; font-size: .8125rem; line-height: 1.4; color: var(--ink-soft); }
+.tool-note p { margin: 0; }
+.tool-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tool-pair label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: .875rem; }
+.tool-side .tool-check { align-items: start; }
+.tool-check input[type=checkbox] { appearance: auto; width: 16px; height: 16px; min-height: 0; padding: 0; margin: 3px 0 0; accent-color: var(--ink); }
+.tool-options-compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
+.tool-options-compact .tool-option { position: relative; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 9px 4px; text-align: center; }
+.tool-options-compact .tool-option input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.workspace-switch { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.workspace-switch .text-button { min-height: 40px; padding: 4px 0; border: 0; background: transparent; color: var(--ink-soft); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.workspace-switch .text-button:hover { color: var(--ink); background: transparent; }
 .extra-tiles { margin-top: 24px; }
 .extra-tiles h2 { margin-bottom: 8px; }
 

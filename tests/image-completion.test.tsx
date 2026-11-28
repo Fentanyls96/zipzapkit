@@ -42,51 +42,57 @@ const summary=()=>screen.findByTestId('batch-summary',{}, {timeout:5000});
 it.each([1,2])('uses image headlines and follows the next action for %s successful files',async(count)=>{
   const h=await setup(Array(count).fill('image/png'));
   expect(screen.getAllByRole('heading',{level:2})[0]!.textContent).toBe(`${count} ${count===1?'image':'images'} in the box`);
-  expect(screen.getAllByRole('heading',{level:2})[0]!.closest('.workspace-heading')?.querySelector('.box-scene-compact')).toBeTruthy();
-  const convert=screen.getByRole('button',{name:/Make \d+ images?/});
-  const primary=()=>within(screen.getByRole('group',{name:ui.controls!})).getAllByRole('button').filter(button=>!button.classList.contains('secondary'));
-  expect(primary()).toEqual([convert]);
+  expect(document.querySelector('.tool-side .workspace-heading .box-scene-compact')).toBeTruthy();
+  // One primary button in the panel foot: it converts, then the same button downloads.
+  const primary=()=>[...document.querySelectorAll('button.primary')];
+  const label=()=>primary().map(button=>button.textContent);
+  const convert=`Make ${count} ${count===1?'image':'images'}`,download=count===1 ? ui.download! : ui.downloadAll!;
+  expect(label()).toEqual([convert]);expect(primary()[0]!.closest('.tool-side-foot')).toBeTruthy();
   run();await summary();
-  expect(screen.getAllByRole('heading',{level:2})[0]!.textContent).toBe(`${count} converted`);
-  const download=screen.getByRole('button',{name:count===1 ? ui.download! : ui.downloadAll!});
-  expect(primary()).toEqual([download]);
+  expect(screen.getByTestId('batch-summary').textContent).toBe(`${count} converted`);
+  expect(label()).toEqual([download]);expect(primary()[0]).toBe(screen.getByRole('button',{name:download}));
   if(count>1) {
-    const selected=screen.getByRole('button',{name:ui.downloadSelected!});
-    expect(selected.classList.contains('secondary')).toBe(true);
+    const selected=screen.getAllByRole('button',{name:ui.downloadSelected!})[0]!;
+    expect(selected.classList.contains('secondary')).toBe(true);expect(selected.closest('[data-testid=image-file-0]')).toBeTruthy();
     fireEvent.click(selected);await waitFor(()=>expect(h.downloaded).toHaveLength(1));
     expect(h.downloaded[0]!.ref.type).toBe('image/png');
   }
-  fireEvent.click(screen.getByLabelText(labels.resize!));expect(primary()).toEqual([convert]);
+  // Changing a choice after a run runs the work again; the button returns to Download.
+  const conversions=()=>vi.mocked(h.host.run).mock.calls.filter(call=>call[0]==='convert');
+  fireEvent.click(screen.getByLabelText(labels.resize!));expect(label()).toEqual([convert]);
   fireEvent.change(screen.getByLabelText(labels.maxWidth!),{target:{value:'2'}});
-  run();await summary();expect(primary()).toEqual([download]);
-  fireEvent.change(screen.getByLabelText(labels.format!),{target:{value:'image/jpeg'}});expect(primary()).toEqual([convert]);
-  run();await summary();expect(primary()).toEqual([download]);
-  fireEvent.change(screen.getByLabelText(labels.quality!),{target:{value:'0.5'}});expect(primary()).toEqual([convert]);
+  await waitFor(()=>expect(label()).toEqual([download]));expect(conversions().at(-1)![1].params).toMatchObject({resize:true,maxWidth:2});
+  fireEvent.click(screen.getByRole('radio',{name:labels['image/jpeg']!}));expect(label()).toEqual([convert]);
+  await waitFor(()=>expect(label()).toEqual([download]));expect(conversions().at(-1)![1].params).toMatchObject({format:'image/jpeg'});
+  fireEvent.change(screen.getByLabelText(labels.quality!),{target:{value:'0.5'}});expect(label()).toEqual([convert]);
+  await waitFor(()=>expect(label()).toEqual([download]));expect(conversions().at(-1)![1].params).toMatchObject({quality:0.5});
+  expect(conversions()).toHaveLength(4);
 });
 
 it('keeps the converted headline when the shell supplies a measured duration',async()=>{
   const h=await setup();run();await summary();h.rerender(<Workspace host={h.host} duration="0.4 s" />);
-  expect(screen.getAllByRole('heading',{level:2})[0]!.textContent).toBe('1 converted');
+  expect(screen.getByTestId('batch-summary').textContent).toBe('1 converted');
   expect(screen.getByText('Done in 0.4 s')).toBeTruthy();
 });
 
 it('uses the image failure headline when every file fails and keeps Convert primary',async()=>{
   const image=codec();image.decode=async()=>{throw {code:'image-invalid'};};
   await setup(['image/png','image/png'],image);run();await summary();
-  expect(screen.getAllByRole('heading',{level:2})[0]!.textContent).toBe("Couldn't convert these");
-  expect(screen.getByRole('button',{name:/Make \d+ images?/}).classList.contains('secondary')).toBe(false);
-  expect((screen.getByRole('button',{name:ui.download!}) as HTMLButtonElement).disabled).toBe(true);
+  expect(screen.getByTestId('batch-summary').textContent).toBe("Couldn't convert these");
+  expect(screen.getByRole('button',{name:/Make \d+ images?/}).classList.contains('primary')).toBe(true);
+  expect(screen.queryByRole('button',{name:ui.download!})).toBeNull();
 });
 it.each([1,50])('converts %s real images through the public workspace',async(count)=>{
   const h=await setup(Array(count).fill('image/png'));run();expect((await summary()).textContent).toBe(`${count} converted`);
-  expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(count+1);
+  expect(document.querySelectorAll('[data-testid^=image-file-]')).toHaveLength(count);
+  expect(within(screen.getByTestId('image-file-0')).getByText('4 × 2 px → 4 × 2 px')).toBeTruthy();
   fireEvent.click(screen.getByRole('button',{name:count===1 ? ui.download! : ui.downloadAll!}));await waitFor(()=>expect(h.downloaded).toHaveLength(1));
   if(count===1)expect(h.downloaded[0]!.ref.type).toBe('image/png');
   else {expect(Object.keys(unzipSync(h.downloaded[0]!.bytes))).toHaveLength(count);
     const zip=h.downloaded[0]!.ref;await waitFor(async()=>{await expect(h.files.read(zip)).rejects.toMatchObject({code:'file-not-found'});});}
 });
 it.each(types)('applies output %s and quality through controls, then downloads real encoded bytes',async(type)=>{
-  const h=await setup();fireEvent.change(screen.getByLabelText(labels.format!),{target:{value:type}});
+  const h=await setup();fireEvent.click(screen.getByRole('radio',{name:labels[type]!}));
   if(type!=='image/png')fireEvent.change(screen.getByLabelText(labels.quality!),{target:{value:'0.42'}});
   else expect((screen.getByLabelText(labels.quality!) as HTMLInputElement).disabled).toBe(true);
   run();await summary();fireEvent.click(screen.getByRole('button',{name:ui.download!}));await waitFor(()=>expect(h.downloaded).toHaveLength(1));
@@ -103,7 +109,7 @@ it.each([[true,2,1],[false,2,2],[true,4,2],[false,4,2]] as const)('resizes with 
   const decoded=await codec().decode(h.downloaded[0]!.bytes,'image/png');expect([decoded.width,decoded.height]).toEqual([width,height]);
 });
 it('flattens a transparent PNG onto the JPEG background selected in the workspace',async()=>{
-  const h=await setup();fireEvent.change(screen.getByLabelText(labels.format!),{target:{value:'image/jpeg'}});
+  const h=await setup();fireEvent.click(screen.getByRole('radio',{name:labels['image/jpeg']!}));
   fireEvent.change(screen.getByLabelText(labels.background!),{target:{value:'#123456'}});
   run();await summary();fireEvent.click(screen.getByRole('button',{name:ui.download!}));await waitFor(()=>expect(h.downloaded).toHaveLength(1));
   const decoded=await codec().decode(h.downloaded[0]!.bytes,'image/jpeg');
@@ -113,7 +119,7 @@ it('converts mixed formats, skips one corrupt file, and resets from the public a
   const h=await setup(types);const bad=await h.files.write(new Uint8Array([1,2,3]),{name:'bad.png',type:'image/png'});
   h.host.inputs.push(bad);h.rerender(<Workspace host={h.host} />);run();
   expect((await summary()).textContent).toBe('3 converted, 1 skipped');
-  expect(screen.getAllByRole('heading',{level:2})[0]!.textContent).toBe('3 converted, 1 skipped');
+  expect(screen.getByTestId('batch-summary').closest('.tool-side')).toBeTruthy();
   expect(screen.getByRole('button',{name:ui.downloadAll!}).classList.contains('secondary')).toBe(false);
   expect(within(screen.getByTestId('image-file-3')).getByRole('status').textContent).toBe(manifest.content.en.errorMessages['image-invalid']);
   fireEvent.click(screen.getByRole('button',{name:ui.reset!}));expect(h.host.reset).toHaveBeenCalledOnce();
@@ -151,7 +157,7 @@ it.each(['one','all'])('reports a failed %s download and permits retry',async(ki
 });
 it.each(manifest.presets.filter(preset=>!preset.params.mode))('applies preset $id to the public controls before conversion',async(preset)=>{
   const h=await setup(['image/png'],codec(),preset.params);
-  expect((screen.getByLabelText(labels.format!) as HTMLSelectElement).value).toBe(preset.params.format);
+  expect((screen.getByRole('radio',{name:labels[String(preset.params.format)]!}) as HTMLInputElement).checked).toBe(true);
   expect((screen.getByLabelText(labels.quality!) as HTMLInputElement).valueAsNumber).toBe(preset.params.quality??0.85);
   expect((screen.getByLabelText(labels.resize!) as HTMLInputElement).checked).toBe(preset.params.resize??false);
   if(preset.params.resize)expect((screen.getByLabelText(labels.keepAspect!) as HTMLInputElement).checked).toBe(true);

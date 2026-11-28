@@ -235,5 +235,6 @@
   "goHome": "Zur Startseite",
   "offlineTitle": "Du bist offline",
   "offlineBody": "Werkzeuge, die du auf diesem Gerät schon geöffnet hast, funktionieren weiterhin. Dieses wurde hier noch nicht geöffnet.",
-  "offlineHome": "Zur Startseite"
+  "offlineHome": "Zur Startseite",
+  "changeAction": "Aktion ändern"
 }

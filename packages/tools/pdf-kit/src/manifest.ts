@@ -1188,8 +1188,6 @@ export const manifest: ToolManifest = {
         "delete": "Remove page",
         "duplicate": "Duplicate page",
         "select": "Select page {n}",
-        "help": "Open PDF help",
-        "helpSymbol": "?",
         "helpText": "Reorder by dragging, or use Move before and Move after.",
         "rangeHint": "Use ranges such as 1-3, 7, 10-.",
         "downloadFailed": "Couldn’t save the download. Try again.",

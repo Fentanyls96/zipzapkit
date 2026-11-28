@@ -59,8 +59,6 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
     finally{runLock.current=false;if(mounted.current){setBusy(false);setProgress('');}}
   }
   async function download(){if(!output || runLock.current)return;runLock.current=true;try{await host.download(output);}catch(error){setError(errorText(error));}finally{runLock.current=false;}}
-  const setModeValue=(value:string)=>{invalidate();onModeChange(value,params,files);};
-  const operations=[...new Set([mode,...matchingActions(files,[host.manifest]).map(choice=>choice.action.operation)])];
   const heading=output ? mode==='merge'?formatCount(u,'merged',Number(summary.files), undefined, host.locale):mode==='split'?formatCount(u,'split',Number(summary.files), undefined, host.locale):mode==='organise'?formatCount(u,'organised',Number(summary.pages),{removed:Number(summary.removed)}, host.locale):mode==='images'?formatCount(u,'imagesDone',Number(summary.pages), undefined, host.locale):mode==='text'?(params.textFormat==='md'?u['done.markdown']!:u.textDone!):formatCount(u,'pdfDone',Number(summary.pages), undefined, host.locale) : mode==='organise' && !loading ? formatCount(u,'organised',pages.length,{removed:total-new Set(pages.map(page=>page.page)).size}, host.locale) : total ? formatCount(u,'pageCount',total, undefined, host.locale) : formatCount(u,'ready',files.length, undefined, host.locale);
   const action=params.intent==='extract'?'extract':params.intent==='remove'?'remove':mode==='text'&&params.textFormat==='md'?'markdown':mode;
   let groups:number[][]|undefined,valid=true;
@@ -110,12 +108,11 @@ function ClassicWorkspace({host,scene,duration,onStateChange,onOptionsChange,onM
       <div className="tool-side-body">
     <div className="workspace-heading">{scene}<div><h2 role="status">{busy?u.working:loading?u.loading:heading}</h2>{output && duration && <p className="muted">{u.done!.replace('{time}',duration)}</p>}</div><button className="text-button" onClick={()=>host.reset()}>{busy||loading?u.cancel:u.reset}</button></div>
     <div className="tool-controls">
-      {operations.length>1 && <label>{l.mode}<select aria-label={l.mode} value={mode} disabled={busy||loading} onChange={event=>setModeValue(event.target.value)}>{operations.map(op=><option key={op} value={op}>{l[op]}</option>)}</select></label>}
       {mode==='split' && <>{params.intent!=='extract' && select('splitMode',['ranges','every'],'ranges')}{params.splitMode==='every' && params.intent!=='extract'?number('every',1,1,2000):<label>{l.ranges}<input aria-label={l.ranges} value={String(params.ranges ?? '')} placeholder={u.rangeExample} disabled={busy} onChange={event=>change('ranges',event.target.value)} /></label>}</>}
       {mode==='text' && select('textFormat',['plain','md'],'plain')}
       {mode==='images' && <>{select('format',['image/png','image/jpeg'],'image/png')}{number('scale',1.5,0.25,4,0.25)}</>}
       {(mode==='from-images'||mode==='merge'&&files.some(file=>file.type!=='application/pdf')) && <>{select('pageSize',['fit','a4','letter'],'fit')}{number('margin',0,0,144)}</>}
-      <details className="pdf-help"><summary aria-label={u.help}>{u.helpSymbol}</summary><p>{params.intent==='remove'?u.removeHelp:params.intent==='extract'?u.extractHelp:mode==='split'?u.rangeHint:u.helpText}</p></details>
+      {(params.intent==='remove'||params.intent==='extract'||mode==='split'||mode==='organise'||mode==='merge'||mode==='from-images')&&<p className="tool-note">{params.intent==='remove'?u.removeHelp:params.intent==='extract'?u.extractHelp:mode==='split'?u.rangeHint:u.helpText}</p>}
     </div>
     <Guide ui={u} action={mode==='split'&&params.splitMode==='every'&&action!=='extract'?'split-every':action} done={!!output}/>
     {(busy||loading) && <p role="status">{progress}</p>}

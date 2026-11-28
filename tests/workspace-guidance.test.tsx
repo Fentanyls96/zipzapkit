@@ -49,8 +49,10 @@ for(const [manifest,Component] of [[pdf,PDF],[sheet,Sheet],[zip,ZIP],[doc,Doc],[
   });
 }
 it('changes the PDF question and result preview when the action changes',async()=>{
-  const {host}=setup(pdf,'organise',2);render(<PDF host={host}/>);await waitFor(()=>expect(primary().textContent).toBe('Save 2 pages'));
-  fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.mode!),{target:{value:'images'}});
+  const {host}=setup(pdf,'organise',2),view=render(<PDF key="organise" host={host}/>);await waitFor(()=>expect(primary().textContent).toBe('Save 2 pages'));
+  // The action is chosen outside the panel ("Change action" in the shell); the panel has no action drop-down.
+  expect(screen.queryByLabelText(pdf.content.en.paramLabels.mode!)).toBeNull();
+  view.rerender(<PDF key="images" host={{...host,initialParams:{...host.initialParams,mode:'images'}}}/>);
   guidance(pdf,'images');await waitFor(()=>expect(primary().textContent).toBe('Make 2 images'));expect(document.querySelector('.step-outcome')?.textContent).toBe("You'll get 2 images in one ZIP.");
 });
 it.each([1,2])('uses live PDF range and page counts for %s outputs',async n=>{
@@ -63,7 +65,8 @@ it.each([1,2])('uses live PDF range and page counts for %s outputs',async n=>{
 it.each([1,2])('names the Excel result and known sheet count %s',async n=>{
   const {host}=setup(sheet,'csv-xlsx',n);render(<Sheet host={host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));
   expect(primary().textContent).toBe('Convert to Excel');expect(document.querySelector('.step-outcome')?.textContent).toBe(`You'll get one Excel file with ${n} ${n===1?'sheet':'sheets'}.`);
-  fireEvent.change(screen.getByLabelText(sheet.content.en.paramLabels.mode!),{target:{value:'inspect'}});expect(document.querySelector('.step-question')?.textContent).toBe(sheet.content.en.ui['done.inspect']);
+  expect(screen.queryByLabelText(sheet.content.en.paramLabels.mode!)).toBeNull();cleanup();
+  const inspect=setup(sheet,'inspect',n);render(<Sheet host={inspect.host}/>);await waitFor(()=>expect(document.querySelector('.step-question')?.textContent).toBe(sheet.content.en.ui['done.inspect']));
 });
 it.each([1,3])('names ZIP and image results for %s inputs',async n=>{
   const z=setup(zip,'zip',n),view=render(<ZIP host={z.host}/>);expect(primary().textContent).toBe(`Zip ${n} ${n===1?'file':'files'}`);expect(document.querySelector('.step-outcome')?.textContent).toBe(`You'll get one ZIP with ${n} ${n===1?'file':'files'}.`);view.unmount();
@@ -109,8 +112,9 @@ it.each([doc,sheet,image])('$id retries a failed automatic action without loopin
   render(<Component host={host}/>);await screen.findByRole('alert');expect(vi.mocked(host.run).mock.calls.filter(([id])=>id===operation)).toHaveLength(1);expect(primary().disabled).toBe(false);fireEvent.click(primary());await waitFor(()=>expect(primary().textContent).toBe('Download'));expect(vi.mocked(host.run).mock.calls.filter(([id])=>id===operation)).toHaveLength(2);expect(host.download).not.toHaveBeenCalled();
 });
 it('automatically gets PDF text again when returning to that action',async()=>{
-  const {host}=setup(pdf,'text');const open=vi.spyOn(window,'open');render(<PDF host={host}/>);await waitFor(()=>expect(primary().textContent).toBe('Download'));expect(host.download).not.toHaveBeenCalled();expect(open).not.toHaveBeenCalled();
-  fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.mode!),{target:{value:'split'}});guidance(pdf,'split');fireEvent.change(screen.getByLabelText(pdf.content.en.paramLabels.mode!),{target:{value:'text'}});await waitFor(()=>expect(vi.mocked(host.run).mock.calls.filter(([id])=>id==='text')).toHaveLength(2));
+  const {host}=setup(pdf,'text');const open=vi.spyOn(window,'open');const view=render(<PDF key="text" host={host}/>);await waitFor(()=>expect(primary().textContent).toBe('Download'));expect(host.download).not.toHaveBeenCalled();expect(open).not.toHaveBeenCalled();
+  // The shell opens a fresh workspace for each chosen action.
+  view.rerender(<PDF key="split" host={{...host,initialParams:{...host.initialParams,mode:'split'}}}/>);guidance(pdf,'split');view.rerender(<PDF key="text-again" host={{...host,initialParams:{...host.initialParams,mode:'text'}}}/>);await waitFor(()=>expect(vi.mocked(host.run).mock.calls.filter(([id])=>id==='text')).toHaveLength(2));
 });
 it('changes split guidance for pages per file and for grouping rows',async()=>{
   const p=setup(pdf,'split',3,{ranges:'1,2-3'}),view=render(<PDF host={p.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.click(within(screen.getByRole('group',{name:pdf.content.en.paramLabels.splitMode!})).getByRole('radio',{name:pdf.content.en.ui['optionLabel.splitMode.every']!}));guidance(pdf,'split-every');expect(primary().textContent).toBe('Split into 3 files');view.unmount();

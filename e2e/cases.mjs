@@ -1223,13 +1223,14 @@ export const cases = [
   { id: 'webp-to-jpg-content', slug: 'webp-to-jpg', files: [redWebp], check: imageCheck('jpeg', 1, 1, red) },
   { id: 'image-convert-from-picker', slug: 'image-convert', files: [pdf('pixel.png')], before: async page => {
     await pickAction(page, 'Convert images');
-    await page.getByLabel('Output format').selectOption('image/webp');
+    // Output format is a row of option cards in the panel, not a drop-down.
+    await page.getByRole('radio', { name: 'WebP', exact: true }).check();
   }, check: imageCheck('webp', 1, 1, red) },
   { id: 'crop-image-area', slug: 'crop-image', files: [image('rgba-metadata.png')], before: async page => {
     await page.getByLabel('Left (%)', { exact: true }).fill('25');
     await page.getByLabel('Width (%)', { exact: true }).fill('50');
   }, check: imageCheck('png', 2, 2, [40, 80, 120, 128]) },
-  { id: 'rotate-image-quarter-turn', slug: 'rotate-image', files: [image('rgba-metadata.png')], before: page => page.getByLabel(/^Rotation/).selectOption('90'), check: imageCheck('png', 2, 4, [40, 80, 120, 128]) },
+  { id: 'rotate-image-quarter-turn', slug: 'rotate-image', files: [image('rgba-metadata.png')], before: page => page.getByRole('radio', { name: '90° clockwise', exact: true }).check(), check: imageCheck('png', 2, 4, [40, 80, 120, 128]) },
   { id: 'resize-image-dimensions', slug: 'resize-image', files: [image('rgba-metadata.png')], before: async page => {
     await page.getByLabel('Maximum width in pixels').fill('2');
     await page.getByLabel('Maximum height in pixels').fill('2');
@@ -1299,6 +1300,71 @@ export const cases = [
     assert.match(files['favicon.html'].toString(), /rel="icon"/);
     assert.match(files['favicon.html'].toString(), /favicon\.ico/);
   } },
+  // One workspace for every tool (brief, 2026-11-28): image actions use the PDF tools' skeleton.
+  ...[false, true].map(phone => ({
+    id: `image-layout-convert${phone ? '-phone' : ''}`, slug: 'png-to-jpg', files: [redPicture, bluePicture],
+    ...(phone ? { viewport: { width: 375, height: 812 } } : {}),
+    before: async page => {
+      await page.waitForSelector('.image-workspace .tool-file-card');
+      assert.equal(await page.locator('.image-workspace table').count(), 0, 'no file / original / new table');
+      assert.equal(await page.locator('.image-workspace .control-bar').count(), 0, 'no toolbar row');
+      assert.equal(await page.getByRole('heading', { name: 'What would you like to do?' }).count(), 0, 'a page that names its action asks nothing');
+      assert.equal(await page.locator('.tool-file-card').count(), 2);
+      assert.equal(await page.locator('.tool-file-add').count(), 1, 'an Add files tile');
+      assert.ok(await page.getByRole('radio', { name: 'JPEG', exact: true }).isChecked());
+      await loadedFilePictures(page);
+      await toolLayout(page, phone);
+    },
+    check: async ({ page, downloads }) => {
+      await toolLayout(page, phone);
+      assert.equal((await page.locator('.tool-side-foot button.primary').innerText()).trim(), 'Download all');
+      assert.match(await page.locator('[data-testid=image-file-0] .tool-file-meta').first().innerText(), /→/, 'the card shows the size change');
+      assert.equal(await page.locator('.image-comparison img').count(), 2, 'before and after for the selected card');
+      const zip = archive(named(downloads, /\.zip$/));
+      assert.deepEqual(Object.keys(zip).sort(), ['1-cedar-first-20.jpg', '2-cedar-second-15.jpg']);
+      assert.equal(downloads.filter(file => /\.jpg$/.test(file.name)).length, 2, 'each card downloads its own image');
+    },
+  })),
+  { id: 'image-convert-reruns-on-change', slug: 'png-to-jpg', files: [pdf('pixel.png')], until: (() => {
+    let step = 0;
+    return async page => {
+      const button = page.locator('.tool-side-foot button.primary'), text = ((await button.textContent()) ?? '').trim();
+      if (step === 0 && /^Make/.test(text) && await button.isEnabled()) { await button.click(); step = 1; }
+      else if (step === 1 && text === 'Download') { await page.getByRole('radio', { name: 'WebP', exact: true }).check(); step = 2; }
+      else if (step === 2 && text === 'Download' && /\.webp$/.test(await page.locator('.tool-file-name').first().innerText())) return true;
+      return false;
+    };
+  })(), check: imageCheck('webp', 1, 1, red) },
+  { id: 'rotate-image-editor-layout', slug: 'rotate-image', files: [image('rgba-metadata.png')], before: async page => {
+    await page.waitForSelector('.image-workspace .file-strip');
+    assert.equal(await page.locator('.tool-files .image-editor-preview').count(), 1, 'the live preview sits in the left area under the file strip');
+    assert.equal(await page.locator('.tool-side .tool-options-compact input[type=radio]').count(), 4);
+    await page.getByLabel('Flip horizontally').check();
+    await toolLayout(page);
+  }, check: imageCheck('png', 4, 2, [40, 80, 120, 128]) },
+  { id: 'merge-pdf-change-action', slug: 'merge-pdf', files: [pdf('mixed.pdf'), statement], before: async page => {
+    await page.waitForSelector('.pdf-workspace');
+    assert.equal(await page.getByLabel('Action', { exact: true }).count(), 0, 'no action drop-down in the panel');
+    assert.equal(await page.locator('.tool-side summary').count(), 0, 'no bare ? disclosure');
+    await page.getByRole('button', { name: 'Change action', exact: true }).click();
+    await page.getByRole('heading', { name: 'What would you like to do?' }).waitFor();
+    assert.match(await page.locator('[data-testid=file-strip]').innerText(), /mixed\.pdf/);
+    await pickAction(page, 'Merge PDFs');
+    await page.waitForSelector('.pdf-workspace');
+  }, check: ({ downloads }) => starts(named(downloads, /\.pdf$/).bytes, '%PDF') },
+  { id: 'image-kit-offers-own-actions-first', slug: 'image-convert', files: [redPicture, bluePicture], downloads: false,
+    until: async page => await page.locator('[data-action-picker]').isVisible(), check: async ({ page }) => {
+      const picker = page.locator('[data-action-picker]');
+      const more = picker.locator('button[aria-expanded=false]');
+      if (await more.count()) await more.click();
+      const names = await picker.locator('button.action-card:not([disabled])').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')));
+      assert.equal(names[0], 'Convert images');
+      assert.ok(names.indexOf('Merge PDFs') > names.indexOf('Combine images'), 'other tools follow this page\'s own actions');
+      const crop = picker.getByRole('button', { name: 'Crop image', exact: true });
+      assert.ok(await crop.isDisabled(), 'an action that cannot take two files is shown disabled');
+      assert.match(await crop.innerText(), /one file at a time/);
+      assert.equal(await page.locator('.box-label p.step-help').count(), 0, 'no lines about actions the person did not pick');
+    } },
   { id: 'remove-photo-location-content', slug: 'remove-photo-location', files: [locatedPhoto], check: withUsage('image-convert', 'remove-details', 'remove-photo-location', async ({ downloads }) => {
     const bytes = named(downloads, /\.jpe?g$/).bytes;
     near([...(await pixels(bytes, 'jpeg', 1, 1)).subarray(0, 4)], red);

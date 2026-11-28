@@ -117,6 +117,7 @@
   "homeChoiceBody": "Choose an action for these files",
   "actionChoice": "What would you like to do?",
   "more": "More",
+  "changeAction": "Change action",
   "file": "{n} file",
   "files": "{n} files",
   "homeUnsupported": "Can't open that one yet",

@@ -131,6 +131,7 @@ export function addImageActions(manifest: ToolManifest, input: string[]) {
     'extra.sort': 'Sort by name',
     'extra.needTwo': 'Add another image to combine.',
     'extra.tiles': 'Tiles',
+    'extra.result': 'Result',
     'extra.edited': 'Your edited images are ready.',
     'extra.batchSummary': '{converted} ready, {skipped} skipped.',
     'extra.previewFailed': 'Couldn’t show the preview. Check the image and settings.',

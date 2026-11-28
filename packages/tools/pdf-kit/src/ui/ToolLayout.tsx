@@ -4,14 +4,25 @@ import type { ArtifactRef, WorkspaceHost } from '@repo/core/contract';
 import { fileBadge, formatCount, formatFileSize, resolveContent } from '@repo/core';
 import { Thumbnail } from './Thumbnail';
 
-/** Native radios retain tab, arrow and space behaviour without a custom focus model. */
-export function OptionField({name,values,value,labels,ui,disabled,onChange}:{name:string;values:string[];value:string;labels:Record<string,string>;ui:Record<string,string>;disabled:boolean;onChange:(value:string)=>void}) {
+/** Native radios retain tab, arrow and space behaviour without a custom focus model.
+ * `cards` shows option cards even when the names need no sentence (a compact row); `unavailable` disables single values. */
+export function OptionField({name,values,value,labels,ui,disabled,onChange,cards=false,unavailable=[]}:{name:string;values:string[];value:string;labels:Record<string,string>;ui:Record<string,string>;disabled:boolean;onChange:(value:string)=>void;cards?:boolean;unavailable?:string[]}) {
   const id=useId();
-  if(!values.every(option=>ui[`optionHelp.${name}.${option}`]))return <label>{labels[name]}<select aria-label={labels[name]} value={value} disabled={disabled} onChange={event=>onChange(event.target.value)}>{values.map(option=><option key={option} value={option}>{labels[option]}</option>)}</select></label>;
-  return <fieldset className="tool-options" disabled={disabled}><legend>{labels[name]}</legend>{values.map(option=><label className="tool-option" key={option}>
-    <input type="radio" name={`${id}-${name}`} value={option} checked={value===option} aria-labelledby={`${id}-${option}-label`} aria-describedby={`${id}-${option}-help`} onChange={()=>onChange(option)}/>
-    <span><strong id={`${id}-${option}-label`}>{ui[`optionLabel.${name}.${option}`]??labels[option]}</strong><span id={`${id}-${option}-help`}>{ui[`optionHelp.${name}.${option}`]}</span></span>
+  const described=values.every(option=>ui[`optionHelp.${name}.${option}`]);
+  if(!described&&!cards)return <label>{labels[name]}<select aria-label={labels[name]} value={value} disabled={disabled} onChange={event=>onChange(event.target.value)}>{values.map(option=><option key={option} value={option}>{labels[option]}</option>)}</select></label>;
+  return <fieldset className={described?'tool-options':'tool-options tool-options-compact'} disabled={disabled}><legend>{labels[name]}</legend>{values.map(option=><label className="tool-option" key={option}>
+    <input type="radio" name={`${id}-${name}`} value={option} checked={value===option} disabled={unavailable.includes(option)} aria-labelledby={`${id}-${option}-label`} {...(described?{'aria-describedby':`${id}-${option}-help`}:{})} onChange={()=>onChange(option)}/>
+    <span><strong id={`${id}-${option}-label`}>{ui[`optionLabel.${name}.${option}`]??labels[option]}</strong>{described&&<span id={`${id}-${option}-help`}>{ui[`optionHelp.${name}.${option}`]}</span>}</span>
   </label>)}</fieldset>;
+}
+
+/** An on/off choice as an option card with a check mark; the sentence says what it does. */
+export function CheckOption({label,help,checked,disabled=false,onChange}:{label:string;help?:string|undefined;checked:boolean;disabled?:boolean;onChange:(checked:boolean)=>void}) {
+  const id=useId();
+  return <label className="tool-option tool-check">
+    <input type="checkbox" checked={checked} disabled={disabled} aria-labelledby={`${id}-label`} {...(help?{'aria-describedby':`${id}-help`}:{})} onChange={event=>onChange(event.target.checked)}/>
+    <span><strong id={`${id}-label`}>{label}</strong>{help&&<span id={`${id}-help`}>{help}</span>}</span>
+  </label>;
 }
 
 export function Picture({host,file}:{host:WorkspaceHost;file:ArtifactRef}) {

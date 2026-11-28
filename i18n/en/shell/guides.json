@@ -125,5 +125,57 @@
       "compare-csv",
       "csv-to-xlsx"
     ]
+  },
+  {
+    "slug": "check-files-are-not-uploaded",
+    "title": "Check your files are not uploaded",
+    "description": "See for yourself that a file you process here stays on your device: watch the Network tab in your browser, then try it with the connection off.",
+    "answer": "Open your browser’s developer tools on the Network tab, then process a file in the box below. You will see the page fetch its own code and send short usage counts, but no request carries your file. For a second check, turn your connection off and process another file: it still works.",
+    "tool": "compress-jpg",
+    "steps": [
+      "Open this page on a computer in Chrome, Edge, Firefox or Safari. In Safari, turn on the Develop menu in its settings first.",
+      "Open the developer tools (F12, or Option-Command-I on a Mac) and choose the Network tab.",
+      "Drop a picture into the box below and download the result.",
+      "Select each request that appeared and look at what it sent. None of them carries your picture.",
+      "Now turn off Wi-Fi or unplug the network cable, keep the page open, and process another picture.",
+      "It still works, because nothing needs to be sent anywhere."
+    ],
+    "sections": [
+      {
+        "heading": "What the check shows",
+        "body": "While the tool works, no request carries your file, its name or anything read from it. When the tool still works with the connection off, the work was done by your browser, on your device."
+      },
+      {
+        "heading": "What it does not show",
+        "body": "The page itself, its scripts and its fonts are downloaded when it first loads, and a tool’s own code may be downloaded the first time you use it. These are downloads to your device. The check covers the browser and the files you try; browser extensions can make requests of their own."
+      },
+      {
+        "heading": "The usage counts you will see",
+        "body": "When a tool takes in files, finishes or hands you a download, the browser sends one short message that counts it. It holds the event, the tool and the action, never file names, file contents or anything read from your files. Nothing is sent while you are offline, or when your browser sends Global Privacy Control or Do Not Track."
+      },
+      {
+        "heading": "One tool that downloads more",
+        "body": "Bank statement to Excel may need to download additional parts of the tool after the page has loaded, as its page says under The details. For the offline check, use it once with the connection on first. Your statement is still read in your browser and is not uploaded."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why do I see requests while a tool runs?",
+        "a": "The first time you use a tool, the browser downloads that tool’s own code. Short usage counts are sent too, and they never include file names or contents."
+      },
+      {
+        "q": "Does this prove nothing is ever uploaded?",
+        "a": "It shows what happened in your test, in your browser, with the page as it is today. Repeat it whenever you want to be sure."
+      },
+      {
+        "q": "Can I do the check on a phone?",
+        "a": "The offline check works on a phone: process one file, turn on airplane mode, then process another. The Network tab needs a computer."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "compress-pdf",
+      "image-convert"
+    ]
   }
 ]

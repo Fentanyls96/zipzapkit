@@ -308,7 +308,7 @@
       "action.images": "Bilder exportieren",
       "actionHint.from-images": "Eine Seite pro Bild",
       "action.from-images": "PDF erstellen",
-      "actionHint.text": "Ein Ergebnis pro Datei, dazu ein ZIP",
+      "actionHint.text": "Textebene nach Seiten, dazu eine ZIP",
       "action.text": "Text extrahieren",
       "actionHint.remove": "Weg mit den Seiten, die du nicht brauchst",
       "action.remove": "Seiten entfernen",

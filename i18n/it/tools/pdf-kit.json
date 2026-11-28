@@ -308,7 +308,7 @@
       "action.images": "Esportare immagini",
       "actionHint.from-images": "Una pagina per immagine",
       "action.from-images": "Creare PDF",
-      "actionHint.text": "Un risultato per file, più uno ZIP",
+      "actionHint.text": "Testo per pagina, più uno ZIP",
       "action.text": "Estrarre il testo",
       "actionHint.remove": "Togli le pagine che non ti servono",
       "action.remove": "Rimuovere pagine",

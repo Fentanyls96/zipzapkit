@@ -1,38 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { toolCatalog } from '../catalog';
-import { translations } from '../i18n';
+import { toolCatalog, toolRoutes } from '../catalog';
+import { translations, localePath } from '../i18n';
 import { homeTool } from '../home-tools';
+import { startHereLinks } from '../tool-directory';
+import { checkGuide } from '../directory-picks';
 import HomeDropzone from '../components/HomeDropzone';
 import ToolDirectory from '../components/ToolDirectory.astro';
 const { locale = 'en' } = Astro.props as {locale?: import('@repo/core/contract').Locale};
-const { messages: m, discovery: d } = translations(locale);
+const { messages: m, discovery: d, guides } = translations(locale);
+const start = startHereLinks(toolRoutes, locale);
+if (!guides.some(guide => guide.slug === checkGuide)) throw new Error(`Missing guide: ${checkGuide}`);
+const trust = [[m.trustDevice, m.trustDeviceLine], [m.trustOffline, m.trustOfflineLine], [m.trustAccount, m.trustAccountLine]];
 ---
 <Layout locale={locale} preloadMascot title={m.toolIndex} description={m.homeDescription}>
   <section class="first-screen" aria-labelledby="home-title">
     <div class="hero index-hero"><h1 id="home-title">{m.homeTitle}</h1><p class="tagline">{m.homeDescription}</p></div>
     <div class="workspace-wrap"><HomeDropzone client:load locale={locale} copy={{messages:m,discovery:d}} manifests={toolCatalog.map(entry => homeTool(entry.manifest, locale))} /></div>
   </section>
-  <section class="tool-directory" id="tools"><h2>{m.inTheBox}</h2>
+  <section class="tool-directory" id="tools" aria-labelledby="all-tools">
     <label class="tool-search"><span class="sr-only">{m.searchTools}</span><input type="search" id="tool-search" placeholder={m.searchTools} autocomplete="off" /></label>
-    <p class="search-empty" id="tool-search-empty" role="status" hidden>{m.searchEmpty}</p>
-    <ToolDirectory locale={locale} manifests={toolCatalog.map(entry => entry.manifest)} /></section>
+    <p class="search-empty" id="tool-search-empty" data-search-empty role="status" hidden>{m.searchEmpty}</p>
+    <nav class="start-here" aria-labelledby="start-here"><p class="start-label" id="start-here">{m.startHere}</p><ul>{start.map(link => <li><a href={link.href}>{link.title}</a></li>)}</ul></nav>
+    <h2 id="all-tools">{m.allTools}</h2>
+    <ToolDirectory locale={locale} manifests={toolCatalog.map(entry => entry.manifest)} />
+  </section>
+  <section class="home-trust">
+    <ul>{trust.map(([title, line]) => <li><strong>{title}</strong><span>{line}</span></li>)}</ul>
+    <a href={localePath(locale, `/guides/${checkGuide}/`)}>{m.checkYourself}</a>
+  </section>
 </Layout>
-
-<script>
-  // Filters the tool list as you type. Matching actions are shown on their own; a tool that matches only by its
-  // own name or line keeps all its actions.
-  const input = document.querySelector<HTMLInputElement>('#tool-search'), empty = document.querySelector<HTMLElement>('#tool-search-empty');
-  const tools = [...document.querySelectorAll<HTMLElement>('.tool-directory .directory-tool')];
-  input?.addEventListener('input', () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean), has = (text: string) => words.every(word => text.includes(word));
-    let shown = 0;
-    for (const tool of tools) {
-      const own = `${tool.querySelector('.tool-name')?.textContent ?? ''} ${tool.querySelector(':scope > p')?.textContent ?? ''}`.toLowerCase(), items = [...tool.querySelectorAll<HTMLElement>('.directory-presets li')];
-      const hits = items.map(item => has((item.textContent ?? '').toLowerCase())), some = hits.some(Boolean), whole = has(own);
-      items.forEach((item, index) => { item.hidden = some ? !hits[index] : !whole; });
-      const any = some || whole; tool.hidden = !any; if (any) shown++;
-    }
-    if (empty) empty.hidden = shown > 0;
-  });
-</script>

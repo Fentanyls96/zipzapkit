@@ -125,5 +125,57 @@
       "compare-csv",
       "csv-to-xlsx"
     ]
+  },
+  {
+    "slug": "check-files-are-not-uploaded",
+    "title": "Vérifier que vos fichiers ne sont pas envoyés",
+    "description": "Vérifiez vous-même qu’un fichier traité ici reste sur votre appareil : regardez l’onglet Réseau du navigateur, puis refaites l’essai hors connexion.",
+    "answer": "Ouvrez les outils de développement de votre navigateur sur l’onglet Réseau, puis traitez un fichier dans la boîte ci-dessous. Vous verrez la page télécharger son propre code et envoyer de courtes statistiques d’utilisation, mais aucune requête ne contient votre fichier. Deuxième vérification : coupez la connexion et traitez un autre fichier. Ça marche toujours.",
+    "tool": "compress-jpg",
+    "steps": [
+      "Ouvrez cette page sur un ordinateur, dans Chrome, Edge, Firefox ou Safari. Dans Safari, activez d’abord le menu Développement dans ses réglages.",
+      "Ouvrez les outils de développement (F12, ou Option-Commande-I sur Mac) et choisissez l’onglet Réseau.",
+      "Déposez une image dans la boîte ci-dessous et téléchargez le résultat.",
+      "Sélectionnez chaque requête apparue et regardez ce qu’elle a envoyé. Aucune ne contient votre image.",
+      "Coupez maintenant le Wi-Fi ou débranchez le câble réseau, gardez la page ouverte et traitez une autre image.",
+      "Ça marche toujours, car rien n’a besoin d’être envoyé."
+    ],
+    "sections": [
+      {
+        "heading": "Ce que montre la vérification",
+        "body": "Pendant que l’outil travaille, aucune requête ne contient votre fichier, son nom ni quoi que ce soit lu dedans. Si l’outil fonctionne encore sans connexion, c’est votre navigateur qui a fait le travail, sur votre appareil."
+      },
+      {
+        "heading": "Ce qu’elle ne montre pas",
+        "body": "La page, ses scripts et ses polices sont téléchargés au premier chargement, et le code d’un outil peut être téléchargé la première fois que vous l’utilisez. Ce sont des téléchargements vers votre appareil. La vérification porte sur le navigateur et les fichiers que vous essayez ; les extensions du navigateur peuvent faire leurs propres requêtes."
+      },
+      {
+        "heading": "Les statistiques d’utilisation que vous verrez",
+        "body": "Quand un outil reçoit des fichiers, termine ou vous remet un téléchargement, le navigateur envoie un court message pour le compter. Il contient l’événement, l’outil et l’action, jamais de noms de fichiers, de contenu ni rien de lu dans vos fichiers. Rien n’est envoyé hors connexion, ni si votre navigateur envoie Global Privacy Control ou Do Not Track."
+      },
+      {
+        "heading": "Un outil qui télécharge davantage",
+        "body": "Relevé bancaire vers Excel peut avoir besoin de télécharger des parties supplémentaires de l’outil après le chargement de la page, comme l’indique sa page dans En détail. Pour la vérification hors connexion, utilisez-le d’abord une fois connecté. Votre relevé est toujours lu dans votre navigateur et n’est pas envoyé."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pourquoi des requêtes apparaissent-elles pendant le traitement ?",
+        "a": "La première fois que vous utilisez un outil, le navigateur télécharge son propre code. De courtes statistiques d’utilisation sont aussi envoyées, sans jamais de nom ni de contenu de fichier."
+      },
+      {
+        "q": "Cela prouve-t-il que rien n’est jamais envoyé ?",
+        "a": "Cela montre ce qui s’est passé lors de votre essai, dans votre navigateur, avec la page telle qu’elle est aujourd’hui. Refaites-le chaque fois que vous voulez en être sûr."
+      },
+      {
+        "q": "Puis-je faire la vérification sur un téléphone ?",
+        "a": "La vérification hors connexion fonctionne sur un téléphone : traitez un fichier, activez le mode avion, puis traitez-en un autre. L’onglet Réseau demande un ordinateur."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "compress-pdf",
+      "image-convert"
+    ]
   }
 ]

@@ -57,26 +57,79 @@ input[type=checkbox] { min-height: 0; width: 18px; height: 18px; accent-color: v
   .language-code { display: inline; }
 }
 .menu-heading { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 16px; }
-.directory-columns { columns: 4; column-gap: 28px; }
+/* Tool directory: one entry per tool kind. The same markup is cards on the home page (brief 2026-11-28, frame 6),
+   two panes in the Tools menu (frame 7) and an accordion on phones (frame 8). */
+.directory-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .directory-category { display: contents; }
 .directory-category h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .directory-tools, .directory-presets { list-style: none; padding: 0; margin: 0; }
 .directory-tools { display: contents; }
-.directory-tool { break-inside: avoid; padding-bottom: 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; }
-.directory-tool > p, .directory-tool > ul { grid-column: 1 / -1; }
-.directory-tool > .tool-name:first-child { grid-column: 1 / -1; }
-.tools-panel .directory-tool > p { display: none; }
-.tools-panel .directory-presets { margin-top: 6px; }
-.tool-name { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.directory-tool p { color: var(--ink-soft); font-size: .8125rem; margin-top: 2px; }
+.directory-tool { position: relative; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 6px 16px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.directory-tool > p, .directory-tool > .tool-actions { grid-column: 1 / -1; }
+.directory-tool > .tool-name:first-child { grid-column: 1 / 3; }
+.tool-name { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; min-width: 0; font-family: 'Bricolage Grotesque Variable','Bricolage Fallback',system-ui,sans-serif; font-size: .9375rem; font-weight: 700; }
+.directory-tool p { color: var(--ink-soft); font-size: .8125rem; }
+.tool-count { display: none; grid-row: 1; grid-column: 3; color: var(--ink-soft); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.tool-actions > summary, .pane-head { display: none; }
 .directory-presets { margin-top: 8px; }
 .directory-presets a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 5px 8px; margin-inline: -8px; border-radius: 8px; font-weight: 400; }
 .directory-presets a:hover { background: var(--mist); text-decoration: none; }
 .directory-presets a[aria-current=page] { background: var(--zap-wash); }
 .item-name { font-size: .875rem; font-weight: 600; line-height: 1.35; }
 .item-hint { font-size: .78125rem; line-height: 1.35; color: var(--ink-soft); }
-.tool-name { font-family: 'Bricolage Grotesque Variable','Bricolage Fallback',system-ui,sans-serif; font-size: .9375rem; font-weight: 700; }
+.tool-directory .item-hint { display: none; }
+.directory-more { margin-top: 4px; }
+.directory-more > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; border-top: 1px solid var(--line); color: var(--zap); font-size: .875rem; font-weight: 600; list-style: none; }
+.directory-more > summary::-webkit-details-marker, .tool-actions > summary::-webkit-details-marker { display: none; }
+.directory-more > summary::after, .tool-actions > summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.directory-more[open] > summary::after, .tool-actions[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.directory-more > .directory-presets { margin-top: 0; }
 .menu-home { display: flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: .875rem; }
+/* Tools menu, wider screens: kinds and search on the left, the chosen kind's actions on the right. It never grows
+   taller than the viewport; the list on the left and the actions on the right scroll on their own. */
+@media (min-width: 641px) {
+  .tools-panel.kinds-panel { display: grid; grid-template-columns: 270px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; height: min(560px, calc(100svh - 88px)); overflow: hidden; padding: 0; isolation: isolate; }
+  .kinds-panel > * { grid-column: 1; }
+  .kinds-panel::after { content: ''; grid-column: 1; grid-row: 1 / -1; z-index: -1; background: var(--mist); border-right: 1px solid var(--line); border-radius: 16px 0 0 16px; }
+  .kinds-panel .menu-heading { display: none; }
+  .kinds-panel .menu-search { grid-row: 1; margin: 12px 12px 8px; }
+  .kinds-panel .menu-search input { height: 40px; min-height: 40px; }
+  .kinds-panel .search-empty { grid-row: 2; margin: 0 12px 8px; font-size: .8125rem; }
+  .kinds-panel .directory-columns { grid-row: 3; display: block; overflow: auto; overscroll-behavior: contain; padding: 0 12px; }
+  .kinds-panel .directory-tool { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 10px; border-color: var(--mist); border-radius: 9px; background: var(--mist); }
+  .kinds-panel .directory-tool[data-active], .tools-menu:not([data-enhanced]) .kinds-panel .directory-tool:is(:hover, :focus-within),
+  .kinds-panel .directory-columns:not(:has([data-active])) .directory-tool:has([aria-current]),
+  .kinds-panel .directory-columns:not(:has([data-active], [aria-current])) .directory-category:first-child .directory-tool:first-child { border-color: var(--line-strong); background: var(--paper); }
+  .kinds-panel .tool-name { min-height: 40px; font-family: inherit; font-size: .875rem; font-weight: 500; }
+  .kinds-panel .directory-tool[data-active] > .tool-name { font-weight: 700; }
+  /* A kind folded on a phone stays laid out when the window grows. */
+  .tool-actions::details-content { content-visibility: visible; }
+  .kinds-panel .directory-tool > p { display: none; }
+  .kinds-panel .tool-count { display: block; }
+  .kinds-panel .tool-actions { display: none; }
+  .kinds-panel .directory-tool[data-active] > .tool-actions, .tools-menu:not([data-enhanced]) .kinds-panel .directory-tool:is(:hover, :focus-within) > .tool-actions,
+  .kinds-panel .directory-columns:not(:has([data-active])) .directory-tool:has([aria-current]) > .tool-actions,
+  .kinds-panel .directory-columns:not(:has([data-active], [aria-current])) .directory-category:first-child .directory-tool:first-child > .tool-actions { display: block; position: absolute; inset: 0 0 0 270px; overflow: auto; overscroll-behavior: contain; padding: 18px 22px; columns: 3 200px; column-gap: 22px; cursor: default; }
+  .kinds-panel .pane-head { display: grid; column-span: all; margin-bottom: 12px; }
+  .kinds-panel .pane-title { font-size: 1.0625rem; font-weight: 700; }
+  .kinds-panel .pane-line { color: var(--ink-soft); font-size: .8125rem; }
+  .kinds-panel .directory-presets, .kinds-panel .directory-more { margin-top: 0; }
+  .kinds-panel .directory-presets li { break-inside: avoid; }
+  .tools-menu[data-enhanced] .kinds-panel .directory-more > summary { display: none; }
+  .kinds-panel .menu-home { grid-row: 4; margin: 0; padding: 8px 22px 12px; font-size: .8125rem; line-height: 1.35; }
+}
+/* Phones: the kinds are an accordion (the first one open); the row's own link still opens the kind's page. */
+@media(max-width:640px) {
+  .directory-columns { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .directory-tool { grid-template-columns: auto minmax(0, 1fr) auto 28px; padding: 2px 14px; border-radius: 12px; }
+  .directory-tool > .tool-name:first-child { grid-column: 1 / 3; }
+  .directory-tool > p { display: none; padding-bottom: 4px; }
+  .directory-tool:has(> .tool-actions[open]) > p { display: block; }
+  .tool-count { display: block; }
+  .tool-actions > summary { display: flex; align-items: center; justify-content: flex-end; position: absolute; inset: 0 0 auto; height: 48px; padding-right: 16px; color: var(--ink-soft); list-style: none; }
+  .tool-actions > .directory-presets { margin-top: 0; }
+  .tool-actions[open] { padding-bottom: 6px; }
+}
 main { max-width: 1072px; padding-inline: 16px; margin: auto; }
 .first-screen { min-height: calc(100svh - 64px); padding-block: 48px 64px; display: flex; flex-direction: column; justify-content: flex-start; gap: 40px; }
 .hero { text-align: left; }
@@ -151,11 +204,32 @@ summary { cursor: pointer; }
 .next-name { display: block; font-weight: 600; }
 .next-line { display: block; color: var(--ink-soft); font-size: .875rem; margin-top: 2px; }
 /* Home tool search and the statement example */
-.tool-search { display: block; max-width: 420px; margin-bottom: 24px; }
-.tool-search input { width: 100%; height: 44px; border: 1px solid var(--line-strong, var(--line)); border-radius: 12px; padding: 0 14px; font: inherit; color: var(--ink); background: var(--paper); }
+.tool-search { display: block; margin-bottom: 16px; }
+.tool-search input { width: 100%; height: 48px; border: 1px solid var(--line-strong, var(--line)); border-radius: 12px; padding: 0 14px; font: inherit; color: var(--ink); background: var(--paper); }
 .tool-search input:focus-visible { outline: 2px solid var(--zap-deep); outline-offset: 2px; }
 .search-empty { color: var(--ink-soft); margin-bottom: 24px; }
 .directory-tool[hidden], .directory-presets li[hidden] { display: none; }
+/* Home under the box: search, "Start here", all kinds, then a quiet strip (brief 2026-11-28, frames 6 and 8). */
+main:not(:has(.home-workspace)) > .first-screen:has(> .index-hero) { min-height: 0; padding-bottom: 0; }
+main > .tool-directory:has(#tool-search) { padding-block: 24px 32px; }
+#all-tools { margin: 32px 0 14px; font-size: 1.25rem; }
+.start-here { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.start-label { margin-right: 4px; font-size: .8125rem; color: var(--ink-soft); }
+.start-here ul { display: contents; list-style: none; }
+.start-here a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: .875rem; font-weight: 500; }
+.start-here a:hover { border-color: var(--ink); text-decoration: none; }
+.tool-directory:has(#tool-search:not(:placeholder-shown)) .start-here { display: none; }
+.home-trust { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; margin-bottom: 48px; padding: 16px 20px; border-radius: 14px; background: var(--mist); font-size: .875rem; }
+.home-trust ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.home-trust strong { display: block; font-weight: 600; }
+.home-trust span { color: var(--ink-soft); font-size: .8125rem; }
+.home-trust a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--zap); font-weight: 600; }
+.home-trust a::after { content: ''; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+main:has(.home-workspace) > .home-trust { display: none; }
+@media (max-width: 640px) {
+  .home-trust, .home-trust ul { grid-template-columns: minmax(0, 1fr); }
+  #all-tools { margin-top: 24px; font-size: 1.125rem; }
+}
 .tool-example { padding-block: 0 32px; }
 .tool-example>h2 { margin-bottom: 16px; }
 .example-pair { display: grid; grid-template-columns: minmax(0, 4fr) 24px minmax(0, 6fr); gap: 12px; align-items: start; }
@@ -235,8 +309,6 @@ main:has(.home-workspace)>.first-screen>.index-hero, main:has(.home-workspace)>.
 @media(max-width:640px) {
   .header-inner { gap: 8px; }
   .tools-panel { position: absolute; top: 100%; right: 0; width: 100%; max-height: calc(100svh - 72px); }
-  .directory-columns { columns: 1; }
-  .directory-presets a { min-height: 44px; }
   .export-controls { width: 100%; }
   .export-controls>button:first-child { flex: 1; }
   .toggle { min-height: 44px; }
@@ -430,7 +502,7 @@ main:has(.home-workspace)>.first-screen>.index-hero, main:has(.home-workspace)>.
   .action-picker .action-card { min-height: 60px; padding: 10px 14px; }
   .file-meta { display: none; }
 }
-@media(min-width:641px) and (max-width:960px) { .directory-columns { columns: 2; } }
+@media(min-width:641px) and (max-width:960px) { .directory-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ── Guided step in a workspace: the question, a result-named button, what you will get ── */
 .step-guide { display: flex; flex-direction: column; gap: 4px; }

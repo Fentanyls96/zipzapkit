@@ -20,7 +20,7 @@ describe('reviewer visual requirements without a browser', () => {
     expect(declaration('.item-name','font-weight')).toBe('600');
     expect(declaration('.item-hint','color')).toBe('var(--ink-soft)');
     expect(declaration('.directory-presets a','min-height')).toBe('44px');
-    expect(declaration('.directory-columns','columns','(max-width:640px)')).toBe('1');
+    expect(declaration('.directory-columns','grid-template-columns','(max-width:640px)')).toBe('minmax(0, 1fr)');
     expect(declaration('.action-picker','grid-template-columns','(max-width:640px)')).toBe('1fr');
     expect(declaration('.action-hint','color')).toBe('var(--ink-soft)');
   });

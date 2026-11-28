@@ -125,5 +125,57 @@
       "compare-csv",
       "csv-to-xlsx"
     ]
+  },
+  {
+    "slug": "check-files-are-not-uploaded",
+    "title": "Confira que seus arquivos não são enviados",
+    "description": "Confira você mesmo que um arquivo processado aqui fica no seu dispositivo: veja a aba Rede do navegador e repita o teste sem conexão.",
+    "answer": "Abra as ferramentas de desenvolvedor do navegador na aba Rede e processe um arquivo na caixa abaixo. Você vai ver a página baixar o próprio código e enviar contagens de uso curtas, mas nenhuma solicitação leva o seu arquivo. Para conferir de novo, desligue a conexão e processe outro arquivo: continua funcionando.",
+    "tool": "compress-jpg",
+    "steps": [
+      "Abra esta página num computador, no Chrome, Edge, Firefox ou Safari. No Safari, ative antes o menu Desenvolvedor nos ajustes.",
+      "Abra as ferramentas de desenvolvedor (F12, ou Option-Command-I no Mac) e escolha a aba Rede.",
+      "Solte uma imagem na caixa abaixo e baixe o resultado.",
+      "Selecione cada solicitação que apareceu e veja o que ela enviou. Nenhuma leva a sua imagem.",
+      "Agora desligue o Wi-Fi ou desconecte o cabo de rede, deixe a página aberta e processe outra imagem.",
+      "Continua funcionando, porque nada precisa ser enviado para lugar nenhum."
+    ],
+    "sections": [
+      {
+        "heading": "O que o teste mostra",
+        "body": "Enquanto a ferramenta trabalha, nenhuma solicitação leva o seu arquivo, o nome dele ou algo lido nele. Se a ferramenta continua funcionando sem conexão, quem fez o trabalho foi o seu navegador, no seu dispositivo."
+      },
+      {
+        "heading": "O que ele não mostra",
+        "body": "A página, os scripts e as fontes são baixados no primeiro carregamento, e o código de uma ferramenta pode ser baixado na primeira vez que você a usa. São downloads para o seu dispositivo. O teste vale para o navegador e os arquivos que você testar; extensões do navegador podem fazer solicitações próprias."
+      },
+      {
+        "heading": "As contagens de uso que você vai ver",
+        "body": "Quando uma ferramenta recebe arquivos, termina ou entrega um download, o navegador envia uma mensagem curta para contar isso. Ela contém o evento, a ferramenta e a ação, nunca nomes de arquivos, conteúdo ou algo lido dos seus arquivos. Nada é enviado enquanto você está offline, nem se o navegador enviar Global Privacy Control ou Do Not Track."
+      },
+      {
+        "heading": "Uma ferramenta que baixa mais",
+        "body": "Extrato bancário para Excel pode precisar baixar partes adicionais da ferramenta depois que a página carrega, como diz a página dela em Detalhes. Para o teste sem conexão, use-a antes uma vez conectado. O seu extrato continua sendo lido no navegador e não é enviado."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Por que aparecem solicitações enquanto a ferramenta trabalha?",
+        "a": "Na primeira vez que você usa uma ferramenta, o navegador baixa o código dela. Também são enviadas contagens de uso curtas, que nunca incluem nomes ou conteúdo de arquivos."
+      },
+      {
+        "q": "Isso prova que nada nunca é enviado?",
+        "a": "Mostra o que aconteceu no seu teste, no seu navegador, com a página como ela é hoje. Repita sempre que quiser ter certeza."
+      },
+      {
+        "q": "Dá para fazer o teste no celular?",
+        "a": "O teste sem conexão funciona no celular: processe um arquivo, ative o modo avião e processe outro. A aba Rede precisa de um computador."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "compress-pdf",
+      "image-convert"
+    ]
   }
 ]

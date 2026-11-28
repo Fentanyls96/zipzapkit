@@ -308,7 +308,7 @@
       "action.images": "画像として書き出す",
       "actionHint.from-images": "画像ごとに、ひとつのページ",
       "action.from-images": "PDFを作成",
-      "actionHint.text": "ファイルごとの結果と、まとめたZIP",
+      "actionHint.text": "ページごとのテキストレイヤー、ZIPも",
       "action.text": "テキストを抽出",
       "actionHint.remove": "不要なページを削除",
       "action.remove": "ページを削除",

@@ -125,5 +125,57 @@
       "compare-csv",
       "csv-to-xlsx"
     ]
+  },
+  {
+    "slug": "check-files-are-not-uploaded",
+    "title": "Verifica che i tuoi file non vengano caricati",
+    "description": "Verifica da solo che un file elaborato qui resta sul tuo dispositivo: guarda la scheda Rete del browser, poi riprova senza connessione.",
+    "answer": "Apri gli strumenti per sviluppatori del browser sulla scheda Rete, poi elabora un file nel riquadro qui sotto. Vedrai la pagina scaricare il proprio codice e inviare brevi conteggi di utilizzo, ma nessuna richiesta contiene il tuo file. Per una seconda verifica, togli la connessione ed elabora un altro file: funziona ancora.",
+    "tool": "compress-jpg",
+    "steps": [
+      "Apri questa pagina su un computer con Chrome, Edge, Firefox o Safari. In Safari, attiva prima il menu Sviluppo nelle impostazioni.",
+      "Apri gli strumenti per sviluppatori (F12, oppure Opzione-Comando-I su Mac) e scegli la scheda Rete.",
+      "Trascina un’immagine nel riquadro qui sotto e scarica il risultato.",
+      "Seleziona ogni richiesta comparsa e guarda cosa ha inviato. Nessuna contiene la tua immagine.",
+      "Ora disattiva il Wi-Fi o scollega il cavo di rete, lascia aperta la pagina ed elabora un’altra immagine.",
+      "Funziona ancora, perché non serve inviare nulla da nessuna parte."
+    ],
+    "sections": [
+      {
+        "heading": "Cosa mostra la verifica",
+        "body": "Mentre lo strumento lavora, nessuna richiesta contiene il tuo file, il suo nome o qualcosa letto da esso. Se lo strumento funziona anche senza connessione, il lavoro l’ha fatto il tuo browser, sul tuo dispositivo."
+      },
+      {
+        "heading": "Cosa non mostra",
+        "body": "La pagina, i suoi script e i suoi font vengono scaricati al primo caricamento, e il codice di uno strumento può essere scaricato la prima volta che lo usi. Sono download verso il tuo dispositivo. La verifica riguarda il browser e i file che provi; le estensioni del browser possono fare richieste proprie."
+      },
+      {
+        "heading": "I conteggi di utilizzo che vedrai",
+        "body": "Quando uno strumento riceve file, termina o ti consegna un download, il browser invia un breve messaggio per contarlo. Contiene l’evento, lo strumento e l’azione, mai nomi di file, contenuti o qualcosa letto dai tuoi file. Non viene inviato nulla mentre sei offline, né se il browser invia Global Privacy Control o Do Not Track."
+      },
+      {
+        "heading": "Uno strumento che scarica di più",
+        "body": "Estratto conto in Excel potrebbe dover scaricare parti aggiuntive dello strumento dopo il caricamento della pagina, come indica la sua pagina in I dettagli. Per la verifica offline, usalo prima una volta con la connessione attiva. Il tuo estratto conto viene comunque letto nel browser e non viene caricato."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Perché vedo richieste mentre uno strumento lavora?",
+        "a": "La prima volta che usi uno strumento, il browser ne scarica il codice. Vengono inviati anche brevi conteggi di utilizzo, che non contengono mai nomi o contenuti dei file."
+      },
+      {
+        "q": "Questo dimostra che non viene mai caricato nulla?",
+        "a": "Mostra cosa è successo nella tua prova, nel tuo browser, con la pagina com’è oggi. Ripetila ogni volta che vuoi esserne sicuro."
+      },
+      {
+        "q": "Posso fare la verifica su un telefono?",
+        "a": "La verifica offline funziona anche sul telefono: elabora un file, attiva la modalità aereo, poi elaborane un altro. Per la scheda Rete serve un computer."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "compress-pdf",
+      "image-convert"
+    ]
   }
 ]

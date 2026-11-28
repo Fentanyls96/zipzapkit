@@ -125,5 +125,57 @@
       "compare-csv",
       "csv-to-xlsx"
     ]
+  },
+  {
+    "slug": "check-files-are-not-uploaded",
+    "title": "Prüfen, dass deine Dateien nicht hochgeladen werden",
+    "description": "Prüf selbst, dass eine Datei, die du hier verarbeitest, auf deinem Gerät bleibt: Sieh dir den Netzwerk-Tab im Browser an und teste dann ohne Verbindung.",
+    "answer": "Öffne die Entwicklertools deines Browsers im Tab Netzwerk und verarbeite dann eine Datei im Feld unten. Du siehst, wie die Seite ihren eigenen Code lädt und kurze Nutzungszahlen sendet, aber keine Anfrage enthält deine Datei. Zur zweiten Prüfung trennst du die Verbindung und verarbeitest eine weitere Datei: Es funktioniert weiterhin.",
+    "tool": "compress-jpg",
+    "steps": [
+      "Öffne diese Seite auf einem Computer in Chrome, Edge, Firefox oder Safari. Aktiviere in Safari zuerst das Menü Entwickler in den Einstellungen.",
+      "Öffne die Entwicklertools (F12 oder Wahl-Befehl-I auf dem Mac) und wähle den Tab Netzwerk.",
+      "Leg ein Bild im Feld unten ab und lade das Ergebnis herunter.",
+      "Wähle jede Anfrage aus, die erschienen ist, und sieh nach, was sie gesendet hat. Keine enthält dein Bild.",
+      "Schalte jetzt das WLAN aus oder zieh das Netzwerkkabel, lass die Seite offen und verarbeite ein weiteres Bild.",
+      "Es funktioniert weiterhin, weil nichts irgendwohin gesendet werden muss."
+    ],
+    "sections": [
+      {
+        "heading": "Was die Prüfung zeigt",
+        "body": "Während das Werkzeug arbeitet, enthält keine Anfrage deine Datei, ihren Namen oder etwas daraus Gelesenes. Funktioniert das Werkzeug auch ohne Verbindung, hat dein Browser die Arbeit erledigt, auf deinem Gerät."
+      },
+      {
+        "heading": "Was sie nicht zeigt",
+        "body": "Die Seite, ihre Skripte und Schriften werden beim ersten Laden heruntergeladen, und der Code eines Werkzeugs wird eventuell bei der ersten Nutzung geladen. Das sind Downloads auf dein Gerät. Die Prüfung gilt für den Browser und die Dateien, die du ausprobierst; Browsererweiterungen können eigene Anfragen senden."
+      },
+      {
+        "heading": "Die Nutzungszahlen, die du siehst",
+        "body": "Wenn ein Werkzeug Dateien annimmt, fertig wird oder dir einen Download bereitstellt, sendet der Browser eine kurze Nachricht, die das zählt. Sie enthält das Ereignis, das Werkzeug und die Aktion, nie Dateinamen, Dateiinhalte oder etwas aus deinen Dateien. Offline wird nichts gesendet, ebenso wenig, wenn dein Browser Global Privacy Control oder Do Not Track sendet."
+      },
+      {
+        "heading": "Ein Werkzeug, das mehr lädt",
+        "body": "Kontoauszug in Excel muss nach dem Laden der Seite eventuell zusätzliche Teile des Werkzeugs herunterladen, wie seine Seite unter Details angibt. Nutze es für die Offline-Prüfung zuerst einmal mit Verbindung. Dein Kontoauszug wird trotzdem in deinem Browser gelesen und nicht hochgeladen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Warum sehe ich Anfragen, während ein Werkzeug arbeitet?",
+        "a": "Bei der ersten Nutzung lädt der Browser den Code des Werkzeugs herunter. Dazu kommen kurze Nutzungszahlen, die nie Dateinamen oder Inhalte enthalten."
+      },
+      {
+        "q": "Beweist das, dass nie etwas hochgeladen wird?",
+        "a": "Es zeigt, was bei deinem Test passiert ist, in deinem Browser und mit der Seite, wie sie heute ist. Wiederhole ihn, wann immer du sicher sein willst."
+      },
+      {
+        "q": "Geht die Prüfung auch auf dem Handy?",
+        "a": "Die Offline-Prüfung geht auch auf dem Handy: Verarbeite eine Datei, schalte den Flugmodus ein und verarbeite eine weitere. Für den Tab Netzwerk brauchst du einen Computer."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "compress-pdf",
+      "image-convert"
+    ]
   }
 ]

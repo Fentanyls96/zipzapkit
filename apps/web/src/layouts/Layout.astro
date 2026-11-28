@@ -88,13 +88,16 @@ const structuredData = Astro.props.structuredData ?? { '@context': 'https://sche
     <script>
       import { createUsage, pageUsageContext } from '../usage';
       import { sweepBrowserFiles } from '@repo/core/browser-cleanup';
-      import { attachToolsMenu } from '../tools-menu';
+      import { attachToolsMenu, attachDirectorySearch } from '../tools-menu';
       import { redirectToPreferredLocale, rememberLocaleChoice } from '../locale-preference';
       import { registerOffline } from '../offline/register';
       if (document.documentElement.dataset.detectLocale) redirectToPreferredLocale();
       if (import.meta.env.PROD) registerOffline();
       createUsage(pageUsageContext()).page();
       document.querySelectorAll<HTMLElement>('[data-tools-menu], [data-language-menu]').forEach(attachToolsMenu);
+      // The home page's tool search: the same filter as the menu's, over the home directory.
+      const search = document.querySelector<HTMLInputElement>('#tool-search');
+      if (search) attachDirectorySearch(search, search.closest('.tool-directory')!);
       document.addEventListener('click', event => {
         const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-locale]');
         if (link) rememberLocaleChoice(link.dataset.locale!);

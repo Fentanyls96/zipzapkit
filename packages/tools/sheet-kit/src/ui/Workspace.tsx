@@ -59,7 +59,8 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
   function invalidate(){generation.current++;if(outputRef.current){void host.files.remove(outputRef.current.id);outputRef.current=undefined;}setOutput(undefined);setResultPreview(undefined);setSummary({});setError('');setDetail('');onStateChange?.('idle');}
   function change(key:string,value:JsonValue){invalidate();setParams(current=>({...current,[key]:value}));}
   function toggle(key:string,value:string,all:string[]){const current=selected(key);const values=current.length?current:all;const next=values.includes(value)?values.filter(item=>item!==value):[...values,value];if(!next.length){setError(u.noSelection!);return;}if(key==='sheets'&&!next.includes(active))setActive(next[0]!);change(key,JSON.stringify(next));}
-  function move(from:number,to:number){if(to<0||to>=inputs.length)return;invalidate();setInputs(current=>{const next=[...current];next.splice(to,0,next.splice(from,1)[0]!);return next;});}
+  // A changed file list is read again; mark it loading now so the primary button is never enabled before that read.
+  function move(from:number,to:number){if(to<0||to>=inputs.length)return;invalidate();setLoading(true);setInputs(current=>{const next=[...current];next.splice(to,0,next.splice(from,1)[0]!);return next;});}
   async function run(){
     if(runLock.current||loading||counting)return;runLock.current=true;setBusy(true);setError('');setDetail('');onStateChange?.('working');
     const token=++generation.current;
@@ -110,7 +111,7 @@ function BaseWorkspace({host,scene,duration,onStateChange,onOptionsChange}:{host
   const stripMeta=table?[tableStatus(table),...(detection?[detection.bom?u.bom!:l[detection.encoding]??detection.encoding,l[detection.delimiter]??detection.delimiter]:[])].join(messages.selectionSeparator):undefined;
   const tablesOf=(ref:ArtifactRef)=>tables.filter(item=>item.id===ref.id||item.id.startsWith(ref.id+':'));
   const removable=inputs.length>(mode==='combine'?2:1);
-  function remove(index:number){invalidate();setInputs(current=>current.filter((_,i)=>i!==index));}
+  function remove(index:number){invalidate();setLoading(true);setInputs(current=>current.filter((_,i)=>i!==index));}
   return <section className="workspace-result tool-layout sheet-workspace" aria-label={u.workspace}>
     <div className="tool-files">
       {inputs.length>1?<>

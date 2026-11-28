@@ -1136,7 +1136,7 @@ export const manifest: ToolManifest = {
         "actionHint.organise": "Reorder, rotate, duplicate or remove", "action.organise": "Organise pages",
         "actionHint.images": "A PNG or JPG for each page", "action.images": "Export images",
         "actionHint.from-images": "One page per picture", "action.from-images": "Make PDF",
-        "actionHint.text": "One result per file, plus a ZIP", "action.text": "Get the text",
+        "actionHint.text": "Text layer by page, plus a ZIP", "action.text": "Get the text",
         "actionHint.remove": "Drop the pages you don't need", "action.remove": "Remove pages",
         "actionHint.extract": "Keep only the pages you pick", "action.extract": "Extract pages",
         "bubbleIdle": "Drop your files",

@@ -846,6 +846,11 @@ export const cases = [
   { id: 'guide-merge-csv', slug: 'guides/merge-csv-files-different-columns', files: [csv('orders.csv', 'id,name,amount\n001,Tea,12\n'), csv('extra.csv', 'amount;id\n3;002\n')], check: ({ downloads }) => {
     assert.deepEqual(csvDownload(downloads), [['id', 'name', 'amount'], ['001', 'Tea', '12'], ['002', '', '3']]);
   } },
+  // The check-it-yourself guide: its tool works with the network cut after the page has loaded (AGENTS.md rule 4).
+  { id: 'guide-check-not-uploaded-offline', slug: 'guides/check-files-are-not-uploaded', before: offlineDrop([[pdf('pixel.jpg'), 'image/jpeg']]), check: async ({ downloads, page }) => {
+    await imageCheck('jpeg', 1, 1, red)({ downloads });
+    assert.deepEqual(offlineFailures.get(page), []);
+  } },
   { id: 'text-to-markdown', slug: 'text-to-markdown', files: [inline('settings.json', '{\r\n  "name": "Field notes",\r\n  "ticks": "```"\r\n}\r\n', 'application/json')], check: ({ downloads }) => {
     assert.equal(textOf(named(downloads, /^settings\.md$/)), '````json\n{\n  "name": "Field notes",\n  "ticks": "```"\n}\n````\n');
   } },
@@ -876,6 +881,74 @@ export const cases = [
     assert.match(await page.locator('.tool-directory .directory-presets li:visible').allInnerTexts().then(items => items.join(' ')), /Merge/);
     await page.fill('#tool-search', 'zzzz'); assert.equal(await shown(), 0); assert.ok(await page.locator('#tool-search-empty').isVisible(), 'the empty note shows');
     await page.fill('#tool-search', ''); assert.equal(await shown(), all); assert.ok(await page.locator('#tool-search-empty').isHidden());
+  } },
+  // Home and Tools menu by kind (brief 2026-11-28, frames 6-8): search under the box, Start here, one card per kind,
+  // every action link still in the page, a quiet strip linking the check-it-yourself guide.
+  { id: 'home-kinds-desktop', slug: '', path: '/', downloads: false, until: async page => (await page.locator('#tool-search').count()) > 0, check: async ({ page }) => {
+    const box = await page.locator('.box-face').boundingBox(), search = await page.locator('#tool-search').boundingBox();
+    assert.ok(search.y > box.y + box.height && search.y - (box.y + box.height) < 160, 'the search sits directly under the box');
+    assert.ok(search.width > box.width * .9, 'the search is full width');
+    assert.deepEqual(await page.locator('.start-here a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+      ['/merge-pdf/', '/compress-pdf/', '/pdf-to-jpg/', '/image-convert/', '/compress-jpg/', '/docx-to-markdown/', '/xlsx-to-csv/', '/qr-code-generator/', '/bank-pdf-to-excel/']);
+    const cards = page.locator('.tool-directory .directory-tool');
+    assert.equal(await cards.count(), 10);
+    for (let index = 0; index < 10; index++) {
+      const card = cards.nth(index);
+      assert.ok(await card.locator('.directory-presets a:visible').count() <= 4, 'at most four actions show on a card');
+      assert.equal(await card.locator('.directory-more[open]').count(), 0, 'the rest stays folded');
+    }
+    // No link disappears: the home page holds every kind and action link the menu holds.
+    const hrefs = selector => page.locator(selector).evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href')))].sort());
+    assert.deepEqual(await hrefs('.tool-directory .directory-columns a'), await hrefs('[data-tools-menu] .directory-columns a'));
+    const pdf = page.locator('.tool-directory .directory-tool').filter({ has: page.getByTestId('tool-pdf-kit') });
+    await pdf.locator('.directory-more > summary').click();
+    assert.ok(await pdf.locator('.directory-presets a:visible').count() > 4, 'All actions shows the rest in place');
+    assert.equal(await page.locator('.home-trust a').getAttribute('href'), '/guides/check-files-are-not-uploaded/');
+    assert.equal((await page.locator('.home-trust a').innerText()).trim(), 'How to check this yourself');
+  } },
+  { id: 'home-kinds-phone', slug: '', path: '/', viewport: { width: 375, height: 812 }, downloads: false, until: async page => (await page.locator('#tool-search').count()) > 0, check: async ({ page }) => {
+    const kinds = page.locator('.tool-directory .tool-actions');
+    await page.waitForFunction(() => document.querySelectorAll('.tool-directory .tool-actions[open]').length === 1);
+    assert.equal(await kinds.first().getAttribute('open'), '', 'the first kind is open');
+    const second = page.locator('.tool-directory .directory-tool').nth(1);
+    assert.equal(await second.locator('.directory-presets a:visible').count(), 0, 'other kinds are folded');
+    const summary = second.locator('.tool-actions > summary'), size = await summary.boundingBox();
+    await summary.click({ position: { x: size.width - 16, y: size.height / 2 } }); // the chevron end of the row; the name opens the kind's page
+    assert.ok(await second.locator('.directory-presets a:visible').count() > 0, 'tapping a kind opens it');
+    for (const selector of ['#tool-search', '.start-here a', '.tool-directory .tool-name', '.tool-directory .tool-actions > summary', '.home-trust a']) {
+      for (const height of await page.locator(selector).evaluateAll(nodes => nodes.filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect().height))) assert.ok(height >= 40, `${selector} is ${height}px tall`);
+    }
+  } },
+  { id: 'menu-two-panes', slug: '', path: '/pdf-kit/', viewport: { width: 1280, height: 600 }, downloads: false, until: async page => (await page.locator('[data-tools-menu][data-enhanced]').count()) > 0, check: async ({ page }) => {
+    const menu = page.locator('[data-tools-menu]'), panel = menu.locator('.tools-panel');
+    await menu.getByRole('button', { name: 'Tools', exact: true }).hover();
+    await page.waitForFunction(() => document.querySelector('[data-tools-menu]').dataset.open === 'true');
+    const rect = await panel.boundingBox();
+    assert.ok(rect.y + rect.height <= 600, 'the menu is never taller than the viewport');
+    const pane = kind => menu.locator('.directory-tool').filter({ has: page.getByTestId(`tool-${kind}`) }).locator('.tool-actions');
+    assert.ok(await pane('pdf-kit').isVisible(), 'the current page’s kind is shown first');
+    assert.equal(await pane('pdf-kit').locator('.directory-presets a:visible').count(), 16, 'the right pane lists all its actions');
+    await menu.getByTestId('tool-image-convert').hover();
+    await page.waitForFunction(() => document.querySelector('[data-testid=tool-image-convert]').closest('.directory-tool').hasAttribute('data-active'));
+    assert.ok(await pane('image-convert').isVisible() && !(await pane('pdf-kit').isVisible()), 'pointing at a kind shows its actions');
+    const line = await pane('image-convert').locator('.item-hint').first().innerText();
+    assert.ok(line.length > 0);
+    await menu.locator('input[type=search]').fill('json');
+    const shown = await menu.locator('.directory-tool:visible').count();
+    assert.ok(shown > 0 && shown < 10, `search narrows the kinds (${shown})`);
+    for (const text of await menu.locator('.tool-actions:visible .directory-presets li:visible').allInnerTexts()) assert.match(text, /json/i);
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getByRole('button', { name: 'Tools', exact: true }).evaluate(node => node === document.activeElement), true, 'Escape returns focus');
+    assert.equal(await menu.getAttribute('data-open'), 'false');
+  } },
+  { id: 'menu-phone-accordion', slug: '', path: '/', viewport: { width: 375, height: 812 }, downloads: false, until: async page => (await page.locator('[data-tools-menu][data-enhanced]').count()) > 0, check: async ({ page }) => {
+    const menu = page.locator('[data-tools-menu]');
+    await menu.getByRole('button', { name: 'Tools', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('[data-tools-menu]').dataset.open === 'true');
+    assert.equal(await menu.locator('.tool-actions[open]').count(), 1, 'one kind open, as on the home page');
+    const rect = await menu.locator('.tools-panel').boundingBox();
+    assert.ok(rect.x >= 0 && rect.x + rect.width <= 375, 'the menu fits the phone width');
+    for (const height of await menu.locator('.tool-name, .tool-actions[open] .directory-presets a').evaluateAll(nodes => nodes.filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect().height))) assert.ok(height >= 40, `menu control is ${height}px tall`);
   } },
   { id: 'home-drag-shows-count-and-kinds', slug: '', path: '/', downloads: false, until: async page => !(await page.locator('[data-testid=file-input]').isDisabled()), check: async ({ page }) => {
     await page.evaluate(() => { const data = new DataTransfer(); data.items.add(new File(['%PDF-1.7'], 'a.pdf', { type: 'application/pdf' })); data.items.add(new File(['x'], 'b.png', { type: 'image/png' })); data.items.add(new File(['a,b'], 'c.csv', { type: 'text/csv' })); document.querySelector('[data-testid=box-drop-target]').dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: data })); });
@@ -1443,10 +1516,16 @@ export const cases = [
     await page.waitForSelector('.sheet-workspace .tool-file-card');
     assert.equal(await page.locator('.tool-file-card').count(), 2);
     assert.deepEqual(await page.locator('.tool-num').allTextContents(), ['1', '2']);
-    await page.getByRole('button', { name: 'Move after', exact: true }).first().click();
+    // The new order is read again before the work can start: the button is disabled in the same moment as the move.
+    // React applies the click's update in a microtask; the re-read needs a worker round trip, so one microtask later
+    // the button must already be disabled.
+    const disabledAtMove = await page.evaluate(async () => {
+      [...document.querySelectorAll('button')].find(button => button.textContent.trim() === 'Move after').click();
+      await Promise.resolve();
+      return document.querySelector('.tool-side-foot button.primary').disabled;
+    });
     assert.deepEqual(await page.locator('.tool-file-name').allTextContents(), ['b.csv', 'a.csv']);
-    // The new order is read again before the work can start.
-    await page.waitForTimeout(300);
+    assert.ok(disabledAtMove, 'the primary button waits for the re-read');
     await page.waitForFunction(() => !/Opening rows|Reading/.test(document.querySelector('.tool-side h2[role=status]')?.textContent ?? '') && !document.querySelector('.tool-side-foot button.primary')?.disabled);
     await toolLayout(page);
   }, check: ({ downloads }) => { const text = textOf(named(downloads, /\.csv$/)); assert.ok(text.indexOf('Rent') >= 0 && text.indexOf('Rent') < text.indexOf('Tea'), 'tables combine in the order shown'); } },

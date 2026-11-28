@@ -125,5 +125,57 @@
       "compare-csv",
       "csv-to-xlsx"
     ]
+  },
+  {
+    "slug": "check-files-are-not-uploaded",
+    "title": "Comprueba que tus archivos no se suben",
+    "description": "Comprueba tú mismo que un archivo que procesas aquí no sale de tu dispositivo: mira la pestaña Red del navegador y repite la prueba sin conexión.",
+    "answer": "Abre las herramientas para desarrolladores de tu navegador en la pestaña Red y procesa un archivo en el cuadro de abajo. Verás que la página descarga su propio código y envía recuentos de uso breves, pero ninguna solicitud lleva tu archivo. Como segunda prueba, desconéctate y procesa otro archivo: sigue funcionando.",
+    "tool": "compress-jpg",
+    "steps": [
+      "Abre esta página en un ordenador con Chrome, Edge, Firefox o Safari. En Safari, activa antes el menú Desarrollo en sus ajustes.",
+      "Abre las herramientas para desarrolladores (F12, u Opción-Comando-I en un Mac) y elige la pestaña Red.",
+      "Suelta una imagen en el cuadro de abajo y descarga el resultado.",
+      "Selecciona cada solicitud que haya aparecido y mira qué envió. Ninguna lleva tu imagen.",
+      "Ahora apaga el Wi-Fi o desconecta el cable de red, deja la página abierta y procesa otra imagen.",
+      "Sigue funcionando, porque no hace falta enviar nada a ninguna parte."
+    ],
+    "sections": [
+      {
+        "heading": "Qué demuestra la prueba",
+        "body": "Mientras la herramienta trabaja, ninguna solicitud lleva tu archivo, su nombre ni nada leído de él. Si la herramienta sigue funcionando sin conexión, el trabajo lo hizo tu navegador, en tu dispositivo."
+      },
+      {
+        "heading": "Qué no demuestra",
+        "body": "La página, sus scripts y sus fuentes se descargan cuando se carga por primera vez, y el código de una herramienta puede descargarse la primera vez que la usas. Son descargas hacia tu dispositivo. La prueba cubre el navegador y los archivos que pruebes; las extensiones del navegador pueden hacer sus propias solicitudes."
+      },
+      {
+        "heading": "Los recuentos de uso que verás",
+        "body": "Cuando una herramienta recibe archivos, termina o te entrega una descarga, el navegador envía un mensaje breve para contarlo. Contiene el evento, la herramienta y la acción, nunca nombres ni contenidos de archivos ni nada leído de ellos. No se envía nada mientras estás sin conexión, ni si tu navegador envía Global Privacy Control o Do Not Track."
+      },
+      {
+        "heading": "Una herramienta que descarga más",
+        "body": "Extracto bancario a Excel puede necesitar descargar partes adicionales de la herramienta después de cargar la página, como indica su página en Detalles. Para la prueba sin conexión, úsala antes una vez con conexión. Tu extracto se sigue leyendo en tu navegador y no se sube."
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿Por qué veo solicitudes mientras trabaja una herramienta?",
+        "a": "La primera vez que usas una herramienta, el navegador descarga su propio código. También se envían recuentos de uso breves, que nunca incluyen nombres ni contenidos de archivos."
+      },
+      {
+        "q": "¿Esto demuestra que nunca se sube nada?",
+        "a": "Muestra lo que pasó en tu prueba, en tu navegador y con la página tal como es hoy. Repítela siempre que quieras estar seguro."
+      },
+      {
+        "q": "¿Puedo hacer la prueba en un móvil?",
+        "a": "La prueba sin conexión funciona en un móvil: procesa un archivo, activa el modo avión y procesa otro. La pestaña Red necesita un ordenador."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "compress-pdf",
+      "image-convert"
+    ]
   }
 ]

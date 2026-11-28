@@ -8,8 +8,10 @@ import ToolDirectory from './ToolDirectory.astro';
 ---
 <div class="tools-menu" data-tools-menu>
   <button class="tools-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-panel">{m.tools}</button>
-  <div class="tools-panel" id="tools-panel" aria-label={m.inTheBox}>
+  <div class="tools-panel kinds-panel" id="tools-panel" aria-label={m.inTheBox}>
     <div class="menu-heading"><span>{m.inTheBox}</span></div>
+    <label class="tool-search menu-search"><span class="sr-only">{m.searchTools}</span><input type="search" placeholder={m.searchTools} autocomplete="off" /></label>
+    <p class="search-empty" data-search-empty role="status" hidden>{m.searchEmpty}</p>
     <ToolDirectory locale={locale} manifests={toolCatalog.map(entry => entry.manifest)} />
     <a class="menu-home" href={localePath(locale, "/")}>{m.menuHome}</a>
   </div>

@@ -73,12 +73,59 @@ it('fits twelve fake tools into a 1280×720 viewport using the emitted CSS caps'
   const root=markup(fake);expect(root.querySelectorAll('.directory-tools.scrolls')).toHaveLength(1);expect(root.querySelectorAll('a')).toHaveLength(12);
   const css=postcss.parse(readFileSync('apps/web/src/styles/global.css','utf8'));
   const get=(selector:string,property:string)=>{let value='';css.walkRules(rule=>{if(rule.selector===selector&&rule.parent?.type==='root')rule.walkDecls(property,decl=>{value=decl.value;});});return value;};
-  // The whole panel scrolls inside the viewport; columns flow by file type.
+  // The panel stays inside the viewport. Wider screens: two panes at a capped height, each scrolling on its own
+  // (brief 2026-11-28, frame 7); phones keep the scrolling sheet. Home cards sit in four columns.
   expect(get('.tools-panel','overflow')).toBe('auto');
   expect(get('.tools-panel','width')).toBe('min(1040px, calc(100vw - 32px))');
   expect(get('.tools-panel','max-height')).toBe('calc(100svh - 88px)');
   expect(Number.parseFloat(get('.site-header','height'))+8+16).toBeLessThanOrEqual(88);
-  expect(get('.directory-columns','columns')).toBe('4');
-  expect(get('.directory-tool','break-inside')).toBe('avoid');
+  const wide=(selector:string,property:string)=>{let value='';css.walkAtRules('media',media=>{if(media.params==='(min-width: 641px)')media.walkRules(rule=>{if(rule.selector===selector)rule.walkDecls(property,decl=>{value=decl.value;});});});return value;};
+  expect(wide('.tools-panel.kinds-panel','height')).toBe('min(560px, calc(100svh - 88px))');
+  expect(wide('.tools-panel.kinds-panel','overflow')).toBe('hidden');
+  expect(wide('.kinds-panel .directory-columns','overflow')).toBe('auto');
+  let pane='';css.walkRules(rule=>{if(rule.selector.startsWith('.kinds-panel .directory-tool[data-active] > .tool-actions'))rule.walkDecls('overflow',decl=>{pane=decl.value;});});expect(pane).toBe('auto');
+  expect(get('.directory-columns','grid-template-columns')).toBe('repeat(4, minmax(0, 1fr))');
   expect(readFileSync('apps/web/src/styles/global.css','utf8')).toContain('.tools-menu:not([data-enhanced]):is(:hover,:focus-within)');
+});
+
+// Home and menu by kind (brief 2026-11-28): lead actions, the rest in a closed "All N", one data source for picks.
+it('leads each kind with its picked actions and keeps every other action in a closed All N disclosure',async()=>{
+  const {leadActions,leadCount,startHere}=await import('../apps/web/src/directory-picks');
+  const {startHereLinks}=await import('../apps/web/src/tool-directory');
+  const {toolRoutes}=await import('../apps/web/src/catalog');
+  const root=markup(manifests);
+  expect(root.querySelectorAll('.directory-tool')).toHaveLength(manifests.length);
+  for(const tool of manifests){
+    const item=root.querySelector(`[data-testid="tool-${tool.id}"]`)!.closest('li')!,count=tool.actions.length||tool.presets.length;
+    const lead=[...item.querySelectorAll(':scope > .tool-actions > .directory-presets a')],more=item.querySelector<HTMLDetailsElement>('.directory-more');
+    expect(lead).toHaveLength(Math.min(count,leadCount));
+    expect(lead.map(link=>link.querySelector('.item-name')?.textContent)).toEqual((leadActions[tool.id]??[]).slice(0,leadCount).map(id=>tool.content.en.ui[`action.${id}`]));
+    expect(item.querySelector('.tool-count')!.textContent).toBe(String(count));
+    if(count>leadCount){expect(more!.hasAttribute('open')).toBe(false);expect(more!.querySelector('summary')!.textContent).toBe(m.allActions.replace('{n}',String(count)));expect(more!.querySelectorAll('a')).toHaveLength(count-leadCount);}
+    else expect(more).toBeNull();
+  }
+  const start=startHereLinks(toolRoutes);
+  expect(start.map(link=>link.href)).toEqual(startHere.map(slug=>`/${slug}/`));
+  for(const link of start)expect(link.title).toBeTruthy();
+});
+it('shows the kind that holds focus, opens its disclosures before arrow focus, and filters from the menu search',()=>{
+  document.body.innerHTML=`<div data-tools-menu><button aria-haspopup="true" aria-expanded="false">${m.tools}</button><div class="tools-panel"><label><input type="search"></label><p data-search-empty hidden>${m.searchEmpty}</p>${renderToolDirectory(manifests)}<a href="/">${m.menuHome}</a></div></div>`;
+  const root=document.querySelector<HTMLElement>('[data-tools-menu]')!;dispose=attachToolsMenu(root);
+  const kinds=[...root.querySelectorAll<HTMLElement>('.directory-tool')],active=()=>kinds.filter(kind=>kind.hasAttribute('data-active'));
+  expect(active()).toEqual([]); // CSS shows the current page's kind, or the first, until one is chosen
+  expect([...root.querySelectorAll<HTMLDetailsElement>('.directory-more')].every(details=>details.open)).toBe(true);
+  kinds[1]!.querySelector<HTMLAnchorElement>('.tool-name')!.focus();expect(active()).toEqual([kinds[1]]);
+  const more=kinds[0]!.querySelector<HTMLDetailsElement>('.directory-more')!,last=[...more.querySelectorAll('a')].at(-1)!,after=[...root.querySelectorAll('a')];
+  after[after.indexOf(last)+1]!.focus();fireEvent.keyDown(document.activeElement!,{key:'ArrowUp'});
+  expect(document.activeElement).toBe(last);expect(active()).toEqual([kinds[0]]);
+  // A link inside a closed disclosure (a folded phone accordion) is skipped rather than focused invisibly.
+  more.open=false;after[after.indexOf(last)+1]!.focus();fireEvent.keyDown(document.activeElement!,{key:'ArrowUp'});
+  expect(more.contains(document.activeElement)).toBe(false);
+  const input=root.querySelector('input')!,empty=root.querySelector<HTMLElement>('[data-search-empty]')!;
+  fireEvent.input(input,{target:{value:'zzzz'}});expect(kinds.every(kind=>kind.hidden)).toBe(true);expect(empty.hidden).toBe(false);
+  fireEvent.input(input,{target:{value:'json'}});
+  const shown=kinds.filter(kind=>!kind.hidden);expect(shown.length).toBeGreaterThan(0);expect(shown.length).toBeLessThan(kinds.length);expect(empty.hidden).toBe(true);
+  expect(shown).toContain(active()[0]);
+  for(const kind of shown)for(const item of kind.querySelectorAll<HTMLElement>('.directory-presets li:not([hidden])'))expect(item.textContent!.toLowerCase()).toContain('json');
+  fireEvent.input(input,{target:{value:''}});expect(kinds.every(kind=>!kind.hidden)).toBe(true);
 });

@@ -308,7 +308,7 @@
       "action.images": "导出图片",
       "actionHint.from-images": "每张图片一页",
       "action.from-images": "图片转 PDF",
-      "actionHint.text": "每个文件各出一份，另附 ZIP",
+      "actionHint.text": "按页提取文字层，另附 ZIP",
       "action.text": "提取文字",
       "actionHint.remove": "删掉不需要的页面",
       "action.remove": "删除页面",

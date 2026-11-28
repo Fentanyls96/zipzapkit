@@ -24,7 +24,7 @@
   "extensions": "対応する拡張子",
   "outputs": "出力形式",
   "unsupportedInputs": "この一覧にない入力形式は受け付けません。",
-  "unsupportedOutputs": "この一覧にない出力形式は宣言されていません。",
+  "unsupportedOutputs": "この一覧にない出力形式には対応していません。",
   "maxFiles": "一度に扱える最大ファイル数",
   "maxBytes": "最大ファイルサイズ",
   "freeLimits": "無料利用の上限",

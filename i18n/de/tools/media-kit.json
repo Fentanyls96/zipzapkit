@@ -197,7 +197,7 @@
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "input-unsupported": "Diese Datei oder Spur ließ sich nicht öffnen. Versuch eine unterstützte Datei.",
+      "input-unsupported": "Diese Datei oder Spur ließ sich nicht öffnen. Versuch es mit einer unterstützten Datei.",
       "decode-unavailable": "Dein Browser konnte eine Spur in dieser Datei nicht dekodieren.",
       "codec-not-allowed-in-container": "Der gewählte Dateityp kann diese Spuren nicht aufnehmen. Wähle einen anderen Dateityp.",
       "audio-encode-unavailable": "Dein Browser kann dieses Audioformat mit diesen Einstellungen nicht erstellen.",
@@ -205,7 +205,7 @@
       "codec-unavailable": "Dein Browser kann diese Datei mit diesen Einstellungen nicht verarbeiten.",
       "gif-limit": "Wähle einen Bereich innerhalb des Videos und halte das GIF innerhalb der genannten Grenzen.",
       "storage-required": "Der lokale Speicher ist nicht verfügbar oder voll. Gib Speicherplatz frei oder wähle eine kleinere Datei.",
-      "cancelled": "Verarbeitung angehalten.",
+      "cancelled": "Verarbeitung gestoppt.",
       "invalid-options": "Prüf die Einstellungen und versuch es noch einmal.",
       "internal-error": "Diese Datei konnte nicht fertiggestellt werden. Versuch es noch einmal.",
       "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut aus.",
@@ -248,7 +248,7 @@
       "h1": "Video kürzen",
       "tagline": "Behalte den Teil, den du willst",
       "description": "Kürze ein Video an einem Keyframe oder wähle „Exakt kürzen“ und sieh, wo der gespeicherte Clip beginnt und endet.",
-      "answer": "„Video schnell kürzen“ speichert einen Clip ohne Neukodierung, daher bleiben Bild- und Tonqualität wie im Original. Der Clip beginnt am nächstgelegenen Keyframe an oder vor deinem gewählten Start, und der tatsächliche Bereich wird angezeigt. Wähle „Exakt kürzen“, um den Clip zu den eingegebenen Zeiten neu zu kodieren. Untertitel und beschreibende Tags werden entfernt.",
+      "answer": "„Video schnell kürzen“ speichert einen Clip ohne Neukodierung, daher bleiben Bild- und Tonqualität wie im Original. Der Clip beginnt am nächstgelegenen Keyframe an deinem gewählten Start oder davor, und der tatsächliche Bereich wird angezeigt. Wähle „Exakt kürzen“, um den Clip zu den eingegebenen Zeiten neu zu kodieren. Untertitel und beschreibende Tags werden entfernt.",
       "steps": [
         "Wähle ein Video.",
         "Gib Start- und Endzeit ein.",
@@ -257,7 +257,7 @@
       "faq": [
         {
           "q": "Warum hat sich die Startzeit verschoben?",
-          "a": "Ab einem Keyframe kann die Wiedergabe für sich allein beginnen. „Schnell kürzen“ nutzt den nächstgelegenen Keyframe an oder vor deinem gewählten Start."
+          "a": "Ab einem Keyframe kann die Wiedergabe für sich allein beginnen. „Schnell kürzen“ nutzt den nächstgelegenen Keyframe an deinem gewählten Start oder davor."
         },
         {
           "q": "Was passiert mit den Dateiinfos?",

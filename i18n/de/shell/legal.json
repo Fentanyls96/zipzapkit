@@ -27,7 +27,7 @@
         "id": "review",
         "title": "Prüfe jedes Ergebnis",
         "paragraphs": [
-          "Der Parser kann sich irren. Datumsangaben, Beschreibungen, Beträge, Buchungsrichtungen und die Spaltenerkennung können Fehler oder Auslassungen enthalten. Ein übereinstimmender Saldo prüft die Rechnung; er beweist nicht, dass der Kontoauszug richtig gelesen wurde.",
+          "Der Parser kann sich irren. Datumsangaben, Beschreibungen, Beträge, Buchungsrichtungen und die Spaltenerkennung können Fehler oder Auslassungen enthalten. Stimmt der Saldo überein, geht die Rechnung auf; das beweist nicht, dass der Kontoauszug richtig gelesen wurde.",
           "Prüfe die Vorschau und jeden Export anhand des ursprünglichen Kontoauszugs, bevor du die Ergebnisse verwendest oder weitergibst. Ob das Ergebnis für deinen Zweck geeignet ist, entscheidest du in eigener Verantwortung.",
           "Das Werkzeug wird im vorliegenden Zustand bereitgestellt, ohne Gewähr für Richtigkeit, Vollständigkeit oder Eignung. Es ist keine Buchhaltungs-, Steuer- oder Rechtsberatung."
         ]

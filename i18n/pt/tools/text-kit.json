@@ -183,7 +183,7 @@
       "text/markdown": "Markdown",
       "text/html": "HTML",
       "text/calendar": "iCalendar",
-      "application/x-ipynb+json": "Notebook do Jupyter",
+      "application/x-ipynb+json": "Notebook Jupyter",
       "text/*": "Outros formatos de texto",
       "dropHint.application/x-subrip": "Legendas SRT",
       "dropHint.text/vtt": "Legendas WebVTT",
@@ -598,7 +598,7 @@
       ]
     },
     "yaml-to-json": {
-      "title": "Converter YAML para JSON",
+      "title": "YAML para JSON",
       "h1": "YAML para JSON",
       "tagline": "Mantenha seus dados por perto",
       "description": "Converta YAML para JSON no seu dispositivo. Escolha YAML 1.2 ou 1.1 e mantenha os inteiros grandes.",

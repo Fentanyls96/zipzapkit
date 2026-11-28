@@ -662,7 +662,7 @@
       "title": "SVG to PNG",
       "h1": "SVG to PNG",
       "tagline": "Give your SVG a pixel size",
-      "description": "Render an SVG as PNG at the width and height you choose. Scripts, styles and external references are removed before the platform renders it. Choose several SVG files for separate PNG results and a ZIP.",
+      "description": "Render an SVG as PNG at the width and height you choose. Scripts and external references are removed first. Several files arrive in a ZIP.",
       "steps": [
         "Choose a plain SVG file.",
         "Set the PNG width and height.",

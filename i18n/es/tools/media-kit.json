@@ -95,7 +95,7 @@
       "action.trim": "Recortar video",
       "actionHint.trim": "Conserva la parte del video que quieres",
       "action.remove-audio": "Quitar audio",
-      "actionHint.remove-audio": "Guarda la imagen sin sonido",
+      "actionHint.remove-audio": "Guarda el video sin sonido",
       "action.extract-audio": "Extraer audio",
       "actionHint.extract-audio": "Guarda el sonido en un archivo aparte",
       "action.audio-convert": "Convertir audio",
@@ -307,7 +307,7 @@
       "title": "Extraer el audio de un video",
       "h1": "Extrae el audio de un video",
       "tagline": "Guarda el sonido original",
-      "description": "Guarda la pista de audio principal en tu dispositivo con su codificación original, en AAC o en Opus.",
+      "description": "Guarda la pista de audio principal en tu dispositivo con su codificación original o en AAC u Opus.",
       "answer": "Al extraer el audio, la pista principal se guarda en un archivo aparte en tu dispositivo. Copia la pista original para conservar su calidad o elige AAC u Opus si tu navegador lo admite. El resultado no incluye imagen, subtítulos ni etiquetas descriptivas. Revisa las opciones de formato antes de extraer.",
       "steps": [
         "Elige un archivo con sonido.",

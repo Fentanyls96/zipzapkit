@@ -52,7 +52,7 @@
     "tool": "merge-pdf",
     "steps": [
       "Solte na caixa os PDFs e as imagens JPG ou PNG que quiser incluir.",
-      "Use “Mover antes” e “Mover depois” para definir a ordem.",
+      "Use “Mover para antes” e “Mover para depois” para definir a ordem.",
       "Junte os arquivos e baixe o PDF combinado."
     ],
     "sections": [
@@ -89,12 +89,12 @@
     "slug": "merge-csv-files-different-columns",
     "title": "Juntar arquivos CSV pelos cabeçalhos das colunas",
     "description": "Junte várias tabelas CSV em uma só, combinando as colunas pelo cabeçalho, para que colunas em outra ordem ou faltando fiquem no lugar certo.",
-    "answer": "Solte os arquivos na caixa abaixo e escolha juntá-los. As colunas são combinadas pelo cabeçalho, não pela posição, então um arquivo com as mesmas colunas em outra ordem fica alinhado corretamente. Se um arquivo não tem alguma coluna, ela fica em branco nas linhas dele, e o resultado é uma única tabela.",
+    "answer": "Solte os arquivos na caixa abaixo e escolha combiná-los. As colunas são combinadas pelo cabeçalho, não pela posição, então um arquivo com as mesmas colunas em outra ordem fica alinhado corretamente. Se um arquivo não tem alguma coluna, ela fica em branco nas linhas dele, e o resultado é uma única tabela.",
     "tool": "merge-csv",
     "steps": [
       "Solte dois ou mais arquivos CSV.",
       "Confira a prévia: cada cabeçalho aparece uma vez.",
-      "Junte e baixe a tabela única."
+      "Combine e baixe a tabela única."
     ],
     "sections": [
       {

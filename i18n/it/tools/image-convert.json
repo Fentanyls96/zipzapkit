@@ -41,7 +41,7 @@
         "a": "Il peso dipende da immagine, formato, qualità e browser; un risultato può essere più pesante. JPG e WebP possono perdere dettaglio, quindi confronta l’anteprima."
       },
       {
-        "q": "Cosa succede se un’immagine non riesce?",
+        "q": "Cosa succede se un’immagine dà errore?",
         "a": "Le altre immagini proseguono. «Ricomincia» annulla il gruppo e ne cancella i risultati."
       },
       {
@@ -207,8 +207,8 @@
       "menuBadge": "IMG",
       "actionHint.convert": "JPG, PNG o WebP, anche ridimensionate e compresse",
       "action.convert": "Convertire immagini",
-      "accountRequirement": "Nessun account necessario.",
-      "browserStorage": "I file temporanei usano lo spazio di archiviazione del browser o la memoria della pagina. «Ricomincia» prova a cancellarli; le schede chiuse possono lasciare file fino a una visita successiva. L’accesso a pagamento salva anche dati di licenza e di acquisto.",
+      "accountRequirement": "Non serve un account.",
+      "browserStorage": "I file temporanei usano l’archiviazione del browser o la memoria della pagina. «Ricomincia» prova a cancellarli; le schede chiuse possono lasciare file fino a una visita successiva. L’accesso a pagamento salva anche dati di licenza e di pagamento.",
       "workspace": "Le tue immagini",
       "convert": "Converti",
       "working": "Elaborazione…",
@@ -524,7 +524,7 @@
         },
         {
           "q": "Si perde qualità?",
-          "a": "Con queste impostazioni il WebP è con perdita, e il JPG di origine era già compresso. Controlla l’anteprima prima di sostituire gli originali."
+          "a": "Con queste impostazioni il WebP comprime con perdita, e il JPG di origine era già compresso. Controlla l’anteprima prima di sostituire gli originali."
         }
       ]
     },

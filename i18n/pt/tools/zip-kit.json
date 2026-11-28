@@ -6,7 +6,7 @@
     "description": "Crie arquivos ZIP ou veja e extraia o conteúdo deles no seu dispositivo. Escolha a compressão, mantenha as pastas e baixe só o que quiser.",
     "answer": "Crie arquivos ZIP ou extraia os arquivos que escolher no seu dispositivo, sem envio. Ao compactar, escolha a compressão e mantenha as pastas. Ao descompactar, caminhos inseguros, links simbólicos e nomes repetidos que aparecem depois são ignorados, e a quantidade ignorada é mostrada. Os limites de tamanho descompactado e de compressão recusam o arquivo compactado inteiro. ZIPs bloqueados, ZIP64 e outros formatos não são compatíveis.",
     "featureList": [
-      "Todos os recursos grátis",
+      "Todos os recursos são gratuitos",
       "Sem envio de arquivos"
     ],
     "steps": [
@@ -165,7 +165,7 @@
       "title": "Descompactar arquivos ZIP",
       "h1": "Descompacte arquivos ZIP",
       "tagline": "Veja o que tem dentro e pegue o que precisar",
-      "description": "Abra o ZIP e baixe um, vários ou todos os arquivos seguros. Itens inseguros são pulados e contados; limites de tamanho e compressão barram o ZIP.",
+      "description": "Abra o ZIP e baixe um, vários ou todos os arquivos seguros. Itens inseguros são ignorados e contados; limites de tamanho e compressão barram o ZIP.",
       "steps": [
         "Abra um arquivo ZIP padrão.",
         "Confira os nomes e tamanhos dos arquivos seguros e quantos itens foram ignorados.",

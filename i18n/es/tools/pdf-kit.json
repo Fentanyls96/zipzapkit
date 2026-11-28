@@ -22,7 +22,7 @@
       },
       {
         "q": "¿Puedo abrir un PDF bloqueado?",
-        "a": "Elige primero Desbloquear e introduce tu contraseña. Esta herramienta no adivina contraseñas."
+        "a": "Elige primero «Desbloquear» e introduce tu contraseña. Esta herramienta no adivina contraseñas."
       },
       {
         "q": "¿Cuáles son los límites?",
@@ -111,7 +111,7 @@
       "a4": "A4",
       "letter": "Letter",
       "textFormat": "Formato de texto",
-      "plain": "Texto sin formato",
+      "plain": "Texto plano",
       "md": "Markdown"
     },
     "ui": {
@@ -321,7 +321,7 @@
       "openGroup": "Abrir PDF",
       "unsupportedNext": "Elige PDF o imágenes.",
       "accountRequirement": "No necesitas cuenta.",
-      "browserStorage": "Los archivos temporales se quedan en el almacenamiento del navegador o en la memoria de la página. Empezar de nuevo vacía este espacio de trabajo.",
+      "browserStorage": "Los archivos temporales se quedan en el almacenamiento del navegador o en la memoria de la página. «Empezar de nuevo» vacía este espacio de trabajo.",
       "workspace": "Tu PDF",
       "ready": "{n} archivos añadidos",
       "readyOne": "{n} archivo añadido",
@@ -415,8 +415,8 @@
       "file-too-large": "Este archivo supera los 200 MB. Elige un archivo más pequeño.",
       "page-limit": "Estos archivos superan las 2000 páginas. Elige menos páginas.",
       "too-many-files": "Hay demasiados archivos. Elige menos archivos.",
-      "invalid-ranges": "Esos rangos de páginas no encajan. Revisa los números de página.",
-      "invalid-options": "Esos ajustes no encajan. Revisa tus opciones.",
+      "invalid-ranges": "Esos rangos de páginas no son válidos. Revisa los números de página.",
+      "invalid-options": "Esos ajustes no son válidos. Revisa tus opciones.",
       "empty-pages": "No queda ninguna página. Conserva al menos una.",
       "no-text-layer": "Este PDF no tiene capa de texto. Prueba con un OCR en otro lugar.",
       "raster-unavailable": "Este navegador no puede convertir páginas PDF en imagen. Prueba con un navegador más reciente.",
@@ -428,7 +428,7 @@
       "file-not-found": "El archivo local se eliminó. Vuelve a elegirlo.",
       "internal-error": "No se pudo terminar este PDF. Inténtalo de nuevo.",
       "unknown-operation": "Esa acción no está disponible. Empieza de nuevo.",
-      "export-failed": "No se pudo guardar la descarga. Intenta descargarlo de nuevo."
+      "export-failed": "No se pudo guardar la descarga. Inténtalo de nuevo."
     }
   },
   "presets": {
@@ -978,7 +978,7 @@
         },
         {
           "q": "¿Se mantiene la disposición en columnas?",
-          "a": "El texto se guarda como texto sin formato con saltos de página. Revisa el orden de lectura con el PDF original."
+          "a": "El texto se guarda como texto plano con saltos de página. Revisa el orden de lectura con el PDF original."
         },
         {
           "q": "¿Cuáles son los límites?",

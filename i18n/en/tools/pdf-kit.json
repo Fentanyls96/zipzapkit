@@ -518,7 +518,7 @@
       "title": "Watermark PDF",
       "h1": "Watermark your PDF",
       "tagline": "Your words, across the pages you choose",
-      "description": "Add a text watermark. Latin, Greek and Cyrillic text stays vector; Chinese and other scripts are placed as a picture drawn with your device font. Choose diagonal or centred placement, opacity, size and all pages or selected ranges, with a live page preview.",
+      "description": "Add a text watermark to a PDF on your device. Choose placement, opacity, size and pages, with a live preview.",
       "answer": "Watermark PDF adds text to selected pages on this device without turning pages into pictures. Latin, Greek and Cyrillic text is vector; Chinese and other scripts are placed as a transparent picture drawn with a device font. Choose diagonal or centred placement, opacity, size and page ranges. A preview shows the first affected page; a watermark is not removal protection.",
       "steps": [
         "Choose the PDFs to watermark.",
@@ -600,7 +600,7 @@
       "title": "Compress PDF",
       "h1": "Make your PDF smaller",
       "tagline": "Keep text sharp and trim eligible pictures",
-      "description": "Compress eligible RGB and grayscale JPEG pictures while keeping text and vectors untouched. Compare actual sizes, with the original offered whenever saving makes no reduction.",
+      "description": "Compress eligible JPEG pictures inside a PDF; text and vectors stay untouched. The original is offered whenever nothing gets smaller.",
       "answer": "Compress PDF keeps text and vectors untouched while downscaling eligible embedded RGB and grayscale JPEG images above the chosen pixel density. Light, Balanced and Strong set density and JPEG quality. Only smaller image streams replace originals; the PDF uses object streams. Masked, CMYK, indexed, inline and other image codecs are skipped. Results show actual sizes without promising savings.",
       "steps": [
         "Choose the PDFs to compress.",
@@ -626,7 +626,7 @@
       "title": "Merge PDFs and images",
       "h1": "Merge PDFs and images",
       "tagline": "Put documents and pictures in one PDF",
-      "description": "Combine PDFs, JPG, PNG, WebP, AVIF and GIF images into one PDF in your chosen order. Set page size and margins for pictures; PDF pages keep their original geometry.",
+      "description": "Combine PDFs and JPG, PNG, WebP, AVIF or GIF images into one PDF in your chosen order. Set page size and margins for pictures.",
       "answer": "Merge PDFs and images combines documents and pictures into one PDF on this device. PDF pages keep their content, sizes and rotations; JPG and PNG pictures are embedded directly. Other supported images use the browser codec. Reorder files and choose picture page size and margins. Locked PDFs and HEIC images are not supported.",
       "steps": [
         "Choose PDFs and supported images together.",
@@ -956,7 +956,7 @@
       "title": "PDF to text",
       "h1": "PDF to text",
       "tagline": "Get the words from your PDF",
-      "description": "Extract an existing PDF text layer into a text file with page markers. Scanned text and OCR are not supported. Choose one file or several; get separate results and a ZIP.",
+      "description": "Extract the text layer of a PDF into a text file with page markers. Scanned text and OCR are not supported.",
       "answer": "PDF to text reads existing text layers on this device, one PDF at a time. Each result contains page markers and page breaks; reading order may need review. Choose several files for separate downloads and one ZIP. Failed files do not stop the others. Scanned text and OCR are not supported.",
       "steps": [
         "Choose a PDF with an existing text layer.",
@@ -994,7 +994,7 @@
       "title": "PDF to Markdown",
       "h1": "PDF to Markdown",
       "tagline": "Headings, lists and tables from your PDF",
-      "description": "Convert the text of a PDF to Markdown on your device. Headings are found from type size, lists from their markers and tables from aligned columns. Pictures are left out. Scanned pages are not supported.",
+      "description": "Convert the text of a PDF to Markdown on your device, with headings, lists and tables. Pictures are left out. Scanned pages are not supported.",
       "answer": "PDF to Markdown reads the text layer of a PDF on this device, without uploading it, and rebuilds structure from layout. Larger type becomes headings, bullets and numbers become lists, and aligned columns become tables. Repeating page headers and page numbers are dropped. Scanned PDFs are not supported. Several files give separate results and one ZIP.",
       "steps": [
         "Choose PDFs that contain selectable text.",

@@ -4,7 +4,7 @@
     "h1": "Place à votre PDF",
     "tagline": "Fusionnez, divisez, réorganisez et gardez les pages qu’il vous faut",
     "description": "Fusionnez et divisez vos PDF, réorganisez les pages, exportez-les en images ou extrayez le texte. Assemblez des images en PDF, sur votre appareil.",
-    "answer": "Les outils PDF fusionnent, divisent et réorganisent vos PDF sur l’appareil, sans envoyer de fichiers. Les modifications de structure conservent le contenu, la taille et la rotation des pages. Ils exportent aussi les pages en images, créent des PDF à partir d’images et extraient le texte existant. Pour un fichier verrouillé, utilisez Déverrouiller avec votre mot de passe ; le texte numérisé et l’OCR ne sont pas pris en charge. Les fichiers sont limités à 200 MB et 2000 pages au total.",
+    "answer": "Les outils PDF fusionnent, divisent et réorganisent vos PDF sur l’appareil, sans envoyer de fichiers. Les modifications de structure conservent le contenu, la taille et la rotation des pages. Ils exportent aussi les pages en images, créent des PDF à partir d’images et extraient le texte existant. Pour un fichier verrouillé, utilisez « Déverrouiller » avec votre mot de passe ; le texte numérisé et l’OCR ne sont pas pris en charge. Les fichiers sont limités à 200 MB et 2000 pages au total.",
     "featureList": [
       "Toutes les actions sont gratuites",
       "Aucun envoi de fichier",
@@ -22,7 +22,7 @@
       },
       {
         "q": "Puis-je ouvrir un PDF verrouillé ?",
-        "a": "Choisissez d’abord Déverrouiller et saisissez votre mot de passe. Cet outil ne devine pas les mots de passe."
+        "a": "Choisissez d’abord « Déverrouiller » et saisissez votre mot de passe. Cet outil ne devine pas les mots de passe."
       },
       {
         "q": "Quelles sont les limites ?",
@@ -160,7 +160,7 @@
       "action.compress": "Compresser PDF",
       "actionHint.compress": "Des JPEG plus légers, texte et vecteurs conservés",
       "question.compress": "Combien de détails garder dans les images ?",
-      "help.compress": "Légère garde plus de détails dans les images. Équilibrée et Forte utilisent moins de pixels et une qualité JPEG plus basse.",
+      "help.compress": "« Légère » garde plus de détails dans les images. « Équilibrée » et « Forte » utilisent moins de pixels et une qualité JPEG plus basse.",
       "buttonPlain.compress": "Compresser PDF",
       "outcomePlain.compress": "Vous obtiendrez **un PDF plus léger**, ou l’original si rien n’est réduit.",
       "done.compress": "Vos PDF sont prêts.",
@@ -270,7 +270,7 @@
       "buttonPlain.from-images": "Créer le PDF",
       "outcomePlain.from-images": "Vous obtiendrez **un PDF**.",
       "done.from-images": "Votre PDF est prêt.",
-      "question.text": "Vous voulez le texte de ce PDF ?",
+      "question.text": "Voulez-vous le texte de ce PDF ?",
       "help.text": "Le texte se prépare. Téléchargez-le dès qu’il est prêt.",
       "buttonPlain.text": "Extraire le texte",
       "outcomePlain.text": "Vous obtiendrez **un fichier texte**.",
@@ -317,11 +317,11 @@
       "bubbleIdle": "Déposez vos fichiers",
       "dropHint": "PDF, JPG ou PNG",
       "dropHint.application/pdf": "Fichiers PDF",
-      "menuLine": "Fusionner, diviser et réorganiser vos PDF",
+      "menuLine": "Fusionnez, divisez et réorganisez vos PDF",
       "openGroup": "Ouvrir des PDF",
       "unsupportedNext": "Choisissez des PDF ou des images.",
       "accountRequirement": "Aucun compte requis.",
-      "browserStorage": "Les fichiers temporaires restent dans le stockage du navigateur ou la mémoire de la page. Recommencer vide cet espace de travail.",
+      "browserStorage": "Les fichiers temporaires restent dans le stockage du navigateur ou dans la mémoire de la page. « Recommencer » vide cet espace de travail.",
       "workspace": "Votre PDF",
       "ready": "{n} fichiers dans la boîte",
       "readyOne": "{n} fichier dans la boîte",
@@ -365,7 +365,7 @@
       "select": "Sélectionner la page {n}",
       "help": "Ouvrir l’aide PDF",
       "helpSymbol": "?",
-      "helpText": "Réorganisez les pages en les faisant glisser, ou avec Déplacer avant et Déplacer après.",
+      "helpText": "Réorganisez les pages en les faisant glisser, ou avec « Déplacer avant » et « Déplacer après ».",
       "rangeHint": "Utilisez des plages comme 1-3, 7, 10-.",
       "downloadFailed": "Impossible d’enregistrer le téléchargement. Réessayez.",
       "done": "Terminé en {time}",
@@ -385,7 +385,7 @@
       "text/markdown": "Markdown",
       "action.markdown": "PDF en Markdown",
       "actionHint.markdown": "Titres, listes et tableaux, plus un ZIP",
-      "question.markdown": "Vous voulez ce PDF en Markdown ?",
+      "question.markdown": "Voulez-vous ce PDF en Markdown ?",
       "help.markdown": "Les titres, listes et tableaux sont déduits de la mise en page. Téléchargez le fichier dès qu’il est prêt.",
       "buttonPlain.markdown": "Créer le Markdown",
       "outcomePlain.markdown": "Vous obtiendrez **un fichier Markdown**.",
@@ -437,7 +437,7 @@
       "h1": "Protégez votre PDF",
       "tagline": "Un mot de passe pour l’ouvrir",
       "description": "Ajoutez un mot de passe d’ouverture à un ou plusieurs PDF, avec chiffrement AES-256. Le mot de passe ne figure ni dans les liens ni dans le stockage.",
-      "answer": "« Protéger un PDF » ajoute un mot de passe d’ouverture avec un chiffrement AES-256 révision 6, sur cet appareil. Choisissez un mot de passe avant d’enregistrer chaque copie protégée ; il n’est jamais placé dans un lien ni dans le stockage du navigateur. Le texte et les images des pages sont conservés. Un fichier déjà chiffré doit d’abord passer par Déverrouiller, et un mot de passe oublié ne peut pas être récupéré ici.",
+      "answer": "« Protéger un PDF » ajoute un mot de passe d’ouverture avec un chiffrement AES-256 révision 6, sur cet appareil. Choisissez un mot de passe avant d’enregistrer chaque copie protégée ; il n’est jamais placé dans un lien ni dans le stockage du navigateur. Le texte et les images des pages sont conservés. Un fichier déjà chiffré doit d’abord passer par « Déverrouiller », et un mot de passe oublié ne peut pas être récupéré ici.",
       "steps": [
         "Choisissez les PDF à protéger.",
         "Saisissez le mot de passe qui ouvrira les copies.",
@@ -575,7 +575,7 @@
       "h1": "Nettoyez votre PDF",
       "tagline": "Effacez les données cachées, gardez les pages",
       "description": "Supprimez champs Info, métadonnées XMP, scripts, pièces jointes et miniatures d’un PDF. Commentaires en option, avec la liste des éléments retirés.",
-      "answer": "« Nettoyer les données du PDF » supprime le dictionnaire Info, les métadonnées XMP, le JavaScript du document, les pièces jointes incorporées et les miniatures des pages, sur cet appareil. Une liste indique les catégories trouvées et supprimées, sans afficher leurs valeurs. En option, supprimez aussi les annotations avec Supprimer les commentaires. Le texte et les images des pages restent ; ce n’est ni un caviardage ni un audit complet des données sensibles.",
+      "answer": "« Nettoyer les données du PDF » supprime le dictionnaire Info, les métadonnées XMP, le JavaScript du document, les pièces jointes incorporées et les miniatures des pages, sur cet appareil. Une liste indique les catégories trouvées et supprimées, sans afficher leurs valeurs. En option, supprimez aussi les annotations avec « Supprimer les commentaires ». Le texte et les images des pages restent ; ce n’est ni un caviardage ni un audit complet des données sensibles.",
       "steps": [
         "Choisissez les PDF à nettoyer.",
         "Indiquez si vous voulez aussi supprimer les commentaires.",
@@ -604,7 +604,7 @@
       "answer": "« Compresser PDF » laisse le texte et les vecteurs intacts et réduit les images JPEG incorporées compatibles, en RVB ou en niveaux de gris, qui dépassent la densité de pixels choisie. Légère, Équilibrée et Forte fixent la densité et la qualité JPEG. Seuls les flux d’image devenus plus petits remplacent les originaux ; le PDF utilise des flux d’objets. Les images avec masque, CMJN, indexées, inline et les autres codecs sont ignorés. Les résultats affichent les tailles réelles, sans promettre de gain.",
       "steps": [
         "Choisissez les PDF à compresser.",
-        "Choisissez Légère, Équilibrée ou Forte.",
+        "Choisissez « Légère », « Équilibrée » ou « Forte ».",
         "Comparez les tailles réelles et téléchargez la copie allégée ou l’original."
       ],
       "faq": [
@@ -657,7 +657,7 @@
       "h1": "Fusionnez vos PDF",
       "tagline": "Vos PDF, dans l’ordre de votre choix",
       "description": "Réunissez plusieurs PDF en un seul fichier, sur votre appareil. Choisissez l’ordre avant la fusion ; chaque page garde sa taille, sa rotation et son texte.",
-      "answer": "« Fusionner PDF » réunit les pages des PDF choisis en un seul document, sur cet appareil. Faites glisser les fichiers pour les mettre dans l’ordre ou utilisez les boutons de déplacement avant la fusion. Chaque page garde sa taille, sa rotation et son texte sélectionnable d’origine. Pour un PDF verrouillé, utilisez d’abord Déverrouiller, puis fusionnez.",
+      "answer": "« Fusionner PDF » réunit les pages des PDF choisis en un seul document, sur cet appareil. Faites glisser les fichiers pour les mettre dans l’ordre ou utilisez les boutons de déplacement avant la fusion. Chaque page garde sa taille, sa rotation et son texte sélectionnable d’origine. Pour un PDF verrouillé, utilisez d’abord « Déverrouiller », puis fusionnez.",
       "steps": [
         "Choisissez les PDF à réunir.",
         "Mettez les fichiers dans l’ordre, puis fusionnez.",
@@ -726,7 +726,7 @@
       "faq": [
         {
           "q": "Puis-je déplacer les pages au clavier ?",
-          "a": "Utilisez Déplacer avant et Déplacer après sur chaque page. Alt + flèche gauche ou droite déplace aussi la page active."
+          "a": "Utilisez « Déplacer avant » et « Déplacer après » sur chaque page. Alt + flèche gauche ou droite déplace aussi la page active."
         },
         {
           "q": "Supprimer une page modifie-t-il mon original ?",
@@ -756,7 +756,7 @@
       "faq": [
         {
           "q": "Quel est l’angle de chaque rotation ?",
-          "a": "Faire pivoter la page ajoute un quart de tour dans le sens des aiguilles d’une montre. Recommencez pour tourner la page davantage."
+          "a": "« Faire pivoter la page » ajoute un quart de tour dans le sens des aiguilles d’une montre. Recommencez pour tourner la page davantage."
         },
         {
           "q": "La taille de la page va-t-elle changer ?",
@@ -816,7 +816,7 @@
       "faq": [
         {
           "q": "Chaque plage donne-t-elle un fichier séparé ?",
-          "a": "Extraire réunit les plages choisies dans un seul PDF. Pour créer des parties séparées, utilisez plutôt Diviser PDF."
+          "a": "« Extraire » réunit les plages choisies dans un seul PDF. Pour créer des parties séparées, utilisez plutôt « Diviser PDF »."
         },
         {
           "q": "Puis-je changer l’ordre avec les plages ?",
@@ -897,7 +897,7 @@
       "h1": "JPG en PDF",
       "tagline": "Vos photos, réunies dans un seul PDF",
       "description": "Réunissez des photos JPG dans un PDF, dans l’ordre voulu. Gardez la taille de chaque image ou choisissez un papier A4 ou Letter avec marges.",
-      "answer": "« JPG en PDF » place vos photos dans un seul PDF sur cet appareil. Mettez les images dans l’ordre avant d’enregistrer, avec une image par page. Ajuster à l’image reprend les dimensions de chaque image ; A4 et Letter l’adaptent au papier. Les marges laissent de l’espace autour de l’image, et les proportions sont conservées lors de l’ajustement.",
+      "answer": "« JPG en PDF » place vos photos dans un seul PDF sur cet appareil. Mettez les images dans l’ordre avant d’enregistrer, avec une image par page. « Ajuster à l’image » reprend les dimensions de chaque image ; A4 et Letter l’adaptent au papier. Les marges laissent de l’espace autour de l’image, et les proportions sont conservées lors de l’ajustement.",
       "steps": [
         "Choisissez les photos JPG à réunir.",
         "Placez-les dans l’ordre et choisissez une taille de page.",
@@ -910,7 +910,7 @@
         },
         {
           "q": "À quoi servent les formats de papier ?",
-          "a": "A4 et Letter centrent chaque image dans les marges choisies. Ajuster à l’image utilise les dimensions de l’image plus les marges."
+          "a": "A4 et Letter centrent chaque image dans les marges choisies. « Ajuster à l’image » utilise les dimensions de l’image plus les marges."
         },
         {
           "q": "Quelles sont les limites ?",
@@ -927,7 +927,7 @@
       "h1": "PNG en PDF",
       "tagline": "Vos images, réunies dans un seul PDF",
       "description": "Créez un PDF à partir d’images PNG sur votre appareil. Réordonnez les images, choisissez papier et marges, et gardez la transparence PNG dans les pages.",
-      "answer": "« PNG en PDF » place vos images dans un seul PDF sur cet appareil, avec une image par page. Réorganisez les images et choisissez Ajuster à l’image, A4 ou Letter avant d’enregistrer. La transparence PNG est conservée dans l’image du PDF. Les marges ajoutent de l’espace autour de l’image, et l’ajustement garde ses proportions.",
+      "answer": "« PNG en PDF » place vos images dans un seul PDF sur cet appareil, avec une image par page. Réorganisez les images et choisissez « Ajuster à l’image », A4 ou Letter avant d’enregistrer. La transparence PNG est conservée dans l’image du PDF. Les marges ajoutent de l’espace autour de l’image, et l’ajustement garde ses proportions.",
       "steps": [
         "Choisissez les images PNG pour votre PDF.",
         "Ordonnez-les, puis choisissez le papier et les marges.",
@@ -940,7 +940,7 @@
         },
         {
           "q": "Puis-je mélanger des images de tailles différentes ?",
-          "a": "Ajuster à l’image donne à chaque image une page à ses propres dimensions. A4 ou Letter utilise le même format de papier partout."
+          "a": "« Ajuster à l’image » donne à chaque image une page à ses propres dimensions. A4 ou Letter utilise le même format de papier partout."
         },
         {
           "q": "Quelles sont les limites ?",
@@ -970,7 +970,7 @@
         },
         {
           "q": "Et si un fichier ne peut pas être lu ?",
-          "a": "Ce fichier affiche sa propre erreur. Les autres fichiers continuent."
+          "a": "Ce fichier affiche sa propre erreur. Les autres sont traités normalement."
         },
         {
           "q": "Quel texte puis-je obtenir ?",

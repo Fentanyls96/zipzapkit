@@ -7,7 +7,7 @@
     "answer": "Convertissez des images matricielles, recadrez-les, faites-les pivoter ou retournez-les, transformez en PNG des SVG nettoyés ou créez des jeux de favicons, sur votre appareil. Un aperçu en direct montre le recadrage et la rotation avant l’enregistrement. Les décodeurs du navigateur déterminent les formats matriciels pris en charge ; pour les animations, seule la première image est utilisée. Les fichiers obtenus n’incluent pas les métadonnées d’origine. HEIC et HEIF ne sont pas pris en charge.",
     "featureList": [
       "Toutes les fonctions sont gratuites",
-      "Aucun fichier envoyé",
+      "Aucun envoi de fichier",
       "Métadonnées EXIF et GPS supprimées"
     ],
     "steps": [
@@ -34,7 +34,7 @@
       },
       {
         "q": "Le redimensionnement peut-il agrandir mon image ?",
-        "a": "Le redimensionnement ne rend jamais une image plus large ou plus haute que l’originale. Conserver les proportions respecte les deux limites ; sans cette option, l’image peut être déformée."
+        "a": "Le redimensionnement ne rend jamais une image plus large ou plus haute que l’originale. « Conserver les proportions » respecte les deux limites ; sans cette option, l’image peut être déformée."
       },
       {
         "q": "Le fichier sera-t-il plus léger ?",
@@ -42,7 +42,7 @@
       },
       {
         "q": "Et si la conversion d’une image échoue ?",
-        "a": "Les autres images sont tout de même traitées. Recommencer annule le lot et efface ses résultats."
+        "a": "Les autres images sont tout de même traitées. « Recommencer » annule le lot et efface ses résultats."
       },
       {
         "q": "Quelle taille maximale pour une image ?",
@@ -54,19 +54,19 @@
       },
       {
         "q": "Puis-je recadrer ou faire pivoter des images ?",
-        "a": "Choisissez Recadrer l’image ou Faire pivoter l’image après avoir déposé une image. L’aperçu en direct reflète vos réglages avant l’enregistrement en PNG."
+        "a": "Choisissez « Recadrer l’image » ou « Faire pivoter l’image » après avoir déposé une image. L’aperçu en direct reflète vos réglages avant l’enregistrement en PNG."
       },
       {
         "q": "Puis-je convertir des SVG en PNG ?",
-        "a": "Choisissez SVG en PNG et définissez la taille de sortie. Les scripts, les styles et les références externes sont supprimés avant le rendu ; les fonctionnalités SVG non prises en charge peuvent être ignorées."
+        "a": "Choisissez « SVG en PNG » et définissez la taille de sortie. Les scripts, les styles et les références externes sont supprimés avant le rendu ; les fonctionnalités SVG non prises en charge peuvent être ignorées."
       },
       {
         "q": "Puis-je créer un favicon ?",
-        "a": "Choisissez Créer un favicon après avoir déposé une image matricielle. Le ZIP contient un ICO, plusieurs tailles PNG et un extrait HTML."
+        "a": "Choisissez « Créer un favicon » après avoir déposé une image matricielle. Le ZIP contient un ICO, plusieurs tailles PNG et un extrait HTML."
       },
       {
         "q": "Puis-je supprimer les infos d’une photo sans la convertir ?",
-        "a": "Choisissez Supprimer les infos de la photo pour un JPEG, PNG ou WebP. Les données d’image sont copiées sans modification et les infos détectées s’affichent avant la suppression."
+        "a": "Choisissez « Supprimer les infos de la photo » pour un JPEG, PNG ou WebP. Les données d’image sont copiées sans modification et les infos détectées s’affichent avant la suppression."
       }
     ],
     "paramLabels": {
@@ -208,7 +208,7 @@
       "actionHint.convert": "JPG, PNG ou WebP, avec redimensionnement et compression",
       "action.convert": "Convertir des images",
       "accountRequirement": "Aucun compte requis.",
-      "browserStorage": "Les fichiers temporaires utilisent le stockage du navigateur ou la mémoire de la page. Recommencer tente de les effacer ; si vous fermez l’onglet, des fichiers peuvent rester jusqu’à une visite ultérieure. L’accès payant stocke aussi des données de licence et d’achat.",
+      "browserStorage": "Les fichiers temporaires utilisent le stockage du navigateur ou la mémoire de la page. « Recommencer » tente de les effacer ; des onglets fermés peuvent laisser des fichiers jusqu’à une prochaine visite. L’accès payant stocke aussi des données de licence et de paiement.",
       "workspace": "Vos images",
       "convert": "Convertir",
       "working": "Traitement…",
@@ -594,7 +594,7 @@
       "faq": [
         {
           "q": "Mon image sera-t-elle déformée ?",
-          "a": "Pas tant que Conserver les proportions est activé. L’image est mise à l’échelle pour tenir dans les deux limites."
+          "a": "Pas tant que « Conserver les proportions » est activé. L’image est mise à l’échelle pour tenir dans les deux limites."
         },
         {
           "q": "Puis-je agrandir une image ?",
@@ -619,7 +619,7 @@
       "faq": [
         {
           "q": "Puis-je déplacer le recadrage ?",
-          "a": "Utilisez Gauche et Haut pour le positionner. Largeur et Hauteur définissent la zone en pourcentages."
+          "a": "Utilisez « Gauche » et « Haut » pour le positionner. « Largeur » et « Hauteur » définissent la zone en pourcentages."
         },
         {
           "q": "Quels formats de recadrage sont proposés ?",
@@ -714,7 +714,7 @@
       "title": "Supprimer les infos de la photo",
       "h1": "Supprimez les infos de vos photos",
       "tagline": "La photo reste, les infos s’en vont",
-      "description": "Supprimez Exif, localisation, commentaires et autres métadonnées de vos photos JPEG, PNG et WebP, sans réencodage. Vérifiez d’abord ; lots en ZIP.",
+      "description": "Vérifiez puis supprimez Exif, localisation, commentaires et autres métadonnées de vos photos JPEG, PNG et WebP, sans réencodage. Les lots sortent en ZIP.",
       "answer": "« Supprimer les infos de la photo » réécrit les conteneurs JPEG, PNG et WebP sur votre appareil, sans réencoder les données d’image. Exif, XMP, commentaires et autres métadonnées prises en charge sont supprimés, tandis que les profils de couleur et l’animation sont conservés. En JPEG, l’orientation d’affichage est gardée dans un enregistrement Exif minimal. Vérifiez les infos détectées avant de les supprimer. Plusieurs photos donnent un ZIP ; les conteneurs endommagés sont refusés.",
       "steps": [
         "Choisissez des photos JPEG, PNG ou WebP.",
@@ -878,7 +878,7 @@
         },
         {
           "q": "L’espace ajouté peut-il être transparent ?",
-          "a": "Choisissez Transparent avec PNG, WebP ou Auto. Auto utilise le PNG pour une source JPEG lorsque la marge est transparente."
+          "a": "Choisissez « Transparent » avec PNG, WebP ou Auto. Auto utilise le PNG pour une source JPEG lorsque la marge est transparente."
         }
       ]
     },
@@ -926,17 +926,17 @@
         },
         {
           "q": "Puis-je garder chaque image à sa propre taille ?",
-          "a": "Choisissez Tailles d’origine pour centrer chaque image sur le fond. Une image assemblée qui dépasse la taille maximale est réduite."
+          "a": "Choisissez « Tailles d’origine » pour centrer chaque image sur le fond. Une image assemblée qui dépasse la taille maximale est réduite."
         },
         {
           "q": "Puis-je assembler des captures d’écran côte à côte ?",
-          "a": "Choisissez Côte à côte. Les options d’ajustement alignent alors les hauteurs au lieu des largeurs."
+          "a": "Choisissez « Côte à côte ». Les options d’ajustement alignent alors les hauteurs au lieu des largeurs."
         }
       ]
     },
     "split-image-grid": {
       "title": "Découper une image en grille",
-      "h1": "Découpez votre image en tuiles",
+      "h1": "Découpez votre image en grille",
       "tagline": "Des tuiles numérotées, réunies dans un ZIP",
       "description": "Découpez une image en une grille de tuiles numérotées. Choisissez les lignes et les colonnes ou créez des tuiles carrées, puis téléchargez un ZIP.",
       "answer": "Découpez une image en grille et obtenez des fichiers numérotés dans l’ordre de lecture. Téléchargez les tuiles une par une ou ensemble dans un ZIP. Avec des tuiles carrées, l’image est recadrée autour de son centre avant le découpage. Pour une grille sur les réseaux sociaux, commencez par la dernière tuile et publiez les autres dans l’ordre inverse.",

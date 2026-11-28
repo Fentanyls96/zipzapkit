@@ -109,7 +109,7 @@
     "faq": [
       {
         "q": "¿Los archivos CSV deben usar el mismo separador?",
-        "a": "No. Las comas, los puntos y comas y los tabuladores se detectan en cada archivo."
+        "a": "No. Las comas, los puntos y comas y las tabulaciones se detectan en cada archivo."
       },
       {
         "q": "¿Se cambian los números o las fechas?",

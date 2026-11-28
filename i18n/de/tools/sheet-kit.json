@@ -7,7 +7,7 @@
     "answer": "Das Daten-Kit konvertiert, sortiert, filtert, vergleicht und verknüpft CSV-, TSV- und Excel-Tabellen auf deinem Gerät. Auch JSON-Konvertierung, Zeilenbereinigung, Zusammenführen und Aufteilen sind möglich. Daten mit Trennzeichen werden in Abschnitten gelesen; für Excel-Dateien gilt eine Größengrenze pro Arbeitsmappe. Text bleibt standardmäßig Text. CSV-Exporte schützen standardmäßig Zellen, die wie eine Formel beginnen. Das Werkzeug verwendet die gespeicherten Werte von Formeln aus der Quelldatei.",
     "featureList": [
       "Alle Aktionen kostenlos",
-      "Kein Upload deiner Dateien",
+      "Kein Datei-Upload",
       "Text bleibt standardmäßig Text"
     ],
     "steps": [
@@ -129,7 +129,7 @@
       "question.csv-xlsx": "Sieht das richtig aus?",
       "help.csv-xlsx": "Prüfe die erkannten Einstellungen und die Vorschau, bevor du deine Excel-Datei erstellst.",
       "buttonPlain.csv-xlsx": "In Excel umwandeln",
-      "outcomePlain.csv-xlsx": "Du erhältst **eine Excel-Datei**.",
+      "outcomePlain.csv-xlsx": "Du bekommst **eine Excel-Datei**.",
       "done.csv-xlsx": "Deine Excel-Datei ist fertig.",
       "question.csv-json": "Sieht das richtig aus?",
       "help.csv-json": "Prüfe die Vorschau. Jede Zeile wird zu einem Objekt.",
@@ -157,7 +157,7 @@
       "outcomePlain.combine-sheets": "Du erhältst **eine CSV-Datei**, in der die gewählten Tabellenblätter zusammengeführt sind.",
       "done.combine-sheets": "Deine Datei ist fertig.",
       "question.split": "Wie viele Zeilen sollen in jede Datei?",
-      "help.split": "Wähle, wie viele Zeilen pro Datei. Jede Datei behält die Spaltenüberschriften.",
+      "help.split": "Wähle, wie viele Zeilen in jede Datei kommen. Jede Datei behält die Spaltenüberschriften.",
       "buttonPlain.split": "CSV aufteilen",
       "outcomePlain.split": "Du erhältst **CSV-Dateien** in einer ZIP-Datei.",
       "done.split": "Deine Dateien sind fertig.",
@@ -202,8 +202,8 @@
       "loading": "Zeilen werden geöffnet…",
       "working": "Wird verarbeitet…",
       "ready": "Wähle deine Tabelle",
-      "inBox": "{n} Tabellen geladen",
-      "inBoxOne": "{n} Tabelle geladen",
+      "inBox": "{n} Tabellen in der Box",
+      "inBoxOne": "{n} Tabelle in der Box",
       "counting": "Zeilen werden gezählt…",
       "partial": "{rows} Zeilen angezeigt",
       "partialOne": "{rows} Zeile angezeigt",
@@ -268,7 +268,7 @@
       "previewCells": "Lange Zellen werden in dieser Vorschau gekürzt.",
       "preview": "Erste Zeilen",
       "previewNote": "Die Vorschau zeigt die ersten {n} Zeilen.",
-      "previewNoteOne": "Die Vorschau zeigt {n} Zeile, die erste.",
+      "previewNoteOne": "Die Vorschau zeigt {n} Zeile.",
       "previewOne": "Die Vorschau zeigt die erste Zeile.",
       "sheetsLabel": "Tabellenblätter wählen",
       "columnsLabel": "Spalten behalten",
@@ -439,7 +439,7 @@
       "h1": "Excel in CSV",
       "tagline": "Aus Tabellenblättern werden CSV-Dateien",
       "description": "Wähle Tabellenblätter aus deiner Excel-Arbeitsmappe und wandle sie auf diesem Gerät in CSV um, mehrere als ZIP. Formeln werden nicht neu berechnet.",
-      "answer": "Excel in CSV liest XLSX-Arbeitsmappen auf diesem Gerät und exportiert Tabellenblätter als CSV. Mehrere Arbeitsmappen werden einzeln verarbeitet, mit Einzelergebnissen und einer ZIP-Datei; mehrere Tabellenblätter einer Arbeitsmappe werden zusammen verpackt. Zellen verwenden gespeicherte Werte, Formeln werden nicht neu berechnet. Prüfe Datumsangaben und Formelergebnisse. Schlägt eine Arbeitsmappe fehl, laufen die anderen weiter.",
+      "answer": "„Excel in CSV“ liest XLSX-Arbeitsmappen auf diesem Gerät und exportiert Tabellenblätter als CSV. Mehrere Arbeitsmappen werden einzeln verarbeitet, mit Einzelergebnissen und einer ZIP-Datei; mehrere Tabellenblätter einer Arbeitsmappe werden zusammen verpackt. Zellen verwenden gespeicherte Werte, Formeln werden nicht neu berechnet. Prüfe Datumsangaben und Formelergebnisse. Schlägt eine Arbeitsmappe fehl, laufen die anderen weiter.",
       "steps": [
         "Wandle die Tabellenblätter einer Arbeitsmappe in CSV-Dateien um.",
         "Prüfe die Vorschau und deine Auswahl.",
@@ -499,7 +499,7 @@
       "h1": "CSV in JSON",
       "tagline": "Aus Tabellenzeilen werden JSON-Objekte",
       "description": "Wandle CSV-Zeilen auf diesem Gerät in ein JSON-Array von Objekten um. Die erste Zeile liefert die Schlüssel, Zellwerte bleiben Zeichenketten.",
-      "answer": "CSV in JSON liest Tabellen auf diesem Gerät und schreibt Arrays von Objekten. Die erste Zeile liefert die Schlüssel und Zellwerte bleiben Zeichenketten; doppelte oder leere Spaltennamen werden abgelehnt. Mehrere Dateien werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei. Die Erkennung nutzt Standardwerte für Kodierung und Trennzeichen; prüfe unsichere Dateien separat. Schlägt eine Datei fehl, laufen die anderen weiter.",
+      "answer": "„CSV in JSON“ liest Tabellen auf diesem Gerät und schreibt Arrays von Objekten. Die erste Zeile liefert die Schlüssel und Zellwerte bleiben Zeichenketten; doppelte oder leere Spaltennamen werden abgelehnt. Mehrere Dateien werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei. Die Erkennung nutzt Standardwerte für Kodierung und Trennzeichen; prüfe unsichere Dateien separat. Schlägt eine Datei fehl, laufen die anderen weiter.",
       "steps": [
         "Wandle Tabellenzeilen in JSON-Objekte um.",
         "Prüfe die Vorschau und deine Auswahl.",
@@ -529,7 +529,7 @@
       "h1": "JSON in CSV",
       "tagline": "Bring dein JSON in Tabellenform",
       "description": "Wandle ein Array von Objekten oder zeilengetrenntes JSON in CSV um. Verschachtelte Felder werden zu Spalten mit Punkten, Arrays bleiben JSON-Text.",
-      "answer": "JSON in CSV liest Arrays von Objekten oder zeilengetrenntes JSON auf diesem Gerät. Verschachtelte Felder werden zu Spalten mit Punkten im Namen; Arrays behalten ihren JSON-Text, fehlende Werte werden zu leeren Zellen. Überschneiden sich Namen mit Punkten, wird die Datei abgelehnt, und Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Mehrere Dateien ergeben unabhängige Ergebnisse und eine ZIP-Datei. Schlägt eine Datei fehl, laufen die anderen weiter.",
+      "answer": "„JSON in CSV“ liest Arrays von Objekten oder zeilengetrenntes JSON auf diesem Gerät. Verschachtelte Felder werden zu Spalten mit Punkten im Namen; Arrays behalten ihren JSON-Text, fehlende Werte werden zu leeren Zellen. Überschneiden sich Namen mit Punkten, wird die Datei abgelehnt, und Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Mehrere Dateien ergeben unabhängige Ergebnisse und eine ZIP-Datei. Schlägt eine Datei fehl, laufen die anderen weiter.",
       "steps": [
         "Bring dein JSON in Tabellenform.",
         "Prüfe die Vorschau und deine Auswahl.",
@@ -563,7 +563,7 @@
       "h1": "TSV in CSV",
       "tagline": "Kommas statt Tabulatoren, der Text bleibt",
       "description": "Wandle eine tabulatorgetrennte Tabelle auf diesem Gerät in kommagetrennte CSV um. Tabulatoren und Umbrüche in Anführungszeichen bleiben in ihren Zellen.",
-      "answer": "TSV in CSV liest tabulatorgetrennte Tabellen auf diesem Gerät. Tabulatoren und Zeilenumbrüche in Anführungszeichen bleiben in den Zellen; Textwerte behalten ihre Zeichen, und Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Zeilen mit abweichender Spaltenzahl werden abgelehnt. Mehrere Dateien werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei. Prüfe unsichere Kodierungen separat; schlägt eine Datei fehl, laufen die anderen weiter.",
+      "answer": "„TSV in CSV“ liest tabulatorgetrennte Tabellen auf diesem Gerät. Tabulatoren und Zeilenumbrüche in Anführungszeichen bleiben in den Zellen; Textwerte behalten ihre Zeichen, und Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Zeilen mit abweichender Spaltenzahl werden abgelehnt. Mehrere Dateien werden einzeln verarbeitet, mit Einzeldownloads und einer ZIP-Datei. Prüfe unsichere Kodierungen separat; schlägt eine Datei fehl, laufen die anderen weiter.",
       "steps": [
         "Tausche Tabulatoren gegen Kommas, der Text bleibt.",
         "Prüfe die Vorschau und deine Auswahl.",
@@ -656,7 +656,7 @@
       "title": "Doppelte Zeilen entfernen",
       "h1": "Doppelte Zeilen entfernen",
       "tagline": "Jede Zeile nur einmal",
-      "description": "Entferne exakt doppelte Zeilen aus einer CSV, TSV oder einem Tabellenblatt auf diesem Gerät. Wähle vorher, ob Leerzeichen und leere Zeilen wegfallen.",
+      "description": "Entferne exakt doppelte Zeilen aus CSV, TSV oder einem Tabellenblatt auf diesem Gerät. Wähle vorher, ob Leerzeichen am Rand und leere Zeilen wegfallen.",
       "answer": "Entferne exakt doppelte Zeilen aus einer CSV, TSV oder einem Tabellenblatt einer Arbeitsmappe auf diesem Gerät. Wähle, ob zuerst Leerzeichen am Rand und leere Zeilen entfernt werden, und dann die Spalten, die du behalten willst. Der Arbeitsbereich zeigt, wie viele Zeilen jeder Schritt entfernt hat. Die Duplikatprüfung vergleicht vollständige Zeilen, bevor die gewählten Spalten gespeichert werden.",
       "steps": [
         "Behalte jede Zeile nur einmal.",
@@ -684,10 +684,10 @@
     },
     "sort-csv": {
       "title": "CSV sortieren",
-      "h1": "Bring deine Zeilen in Reihenfolge",
+      "h1": "Bring deine Zeilen in die richtige Reihenfolge",
       "tagline": "Spalten wählen, gleiche Zeilen bleiben zusammen",
       "description": "Sortiere CSV, TSV oder Excel auf deinem Gerät und speichere als CSV. Füge Spalten nach Priorität hinzu. Text bleibt im Ergebnis Text.",
-      "answer": "CSV sortieren ordnet CSV-, TSV- und Excel-Tabellen auf deinem Gerät nach einer oder mehreren Spalten. Wähle für jede Spalte die Sortierung als Text, Zahl, ISO-Datum oder erkannten Wert, aufsteigend oder absteigend. Gleiche Werte behalten ihre ursprüngliche Reihenfolge. Die Erkennung von Überschriften lässt sich übersteuern. Werte bleiben in der CSV-Ausgabe Text, und Zellen, die wie eine Formel beginnen, werden geschützt. Mehrere Tabellen werden als ZIP-Datei heruntergeladen.",
+      "answer": "„CSV sortieren“ ordnet CSV-, TSV- und Excel-Tabellen auf deinem Gerät nach einer oder mehreren Spalten. Wähle für jede Spalte die Sortierung als Text, Zahl, ISO-Datum oder erkannten Wert, aufsteigend oder absteigend. Gleiche Werte behalten ihre ursprüngliche Reihenfolge. Die Erkennung von Überschriften kannst du selbst korrigieren. Werte bleiben in der CSV-Ausgabe Text, und Zellen, die wie eine Formel beginnen, werden geschützt. Mehrere Tabellen werden als ZIP-Datei heruntergeladen.",
       "steps": [
         "Wähle deine Tabellen.",
         "Füge Spalten nach Priorität hinzu. Text bleibt im Ergebnis Text.",
@@ -700,7 +700,7 @@
         },
         {
           "q": "Wie werden Datumsangaben sortiert?",
-          "a": "Wähle „ISO-Datum“ für ISO-Kalenderdaten und Zeitstempel mit Zeitzone. Nicht erkannte Werte folgen bei aufsteigender Sortierung nach den gültigen Datumsangaben."
+          "a": "Wähle „ISO-Datum“ für ISO-Kalenderdaten und Zeitstempel mit Zeitzone. Nicht erkannte Werte stehen bei aufsteigender Sortierung hinter den gültigen Datumsangaben."
         },
         {
           "q": "Kann ich große Tabellen sortieren?",
@@ -717,7 +717,7 @@
       "h1": "Behalte die Zeilen, die du brauchst",
       "tagline": "Spalten wählen, Zeilen filtern, Text ersetzen",
       "description": "Filtere CSV, TSV oder Excel auf deinem Gerät und speichere als CSV. Alle Filter müssen zutreffen. Wähle und ordne Spalten, dann leg Ersetzungen fest.",
-      "answer": "CSV filtern behält passende Zeilen und gewählte Spalten aus CSV-, TSV- und Excel-Tabellen auf deinem Gerät. Behalte oder entferne Spalten, ordne die Ausgabe neu und kombiniere die Vergleiche „enthält“, „ist gleich“, „ist leer“ und numerische Vergleiche. Wörtliches Suchen und Ersetzen gilt nach dem Filtern in einer gewählten Spalte. Werte bleiben Text, und CSV-Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Mehrere Tabellen werden als ZIP-Datei heruntergeladen.",
+      "answer": "„CSV filtern“ behält passende Zeilen und gewählte Spalten aus CSV-, TSV- und Excel-Tabellen auf deinem Gerät. Behalte oder entferne Spalten, ordne die Ausgabe neu und kombiniere die Vergleiche „enthält“, „ist gleich“, „ist leer“ und numerische Vergleiche. Wörtliches Suchen und Ersetzen gilt nach dem Filtern in einer gewählten Spalte. Werte bleiben Text, und CSV-Zellen, die wie eine Formel beginnen, werden standardmäßig geschützt. Mehrere Tabellen werden als ZIP-Datei heruntergeladen.",
       "steps": [
         "Wähle deine Tabellen.",
         "Alle Filter müssen zutreffen. Wähle und ordne Spalten, dann leg Ersetzungen fest.",
@@ -747,7 +747,7 @@
       "h1": "Sieh, was sich geändert hat",
       "tagline": "Zwei Tabellen, ein klarer Änderungsbericht",
       "description": "Vergleiche Tabellen aus CSV, TSV oder Excel auf deinem Gerät. Wähle Schlüssel oder Zeilenposition. Der Bericht nennt jede geänderte Spalte.",
-      "answer": "Tabellen vergleichen prüft zwei CSV-, TSV- oder Excel-Tabellen auf deinem Gerät anhand einer Schlüsselspalte oder der Zeilenposition. Die Spaltenüberschriften müssen übereinstimmen. Die Vorschau und der herunterladbare Bericht als CSV oder Excel zeigen hinzugefügte Zeilen, entfernte Zeilen und geänderte Zellen mit Spaltennamen sowie Vorher- und Nachher-Werten. Doppelte Schlüssel müssen korrigiert oder nach Position verglichen werden.",
+      "answer": "„Tabellen vergleichen“ prüft zwei CSV-, TSV- oder Excel-Tabellen auf deinem Gerät anhand einer Schlüsselspalte oder der Zeilenposition. Die Spaltenüberschriften müssen übereinstimmen. Die Vorschau und der herunterladbare Bericht als CSV oder Excel zeigen hinzugefügte Zeilen, entfernte Zeilen und geänderte Zellen mit Spaltennamen sowie Vorher- und Nachher-Werten. Doppelte Schlüssel müssen korrigiert oder nach Position verglichen werden.",
       "steps": [
         "Wähle zwei Tabellen.",
         "Wähle Schlüssel oder Zeilenposition. Der Bericht nennt jede geänderte Spalte.",
@@ -777,7 +777,7 @@
       "h1": "Bring zwei Tabellen zusammen",
       "tagline": "Spalte abgleichen, Details übernehmen",
       "description": "Verknüpfe Tabellen aus CSV, TSV oder Excel auf deinem Gerät. Wähle jeden Schlüssel und die Spalten, die aus der zweiten Tabelle übernommen werden.",
-      "answer": "Tabellen verknüpfen ordnet zwei CSV-, TSV- oder Excel-Tabellen auf deinem Gerät über gewählte Schlüsselspalten einander zu. Jede Zeile der ersten Tabelle bleibt erhalten, und gewählte Spalten werden aus der zweiten Tabelle übernommen. Der Abgleich nutzt exakten Text, einschließlich Leerzeichen sowie Groß- und Kleinschreibung. Doppelte Suchschlüssel verwenden ihre erste Quellzeile. Eine ZIP-Datei enthält die verknüpfte CSV und einen Bericht über Schlüssel ohne Treffer und doppelte Schlüssel.",
+      "answer": "„Tabellen verknüpfen“ ordnet zwei CSV-, TSV- oder Excel-Tabellen auf deinem Gerät über gewählte Schlüsselspalten einander zu. Jede Zeile der ersten Tabelle bleibt erhalten, und gewählte Spalten werden aus der zweiten Tabelle übernommen. Der Abgleich nutzt exakten Text, einschließlich Leerzeichen sowie Groß- und Kleinschreibung. Kommt ein Suchschlüssel mehrfach vor, zählt seine erste Quellzeile. Eine ZIP-Datei enthält die verknüpfte CSV und einen Bericht über Schlüssel ohne Treffer und doppelte Schlüssel.",
       "steps": [
         "Wähle zwei Tabellen.",
         "Wähle jeden Schlüssel und die Spalten, die aus der zweiten Tabelle übernommen werden.",

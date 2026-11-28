@@ -230,7 +230,7 @@
       "warning.dropped-note": "Blocs de note supprimés : {count}.",
       "warning.dropped-cue-settings": "Sous-titres dont les paramètres ont été supprimés : {count}.",
       "bubbleIdle": "Déposez-le ici",
-      "menuLine": "Convertir et comparer du texte",
+      "menuLine": "Convertissez et comparez du texte",
       "menuBadge": "TXT",
       "openGroup": "Ouvrir les outils de texte",
       "workspace": "Outils de texte",
@@ -460,7 +460,7 @@
       "h1": "Corrigez votre CSV pour Excel",
       "tagline": "Des accents et du chinois lisibles dans Excel",
       "description": "Convertissez un CSV en UTF-8 avec BOM pour qu’Excel lise correctement les lettres accentuées et les caractères chinois.",
-      "answer": "Convertissez un CSV en UTF-8 avec une marque d’ordre d’octets (BOM) qui aide Excel à reconnaître l’encodage. Les données restent au format CSV, sous le même nom. Vérifiez dans l’aperçu que les accents et les caractères chinois sont corrects avant de télécharger, et choisissez un autre encodage source si l’aperçu semble faux.",
+      "answer": "Convertissez un CSV en UTF-8 avec un indicateur d’ordre des octets (BOM) qui aide Excel à reconnaître l’encodage. Les données restent au format CSV, sous le même nom. Vérifiez dans l’aperçu que les accents et les caractères chinois sont corrects avant de télécharger, et choisissez un autre encodage source si l’aperçu semble faux.",
       "steps": [
         "Choisissez votre fichier CSV.",
         "Convertissez et vérifiez l’aperçu.",

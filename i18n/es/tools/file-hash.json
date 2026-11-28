@@ -122,7 +122,7 @@
       "faq": [
         {
           "q": "¿SHA-256 necesita el archivo completo en memoria?",
-          "a": "El worker calcula el hash por bloques acotados, de forma incremental. No carga una segunda copia completa para Web Crypto."
+          "a": "El worker calcula la suma por partes de tamaño limitado, de forma incremental. No carga una segunda copia completa para Web Crypto."
         },
         {
           "q": "¿Puedo pegar hexadecimal en mayúsculas?",
@@ -130,7 +130,7 @@
         },
         {
           "q": "¿Esto detecta virus?",
-          "a": "No se hace ningún análisis de virus. Verifica la suma de verificación esperada a través de una fuente de confianza."
+          "a": "No se hace ningún análisis de virus. Comprueba la suma de verificación esperada con una fuente de confianza."
         }
       ]
     }

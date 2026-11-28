@@ -89,12 +89,12 @@
     "slug": "merge-csv-files-different-columns",
     "title": "Fusionner des fichiers CSV par en-tête de colonne",
     "description": "Réunissez plusieurs tableaux CSV en un seul en associant les colonnes par en-tête : les colonnes déplacées ou manquantes restent bien alignées.",
-    "answer": "Déposez les fichiers dans la boîte ci-dessous et choisissez de les combiner. Les colonnes sont associées par en-tête, pas par position : un fichier qui a les mêmes colonnes dans un autre ordre s’aligne donc correctement. Une colonne absente d’un fichier reste vide pour ses lignes, et vous obtenez un seul tableau.",
+    "answer": "Déposez les fichiers dans la boîte ci-dessous et choisissez de les fusionner. Les colonnes sont associées par en-tête, pas par position : un fichier qui a les mêmes colonnes dans un autre ordre s’aligne donc correctement. Une colonne absente d’un fichier reste vide pour ses lignes, et vous obtenez un seul tableau.",
     "tool": "merge-csv",
     "steps": [
       "Déposez au moins deux fichiers CSV.",
       "Vérifiez l’aperçu : chaque en-tête n’apparaît qu’une fois.",
-      "Combinez-les, puis téléchargez le tableau unique."
+      "Fusionnez-les, puis téléchargez le tableau unique."
     ],
     "sections": [
       {
@@ -117,7 +117,7 @@
       },
       {
         "q": "Mes fichiers sont-ils envoyés ?",
-        "a": "Non. Ils sont lus et combinés dans votre navigateur."
+        "a": "Non. Ils sont lus et fusionnés dans votre navigateur."
       }
     ],
     "related": [

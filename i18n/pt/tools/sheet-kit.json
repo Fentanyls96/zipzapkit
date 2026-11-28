@@ -30,7 +30,7 @@
       },
       {
         "q": "Posso escolher a codificação?",
-        "a": "A área de trabalho mostra a formatação detectada antes da conversão. Escolha outra codificação se a prévia parecer errada."
+        "a": "O espaço de trabalho mostra a formatação detectada antes da conversão. Escolha outra codificação se a prévia parecer errada."
       },
       {
         "q": "O que acontece com as fórmulas?",
@@ -198,12 +198,12 @@
       "openGroup": "Abrir dados",
       "unsupportedNext": "Escolha uma tabela ou uma pasta de trabalho.",
       "accountRequirement": "Não precisa de conta.",
-      "browserStorage": "Os arquivos temporários ficam no armazenamento do navegador ou na memória da página. “Recomeçar” limpa esta área de trabalho.",
+      "browserStorage": "Os arquivos temporários ficam no armazenamento do navegador ou na memória da página. “Recomeçar” limpa este espaço de trabalho.",
       "loading": "Abrindo linhas…",
       "working": "Processando…",
       "ready": "Escolha sua tabela",
-      "inBox": "{n} tabelas adicionadas",
-      "inBoxOne": "{n} tabela adicionada",
+      "inBox": "{n} tabelas na caixa",
+      "inBoxOne": "{n} tabela na caixa",
       "counting": "Contando linhas…",
       "partial": "{rows} linhas exibidas",
       "partialOne": "{rows} linha exibida",
@@ -215,12 +215,12 @@
       "statusOneColumn": "{rows} linhas, {columns} coluna",
       "statusOneRowOneColumn": "{rows} linha, {columns} coluna",
       "removedOne": "{n} linha duplicada removida",
-      "trimmedOne": "{n} linha sem espaços extras",
+      "trimmedOne": "{n} linha com espaços removidos",
       "emptyRemovedOne": "{n} linha vazia removida",
       "duplicatesRemovedOne": "{n} linha duplicada removida",
       "keptOne": "{n} linha mantida",
       "removed": "{n} linhas duplicadas removidas",
-      "trimmed": "{n} linhas sem espaços extras",
+      "trimmed": "{n} linhas com espaços removidos",
       "emptyRemoved": "{n} linhas vazias removidas",
       "duplicatesRemoved": "{n} linhas duplicadas removidas",
       "kept": "{n} linhas mantidas",
@@ -268,7 +268,7 @@
       "previewCells": "Células longas aparecem encurtadas nesta prévia.",
       "preview": "Primeiras linhas",
       "previewNote": "A prévia mostra as primeiras {n} linhas.",
-      "previewNoteOne": "A prévia mostra {n} linha: a primeira.",
+      "previewNoteOne": "A prévia mostra a {n}ª linha.",
       "previewOne": "A prévia mostra a primeira linha.",
       "sheetsLabel": "Escolher planilhas",
       "columnsLabel": "Colunas a manter",
@@ -438,7 +438,7 @@
       "title": "Excel para CSV",
       "h1": "Excel para CSV",
       "tagline": "As planilhas da sua pasta de trabalho viram arquivos CSV",
-      "description": "Escolha as planilhas de que você precisa na sua pasta de trabalho. Cada planilha escolhida vira um CSV e, se forem várias, chegam em um ZIP. As células usam os valores salvos; as fórmulas não são recalculadas. Confira a prévia antes de salvar, principalmente datas e resultados de fórmulas. Sua pasta de trabalho original continua como estava, neste dispositivo. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "description": "Escolha as planilhas que quiser de uma pasta de trabalho do Excel. Cada uma vira um CSV, e várias chegam em um ZIP. As fórmulas não são recalculadas.",
       "answer": "Excel para CSV lê pastas de trabalho XLSX neste dispositivo e exporta as planilhas como CSV. Várias pastas de trabalho são processadas separadamente, com resultados individuais e um ZIP; várias planilhas da mesma pasta de trabalho vêm empacotadas juntas. As células usam os valores salvos e as fórmulas não são recalculadas. Confira datas e resultados de fórmulas. Se uma pasta de trabalho falhar, as outras continuam.",
       "steps": [
         "Transforme as planilhas da sua pasta de trabalho em arquivos CSV.",
@@ -472,7 +472,7 @@
       "title": "CSV para Excel",
       "h1": "CSV para Excel",
       "tagline": "Suas tabelas em uma só pasta de trabalho",
-      "description": "Reúna arquivos CSV ou TSV em uma pasta de trabalho do Excel, com uma planilha para cada arquivo. Texto continua sendo texto, a menos que você escolha detectar números e datas. CEPs, telefones e IDs longos mantêm seus caracteres. Tabelas que excedem o limite de linhas de uma planilha continuam em outra planilha, sem perder linhas.",
+      "description": "Reúna arquivos CSV ou TSV em uma pasta de trabalho do Excel, uma planilha por arquivo. CEPs, telefones e IDs longos mantêm seus caracteres.",
       "answer": "Reúna arquivos CSV ou TSV em uma pasta de trabalho do Excel, com uma planilha para cada arquivo. Texto continua sendo texto, a menos que você escolha detectar números e datas. CEPs, telefones e IDs longos mantêm seus caracteres. Tabelas que excedem o limite de linhas de uma planilha continuam em outra planilha, sem perder linhas.",
       "steps": [
         "Junte suas tabelas em uma pasta de trabalho.",
@@ -498,7 +498,7 @@
       "title": "CSV para JSON",
       "h1": "CSV para JSON",
       "tagline": "Linhas de tabela viram objetos JSON",
-      "description": "Converta linhas CSV em um array JSON de objetos neste dispositivo. A primeira linha fornece as chaves, e os valores das células continuam sendo strings. Confira o delimitador e a codificação detectados antes de converter. Nomes de coluna repetidos ou vazios precisam ser corrigidos antes, para que um campo não substitua outro sem aviso no resultado. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "description": "Converta as linhas de um CSV em um array JSON de objetos neste dispositivo. A primeira linha fornece as chaves, e os valores continuam como texto.",
       "answer": "CSV para JSON lê tabelas neste dispositivo e gera arrays de objetos. A primeira linha fornece as chaves e os valores das células continuam sendo strings; nomes de coluna repetidos ou vazios são rejeitados. Vários arquivos são processados separadamente, com downloads individuais e um ZIP. A detecção usa padrões de codificação e delimitador; confira à parte as entradas duvidosas. Arquivos com falha não interrompem os outros.",
       "steps": [
         "Transforme linhas de tabela em objetos JSON.",
@@ -528,7 +528,7 @@
       "title": "JSON para CSV",
       "h1": "JSON para CSV",
       "tagline": "Seu JSON em formato de tabela",
-      "description": "Transforme um array de objetos ou objetos JSON separados por quebras de linha em CSV. Campos aninhados viram nomes de coluna com pontos, e arrays mantêm o texto JSON. A tabela inclui as chaves encontradas em todas as linhas. Nomes com pontos que colidem são sinalizados para revisão. Valores ausentes viram células vazias, e células que começam como fórmula são protegidas por padrão. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "description": "Transforme um array de objetos, ou objetos JSON separados por linha, em CSV. Campos aninhados viram nomes de coluna com pontos.",
       "answer": "JSON para CSV lê arrays de objetos ou JSON separado por quebras de linha neste dispositivo. Campos aninhados viram colunas com pontos; arrays mantêm o texto JSON, e valores ausentes viram células vazias. Nomes com pontos que colidem são rejeitados, e células que começam como fórmula são protegidas por padrão. Vários arquivos geram resultados independentes e um ZIP. Um arquivo com falha não interrompe os outros.",
       "steps": [
         "Dê formato de tabela ao seu JSON.",
@@ -562,7 +562,7 @@
       "title": "TSV para CSV",
       "h1": "TSV para CSV",
       "tagline": "Tabulações viram vírgulas, e o texto fica como está",
-      "description": "Converta uma tabela separada por tabulações em CSV separado por vírgulas neste dispositivo. Tabulações e quebras de linha entre aspas ficam dentro das células. Confira a codificação, as aspas e os finais de linha detectados antes de salvar. Valores de texto mantêm seus caracteres; células que começam como fórmula recebem proteção por padrão. Linhas com número de colunas diferente são sinalizadas para revisão. Escolha um ou vários arquivos; receba resultados separados e um ZIP.",
+      "description": "Converta uma tabela separada por tabulações em CSV neste dispositivo. Tabulações e quebras de linha entre aspas continuam dentro das células.",
       "answer": "TSV para CSV lê tabelas separadas por tabulações neste dispositivo. Tabulações e quebras de linha entre aspas ficam dentro das células; valores de texto mantêm seus caracteres, e células que começam como fórmula recebem proteção por padrão. Linhas com número inconsistente de colunas são rejeitadas. Vários arquivos são processados separadamente, com downloads individuais e um ZIP. Confira à parte codificações duvidosas; um arquivo com falha não interrompe os outros.",
       "steps": [
         "Troque tabulações por vírgulas e mantenha o texto.",
@@ -596,7 +596,7 @@
       "title": "Combinar arquivos CSV",
       "h1": "Combinar arquivos CSV",
       "tagline": "Tabelas com as mesmas colunas em um só arquivo",
-      "description": "Combine arquivos CSV, TSV ou planilhas de uma pasta de trabalho em uma única tabela CSV neste dispositivo. As colunas são associadas pelo cabeçalho, então tabelas com outra ordem de colunas também se alinham. Um cabeçalho que só aparece em algumas tabelas recebe células vazias nas outras. Os cabeçalhos aparecem uma vez no resultado, e as linhas seguem a ordem de arquivos escolhida.",
+      "description": "Junte CSV, TSV ou planilhas em uma única tabela CSV neste dispositivo. As colunas são combinadas pelo cabeçalho, em qualquer ordem.",
       "answer": "Combine arquivos CSV, TSV ou planilhas de uma pasta de trabalho em uma única tabela CSV neste dispositivo. As colunas são associadas pelo cabeçalho, então tabelas com outra ordem de colunas também se alinham. Um cabeçalho que só aparece em algumas tabelas recebe células vazias nas outras. Os cabeçalhos aparecem uma vez no resultado, e as linhas seguem a ordem de arquivos escolhida.",
       "steps": [
         "Junte tabelas correspondentes em um só arquivo.",
@@ -626,7 +626,7 @@
       "title": "Dividir CSV",
       "h1": "Dividir CSV",
       "tagline": "Cada parte em um CSV próprio",
-      "description": "Divida um CSV, TSV ou planilha de uma pasta de trabalho em vários arquivos CSV dentro de um ZIP. Escolha um número de linhas para cada parte ou agrupe as linhas pelo valor de uma coluna. Cada arquivo mantém o cabeçalho. Os valores de grupo continuam nos dados, e nomes de arquivo numerados e seguros evitam colisões e caracteres de caminho.",
+      "description": "Divida um CSV, TSV ou planilha em vários arquivos CSV em um ZIP, por número de linhas ou pelo valor de uma coluna. Cada arquivo mantém o cabeçalho.",
       "answer": "Divida um CSV, TSV ou planilha de uma pasta de trabalho em vários arquivos CSV dentro de um ZIP. Escolha um número de linhas para cada parte ou agrupe as linhas pelo valor de uma coluna. Cada arquivo mantém o cabeçalho. Os valores de grupo continuam nos dados, e nomes de arquivo numerados e seguros evitam colisões e caracteres de caminho.",
       "steps": [
         "Cada parte no seu próprio CSV.",
@@ -656,8 +656,8 @@
       "title": "Remover linhas duplicadas",
       "h1": "Remover linhas duplicadas",
       "tagline": "Fique com uma cópia de cada linha",
-      "description": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha de uma pasta de trabalho neste dispositivo. Escolha se quer remover antes espaços extras e linhas vazias; depois, selecione as colunas a manter. A área de trabalho mostra quantas linhas cada etapa removeu. A verificação de duplicadas compara linhas completas antes de salvar as colunas escolhidas.",
-      "answer": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha de uma pasta de trabalho neste dispositivo. Escolha se quer remover antes espaços extras e linhas vazias; depois, selecione as colunas a manter. A área de trabalho mostra quantas linhas cada etapa removeu. A verificação de duplicadas compara linhas completas antes de salvar as colunas escolhidas.",
+      "description": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha neste dispositivo. Se quiser, antes apare os espaços e tire as linhas vazias.",
+      "answer": "Remova linhas duplicadas exatas de um CSV, TSV ou planilha de uma pasta de trabalho neste dispositivo. Escolha se quer remover antes espaços extras e linhas vazias; depois, escolha as colunas a manter. O espaço de trabalho mostra quantas linhas cada etapa removeu. A verificação de duplicadas compara linhas completas antes de salvar as colunas escolhidas.",
       "steps": [
         "Fique com uma cópia de cada linha.",
         "Confira a prévia e suas escolhas.",

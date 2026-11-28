@@ -173,7 +173,7 @@
       "done": "Concluído",
       "error": "Erro"
     },
-    "frozen": "Congelada no meio da abaixada. Nenhum arquivo está sendo processado.",
+    "frozen": "Congelada no meio do movimento de abaixar. Nenhum arquivo está sendo processado.",
     "play": "Reproduzir transições",
     "pause": "Congelar estados"
   },

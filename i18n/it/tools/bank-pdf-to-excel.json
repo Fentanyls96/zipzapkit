@@ -21,7 +21,7 @@
         "a": "Sì, inserisci la password del PDF su questo dispositivo; non viene salvata né caricata. Lo strumento non indovina le password e non le rimuove dal file originale."
       },
       {
-        "q": "Quali formati di numero posso leggere?",
+        "q": "Quali formati numerici posso leggere?",
         "a": "Gli importi possono usare decimali con punto o virgola, separatori delle migliaia con virgola, punto o spazio e la valuta prima o dopo il numero. Vengono lette colonne separate di addebito e accredito, importi con segno e indicatori CR o DR; verifica entrate e uscite sul tuo estratto conto."
       },
       {
@@ -126,8 +126,8 @@
       "swapDirections": "Inverti gli importi",
       "rowOk": "OK",
       "rowMismatch": "Da controllare",
-      "rowInferred": "Dedotto",
-      "rowUnchecked": "Non verificato",
+      "rowInferred": "Dedotta",
+      "rowUnchecked": "Non verificata",
       "opening": "Saldo iniziale",
       "closing": "Saldo finale",
       "problemsFirst": "Prima le righe segnalate",
@@ -184,7 +184,7 @@
       "example.before": "01/02  Mercato Cedar 1          98.02   1,729.33\n01/03  Accredito stipendio 2   311.53   2,040.86\n01/04  Abbonamento metro 3      88.73   1,952.13",
       "example.after": "Data|Descrizione|Addebito|Accredito|Saldo\n2026-01-02|Mercato Cedar 1|98.02||1,729.33\n2026-01-03|Accredito stipendio 2||311.53|2,040.86\n2026-01-04|Abbonamento metro 3|88.73||1,952.13",
       "example.note": "I saldi tornano",
-      "help": "Apri la guida all’estratto conto",
+      "help": "Apri l’aiuto sull’estratto conto",
       "openGroup": "Apri l’estratto conto",
       "unsupportedNext": "Scegli un PDF con testo selezionabile.",
       "helpSymbol": "?",

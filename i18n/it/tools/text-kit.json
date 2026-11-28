@@ -636,11 +636,11 @@
       "h1": "Converti JSON in YAML",
       "tagline": "Tieni i tuoi dati con te",
       "description": "Converti JSON rigoroso in YAML leggibile sul tuo dispositivo. Mantieni gli interi grandi e metti tra virgolette le stringhe ambigue.",
-      "answer": "Lo strumento JSON in YAML converte JSON rigoroso e conserva gli interi oltre l’intervallo sicuro dei numeri JavaScript. Le stringhe che potrebbero diventare booleani, numeri o null vengono messe tra virgolette per la compatibilità con YAML. Le righe lunghe non vengono spezzate. Scegli il rientro, poi scarica il YAML. Con più file ottieni risultati separati e uno ZIP.",
+      "answer": "Lo strumento JSON in YAML converte JSON rigoroso e conserva gli interi oltre l’intervallo sicuro dei numeri JavaScript. Le stringhe che potrebbero diventare booleani, numeri o null vengono messe tra virgolette per la compatibilità con YAML. Le righe lunghe non vengono spezzate. Scegli il rientro, poi scarica lo YAML. Con più file ottieni risultati separati e uno ZIP.",
       "steps": [
         "Scegli il tuo file JSON.",
         "Scegli il rientro YAML.",
-        "Converti e scarica il YAML."
+        "Converti e scarica lo YAML."
       ],
       "faq": [
         {

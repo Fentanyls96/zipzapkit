@@ -1,10 +1,10 @@
 {
   "content": {
-    "title": "Kit de données",
+    "title": "Outils de données",
     "h1": "Place à vos données",
     "tagline": "Convertissez, fusionnez et nettoyez vos tableaux",
     "description": "Convertissez Excel, CSV et JSON, fusionnez des tableaux aux mêmes colonnes, nettoyez ou divisez vos fichiers. Vérifiez vos données sur votre appareil.",
-    "answer": "Le kit de données convertit, trie, filtre, compare et joint des tableaux CSV, TSV et Excel sur votre appareil. La conversion JSON, le nettoyage des lignes, la fusion et la division sont aussi disponibles. Les données délimitées sont lues par morceaux ; les classeurs Excel ont une limite de taille. Par défaut, le texte reste du texte. Les exports CSV protègent par défaut les cellules qui commencent comme une formule. L’outil utilise les valeurs enregistrées des formules d’origine.",
+    "answer": "Les outils de données convertissent, trient, filtrent, comparent et joignent des tableaux CSV, TSV et Excel sur votre appareil. La conversion JSON, le nettoyage des lignes, la fusion et la division sont aussi disponibles. Les données délimitées sont lues par morceaux ; les classeurs Excel ont une limite de taille. Par défaut, le texte reste du texte. Les exports CSV protègent par défaut les cellules qui commencent comme une formule. L’outil utilise les valeurs enregistrées des formules d’origine.",
     "featureList": [
       "Toutes les actions sont gratuites",
       "Aucun envoi de fichier",
@@ -194,7 +194,7 @@
       "workspace": "Vos données",
       "bubbleIdle": "Déposez vos tableaux",
       "dropHint": "Excel, CSV, TSV ou JSON",
-      "menuLine": "Convertir, fusionner et nettoyer vos tableaux",
+      "menuLine": "Convertissez, fusionnez et nettoyez vos tableaux",
       "openGroup": "Ouvrir des données",
       "unsupportedNext": "Choisissez un tableau ou un classeur.",
       "accountRequirement": "Aucun compte requis.",
@@ -254,7 +254,7 @@
       "CR": "CR",
       "mixed": "Fins de ligne mixtes",
       "none": "Aucune fin de ligne",
-      "bom": "UTF-8 BOM",
+      "bom": "BOM UTF-8",
       "quoteDouble": "Guillemets doubles",
       "quoteSingle": "Guillemets simples",
       "text": "Texte",
@@ -720,7 +720,7 @@
       "answer": "« Filtrer un CSV » garde les lignes correspondantes et les colonnes choisies de tableaux CSV, TSV et Excel sur votre appareil. Gardez ou retirez des colonnes, réorganisez le résultat et combinez des comparaisons « contient », « est égal à », « vide » et numériques. La recherche et le remplacement littéral s’appliquent à une colonne choisie, après le filtrage. Les valeurs restent du texte et les cellules CSV qui commencent comme une formule sont protégées par défaut. Plusieurs tableaux se téléchargent dans un ZIP.",
       "steps": [
         "Choisissez vos tableaux.",
-        "Tous les filtres doivent correspondre. Choisissez et réordonnez les colonnes, puis les remplacements.",
+        "Tous les filtres doivent correspondre. Choisissez et réorganisez les colonnes, puis les remplacements.",
         "Vérifiez le résultat et téléchargez une copie."
       ],
       "faq": [

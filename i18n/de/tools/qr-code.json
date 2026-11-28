@@ -17,16 +17,16 @@
     ],
     "faq": [
       {
-        "q": "Öffnet der Leser einen Link?",
+        "q": "Öffnet der Scanner einen Link?",
         "a": "Er zeigt die vollständige Adresse als reinen Text an, damit du sie zuerst prüfen kannst."
       },
       {
         "q": "Kann ein Bild mehrere Codes enthalten?",
-        "a": "Der Leser sucht in jedem Bild nach bis zu 20 Codes."
+        "a": "Der Scanner sucht in jedem Bild nach bis zu 20 Codes."
       },
       {
         "q": "Was, wenn kein Code gefunden wird?",
-        "a": "Versuch ein schärferes Bild, auf dem der ganze Code zu sehen ist."
+        "a": "Versuch es mit einem schärferen Bild, auf dem der ganze Code zu sehen ist."
       },
       {
         "q": "Wem gehört die Marke QR Code?",
@@ -85,7 +85,7 @@
       "preview": "Vorschau des QR-Codes",
       "previewEmpty": "Gib Text oder einen Link ein, um die Vorschau zu sehen.",
       "readEmpty": "Lies die Bilder ein – ihre Codes erscheinen dann hier.",
-      "noCodes": "Keine Codes gefunden. Versuch ein schärferes Bild.",
+      "noCodes": "Keine Codes gefunden. Versuch es mit einem schärferen Bild.",
       "linkWarning": "Prüfe die Adresse, bevor du sie öffnest.",
       "listOutcome": "Du bekommst ein ZIP mit nummerierten QR-Bildern.",
       "skipped": "{skipped} leere Zeilen übersprungen.",
@@ -102,8 +102,8 @@
     "errorMessages": {
       "invalid-input": "Wähle die Dateien für diese Aktion und versuch es noch einmal.",
       "invalid-options": "Prüfe die Optionen und versuch es noch einmal.",
-      "image-invalid": "Dieses Bild ließ sich nicht öffnen. Versuch eine andere Kopie.",
-      "reader-unavailable": "Der Leser konnte nicht starten. Lade die Seite neu.",
+      "image-invalid": "Dieses Bild ließ sich nicht öffnen. Versuch es mit einer anderen Kopie.",
+      "reader-unavailable": "Der Scanner konnte nicht starten. Lade die Seite neu.",
       "too-long": "Dieser Text ist zu lang. Kürze ihn oder senke die Fehlerkorrektur.",
       "low-contrast": "Diese Farben liegen zu nah beieinander. Wähle einen dunkleren Vordergrund oder einen helleren Hintergrund.",
       "size-too-small": "Diese Größe ist zu klein. Vergrößere sie oder wähle SVG.",
@@ -118,7 +118,7 @@
       "h1": "QR-Codes aus Bildern auslesen",
       "tagline": "Sieh, welcher Text hinter einem QR-Code steckt",
       "description": "Lies QR-Codes aus Screenshots und Fotos aus. Prüfe den Text und lade eine CSV herunter.",
-      "answer": "Der QR-Code-Leser holt Text aus QR-Codes in Fotos und Screenshots. Füge Bilder hinzu, lies die Codes aus und prüfe den vollständigen Text, bevor du entscheidest, was du damit machst. Das Ergebnis zeigt jeden Code einzeln. Du kannst auch eine CSV mit Dateiname, Format und Text herunterladen.",
+      "answer": "Der QR-Code-Scanner holt Text aus QR-Codes in Fotos und Screenshots. Füge Bilder hinzu, lies die Codes aus und prüfe den vollständigen Text, bevor du entscheidest, was du damit machst. Das Ergebnis zeigt jeden Code einzeln. Du kannst auch eine CSV mit Dateiname, Format und Text herunterladen.",
       "steps": [
         "Füge Screenshots oder Fotos hinzu.",
         "Lies die QR-Codes aus.",
@@ -126,16 +126,16 @@
       ],
       "faq": [
         {
-          "q": "Öffnet der Leser einen Link?",
+          "q": "Öffnet der Scanner einen Link?",
           "a": "Er zeigt die vollständige Adresse als reinen Text an, damit du sie zuerst prüfen kannst."
         },
         {
           "q": "Kann ein Bild mehrere Codes enthalten?",
-          "a": "Der Leser sucht in jedem Bild nach bis zu 20 Codes."
+          "a": "Der Scanner sucht in jedem Bild nach bis zu 20 Codes."
         },
         {
           "q": "Was, wenn kein Code gefunden wird?",
-          "a": "Versuch ein schärferes Bild, auf dem der ganze Code zu sehen ist."
+          "a": "Versuch es mit einem schärferen Bild, auf dem der ganze Code zu sehen ist."
         },
         {
           "q": "Wem gehört die Marke QR Code?",
@@ -152,7 +152,7 @@
       "h1": "Barcodes aus Bildern auslesen",
       "tagline": "Hol dir Zahlen und Text aus Barcodes",
       "description": "Lies Barcodes wie EAN und Code 128 aus Bildern aus. Prüfe die Werte und speichere sie als CSV.",
-      "answer": "Der Barcode-Leser holt Werte aus Bildern von Barcodes, etwa EAN-Produktetiketten und Code 128. Füge Bilder der Etiketten hinzu, die du lesen möchtest, und prüfe die Werte, die neben jedem Format angezeigt werden. Lade die CSV herunter, um eine Liste mit dem Namen der Quelldatei für jeden Code zu behalten.",
+      "answer": "Der Barcode-Scanner holt Werte aus Bildern von Barcodes, etwa EAN-Produktetiketten und Code 128. Füge Bilder der Etiketten hinzu, die du lesen möchtest, und prüfe die Werte, die neben jedem Format angezeigt werden. Lade die CSV herunter, um eine Liste mit dem Namen der Quelldatei für jeden Code zu behalten.",
       "steps": [
         "Füge deine Barcode-Bilder hinzu.",
         "Lies die Barcodes aus.",
@@ -164,16 +164,16 @@
           "a": "Zu den unterstützten Formaten gehören EAN, UPC, Code 39 und Code 128."
         },
         {
-          "q": "Öffnet der Leser einen Link?",
+          "q": "Öffnet der Scanner einen Link?",
           "a": "Er zeigt die vollständige Adresse als reinen Text an, damit du sie zuerst prüfen kannst."
         },
         {
           "q": "Kann ein Bild mehrere Codes enthalten?",
-          "a": "Der Leser sucht in jedem Bild nach bis zu 20 Codes."
+          "a": "Der Scanner sucht in jedem Bild nach bis zu 20 Codes."
         },
         {
           "q": "Was, wenn kein Code gefunden wird?",
-          "a": "Versuch ein schärferes Bild, auf dem der ganze Code zu sehen ist."
+          "a": "Versuch es mit einem schärferen Bild, auf dem der ganze Code zu sehen ist."
         },
         {
           "q": "Wem gehört die Marke QR Code?",

@@ -58,7 +58,7 @@
       },
       {
         "q": "¿Puedo usar un extracto escaneado?",
-        "a": "No se admiten escaneos sin texto seleccionable ni OCR. Elige un PDF con capa de texto."
+        "a": "No se admiten los escaneos sin texto seleccionable, y la herramienta no hace OCR. Elige un PDF con capa de texto."
       },
       {
         "q": "¿Necesito una cuenta?",
@@ -207,7 +207,7 @@
     "errorMessages": {
       "file-too-large": "Este archivo supera el límite de tamaño. Elige un archivo más pequeño.",
       "too-many-files": "Se eligió más de un archivo. Elige un solo PDF.",
-      "export-failed": "No se pudo guardar la descarga. Vuelve a descargarlo.",
+      "export-failed": "No se pudo guardar la descarga. Inténtalo de nuevo.",
       "no-text-layer": "No se encontró texto seleccionable. Elige un PDF con capa de texto.",
       "no-table-found": "No se encontró ninguna tabla. Usa «Corregir columnas» para marcar una.",
       "invalid-columns": "Las columnas se solapan o les falta una función. Elige una columna de fecha y columnas de importe con límites separados.",

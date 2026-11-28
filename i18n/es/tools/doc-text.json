@@ -21,7 +21,7 @@
       },
       {
         "q": "¿Puedo usar un archivo .doc antiguo?",
-        "a": "Los archivos .doc antiguos no son compatibles. Guárdalo antes como .docx."
+        "a": "Los archivos .doc antiguos no son compatibles. Guárdalos antes como .docx."
       },
       {
         "q": "¿Quién crea el PDF del Markdown?",
@@ -29,7 +29,7 @@
       },
       {
         "q": "¿Dónde van las imágenes del documento?",
-        "a": "Las imágenes se extraen junto al documento en un ZIP. El texto sin formato no incluye los píxeles de las imágenes."
+        "a": "Las imágenes se extraen junto al documento en un ZIP. El texto plano no incluye los píxeles de las imágenes."
       }
     ],
     "paramLabels": {
@@ -89,7 +89,7 @@
       "complete": "Listo, es tuyo.",
       "cancel": "Cancelar",
       "accountRequirement": "No necesitas cuenta.",
-      "browserStorage": "Los archivos temporales usan el almacenamiento del navegador. Empezar de nuevo borra esta sesión.",
+      "browserStorage": "Los archivos temporales usan el almacenamiento del navegador. «Empezar de nuevo» borra esta sesión.",
       "menuLine": "Documentos a Markdown o texto",
       "bubbleIdle": "Suelta aquí tu documento",
       "dropHint": "DOCX o Markdown",
@@ -187,7 +187,7 @@
       "outcomePlain.rtf-md": "Obtendrás **un archivo Markdown**.",
       "done.rtf-md": "Tu Markdown está listo.",
       "action.text-md": "Texto a Markdown",
-      "actionHint.text-md": "Conserva párrafos o encierra el código, más un ZIP",
+      "actionHint.text-md": "Conserva párrafos o pon el código en bloques, más un ZIP",
       "question.text-md": "¿Quieres este texto en Markdown?",
       "help.text-md": "Los párrafos se quedan como están escritos. El código va en bloques etiquetados. Revisa la vista previa y descarga.",
       "buttonPlain.text-md": "Crear Markdown",
@@ -240,11 +240,11 @@
       "archive-invalid": "No se pudo leer este ZIP. Elige otro archivo comprimido.",
       "archive-locked": "Este ZIP está bloqueado. Desbloquéalo antes en otra aplicación.",
       "archive-unsupported": "Este ZIP usa un formato no compatible. Guarda antes un ZIP estándar.",
-      "unsafe-path": "Este ZIP tiene rutas de archivo no seguras. Vuelve a crearlo con rutas relativas.",
+      "unsafe-path": "Este ZIP tiene rutas de archivo inseguras. Vuelve a crearlo con rutas relativas.",
       "archive-size": "Los archivos descomprimidos superan el límite de tamaño. Divide antes el archivo comprimido.",
       "archive-ratio": "Un archivo supera el límite de expansión de 200:1. Vuelve a crear el ZIP sin compresión.",
-      "archive-limit": "Este ZIP tiene demasiadas entradas. Divide antes el archivo comprimido.",
-      "legacy-doc": "Los .doc antiguos no son compatibles. Guárdalo antes como .docx.",
+      "archive-limit": "Este ZIP tiene demasiados elementos. Divide primero el archivo comprimido.",
+      "legacy-doc": "El formato antiguo .doc no es compatible. Guárdalo primero como .docx.",
       "document-invalid": "No se pudo leer este documento. Guarda un DOCX nuevo e inténtalo de nuevo.",
       "document-limit": "Este documento supera el límite de contenido. Divídelo antes.",
       "invalid-encoding": "No se puede leer esta codificación de texto. Guárdalo antes como UTF-8 o UTF-16 con marca de orden de bytes."
@@ -252,14 +252,14 @@
   },
   "presets": {
     "docx-to-text": {
-      "answer": "Word a texto lee documentos DOCX en este dispositivo y exporta sus palabras como texto sin formato. Varios documentos se procesan por separado, con descargas individuales y un ZIP con los resultados. Las imágenes incrustadas se empaquetan junto al resultado de cada documento. No se conservan el formato ni el diseño de página. Si un documento falla, los demás siguen; los archivos DOC antiguos no se pueden leer.",
+      "answer": "Word a texto lee documentos DOCX en este dispositivo y exporta sus palabras como texto plano. Varios documentos se procesan por separado, con descargas individuales y un ZIP con los resultados. Las imágenes incrustadas se empaquetan junto al resultado de cada documento. No se conservan el formato ni el diseño de página. Si un documento falla, los demás siguen; los archivos DOC antiguos no se pueden leer.",
       "title": "Word a texto",
       "h1": "Word a texto",
       "tagline": "Quédate con las palabras, en texto plano",
-      "description": "Saca el texto de un DOCX como texto sin formato. Las imágenes van aparte en un ZIP; el diseño de página y las fuentes se quedan fuera. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "description": "Extrae el texto de un DOCX como texto sin formato. Las imágenes van a un ZIP; el diseño de página y las fuentes no se conservan.",
       "steps": [
         "Abre tu archivo DOCX.",
-        "Exporta el documento como texto sin formato.",
+        "Exporta el documento como texto plano.",
         "Descarga el texto y las imágenes extraídas, si las hay."
       ],
       "faq": [
@@ -282,7 +282,7 @@
       "title": "Word a Markdown",
       "h1": "Word a Markdown",
       "tagline": "Quédate con las palabras, en Markdown",
-      "description": "Convierte un DOCX en Markdown con títulos, énfasis, listas, enlaces y tablas. Las imágenes extraídas van junto al Markdown en un ZIP. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "description": "Convierte DOCX a Markdown con títulos, énfasis, listas, enlaces y tablas. Las imágenes extraídas van junto al Markdown en un ZIP.",
       "steps": [
         "Elige tu documento DOCX.",
         "Exporta el contenido como Markdown.",
@@ -308,7 +308,7 @@
       "title": "Word a HTML",
       "h1": "Word a HTML",
       "tagline": "Quédate con las palabras, en HTML",
-      "description": "Exporta un DOCX como HTML limpio, con sus títulos, listas, tablas, enlaces y énfasis; las imágenes extraídas van a su lado. Con varios archivos, obtienes resultados separados y un ZIP.",
+      "description": "Exporta un DOCX como HTML limpio. Se conservan títulos, listas, tablas, enlaces y énfasis; las imágenes extraídas van junto al archivo.",
       "steps": [
         "Elige un archivo DOCX.",
         "Expórtalo como HTML.",
@@ -359,7 +359,7 @@
       "title": "HTML a Markdown",
       "h1": "HTML a Markdown",
       "tagline": "Quédate con el artículo, sin el marcado",
-      "description": "Convierte una página web guardada o un archivo HTML a Markdown en tu dispositivo. Se conservan títulos, enlaces, listas, tablas, citas y bloques de código; se quitan scripts, estilos, navegación, formularios e imágenes.",
+      "description": "Convierte una página web guardada o un HTML a Markdown en tu dispositivo. Conserva títulos, enlaces, listas, tablas, citas y código; sin imágenes.",
       "answer": "HTML a Markdown convierte una página web guardada o un archivo HTML en Markdown en este dispositivo, sin subirlo. Se conservan los títulos, el énfasis, los enlaces, las listas, las tablas, las citas y los bloques de código. Se quitan los scripts, estilos, navegación, pies de página, formularios e imágenes, y solo quedan los enlaces web y de correo. Varios archivos se convierten por separado, con descargas individuales y un ZIP.",
       "steps": [
         "Elige páginas web guardadas o archivos HTML.",
@@ -389,7 +389,7 @@
       "title": "EPUB a Markdown",
       "h1": "EPUB a Markdown",
       "tagline": "Un libro entero en un archivo de texto",
-      "description": "Convierte un libro electrónico EPUB en un archivo Markdown en tu dispositivo. Los capítulos siguen el orden de lectura del libro y se conservan títulos, énfasis, listas, tablas y enlaces. Se quitan las imágenes y los estilos.",
+      "description": "Convierte un libro EPUB en un solo archivo Markdown en tu dispositivo. Los capítulos siguen el orden de lectura; sin imágenes ni estilos.",
       "answer": "EPUB a Markdown convierte un libro electrónico en un archivo Markdown en este dispositivo, sin subirlo. Los capítulos siguen su orden de lectura, empezando por el título del libro. Se conservan los títulos, el énfasis, las listas, las tablas y los enlaces web; se quitan las imágenes, los estilos y el índice. Los libros con protección anticopia no se pueden leer. Varios libros dan archivos separados y un ZIP.",
       "steps": [
         "Elige archivos EPUB.",
@@ -419,7 +419,7 @@
       "title": "PowerPoint a Markdown",
       "h1": "PowerPoint a Markdown",
       "tagline": "Tus diapositivas, en un esquema editable",
-      "description": "Convierte un PPTX de PowerPoint a Markdown en tu dispositivo. Cada diapositiva pasa a ser una sección con su título, viñetas por nivel, tablas y notas del orador. Se quitan imágenes, gráficos y diseño.",
+      "description": "Convierte un PPTX de PowerPoint a Markdown en tu dispositivo. Cada diapositiva es una sección con viñetas, tablas y notas; sin imágenes.",
       "answer": "PowerPoint a Markdown convierte una presentación PPTX en un archivo Markdown en este dispositivo, sin subirla. Cada diapositiva pasa a ser una sección encabezada por su título, en el orden de la presentación. Se conservan los niveles de viñeta, la negrita y la cursiva, las tablas y las notas del orador. Se quitan las imágenes, los gráficos y el diseño. Varios archivos dan resultados separados y un ZIP.",
       "steps": [
         "Elige presentaciones PPTX.",
@@ -449,7 +449,7 @@
       "title": "ODT a Markdown",
       "h1": "ODT a Markdown",
       "tagline": "Tu documento, en texto plano y ordenado",
-      "description": "Convierte un documento de texto OpenDocument de LibreOffice u OpenOffice a Markdown en tu dispositivo. Se conservan títulos, negrita, cursiva, listas, tablas y enlaces web. Se quitan imágenes, comentarios y diseño de página.",
+      "description": "Convierte un archivo OpenDocument Text a Markdown en tu dispositivo. Conserva títulos, listas, tablas y enlaces; sin imágenes ni diseño de página.",
       "answer": "ODT a Markdown convierte un documento de texto OpenDocument, como los que guardan LibreOffice u OpenOffice, en Markdown en este dispositivo, sin subirlo. Se conservan los niveles de título, la negrita y la cursiva, las listas anidadas, las tablas y los enlaces web. Se quitan las imágenes, los comentarios, las notas al pie, el control de cambios y el diseño de página. Las listas numeradas pasan a ser listas de viñetas. Varios documentos dan archivos separados y un ZIP.",
       "steps": [
         "Elige documentos ODT.",
@@ -479,7 +479,7 @@
       "title": "Notebook de Jupyter a Markdown",
       "h1": "Notebook a Markdown",
       "tagline": "Texto, código y resultados en un solo archivo",
-      "description": "Convierte un notebook de Jupyter a Markdown en tu dispositivo. Las celdas Markdown quedan como están, las de código pasan a bloques delimitados en el lenguaje del notebook y la salida de texto sigue a cada celda. No se ejecuta nada.",
+      "description": "Convierte un cuaderno de Jupyter a Markdown en tu dispositivo. Las celdas de código pasan a bloques de código, con su salida de texto. Nada se ejecuta.",
       "answer": "Notebook a Markdown convierte un archivo .ipynb de Jupyter en un archivo Markdown en este dispositivo, sin subirlo. Las celdas Markdown se quedan como están. Las celdas de código pasan a bloques de código delimitados y etiquetados con el lenguaje del notebook, seguidos de su salida de texto guardada y sus errores. Se quitan las imágenes y no se ejecuta nada. Varios notebooks dan archivos separados y un ZIP.",
       "steps": [
         "Elige archivos de notebook.",
@@ -509,7 +509,7 @@
       "title": "Excel a Markdown",
       "h1": "Excel a Markdown",
       "tagline": "Tus hojas, en tablas para pegar donde quieras",
-      "description": "Convierte un libro de Excel en tablas Markdown en tu dispositivo. Cada hoja visible pasa a ser una sección con su propia tabla. Las fechas se escriben como fechas y se usan los resultados de fórmula guardados.",
+      "description": "Convierte un libro de Excel en tablas Markdown en tu dispositivo. Cada hoja visible es una sección con su propia tabla.",
       "answer": "Excel a Markdown convierte un libro XLSX en tablas Markdown en este dispositivo, sin subirlo. Cada hoja visible pasa a ser una sección con el nombre de la hoja y con la primera fila como encabezado. Las fechas se escriben como fechas y las fórmulas muestran su resultado guardado. Se quitan las hojas ocultas, el formato y los gráficos. Varios libros dan archivos separados y un ZIP.",
       "steps": [
         "Elige libros de Excel.",
@@ -539,7 +539,7 @@
       "title": "CSV a Markdown",
       "h1": "CSV a Markdown",
       "tagline": "Filas y columnas, listas para pegar",
-      "description": "Convierte un archivo CSV o TSV en una tabla Markdown en tu dispositivo. La primera fila pasa a ser el encabezado. Las comas y los saltos de línea entre comillas se quedan en sus celdas, y el delimitador se detecta.",
+      "description": "Convierte un CSV o TSV en una tabla Markdown en tu dispositivo. La primera fila es el encabezado y el delimitador se detecta solo.",
       "answer": "CSV a Markdown convierte un archivo CSV o TSV en una tabla Markdown en este dispositivo, sin subirlo. La primera fila pasa a ser el encabezado de la tabla. Las comas, comillas y saltos de línea dentro de celdas entre comillas se quedan en sus celdas, y se detectan los delimitadores de coma, punto y coma, tabulación o barra vertical. Los valores se conservan como texto, tal como se escribieron.",
       "steps": [
         "Elige archivos CSV o TSV.",
@@ -603,7 +603,7 @@
       "title": "RTF a Markdown",
       "h1": "RTF a Markdown",
       "tagline": "Entra texto enriquecido, sale Markdown plano",
-      "description": "Convierte un archivo de texto enriquecido (RTF) de Word, WordPad o TextEdit a Markdown en tu dispositivo. Se conservan títulos, negrita, cursiva, listas, tablas y enlaces web. Se quitan imágenes, encabezados, pies de página y diseño de página.",
+      "description": "Convierte un archivo de texto enriquecido (RTF) a Markdown en tu dispositivo. Conserva títulos, listas, tablas y enlaces; sin imágenes ni diseño.",
       "answer": "RTF a Markdown convierte un archivo de texto enriquecido (RTF), como los que guardan Word, WordPad o TextEdit, en Markdown en este dispositivo, sin subirlo. Se conservan los estilos de título, la negrita y la cursiva, las listas, las tablas y los enlaces web. Se quitan las imágenes, los encabezados, los pies de página, las notas al pie y el diseño de página. Varios documentos se convierten por separado, con descargas individuales y un ZIP.",
       "steps": [
         "Elige documentos RTF.",

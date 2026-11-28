@@ -378,7 +378,7 @@ manifest.content.en.faq.push({q:'Can I crop or rotate images?',a:'Choose Crop im
 // Independent SVG jobs share the shell's worker runner and results ZIP.
 manifest.content.en.ui['actionHint.svg'] = 'One PNG per file, plus a ZIP';
 const svgPage = manifest.presets.find(preset => preset.id === 'svg-to-png')!.content.en!;
-svgPage.description += ' Choose several SVG files for separate PNG results and a ZIP.';
+svgPage.description = 'Render an SVG as PNG at the width and height you choose. Scripts and external references are removed first. Several files arrive in a ZIP.';
 svgPage.faq!.push({q:'Can I convert several SVG files?',a:'Each SVG is processed separately, in order. Download the PNGs individually or together in one ZIP.'},{q:'Will a broken SVG stop the rest?',a:'That file gets an error and the remaining files continue.'});
 
 manifest.presets.find(preset=>preset.id==="svg-to-png")!.content.en!.answer = "SVG to PNG sanitizes SVG content on this device and renders PNG images using the selected dimensions. Scripts, event handlers, external images and external references are removed before decoding. Several SVG files run separately, producing individual PNG downloads and one ZIP. Failed files do not stop the others. Browser rendering and available memory can limit complex drawings.";

@@ -6,7 +6,7 @@
     "description": "Créez une archive ZIP, ou inspectez et extrayez son contenu sur votre appareil. Choisissez la compression, gardez les dossiers, téléchargez la sélection.",
     "answer": "Créez des archives ZIP ou extrayez les fichiers voulus sur votre appareil, sans rien envoyer. À la création, choisissez la compression et gardez les dossiers. À l’extraction, les chemins non sûrs, les liens symboliques et les entrées portant un nom déjà utilisé sont ignorés, et leur nombre est affiché. Au-delà des limites de taille décompressée et de compression, toute l’archive est rejetée. Les archives verrouillées, le ZIP64 et les autres formats ne sont pas pris en charge.",
     "featureList": [
-      "Toutes les fonctions gratuites",
+      "Toutes les fonctions sont gratuites",
       "Aucun envoi de fichier"
     ],
     "steps": [
@@ -165,7 +165,7 @@
       "title": "Décompresser des fichiers ZIP",
       "h1": "Décompressez vos fichiers ZIP",
       "tagline": "Regardez dedans, prenez ce qu’il vous faut",
-      "description": "Voyez le contenu d’un ZIP et téléchargez les fichiers sûrs voulus. Entrées non sûres ignorées et comptées ; limites de taille et de compression maintenues.",
+      "description": "Listez un ZIP et téléchargez ses fichiers sûrs. Entrées non sûres ignorées et comptées ; les limites de taille et de compression bloquent l’archive.",
       "steps": [
         "Ouvrez une archive ZIP standard.",
         "Vérifiez les noms et tailles des fichiers sûrs, et le nombre d’entrées ignorées.",

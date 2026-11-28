@@ -320,7 +320,7 @@
       "menuLine": "Unisci, dividi e riordina le pagine PDF",
       "openGroup": "Apri PDF",
       "unsupportedNext": "Scegli PDF o immagini.",
-      "accountRequirement": "Nessun account richiesto.",
+      "accountRequirement": "Non serve un account.",
       "browserStorage": "I file temporanei restano nell’archiviazione del browser o nella memoria della pagina. «Ricomincia» svuota quest’area di lavoro.",
       "workspace": "Il tuo PDF",
       "ready": "{n} file aggiunti",
@@ -418,7 +418,7 @@
       "invalid-ranges": "Questi intervalli non corrispondono alle pagine. Controlla i numeri di pagina.",
       "invalid-options": "Queste impostazioni non sono valide. Controlla le tue scelte.",
       "empty-pages": "Non resta nessuna pagina. Tienine almeno una.",
-      "no-text-layer": "Questo PDF non ha un livello di testo. Prova uno strumento con OCR.",
+      "no-text-layer": "Questo PDF non ha un livello di testo. Prova con un OCR altrove.",
       "raster-unavailable": "Questo browser non riesce a convertire le pagine PDF in immagini. Prova un browser più recente.",
       "codec-unavailable": "Questo browser non riesce ad aprire quell’immagine. Prova JPG o PNG.",
       "render-too-large": "Questa pagina supera il limite dell’immagine. Scegli una scala più piccola.",
@@ -626,7 +626,7 @@
       "title": "Unire PDF e immagini",
       "h1": "Unisci PDF e immagini",
       "tagline": "Documenti e immagini in un solo PDF",
-      "description": "Riunisci PDF e immagini JPG, PNG, WebP, AVIF e GIF in un PDF, nel tuo ordine. Scegli formato e margini delle immagini; le pagine PDF tengono la geometria.",
+      "description": "Riunisci PDF e immagini JPG, PNG, WebP, AVIF e GIF in un PDF, nel tuo ordine. Scegli formato e margini delle immagini; le pagine PDF restano invariate.",
       "answer": "Questo strumento riunisce documenti e immagini in un solo PDF, su questo dispositivo. Le pagine PDF mantengono contenuto, dimensioni e rotazione; le immagini JPG e PNG vengono incorporate direttamente. Le altre immagini supportate passano dal codec del browser. Riordina i file e scegli formato pagina e margini per le immagini. PDF bloccati e immagini HEIC non sono supportati.",
       "steps": [
         "Scegli insieme i PDF e le immagini supportate.",
@@ -755,7 +755,7 @@
       ],
       "faq": [
         {
-          "q": "Di quanto ruota ogni giro?",
+          "q": "Di quanto ruota la pagina ogni volta?",
           "a": "«Ruota pagina» aggiunge un quarto di giro in senso orario. Usalo di nuovo per girare ancora la pagina."
         },
         {

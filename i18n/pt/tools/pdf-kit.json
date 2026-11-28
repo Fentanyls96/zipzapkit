@@ -4,7 +4,7 @@
     "h1": "Seu PDF, do seu jeito",
     "tagline": "Junte, divida, organize e fique com as páginas de que você precisa",
     "description": "Junte e divida PDFs, organize páginas, gere imagens das páginas ou extraia o texto. Reúna imagens em um PDF, com os arquivos no seu dispositivo.",
-    "answer": "As ferramentas de PDF juntam, dividem e organizam PDFs no dispositivo, sem enviar arquivos. As edições de estrutura mantêm o conteúdo, o tamanho e a rotação das páginas. Também geram imagens das páginas, criam PDFs a partir de imagens e extraem o texto existente. Para arquivos bloqueados, use Desbloquear com sua senha; não há suporte para texto digitalizado nem OCR. Os arquivos têm limite de 200 MB e 2000 páginas no total.",
+    "answer": "As ferramentas de PDF juntam, dividem e organizam PDFs no dispositivo, sem enviar arquivos. As edições de estrutura mantêm o conteúdo, o tamanho e a rotação das páginas. Também geram imagens das páginas, criam PDFs a partir de imagens e extraem o texto existente. Para arquivos bloqueados, use Desbloquear com sua senha; não há suporte para texto escaneado nem OCR. Os arquivos têm limite de 200 MB e 2000 páginas no total.",
     "featureList": [
       "Todas as ações são gratuitas",
       "Sem envio de arquivos",
@@ -18,7 +18,7 @@
     "faq": [
       {
         "q": "O texto vai continuar selecionável?",
-        "a": "Juntar, dividir e editar páginas copiam as páginas do PDF sem convertê-las em imagem. Já PDF para imagens cria imagens."
+        "a": "Juntar, dividir e editar páginas copiam as páginas do PDF sem convertê-las em imagem. Já “PDF para imagens” cria imagens."
       },
       {
         "q": "Posso abrir um PDF bloqueado?",
@@ -30,7 +30,7 @@
       },
       {
         "q": "Que texto consigo extrair?",
-        "a": "Não há suporte para texto digitalizado nem OCR. “Extrair o texto” lê uma camada de texto já existente."
+        "a": "Não há suporte para texto escaneado nem OCR. “Extrair o texto” lê uma camada de texto já existente."
       },
       {
         "q": "Funciona sem internet?",
@@ -365,7 +365,7 @@
       "select": "Selecionar página {n}",
       "help": "Abrir ajuda do PDF",
       "helpSymbol": "?",
-      "helpText": "Reordene arrastando ou com Mover para antes e Mover para depois.",
+      "helpText": "Reordene arrastando ou com “Mover para antes” e “Mover para depois”.",
       "rangeHint": "Use intervalos como 1-3, 7, 10-.",
       "downloadFailed": "Não foi possível salvar o download. Tente de novo.",
       "done": "Concluído em {time}",
@@ -591,7 +591,7 @@
           "a": "Não. O texto e as imagens das páginas continuam, incluindo dados pessoais visíveis nelas."
         },
         {
-          "q": "O que entra em Remover comentários?",
+          "q": "O que entra em “Remover comentários”?",
           "a": "Remove todas as anotações de página, incluindo links e campos de formulário. Deixe desligado para manter as anotações, exceto os anexos de arquivo incorporados."
         }
       ]
@@ -627,9 +627,9 @@
       "h1": "Junte PDFs e imagens",
       "tagline": "Documentos e imagens em um só PDF",
       "description": "Junte PDFs e imagens JPG, PNG, WebP, AVIF e GIF em um só PDF, na sua ordem. Escolha tamanho e margens das imagens; as páginas PDF mantêm a geometria.",
-      "answer": "Juntar PDFs e imagens combina documentos e imagens em um só PDF neste dispositivo. As páginas de PDF mantêm o conteúdo, o tamanho e a rotação; imagens JPG e PNG são incorporadas diretamente. As outras imagens suportadas usam o codec do navegador. Reordene os arquivos e escolha o tamanho de página e as margens das imagens. Não há suporte para PDFs bloqueados nem para imagens HEIC.",
+      "answer": "Juntar PDFs e imagens combina documentos e imagens em um só PDF neste dispositivo. As páginas de PDF mantêm o conteúdo, o tamanho e a rotação; imagens JPG e PNG são incorporadas diretamente. As outras imagens compatíveis usam o codec do navegador. Reordene os arquivos e escolha o tamanho de página e as margens das imagens. Não há suporte para PDFs bloqueados nem para imagens HEIC.",
       "steps": [
-        "Escolha PDFs e imagens suportadas ao mesmo tempo.",
+        "Escolha PDFs e imagens compatíveis ao mesmo tempo.",
         "Coloque os arquivos em ordem; escolha tamanho de página e margens para as imagens.",
         "Junte os arquivos e baixe um PDF."
       ],
@@ -726,7 +726,7 @@
       "faq": [
         {
           "q": "Posso mover páginas com o teclado?",
-          "a": "Use Mover para antes e Mover para depois em cada página. Alt com a seta para a esquerda ou para a direita também move a página em foco."
+          "a": "Use “Mover para antes” e “Mover para depois” em cada página. Alt com a seta para a esquerda ou para a direita também move a página em foco."
         },
         {
           "q": "Remover uma página altera o meu original?",
@@ -755,7 +755,7 @@
       ],
       "faq": [
         {
-          "q": "Quanto cada giro roda a página?",
+          "q": "Quanto a página gira a cada vez?",
           "a": "Girar página adiciona um quarto de volta no sentido horário. Use de novo para girar mais a página."
         },
         {
@@ -816,7 +816,7 @@
       "faq": [
         {
           "q": "Cada intervalo vira um arquivo separado?",
-          "a": "Extrair reúne os intervalos escolhidos em um só PDF. Para criar partes separadas, use Dividir PDF."
+          "a": "“Extrair” reúne os intervalos escolhidos em um só PDF. Para criar partes separadas, use “Dividir PDF”."
         },
         {
           "q": "Posso mudar a ordem com os intervalos?",
@@ -910,7 +910,7 @@
         },
         {
           "q": "O que os tamanhos de papel fazem?",
-          "a": "A4 e Letter centralizam cada imagem dentro das margens escolhidas. Ajustar à imagem usa as dimensões da imagem mais as margens."
+          "a": "A4 e Letter centralizam cada imagem dentro das margens escolhidas. “Ajustar à imagem” usa as dimensões da imagem mais as margens."
         },
         {
           "q": "Quais são os limites?",
@@ -956,8 +956,8 @@
       "title": "PDF para texto",
       "h1": "PDF para texto",
       "tagline": "Extraia o texto do seu PDF",
-      "description": "Extraia a camada de texto de um PDF, com marcadores de página. Sem suporte para texto digitalizado nem OCR. Vários arquivos: resultados separados e um ZIP.",
-      "answer": "PDF para texto lê as camadas de texto existentes neste dispositivo, um PDF por vez. Cada resultado traz marcadores e quebras de página; a ordem de leitura pode precisar de revisão. Escolha vários arquivos para ter downloads separados e um ZIP. Arquivos com falha não interrompem os outros. Não há suporte para texto digitalizado nem OCR.",
+      "description": "Extraia a camada de texto de um PDF, com marcadores de página. Sem suporte para texto escaneado nem OCR. Vários arquivos: resultados separados e um ZIP.",
+      "answer": "PDF para texto lê as camadas de texto existentes neste dispositivo, um PDF por vez. Cada resultado traz marcadores e quebras de página; a ordem de leitura pode precisar de revisão. Escolha vários arquivos para ter downloads separados e um ZIP. Arquivos com falha não interrompem os outros. Não há suporte para texto escaneado nem OCR.",
       "steps": [
         "Escolha um PDF com uma camada de texto existente.",
         "Extraia o texto e baixe o arquivo de texto.",
@@ -974,7 +974,7 @@
         },
         {
           "q": "Que texto consigo extrair?",
-          "a": "Uma camada de texto existente pode ser extraída. Não há suporte para texto digitalizado nem OCR."
+          "a": "Uma camada de texto existente pode ser extraída. Não há suporte para texto escaneado nem OCR."
         },
         {
           "q": "As colunas mantêm o mesmo layout?",
@@ -994,8 +994,8 @@
       "title": "PDF para Markdown",
       "h1": "PDF para Markdown",
       "tagline": "Títulos, listas e tabelas do seu PDF",
-      "description": "Converta o texto de um PDF em Markdown no seu dispositivo; títulos, listas e tabelas vêm do layout. Sem imagens e sem suporte a páginas digitalizadas.",
-      "answer": "PDF para Markdown lê a camada de texto de um PDF neste dispositivo, sem enviá-lo, e reconstrói a estrutura a partir do layout. Texto maior vira título, marcadores e números viram listas, e colunas alinhadas viram tabelas. Cabeçalhos de página repetidos e números de página são descartados. Não há suporte para PDFs digitalizados. Vários arquivos geram resultados separados e um ZIP.",
+      "description": "Converta o texto de um PDF em Markdown no seu dispositivo; títulos, listas e tabelas vêm do layout. Sem imagens e sem suporte a páginas escaneadas.",
+      "answer": "PDF para Markdown lê a camada de texto de um PDF neste dispositivo, sem enviá-lo, e reconstrói a estrutura a partir do layout. Texto maior vira título, marcadores e números viram listas, e colunas alinhadas viram tabelas. Cabeçalhos de página repetidos e números de página são descartados. Não há suporte para PDFs escaneados. Vários arquivos geram resultados separados e um ZIP.",
       "steps": [
         "Escolha PDFs que tenham texto selecionável.",
         "Aguarde o Markdown ser preparado.",
@@ -1011,8 +1011,8 @@
           "a": "O layout é deduzido, então páginas com várias colunas, tabelas complexas e fontes incomuns podem sair imperfeitas. Confira o resultado antes de confiar nele."
         },
         {
-          "q": "Funciona com PDFs digitalizados?",
-          "a": "Não. Não há suporte para páginas digitalizadas, porque esta ferramenta só lê a camada de texto."
+          "q": "Funciona com PDFs escaneados?",
+          "a": "Não. Não há suporte para páginas escaneadas, porque esta ferramenta só lê a camada de texto."
         },
         {
           "q": "Posso converter vários PDFs?",

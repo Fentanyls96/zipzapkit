@@ -34,7 +34,7 @@
       },
       {
         "q": "Redimensionar vai aumentar minha imagem?",
-        "a": "Redimensionar nunca deixa uma imagem mais larga ou mais alta que a original. Manter proporções respeita os dois limites; desativar essa opção pode esticar a imagem."
+        "a": "Redimensionar nunca deixa uma imagem mais larga ou mais alta que a original. “Manter proporções” respeita os dois limites; desativar essa opção pode esticar a imagem."
       },
       {
         "q": "O arquivo vai ficar menor?",
@@ -54,7 +54,7 @@
       },
       {
         "q": "Posso recortar ou girar imagens?",
-        "a": "Escolha Recortar imagem ou Girar imagem depois de soltar uma imagem. A prévia ao vivo acompanha seus ajustes antes de você salvar um PNG."
+        "a": "Escolha “Recortar imagem” ou “Girar imagem” depois de soltar uma imagem. A prévia ao vivo acompanha seus ajustes antes de você salvar um PNG."
       },
       {
         "q": "Posso converter SVG em PNG?",
@@ -66,7 +66,7 @@
       },
       {
         "q": "Posso remover os dados da foto sem converter?",
-        "a": "Escolha Remover dados da foto para JPEG, PNG ou WebP. Os dados da imagem são copiados sem alteração, e os dados detectados aparecem antes da remoção."
+        "a": "Escolha “Remover dados da foto” para JPEG, PNG ou WebP. Os dados da imagem são copiados sem alteração, e os dados detectados aparecem antes da remoção."
       }
     ],
     "paramLabels": {
@@ -208,7 +208,7 @@
       "actionHint.convert": "JPG, PNG ou WebP, com redimensionamento e compressão",
       "action.convert": "Converter imagens",
       "accountRequirement": "Não precisa de conta.",
-      "browserStorage": "Os arquivos temporários usam o armazenamento do navegador ou a memória da página. Recomeçar tenta apagá-los; abas fechadas podem deixar arquivos até uma visita posterior. O acesso pago também guarda dados de licença e de compra.",
+      "browserStorage": "Os arquivos temporários usam o armazenamento do navegador ou a memória da página. “Recomeçar” tenta apagá-los; abas fechadas podem deixar arquivos até uma visita posterior. O acesso pago também guarda dados de licença e de pagamento.",
       "workspace": "Suas imagens",
       "convert": "Converter",
       "working": "Processando…",
@@ -594,7 +594,7 @@
       "faq": [
         {
           "q": "Minha imagem vai ficar esticada?",
-          "a": "Não enquanto Manter proporções estiver ativado. A imagem é ajustada para caber dentro dos dois limites."
+          "a": "Não enquanto “Manter proporções” estiver ativado. A imagem é ajustada para caber dentro dos dois limites."
         },
         {
           "q": "Posso aumentar uma imagem?",
@@ -656,7 +656,7 @@
           "a": "O PNG salva os pixels girados sem compressão com perdas. Converta depois se precisar de JPG ou WebP."
         }
       ],
-      "answer": "Girar imagem gira uma imagem em quartos de volta ou espelha na horizontal ou na vertical, neste dispositivo e sem envios. Uma prévia ao vivo mostra o resultado antes de salvar. A saída é um PNG gravado a partir dos pixels girados, então nada é comprimido de novo. Os metadados de origem, incluindo qualquer marcação de orientação, não são copiados."
+      "answer": "“Girar imagem” gira uma imagem em quartos de volta ou espelha na horizontal ou na vertical, neste dispositivo e sem envios. Uma prévia ao vivo mostra o resultado antes de salvar. A saída é um PNG gravado a partir dos pixels girados, então nada é comprimido de novo. Os metadados de origem, incluindo qualquer marcação de orientação, não são copiados."
     },
     "svg-to-png": {
       "title": "SVG para PNG",
@@ -708,7 +708,7 @@
           "a": "Uma imagem quadrada com uma forma simples continua legível em tamanhos pequenos. Um PNG com transparência deixa os cantos transparentes."
         }
       ],
-      "answer": "Criar um favicon transforma uma imagem em um pacote de favicon neste dispositivo, sem envios. O ZIP traz favicon.ico com ícones de 16×16, 32×32 e 48×48, tamanhos PNG, incluindo um ícone de toque, e um trecho de HTML para colar no head da sua página. Comece com uma imagem quadrada; outros formatos são encaixados no quadrado."
+      "answer": "“Criar favicon” transforma uma imagem em um pacote de favicon neste dispositivo, sem envios. O ZIP traz favicon.ico com ícones de 16×16, 32×32 e 48×48, tamanhos PNG, incluindo um ícone de toque, e um trecho de HTML para colar no head da sua página. Comece com uma imagem quadrada; outros formatos são encaixados no quadrado."
     },
     "remove-exif": {
       "title": "Remover dados da foto",
@@ -878,7 +878,7 @@
         },
         {
           "q": "O espaço adicionado pode ser transparente?",
-          "a": "Escolha Transparente com PNG, WebP ou Automático. Com uma origem JPEG e margem transparente, Automático usa PNG."
+          "a": "Escolha “Transparente” com PNG, WebP ou “Automático”. Com uma origem JPEG e margem transparente, “Automático” usa PNG."
         }
       ]
     },

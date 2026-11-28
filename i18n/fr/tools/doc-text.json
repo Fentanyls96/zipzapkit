@@ -1,6 +1,6 @@
 {
   "content": {
-    "title": "Texte de documents",
+    "title": "Extraire le texte d’un document",
     "h1": "Récupérez le texte",
     "tagline": "Vos documents en Markdown, en texte ou en HTML",
     "description": "Exportez un DOCX en texte, Markdown ou HTML, images extraites à part. Convertissez du Markdown en HTML propre, ou laissez le navigateur l’imprimer en PDF.",
@@ -77,7 +77,7 @@
       "buttonPlain.print": "Préparer le PDF",
       "outcomePlain.print": "Vous obtiendrez **une page imprimable** à enregistrer en PDF.",
       "done.print": "Votre fichier est prêt.",
-      "workspace": "Texte de documents",
+      "workspace": "Extraire le texte d’un document",
       "controls": "Commandes du fichier",
       "help": "Ouvrir l’aide",
       "helpSymbol": "?",
@@ -93,7 +93,7 @@
       "menuLine": "Vos documents en Markdown ou en texte",
       "bubbleIdle": "Déposez votre document",
       "dropHint": "DOCX ou Markdown",
-      "openGroup": "Texte de documents",
+      "openGroup": "Extraire le texte d’un document",
       "unsupportedNext": "Choisissez un autre fichier.",
       "menuBadge": "DOC",
       "actionHint.text": "Un résultat par fichier, plus un ZIP",
@@ -272,7 +272,7 @@
           "a": "Ce fichier affiche sa propre erreur. Les autres sont traités normalement."
         },
         {
-          "q": "Le texte suivra-t-il chaque page ?",
+          "q": "Le texte reprendra-t-il le découpage en pages ?",
           "a": "Les sauts de page et la mise en page ne sont pas conservés. Le texte suit l’ordre du contenu du document."
         }
       ]
@@ -419,7 +419,7 @@
       "title": "PowerPoint en Markdown",
       "h1": "PowerPoint en Markdown",
       "tagline": "Vos diapositives, en plan modifiable",
-      "description": "Convertissez un PPTX en Markdown, sur votre appareil : une section par diapositive, avec puces, tableaux et notes. Images et graphiques sont exclus.",
+      "description": "Convertissez un PPTX en Markdown sur votre appareil : une section par diapositive, avec puces, tableaux et notes, sans images, graphiques ni mise en page.",
       "answer": "« PowerPoint en Markdown » convertit une présentation PPTX en un seul fichier Markdown sur cet appareil, sans l’envoyer. Chaque diapositive devient une section qui porte son titre, dans l’ordre de la présentation. Les niveaux de puces, le gras et l’italique, les tableaux et les notes du présentateur sont conservés. Les images, les graphiques et la mise en page sont exclus. Plusieurs fichiers donnent des résultats séparés et un ZIP.",
       "steps": [
         "Choisissez des présentations PPTX.",
@@ -449,7 +449,7 @@
       "title": "ODT en Markdown",
       "h1": "ODT en Markdown",
       "tagline": "Votre document, en texte simple et net",
-      "description": "Convertissez un ODT (LibreOffice, OpenOffice) en Markdown, sur votre appareil. Titres, listes, tableaux et liens sont gardés ; les images sont exclues.",
+      "description": "Convertissez un ODT (LibreOffice, OpenOffice) en Markdown sur votre appareil : titres, listes, tableaux, liens, sans images, commentaires ni mise en page.",
       "answer": "« ODT en Markdown » convertit un document texte OpenDocument, tel qu’enregistré par LibreOffice ou OpenOffice, en Markdown sur cet appareil, sans l’envoyer. Les niveaux de titre, le gras et l’italique, les listes imbriquées, les tableaux et les liens web sont conservés. Les images, les commentaires, les notes de bas de page, le suivi des modifications et la mise en page sont exclus. Les listes numérotées deviennent des listes à puces. Plusieurs documents donnent des fichiers séparés et un ZIP.",
       "steps": [
         "Choisissez des documents ODT.",
@@ -493,7 +493,7 @@
         },
         {
           "q": "Les graphiques et les images sont-ils conservés ?",
-          "a": "Non. Seuls les sorties texte et les messages d’erreur suivent chaque cellule de code."
+          "a": "Non. Chaque cellule de code n’est suivie que de ses sorties texte et de ses messages d’erreur."
         },
         {
           "q": "Puis-je convertir plusieurs fichiers à la fois ?",
@@ -570,7 +570,7 @@
       "h1": "Convertissez en Markdown",
       "tagline": "Toutes sortes de documents en entrée, du Markdown en sortie",
       "description": "Convertissez documents, texte brut, JSON, YAML et code source en Markdown. Déposez des types différents ensemble : un Markdown par fichier, plus un ZIP.",
-      "answer": "« Convertir en Markdown » transforme en Markdown des fichiers Word, RTF, tableurs, pages web, livres, diapositives, notebooks, texte, JSON, YAML et code source, sur votre appareil. Chaque fichier donne un résultat Markdown, plus un ZIP pour l’ensemble. Le texte garde ses paragraphes ; le code devient des blocs étiquetés. Rien n’est envoyé ni exécuté, et les images sont exclues. Les PDF ont leur propre page, « PDF en Markdown ».",
+      "answer": "« Convertir en Markdown » transforme en Markdown des fichiers Word, RTF, feuilles de calcul, pages web, livres, diapositives, notebooks, texte, JSON, YAML et code source, sur votre appareil. Chaque fichier donne un résultat Markdown, plus un ZIP pour l’ensemble. Le texte garde ses paragraphes ; le code devient des blocs étiquetés. Rien n’est envoyé ni exécuté, et les images sont exclues. Les PDF ont leur propre page, « PDF en Markdown ».",
       "steps": [
         "Choisissez des documents de tout type pris en charge.",
         "Patientez pendant la conversion de chaque fichier.",
@@ -603,7 +603,7 @@
       "title": "RTF en Markdown",
       "h1": "RTF en Markdown",
       "tagline": "Du texte enrichi en entrée, du Markdown simple en sortie",
-      "description": "Convertissez un RTF (Word, WordPad, TextEdit) en Markdown, sur votre appareil. Titres, listes, tableaux et liens sont gardés ; les images sont exclues.",
+      "description": "Convertissez un RTF (Word, WordPad, TextEdit) en Markdown sur votre appareil : titres, listes, tableaux et liens, sans images, en-têtes ni mise en page.",
       "answer": "« RTF en Markdown » convertit un fichier RTF (texte enrichi), tel qu’enregistré par Word, WordPad ou TextEdit, en Markdown sur cet appareil, sans l’envoyer. Les styles de titre, le gras et l’italique, les listes, les tableaux et les liens web sont conservés. Les images, les en-têtes, les pieds de page, les notes de bas de page et la mise en page sont exclus. Plusieurs documents sont convertis séparément, avec des téléchargements individuels et un ZIP.",
       "steps": [
         "Choisissez des documents RTF.",
@@ -671,7 +671,7 @@
         },
         {
           "q": "Puis-je mélanger du texte et d’autres documents ?",
-          "a": "Oui. Utilisez « Convertir en Markdown » pour un mélange qui comprend aussi Word, des tableurs, des pages web ou d’autres documents pris en charge."
+          "a": "Oui. Utilisez « Convertir en Markdown » pour un mélange qui comprend aussi Word, des feuilles de calcul, des pages web ou d’autres documents pris en charge."
         },
         {
           "q": "Mes fichiers sont-ils envoyés ?",

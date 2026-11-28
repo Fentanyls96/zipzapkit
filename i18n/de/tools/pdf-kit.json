@@ -7,7 +7,7 @@
     "answer": "Die PDF-Werkzeuge fügen PDFs auf dem Gerät zusammen, teilen und ordnen sie, ohne Dateien hochzuladen. Bei Änderungen an der Struktur bleiben Inhalt, Größe und Drehung der Seiten erhalten. Außerdem machen sie Seitenbilder, erstellen PDFs aus Bildern und extrahieren vorhandenen Text. Gesperrte Dateien öffnest du mit „Entsperren“ und deinem Passwort; gescannter Text und OCR werden nicht unterstützt. Dateien sind auf 200 MB und insgesamt 2000 Seiten begrenzt.",
     "featureList": [
       "Alle Aktionen kostenlos",
-      "Kein Upload deiner Dateien",
+      "Kein Datei-Upload",
       "Text bleibt bei Seitenänderungen markierbar"
     ],
     "steps": [
@@ -159,7 +159,7 @@
       "done.clean": "Deine PDFs sind fertig.",
       "action.compress": "PDF komprimieren",
       "actionHint.compress": "Kleinere JPEGs – Text und Vektoren bleiben",
-      "question.compress": "Wie viel Bilddetail soll erhalten bleiben?",
+      "question.compress": "Wie viele Bilddetails sollen erhalten bleiben?",
       "help.compress": "„Leicht“ behält mehr Bilddetails. „Ausgewogen“ und „Stark“ nutzen weniger Pixel und eine niedrigere JPEG-Qualität.",
       "buttonPlain.compress": "PDF komprimieren",
       "outcomePlain.compress": "Du bekommst **ein kleineres PDF** oder das Original, wenn nichts kleiner wird.",
@@ -232,7 +232,7 @@
       "optionHelp.watermarkStyle.diagonal": "Quer über die Seite, von Ecke zu Ecke.",
       "optionHelp.watermarkStyle.centred": "Waagerecht, in der Mitte der Seite.",
       "question.split-every": "Wie viele Seiten sollen in jede Datei?",
-      "help.split-every": "Wähle, wie viele Seiten pro Datei. Die letzte Datei kann weniger haben.",
+      "help.split-every": "Wähle, wie viele Seiten in jede Datei kommen. Die letzte Datei kann weniger haben.",
       "done.split-every": "Deine Dateien sind fertig.",
       "fileBadgeOther": "FILE",
       "question.merge": "In welcher Reihenfolge sollen sie stehen?",
@@ -406,7 +406,7 @@
     },
     "errorMessages": {
       "wrong-password": "Mit diesem Passwort ließ sich das PDF nicht öffnen. Prüf es und versuch es noch einmal.",
-      "password-required": "Wähle ein Passwort zum Öffnen mit höchstens 127 UTF-8-Bytes. Versuch ein anderes Passwort.",
+      "password-required": "Wähle ein Passwort zum Öffnen mit höchstens 127 UTF-8-Bytes. Versuch es mit einem anderen Passwort.",
       "signature-required": "Füge zuerst eine Unterschrift hinzu. Zeichne, tippe oder wähle ein Bild.",
       "font-unavailable": "Die PDF-Schrift ist nicht verfügbar. Lade dieses Werkzeug neu.",
       "unsupported-text": "Einige Zeichen fehlen in dieser Schrift. Nutze unterstützte Buchstaben.",
@@ -419,11 +419,11 @@
       "invalid-options": "Diese Einstellungen passen nicht. Prüf deine Auswahl.",
       "empty-pages": "Es bleiben keine Seiten übrig. Behalte mindestens eine Seite.",
       "no-text-layer": "Dieses PDF hat keine Textebene. Versuch es woanders mit OCR.",
-      "raster-unavailable": "Dieser Browser kann keine PDF-Seiten rendern. Versuch einen neueren Browser.",
-      "codec-unavailable": "Dieser Browser kann das Bild nicht öffnen. Versuch JPG oder PNG.",
+      "raster-unavailable": "Dieser Browser kann keine PDF-Seiten rendern. Versuch es mit einem neueren Browser.",
+      "codec-unavailable": "Dieser Browser kann das Bild nicht öffnen. Versuch es mit JPG oder PNG.",
       "render-too-large": "Diese Seite überschreitet die Bildgrenze. Wähle eine kleinere Skalierung.",
       "image-invalid": "Dieses Bild konnte nicht geöffnet werden. Wähle eine andere Datei.",
-      "cancelled": "Vorgang angehalten. Beginne neu, wenn du so weit bist.",
+      "cancelled": "Vorgang gestoppt. Beginne neu, wenn du so weit bist.",
       "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie erneut aus.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie erneut aus.",
       "internal-error": "Dieses PDF konnte nicht fertiggestellt werden. Versuch es noch einmal.",
@@ -464,7 +464,7 @@
     },
     "unlock-pdf": {
       "title": "PDF entsperren",
-      "h1": "Entsperr dein PDF",
+      "h1": "Entsperre dein PDF",
       "tagline": "Einmal öffnen – und eine entsperrte Kopie speichern",
       "description": "Speichere mit dem Passwort deines eigenen PDFs eine unverschlüsselte Kopie. Bei Nutzungsbeschränkungen ohne Passwort zum Öffnen bleibt das Feld leer.",
       "answer": "„PDF entsperren“ entschlüsselt dein eigenes PDF mit dem Passwort, das du angibst, und speichert auf diesem Gerät eine unverschlüsselte Kopie. Bei einem falschen Passwort erscheint eine Fehlermeldung; dieses Werkzeug errät keine Passwörter. Hat eine Datei nur Nutzungsbeschränkungen und kein Passwort zum Öffnen, kannst du das Feld leer lassen. Vorhandener Text, Bilder und Geometrie der Seiten bleiben erhalten.",
@@ -600,7 +600,7 @@
       "title": "PDF komprimieren",
       "h1": "Mach dein PDF kleiner",
       "tagline": "Text bleibt scharf, geeignete Bilder werden kleiner",
-      "description": "Verkleinere geeignete JPEG-Bilder (RGB, Graustufen), Text und Vektoren bleiben unberührt. Du siehst echte Größen – und ohne Ersparnis das Original.",
+      "description": "Verkleinere geeignete JPEG-Bilder (RGB, Graustufen), Text und Vektoren bleiben unberührt. Vergleiche echte Größen; ohne Ersparnis gibt es das Original.",
       "answer": "„PDF komprimieren“ lässt Text und Vektoren unberührt und verkleinert geeignete eingebettete JPEG-Bilder in RGB und Graustufen, deren Pixeldichte über der gewählten liegt. „Leicht“, „Ausgewogen“ und „Stark“ legen Dichte und JPEG-Qualität fest. Ein Bild-Stream ersetzt das Original nur, wenn er kleiner ist; das PDF nutzt Objekt-Streams. Maskierte, CMYK-, indizierte und Inline-Bilder sowie andere Bild-Codecs werden übersprungen. Die Ergebnisse zeigen echte Größen und versprechen keine Ersparnis.",
       "steps": [
         "Wähle die PDFs, die du komprimieren willst.",
@@ -630,7 +630,7 @@
       "answer": "„PDFs und Bilder zusammenfügen“ vereint Dokumente und Bilder auf diesem Gerät in einem PDF. PDF-Seiten behalten Inhalt, Größe und Drehung; JPG- und PNG-Bilder werden direkt eingebettet. Andere unterstützte Bilder nutzen den Codec des Browsers. Sortiere die Dateien um und wähle Seitengröße und Ränder für Bilder. Gesperrte PDFs und HEIC-Bilder werden nicht unterstützt.",
       "steps": [
         "Wähle PDFs und unterstützte Bilder zusammen aus.",
-        "Bring die Dateien in Reihenfolge und wähle Seitengröße und Ränder für Bilder.",
+        "Bring die Dateien in die richtige Reihenfolge und wähle Seitengröße und Ränder für Bilder.",
         "Füge die Dateien zusammen und lade ein PDF herunter."
       ],
       "faq": [
@@ -660,7 +660,7 @@
       "answer": "„PDF zusammenfügen“ vereint die Seiten der gewählten PDFs auf diesem Gerät zu einem Dokument. Zieh die Dateien in die richtige Reihenfolge oder nutze vor dem Zusammenfügen die Schaltflächen zum Verschieben. Jede Seite behält ihre ursprüngliche Größe, Drehung und ihren markierbaren Text. Gesperrte PDFs entsperrst du vorher mit „Entsperren“.",
       "steps": [
         "Wähle die PDFs, die du zusammenfügen willst.",
-        "Bring die Dateien in Reihenfolge und füge sie zusammen.",
+        "Bring die Dateien in die richtige Reihenfolge und füge sie zusammen.",
         "Lade ein PDF mit allen Seiten herunter."
       ],
       "faq": [
@@ -900,7 +900,7 @@
       "answer": "„JPG in PDF umwandeln“ setzt deine Fotos auf diesem Gerät in ein PDF, ein Bild pro Seite. Ordne die Bilder vor dem Speichern. „An Bild anpassen“ übernimmt die Abmessungen jedes Bildes; bei A4 und Letter wird es ins Papierformat eingepasst. Ränder lassen Platz um das Bild, und beim Einpassen bleiben die Proportionen erhalten.",
       "steps": [
         "Wähle die JPG-Fotos, die in ein PDF sollen.",
-        "Bring sie in Reihenfolge und wähle eine Seitengröße.",
+        "Bring sie in die richtige Reihenfolge und wähle eine Seitengröße.",
         "Erstelle ein PDF und lade es herunter."
       ],
       "faq": [

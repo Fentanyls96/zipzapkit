@@ -152,7 +152,7 @@ export const manifest: ToolManifest = {
           "title": "Unzip files",
           "h1": "Unzip files",
           "tagline": "Look inside and take what you need",
-          "description": "List ZIP entries and their packed and expanded sizes. Download one file, a selection or every safe file. Unsafe entries are skipped and counted; size and compression limits still stop the archive.",
+          "description": "List what is inside a ZIP, with packed and expanded sizes. Download one file, a selection or every safe file. Unsafe entries are skipped and counted.",
           "steps": [
             "Open a standard ZIP archive.",
             "Review safe file names, sizes and any skipped entry count.",

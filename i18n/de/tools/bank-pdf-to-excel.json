@@ -50,7 +50,7 @@
       },
       {
         "q": "Was sagt mir die Saldoprüfung?",
-        "a": "Sie vergleicht die Summen der Buchungen mit den gedruckten Salden. Eine Übereinstimmung prüft die Rechnung; Datum, Beschreibung und abgeleitete Beträge musst du trotzdem prüfen."
+        "a": "Sie vergleicht die Summen der Buchungen mit den gedruckten Salden. Stimmen sie überein, geht die Rechnung auf; Datum, Beschreibung und abgeleitete Beträge musst du trotzdem prüfen."
       },
       {
         "q": "Was wird beim Verdecken ausgeblendet?",
@@ -90,7 +90,7 @@
       "actionHint.statement": "Zeilen und Salden prüfen, dann exportieren",
       "action.statement": "Kontoauszug in Excel",
       "accountRequirement": "Kein Benutzerkonto nötig.",
-      "browserStorage": "Temporäre Dateien nutzen den Browserspeicher oder den Arbeitsspeicher der Seite. „Neu beginnen“ versucht, sie zu löschen; geschlossene Tabs können Dateien bis zu einem späteren Besuch hinterlassen. Bezahlter Zugang speichert außerdem Lizenz- und Bezahldaten.",
+      "browserStorage": "Temporäre Dateien liegen im Browserspeicher oder im Arbeitsspeicher der Seite. „Neu beginnen“ versucht, sie zu löschen; nach dem Schließen eines Tabs können Dateien bis zu einem späteren Besuch erhalten bleiben. Bezahlter Zugang speichert außerdem Lizenz- und Bezahldaten.",
       "application/pdf": "PDF",
       "text/csv": "CSV",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel (XLSX)",
@@ -205,7 +205,7 @@
       "redact": "Private Angaben verdecken"
     },
     "errorMessages": {
-      "file-too-large": "Diese Datei überschreitet die Größenbegrenzung. Wähle eine kleinere Datei.",
+      "file-too-large": "Diese Datei überschreitet die Größengrenze. Wähle eine kleinere Datei.",
       "too-many-files": "Es wurde mehr als eine Datei ausgewählt. Wähle ein einzelnes PDF.",
       "export-failed": "Der Download konnte nicht gespeichert werden. Versuch es noch einmal.",
       "no-text-layer": "Es wurde kein markierbarer Text gefunden. Wähle ein PDF mit Textebene.",
@@ -219,7 +219,7 @@
       "invalid-pdf": "Dieses PDF konnte nicht gelesen werden. Wähle ein gültiges PDF.",
       "cancelled": "Einlesen abgebrochen. Du kannst es noch einmal versuchen.",
       "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuch es noch einmal oder wähle ein anderes PDF.",
-      "unknown-operation": "Diese Aktion ist nicht verfügbar. Fang neu an.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
       "file-unavailable": "Die lokale Datei konnte nicht gelesen werden. Wähle sie noch einmal aus.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
       "asset-unavailable": "Das Excel-Modul konnte nicht geladen werden. Stell die Verbindung wieder her und lies den Kontoauszug erneut ein."

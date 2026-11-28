@@ -88,13 +88,13 @@
   {
     "slug": "merge-csv-files-different-columns",
     "title": "Unire file CSV per intestazione di colonna",
-    "description": "Combina più tabelle CSV in una sola abbinando le colonne per intestazione, così le colonne in ordine diverso o mancanti si allineano bene.",
-    "answer": "Trascina i file nel riquadro qui sotto e scegli di combinarli. Le colonne vengono abbinate per intestazione, non per posizione, quindi un file con le stesse colonne in un altro ordine si allinea correttamente. Una colonna che manca in un file resta vuota nelle sue righe, e il risultato è un’unica tabella.",
+    "description": "Unisci più tabelle CSV in una sola abbinando le colonne per intestazione, così le colonne in ordine diverso o mancanti si allineano bene.",
+    "answer": "Trascina i file nel riquadro qui sotto e scegli di unirli. Le colonne vengono abbinate per intestazione, non per posizione, quindi un file con le stesse colonne in un altro ordine si allinea correttamente. Una colonna che manca in un file resta vuota nelle sue righe, e il risultato è un’unica tabella.",
     "tool": "merge-csv",
     "steps": [
       "Trascina due o più file CSV.",
       "Controlla l’anteprima: ogni intestazione compare una sola volta.",
-      "Combina i file, poi scarica la tabella unica."
+      "Unisci i file, poi scarica la tabella unica."
     ],
     "sections": [
       {
@@ -117,7 +117,7 @@
       },
       {
         "q": "I miei file vengono caricati?",
-        "a": "No. Vengono letti e combinati nel tuo browser."
+        "a": "No. Vengono letti e uniti nel tuo browser."
       }
     ],
     "related": [

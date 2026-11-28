@@ -125,7 +125,7 @@
       "action.srt-to-vtt": "SRT in VTT",
       "actionHint.srt-to-vtt": "Erstelle eine WebVTT-Untertiteldatei.",
       "button.srt-to-vtt": "Untertitel konvertieren",
-      "outcome.srt-to-vtt": "Du erhältst eine VTT-Datei.",
+      "outcome.srt-to-vtt": "Du bekommst eine VTT-Datei.",
       "action.vtt-to-srt": "VTT in SRT",
       "actionHint.vtt-to-srt": "Erstelle eine nummerierte SRT-Untertiteldatei.",
       "button.vtt-to-srt": "Untertitel konvertieren",

@@ -9,7 +9,7 @@
   "offline": "Funktioniert nach dem Laden offline",
   "local": "In einem Worker auf diesem Gerät",
   "optionalCloud": "Auf diesem Gerät, mit einem optionalen Cloud-Vorgang",
-  "remote": "Auf einem entfernten Dienst",
+  "remote": "Bei einem externen Dienst",
   "noUpload": "Kein Datei-Upload",
   "optInUpload": "Ein Upload ist möglich, wenn du ihn selbst aktivierst",
   "upload": "Die Datei wird zum Dienst hochgeladen",

@@ -21,7 +21,7 @@
       },
       {
         "q": "Posso usare un vecchio file .doc?",
-        "a": "I vecchi file .doc non sono supportati. Salvalo prima come .docx."
+        "a": "I vecchi file .doc non sono supportati. Salva prima il file come .docx."
       },
       {
         "q": "Chi crea il PDF del Markdown?",
@@ -37,7 +37,7 @@
       "word": "Word in testo",
       "markdown": "Markdown in HTML",
       "print": "Markdown in PDF",
-      "format": "Formato di output",
+      "format": "Formato di uscita",
       "text": "Testo",
       "md": "Markdown",
       "html": "HTML",
@@ -171,7 +171,7 @@
       "text/csv": "CSV",
       "text/tab-separated-values": "TSV",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
-      "action.mixed-md": "Converti in Markdown",
+      "action.mixed-md": "Convertire in Markdown",
       "actionHint.mixed-md": "Documenti di tipi diversi, più uno ZIP",
       "question.mixed-md": "Vuoi questi documenti in Markdown?",
       "help.mixed-md": "Ogni file viene convertito dal lettore adatto al suo tipo. Controlla l’anteprima, poi scarica.",
@@ -244,7 +244,7 @@
       "archive-size": "I file estratti superano il limite di dimensione. Dividi prima l’archivio.",
       "archive-ratio": "Un file supera il limite di espansione di 200:1. Ricrea lo ZIP senza compressione.",
       "archive-limit": "Questo ZIP ha troppe voci. Dividi prima l’archivio.",
-      "legacy-doc": "I vecchi file .doc non sono supportati. Salvalo prima come .docx.",
+      "legacy-doc": "I vecchi file .doc non sono supportati. Salva prima il file come .docx.",
       "document-invalid": "Impossibile leggere questo documento. Salva un nuovo DOCX e riprova.",
       "document-limit": "Questo documento supera il limite di contenuto. Dividilo prima.",
       "invalid-encoding": "Impossibile leggere questa codifica del testo. Salvalo prima come UTF-8 o UTF-16 con indicatore dell’ordine dei byte (BOM)."
@@ -509,7 +509,7 @@
       "title": "Excel in Markdown",
       "h1": "Excel in Markdown",
       "tagline": "I tuoi fogli, in tabelle da incollare ovunque",
-      "description": "Converti una cartella di lavoro Excel in tabelle Markdown sul tuo dispositivo. Ogni foglio visibile diventa una tabella; si usano i risultati salvati.",
+      "description": "Converti una cartella Excel in tabelle Markdown sul tuo dispositivo. Ogni foglio visibile diventa una tabella; le formule mostrano il risultato salvato.",
       "answer": "Excel in Markdown converte una cartella di lavoro XLSX in tabelle Markdown su questo dispositivo, senza caricarla. Ogni foglio visibile diventa una sezione con il nome del foglio, con la prima riga come intestazione. Le date vengono scritte come date e le formule mostrano il risultato salvato. Fogli nascosti, formattazione e grafici vengono esclusi. Più cartelle di lavoro danno file separati e un unico ZIP.",
       "steps": [
         "Scegli cartelle di lavoro Excel.",
@@ -567,7 +567,7 @@
     },
     "convert-to-markdown": {
       "title": "Convertire in Markdown",
-      "h1": "Converti in Markdown",
+      "h1": "Convertire in Markdown",
       "tagline": "Documenti diversi in entrata, Markdown in uscita",
       "description": "Converti documenti, testo semplice, JSON, YAML e codice sorgente in Markdown. Trascina tipi diversi insieme: un Markdown per file, più uno ZIP.",
       "answer": "Questo strumento trasforma in Markdown file Word, RTF, fogli di calcolo, pagine web, libri, presentazioni, notebook, testo, JSON, YAML e codice sorgente, sul tuo dispositivo. Per ogni file ottieni un risultato Markdown, più uno ZIP con tutto l’insieme. Il testo mantiene i paragrafi; il codice diventa blocchi etichettati. Nulla viene caricato o eseguito e le immagini vengono escluse. I PDF hanno una pagina dedicata: PDF in Markdown.",

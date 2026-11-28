@@ -4,7 +4,7 @@
     "h1": "Convierte tus imágenes",
     "tagline": "En JPG, PNG o WebP, y con otro tamaño si quieres",
     "description": "Convierte, recorta, gira o voltea imágenes, pasa SVG a PNG y crea favicons. Revisa los cambios y descarga los resultados en tu dispositivo.",
-    "answer": "Convierte imágenes de mapa de bits, recórtalas, gíralas o voltéalas, pasa a PNG archivos SVG depurados o crea paquetes de favicon en tu dispositivo. Una vista previa en vivo muestra el recorte y la rotación antes de guardar. Los decodificadores del navegador determinan qué formatos de mapa de bits se admiten; de las animaciones se usa el primer fotograma. Los resultados no incluyen los metadatos de origen. No se admiten HEIC ni HEIF.",
+    "answer": "Convierte imágenes de mapa de bits, recórtalas, gíralas o voltéalas, pasa a PNG archivos SVG saneados o crea paquetes de favicon en tu dispositivo. Una vista previa en vivo muestra el recorte y la rotación antes de guardar. Los decodificadores del navegador determinan qué formatos de mapa de bits se admiten; de las animaciones se usa el primer fotograma. Los resultados no incluyen los metadatos de origen. No se admiten HEIC ni HEIF.",
     "featureList": [
       "Todas las funciones, gratis",
       "Sin subir archivos",
@@ -54,7 +54,7 @@
       },
       {
         "q": "¿Puedo recortar o girar imágenes?",
-        "a": "Elige Recortar imagen o Girar imagen después de soltar una imagen. La vista previa en vivo sigue tus ajustes antes de que guardes un PNG."
+        "a": "Elige «Recortar imagen» o «Girar imagen» después de soltar una imagen. La vista previa en vivo sigue tus ajustes antes de que guardes un PNG."
       },
       {
         "q": "¿Puedo convertir SVG a PNG?",
@@ -208,7 +208,7 @@
       "actionHint.convert": "JPG, PNG o WebP, con cambio de tamaño y compresión",
       "action.convert": "Convertir imágenes",
       "accountRequirement": "No necesitas cuenta.",
-      "browserStorage": "Los archivos temporales usan el almacenamiento del navegador o la memoria de la página. Empezar de nuevo intenta borrarlos; si cierras la pestaña, pueden quedar archivos hasta una visita posterior. El acceso de pago también guarda datos de licencia y de compra.",
+      "browserStorage": "Los archivos temporales usan el almacenamiento del navegador o la memoria de la página. «Empezar de nuevo» intenta borrarlos; las pestañas cerradas pueden dejar archivos hasta una visita posterior. El acceso de pago también guarda datos de licencia y de pago.",
       "workspace": "Tus imágenes",
       "convert": "Convertir",
       "working": "Procesando…",
@@ -405,7 +405,7 @@
     "errorMessages": {
       "file-too-large": "Este archivo supera el límite de tamaño. Elige un archivo más pequeño.",
       "too-many-files": "Hay demasiados archivos. Elige menos archivos.",
-      "export-failed": "No se pudo guardar la descarga. Intenta descargarlo de nuevo.",
+      "export-failed": "No se pudo guardar la descarga. Inténtalo de nuevo.",
       "codec-unavailable": "Este navegador no puede convertir imágenes. Prueba con un navegador más reciente.",
       "decode-unsupported": "Este navegador no puede abrir ese formato. Elige otra imagen.",
       "encode-unsupported": "Este navegador no puede guardar en ese formato. Elige JPG o PNG.",
@@ -682,7 +682,7 @@
           "a": "Ese archivo muestra un error y los demás siguen."
         }
       ],
-      "answer": "SVG a PNG depura el contenido SVG en este dispositivo y genera imágenes PNG con las dimensiones elegidas. Los scripts, los controladores de eventos, las imágenes externas y las referencias externas se quitan antes de decodificar. Varios archivos SVG se procesan por separado, con descargas PNG individuales y un ZIP. Los archivos que fallan no detienen a los demás. La representación del navegador y la memoria disponible pueden limitar los dibujos complejos."
+      "answer": "SVG a PNG sanea el contenido SVG en este dispositivo y genera imágenes PNG con las dimensiones elegidas. Los scripts, los controladores de eventos, las imágenes externas y las referencias externas se quitan antes de decodificar. Varios archivos SVG se procesan por separado, con descargas PNG individuales y un ZIP. Los archivos que fallan no detienen a los demás. La representación del navegador y la memoria disponible pueden limitar los dibujos complejos."
     },
     "favicon-generator": {
       "title": "Crear un favicon",

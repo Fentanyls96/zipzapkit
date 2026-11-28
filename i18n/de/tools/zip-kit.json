@@ -4,7 +4,7 @@
     "h1": "Pack deine Dateien zusammen",
     "tagline": "Bündle Dateien oder schau in ein ZIP hinein",
     "description": "Erstelle ZIP-Archive oder sieh hinein und entpacke sie auf deinem Gerät. Wähle die Komprimierung, behalte Ordnerpfade, lade ausgewählte Einträge herunter.",
-    "answer": "Erstelle ZIP-Archive oder entpacke ausgewählte Dateien auf deinem Gerät, ohne Upload. Wähle beim Packen die Komprimierung und behalte Ordner bei. Beim Entpacken werden unsichere Pfade, symbolische Links und spätere doppelte Namen übersprungen, und die Zahl der übersprungenen Einträge wird angezeigt. Limits für die entpackte Größe und die Komprimierung lehnen das ganze Archiv ab. Gesperrte Archive, ZIP64 und andere Formate werden nicht unterstützt.",
+    "answer": "Erstelle ZIP-Archive oder entpacke ausgewählte Dateien auf deinem Gerät, ohne Upload. Wähle beim Packen die Komprimierung und behalte Ordner bei. Beim Entpacken werden unsichere Pfade, symbolische Links und spätere doppelte Namen übersprungen, und die Zahl der übersprungenen Einträge wird angezeigt. Überschreitet ein Archiv die Limits für entpackte Größe oder Komprimierung, wird es als Ganzes abgelehnt. Gesperrte Archive, ZIP64 und andere Formate werden nicht unterstützt.",
     "featureList": [
       "Alle Funktionen kostenlos",
       "Kein Datei-Upload"
@@ -114,14 +114,14 @@
     "featureLabels": {},
     "limitLabels": {},
     "errorMessages": {
-      "cancelled": "Verarbeitung gestoppt. Fang neu an, wenn du so weit bist.",
+      "cancelled": "Verarbeitung gestoppt. Beginne neu, wenn du so weit bist.",
       "intake-invalid": "Diese Dateien lassen sich nicht öffnen. Wähle weniger oder kleinere Dateien.",
-      "file-too-large": "Diese Datei überschreitet die Größenbegrenzung. Wähle eine kleinere Datei.",
+      "file-too-large": "Diese Datei überschreitet die Größengrenze. Wähle eine kleinere Datei.",
       "too-many-files": "Es wurden zu viele Dateien ausgewählt. Wähle weniger Dateien.",
       "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie noch einmal aus.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
-      "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuch eine andere Datei.",
-      "unknown-operation": "Diese Aktion ist nicht verfügbar. Fang neu an.",
+      "internal-error": "Die Datei konnte nicht verarbeitet werden. Versuch es mit einer anderen Datei.",
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu.",
       "export-failed": "Der Download konnte nicht gespeichert werden. Versuch den Download noch einmal.",
       "invalid-options": "Diese Einstellungen sind ungültig. Prüfe deine Auswahl.",
       "storage-required": "Dieses Ergebnis braucht Browserspeicher. Nutze einen Browser mit aktiviertem lokalem Speicher.",
@@ -165,7 +165,7 @@
       "title": "ZIP-Datei entpacken",
       "h1": "ZIP-Dateien entpacken",
       "tagline": "Schau rein und nimm, was du brauchst",
-      "description": "Sieh dir ZIP-Einträge mit Größen an, lade eine, mehrere oder alle sicheren Dateien. Unsichere werden übersprungen und gezählt, Limits stoppen das Archiv.",
+      "description": "ZIP-Einträge mit Größen ansehen, einzelne oder alle sicheren Dateien herunterladen. Unsichere werden übersprungen und gezählt, Limits stoppen das Archiv.",
       "steps": [
         "Öffne ein Standard-ZIP-Archiv.",
         "Prüfe Namen und Größen der sicheren Dateien und die Zahl übersprungener Einträge.",
@@ -173,7 +173,7 @@
       ],
       "faq": [
         {
-          "q": "Kann ich ein gesperrtes ZIP öffnen?",
+          "q": "Kann ich ein passwortgeschütztes ZIP öffnen?",
           "a": "Gesperrte ZIPs werden nicht unterstützt. Entsperre das Archiv zuerst in einer anderen App."
         },
         {
@@ -185,7 +185,7 @@
           "a": "Unsichere Pfade, symbolische Links und spätere doppelte Namen werden übersprungen und gezählt, die sicheren Dateien bleiben zum Download verfügbar. Mehr als 2 GB entpackte Daten oder ein Eintrag über 200:1 führen dazu, dass das ganze Archiv schon vor dem Entpacken abgelehnt wird."
         }
       ],
-      "answer": "„ZIP-Datei entpacken“ listet den Inhalt eines ZIPs auf und entpackt ausgewählte Dateien auf diesem Gerät, ohne Upload. Prüfe die gepackte und die entpackte Größe und lade dann sichere Dateien herunter. Unsichere Pfade, symbolische Links und spätere doppelte Namen werden übersprungen und gezählt. Limits für die entpackte Größe und die Komprimierung lehnen das ganze Archiv trotzdem schon vor dem Entpacken ab. Gesperrte Archive und ZIP64 werden nicht unterstützt."
+      "answer": "„ZIP-Datei entpacken“ listet den Inhalt eines ZIPs auf und entpackt ausgewählte Dateien auf diesem Gerät, ohne Upload. Prüfe die gepackte und die entpackte Größe und lade dann sichere Dateien herunter. Unsichere Pfade, symbolische Links und spätere doppelte Namen werden übersprungen und gezählt. Überschreitet ein Archiv die Limits für entpackte Größe oder Komprimierung, wird es trotzdem schon vor dem Entpacken als Ganzes abgelehnt. Gesperrte Archive und ZIP64 werden nicht unterstützt."
     }
   }
 }

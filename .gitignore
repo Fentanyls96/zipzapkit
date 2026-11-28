@@ -25,3 +25,6 @@ tests/zz-holdout-*
 
 # Packed mini tools are build output
 minitools/dist/
+
+# Review sheets for human reviewers are generated (scripts/i18n/review-pack.ts)
+review-pack/

@@ -132,7 +132,7 @@
       "outcome.vtt-to-srt": "Obtendrás un archivo SRT.",
       "action.shift-subtitle-timing": "Sincronizar subtítulos",
       "actionHint.shift-subtitle-timing": "Adelanta o atrasa los subtítulos.",
-      "button.shift-subtitle-timing": "Desplazar subtítulos",
+      "button.shift-subtitle-timing": "Sincronizar subtítulos",
       "outcome.shift-subtitle-timing": "Obtendrás un archivo de subtítulos con los nuevos tiempos.",
       "action.convert-to-utf8": "Convertir a UTF-8",
       "actionHint.convert-to-utf8": "Lee texto con caracteres extraños y guárdalo en UTF-8.",
@@ -503,7 +503,7 @@
         },
         {
           "q": "¿Qué tamaño pueden tener los archivos?",
-          "a": "Cada archivo puede tener hasta 5 MB y 200.000 líneas. Si la comparación tarda demasiado, se devuelve un error."
+          "a": "Cada archivo puede tener hasta 5 MB y 200,000 líneas. Si la comparación tarda demasiado, se devuelve un error."
         }
       ]
     },

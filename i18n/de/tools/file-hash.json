@@ -74,11 +74,11 @@
       "intake-invalid": "Diese Dateien können nicht geprüft werden. Wähle weniger Dateien.",
       "file-unavailable": "Die lokale Datei ist nicht verfügbar. Wähle sie noch einmal aus.",
       "file-not-found": "Die lokale Datei wurde entfernt. Wähle sie noch einmal aus.",
-      "cancelled": "Prüfung gestoppt. Fang neu an, wenn du so weit bist.",
+      "cancelled": "Prüfung gestoppt. Beginne neu, wenn du so weit bist.",
       "storage-required": "Der lokale Speicher ist nicht verfügbar. Wähle die Datei noch einmal aus.",
       "internal-error": "Die Dateien konnten nicht geprüft werden. Wähle sie noch einmal aus.",
       "export-failed": "Die Liste konnte nicht gespeichert werden. Versuch den Download noch einmal.",
-      "unknown-operation": "Diese Aktion ist nicht verfügbar. Fang neu an."
+      "unknown-operation": "Diese Aktion ist nicht verfügbar. Beginne neu."
     }
   },
   "presets": {
@@ -129,7 +129,7 @@
           "a": "Groß- und Kleinbuchstaben werden beim Hexadezimalvergleich gleich behandelt. Leerzeichen am Anfang und Ende werden ignoriert."
         },
         {
-          "q": "Findet das einen Virus?",
+          "q": "Findet das Werkzeug Viren?",
           "a": "Es wird kein Virenscan durchgeführt. Prüfe die erwartete Prüfsumme anhand einer Quelle, der du vertraust."
         }
       ]

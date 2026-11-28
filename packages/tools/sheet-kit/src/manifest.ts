@@ -1231,7 +1231,7 @@ export const manifest: ToolManifest = {
           "title": "Excel to CSV",
           "h1": "Excel to CSV",
           "tagline": "Turn workbook sheets into CSV files",
-          "description": "Choose the sheets you need from your workbook. Each selected sheet becomes a CSV, and several arrive in a ZIP. Cells use stored values; formulas are not recalculated. Check the preview before saving, especially dates and formula results. Your original workbook stays as it was, on this device. Choose one file or several; get separate results and a ZIP.",
+          "description": "Choose the sheets you need from an Excel workbook. Each becomes a CSV, and several arrive in a ZIP. Formulas are not recalculated.",
           "answer": "Excel to CSV reads XLSX workbooks on this device and exports worksheets as CSV. Several workbooks run separately, with individual results and one ZIP; multiple sheets within a workbook are packaged together. Cells use stored values and formulas are not recalculated. Review dates and formula results. A failed workbook does not stop the others.",
           "steps": [
             "Turn workbook sheets into CSV files.",
@@ -1265,7 +1265,7 @@ export const manifest: ToolManifest = {
           "title": "CSV to Excel",
           "h1": "CSV to Excel",
           "tagline": "Put your tables into one workbook",
-          "description": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection. ZIP codes, phone numbers and long IDs keep their characters. Tables that exceed a sheet’s row limit continue on another sheet without dropping rows.",
+          "description": "Bring CSV or TSV files into one Excel workbook, a sheet for each file. ZIP codes, phone numbers and long IDs keep their characters.",
           "answer": "Bring CSV or TSV files into one Excel workbook, with a sheet for each file. Text stays text unless you choose number and date detection. ZIP codes, phone numbers and long IDs keep their characters. Tables that exceed a sheet’s row limit continue on another sheet without dropping rows.",
           "steps": [
             "Put your tables into one workbook.",
@@ -1296,7 +1296,7 @@ export const manifest: ToolManifest = {
           "title": "CSV to JSON",
           "h1": "CSV to JSON",
           "tagline": "Turn table rows into JSON objects",
-          "description": "Convert CSV rows into a JSON array of objects on this device. The first row supplies the keys, and cell values remain strings. Check the detected delimiter and encoding before converting. Repeated or blank column names need fixing first, so one field cannot silently replace another in the result. Choose one file or several; get separate results and a ZIP.",
+          "description": "Convert CSV rows into a JSON array of objects on this device. The first row supplies the keys, and cell values remain strings.",
           "answer": "CSV to JSON reads tables on this device and writes arrays of objects. The first row supplies keys and cell values remain strings; repeated or blank column names are rejected. Several files run separately with individual downloads and one ZIP. Detection uses encoding and delimiter defaults; review uncertain input separately. Failed files do not stop others.",
           "steps": [
             "Turn table rows into JSON objects.",
@@ -1330,7 +1330,7 @@ export const manifest: ToolManifest = {
           "title": "JSON to CSV",
           "h1": "JSON to CSV",
           "tagline": "Give your JSON a table shape",
-          "description": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names, and arrays keep their JSON text. The table includes keys found across all rows. Colliding dotted names are reported for review. Missing values become empty cells, and formula starters are protected by default. Choose one file or several; get separate results and a ZIP.",
+          "description": "Turn an array of objects or newline separated JSON objects into CSV. Nested fields become dotted column names.",
           "answer": "JSON to CSV reads arrays of objects or newline separated JSON on this device. Nested fields become dotted columns; arrays retain JSON text, and missing values become empty cells. Dotted name collisions are rejected and formula starters are protected by default. Several files produce independent results and one ZIP. A failed file does not stop the others.",
           "steps": [
             "Give your JSON a table shape.",
@@ -1365,7 +1365,7 @@ export const manifest: ToolManifest = {
           "title": "TSV to CSV",
           "h1": "TSV to CSV",
           "tagline": "Swap tabs for commas, keep the text",
-          "description": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells. Check the detected encoding, quotes and line endings before saving. Text values keep their characters; formula starters receive protection by default. Rows with different column counts are reported for review. Choose one file or several; get separate results and a ZIP.",
+          "description": "Convert a tab separated table into comma separated CSV on this device. Quoted tabs and line breaks stay inside their cells.",
           "answer": "TSV to CSV reads tab separated tables on this device. Quoted tabs and line breaks stay inside cells; text values keep their characters and formula starters receive protection by default. Rows with inconsistent column counts are rejected. Several files run separately with individual downloads and one ZIP. Review uncertain encoding separately; a failed file does not stop others.",
           "steps": [
             "Swap tabs for commas. Keep text.",
@@ -1399,7 +1399,7 @@ export const manifest: ToolManifest = {
           "title": "Combine CSV files",
           "h1": "Combine CSV files",
           "tagline": "Bring matching tables into one file",
-          "description": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so tables with a different column order still line up. A heading found in only some tables gets blank cells in the others. Headers appear once in the result, and rows keep the chosen file order.",
+          "description": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, whatever their order.",
           "answer": "Combine CSV, TSV or workbook sheets into a single CSV table on this device. Columns are matched by heading, so tables with a different column order still line up. A heading found in only some tables gets blank cells in the others. Headers appear once in the result, and rows keep the chosen file order.",
           "steps": [
             "Bring matching tables into one file.",
@@ -1430,7 +1430,7 @@ export const manifest: ToolManifest = {
           "title": "Split CSV",
           "h1": "Split CSV",
           "tagline": "Give each part its own CSV",
-          "description": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value. Each file keeps the header. Group values remain in the data, while safe numbered file names avoid collisions and path characters.",
+          "description": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP, by row count or by a column’s value. Each file keeps the header.",
           "answer": "Split one CSV, TSV or workbook sheet into several CSV files in a ZIP. Choose a row count for each part, or group rows by a column’s value. Each file keeps the header. Group values remain in the data, while safe numbered file names avoid collisions and path characters.",
           "steps": [
             "Give each part its own CSV.",
@@ -1461,7 +1461,7 @@ export const manifest: ToolManifest = {
           "title": "Remove duplicate rows",
           "h1": "Remove duplicate rows",
           "tagline": "Keep one copy of each row",
-          "description": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep. The workspace shows how many rows each step removed. Duplicate checks compare complete rows before the chosen columns are saved.",
+          "description": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Trim spaces and drop empty rows first if you like.",
           "answer": "Remove exact duplicate rows from one CSV, TSV or workbook sheet on this device. Choose whether to trim spaces and remove empty rows first, then select the columns to keep. The workspace shows how many rows each step removed. Duplicate checks compare complete rows before the chosen columns are saved.",
           "steps": [
             "Keep one copy of each row.",

@@ -174,7 +174,7 @@
       "subtitle": "Legendas",
       "unknown": "Desconhecido",
       "dimensions": "{width} × {height}",
-      "audioDetails": "{channels} can. · {rate} Hz",
+      "audioDetails": "{channels} ch · {rate} Hz",
       "timeHint": "Use minutos e segundos, por exemplo 01:23.4.",
       "invalidTrim": "Digite um início e um fim dentro da duração do vídeo.",
       "actualTrim": "Trecho real: de {start} a {end}",
@@ -222,7 +222,7 @@
       "steps": [
         "Escolha um arquivo MOV.",
         "Confirme MP4 como tipo de arquivo.",
-        "Mude o contêiner e baixe o MP4."
+        "Troque o contêiner e baixe o MP4."
       ],
       "faq": [
         {

@@ -88,6 +88,8 @@
       "noCodes": "No se encontraron códigos. Prueba con una imagen más nítida.",
       "linkWarning": "Revisa la dirección antes de abrirla.",
       "listOutcome": "Obtén un ZIP con imágenes QR numeradas.",
+      "outcome.generate": "Obtendrás **una imagen de código QR**.",
+      "outcome.read": "Obtendrás **el texto de cada código** y una lista CSV.",
       "skipped": "Se omitieron {skipped} líneas en blanco.",
       "skippedOne": "Se omitió {skipped} línea en blanco.",
       "privacy": "Sin subir archivos ni crear cuenta",

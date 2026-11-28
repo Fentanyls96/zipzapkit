@@ -30,7 +30,7 @@ async function setup(manifest:ToolManifest,engine:ToolEngine,name:string,type:st
 }
 it('zips files on demand, applies compression and folder choices, then downloads',async()=>{
  const h=await setup(zm,ze,'files.zip','application/zip',{mode:'zip'});render(<Zip host={h.host}/>);expect(h.host.run).not.toHaveBeenCalled();
- fireEvent.change(screen.getByLabelText(zm.content.en.paramLabels.level!),{target:{value:'0'}});fireEvent.click(screen.getByLabelText(zm.content.en.paramLabels.keepFolders!));fireEvent.click(screen.getByRole('button',{name:/Zip \d+ files?/}));
+ fireEvent.click(within(screen.getByRole('group',{name:zm.content.en.paramLabels.level!})).getByRole('radio',{name:zm.content.en.paramLabels['0']!}));fireEvent.click(screen.getByLabelText(zm.content.en.paramLabels.keepFolders!));fireEvent.click(screen.getByRole('button',{name:/Zip \d+ files?/}));
  const download=await screen.findByRole('button',{name:zm.content.en.ui.download!});fireEvent.click(download);await waitFor(()=>expect(h.host.download).toHaveBeenCalledOnce());expect(h.host.run).toHaveBeenCalledWith('zip',expect.objectContaining({params:{level:'0',keepFolders:false}}));
 });
 it('lists ZIP sizes, downloads one, selected or all and clears selection',async()=>{
@@ -61,7 +61,7 @@ it.each(['zip-bomb.zip','locked.zip'])('shows an actionable error for %s',async(
  const h=await setup(zm,ze,name,'application/zip',{mode:'unzip'});render(<Zip host={h.host}/>);expect((await screen.findByRole('alert')).textContent).toMatch(/Recreate|Unlock/);expect(h.host.download).not.toHaveBeenCalled();
 });
 it.each(['text','md','html'])('exports and downloads the Word %s action as soon as the file is loaded',async(format)=>{
- const h=await setup(dm,de,'content.docx',DOCX,{mode:'word',format});render(<Docs host={h.host}/>);expect((screen.getByLabelText(dm.content.en.paramLabels.format!) as HTMLSelectElement).value).toBe(format);
+ const h=await setup(dm,de,'content.docx',DOCX,{mode:'word',format});render(<Docs host={h.host}/>);expect((within(screen.getByRole('group',{name:dm.content.en.paramLabels.format!})).getByRole('radio',{name:dm.content.en.paramLabels[format]!}) as HTMLInputElement).checked).toBe(true);
  const download=await screen.findByRole('button',{name:dm.content.en.ui.download!});const preview=screen.getByLabelText(dm.content.en.ui.preview!);expect(preview.textContent).toContain('Box notes');fireEvent.click(download);await waitFor(()=>expect(h.host.download).toHaveBeenCalledWith(expect.objectContaining({name:'document.zip'})));
  const ref=vi.mocked(h.host.download).mock.calls[0]![0],entries=unzipSync(await h.host.files.read(ref)),text=new TextDecoder().decode(entries[`document.${format==='text'?'txt':format==='md'?'md':'html'}`]);
  if(format==='html'){expect(screen.getByText(dm.content.en.ui.htmlNote!)).toBeTruthy();expect(preview.querySelector('h1')).toBeNull();expect(preview.textContent).not.toContain('<h1>');expect(text).toContain('<h1>');}

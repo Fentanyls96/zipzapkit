@@ -236,5 +236,7 @@
   "offlineTitle": "Estás sin conexión",
   "offlineBody": "Las herramientas que ya abriste en este dispositivo siguen funcionando, pero esta todavía no se ha abierto aquí.",
   "offlineHome": "Ir a la página de inicio",
-  "changeAction": "Cambiar acción"
+  "changeAction": "Cambiar acción",
+  "changeFile": "Cambiar archivo",
+  "removeFile": "Quitar {name}"
 }

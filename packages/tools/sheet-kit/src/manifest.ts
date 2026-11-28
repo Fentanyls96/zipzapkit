@@ -1722,8 +1722,6 @@ export const manifest: ToolManifest = {
         "reset": "Start over",
         "cancel": "Cancel",
         "done": "Done in {time}",
-        "help": "Open table help",
-        "helpSymbol": "?",
         "helpText": "Text stays text unless you turn on number and date detection.",
         "flattenHelp": "Nested JSON uses dotted keys. Arrays keep their JSON text.",
         "formulaHelp": "CSV formula starters get an apostrophe by default. Excel cells use text values.",

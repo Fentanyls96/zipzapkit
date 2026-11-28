@@ -344,9 +344,6 @@ export const manifest: ToolManifest = {
         "done.print": "Your file is ready.",
 
         "workspace": "Document text",
-        "controls": "File controls",
-        "help": "Open help",
-        "helpSymbol": "?",
         "reset": "Start over",
         "working": "Zapping…",
         "download": "Download",

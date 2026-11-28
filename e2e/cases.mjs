@@ -1419,4 +1419,131 @@ export const cases = [
     assert.deepEqual(files['pixel.png'], await readFile(pdf('pixel.png')), 'archive preserves original image bytes');
     await pixels(files['pixel.png'], 'png', 1, 1);
   } },
+  // One workspace for every tool, step 2 (brief, 2026-11-28): tables, documents, media, archives, checksums and codes.
+  ...[false, true].map(phone => ({
+    id: `sheet-layout-dedupe${phone ? '-phone' : ''}`, slug: 'remove-duplicate-rows', files: [csv('duplicates.csv', 'id,name\n001,Tea\n001,Tea\n002,Coffee\n')],
+    ...(phone ? { viewport: { width: 375, height: 812 } } : {}),
+    before: async page => {
+      await page.waitForSelector('.sheet-workspace .tool-files .file-strip');
+      assert.match(await page.locator('.tool-files .file-strip').textContent(), /duplicates\.csv[\s\S]*3 rows, 2 columns/);
+      assert.equal(await page.getByRole('button', { name: 'Change file', exact: true }).count(), 1);
+      assert.equal(await page.locator('.tool-files .sheet-preview').count(), 1, 'the table preview sits under the file strip');
+      assert.equal(await page.locator('.sheet-workspace summary', { hasText: /^\?$/ }).count(), 0, 'no bare ? disclosure');
+      assert.equal(await page.locator('.tool-side .tool-check input[type=checkbox]').count(), 3, 'cleanup choices are check cards');
+      await toolLayout(page, phone);
+    },
+    check: async ({ page, downloads }) => {
+      await toolLayout(page, phone);
+      assert.equal((await page.locator('.tool-side-foot button.primary').innerText()).trim(), 'Download');
+      assert.match(await page.locator('.tool-side .sheet-counts').innerText(), /1 duplicate removed/);
+      assert.deepEqual(csvDownload(downloads), [['id', 'name'], ['001', 'Tea'], ['002', 'Coffee']]);
+    },
+  })),
+  { id: 'sheet-layout-merge-cards', slug: 'merge-csv', files: [inline('a.csv', 'name,amount\nTea,-3.50\n', 'text/csv'), inline('b.csv', 'amount,name\n12,Rent\n', 'text/csv')], before: async page => {
+    await page.waitForSelector('.sheet-workspace .tool-file-card');
+    assert.equal(await page.locator('.tool-file-card').count(), 2);
+    assert.deepEqual(await page.locator('.tool-num').allTextContents(), ['1', '2']);
+    await page.getByRole('button', { name: 'Move after', exact: true }).first().click();
+    assert.deepEqual(await page.locator('.tool-file-name').allTextContents(), ['b.csv', 'a.csv']);
+    // The new order is read again before the work can start.
+    await page.waitForTimeout(300);
+    await page.waitForFunction(() => !/Opening rows|Reading/.test(document.querySelector('.tool-side h2[role=status]')?.textContent ?? '') && !document.querySelector('.tool-side-foot button.primary')?.disabled);
+    await toolLayout(page);
+  }, check: ({ downloads }) => { const text = textOf(named(downloads, /\.csv$/)); assert.ok(text.indexOf('Rent') >= 0 && text.indexOf('Rent') < text.indexOf('Tea'), 'tables combine in the order shown'); } },
+  { id: 'sheet-layout-compare-marks', slug: 'compare-csv', files: [csv('before.csv', 'id,name\n001,Tea\n002,Coffee\n'), csv('after.csv', 'id,name\n001,Green tea\n003,Cocoa\n')], before: page => page.waitForSelector('.sheet-workspace .tool-file-card'), check: async ({ page }) => {
+    await toolLayout(page);
+    assert.equal(await page.locator('.tool-file-card').count(), 2);
+    assert.ok(await page.locator('.sheet-preview tr.sheet-removed').count() > 0, 'removed rows are marked in the preview');
+    assert.ok(await page.locator('.sheet-preview mark').count() > 0, 'changed cells are marked');
+  } },
+  { id: 'sheet-layout-sort-strip', slug: 'sort-csv', files: [table()], before: async page => {
+    await page.waitForSelector('.sheet-workspace .file-strip');
+    await page.getByLabel('Sort columns').selectOption('#2');
+    await page.getByLabel(/^Read as/).selectOption('number');
+    assert.equal(await page.getByRole('group', { name: 'First row', exact: true }).getByRole('radio').count(), 3, 'heading choice is option cards');
+    await toolLayout(page);
+  }, check: ({ downloads }) => assert.deepEqual(csvDownload(downloads).map(row => row[0]), ['id', '001', '002', '003']) },
+  ...[false, true].map(phone => ({
+    id: `doc-layout-markdown${phone ? '-phone' : ''}`, slug: 'docx-to-markdown', files: [real('libreoffice.docx')],
+    ...(phone ? { viewport: { width: 375, height: 812 } } : {}),
+    before: async page => {
+      await page.waitForSelector('.doc-workspace .tool-files .file-strip');
+      assert.equal(await page.locator('.doc-workspace .help-button').count(), 0, 'no bare ? button');
+      await toolLayout(page, phone);
+    },
+    check: async ({ page, downloads }) => {
+      await toolLayout(page, phone);
+      assert.match(await page.locator('.tool-files .document-preview').innerText(), /Trip report/);
+      assert.match(textOf(named(downloads, /\.md$/)), /# Trip report/);
+    },
+  })),
+  { id: 'doc-layout-word-format-cards', slug: 'docx-to-text', files: [doc('text.docx')], before: async page => {
+    await page.waitForSelector('.doc-workspace');
+    assert.ok(await page.getByRole('radio', { name: 'Text', exact: true }).isChecked());
+    await page.getByRole('radio', { name: 'Markdown', exact: true }).check();
+  }, check: ({ downloads }) => assert.ok(downloads.some(file => /\.(?:md|zip)$/.test(file.name))) },
+  { id: 'doc-layout-batch-cards', slug: 'html-to-markdown', files: [inline('one.html', '<h1>One</h1>', 'text/html'), inline('two.html', '<h1>Two</h1>', 'text/html')],
+    until: async page => (await page.getByRole('button', { name: 'Download ZIP', exact: true }).count()) === 1, maxDownloads: 3, check: async ({ page, downloads }) => {
+      await toolLayout(page);
+      assert.equal(await page.locator('.batch-workspace .tool-file-card').count(), 2);
+      assert.equal((await page.locator('.tool-side-foot button.primary').innerText()).trim(), 'Download ZIP');
+      assert.equal(entries(named(downloads, /\.zip$/)).filter(name => /\.md$/.test(name)).length, 2);
+    } },
+  ...[false, true].map(phone => ({
+    id: `media-layout-trim${phone ? '-phone' : ''}`, slug: 'trim-video', files: [media('gop.mp4')],
+    ...(phone ? { viewport: { width: 375, height: 812 } } : {}),
+    before: async page => {
+      await page.waitForSelector('.media-workspace .tool-files .file-strip');
+      await page.waitForSelector('.media-workspace video.media-player');
+      await page.waitForSelector('.media-range input[type=range]');
+      assert.equal(await page.locator('.media-range input[type=range]').count(), 2, 'start and end on the range control');
+      await page.getByLabel('Start time').fill('00:01.5');
+      await page.getByLabel('End time').fill('00:03.0');
+      await toolLayout(page, phone);
+    },
+    check: async ({ page, downloads, text }) => {
+      await toolLayout(page, phone);
+      assert.match(text, /Actual clip 00:01\.000 to 00:03\.000/);
+      await checkMovie(page, named(downloads, /\.mp4$/).bytes, ['vide'], 2);
+    },
+  })),
+  { id: 'media-layout-batch-cards', slug: 'extract-audio', files: [media('tone.wav'), media('gop-av.mov')], before: page => page.waitForSelector('.media-workspace .tool-file-card'), check: async ({ page, downloads }) => {
+    await toolLayout(page);
+    assert.equal(await page.locator('.media-workspace .tool-file-card').count(), 2);
+    assert.equal(downloads.length, 2);
+  } },
+  { id: 'zip-layout-cards', slug: 'zip-files', files: [inline('a.txt', 'aaa'), inline('b.txt', 'bbb'), inline('c.txt', 'ccc')], before: async page => {
+    await page.waitForSelector('.zip-workspace .tool-file-card');
+    await page.getByRole('button', { name: 'Remove c.txt', exact: true }).click();
+    assert.equal(await page.locator('.tool-file-card').count(), 2);
+    assert.equal(await page.locator('.zip-workspace .help-button').count(), 0, 'no bare ? button');
+    await page.getByRole('radio', { name: 'No compression', exact: true }).check();
+    await toolLayout(page);
+  }, check: ({ downloads }) => assert.deepEqual(entries(named(downloads, /\.zip$/)).sort(), ['a.txt', 'b.txt']) },
+  { id: 'unzip-layout-entries', slug: 'unzip-files', files: [zip('files.zip')], maxDownloads: 1, before: async page => {
+    await page.waitForSelector('.zip-workspace .tool-files .file-strip');
+    await page.locator('.tool-files table').waitFor();
+    assert.match(await page.locator('.tool-files .file-strip').textContent(), /files\.zip/);
+    await toolLayout(page);
+  }, check: ({ downloads }) => assert.ok(downloads.length >= 1) },
+  { id: 'checksum-layout', slug: 'sha256-checksum', files: [inline('abc.txt', 'abc')], before: async page => {
+    await page.waitForSelector('.hash-workspace .tool-files .file-strip');
+    assert.ok(await page.getByRole('radio', { name: 'SHA-256', exact: true }).isChecked());
+    await page.getByLabel('Expected checksum').fill('BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD');
+    await toolLayout(page);
+  }, check: async ({ page, text }) => {
+    assert.equal(await page.locator('.tool-files table').count(), 1, 'the checksum result is in the left area');
+    assert.match(text, /Matches/);
+  } },
+  { id: 'qr-layout-reader', slug: 'qr-code-reader', files: [cjkCode, linkCode], before: async page => {
+    await page.waitForSelector('.qr-workspace .tool-file-card');
+    assert.equal(await page.locator('.qr-workspace .tool-file-card').count(), 2);
+    await toolLayout(page);
+  }, check: async ({ page, text }) => { await toolLayout(page); assert.ok(text.includes(codeText)); } },
+  { id: 'qr-layout-generator', slug: 'qr-code-generator', before: async page => {
+    await page.getByLabel('Text or link').fill('Cedar layout check');
+    await page.getByRole('img', { name: 'QR code preview' }).waitFor();
+    await toolLayout(page);
+    assert.match(await page.locator('.tool-side-foot .step-outcome').innerText(), /QR code picture/);
+  }, check: ({ downloads }) => assert.ok(named(downloads, /\.png$/)) },
 ];

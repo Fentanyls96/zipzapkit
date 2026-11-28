@@ -88,6 +88,8 @@
       "noCodes": "没有找到码。换一张更清晰的图片试试。",
       "linkWarning": "打开之前，请先检查这个地址。",
       "listOutcome": "你会得到一个 ZIP，里面是带编号的二维码图片。",
+      "outcome.generate": "你会得到**一张二维码图片**。",
+      "outcome.read": "你会得到**每个码的文字内容**和一份 CSV 列表。",
       "skipped": "已跳过 {skipped} 个空行。",
       "skippedOne": "已跳过 {skipped} 个空行。",
       "privacy": "不上传，无需注册",

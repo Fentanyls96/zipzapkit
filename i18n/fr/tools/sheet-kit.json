@@ -233,8 +233,6 @@
       "reset": "Recommencer",
       "cancel": "Annuler",
       "done": "Terminé en {time}",
-      "help": "Ouvrir l’aide sur les tableaux",
-      "helpSymbol": "?",
       "helpText": "Le texte reste du texte, sauf si vous activez la détection des nombres et des dates.",
       "flattenHelp": "Le JSON imbriqué utilise des clés avec points. Les valeurs de type tableau gardent leur texte JSON.",
       "formulaHelp": "Par défaut, en CSV, les cellules qui commencent comme une formule reçoivent une apostrophe. Les cellules Excel utilisent des valeurs texte.",

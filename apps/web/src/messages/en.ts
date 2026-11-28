@@ -28,7 +28,7 @@ export const messages = {
   dropTitle: 'Drop files here', or: 'or', fileBadgeOther: 'file', fileMore: '+{n} more',
   homeChecking: 'Checking files…', homeOpening: 'Opening…',
   homeChoice: 'What would you like to do?', homeChoiceBody: 'Choose an action for these files',
-  actionChoice: 'What would you like to do?', more: 'More', changeAction: 'Change action',
+  actionChoice: 'What would you like to do?', more: 'More', changeAction: 'Change action', changeFile: 'Change file', removeFile: 'Remove {name}',
   file: '{n} file', files: '{n} files', homeUnsupported: "Can't open that one yet",
   homeUnsupportedNext: 'Choose another file.',
   homeUnsupportedFile: '{name} · {type}', homeRetry: 'Choose another file', homeBack: 'Browse tools',

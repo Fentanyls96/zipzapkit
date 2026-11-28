@@ -491,6 +491,32 @@ html:lang(ja) h1, html:lang(ja) .box-title { word-break: auto-phrase; }
 .workspace-switch { display: flex; justify-content: flex-end; margin: 0 0 8px; }
 .workspace-switch .text-button { min-height: 40px; padding: 4px 0; border: 0; background: transparent; color: var(--ink-soft); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 .workspace-switch .text-button:hover { color: var(--ink); background: transparent; }
+/* One workspace for every tool: the file strip or cards and the content on the left, choices on the right. */
+.tool-layout .tool-strip { max-width: none; margin-bottom: 14px; background: var(--paper); }
+.tool-layout .tool-strip .file-clear { min-height: 40px; }
+.tool-layout .tool-files > .tool-file-cards + * { margin-top: 14px; }
+.tool-layout .tool-files .document-preview { margin: 0; border: 1px solid var(--line); background: var(--paper); }
+.tool-layout .tool-files .table-wrap { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.batch-workspace .tool-thumb, .zip-workspace .tool-thumb, .hash-workspace .tool-thumb, .media-workspace .tool-thumb, .qr-workspace .tool-file-card .tool-thumb { height: 96px; }
+.batch-workspace .tool-file-card .batch-download { width: 100%; min-height: 40px; margin-top: 8px; padding: 4px 8px; font-size: .75rem; overflow-wrap: anywhere; }
+.batch-workspace .tool-file-card [role=status], .batch-workspace .tool-file-card [role=alert] { margin: 6px 2px 0; font-size: .8125rem; overflow-wrap: anywhere; }
+.zip-workspace .tool-options-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zip-selection { display: flex; flex-wrap: wrap; gap: 8px; }
+.zip-selection button, .zip-entries button { min-height: 40px; }
+.zip-entries nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
+.zip-entries > p { padding: 12px; }
+.media-pane { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.media-player { display: block; width: 100%; max-height: 320px; background: var(--ink); }
+audio.media-player { background: var(--paper); }
+.media-range { padding: 12px 12px 0; }
+.media-track { position: relative; height: 12px; border-radius: 6px; background: var(--line); }
+.media-track span { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--zap); }
+.media-range input[type=range] { display: block; width: 100%; min-height: 40px; margin: 0; padding: 0; border: 0; background: transparent; accent-color: var(--zap); }
+.media-times { display: flex; justify-content: space-between; gap: 8px; font-size: .8125rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.media-about { display: grid; gap: 2px; padding: 12px; overflow-wrap: anywhere; }
+.media-about button { justify-self: start; min-height: 40px; margin-top: 8px; }
+.media-workspace .tool-file-card > button.secondary:not(.tool-remove) { width: 100%; min-height: 40px; margin-top: 8px; }
+.hash-results td, .hash-results th { overflow-wrap: anywhere; }
 .extra-tiles { margin-top: 24px; }
 .extra-tiles h2 { margin-bottom: 8px; }
 

@@ -85,7 +85,7 @@ it.each(['encoding','delimiter'])('waits for confirmation of ambiguous %s',async
 });
 it('lists a ZIP immediately and never starts extraction or a download',async()=>{
   const {host}=setup(zip,'unzip',2);const open=vi.spyOn(window,'open');render(<ZIP host={host}/>);await screen.findByRole('table');expect(host.run).toHaveBeenCalledTimes(1);expect(host.download).not.toHaveBeenCalled();expect(open).not.toHaveBeenCalled();expect(primary().textContent).toBe('Download 2 files');
-  expect(document.querySelectorAll('.type-badge')).toHaveLength(2);
+  expect(document.querySelectorAll('table .type-badge')).toHaveLength(2);
 });
 it('keeps Markdown printing explicit',async()=>{
   const {host}=setup(doc,'print');const open=vi.spyOn(window,'open');render(<Doc host={host}/>);expect(host.run).not.toHaveBeenCalled();expect(primary().textContent).toBe('Prepare PDF');fireEvent.click(primary());await waitFor(()=>expect(primary().textContent).toBe('Print PDF'));expect(open).not.toHaveBeenCalled();expect(host.download).not.toHaveBeenCalled();
@@ -102,7 +102,7 @@ it('makes icons immediately because there are no settings to choose',async()=>{
 });
 it('changes document guidance with the format and prepares the new result',async()=>{
   const {host}=setup(doc,'word',1,{format:'text'});render(<Doc host={host}/>);await waitFor(()=>expect(primary().textContent).toBe('Download'));
-  fireEvent.change(screen.getByLabelText(doc.content.en.paramLabels.format!),{target:{value:'md'}});guidance(doc,'md');await waitFor(()=>expect(vi.mocked(host.run).mock.calls).toHaveLength(2));await waitFor(()=>expect(primary().textContent).toBe('Download'));expect(host.download).not.toHaveBeenCalled();
+  fireEvent.click(within(screen.getByRole('group',{name:doc.content.en.paramLabels.format!})).getByRole('radio',{name:doc.content.en.paramLabels.md!}));guidance(doc,'md');await waitFor(()=>expect(vi.mocked(host.run).mock.calls).toHaveLength(2));await waitFor(()=>expect(primary().textContent).toBe('Download'));expect(host.download).not.toHaveBeenCalled();
 });
 it.each([doc,sheet,image])('$id retries a failed automatic action without looping or downloading',async manifest=>{
   const {host,result}=setup(manifest,manifest===doc?'word':manifest===sheet?'csv-json':'favicon');
@@ -118,13 +118,13 @@ it('automatically gets PDF text again when returning to that action',async()=>{
 });
 it('changes split guidance for pages per file and for grouping rows',async()=>{
   const p=setup(pdf,'split',3,{ranges:'1,2-3'}),view=render(<PDF host={p.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.click(within(screen.getByRole('group',{name:pdf.content.en.paramLabels.splitMode!})).getByRole('radio',{name:pdf.content.en.ui['optionLabel.splitMode.every']!}));guidance(pdf,'split-every');expect(primary().textContent).toBe('Split into 3 files');view.unmount();
-  const s=setup(sheet,'split');render(<Sheet host={s.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.change(screen.getByLabelText(sheet.content.en.paramLabels.splitMode!),{target:{value:'value'}});guidance(sheet,'split-value');expect(primary().disabled).toBe(true);expect(primary().textContent).toBe('Split CSV');
+  const s=setup(sheet,'split');render(<Sheet host={s.host}/>);await waitFor(()=>expect(primary().disabled).toBe(false));fireEvent.click(within(screen.getByRole('group',{name:sheet.content.en.paramLabels.splitMode!})).getByRole('radio',{name:sheet.content.en.paramLabels.value!}));guidance(sheet,'split-value');expect(primary().disabled).toBe(true);expect(primary().textContent).toBe('Split CSV');
 });
 it.each([pdf,sheet,zip])('$id can retry a failed initial inspection',async manifest=>{
   const {host}=setup(manifest,manifest===pdf?'text':manifest===sheet?'csv-json':'unzip'),original=vi.mocked(host.run).getMockImplementation()!;let inspected=false;
   vi.mocked(host.run).mockImplementation(async(id,request,progress)=>{if(id==='inspect'&&!inspected){inspected=true;throw {code:'internal-error'};}return original(id,request,progress);});
   const Component=manifest===pdf?PDF:manifest===sheet?Sheet:ZIP;render(<Component host={host}/>);await screen.findByRole('alert');expect(primary().disabled).toBe(false);fireEvent.click(primary());await waitFor(()=>expect(screen.queryByRole('alert')).toBeNull());
-  if(manifest!==zip)await waitFor(()=>expect(primary().textContent).toBe('Download'));else await screen.findByText('file-0.png');expect(host.download).not.toHaveBeenCalled();
+  if(manifest!==zip)await waitFor(()=>expect(primary().textContent).toBe('Download'));else await within(screen.getByRole('table')).findByText('file-0.png');expect(host.download).not.toHaveBeenCalled();
 });
 it.each([doc,sheet,image,pdf])('$id runs its automatic conversion once under StrictMode',async manifest=>{
   const mode=manifest===doc?'word':manifest===sheet?'csv-json':manifest===image?'favicon':'text',operation=manifest===doc?'word':mode;

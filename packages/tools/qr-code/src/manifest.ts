@@ -202,6 +202,8 @@ export const manifest: ToolManifest = {
       noCodes: 'No codes found. Try a sharper picture.',
       linkWarning: 'Check the address before you open it.',
       listOutcome: 'Get a ZIP of numbered QR images.',
+      'outcome.generate': 'You’ll get **one QR code picture**.',
+      'outcome.read': 'You’ll get **the text of each code** and one CSV list.',
       skipped: '{skipped} blank lines skipped.',
       skippedOne: '{skipped} blank line skipped.',
       privacy: 'No upload, no account',

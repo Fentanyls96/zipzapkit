@@ -167,7 +167,7 @@ it('runs independent files through one shared worker request and exposes explici
   expect(document.querySelector('.step-question')?.textContent).toBe(m.batchQuestion.replace('{format}','text'));expect(document.querySelector('.step-outcome')?.textContent).toContain('2 text results');expect(download).not.toHaveBeenCalled();
   const ref=await h.files.write(new TextEncoder().encode('words'),{name:'first.txt',type:'text/plain'}),zip=await h.files.write(new Uint8Array(),{name:'results.zip',type:'application/zip'});
   await act(async()=>{h.worker.dispatchEvent(new MessageEvent('message',{data:{channel:'engine',kind:'result',id:message.id,result:{outputs:[ref,zip],summary:{completed:1,failed:1,archive:zip.id,files:[{input:message.request.inputs[0].id,outputs:[ref.id]},{input:message.request.inputs[1].id,outputs:[],error:'document-invalid'}]}}}}));});
-  const button=await screen.findByRole('button',{name:m.batchZip});expect(button.className).toBe('primary');expect(download).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'Download first.txt'})).toBeTruthy();expect(document.querySelector('.step-outcome')?.textContent).toContain('1 text result');
+  const button=await screen.findByRole('button',{name:m.batchZip});expect(button.classList.contains('primary')).toBe(true);expect(button.parentElement!.className).toBe('tool-side-foot');expect(download).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'Download first.txt'})).toBeTruthy();expect(document.querySelector('.step-outcome')?.textContent).toContain('1 text result');
   fireEvent.click(button);await waitFor(()=>expect(download).toHaveBeenCalledOnce());
 });
 it('keeps the skipped-file line when a preset opens supported files directly',async()=>{

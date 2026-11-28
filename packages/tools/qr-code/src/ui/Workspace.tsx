@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { formatCount, resolveContent, resolveParams } from '@repo/core';
+import { formatCount, formatFileSize, resolveContent, resolveParams } from '@repo/core';
+import { BadgeCards, FileStrip, Foot, PrivacyLine } from '../../../pdf-kit/src/ui/ToolLayout';
+import { ImageCards } from '../../../image-convert/src/ui/Layout';
+import { Outcome } from '../../../image-convert/src/ui/Guide';
+import { useCopy } from '../../../../../apps/web/src/locale-copy';
 import type { ActionSpec, ArtifactRef, JsonValue, ToolContent, WorkspaceHost } from '@repo/core/contract';
 
 type Settings = Record<string, JsonValue>;
@@ -33,23 +37,22 @@ function errorText(content: ToolContent, error: unknown) {
   return content.errorMessages[(error as { code?: string })?.code ?? ''] ?? content.errorMessages['invalid-options'];
 }
 
-function Panel({ title, content, scene, duration, children, controls, button, error, onClick, disabled }: {
+function Panel({ title, content, scene, duration, children, controls, button, error, onClick, disabled, outcome, onReset }: {
   title: string; content: ToolContent; scene?: ReactNode; duration?: string | undefined;
   children: ReactNode; controls: ReactNode; button: string; error?: string | undefined;
-  onClick(): void; disabled?: boolean;
+  onClick(): void; disabled?: boolean; outcome: string; onReset?: (() => void) | undefined;
 }) {
   return <section className="workspace-result tool-layout qr-workspace">
     <div className="tool-files qr-results">{children}</div>
     <div className="tool-side">
       <div className="tool-side-body">
-        <div className="workspace-heading">{scene}<h2>{title}</h2>{duration && <span className="muted">{duration}</span>}</div>
+        <div className="workspace-heading">{scene}<div><h2>{title}</h2>{duration && <p className="muted">{duration}</p>}</div>{onReset && <button className="text-button" type="button" onClick={onReset}>{content.ui.reset}</button>}</div>
         <div className="tool-controls">{controls}</div>
         {error && <p role="alert">{error}</p>}
       </div>
-      <div className="tool-side-foot">
+      <Foot outcome={<Outcome text={outcome} />} lock={<PrivacyLine text={content.ui.privacy!} />}>
         <button className="primary pdf-primary" type="button" disabled={disabled} onClick={onClick}>{button}</button>
-        <div className="tool-lock">{content.ui.privacy}</div>
-      </div>
+      </Foot>
     </div>
   </section>;
 }
@@ -110,7 +113,7 @@ function Generator({ host, action, scene, duration, content }: Props & { content
 
   const busy = text.length > 0 && validSize && !current && !error;
   return <Panel title={ui[`action.${action?.id ?? 'generate'}`]!} content={content} scene={scene} duration={current ? duration : undefined}
-    button={ui.download!} onClick={() => void download()} disabled={!current || downloading} error={error}
+    button={ui.download!} onClick={() => void download()} disabled={!current || downloading} error={error} outcome={ui['outcome.generate']!}
     controls={<>
       <label>{content.paramLabels.text}<textarea autoComplete="off" rows={4} maxLength={2000} value={text} disabled={downloading} onChange={event => change('text', event.target.value)} /></label>
       <MakeOptions settings={settings} change={change} content={content} disabled={downloading} />
@@ -123,6 +126,7 @@ function Generator({ host, action, scene, duration, content }: Props & { content
 }
 
 function FilesWorkspace({ host, action, scene, duration, content }: Props & { content: ToolContent }) {
+  const { messages } = useCopy();
   const ui = content.ui;
   const isList = action?.operation === 'generate-list';
   const operation = isList ? 'generate-list' : 'read';
@@ -158,13 +162,16 @@ function FilesWorkspace({ host, action, scene, duration, content }: Props & { co
   const button = busy ? ui.working : isList ? result ? ui.downloadZip : ui.listButton : result ? ui.downloadCsv : ui.readButton;
   return <Panel title={ui[`action.${action?.id ?? 'read-qr'}`]!} content={content} scene={scene} duration={result ? duration : undefined}
     button={button!} onClick={() => void run()} disabled={busy || isList && settings.qrSize === ''} error={error}
+    outcome={isList ? ui.listOutcome! : ui['outcome.read']!} onReset={host.reset}
     controls={<>
       {isList ? <MakeOptions settings={settings} change={change} content={content} disabled={busy} /> :
         <Choice id="codeKinds" labels={content.paramLabels} values={['all', 'qr', 'barcodes']} value={settings.codeKinds} onChange={value => change('codeKinds', value)} disabled={busy} />}
-      <button className="secondary" type="button" onClick={host.reset}>{ui.reset}</button>
     </>}>
-    <ul className="qr-inputs">{host.inputs.map(file => <li key={file.id}>{file.name}</li>)}</ul>
-    {isList ? <p>{result?.skipped ? formatCount(ui, 'skipped', result.skipped, { skipped: result.skipped }, host.locale) : ui.listOutcome}</p> :
+    {host.inputs.length > 1
+      ? isList ? <BadgeCards other={ui.menuBadge!} busy={busy} items={host.inputs.map(file => ({ id: file.id, name: file.name, meta: [formatFileSize(file.bytes, host.locale)] }))} />
+        : <ImageCards host={host} items={host.inputs.map(file => ({ file, meta: [formatFileSize(file.bytes, host.locale)] }))} selectLabel="" removeLabel="" removeSymbol="" busy={busy} addLabel="" />
+      : host.inputs[0] && <FileStrip name={host.inputs[0].name} other={ui.menuBadge!} meta={formatFileSize(host.inputs[0].bytes, host.locale)} changeLabel={messages.changeFile} onChange={host.reset} />}
+    {isList ? result?.skipped ? <p>{formatCount(ui, 'skipped', result.skipped, { skipped: result.skipped }, host.locale)}</p> : null :
       <div className="qr-readout" aria-live="polite">
         {hasLinks && <p>{ui.linkWarning}</p>}
         {result?.codes.length ? <ul>{result.codes.map((code, index) => <li key={index}>

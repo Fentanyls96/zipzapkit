@@ -235,9 +235,6 @@ export const manifest: ToolManifest = {
         "outcome.unzipOne": "You'll get **{n} file** from this ZIP.",
 
         "workspace": "ZIP files",
-        "controls": "File controls",
-        "help": "Open help",
-        "helpSymbol": "?",
         "reset": "Start over",
         "working": "Zapping…",
         "download": "Download",

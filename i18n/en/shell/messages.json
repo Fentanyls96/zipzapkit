@@ -118,6 +118,8 @@
   "actionChoice": "What would you like to do?",
   "more": "More",
   "changeAction": "Change action",
+  "changeFile": "Change file",
+  "removeFile": "Remove {name}",
   "file": "{n} file",
   "files": "{n} files",
   "homeUnsupported": "Can't open that one yet",

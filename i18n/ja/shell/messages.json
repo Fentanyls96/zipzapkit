@@ -236,5 +236,7 @@
   "offlineTitle": "オフラインです",
   "offlineBody": "この端末で一度開いたツールは、そのまま使えます。このツールは、この端末ではまだ開かれていません。",
   "offlineHome": "ホームに戻る",
-  "changeAction": "操作を変更"
+  "changeAction": "操作を変更",
+  "changeFile": "ファイルを変更",
+  "removeFile": "{name}を取り除く"
 }

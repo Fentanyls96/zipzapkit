@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { fileBadge, formatFileSize, formatNumber } from '@repo/core';
+import { formatFileSize, formatNumber } from '@repo/core';
 import type { ArtifactRef, WorkspaceHost } from '@repo/core/contract';
-export { CheckOption, OptionField, PrivacyLine } from '../../../pdf-kit/src/ui/ToolLayout';
+import { FileStrip } from '../../../pdf-kit/src/ui/ToolLayout';
+export { CheckOption, Foot, OptionField, PrivacyLine } from '../../../pdf-kit/src/ui/ToolLayout';
 
 /** Pieces of the shared tool workspace (files on the left, choices on the right) for the image actions. */
 
@@ -94,13 +95,7 @@ export function changeLine(template: string, before: ReactNode, after: ReactNode
 
 /** The single file of a one-image editor: type badge, name, size, and a way to choose another file. */
 export function ImageStrip({ file, locale, other, changeLabel, onChange }: { file: ArtifactRef; locale: string; other: string; changeLabel: string; onChange: () => void }) {
-  const badge = fileBadge(file.name, other);
-  return <div className="file-strip image-strip">
-    <span className={`type-badge type-${badge.kind}`} aria-hidden="true">{badge.label}</span>
-    <span className="file-name">{file.name}</span>
-    <span className="file-meta">{formatFileSize(file.bytes, locale)}</span>
-    <button type="button" className="file-clear" onClick={onChange}>{changeLabel}</button>
-  </div>;
+  return <FileStrip className="image-strip" name={file.name} other={other} meta={formatFileSize(file.bytes, locale)} changeLabel={changeLabel} onChange={onChange} />;
 }
 
 /** The before/after pair for the selected card, under the cards. */
@@ -117,8 +112,4 @@ export function Comparison({ before, after, beforeLabel, afterLabel, beforeCapti
       </figure>;
     })}
   </div>;
-}
-
-export function Foot({ outcome, children, lock }: { outcome: ReactNode; children: ReactNode; lock: ReactNode }) {
-  return <div className="tool-side-foot">{outcome}{children}{lock}</div>;
 }

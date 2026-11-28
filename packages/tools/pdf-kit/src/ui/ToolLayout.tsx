@@ -1,5 +1,5 @@
 import { formatNumber } from '@repo/core';
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { ArtifactRef, WorkspaceHost } from '@repo/core/contract';
 import { fileBadge, formatCount, formatFileSize, resolveContent } from '@repo/core';
 import { Thumbnail } from './Thumbnail';
@@ -64,4 +64,43 @@ export function FileCards({host,files,pageCounts={},queue,active,busy,reorder=fa
 
 export function PrivacyLine({text}:{text:string}) {
   return <p className="tool-lock"><svg viewBox="0 0 16 18" aria-hidden="true" focusable="false"><rect x="1" y="7" width="14" height="10" rx="2.5"/><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2"/></svg>{text}</p>;
+}
+
+/** The single file of a one-file workspace: type badge, name, meta line, and a way to choose another file. */
+export function FileStrip({name,other,meta,changeLabel,onChange,className}:{name:string;other:string;meta?:ReactNode;changeLabel:string;onChange:()=>void;className?:string}) {
+  const badge=fileBadge(name,other);
+  return <div className={className?`file-strip tool-strip ${className}`:'file-strip tool-strip'}>
+    <span className={`type-badge type-${badge.kind}`} aria-hidden="true">{badge.label}</span>
+    <span className="file-name" title={name}>{name}</span>
+    {meta!==undefined&&meta!==''&&<span className="file-meta">{meta}</span>}
+    <button type="button" className="file-clear" onClick={onChange}>{changeLabel}</button>
+  </div>;
+}
+
+/** The panel foot, always in the same place: what you will get, the one primary button, the lock line. */
+export function Foot({outcome,children,lock}:{outcome:ReactNode;children:ReactNode;lock:ReactNode}) {
+  return <div className="tool-side-foot">{outcome}{children}{lock}</div>;
+}
+
+export interface BadgeCard { id:string; name:string; meta:ReactNode[]; extra?:ReactNode; label?:string }
+/** One card per file for files without a picture: the type badge, name, meta lines, remove control; the last cell adds files. */
+export function BadgeCards({items,other,busy,onRemove,removeLabel,removeSymbol,onAdd,addLabel,order,label}:{
+  items:BadgeCard[];other:string;busy:boolean;onRemove?:((index:number)=>void)|undefined;removeLabel?:string|undefined;removeSymbol?:string|undefined;
+  onAdd?:(()=>void)|undefined;addLabel?:string|undefined;order?:{onMove:(from:number,to:number)=>void;earlier:string;later:string;locale:string}|undefined;label?:string|undefined;
+}) {
+  return <ol className="tool-file-cards" aria-label={label}>{items.map((item,index)=>{
+    const badge=fileBadge(item.name,other);
+    return <li className="tool-file-card" key={item.id}>
+      {order&&<span className="tool-num">{formatNumber(index+1,order.locale)}</span>}
+      {onRemove&&<button type="button" className="tool-remove secondary" aria-label={removeLabel?.replace('{name}',item.name)} disabled={busy} onClick={()=>onRemove(index)}><span aria-hidden="true">{removeSymbol}</span></button>}
+      <div className="tool-thumb" aria-hidden="true"><span className={`type-badge type-${badge.kind}`}>{badge.label}</span></div>
+      <p className="tool-file-name" title={item.name}>{item.name}</p>
+      {item.meta.map((line,key)=><p className="tool-file-meta" key={key}>{line}</p>)}
+      {order&&<div className="tool-file-moves">
+        <button type="button" className="secondary" disabled={busy||index===0} onClick={()=>order.onMove(index,index-1)}>{order.earlier}</button>
+        <button type="button" className="secondary" disabled={busy||index===items.length-1} onClick={()=>order.onMove(index,index+1)}>{order.later}</button>
+      </div>}
+      {item.extra}
+    </li>;
+  })}{onAdd&&<li className="tool-add-cell"><button type="button" className="tool-file-add secondary" disabled={busy} onClick={onAdd}><span aria-hidden="true">+</span>{addLabel}</button></li>}</ol>;
 }

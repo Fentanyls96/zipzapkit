@@ -233,8 +233,6 @@
       "reset": "重新开始",
       "cancel": "取消",
       "done": "用时 {time}",
-      "help": "查看表格帮助",
-      "helpSymbol": "?",
       "helpText": "除非开启数字和日期识别，否则文本一律保持为文本。",
       "flattenHelp": "嵌套 JSON 使用带点号的键名。数组保留其 JSON 文本。",
       "formulaHelp": "CSV 中以公式符号开头的内容默认会加单引号。Excel 单元格使用文本值。",

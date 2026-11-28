@@ -233,8 +233,6 @@
       "reset": "Neu beginnen",
       "cancel": "Abbrechen",
       "done": "Fertig in {time}",
-      "help": "Hilfe zu Tabellen öffnen",
-      "helpSymbol": "?",
       "helpText": "Text bleibt Text, außer du schaltest die Erkennung von Zahlen und Datumsangaben ein.",
       "flattenHelp": "Verschachteltes JSON verwendet Schlüssel mit Punkten. Arrays behalten ihren JSON-Text.",
       "formulaHelp": "In CSV erhalten Zellen, die wie eine Formel beginnen, standardmäßig einen Apostroph. Excel-Zellen verwenden Textwerte.",

@@ -88,6 +88,8 @@
       "noCodes": "コードが見つかりませんでした。もっと鮮明な画像でお試しください。",
       "linkWarning": "開く前にURLを確認してください。",
       "listOutcome": "番号付きのQRコード画像をまとめたZIPができます。",
+      "outcome.generate": "**QRコード画像**ができます。",
+      "outcome.read": "**各コードのテキスト**と、CSVの一覧ができます。",
       "skipped": "空行を{skipped}行飛ばしました。",
       "skippedOne": "空行を{skipped}行飛ばしました。",
       "privacy": "アップロードなし、登録不要",

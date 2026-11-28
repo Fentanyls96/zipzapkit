@@ -22,7 +22,7 @@ it.each(actions)('$name shows its format, per-file progress, individual failure 
  expect(host.run).toHaveBeenCalledOnce();expect(host.run).toHaveBeenCalledWith('__for-each',{inputs,params:{operation:action.operation,options:action.params}},expect.any(Function));expect(host.download).not.toHaveBeenCalled();
  await act(async()=>finish({outputs:[output,zip],summary:{completed:1,failed:1,archive:zip.id,files:[{input:'first',outputs:['result']},{input:'second',outputs:[],error:'malformed'}]}}));
  expect(document.querySelector('.step-outcome')!.textContent).toContain(validating?manifest.content.en.ui.validationHelp!:`1 ${format} result`);expect(screen.getAllByRole('status').some(node=>node.textContent?.includes('second'))).toBe(true);
- const primary=screen.getByRole('button',{name:m.batchZip});expect(primary.className).toBe('primary');expect(host.download).not.toHaveBeenCalled();fireEvent.click(primary);await waitFor(()=>expect(host.download).toHaveBeenCalledWith(zip));
+ const primary=screen.getByRole('button',{name:m.batchZip});expect(primary.classList.contains('primary')).toBe(true);expect(primary.parentElement!.className).toBe('tool-side-foot');expect(document.querySelectorAll('button.primary')).toHaveLength(1);expect(host.download).not.toHaveBeenCalled();fireEvent.click(primary);await waitFor(()=>expect(host.download).toHaveBeenCalledWith(zip));
  fireEvent.click(screen.getByRole('button',{name:'Download first.result'}));await waitFor(()=>expect(host.download).toHaveBeenCalledWith(output));
 });
 

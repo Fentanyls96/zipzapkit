@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { fileBadge, formatCount, resolveContent } from '@repo/core';
+import { fileBadge, formatCount, formatFileSize, resolveContent } from '@repo/core';
+import { useCopy } from '../../../../../apps/web/src/locale-copy';
 import type { ActionSpec, ArtifactRef, JsonValue, WorkspaceHost } from '@repo/core/contract';
 import { gifLimits } from '../manifest';
-import { PrivacyLine } from '../../../pdf-kit/src/ui/ToolLayout';
+import { FileStrip, Foot, PrivacyLine } from '../../../pdf-kit/src/ui/ToolLayout';
 
 type Track = {
   kind: 'video' | 'audio' | 'subtitle';
@@ -76,6 +77,25 @@ function Options({ name, values, label, labels, copy, value, onChange, disabled 
   </fieldset>;
 }
 
+/** Above this size the file is not copied into page memory for a preview; the choices and the work are unchanged. */
+const previewBytes = 512 * 1024 * 1024;
+function MediaPlayer({ host, file, video, player }: { host: WorkspaceHost; file: ArtifactRef; video: boolean; player: React.RefObject<HTMLVideoElement & HTMLAudioElement | null> }) {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    let ended = false, made: string | undefined;
+    setUrl(undefined);
+    if (file.bytes > previewBytes) return;
+    void host.files.read(file).then(data => {
+      if (ended) return;
+      made = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: file.type }));
+      setUrl(made);
+    }).catch(() => {});
+    return () => { ended = true; if (made) URL.revokeObjectURL(made); };
+  }, [host, file.id]);
+  if (!url) return null;
+  return video ? <video ref={player} className="media-player" src={url} controls preload="metadata" playsInline /> : <audio ref={player} className="media-player" src={url} controls preload="metadata" />;
+}
+
 export default function Workspace({ host, action, scene, duration, onAddFiles, onStateChange, onOptionsChange }: Props) {
   const { ui, paramLabels: labels, errorMessages } = resolveContent(host.manifest, host.locale);
   const message = (error: unknown) => errorMessages[(error as { code?: string })?.code ?? ''] ?? errorMessages['internal-error']!;
@@ -102,6 +122,8 @@ export default function Workspace({ host, action, scene, duration, onAddFiles, o
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const mounted = useRef(false);
+  const player = useRef<HTMLVideoElement & HTMLAudioElement>(null);
+  const { messages } = useCopy();
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
 
   useEffect(() => {
@@ -272,41 +294,72 @@ export default function Workspace({ host, action, scene, duration, onAddFiles, o
   const firstOutput = successful[0];
   const heading = busy ? ui.working : loading ? ui.inspecting : successful.length ? ui.ready : ui[`action.${operation}`];
   const optionProps = { labels, copy: ui, disabled: busy || loading };
-  return <section className="workspace-result tool-layout" aria-label={ui[`action.${operation}`]}>
-    <div className="tool-files">
-      <div className="tool-files-heading"><h2>{formatCount(ui, 'files', files.length, {}, host.locale)}</h2></div>
-      <ul className="tool-file-cards">
-        {files.map(file => {
-          const detail = details[file.id];
-          const result = results.find(item => item.input.id === file.id);
-          const badge = fileBadge(file.name, ui.menuBadge!);
-          return <li className="tool-file-card" key={file.id}>
-            <span className="tool-thumb" aria-hidden="true"><span className="type-badge">{badge.label}</span></span>
-            <strong className="tool-file-name" title={file.name}>{file.name}</strong>
-            <button type="button" className="tool-remove secondary" aria-label={fieldsFor('removeFile', { name: file.name })}
-              disabled={busy || loading} onClick={() => remove(file)}><span aria-hidden="true">×</span></button>
-            {detail && ('error' in detail ? <p role="alert">{detail.error}</p> : <>
-              <p className="tool-file-meta">{fieldsFor('duration', { time: detail.info.duration === null ? ui.unknown! : time(detail.info.duration) })}</p>
-              {detail.info.tracks.map((track, index) => {
-                const codec = track.codec && ui[`codec.${/^pcm-|^[au]law$/.test(track.codec) ? 'pcm' : track.codec}`];
-                return <p className="tool-file-meta" key={index}>{ui[track.kind]} · {codec || track.codec || ui.unknown}
-                  {track.width && track.height ? ` · ${fieldsFor('dimensions', { width: track.width, height: track.height })}` : ''}
-                  {track.channels && track.sampleRate ? ` · ${fieldsFor('audioDetails', { channels: track.channels, rate: track.sampleRate })}` : ''}
-                </p>;
-              })}
-            </>)}
-            {result?.actual && <p role="status">{fieldsFor('actualTrim', { start: time(result.actual.start, 3), end: time(result.actual.end, 3) })}</p>}
-            {result?.sizes && <p role="status">{fieldsFor('compressedSizes', {
-              before: bytes.format(result.sizes.beforeBytes), after: bytes.format(result.sizes.afterBytes),
-            })}</p>}
-            {result?.warnings?.map(code => <p key={code}>{ui[code]}</p>)}
-            {result?.error && <p role="alert">{result.error}</p>}
-            {result?.output && result.output.id !== firstOutput?.id && <button type="button" className="secondary"
-              aria-label={fieldsFor('downloadFile', { name: result.output.name })} onClick={() => void download(result.output!)}>{ui.download}</button>}
-          </li>;
+  function about(file: ArtifactRef) {
+    const detail = details[file.id];
+    const result = results.find(item => item.input.id === file.id);
+    return <>
+      {detail && ('error' in detail ? <p role="alert">{detail.error}</p> : <>
+        <p className="tool-file-meta">{fieldsFor('duration', { time: detail.info.duration === null ? ui.unknown! : time(detail.info.duration) })}</p>
+        {detail.info.tracks.map((track, index) => {
+          const codec = track.codec && ui[`codec.${/^pcm-|^[au]law$/.test(track.codec) ? 'pcm' : track.codec}`];
+          return <p className="tool-file-meta" key={index}>{ui[track.kind]} · {codec || track.codec || ui.unknown}
+            {track.width && track.height ? ` · ${fieldsFor('dimensions', { width: track.width, height: track.height })}` : ''}
+            {track.channels && track.sampleRate ? ` · ${fieldsFor('audioDetails', { channels: track.channels, rate: track.sampleRate })}` : ''}
+          </p>;
         })}
-        {onAddFiles && files.length < host.manifest.accepts.maxFiles && <li className="tool-add-cell"><button type="button" className="tool-file-add secondary" disabled={busy || loading} onClick={onAddFiles}>{ui.addFiles}</button></li>}
-      </ul>
+      </>)}
+      {result?.actual && <p role="status">{fieldsFor('actualTrim', { start: time(result.actual.start, 3), end: time(result.actual.end, 3) })}</p>}
+      {result?.sizes && <p role="status">{fieldsFor('compressedSizes', {
+        before: bytes.format(result.sizes.beforeBytes), after: bytes.format(result.sizes.afterBytes),
+      })}</p>}
+      {result?.warnings?.map(code => <p key={code}>{ui[code]}</p>)}
+      {result?.error && <p role="alert">{result.error}</p>}
+      {result?.output && result.output.id !== firstOutput?.id && <button type="button" className="secondary"
+        aria-label={fieldsFor('downloadFile', { name: result.output.name })} onClick={() => void download(result.output!)}>{ui.download}</button>}
+    </>;
+  }
+  const single = files.length === 1 ? files[0] : undefined;
+  const singleInfo = single && details[single.id] && 'info' in details[single.id]! ? (details[single.id] as { info: Inspection }).info : undefined;
+  const picture = singleInfo?.tracks.find(track => track.kind === 'video' && track.width && track.height);
+  const ranged = ['trim', 'gif'].includes(operation) && Number.isFinite(shortest) && shortest > 0;
+  const setRange = (key: 'start' | 'end', seconds: number) => {
+    clearResults();
+    if (key === 'start') setStart(time(seconds, 3)); else setEnd(time(seconds, 3));
+    if (player.current) player.current.currentTime = seconds;
+  };
+  return <section className="workspace-result tool-layout media-workspace" aria-label={ui[`action.${operation}`]}>
+    <div className="tool-files">
+      {single ? <>
+        <FileStrip name={single.name} other={ui.menuBadge!} changeLabel={messages.changeFile} onChange={() => host.reset()}
+          meta={[...(singleInfo ? [time(singleInfo.duration ?? 0)] : []), ...(picture ? [fieldsFor('dimensions', { width: picture.width!, height: picture.height! })] : []), formatFileSize(single.bytes, host.locale)].join(messages.selectionSeparator)} />
+        <div className="media-pane">
+          <MediaPlayer host={host} file={single} video={!!singleInfo?.tracks.some(track => track.kind === 'video')} player={player} />
+          {ranged && <div className="media-range" aria-hidden="true">
+            <div className="media-track"><span style={{ left: `${Math.max(0, Math.min(100, startSeconds / shortest * 100))}%`, right: `${Math.max(0, Math.min(100, 100 - endSeconds / shortest * 100))}%` }} /></div>
+            <input type="range" tabIndex={-1} min={0} max={shortest} step={0.1} value={Number.isFinite(startSeconds) ? Math.min(startSeconds, shortest) : 0} disabled={busy} onChange={event => setRange('start', event.target.valueAsNumber)} />
+            <input type="range" tabIndex={-1} min={0} max={shortest} step={0.1} value={Number.isFinite(endSeconds) ? Math.min(endSeconds, shortest) : shortest} disabled={busy} onChange={event => setRange('end', event.target.valueAsNumber)} />
+            <p className="media-times"><span>{time(0)}</span><span>{Number.isFinite(startSeconds) ? time(startSeconds) : ''} – {Number.isFinite(endSeconds) ? time(endSeconds) : ''}</span><span>{time(shortest)}</span></p>
+          </div>}
+          <div className="media-about">{about(single)}</div>
+        </div>
+        {onAddFiles && files.length < host.manifest.accepts.maxFiles && <button type="button" className="text-button tool-sort" disabled={busy || loading} onClick={onAddFiles}>{ui.addFiles}</button>}
+      </> : <>
+        <div className="tool-files-heading"><h2>{formatCount(ui, 'files', files.length, {}, host.locale)}</h2></div>
+        <ul className="tool-file-cards">
+          {files.map(file => {
+            const badge = fileBadge(file.name, ui.menuBadge!);
+            return <li className="tool-file-card" key={file.id}>
+              <span className="tool-thumb" aria-hidden="true"><span className={`type-badge type-${badge.kind}`}>{badge.label}</span></span>
+              <strong className="tool-file-name" title={file.name}>{file.name}</strong>
+              <button type="button" className="tool-remove secondary" aria-label={fieldsFor('removeFile', { name: file.name })}
+                disabled={busy || loading} onClick={() => remove(file)}><span aria-hidden="true">×</span></button>
+              <p className="tool-file-meta">{formatFileSize(file.bytes, host.locale)}</p>
+              {about(file)}
+            </li>;
+          })}
+          {onAddFiles && files.length < host.manifest.accepts.maxFiles && <li className="tool-add-cell"><button type="button" className="tool-file-add secondary" disabled={busy || loading} onClick={onAddFiles}><span aria-hidden="true">+</span>{ui.addFiles}</button></li>}
+        </ul>
+      </>}
     </div>
     <div className="tool-side">
       <div className="tool-side-body">
@@ -366,13 +419,11 @@ export default function Workspace({ host, action, scene, duration, onAddFiles, o
           {error && <p role="alert">{error}</p>}
         </div>
       </div>
-      <div className="tool-side-foot">
-        <p className="step-outcome">{ui[`outcome.${operation}`]}</p>
+      <Foot outcome={<p className="step-outcome">{ui[`outcome.${operation}`]}</p>} lock={<PrivacyLine text={ui.privacy!} />}>
         <button type="button" className="pdf-primary primary" disabled={busy || loading || !valid}
           aria-label={firstOutput && successful.length > 1 ? fieldsFor('downloadFile', { name: firstOutput.name }) : undefined}
           onClick={() => { if (firstOutput) void download(firstOutput); else void run(); }}>{firstOutput ? ui.download : ui[`button.${operation}`]}</button>
-        <PrivacyLine text={ui.privacy!} />
-      </div>
+      </Foot>
     </div>
   </section>;
 }

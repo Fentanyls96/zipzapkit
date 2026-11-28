@@ -233,8 +233,6 @@
       "reset": "Ricomincia",
       "cancel": "Annulla",
       "done": "Completato in {time}",
-      "help": "Apri l’aiuto sulle tabelle",
-      "helpSymbol": "?",
       "helpText": "Il testo resta testo, a meno che tu non attivi il rilevamento di numeri e date.",
       "flattenHelp": "Il JSON annidato usa chiavi con punti. Gli array mantengono il loro testo JSON.",
       "formulaHelp": "Per impostazione predefinita, nei CSV le celle che iniziano come una formula ricevono un apostrofo. Le celle Excel usano valori di testo.",

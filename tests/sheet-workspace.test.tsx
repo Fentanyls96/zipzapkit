@@ -40,7 +40,7 @@ it('offers visible encoding, delimiter and quote overrides and reports bad encod
 });
 it('enables detection only on request and sends split choices',async()=>{
   const first=await setup('csv-xlsx');const checkbox=screen.getByLabelText(l.detectTypes!) as HTMLInputElement;expect(checkbox.checked).toBe(false);fireEvent.click(checkbox);fireEvent.click(screen.getByRole('button',{name:/Convert to Excel|Make \d+ CSV files?/}));await screen.findByRole('button',{name:u.download!});expect(vi.mocked(first.host.run).mock.calls.find(call=>call[0]==='csv-xlsx')![1].params.detectTypes).toBe(true);first.unmount();
-  const second=await setup('split');fireEvent.change(screen.getByLabelText(l.splitMode!),{target:{value:'value'}});fireEvent.change(screen.getByLabelText(l.column!),{target:{value:'#1'}});fireEvent.click(screen.getByRole('button',{name:/Split (CSV|into \d+ files?)/}));await screen.findByRole('button',{name:u.download!});expect(vi.mocked(second.host.run).mock.calls.find(call=>call[0]==='split')![1].params).toMatchObject({splitMode:'value',column:'#1'});
+  const second=await setup('split');fireEvent.click(screen.getByRole('radio',{name:l.value!}));fireEvent.change(screen.getByLabelText(l.column!),{target:{value:'#1'}});fireEvent.click(screen.getByRole('button',{name:/Split (CSV|into \d+ files?)/}));await screen.findByRole('button',{name:u.download!});expect(vi.mocked(second.host.run).mock.calls.find(call=>call[0]==='split')![1].params).toMatchObject({splitMode:'value',column:'#1'});
 });
 it('virtualises rows and columns while retaining counts and column types',async()=>{
   const columns=Array.from({length:20},(_,n)=>'column'+n),body=columns.join(',')+'\n'+Array.from({length:300},(_,row)=>columns.map((_,col)=>String(row*20+col)).join(',')).join('\n');

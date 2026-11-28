@@ -3,10 +3,6 @@
 .sheet-controls input[type=number]{width:144px}
 .sheet-controls .sheet-check,.sheet-check{display:flex;align-items:center;gap:8px;min-height:32px}
 .sheet-check input{width:16px;height:16px;accent-color:var(--ink)}
-.sheet-primary{margin-left:auto}
-.sheet-help{position:relative;align-self:center}
-.sheet-help summary{cursor:pointer;padding:8px 12px}
-.sheet-help[open]{flex-basis:100%}
 .sheet-detection{color:var(--ink-soft);font-size:.875rem;margin:16px 0}
 .sheet-detection p{margin:4px 0}
 .sheet-preview{height:368px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:16px;scrollbar-color:var(--ink-soft) var(--mist);font-variant-numeric:tabular-nums}
@@ -18,14 +14,30 @@
 .sheet-preview tbody tr:nth-child(even){background:var(--mist)}
 .sheet-column-choices{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
 .sheet-counts{display:flex;flex-wrap:wrap;gap:24px;padding-left:24px;margin:16px 0}
-.sheet-files{padding:0;list-style:none}
-.sheet-files li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.sheet-files span{flex:1;overflow-wrap:anywhere}
 .sheet-workspace summary{cursor:pointer}
-.sheet-csv-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;margin:24px 0}
-.sheet-csv-layout>.sheet-controls{align-content:start;margin:0}
-.sheet-csv-panel>.primary{width:100%;margin:8px 0 0}
-@media(max-width:760px){.sheet-csv-layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.sheet-controls{align-items:stretch}.sheet-controls>label{flex:1;min-width:128px}.sheet-primary{width:100%;margin-left:0}}
+@media(max-width:640px){.sheet-controls{align-items:stretch}.sheet-controls>label{flex:1;min-width:128px}}
 
 .sheet-preview .sheet-gap{max-width:none;padding:0}
+
+/* One workspace for every tool: the file strip and preview on the left, the choices in the panel. */
+.sheet-workspace .tool-files .sheet-preview { margin-top: 0; background: var(--paper); }
+.sheet-workspace .tool-strip { margin-bottom: 14px; background: var(--paper); }
+.sheet-workspace .tool-strip .file-clear { min-height: 40px; }
+.sheet-workspace .tool-files > .tool-file-cards { margin-bottom: 14px; }
+.sheet-workspace .tool-file-card .tool-thumb { height: 96px; }
+.sheet-workspace .sheet-preview-choice { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; font-size: .875rem; }
+.sheet-workspace .tool-side details summary { min-height: 40px; display: flex; align-items: center; }
+.sheet-workspace .sheet-choices { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.sheet-workspace .sheet-choices legend { padding: 0; margin-bottom: 6px; font-size: .875rem; color: var(--ink-soft); }
+.sheet-workspace .sheet-column-choices { margin: 4px 0 0; gap: 4px 16px; }
+.sheet-workspace .sheet-check { min-height: 40px; }
+.sheet-rule { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.sheet-rule label, .sheet-preview-choice { font-size: .875rem; }
+.sheet-rule > label { display: flex; flex-direction: column; gap: 4px; }
+.sheet-order { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sheet-order li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sheet-order li span { flex: 1; min-width: 96px; overflow-wrap: anywhere; font-size: .875rem; }
+.sheet-order li button { min-height: 40px; padding: 4px 10px; font-size: .75rem; }
+.sheet-workspace .sheet-counts { list-style: none; display: grid; gap: 2px; padding: 0; margin: 0; font-size: .875rem; }
+.sheet-preview tr.sheet-removed td { color: var(--alert); text-decoration: line-through; }
+.sheet-preview tr.sheet-added td { font-weight: 600; }

@@ -233,8 +233,6 @@
       "reset": "Empezar de nuevo",
       "cancel": "Cancelar",
       "done": "Listo en {time}",
-      "help": "Abrir ayuda de tablas",
-      "helpSymbol": "?",
       "helpText": "El texto sigue siendo texto salvo que actives la detección de números y fechas.",
       "flattenHelp": "El JSON anidado usa claves con puntos. Los arrays conservan su texto JSON.",
       "formulaHelp": "Por defecto, en CSV las celdas que empiezan como una fórmula reciben un apóstrofo. Las celdas de Excel usan valores de texto.",

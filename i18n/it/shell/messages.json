@@ -236,5 +236,7 @@
   "offlineTitle": "Sei offline",
   "offlineBody": "Gli strumenti che hai aperto su questo dispositivo funzionano ancora. Questo non è ancora stato aperto qui.",
   "offlineHome": "Vai alla pagina iniziale",
-  "changeAction": "Cambia azione"
+  "changeAction": "Cambia azione",
+  "changeFile": "Cambia file",
+  "removeFile": "Rimuovi {name}"
 }

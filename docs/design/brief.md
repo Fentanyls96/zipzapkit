@@ -432,3 +432,59 @@ This section replaces what earlier sections say about the kitten logo, the yello
 The logo above and the purple palette above are final. A green theme with a redrawn mark was explored on the same day
 and rejected. Do not reopen the name, logo, tagline or palette unless usage counts or user research give a reason;
 design effort goes to the tool flow (states, settings, results) instead.
+
+---
+
+## One workspace for every tool; home and Tools menu by kind (owner decision, 2026-11-28)
+
+Reference pictures (open in a browser; the text in them is Chinese, the structure is what counts):
+`docs/design/workspace-unified-mock.html` (frames 1–5) and `docs/design/home-menu-mock.html` (frames 6–8). The owner
+looked at three sparer style variants and chose this one: bordered cards, option cards, 12px-radius buttons, the
+existing palette. Nothing in "Look", "Logo and palette" or "Voice" changes.
+
+### Workspace (extends "Tool workspace layout" to every tool that takes files and gives files back)
+
+- **One skeleton.** Image, table, document-to-text, audio/video, ZIP and checksum tools use the same two areas as the
+  PDF tools: content on the left (`--mist`), choices on the right (340px), and the panel foot (what you will get, the
+  single primary button, the lock line). The statement tool keeps its table view.
+- **The left area follows the content.** Several files: file cards with a picture, name, meta line, remove control and
+  an "Add files" tile. A tool that works on one file at a time: a file strip (type badge, name, meta line, "Change
+  file") above a preview pane: the table preview, the player with its range, or the text. Rows a table action will
+  remove are marked in the preview where the engine already reports them.
+- **The right area has three parts**, top to bottom: the status when work is done (bolt, the done line, the measured
+  time, and a headline result only where that run measured one), the choices, the foot. After the work the same button
+  becomes Download; changing a choice runs the work again. The image tools' toolbar row, their
+  file / original / new table and the separate Generate and Download buttons go away. Per-file results are written on
+  the file cards ("2.4 MB → 610 KB"); the before/after pair for the selected card sits under the cards.
+- **Choices.** A choice with a few named values is a row of option cards (name, plus one true sentence where the name
+  alone is not enough); a number is a labelled field or slider; an on/off choice is an option card with a check mark.
+  Every existing option of every tool stays; none is added.
+- **No second question on a page that names its action.** A preset page (for example `/png-to-jpg/`) goes straight to
+  that action once files are in. The action drop-down in the panel is replaced by one small text link, "Change action",
+  in the heading row; it opens the same choice the kit page shows. Only the home page and the kit pages
+  (`/pdf-kit/`, `/image-convert/`, …) ask "What shall I do?". The action list never shows lines about actions the
+  person did not pick ("… works on one file at a time"); an action that cannot take the current files is simply not
+  offered, or is offered disabled with its reason on the card.
+- **Help.** The bare "?" disclosure in the panel goes away; what it said moves into the option sentences or a
+  labelled "Help" text button.
+- **Phone.** Content first, then choices; the foot sticks to the bottom of the screen. At 375px nothing scrolls
+  sideways and every control is at least 40px tall.
+
+### Home page
+
+- Hero and drop box unchanged.
+- Directly under the box: the tool search field (full width), then one row of starting points ("Start here": a fixed,
+  hand-picked list of existing actions, not a popularity claim).
+- "All tools": one card per tool kind (ten kinds). A card shows the type badge, the kind's name and line, up to four
+  of its actions, and "All N" linking to the kind's page. Small kinds may share a card. Every action link stays in the
+  HTML (a closed `<details>` or equivalent holds the rest), so search engines still find them all.
+- A quiet strip at the end: processed on this device, works offline after opening, no account, and a link "How to
+  check this yourself" to the guide of that name.
+- Phone: the kinds are an accordion, the first one open.
+
+### Tools menu
+
+- Two panes: the kinds on the left with a search field and each kind's action count; the chosen kind's actions on the
+  right (name and one line that tells it apart from its neighbours; no repeated boilerplate line). It never grows
+  taller than the viewport; the right pane scrolls if it must. Keyboard, Escape, outside click and focus behaviour
+  stay as they are. Phone: the same accordion as the home page.

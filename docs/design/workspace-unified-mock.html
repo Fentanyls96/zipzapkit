@@ -1,0 +1,191 @@
+<!doctype html><meta charset="utf-8"><title>Unified workspace</title>
+<style>
+:root{--paper:#fff;--mist:#F8F7FC;--line:#E6E3F1;--line-strong:#CFCAE3;--ink:#1F1B4D;--ink-soft:#55507A;--zap:#6D4BC3;--zap-wash:#F8F6FF;--mark:#E0559A}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:var(--ink);background:#ECEAF4;padding:6px 0 30px}
+.cap{width:1160px;margin:26px auto 10px;font-size:17px;font-weight:700;color:#3B366B}.cap small{font-weight:400;color:#6B6690;margin-left:10px;font-size:14.5px}
+.frame{background:var(--paper);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.desk{width:1160px}.phone{width:390px;margin:0}
+.top{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-weight:700}
+.top span:last-child{font-weight:500;font-size:15px}
+.logo{display:flex;align-items:center;gap:8px}.logo i{width:24px;height:28px;border-radius:6px;background:var(--ink);display:inline-block}
+.head{padding:24px 28px 16px;display:flex;justify-content:space-between;align-items:flex-end}.head h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}.head p{margin:0;color:var(--ink-soft)}
+.switch{font-size:14px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--line);min-height:480px}
+.files{padding:22px 28px;background:var(--mist);min-width:0}
+h2{font-size:15px;margin:0 0 12px;font-weight:700}h2 small{font-weight:400;color:var(--ink-soft);margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+.card.sel{border-color:var(--zap);box-shadow:inset 0 0 0 1px var(--zap)}
+.thumb{height:118px;border-radius:8px;border:1px solid var(--line)}
+.p1{background:linear-gradient(135deg,#8FD3F4,#FDE7A0 60%,#A8E6B0)}.p2{background:linear-gradient(160deg,#F7B7C8,#C9B8F2)}.p3{background:linear-gradient(120deg,#B8E0D2,#EAC4D5)}
+.name{font-size:13px;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:var(--ink-soft);margin:0 2px}.meta b{color:var(--ink)}
+.x{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:13px;line-height:22px;text-align:center;color:var(--ink-soft)}
+.add{border:2px dashed var(--line-strong);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-soft);font-size:14px;min-height:176px}
+.add em{font-style:normal;font-size:24px;line-height:1;color:var(--ink)}
+.strip{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.badge{font-size:11px;font-weight:700;color:#fff;background:#2F7D5B;border-radius:5px;padding:2px 6px}.badge.av{background:#7A5AC8}
+.strip .name{margin:0;font-size:14px;font-weight:600}.strip .meta{font-size:13px}.strip a{margin-left:auto;font-size:13px;color:var(--ink-soft);text-decoration:underline}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pane h3{font-size:13px;margin:0;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink-soft);font-weight:600;display:flex;justify-content:space-between}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--mist);font-weight:600}tr.dup td{background:#FDF1F6;color:#9A2F63;text-decoration:line-through}tr:last-child td{border-bottom:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.pair .pane div{height:150px}
+.video{height:236px;background:#1F1B4D;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
+.track{position:relative;height:44px;margin:14px 12px 6px;border-radius:8px;background:repeating-linear-gradient(90deg,#DCD7EE 0 38px,#CFC9E6 38px 40px)}
+.range{position:absolute;left:18%;right:34%;top:-3px;bottom:-3px;border:3px solid var(--zap);border-radius:9px;background:rgba(109,75,195,.14)}
+.times{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);padding:0 12px 10px}
+.side{border-left:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;background:var(--paper)}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.opt.on{border-color:var(--zap);box-shadow:inset 0 0 0 1px var(--zap);background:var(--zap-wash)}
+.opt u{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);margin-top:3px}.opt.on u{border:5px solid var(--ink)}
+.opt.chk u{border-radius:4px}.opt.chk.on u{border:0;background:var(--ink)}
+.opt strong{display:block;font-size:14.5px}.opt span{font-size:13px;color:var(--ink-soft);line-height:1.35;display:block}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.three .opt{grid-template-columns:1fr;text-align:center;padding:9px 4px;margin:0}.three u{display:none}
+.lab{font-size:13px;color:var(--ink-soft);margin:12px 0 6px}
+.field{border:1px solid var(--line-strong);border-radius:10px;height:42px;display:flex;align-items:center;padding:0 12px;font-size:14.5px;justify-content:space-between}
+.slider{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) 85%,var(--line) 85%);position:relative;margin:12px 4px 4px}.slider:after{content:"";position:absolute;left:85%;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-left:-10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{margin-top:auto;padding-top:16px}.out{font-size:14px;margin:0 0 10px}
+.btn{display:block;width:100%;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;border:0;text-align:center;line-height:52px}
+.lock{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-soft);margin-top:12px}.lock i{width:11px;height:10px;border-radius:2px;background:var(--zap);display:inline-block;position:relative}.lock i:before{content:"";position:absolute;left:2px;top:-6px;width:7px;height:7px;border:2px solid var(--zap);border-bottom:0;border-radius:4px 4px 0 0}
+.done{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bolt{width:26px;height:34px;background:var(--zap);clip-path:polygon(60% 0,6% 55%,40% 55%,31% 100%,94% 40%,56% 40%)}
+.done strong{font-size:19px}.done span{display:block;font-size:13px;color:var(--ink-soft)}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.big+p{margin:4px 0 6px;font-size:13px;color:var(--ink-soft)}
+.eg{font-size:11.5px;color:#9A2F63;background:#FDF1F6;border-radius:4px;padding:1px 5px;font-weight:500;margin-left:6px;vertical-align:middle}
+.row{display:flex;gap:30px;align-items:flex-start;width:1160px;margin:0 auto}
+.phone .top{padding:0 16px}.phone .head{padding:16px 16px 10px;display:block}.phone .head h1{font-size:27px}
+.phone .work{display:block;min-height:0}.phone .files{padding:14px 16px}.phone .cards{grid-template-columns:1fr 1fr;gap:10px}.phone .thumb{height:96px}.phone .add{min-height:150px}
+.phone .side{border-left:0;border-top:1px solid var(--line);padding:16px}
+.bar{background:var(--paper);border-top:1px solid var(--line);padding:10px 16px 14px}.bar .out{margin:0 0 8px;font-size:13px}
+.notes{font-size:15px;line-height:1.75;color:#2E2A5C;margin:0;padding:4px 0 0 20px;flex:1}.notes li{margin-bottom:8px}.notes b{color:var(--ink)}
+</style>
+
+<p class="cap" id="c1">1 · 图片转换（PNG 转 JPG），处理前 <small>左边文件，右边选项，底部一个按钮；不再有工具栏和表格</small></p>
+<div class="frame desk" id="m1">
+  <div class="top"><span class="logo"><i></i>ZipZapKit</span><span>工具</span></div>
+  <div class="head"><div><h1>PNG 转 JPG</h1><p>放进 PNG，拿到 JPG</p></div><span class="switch">换一个动作</span></div>
+  <div class="work">
+    <div class="files">
+      <h2>3 张图片<small>点一张可对比原图和结果</small></h2>
+      <div class="cards">
+        <div class="card sel"><span class="x">×</span><div class="thumb p1"></div><p class="name">beach.png</p><p class="meta">PNG · 2.4 MB · 1920×1280</p></div>
+        <div class="card"><span class="x">×</span><div class="thumb p2"></div><p class="name">poster-final.png</p><p class="meta">PNG · 880 KB · 1080×1350</p></div>
+        <div class="card"><span class="x">×</span><div class="thumb p3"></div><p class="name">screenshot-12.png</p><p class="meta">PNG · 410 KB · 1440×900</p></div>
+        <div class="add"><em>+</em>添加图片</div>
+      </div>
+    </div>
+    <div class="side">
+      <h2>转换选项</h2>
+      <p class="lab" style="margin-top:0">输出格式</p>
+      <div class="three"><div class="opt on"><strong>JPG</strong></div><div class="opt"><strong>PNG</strong></div><div class="opt"><strong>WebP</strong></div></div>
+      <p class="lab">质量 <b style="color:var(--ink);float:right">0.85</b></p><div class="slider"></div>
+      <p class="lab" style="margin-top:16px">透明部分填充</p><div class="field">白色 <span style="width:22px;height:22px;border:1px solid var(--line-strong);border-radius:6px;background:#fff"></span></div>
+      <div class="opt chk" style="margin-top:12px"><u></u><div><strong>改尺寸</strong><span>按宽度或高度缩小，比例不变。</span></div></div>
+      <div class="foot"><p class="out">你会得到 <b>3 张 JPG</b>，打包成一个 ZIP。</p><div class="btn">转换 3 张图片</div><div class="lock"><i></i>不上传，无需注册</div></div>
+    </div>
+  </div>
+</div>
+
+<p class="cap">2 · 图片转换，完成后 <small>卡片写出每张图的变化；同一个位置的按钮变成下载；对比图在文件下方</small></p>
+<div class="frame desk" id="m2">
+  <div class="top"><span class="logo"><i></i>ZipZapKit</span><span>工具</span></div>
+  <div class="head"><div><h1>PNG 转 JPG</h1><p>放进 PNG，拿到 JPG</p></div><span class="switch">换一个动作</span></div>
+  <div class="work">
+    <div class="files">
+      <h2>3 张图片<small>点一张可对比原图和结果</small></h2>
+      <div class="cards">
+        <div class="card sel"><div class="thumb p1"></div><p class="name">beach.jpg</p><p class="meta">2.4 MB → <b>610 KB</b></p></div>
+        <div class="card"><div class="thumb p2"></div><p class="name">poster-final.jpg</p><p class="meta">880 KB → <b>240 KB</b></p></div>
+        <div class="card"><div class="thumb p3"></div><p class="name">screenshot-12.jpg</p><p class="meta">410 KB → <b>150 KB</b></p></div>
+        <div class="add" style="min-height:176px"><em>+</em>添加图片</div>
+      </div>
+      <div class="pair"><div class="pane"><h3>原图 <span>beach.png · 2.4 MB</span></h3><div class="p1"></div></div><div class="pane"><h3>转换后 <span>beach.jpg · 610 KB</span></h3><div class="p1"></div></div></div>
+    </div>
+    <div class="side">
+      <div class="done"><div class="bolt"></div><div><strong>好了，拿去吧</strong><span>用时 0.4 秒</span></div></div>
+      <div class="big">小了 73%<span class="eg">示例数字</span></div><p>3.7 MB → 1.0 MB</p>
+      <p class="lab">输出格式</p>
+      <div class="three"><div class="opt on"><strong>JPG</strong></div><div class="opt"><strong>PNG</strong></div><div class="opt"><strong>WebP</strong></div></div>
+      <p class="lab">质量 <b style="color:var(--ink);float:right">0.85</b></p><div class="slider"></div>
+      <p class="lab" style="margin-top:14px;font-size:12.5px">改动任何选项会重新转换。</p>
+      <div class="foot"><p class="out">3 张 JPG，一个 ZIP。也可以点卡片单独下载。</p><div class="btn">下载 ZIP</div><div class="lock"><i></i>不上传，无需注册</div></div>
+    </div>
+  </div>
+</div>
+
+<p class="cap">3 · 表格（删除重复行） <small>左边变成“文件条 + 预览”，会被删掉的行直接标出来；右边仍是选项和一个按钮</small></p>
+<div class="frame desk" id="m3">
+  <div class="top"><span class="logo"><i></i>ZipZapKit</span><span>工具</span></div>
+  <div class="head"><div><h1>删除重复行</h1><p>相同的行，只留一份</p></div><span class="switch">换一个动作</span></div>
+  <div class="work">
+    <div class="files">
+      <div class="strip"><span class="badge">CSV</span><div><p class="name">customers-2026.csv</p><p class="meta">1,204 行 · 6 列 · UTF-8，逗号分隔</p></div><a>换个文件</a></div>
+      <div class="pane"><h3>预览（前 100 行）<span>将删除 37 行<span class="eg">示例数字</span></span></h3>
+      <table><tr><th>#</th><th>name</th><th>city</th><th>phone</th><th>amount</th></tr>
+      <tr><td>1</td><td>Ana Ruiz</td><td>Lima</td><td>+51 987 654 321</td><td>120.00</td></tr>
+      <tr><td>2</td><td>Bo Lind</td><td>Oslo</td><td>+47 912 34 567</td><td>75.50</td></tr>
+      <tr class="dup"><td>3</td><td>Ana Ruiz</td><td>Lima</td><td>+51 987 654 321</td><td>120.00</td></tr>
+      <tr><td>4</td><td>Cy Rossi</td><td>Roma</td><td>+39 333 123 4567</td><td>33.10</td></tr>
+      <tr><td>5</td><td>Dee Wu</td><td>Taipei</td><td>+886 912 345 678</td><td>410.00</td></tr>
+      <tr class="dup"><td>6</td><td>Bo Lind</td><td>Oslo</td><td>+47 912 34 567</td><td>75.50</td></tr>
+      <tr><td>7</td><td>Eli Kaya</td><td>Izmir</td><td>+90 532 123 45 67</td><td>18.00</td></tr></table></div>
+    </div>
+    <div class="side">
+      <h2>去重选项</h2>
+      <div class="opt chk on"><u></u><div><strong>先去掉首尾空格</strong><span>“Lima ”和“Lima”算同一个值。</span></div></div>
+      <div class="opt chk on"><u></u><div><strong>先删掉空行</strong><span>整行没有内容的行不保留。</span></div></div>
+      <p class="lab">输出哪些列</p><div class="field">全部 6 列 <span style="color:var(--ink-soft)">▾</span></div>
+      <p class="lab">输出格式</p>
+      <div class="two"><div class="opt on" style="grid-template-columns:1fr;text-align:center;margin:0"><strong>CSV</strong></div><div class="opt" style="grid-template-columns:1fr;text-align:center;margin:0"><strong>Excel</strong></div></div>
+      <div class="foot"><p class="out">你会得到 <b>一个 CSV</b>，原文件不变。</p><div class="btn">删除重复行</div><div class="lock"><i></i>不上传，无需注册</div></div>
+    </div>
+  </div>
+</div>
+
+<p class="cap">4 · 音视频（剪切视频） <small>左边是“文件条 + 播放器 + 选取范围”；右边选项和按钮的位置与其他工具完全一样</small></p>
+<div class="frame desk" id="m4">
+  <div class="top"><span class="logo"><i></i>ZipZapKit</span><span>工具</span></div>
+  <div class="head"><div><h1>剪切视频</h1><p>留下你想要的那一段</p></div><span class="switch">换一个动作</span></div>
+  <div class="work">
+    <div class="files">
+      <div class="strip"><span class="badge av">MP4</span><div><p class="name">trip-day-2.mp4</p><p class="meta">02:14 · 1920×1080 · 86 MB</p></div><a>换个文件</a></div>
+      <div class="pane"><div class="video">▶</div><div class="track"><div class="range"></div></div><div class="times"><span>00:00</span><span>选中 00:24 – 01:28</span><span>02:14</span></div></div>
+    </div>
+    <div class="side">
+      <h2>剪切选项</h2>
+      <div class="two"><div><p class="lab" style="margin-top:0">开始</p><div class="field">00:24.0</div></div><div><p class="lab" style="margin-top:0">结束</p><div class="field">01:28.0</div></div></div>
+      <p class="lab">剪切方式</p>
+      <div class="opt on"><u></u><div><strong>快速</strong><span>不重新编码，画质不变；起点会对齐到最近的关键帧。</span></div></div>
+      <div class="opt"><u></u><div><strong>精确</strong><span>按你选的时间点切，需要重新编码，耗时更长。</span></div></div>
+      <div class="foot"><p class="out">你会得到 <b>一段 01:04 的 MP4</b>。</p><div class="btn">剪切视频</div><div class="lock"><i></i>不上传，无需注册</div></div>
+    </div>
+  </div>
+</div>
+
+<p class="cap">5 · 手机上的图片转换，和这次要统一的规则</p>
+<div class="row" id="m5">
+  <div class="frame phone">
+    <div class="top"><span class="logo"><i></i>ZipZapKit</span><span>工具</span></div>
+    <div class="head"><h1>PNG 转 JPG</h1><p>放进 PNG，拿到 JPG</p></div>
+    <div class="work">
+      <div class="files"><h2>3 张图片</h2><div class="cards">
+        <div class="card"><span class="x">×</span><div class="thumb p1"></div><p class="name">beach.png</p><p class="meta">2.4 MB</p></div>
+        <div class="card"><span class="x">×</span><div class="thumb p2"></div><p class="name">poster-final.png</p><p class="meta">880 KB</p></div>
+        <div class="card"><span class="x">×</span><div class="thumb p3"></div><p class="name">screenshot-12.png</p><p class="meta">410 KB</p></div>
+        <div class="add"><em>+</em>添加图片</div></div></div>
+      <div class="side"><h2>转换选项</h2><p class="lab" style="margin-top:0">输出格式</p>
+        <div class="three"><div class="opt on"><strong>JPG</strong></div><div class="opt"><strong>PNG</strong></div><div class="opt"><strong>WebP</strong></div></div>
+        <p class="lab">质量 <b style="color:var(--ink);float:right">0.85</b></p><div class="slider"></div></div>
+    </div>
+    <div class="bar"><p class="out">你会得到 <b>3 张 JPG</b>，打包成一个 ZIP。</p><div class="btn">转换 3 张图片</div></div>
+  </div>
+  <ul class="notes">
+    <li><b>同一个骨架。</b>图片、表格、文档转文本、音视频、压缩包都用“左边内容，右边选项，底部一个按钮”。银行流水保留它的核对表格。</li>
+    <li><b>左边按内容变。</b>多个文件时是卡片；一次只处理一个文件时是“文件条 + 预览”（表格、播放器或文字）。</li>
+    <li><b>右边永远三段。</b>可选的完成状态，选项，固定在底部的“你会得到什么 + 一个主按钮 + 锁标”。完成后同一个按钮变成下载。</li>
+    <li><b>不再反问。</b>从具体功能页进来（如 PNG 转 JPG）直接进这个功能；右上角一个小字“换一个动作”代替现在的下拉框。只有从首页或“工具箱”总页放文件时，才问“你想做什么”。</li>
+    <li><b>去掉的东西。</b>图片页的工具栏和“文件 / 原始大小 / 新的大小”表格、同时出现的“生成”和“下载”两个按钮、合并 PDF 里的“▶ ?”。帮助说明放进选项卡片自己的那一句里。</li>
+    <li><b>数字。</b>图里标了“示例数字”的地方，实际只显示那一次处理量出来的值。</li>
+    <li><b>不变的。</b>颜色、字体、标志、文案语气都不动。</li>
+  </ul>
+</div>

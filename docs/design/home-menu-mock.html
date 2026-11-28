@@ -1,0 +1,121 @@
+<!doctype html><meta charset="utf-8"><title>Home and menu</title>
+<style>
+:root{--paper:#fff;--mist:#F8F7FC;--line:#E6E3F1;--line-strong:#CFCAE3;--ink:#1F1B4D;--ink-soft:#55507A;--zap:#6D4BC3;--zap-wash:#F8F6FF}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:var(--ink);background:#ECEAF4;padding:6px 0 30px}
+.cap{width:1160px;margin:26px auto 10px;font-size:17px;font-weight:700;color:#3B366B}.cap small{font-weight:400;color:#6B6690;margin-left:10px;font-size:14.5px}
+.frame{background:var(--paper);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.desk{width:1160px}.phone{width:390px;margin:0;flex:none}
+.top{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 28px;font-weight:700}
+.logo{display:flex;align-items:center;gap:8px}.logo i{width:24px;height:28px;border-radius:6px;background:var(--ink);display:inline-block}
+.tag{color:var(--ink-soft);font-size:14px;font-weight:400;border-left:1px solid var(--line);padding-left:12px}
+.right{margin-left:auto;display:flex;gap:18px;font-weight:500;font-size:15px;align-items:center}.right b{background:var(--mist);border-radius:8px;padding:6px 10px;font-weight:600}
+.hero{padding:30px 28px 0}.hero h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.hero p{margin:0;color:var(--ink-soft);font-size:17px}
+.box{margin:22px 28px 0;border:2px dashed var(--line-strong);border-radius:20px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
+.bolt{width:24px;height:32px;background:var(--zap);clip-path:polygon(60% 0,6% 55%,40% 55%,31% 100%,94% 40%,56% 40%)}
+.box strong{font-size:21px}.box span{font-size:13px;color:var(--ink-soft)}
+.btn{height:48px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:0 26px;line-height:48px;font-size:15px}
+.lock{position:absolute;left:20px;bottom:14px;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-soft)}.lock i{width:11px;height:10px;border-radius:2px;background:var(--zap);display:inline-block;position:relative}.lock i:before{content:"";position:absolute;left:2px;top:-6px;width:7px;height:7px;border:2px solid var(--zap);border-bottom:0;border-radius:4px 4px 0 0}
+.find{margin:18px 28px 0;display:flex;gap:12px;align-items:center}
+.search{flex:1;height:48px;border:1px solid var(--line-strong);border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--ink-soft);font-size:15px;background:#fff}
+.search i{width:14px;height:14px;border:2px solid var(--ink-soft);border-radius:50%;display:inline-block;position:relative;flex:none}.search i:after{content:"";position:absolute;right:-6px;bottom:-5px;width:7px;height:2px;background:var(--ink-soft);transform:rotate(45deg)}
+.quick{padding:16px 28px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.quick em{font-style:normal;font-size:13px;color:var(--ink-soft);margin-right:4px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:500;background:#fff}
+h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
+.kits{padding:30px 28px 28px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kit{border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column}
+.kit h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}.kit>p{margin:3px 0 10px;font-size:13px;color:var(--ink-soft)}
+.bd{font-size:10.5px;font-weight:700;color:#fff;border-radius:5px;padding:2px 6px;background:#C8443F}.bd.g{background:#2F7D5B}.bd.b{background:#3D6FD1}.bd.v{background:#7A5AC8}.bd.k{background:#55507A}
+.kit a{display:block;font-size:14px;padding:3px 0;font-weight:500}.kit .all{margin-top:auto;padding-top:9px;font-size:13px;color:var(--zap);font-weight:600;border-top:1px solid var(--line)}
+.kit .sp{height:8px}
+.trust{margin:0 28px 28px;background:var(--mist);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:18px;align-items:center;font-size:14px}.trust b{display:block;font-size:14.5px}.trust span{color:var(--ink-soft);font-size:13px}.trust a{font-weight:600;color:var(--zap);font-size:14px;white-space:nowrap}
+.menu{position:absolute;left:28px;right:28px;top:64px;background:#fff;border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 10px 30px rgba(31,27,77,.14);display:grid;grid-template-columns:270px 1fr;height:468px;overflow:hidden}
+.cats{border-right:1px solid var(--line);padding:12px;background:var(--mist)}.cats .search{height:40px;margin-bottom:10px;font-size:14px}
+.cat{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;font-size:14.5px;font-weight:500}.cat small{margin-left:auto;color:var(--ink-soft);font-weight:400;font-size:12.5px}.cat.on{background:#fff;box-shadow:inset 0 0 0 1px var(--line-strong);font-weight:700}
+.acts{padding:18px 22px}.acts h4{margin:0 0 2px;font-size:17px}.acts>p{margin:0 0 12px;font-size:13px;color:var(--ink-soft)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px}.act{padding:6px 0}.act b{display:block;font-size:14.5px;font-weight:600}.act span{font-size:12.5px;color:var(--ink-soft);display:block;line-height:1.35}
+.dim{opacity:.35}
+.row{display:flex;gap:30px;align-items:flex-start;width:1160px;margin:0 auto}
+.phone .top{padding:0 16px}.phone .hero{padding:18px 16px 0}.phone .hero h1{font-size:29px}.phone .hero p{font-size:15px}
+.phone .box{margin:16px 16px 0;height:210px}.phone .find{margin:14px 16px 0}.phone .quick{padding:12px 16px 0}
+.phone .kits{padding:22px 16px 18px}.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:11px 14px;display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}.acc small{margin-left:auto;color:var(--ink-soft);font-weight:400;font-size:13px}
+.acc.open{display:block}.acc.open .hd{display:flex;align-items:center;gap:9px}.acc.open a{display:block;font-weight:500;font-size:14.5px;padding:7px 0 0}.acc.open .all{color:var(--zap);font-weight:600;font-size:13.5px;padding-top:9px}
+.notes{font-size:15px;line-height:1.75;color:#2E2A5C;margin:0;padding:4px 0 0 20px;flex:1}.notes li{margin-bottom:8px}.notes b{color:var(--ink)}
+</style>
+
+<p class="cap">6 · 首页（电脑） <small>盒子不变；下面从 97 个平铺链接改成“搜索 + 常用入口 + 10 张分类卡片”</small></p>
+<div class="frame desk" id="h1">
+  <div class="top"><span class="logo"><i></i>ZipZapKit</span><span class="tag">文件只在你手里</span><span class="right"><span>简体中文</span><span>工具</span></span></div>
+  <div class="hero"><h1>处理文件，就在你的设备上</h1><p>转换、合并、压缩，还有更多——文件从不上传</p></div>
+  <div class="box"><div class="bolt"></div><strong>把文件拖到这里</strong><span>或</span><div class="btn">选择文件</div><span>一个或多个都行，下一步我们来推荐</span><div class="lock"><i></i>不上传，无需注册</div></div>
+  <div class="find"><div class="search"><i></i>找工具，比如“合并 PDF”“压缩图片”“二维码”</div></div>
+  <div class="quick"><em>从这里开始</em><span class="chip">合并 PDF</span><span class="chip">压缩 PDF</span><span class="chip">PDF 转图片</span><span class="chip">图片转格式</span><span class="chip">压缩图片</span><span class="chip">Word 转 Markdown</span><span class="chip">Excel 转 CSV</span><span class="chip">生成二维码</span><span class="chip">银行流水转 Excel</span></div>
+  <div class="kits"><h2>全部工具</h2><div class="grid">
+    <div class="kit"><h3><span class="bd">PDF</span>PDF 工具箱</h3><p>合并、拆分、整理页面</p><a>合并 PDF</a><a>压缩 PDF</a><a>拆分 PDF</a><a>PDF 转图片</a><a class="all">全部 20 个 →</a></div>
+    <div class="kit"><h3><span class="bd v">IMG</span>图片工具</h3><p>换格式、改尺寸、去隐私信息</p><a>图片转格式</a><a>压缩图片</a><a>裁剪图片</a><a>去除照片位置</a><a class="all">全部 20 个 →</a></div>
+    <div class="kit"><h3><span class="bd b">DOC</span>文档转文本</h3><p>各种文档转成 Markdown 或纯文本</p><a>Word 转 Markdown</a><a>PDF 转 Markdown</a><a>PowerPoint 转 Markdown</a><a>Markdown 转 PDF</a><a class="all">全部 14 个 →</a></div>
+    <div class="kit"><h3><span class="bd g">XLS</span>数据工具箱</h3><p>合并、去重、比较表格</p><a>Excel 转 CSV</a><a>合并 CSV</a><a>删除重复行</a><a>比较表格</a><a class="all">全部 12 个 →</a></div>
+    <div class="kit"><h3><span class="bd v">AV</span>音视频工具</h3><p>换格式、剪片段、取出声音</p><a>视频转 MP4</a><a>剪切视频</a><a>压缩视频</a><a>提取音频</a><a class="all">全部 9 个 →</a></div>
+    <div class="kit"><h3><span class="bd k">TXT</span>文本工具</h3><p>JSON、字幕、编码</p><a>格式化 JSON</a><a>YAML 转 JSON</a><a>SRT 转 VTT</a><a>比较文本</a><a class="all">全部 14 个 →</a></div>
+    <div class="kit"><h3><span class="bd">PDF</span>银行流水转 Excel</h3><p>逐行核对余额，再导出</p><a>流水转 Excel</a><div class="sp"></div><h3 style="margin-top:6px"><span class="bd k">ZIP</span>压缩包</h3><a style="margin-top:6px">打包成 ZIP</a><a>解压 ZIP</a></div>
+    <div class="kit"><h3><span class="bd v">IMG</span>二维码与条形码</h3><p>识别和生成</p><a>生成二维码</a><a>识别二维码</a><div class="sp"></div><h3 style="margin-top:6px"><span class="bd k">FILE</span>文件校验值</h3><a style="margin-top:6px">计算校验值</a><a>核对 SHA-256</a></div>
+  </div></div>
+  <div class="trust"><div><b>在你的设备上处理</b><span>文件不离开浏览器</span></div><div><b>打开后可离线使用</b><span>断网也能处理</span></div><div><b>不用注册</b><span>不留邮箱，不建账号</span></div><a>怎么自己验证 →</a></div>
+</div>
+
+<p class="cap">7 · 工具菜单（电脑） <small>左边 10 个分类加搜索，右边只显示选中分类的动作；不再比屏幕高</small></p>
+<div class="frame desk" id="h2" style="height:560px">
+  <div class="top"><span class="logo"><i></i>ZipZapKit</span><span class="tag">文件只在你手里</span><span class="right"><span>简体中文</span><b>工具</b></span></div>
+  <div class="hero dim"><h1>合并 PDF</h1><p>按你的顺序，合成一份</p></div>
+  <div class="menu">
+    <div class="cats"><div class="search"><i></i>找工具</div>
+      <div class="cat on"><span class="bd">PDF</span>PDF 工具箱<small>20</small></div>
+      <div class="cat"><span class="bd v">IMG</span>图片工具<small>20</small></div>
+      <div class="cat"><span class="bd b">DOC</span>文档转文本<small>14</small></div>
+      <div class="cat"><span class="bd g">XLS</span>数据工具箱<small>12</small></div>
+      <div class="cat"><span class="bd v">AV</span>音视频工具<small>9</small></div>
+      <div class="cat"><span class="bd k">TXT</span>文本工具<small>14</small></div>
+      <div class="cat"><span class="bd">PDF</span>银行流水转 Excel<small>1</small></div>
+      <div class="cat"><span class="bd v">IMG</span>二维码与条形码<small>4</small></div>
+      <div class="cat"><span class="bd k">ZIP</span>压缩包<small>2</small></div>
+      <div class="cat"><span class="bd k">FILE</span>文件校验值<small>2</small></div>
+    </div>
+    <div class="acts"><h4>PDF 工具箱</h4><p>合并、拆分、整理 PDF 页面</p><div class="cols">
+      <div class="act"><b>合并 PDF</b><span>多个 PDF 和图片合成一份</span></div><div class="act"><b>加密 PDF</b><span>设置打开密码</span></div><div class="act"><b>PDF 转 JPG</b><span>每页一张 JPG</span></div>
+      <div class="act"><b>拆分 PDF</b><span>按页码范围或固定页数</span></div><div class="act"><b>解密 PDF</b><span>输入密码，另存免密副本</span></div><div class="act"><b>PDF 转 PNG</b><span>每页一张 PNG</span></div>
+      <div class="act"><b>压缩 PDF</b><span>压缩里面的图片</span></div><div class="act"><b>加页码</b><span>六种位置可选</span></div><div class="act"><b>JPG 转 PDF</b><span>每张图片一页</span></div>
+      <div class="act"><b>整理页面</b><span>排序、旋转、复制或删除</span></div><div class="act"><b>加水印</b><span>自定文字，斜向或居中</span></div><div class="act"><b>PNG 转 PDF</b><span>每张图片一页</span></div>
+      <div class="act"><b>旋转 PDF</b><span>整份或单页旋转</span></div><div class="act"><b>签名</b><span>放上签名图片</span></div><div class="act"><b>PDF 转文本</b><span>提取已有的文字层</span></div>
+      <div class="act"><b>删除页面</b><span>删掉不需要的页</span></div><div class="act"><b>清除文档信息</b><span>去掉作者、标题等属性</span></div><div class="act"><b>PDF 转 Markdown</b><span>保留标题、列表和表格</span></div>
+      <div class="act"><b>提取页面</b><span>只保留选中的页</span></div><div class="act"><b>合并 PDF 和图片</b><span>图片可设页面尺寸</span></div><div class="act"></div>
+    </div></div>
+  </div>
+</div>
+
+<p class="cap">8 · 首页（手机）和这次要定的规则</p>
+<div class="row" id="h3">
+  <div class="frame phone">
+    <div class="top"><span class="logo"><i></i>ZipZapKit</span><span class="right"><span>ZH</span><span>工具</span></span></div>
+    <div class="hero"><h1>处理文件，<br>就在你的设备上</h1><p>转换、合并、压缩，还有更多——文件从不上传</p></div>
+    <div class="box"><div class="bolt"></div><strong>把文件拖到这里</strong><div class="btn">选择文件</div><div class="lock"><i></i>不上传，无需注册</div></div>
+    <div class="find"><div class="search"><i></i>找工具，比如“合并 PDF”</div></div>
+    <div class="quick"><span class="chip">合并 PDF</span><span class="chip">压缩 PDF</span><span class="chip">图片转格式</span><span class="chip">压缩图片</span><span class="chip">生成二维码</span></div>
+    <div class="kits"><h2 style="font-size:18px">全部工具</h2>
+      <div class="acc open"><div class="hd"><span class="bd">PDF</span>PDF 工具箱<small style="margin-left:auto;color:var(--ink-soft);font-weight:400;font-size:13px">20 ▴</small></div><a>合并 PDF</a><a>压缩 PDF</a><a>拆分 PDF</a><a>PDF 转图片</a><a class="all">全部 20 个 →</a></div>
+      <div class="acc"><span class="bd v">IMG</span>图片工具<small>20 ▾</small></div>
+      <div class="acc"><span class="bd b">DOC</span>文档转文本<small>14 ▾</small></div>
+      <div class="acc"><span class="bd g">XLS</span>数据工具箱<small>12 ▾</small></div>
+      <div class="acc"><span class="bd v">AV</span>音视频工具<small>9 ▾</small></div>
+      <div class="acc"><span class="bd k">TXT</span>文本工具<small>14 ▾</small></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>盒子和标题不动。</b>首屏还是一句话加一个盒子。</li>
+    <li><b>搜索提到盒子正下方。</b>现在它埋在长清单上面，手机上要滑过一整屏才看到。输入时直接列出匹配的动作。</li>
+    <li><b>“从这里开始”是一排入口。</b>选哪几个由我们定，不是统计出来的，所以不叫“最热门”。</li>
+    <li><b>分类卡片代替长清单。</b>每类露出 4 个动作，其余点“全部 N 个”进该类的总页。手机上是可展开的列表，默认只展开第一类。整页长度从现在的七屏半降到两到三屏。</li>
+    <li><b>链接都还在。</b>折叠起来的动作仍写在页面里，搜索引擎照样能读到。</li>
+    <li><b>工具菜单分两栏。</b>左边选分类，右边看这一类的动作；手机上是同一套可展开列表。每个动作的说明写出它和旁边那个的差别，不再重复“每个文件各出一份，另附 ZIP”。</li>
+    <li><b>“怎么自己验证”</b>链到一篇新教程：打开浏览器的网络面板，处理文件时看不到上传。这篇需要新写，并配七种语言。</li>
+    <li><b>不变的。</b>颜色、字体、标志、放入文件后的“你想做什么”卡片。</li>
+  </ul>
+</div>

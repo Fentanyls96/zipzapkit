@@ -43,7 +43,7 @@ export async function auditLicenses() {
     if(!local.has(name)) {
       toolDependencies?.add(name);
       if(!allowedLicense(await packageLicense(pkg,path)))problems.push(`Disallowed or undetermined license: ${name}@${pkg.version}: ${JSON.stringify(pkg.license)}`);
-    } else if(pkg.license !== 'UNLICENSED') problems.push(`Private workspace must be UNLICENSED: ${name}`);
+    } else if(pkg.license !== 'MIT') problems.push(`Workspace must be MIT like the repository: ${name}`);
     const key=`${path}:${toolDependencies?.toolId??'shell'}`;if(checked.has(key))return;checked.add(key);
     const dependencies={...pkg.dependencies,...pkg.peerDependencies};
     for(const child of Object.keys(dependencies))await visit(child,path,Boolean(pkg.peerDependenciesMeta?.[child]?.optional),toolDependencies);

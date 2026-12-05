@@ -1,5 +1,5 @@
 {
-  "name":"@repo/file-hash","version":"0.1.0","private":true,"type":"module","license":"UNLICENSED",
+  "name":"@repo/file-hash","version":"0.1.0","private":true,"type":"module","license":"MIT",
   "exports":{"./manifest":"./src/manifest.ts","./engine":"./src/engine/index.ts","./ui":"./src/ui/Workspace.tsx"},
   "dependencies":{"@repo/core":"0.1.0","@noble/hashes":"2.4.0"},
   "peerDependencies":{"react":"19.3.1"},"devDependencies":{"@types/react":"19.3.0"}

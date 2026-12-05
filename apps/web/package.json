@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "node --import tsx ../../scripts/build-codes.mjs && node --import tsx ../../scripts/generate-usage.mjs && node --import tsx ../../scripts/generate-icons.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
